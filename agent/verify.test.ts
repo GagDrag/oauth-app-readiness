@@ -64,33 +64,65 @@ describe('findQuote', () => {
   });
 });
 
-describe('verifyGuide', () => {
-  const fakeAnthropic = (verdict: string) =>
-    ({
-      messages: {
-        parse: async (params: { messages: { content: string }[] }) => {
-          const ids = [...params.messages[0].content.matchAll(/"id":"(c\d+)"/g)].map((m) => m[1]);
-          return {
-            stop_reason: 'end_turn',
-            usage: { input_tokens: 10_000, output_tokens: 1_000 },
-            parsed_output: { verdicts: ids.map((id) => ({ id, verdict, reason: 'r' })) },
-          };
-        },
+// --- verifyGuide -------------------------------------------------------------------------------
+
+type Parse = (params: { messages: { content: string }[] }) => unknown;
+const judge = (verdict: string, usage = { input_tokens: 10_000, output_tokens: 1_000 }): Parse => (params) => {
+  const items = JSON.parse(params.messages[0].content) as { id: string }[];
+  return { stop_reason: 'end_turn', usage, parsed_output: { verdicts: items.map(({ id }) => ({ id, verdict, reason: 'r' })) } };
+};
+const fakeAnthropic = (parse: Parse) => {
+  const calls: { id: string; excerpt: string }[][] = [];
+  const anthropic = {
+    messages: {
+      parse: async (params: { messages: { content: string }[] }) => {
+        calls.push(JSON.parse(params.messages[0].content));
+        return parse(params);
       },
-    }) as unknown as Anthropic;
-  const deps = (anthropic: Anthropic, fetch: typeof globalThis.fetch): Deps => ({ anthropic, fetch, now: () => 0, log: () => {} });
+    },
+  } as unknown as Anthropic;
+  return { anthropic, calls };
+};
+const deps = (anthropic: Anthropic, fetch: typeof globalThis.fetch): Deps => ({ anthropic, fetch, now: () => 0, log: () => {} });
+const noFetch = (async () => {
+  throw new Error('should not fetch');
+}) as typeof globalThis.fetch;
+
+const QUOTE = 'Apps must be reviewed before they can be installed by users outside your own organisation';
+const PAGE = '<p>' + 'Filler text about other things. '.repeat(20) + QUOTE + '. ' + 'More filler text here. '.repeat(20) + '</p>';
+const html = (body: string) => new Response(body, { headers: { 'content-type': 'text/html' } });
+
+/** A small agent-generated guide: one docs claim per URL, plus one unsourced claim. */
+function guideWith(urls: string[], quote = QUOTE): Guide {
+  const g = structuredClone(Guide.parse(github));
+  const c = (i: number): Claim => ({ text: `Claim ${i}.`, level: 'docs', sources: [{ url: urls[i], quote }], checked_on: '2026-12-06', verify: 'pending' });
+  const none: Claim = { text: 'No source.', level: 'unverified', sources: [], checked_on: '2026-12-06', verify: 'no_source' };
+  g.meta.badge = 'agent_generated';
+  g.meta.field_notes = [];
+  g.body = {
+    ...g.body,
+    summary: none,
+    tracks: [{ ...g.body.tracks[0], stages: { own_account: { band: 'minutes', time: none, conditions: [] }, limited: { band: 'minutes', time: none, conditions: [] }, unlimited: { band: 'minutes', time: none, conditions: [] } }, traction_gate: [] }],
+    composio: { today: none, move_when: none, own_vs_managed: none },
+    cost: [], listing: [], customer_approval: [], steps: [], requirements: [], upcoming: [], blockers: [], agent_can: [],
+    gotchas: urls.map((_, i) => c(i)),
+  };
+  return Guide.parse(g);
+}
+const gotchas = (g: Guide) => g.body.gotchas.map((c) => c.verify);
+
+describe('verifyGuide', () => {
   const guide = Guide.parse(github);
-  const checked = claimsOf(guide).filter(({ claim }) => claim.level !== 'tested' && claim.sources.some((s) => isHttp(s.url)));
 
   it('emits one verify event per claim, fetches each URL at most once and never more than 10', async () => {
     const fetched: string[] = [];
     const fetch = (async (url: string) => {
       fetched.push(url);
-      return new Response('<p>' + 'page text '.repeat(50) + '</p>', { headers: { 'content-type': 'text/html' } });
+      return html(PAGE);
     }) as typeof globalThis.fetch;
     const events: RunEvent[] = [];
-    const { guide: out, cost_usd } = await verifyGuide(guide, {}, (e) => void events.push(e), deps(fakeAnthropic('supports'), fetch));
-
+    const { anthropic } = fakeAnthropic(judge('supports'));
+    const { guide: out } = await verifyGuide(guide, {}, (e) => void events.push(e), deps(anthropic, fetch));
     expect(fetched.length).toBeGreaterThan(0);
     expect(fetched.length).toBeLessThanOrEqual(10);
     expect(new Set(fetched).size).toBe(fetched.length);
@@ -100,27 +132,126 @@ describe('verifyGuide', () => {
       const before = claimsOf(guide).find((f) => f.path === path)!.claim;
       expect(RANK[claim.level]).toBeLessThanOrEqual(RANK[before.level]);
     }
+  });
+
+  it('confirms only claims whose quote was found, and returns the model cost', async () => {
+    const g = guideWith(['https://a.example/1', 'https://a.example/2']);
+    const pages = { 'https://a.example/1': PAGE, 'https://a.example/2': 'A page that says something else entirely. '.repeat(20) };
+    const { anthropic, calls } = fakeAnthropic(judge('supports'));
+    const { guide: out, cost_usd } = await verifyGuide(g, pages, () => {}, deps(anthropic, noFetch));
+    expect(gotchas(out)).toEqual(['confirmed', 'downgraded']); // quote missing from the page the agent read: downgraded in code
+    expect(calls).toHaveLength(1);
+    expect(calls[0]).toHaveLength(1); // only the found quote went to the model
+    expect(calls[0][0].excerpt).toContain(QUOTE);
     expect(cost_usd).toBeCloseTo(0.0015, 6); // 10k in at 0.10 plus 1k out at 0.50 per million
   });
 
-  it('uses research pages before fetching', async () => {
-    const urls = new Set(checked.flatMap(({ claim }) => claim.sources.map((s) => s.url)));
-    const pages = Object.fromEntries([...urls].map((u) => [u, 'research text']));
-    const fetch = (async () => {
-      throw new Error('should not fetch');
-    }) as typeof globalThis.fetch;
-    const { guide: out } = await verifyGuide(guide, pages, () => {}, deps(fakeAnthropic('contradicts'), fetch));
-    expect(claimsOf(out).filter(({ claim }) => claim.verify === 'disputed')).toHaveLength(checked.length);
+  it('marks a re-fetched page without the quote unreachable, without asking the model', async () => {
+    const g = guideWith(['https://a.example/1']);
+    const fetch = (async () => html('<p>' + 'Just a moment while we check your browser. '.repeat(20) + '</p>')) as typeof globalThis.fetch;
+    const { anthropic, calls } = fakeAnthropic(judge('supports'));
+    const { guide: out, cost_usd } = await verifyGuide(g, {}, () => {}, deps(anthropic, fetch));
+    expect(gotchas(out)).toEqual(['unreachable']);
+    expect(out.body.gotchas[0].level).toBe('docs');
+    expect(calls).toHaveLength(0);
+    expect(cost_usd).toBe(0);
   });
 
-  it('marks claims on an unreachable page unreachable and keeps their level', async () => {
-    const down = (async () => new Response('nope', { status: 503 })) as typeof globalThis.fetch;
-    const { guide: out, cost_usd } = await verifyGuide(guide, {}, () => {}, deps(fakeAnthropic('contradicts'), down));
-    for (const { path } of checked) {
-      const after = claimsOf(out).find((f) => f.path === path)!.claim;
-      const before = claimsOf(guide).find((f) => f.path === path)!.claim;
-      expect(after).toMatchObject({ verify: 'unreachable', level: before.level });
-    }
-    expect(cost_usd).toBe(0); // nothing to judge, so no model call
+  it('leaves claims past the 10-fetch cap pending', async () => {
+    const urls = Array.from({ length: 11 }, (_, i) => `https://a.example/${i}`);
+    const fetched: string[] = [];
+    const fetch = (async (url: string) => (fetched.push(url), html(PAGE))) as typeof globalThis.fetch;
+    const { anthropic } = fakeAnthropic(judge('supports'));
+    const events: RunEvent[] = [];
+    const { guide: out } = await verifyGuide(guideWith(urls), {}, (e) => void events.push(e), deps(anthropic, fetch));
+    expect(fetched).toHaveLength(10);
+    expect(gotchas(out).filter((v) => v === 'confirmed')).toHaveLength(10);
+    expect(gotchas(out).filter((v) => v === 'pending')).toHaveLength(1);
+    expect(events.filter((e) => e.type === 'verify')).toHaveLength(claimsOf(out).length);
+  });
+
+  it('leaves a claim the model left out pending', async () => {
+    const g = guideWith(['https://a.example/1', 'https://a.example/2']);
+    const pages = { 'https://a.example/1': PAGE, 'https://a.example/2': PAGE };
+    const { anthropic } = fakeAnthropic((params) => {
+      const r = judge('supports')(params) as { parsed_output: { verdicts: unknown[] } };
+      r.parsed_output.verdicts.pop();
+      return r;
+    });
+    const { guide: out } = await verifyGuide(g, pages, () => {}, deps(anthropic, noFetch));
+    expect(gotchas(out)).toEqual(['confirmed', 'pending']);
+  });
+
+  it('a refused verifier answer does not throw: claims stay pending, events go out, the cost is returned', async () => {
+    const g = guideWith(['https://a.example/1']);
+    const { anthropic } = fakeAnthropic(() => ({ stop_reason: 'refusal', usage: { input_tokens: 10_000, output_tokens: 0 }, parsed_output: null }));
+    const events: RunEvent[] = [];
+    const { guide: out, cost_usd } = await verifyGuide(g, { 'https://a.example/1': PAGE }, (e) => void events.push(e), deps(anthropic, noFetch));
+    expect(gotchas(out)).toEqual(['pending']);
+    expect(events.filter((e) => e.type === 'verify')).toHaveLength(claimsOf(out).length);
+    expect(cost_usd).toBeCloseTo(0.001, 6);
+  });
+
+  it('a failed verifier call does not throw either', async () => {
+    const g = guideWith(['https://a.example/1']);
+    const { anthropic } = fakeAnthropic(() => {
+      throw new Error('overloaded');
+    });
+    const { guide: out, cost_usd } = await verifyGuide(g, { 'https://a.example/1': PAGE }, () => {}, deps(anthropic, noFetch));
+    expect(gotchas(out)).toEqual(['pending']);
+    expect(cost_usd).toBe(0);
+  });
+
+  it('fetches https only, never IP-literal or localhost hosts, and refuses pages over 2 MB', async () => {
+    const urls = ['http://a.example/1', 'https://127.0.0.1/x', 'https://[::1]/x', 'https://localhost:8787/x', 'https://big.example/x', 'https://ok.example/x'];
+    const fetched: string[] = [];
+    const fetch = (async (url: string) => {
+      fetched.push(url);
+      if (url.startsWith('https://big.')) return new Response(PAGE, { headers: { 'content-type': 'text/html', 'content-length': String(3 * 1024 * 1024) } });
+      return html(PAGE);
+    }) as typeof globalThis.fetch;
+    const { anthropic } = fakeAnthropic(judge('supports'));
+    const { guide: out } = await verifyGuide(guideWith(urls), {}, () => {}, deps(anthropic, fetch));
+    expect(fetched).toEqual(['https://big.example/x', 'https://ok.example/x']);
+    expect(gotchas(out)).toEqual(['unreachable', 'unreachable', 'unreachable', 'unreachable', 'unreachable', 'confirmed']);
+  });
+
+  it('does not follow a redirect to a host it would not fetch', async () => {
+    const fetched: string[] = [];
+    const fetch = (async (url: string, init?: RequestInit) => {
+      fetched.push(url);
+      expect(init?.redirect).toBe('manual'); // the runtime must not follow it unchecked
+      return url === 'https://a.example/1' ? new Response(null, { status: 302, headers: { location: 'http://169.254.169.254/latest' } }) : html(PAGE);
+    }) as typeof globalThis.fetch;
+    const { anthropic } = fakeAnthropic(judge('supports'));
+    const { guide: out } = await verifyGuide(guideWith(['https://a.example/1']), {}, () => {}, deps(anthropic, fetch));
+    expect(fetched).toEqual(['https://a.example/1']);
+    expect(gotchas(out)).toEqual(['unreachable']);
+  });
+
+  it('keeps at most 5 page fetches in flight', async () => {
+    let inFlight = 0;
+    let most = 0;
+    const fetch = (async () => {
+      most = Math.max(most, ++inFlight);
+      await new Promise((r) => setTimeout(r, 5));
+      inFlight--;
+      return html(PAGE);
+    }) as typeof globalThis.fetch;
+    const urls = Array.from({ length: 10 }, (_, i) => `https://a.example/${i}`);
+    await verifyGuide(guideWith(urls), {}, () => {}, deps(fakeAnthropic(judge('supports')).anthropic, fetch));
+    expect(most).toBe(5);
+  });
+
+  it('stays fast on a large page with many missed quotes', async () => {
+    const urls = Array.from({ length: 40 }, (_, i) => `https://a.example/${i % 4}`);
+    // Every word is on the page but never close together, so each check walks the whole page (the slow path).
+    const g = guideWith(urls, 'word1 word777 word2500 word13 word4000 word250 word3333 word99 word1234 word4321');
+    const big = Array.from({ length: 60_000 }, (_, i) => `word${i % 5000}`).join(' '); // about 500 KB of distinct-ish words
+    const pages = Object.fromEntries(urls.map((u) => [u, big]));
+    const t0 = performance.now();
+    const { guide: out } = await verifyGuide(g, pages, () => {}, deps(fakeAnthropic(judge('supports')).anthropic, noFetch));
+    expect(performance.now() - t0).toBeLessThan(1_000);
+    expect(new Set(gotchas(out))).toEqual(new Set(['downgraded']));
   });
 });

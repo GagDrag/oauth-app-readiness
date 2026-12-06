@@ -18,8 +18,14 @@ describe('verifyTurnstile', () => {
   it('fails when the token was made for another action', async () => {
     expect(await verifyTurnstile('token', 'secret', '', reply({ success: true, action: 'login' }))).toBe(false);
   });
-  it("accepts Cloudflare's test-secret answer, which has no action", async () => {
-    expect(await verifyTurnstile('XXXX.DUMMY.TOKEN.XXXX', 'secret', '', reply({ success: true, metadata: { result_with_testing_key: true } }))).toBe(true);
+  it("accepts Cloudflare's always-pass test secret, whose answer has no action", async () => {
+    const test = '1x0000000000000000000000000000000AA';
+    expect(await verifyTurnstile('XXXX.DUMMY.TOKEN.XXXX', test, '', reply({ success: true, hostname: 'example.com' }))).toBe(true);
+    expect(await verifyTurnstile('XXXX.DUMMY.TOKEN.XXXX', test, '', reply({ success: true, action: 'login' }))).toBe(false);
+  });
+  it('fails a success with no action from a real secret', async () => {
+    expect(await verifyTurnstile('token', 'secret', '', reply({ success: true }))).toBe(false);
+    expect(await verifyTurnstile('token', 'secret', '', reply({ success: true, metadata: { result_with_testing_key: true } }))).toBe(false);
   });
   it('fails when siteverify says no', async () => {
     expect(await verifyTurnstile('token', 'secret', '', reply({ success: false, 'error-codes': ['invalid-input-response'] }))).toBe(false);

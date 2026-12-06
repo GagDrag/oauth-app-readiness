@@ -1,10 +1,10 @@
 import Anthropic from '@anthropic-ai/sdk';
 import { runGuide, type Deps } from '../agent/run';
-import type { RunEvent } from '../shared/events';
 import type { Guide } from '../shared/guide';
 import { normalise } from '../shared/slug';
-import { INDEX_SQL } from './index-sql';
-import { capUsd, decide, RESERVE_USD, type DecideInput } from './limits';
+import { INDEX_SQL, LOST_RUNS_SQL, RESERVE_GUIDE_SQL, RESERVE_RUN_SQL, SAVE_GUIDE_SQL, reserveBinds } from './index-sql';
+import { capUsd, decide, RESERVE_USD, type Decision, type DecideInput } from './limits';
+import { runSink } from './run-sink';
 import { sseStream } from './sse';
 import { measure } from './measure';
 import { verifyTurnstile } from './turnstile';
@@ -70,61 +70,58 @@ async function status(env: Env): Promise<Response> {
 
 const refuse = (error: keyof typeof MESSAGES | 'bad_query', message: string, status: number, extra = {}) => json({ error, message, ...extra }, status);
 
-async function generate(request: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
-  const body = await request.json<{ query?: unknown; turnstile?: unknown }>().catch(() => ({ query: undefined, turnstile: undefined }));
-  const query = typeof body.query === 'string' ? body.query : '';
-  const n = normalise(query);
-  if ('error' in n) return refuse('bad_query', n.error, 400);
-
-  const ip = request.headers.get('CF-Connecting-IP') ?? '';
-  const ok = configured(env);
-  if (ok && !(await verifyTurnstile(body.turnstile, env.TURNSTILE_SECRET, ip))) return refuse('turnstile', MESSAGES.turnstile, 403);
-
-  const now = Date.now();
-  const day = today(now);
-  const ipHash = ok ? await sha256(ip + env.IP_SALT) : '';
+/** The checks of spec section 7 after Turnstile, as one decision. */
+async function check(env: Env, slug: string, ipHash: string, now: number): Promise<Decision> {
   const db = env.guides_db;
+  const day = today(now);
   const [guide, running, ipRuns, spent] = await db.batch([
-    db.prepare('SELECT badge, status, updated_at FROM guides WHERE slug = ?').bind(n.slug),
-    db.prepare("SELECT started_at FROM runs WHERE slug = ? AND status = 'running' ORDER BY started_at DESC LIMIT 1").bind(n.slug),
+    db.prepare('SELECT badge, status, updated_at FROM guides WHERE slug = ?').bind(slug),
+    db.prepare("SELECT started_at FROM runs WHERE slug = ? AND status = 'running' ORDER BY started_at DESC LIMIT 1").bind(slug),
     db.prepare('SELECT count(*) AS n FROM runs WHERE day = ? AND ip_hash = ?').bind(day, ipHash),
     db.prepare('SELECT coalesce(sum(cost_usd), 0) AS usd FROM runs WHERE day = ?').bind(day),
   ]);
-  const cap = capUsd(env.DAILY_SPEND_CAP_USD);
-  const decision = decide({
+  return decide({
     cachedGuide: (guide.results[0] as DecideInput['cachedGuide']) ?? null,
     runningRow: (running.results[0] as DecideInput['runningRow']) ?? null,
     runsTodayForIp: (ipRuns.results[0] as { n: number }).n,
     spentTodayUsd: (spent.results[0] as { usd: number }).usd,
-    capUsd: cap,
+    capUsd: capUsd(env.DAILY_SPEND_CAP_USD),
     reserveUsd: RESERVE_USD,
     now,
   });
-  if (decision === 'cached') return json({ slug: n.slug, cached: true });
-  if (!ok) return refuse('not_configured', MESSAGES.not_configured, 503);
-  if (decision === 'running') return refuse('running', MESSAGES.running, 409, { slug: n.slug });
-  if (decision === 'ip_limited') return refuse('ip_limited', MESSAGES.ip_limited, 429);
-  if (decision === 'paused') return refuse('paused', MESSAGES.paused, 503);
+}
 
-  // Reserve before calling the model. The cap is checked again inside the insert, so parallel runs cannot overshoot it.
+async function generate(request: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
+  const body = await request.json<{ query?: unknown; turnstile?: unknown }>().catch(() => ({ query: undefined, turnstile: undefined }));
+  const n = normalise(typeof body.query === 'string' ? body.query : '');
+  if ('error' in n) return refuse('bad_query', n.error, 400);
+
+  const ip = request.headers.get('CF-Connecting-IP') ?? '';
+  const live = configured(env);
+  if (live && !(await verifyTurnstile(body.turnstile, env.TURNSTILE_SECRET, ip))) return refuse('turnstile', MESSAGES.turnstile, 403);
+
+  const now = Date.now();
+  const ipHash = live ? await sha256(ip + env.IP_SALT) : '';
+  const refusal = (decision: Decision) => {
+    if (decision === 'cached') return json({ slug: n.slug, cached: true });
+    if (!live) return refuse('not_configured', MESSAGES.not_configured, 503);
+    if (decision === 'running') return refuse('running', MESSAGES.running, 409, { slug: n.slug });
+    if (decision === 'ip_limited') return refuse('ip_limited', MESSAGES.ip_limited, 429);
+    if (decision === 'paused') return refuse('paused', MESSAGES.paused, 503);
+  };
+  const early = refusal(await check(env, n.slug, ipHash, now));
+  if (early) return early;
+
+  // Reserve before calling the model. The insert re-checks every limit, so parallel requests cannot pass them together.
+  const db = env.guides_db;
   const runId = crypto.randomUUID();
-  const started = new Date(now).toISOString();
-  const [reserved] = await db.batch([
-    db
-      .prepare(
-        "INSERT INTO runs (id, slug, day, ip_hash, cost_usd, status, started_at) SELECT ?, ?, ?, ?, ?, 'running', ? " +
-          'WHERE (SELECT coalesce(sum(cost_usd), 0) FROM runs WHERE day = ?) + ? <= ?',
-      )
-      .bind(runId, n.slug, day, ipHash, RESERVE_USD, started, day, RESERVE_USD, cap),
-    // A stale ready guide stays readable until the new one replaces it.
-    db
-      .prepare(
-        "INSERT INTO guides (slug, json, badge, status, updated_at) SELECT ?, NULL, 'agent_generated', 'running', ? " +
-          "WHERE EXISTS (SELECT 1 FROM runs WHERE id = ?) ON CONFLICT(slug) DO UPDATE SET status = 'running', updated_at = excluded.updated_at WHERE guides.status != 'ready'",
-      )
-      .bind(n.slug, started, runId),
+  const b = reserveBinds({ runId, slug: n.slug, ipHash, cap: capUsd(env.DAILY_SPEND_CAP_USD), now });
+  const [, reserved] = await db.batch([
+    db.prepare(LOST_RUNS_SQL).bind(...b.lost),
+    db.prepare(RESERVE_RUN_SQL).bind(...b.run),
+    db.prepare(RESERVE_GUIDE_SQL).bind(...b.guide),
   ]);
-  if (!reserved.meta.changes) return refuse('paused', MESSAGES.paused, 503);
+  if (!reserved.meta.changes) return refusal(await check(env, n.slug, ipHash, Date.now())) ?? refuse('paused', MESSAGES.paused, 503);
 
   const sse = sseStream();
   const deps: Deps = {
@@ -133,40 +130,26 @@ async function generate(request: Request, env: Env, ctx: ExecutionContext): Prom
     now: () => Date.now(),
     log: (message, data) => console.log(JSON.stringify({ message, data })),
   };
-  let cost = RESERVE_USD; // kept if the run fails: it may already have spent up to that
-  const sink = async (event: RunEvent) => {
-    if (event.type === 'guide') await saveGuide(env, event.guide); // first on screen with verify pending
-    if (event.type === 'done') cost = event.cost_usd;
-    sse.send(event);
-  };
-  const run = runGuide(query, sink, deps)
-    .then(async (final) => {
-      await saveGuide(env, final); // again, with the verifier's statuses
-      await finishRun(env, runId, 'done', cost);
-    })
+  const run = runSink({ save: (guide) => saveGuide(env, guide), send: (event) => sse.send(event) });
+  // The app name, never the raw query: it normalises to the same slug, and nothing else the user typed reaches the model.
+  const done = runGuide(n.app, run.sink, deps)
+    .then(() => finishRun(env, runId, 'done', run.cost()))
     .catch(async (err) => {
       console.error(JSON.stringify({ message: 'generate failed', slug: n.slug, error: String(err) }));
       // runGuide's RunError carries what the failed run spent and whether a retry can help (false after a refusal).
       const { cost_usd, retryable } = err as { cost_usd?: unknown; retryable?: unknown };
-      if (typeof cost_usd === 'number') cost = cost_usd;
       const retry = retryable !== false;
       sse.send({ type: 'error', message: retry ? 'The run failed. Try again in a minute.' : 'This guide could not be written.', retryable: retry }); // dropped if runGuide already sent one
-      await finishRun(env, runId, 'failed', cost);
+      await finishRun(env, runId, 'failed', typeof cost_usd === 'number' ? cost_usd : run.cost());
       await db.prepare("UPDATE guides SET status = 'failed', updated_at = ? WHERE slug = ? AND status = 'running'").bind(new Date().toISOString(), n.slug).run();
     })
     .finally(() => sse.close());
-  ctx.waitUntil(run);
+  ctx.waitUntil(done);
   return new Response(sse.readable, { headers: { 'content-type': 'text/event-stream', 'cache-control': 'no-store' } });
 }
 
 async function saveGuide(env: Env, guide: Guide) {
-  await env.guides_db
-    .prepare(
-      "INSERT INTO guides (slug, json, badge, status, updated_at) VALUES (?, ?, ?, 'ready', ?) " +
-        "ON CONFLICT(slug) DO UPDATE SET json = excluded.json, badge = excluded.badge, status = 'ready', updated_at = excluded.updated_at",
-    )
-    .bind(guide.meta.slug, JSON.stringify(guide), guide.meta.badge, new Date().toISOString())
-    .run();
+  await env.guides_db.prepare(SAVE_GUIDE_SQL).bind(guide.meta.slug, JSON.stringify(guide), guide.meta.badge, new Date().toISOString()).run();
 }
 
 async function finishRun(env: Env, id: string, status: 'done' | 'failed', costUsd: number) {

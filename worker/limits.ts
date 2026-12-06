@@ -3,7 +3,7 @@
 export const RESERVE_USD = 0.6; // what a run reserves when it starts; replaced by its real cost when it ends
 export const IP_RUNS_PER_DAY = 10;
 const FRESH_MS = 30 * 24 * 60 * 60 * 1000;
-const RUNNING_MS = 10 * 60 * 1000; // a run older than this was lost (closed tab) and counts as failed
+export const RUNNING_MS = 10 * 60 * 1000; // a run older than this was lost (closed tab) and counts as failed
 
 export type Decision = 'cached' | 'running' | 'ip_limited' | 'paused' | 'go';
 
