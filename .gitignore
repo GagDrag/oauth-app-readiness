@@ -11,6 +11,8 @@ node_modules/
 dist/
 .wrangler/
 *.log
+playwright-report/
+test-results/
 
 # master's private working notes (decisions live in docs/adr/)
 memory.md

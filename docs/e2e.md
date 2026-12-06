@@ -1,0 +1,96 @@
+# Browser tests on the deployed site (T21)
+
+Playwright specs in `e2e/` that run against the live site, at a phone size (360 x 640) and a desktop size (1280 x 720).
+
+## How to run
+
+```sh
+npm install
+npx playwright install chromium
+npm run e2e                                   # the live site, https://oauth-app-readiness.ojassuniljoshi.workers.dev
+BASE_URL=https://<worker>.workers.dev npm run e2e   # any other deployment
+npx playwright show-report                    # the HTML report in playwright-report/
+```
+
+Specs 5 and 6 are skipped unless `E2E_LIVE=1` is set (see "What specs 5 and 6 still need" below). The tests run one at a time (`workers: 1`) because the copy tests read the clipboard and parallel tests could overwrite it.
+
+| Spec | File | What it checks |
+|---|---|---|
+| 1 Library | `e2e/1-library.spec.ts` | The index lists the 13 hand-checked guides (each links to `/g/<slug>`). Every app on `data/batch/list.json` without a guide is listed in priority order as "Generate on demand", with no guide link, difficulty "Not known yet" and no verified share. Each Composio status and each difficulty filter narrows the list to exactly the matching rows, and "Any" brings all rows back |
+| 2 Guide page | `e2e/2-guide-page.spec.ts` | `/g/gmail`, `/g/github`, `/g/slack`: the whole verdict card is inside the viewport with the page unscrolled (bounding box), no sideways scroll, the main sections render, level and verify chips use only their labels, every Sources link is http(s) and every other guide link is http(s) or `#fn-`, no chip reads "checking" and a guide with unchecked claims shows "not checked", no page errors |
+| 3 Copy buttons | `e2e/3-copy.spec.ts` | Clipboard permission granted, click, read the clipboard. Markdown starts with the app, holds the summary sentence, the checked date and every source URL. The agent brief has one `Rules:` line; its numbered list has one line per step in order, `STOP:` at every "you" and "wait" step and none at "agent" steps; no line outside the list holds step text |
+| 4 Keyboard | `e2e/4-keyboard.spec.ts` | On `/g/github`: Tab visits all 121 links, buttons, selects and disclosure summaries in document order, each with a visible focus ring (`:focus-visible` with an outline of at least 2 px), and one more Tab leaves the page (no focus trap). Enter activates Copy as Markdown and Copy agent brief; the keyboard switches the track. Forced-colors mode keeps the focus ring (run once, at 1280) |
+| Other pages | `e2e/pages.spec.ts` | Home shows "Live generation is not switched on yet", the library, no alert and no empty bot-check box or frame. `/report` says "No data" for the run date, spend, retries and split votes, shows no USD amount and no table. `/method` loads. `/g/no-such-app-e2e` shows "There is no guide for that app yet." |
+| 5 Live generation | `e2e/5-live-generation.spec.ts` | Skipped (needs `E2E_LIVE=1`) |
+| 6 Cap reached | `e2e/6-cap-reached.spec.ts` | Skipped (needs `E2E_LIVE=1` and a redeploy) |
+
+## Result, 2026-12-07, against the live site
+
+`npm run e2e`: **29 passed, 2 failed, 5 skipped** (44 s, Chrome for Testing 159).
+
+| Spec | 360 x 640 | 1280 x 720 |
+|---|---|---|
+| 1 Library: 13 hand-checked guides, not-generated apps | pass | pass |
+| 1 Library: Composio status filter | pass | pass |
+| 1 Library: difficulty filter | pass | pass |
+| 2 Guide page `/g/gmail` | **fail**: sideways scroll (finding 1) | pass |
+| 2 Guide page `/g/github` | pass | pass |
+| 2 Guide page `/g/slack` | **fail**: sideways scroll (finding 2) | pass |
+| 3 Copy buttons, gmail, github, slack | pass (3 of 3) | pass (3 of 3) |
+| 4 Tab order, focus ring, no trap | pass | pass |
+| 4 Enter on copy buttons and track switch | pass | pass |
+| 4 Forced-colors focus ring | not run (once only, at 1280) | pass |
+| Home: generation not switched on yet | pass | pass |
+| `/report` "No data" | pass | pass |
+| `/method` loads | pass | pass |
+| Unknown guide | pass | pass |
+| 5 Live generation | skipped | skipped |
+| 6 Cap reached | skipped | skipped |
+
+In both failing tests the only failed check is the sideways scroll. The verdict card itself fits at 360 x 640 on all three guides.
+
+## Findings
+
+Found on the live site and not fixed here: this ticket may not touch `web/`.
+
+1. **`/g/gmail` at 360 x 640 scrolls sideways.** Expected the page to be no wider than the 360 px viewport. Saw a page 431 px wide. Cause: in "Verdict in full", the track line `Heavy review · You pay to reach unlimited use · Scopes: https://mail.google.com/, https://www.googleapis.com/auth/userinfo.email, ...` is a plain `<p>` outside `.claims`, so the long scope URLs never wrap (`overflow-wrap: anywhere` is only set on `.claims` and `.sources`). Screenshot, scrolled right: [finding-gmail-360-overflow.png](e2e/finding-gmail-360-overflow.png). 1280 x 720 is fine.
+2. **`/g/slack` at 360 x 640 scrolls sideways.** Expected no sideways scroll. Saw a page 427 px wide. Cause: in "Verdict in full", the row of source links after the summary claim (`docs.composio.dev docs.slack.dev docs.slack.dev docs.slack.dev`) runs to 427 px. That claim sits in a plain `<div>`, not in `.claims`, so its links do not wrap. Screenshot, scrolled right: [finding-slack-360-overflow.png](e2e/finding-slack-360-overflow.png). 1280 x 720 is fine.
+
+Likely fix for both, in `web/guide/guide.css` (for the T01 owner): add `overflow-wrap: anywhere` to `.guide`, or at least to the "Verdict in full" section.
+
+Observations (the specs pass, but worth a look):
+
+- Every hand-checked guide shows "0 of N claims confirmed" (GitHub 0 of 36, Gmail 0 of 63) and every claim chip reads "not checked". That is honest, since no verifier pass has run on the hand-checked guides, but a reader may take it to mean nothing was checked.
+- The summary of a hand-checked guide can carry the "Unverified" chip in the verdict card (GitHub, Gmail).
+- The first two lines of the agent brief carry the app name and, for a one-track guide, the track name. Both come from the guide but are cut to one line, so they cannot add a rule. No step text appears outside the numbered list.
+
+## Screenshots of the 360 px guide page
+
+Each is the first screen with the page unscrolled: the whole verdict card is visible above the fold.
+
+| `/g/github` | `/g/gmail` | `/g/slack` |
+|---|---|---|
+| ![GitHub guide at 360 x 640](e2e/github-360.png) | ![Gmail guide at 360 x 640](e2e/gmail-360.png) | ![Slack guide at 360 x 640](e2e/slack-360.png) |
+
+Focus ring on Copy as Markdown at 360 px, and in forced-colors mode at 1280 px:
+
+![Focus ring at 360 px](e2e/focus-copy-markdown-360.png)
+
+![Focus ring in forced-colors mode](e2e/forced-colors-focus-1280.png)
+
+## What specs 5 and 6 still need
+
+Both need the live generation switched on (`ANTHROPIC_API_KEY`, `TURNSTILE_SECRET` and `TURNSTILE_SITE_KEY` set on the Worker), and both run only at 1280 x 720.
+
+**Spec 5, live generation** (about 0.40 USD): `E2E_LIVE=1 npx playwright test e2e/5-live-generation.spec.ts --project desktop-1280`. It uses real Chrome (`channel: 'chrome'`), headed, because Turnstile runs in managed mode. If the bot check asks for a click, a person must click it in the open window; the spec keeps trying to submit for 2 minutes. The default app is Pipedrive, which is on the batch list but has no guide yet; set `E2E_APP` to pick another app with no guide. It checks: first progress within 5 s, the verdict card within 90 s (the target from `docs/measurements/t00.md`), at least one "checking" chip when the guide appears, and when the run is done no "checking" chip and at least one final verify state.
+
+**Spec 6, cap reached**, run by the master because it needs two remote deploys:
+
+```sh
+npx wrangler deploy --var DAILY_SPEND_CAP_USD:0
+E2E_LIVE=1 npx playwright test e2e/6-cap-reached.spec.ts --project desktop-1280
+npm run deploy
+curl https://oauth-app-readiness.ojassuniljoshi.workers.dev/api/status   # expect "generation":"open"
+```
+
+It checks that `/api/status` says paused, the home page shows "New guides are paused ... Guides in the library still load." and `/g/github` still loads. Paste the final `/api/status` here to show the cap is back to 10.

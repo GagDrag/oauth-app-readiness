@@ -10,7 +10,8 @@
     "deploy": "npm run build && wrangler deploy",
     "load:local": "tsx scripts/load-guides.ts --local",
     "load:remote": "tsx scripts/load-guides.ts --remote",
-    "cf-typegen": "wrangler types"
+    "cf-typegen": "wrangler types",
+    "e2e": "playwright test"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.17.0",
@@ -21,6 +22,7 @@
   },
   "devDependencies": {
     "@cloudflare/vite-plugin": "^1.72.1",
+    "@playwright/test": "^1.65.2",
     "@types/node": "^26.6.11",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
