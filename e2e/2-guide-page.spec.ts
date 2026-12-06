@@ -1,53 +1,71 @@
-// Spec 2, guide page: verdict card above the fold, no sideways scroll, chips, safe links, honest verify states.
-import { expect, test } from '@playwright/test';
+// Spec 2, guide page, on every guide in the library (GET /api/guides): verdict card above the fold, no sideways scroll,
+// chips, safe links, no "checking" on a finished guide. One page load per guide, and one list of every failure at the end.
+import { expect, test, type Page } from '@playwright/test';
 
 const LEVELS = ['Tested by us', 'Docs say', 'Community reports', 'Unverified'];
 const VERIFY = ['not checked', 'confirmed', 'downgraded', 'disputed', 'could not re-check'];
+const SECTIONS = ['Verdict in full', 'Composio', 'Steps', 'Sources'];
 
-for (const slug of ['gmail', 'github', 'slack']) {
-  test(`/g/${slug}`, async ({ page, request }, info) => {
-    const errors: string[] = [];
-    page.on('pageerror', (e) => errors.push(e.message));
-    const guide = await (await request.get('/api/guides/' + slug)).json();
-    await page.goto('/g/' + slug);
-    const card = page.locator('section.verdict');
-    await expect(card).toBeVisible();
-    await page.screenshot({ path: info.outputPath(`${slug}-${info.project.name}.png`) });
-
-    // The whole verdict card fits in the first screen, before any scroll.
-    const vp = page.viewportSize()!;
-    expect(await page.evaluate(() => window.scrollY)).toBe(0);
-    const box = (await card.boundingBox())!;
-    expect.soft(box.x, 'card left edge').toBeGreaterThanOrEqual(0);
-    expect.soft(box.y, 'card top edge').toBeGreaterThanOrEqual(0);
-    expect.soft(box.x + box.width, 'card right edge').toBeLessThanOrEqual(vp.width);
-    expect.soft(box.y + box.height, 'card bottom edge').toBeLessThanOrEqual(vp.height);
-
-    // No sideways scroll.
-    const widths = await page.evaluate(() => ({ scroll: document.documentElement.scrollWidth, client: document.documentElement.clientWidth }));
-    expect.soft(widths.scroll, 'page scroll width').toBeLessThanOrEqual(widths.client);
-
-    for (const h of ['Verdict in full', 'Composio', 'Steps', 'Sources']) await expect.soft(page.getByRole('heading', { level: 2, name: h, exact: true })).toBeVisible();
-
-    // Level and verify chips render with their words.
-    const levels = await page.locator('.chip.level').allTextContents();
-    expect(levels.length).toBeGreaterThan(0);
-    for (const l of new Set(levels)) expect.soft(LEVELS, 'level chip').toContain(l);
-    const verifies = await page.locator('.chip.verify').allTextContents();
-    expect(verifies.length).toBeGreaterThan(0);
-    for (const v of new Set(verifies)) expect.soft(VERIFY, 'verify chip').toContain(v.trim());
-
-    // Every source link is http(s); claim links may also point at a field note (#fn-).
-    const sources = await page.locator('ol.sources a').evaluateAll((as) => as.map((a) => a.getAttribute('href') ?? ''));
-    expect(sources.length).toBeGreaterThan(0);
-    for (const href of sources) expect.soft(href, 'source link').toMatch(/^https?:\/\//);
-    const claimLinks = await page.locator('article.guide a').evaluateAll((as) => as.map((a) => a.getAttribute('href') ?? ''));
-    for (const href of claimLinks) expect.soft(href, 'guide link').toMatch(/^(https?:\/\/|#fn-)/);
-
-    // A claim the verifier never reached reads "not checked", never "checking".
-    expect.soft(verifies.map((v) => v.trim()), 'verify chips').not.toContain('checking');
-    if (JSON.stringify(guide).includes('"verify":"pending"')) expect.soft(verifies.map((v) => v.trim())).toContain('not checked');
-
-    expect.soft(errors, 'page errors').toEqual([]);
+/** Everything the checks need from one loaded guide page, read in a single round trip. */
+const measure = (page: Page) =>
+  page.evaluate(() => {
+    const card = document.querySelector('section.verdict')!.getBoundingClientRect();
+    const texts = (sel: string) => [...document.querySelectorAll(sel)].map((e) => (e.textContent ?? '').trim());
+    const hrefs = (sel: string) => [...document.querySelectorAll(sel)].map((a) => a.getAttribute('href') ?? '');
+    return {
+      scrollY: window.scrollY,
+      card: { left: card.left, top: card.top, right: card.right, bottom: card.bottom },
+      scrollWidth: document.documentElement.scrollWidth,
+      clientWidth: document.documentElement.clientWidth,
+      headings: texts('article.guide h2'),
+      levels: texts('.chip.level'),
+      verifies: texts('.chip.verify'),
+      sources: hrefs('ol.sources a'),
+      links: hrefs('article.guide a'),
+    };
   });
+
+/** What is wrong with one guide page; empty when nothing is. */
+function problems(m: Awaited<ReturnType<typeof measure>>, vp: { width: number; height: number }, errors: string[]): string[] {
+  const out: string[] = [];
+  const px = (n: number) => `${Math.round(n)} px`;
+  if (m.scrollY !== 0) out.push(`page opened scrolled to ${px(m.scrollY)}`);
+  const { left, top, right, bottom } = m.card;
+  if (left < 0 || top < 0 || right > vp.width || bottom > vp.height)
+    out.push(`verdict card outside the first screen: left ${px(left)}, top ${px(top)}, right ${px(right)} of ${vp.width}, bottom ${px(bottom)} of ${vp.height}`);
+  if (m.scrollWidth > m.clientWidth) out.push(`sideways scroll: page ${m.scrollWidth} px wide in a ${m.clientWidth} px viewport`);
+  for (const h of SECTIONS) if (!m.headings.includes(h)) out.push(`section "${h}" missing`);
+  if (m.levels.length === 0) out.push('no level chips');
+  for (const l of new Set(m.levels)) if (!LEVELS.includes(l)) out.push(`unknown level chip "${l}"`);
+  if (m.verifies.length === 0) out.push('no verify chips');
+  for (const v of new Set(m.verifies)) if (!VERIFY.includes(v)) out.push(`verify chip reads "${v}"`); // "checking" lands here
+  if (m.sources.length === 0) out.push('no source links');
+  for (const h of m.sources) if (!/^https?:\/\//.test(h)) out.push(`source link not http(s): ${h}`);
+  for (const h of m.links) if (!/^(https?:\/\/|#fn-)/.test(h)) out.push(`guide link not http(s) or #fn-: ${h}`);
+  for (const e of errors) out.push(`page error: ${e}`);
+  return out;
 }
+
+test('every guide in the library', async ({ page, request }, info) => {
+  const slugs: string[] = ((await (await request.get('/api/guides')).json()) as { slug: string }[]).map((g) => g.slug);
+  expect(slugs.length, 'guides in the library').toBeGreaterThanOrEqual(13);
+  test.setTimeout(30_000 + slugs.length * 10_000);
+  const vp = page.viewportSize()!;
+  const errors: string[] = [];
+  page.on('pageerror', (e) => errors.push(e.message));
+
+  const results: { slug: string; problems: string[] }[] = [];
+  for (const slug of slugs) {
+    errors.length = 0;
+    await page.goto('/g/' + slug);
+    const found = await page.locator('section.verdict').waitFor({ timeout: 10_000 }).then(() => true, () => false);
+    const p = found ? problems(await measure(page), vp, errors) : ['the guide did not load'];
+    if (p.length) await page.screenshot({ path: info.outputPath(`${slug}.png`) });
+    results.push({ slug, problems: p });
+  }
+
+  await info.attach('guides.json', { body: JSON.stringify(results, null, 2), contentType: 'application/json' });
+  const failed = results.filter((r) => r.problems.length);
+  const list = failed.map((r) => `${r.slug}:\n${r.problems.map((p) => '  - ' + p).join('\n')}`).join('\n');
+  expect(failed.length, `${failed.length} of ${results.length} guides failed at ${vp.width} x ${vp.height}:\n${list}`).toBe(0);
+});
