@@ -476,7 +476,7 @@
         "stage": "own_account",
         "time": "10 min",
         "claim": {
-          "text": "Create a Composio auth config with the Development client ID and secret.",
+          "text": "Create a Composio auth config that uses your own credentials.",
           "level": "docs",
           "sources": [
             {
@@ -486,6 +486,18 @@
           ],
           "checked_on": "2026-12-06",
           "verify": "pending"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "own_account",
+        "time": "1-2 min",
+        "claim": {
+          "text": "Paste the Development client ID and secret into the auth config. Secrets stay with you.",
+          "level": "unverified",
+          "sources": [],
+          "checked_on": "2026-12-06",
+          "verify": "no_source"
         }
       },
       {

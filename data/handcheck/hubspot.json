@@ -196,5 +196,14 @@
     "after": "Quote: Then type I accept the risk, and click Connect to authorize the app.",
     "source": "https://developers.hubspot.com/docs/apps/developer-platform/build-apps/manage-apps-in-hubspot",
     "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "hubspot",
+    "claim": "Step actor: secrets are you steps",
+    "outcome": "corrected",
+    "before": "agent: Copy the client ID and secret from the app's Auth tab into a Composio auth config that uses your own credentials. This needs a logged-in browser.",
+    "after": "agent: Create a Composio auth config that uses your own credentials. / you: Copy the client ID and secret from the app's Auth tab into the auth config. Secrets stay with you.",
+    "source": "https://docs.composio.dev/toolkits/hubspot.md",
+    "checked_on": "2026-12-06"
   }
 ]

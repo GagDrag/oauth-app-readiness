@@ -550,7 +550,7 @@
         "stage": "own_account",
         "time": "2 min",
         "claim": {
-          "text": "Create a Composio auth config with your client ID and secret (and the verification token for triggers). Trim the default scopes to what you use.",
+          "text": "Create a Composio auth config that uses your own OAuth app, and trim the default scopes to what you use.",
           "level": "docs",
           "sources": [
             {
@@ -560,6 +560,18 @@
           ],
           "checked_on": "2026-12-06",
           "verify": "pending"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "own_account",
+        "time": "1-2 min",
+        "claim": {
+          "text": "Paste the client ID and secret (and the verification token for triggers) into the auth config. Secrets stay with you.",
+          "level": "unverified",
+          "sources": [],
+          "checked_on": "2026-12-06",
+          "verify": "no_source"
         }
       },
       {

@@ -187,5 +187,14 @@
     "after": "Start on Composio's Standard managed app, which Slack has approved: your own Slack app has its history reads capped in other workspaces until it has 10 active installs and passes Marketplace review.",
     "source": "https://docs.slack.dev/changelog/2025/05/29/rate-limit-changes-for-non-marketplace-apps",
     "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "slack",
+    "claim": "Step actor: secrets are you steps",
+    "outcome": "corrected",
+    "before": "agent: Create a Composio auth config with your client ID and secret (and the verification token for triggers). Trim the default scopes to what you use.",
+    "after": "agent: Create a Composio auth config that uses your own OAuth app, and trim the default scopes to what you use. / you: Paste the client ID and secret (and the verification token for triggers) into the auth config. Secrets stay with you.",
+    "source": "https://docs.composio.dev/toolkits/slack.md",
+    "checked_on": "2026-12-06"
   }
 ]

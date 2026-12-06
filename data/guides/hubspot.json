@@ -548,7 +548,19 @@
         "stage": "own_account",
         "time": "5 min",
         "claim": {
-          "text": "Copy the client ID and secret from the app's Auth tab into a Composio auth config that uses your own credentials. This needs a logged-in browser.",
+          "text": "Create a Composio auth config that uses your own credentials.",
+          "level": "unverified",
+          "sources": [],
+          "checked_on": "2026-12-06",
+          "verify": "no_source"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "own_account",
+        "time": "1-2 min",
+        "claim": {
+          "text": "Copy the client ID and secret from the app's Auth tab into the auth config. Secrets stay with you.",
           "level": "unverified",
           "sources": [],
           "checked_on": "2026-12-06",
