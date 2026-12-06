@@ -47,6 +47,7 @@ export async function handle(request: Request, env: FnEnv, deps: FnDeps): Promis
       method: 'POST',
       headers: { [SECRET_HEADER]: secret, 'x-run-id': runId, 'x-run-slug': n.slug, 'x-run-status': status, 'x-run-cost': String(costUsd), 'content-type': 'application/json' },
       body: guide,
+      redirect: 'manual', // a redirect would forward the secret header to another host; a 3xx counts as a failure
       signal: AbortSignal.timeout(20_000),
     });
     if (!res.ok) throw new Error(`settle answered ${res.status}`);

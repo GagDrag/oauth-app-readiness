@@ -1,5 +1,5 @@
 import { SECRET_HEADER, SETTLE_PATH } from '../shared/internal';
-import { normalise, type Normalised } from '../shared/slug';
+import { normalise, runQuery, type Normalised } from '../shared/slug';
 import { FAIL_GUIDE_SQL, INDEX_SQL, LOST_RUNS_SQL, RELEASE_RUN_SQL, RESERVE_GUIDE_SQL, RESERVE_RUN_SQL, reserveBinds } from './index-sql';
 import { capUsd, decide, RESERVE_USD, type Decision, type DecideInput } from './limits';
 import { measure } from './measure';
@@ -136,18 +136,28 @@ async function start(env: Env, n: App, ipHash: string): Promise<Response> {
  * stays under the 10 ms CPU limit. The function saves the result through POST /api/_internal/settle before it sends done.
  */
 async function proxy(env: Live, runId: string, n: App): Promise<Response> {
-  // The app name, never the raw query: it normalises to the same slug, and nothing else the user typed reaches the model.
+  // Never the raw query: the toolkit slug or the app name normalises to the same slug, and nothing else the user typed reaches the model.
+  const headersDue = new AbortController();
+  const timer = setTimeout(() => headersDue.abort(), 15_000); // cleared once headers arrive, so the stream itself has no limit
   const res = await fetch(env.RUN_FN_URL, {
     method: 'POST',
     headers: { [SECRET_HEADER]: env.RUN_SECRET, 'content-type': 'application/json' },
-    body: JSON.stringify({ run_id: runId, query: n.app }),
-  }).catch(() => null);
+    body: JSON.stringify({ run_id: runId, query: runQuery(n) }),
+    redirect: 'manual', // a redirect would forward the secret header to another host; a 3xx counts as a failure
+    signal: headersDue.signal,
+  })
+    .catch(() => null)
+    .finally(() => clearTimeout(timer));
   if (res?.ok && res.body) return new Response(res.body, { headers: { 'content-type': 'text/event-stream', 'cache-control': 'no-store' } });
 
   console.error(JSON.stringify({ message: 'agent function did not start', slug: n.slug, status: res?.status ?? 'unreachable' }));
-  await res?.body?.cancel().catch(() => {});
-  const at = new Date().toISOString();
-  const db = env.guides_db;
-  await db.batch([db.prepare(RELEASE_RUN_SQL).bind(at, runId), db.prepare(FAIL_GUIDE_SQL).bind(at, n.slug)]);
+  // Only an answer proves the run did not start. After a network error or the timeout it may be running and spending,
+  // so the lost-run rule fails it after 10 minutes and keeps its 0.60.
+  if (res) {
+    await res.body?.cancel().catch(() => {});
+    const at = new Date().toISOString();
+    const db = env.guides_db;
+    await db.batch([db.prepare(RELEASE_RUN_SQL).bind(at, runId), db.prepare(FAIL_GUIDE_SQL).bind(at, n.slug)]);
+  }
   return refuse('unavailable', MESSAGES.unavailable, 503);
 }

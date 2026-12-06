@@ -46,7 +46,7 @@ const guide = (sample.find((e) => e.type === 'guide') as Extract<RunEvent, { typ
 let db: DatabaseSync;
 let env: Record<string, unknown>;
 let calls: { url: string; init?: RequestInit }[];
-let fnAnswer: () => Promise<Response>;
+let fnAnswer: (init?: RequestInit) => Promise<Response>;
 
 beforeEach(() => {
   db = new DatabaseSync(':memory:');
@@ -66,7 +66,7 @@ beforeEach(() => {
     const url = String(input);
     calls.push({ url, init });
     if (url.includes('siteverify')) return Response.json({ success: true, action: 'generate' });
-    if (url === FN_URL) return fnAnswer();
+    if (url === FN_URL) return fnAnswer(init);
     throw new Error(`unexpected fetch ${url}`);
   });
 });
@@ -85,9 +85,10 @@ describe('POST /api/generate proxies the run to the agent function', () => {
     expect(await res.text()).toBe(FN_BODY);
     const fn = calls.find((c) => c.url === FN_URL)!;
     expect(fn.init?.method).toBe('POST');
+    expect(fn.init?.redirect).toBe('manual'); // a redirect must not carry the secret to another host
     expect(new Headers(fn.init?.headers).get(SECRET_HEADER)).toBe(SECRET);
     const [run] = runs();
-    expect(JSON.parse(String(fn.init?.body))).toEqual({ run_id: run.id, query: 'Slack' });
+    expect(JSON.parse(String(fn.init?.body))).toEqual({ run_id: run.id, query: 'slack' }); // the toolkit slug normalises back to itself
     expect(run).toMatchObject({ slug: 'slack', status: 'running', cost_usd: 0.6 });
   });
 
@@ -103,8 +104,8 @@ describe('POST /api/generate proxies the run to the agent function', () => {
     }
   });
 
-  it('releases the reserve and says so plainly when the function fails before the stream starts', async () => {
-    for (const answer of [async () => new Response('nope', { status: 500 }), async () => Promise.reject(new Error('offline'))]) {
+  it('releases the reserve and says so plainly when the function answers with an error or a redirect', async () => {
+    for (const answer of [async () => new Response('nope', { status: 500 }), async () => new Response(null, { status: 302, headers: { location: 'https://elsewhere.example/' } })]) {
       fnAnswer = answer;
       const res = await generate('Notion');
       expect(res.status).toBe(503);
@@ -112,6 +113,39 @@ describe('POST /api/generate proxies the run to the agent function', () => {
       expect(runs().filter((r) => r.status === 'running')).toEqual([]);
       expect(runs().at(-1)).toMatchObject({ slug: 'notion', status: 'failed', cost_usd: 0 });
       expect(guideRow('notion')?.status).toBe('failed');
+    }
+  });
+
+  it('leaves the run to the lost-run rule when the function cannot be reached, since it may have started', async () => {
+    fnAnswer = async () => Promise.reject(new Error('offline'));
+    const res = await generate('Notion');
+    expect(res.status).toBe(503);
+    expect(await res.json()).toMatchObject({ error: 'unavailable' });
+    expect(runs()).toEqual([expect.objectContaining({ slug: 'notion', status: 'running', cost_usd: 0.6 })]);
+  });
+
+  it('gives up after 15 s without response headers', async () => {
+    vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
+    try {
+      let called!: () => void;
+      const reached = new Promise<void>((r) => (called = r));
+      let aborted = false;
+      // Never answers on its own; rejects when the Worker aborts, as fetch does.
+      fnAnswer = (init) =>
+        new Promise<Response>((_, reject) => {
+          init?.signal?.addEventListener('abort', () => ((aborted = true), reject(new Error('aborted'))));
+          called();
+        });
+      const pending = generate('Notion');
+      await reached;
+      await vi.advanceTimersByTimeAsync(14_999);
+      expect(aborted).toBe(false);
+      await vi.advanceTimersByTimeAsync(1);
+      expect(aborted).toBe(true);
+      expect((await pending).status).toBe(503);
+      expect(runs()[0]).toMatchObject({ status: 'running', cost_usd: 0.6 });
+    } finally {
+      vi.useRealTimers();
     }
   });
 });

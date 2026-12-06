@@ -33,3 +33,6 @@ export function normalise(query: string): Normalised {
   if (!slug) return { error: 'Type an app name or a URL.' };
   return { slug, app: name, toolkit: '' };
 }
+
+/** What the Worker sends the agent function: the toolkit slug when there is one, since some display names (Aha!, WordPress.com) do not normalise back to their slug. */
+export const runQuery = (n: { app: string; toolkit: string }) => n.toolkit || n.app;

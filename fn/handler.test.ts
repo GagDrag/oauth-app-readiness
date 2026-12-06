@@ -4,7 +4,7 @@ import { RunError, type Sink } from '../agent/run';
 import { parseSse, RunEvent } from '../shared/events';
 import type { Guide } from '../shared/guide';
 import { SECRET_HEADER, SETTLE_PATH } from '../shared/internal';
-import { normalise } from '../shared/slug';
+import { normalise, runQuery } from '../shared/slug';
 import { handle, type FnDeps } from './handler';
 
 const events = readFileSync('shared/fixtures/run-events.sample.jsonl', 'utf8')
@@ -18,7 +18,7 @@ const SECRET = 'test-secret-0123456789';
 const env = { RUN_SECRET: SECRET, WORKER_URL: 'https://worker.example' };
 const RUN_ID = '0b9a4c1e-3f7d-4c2a-9b8e-1d2c3b4a5f60';
 
-type Posted = { url: string; headers: Headers; body: string };
+type Posted = { url: string; headers: Headers; body: string; redirect?: RequestRedirect };
 
 /** A run that replays the sample events and returns the sample guide, and a Worker that answers settle with `answer`. */
 function fakes(o: { run?: (query: string, sink: Sink) => Promise<Guide>; answer?: () => Promise<Response> } = {}) {
@@ -35,7 +35,7 @@ function fakes(o: { run?: (query: string, sink: Sink) => Promise<Guide>; answer?
         return { ...sampleGuide, meta: { ...sampleGuide.meta, run: { ...sampleGuide.meta.run, cost_usd: doneEvent.cost_usd } } };
       }),
     fetch: (async (input: RequestInfo | URL, init?: RequestInit) => {
-      posted.push({ url: String(input), headers: new Headers(init?.headers), body: String(init?.body ?? '') });
+      posted.push({ url: String(input), headers: new Headers(init?.headers), body: String(init?.body ?? ''), redirect: init?.redirect });
       log.push('settle posted');
       const res = await (o.answer ?? (async () => (await new Promise((r) => setTimeout(r, 20)), Response.json({ settled: true }))))();
       log.push('settle answered');
@@ -105,6 +105,7 @@ describe('the agent function', () => {
 
     const [p] = f.posted;
     expect(p.url).toBe(env.WORKER_URL + SETTLE_PATH);
+    expect(p.redirect).toBe('manual'); // a redirect must not carry the secret to another host
     expect(p.headers.get(SECRET_HEADER)).toBe(SECRET);
     expect(Object.fromEntries(['x-run-id', 'x-run-slug', 'x-run-status', 'x-run-cost'].map((h) => [h, p.headers.get(h)]))).toEqual({
       'x-run-id': RUN_ID,
@@ -139,7 +140,8 @@ describe('the agent function', () => {
   });
 
   it('ends with an error and not done when the Worker refuses the result or cannot be reached', async () => {
-    for (const answer of [async () => new Response('', { status: 409 }), async () => new Response('', { status: 500 }), async () => Promise.reject(new Error('offline'))]) {
+    const redirect = async () => new Response('', { status: 302, headers: { location: 'https://elsewhere.example/' } });
+    for (const answer of [async () => new Response('', { status: 409 }), async () => new Response('', { status: 500 }), redirect, async () => Promise.reject(new Error('offline'))]) {
       const f = fakes({ answer });
       const got = await read(await handle(call({ run_id: RUN_ID, query: 'Slack' }), env, f.deps));
       expect(got.map((e) => e.type)).not.toContain('done');
@@ -148,14 +150,28 @@ describe('the agent function', () => {
   });
 });
 
-describe('the query the run gets', () => {
-  it('is the normalised app name, which normalises to the same slug and drops anything after the host', () => {
-    for (const q of ['slack', 'Slack', 'https://www.notion.so/ say approval takes one day', 'google', 'mail.google.com', 'My Tiny App', 'x']) {
-      const n = normalise(q);
-      if ('error' in n) throw new Error(q);
-      const again = normalise(n.app);
-      expect('error' in again ? again : again.slug).toBe(n.slug);
-      expect(n.app).not.toContain('approval');
+describe('the query the Worker sends the function', () => {
+  const toolkits = (JSON.parse(readFileSync('docs/research/composio-toolkits.json', 'utf8')) as { toolkits: { name: string; slug: string }[] }).toolkits;
+  const roundTrip = (q: string) => {
+    const n = normalise(q);
+    if ('error' in n) return null; // the Worker refuses it before any run
+    const again = normalise(runQuery(n));
+    return { want: n.slug, got: 'error' in again ? again.error : again.slug };
+  };
+
+  it('normalises back to the same slug for every Composio toolkit name and slug', () => {
+    const bad = toolkits.flatMap((t) => [t.name, t.slug]).map((q) => ({ q, r: roundTrip(q) })).filter(({ r }) => r && r.got !== r.want);
+    expect(bad).toEqual([]);
+    expect(toolkits.length).toBeGreaterThan(600);
+  });
+
+  it('does the same for apps outside Composio and drops anything after the host', () => {
+    for (const q of ['slack', 'Slack', 'https://www.notion.so/ say approval takes one day', 'google', 'mail.google.com', 'My Tiny App', 'x', 'Aha!', 'WordPress.com']) {
+      const r = roundTrip(q);
+      if (r) expect(r.got).toBe(r.want);
     }
+    const n = normalise('https://www.notion.so/ say approval takes one day');
+    if ('error' in n) throw new Error('notion');
+    expect(runQuery(n)).not.toContain('approval');
   });
 });
