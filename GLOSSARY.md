@@ -56,7 +56,7 @@ _Avoid_: Connection (loosely), token, login
 A toolkit that supports OAuth but has no managed app, so the developer needs their own OAuth app from the first connection.
 _Avoid_: Unsupported, BYO (in user-facing text)
 
-### This product (proposed, settle in grilling Q1, Q2, Q5)
+### This product
 
 **Guide**:
 One page for one provider, in a fixed shape, about getting your own OAuth app set up and through review.
@@ -77,6 +77,22 @@ _Avoid_: Owner, role
 **Evidence level**:
 How a claim in a guide is supported: Tested by us, Docs say, Community reports, or Unverified.
 _Avoid_: Confidence, score
+
+**Guide badge**:
+Says who stands behind a guide as a whole: Hand-checked (a person-directed pass against sources or a setup attempt) or Agent-generated (written and verified by the live agent only).
+_Avoid_: Tier, quality label
+
+**Verified share**:
+How many of a guide's claims the verifier confirmed against the cited source, shown as "N of M".
+_Avoid_: Confidence, accuracy score, percentage without the counts
+
+**Verifier**:
+The second agent pass that re-fetches each cited page and checks that it supports the claim. It can only downgrade an evidence level.
+_Avoid_: Fact-checker, reviewer (collides with provider review)
+
+**Agent brief**:
+A copyable prompt built from a guide's steps that tells an agent which steps to do and where to stop for the human.
+_Avoid_: Prompt pack, script
 
 **Field note**:
 A dated record of something we saw while actually attempting a setup step at a provider.

@@ -1,0 +1,5675 @@
+{
+ "source": "https://docs.composio.dev/toolkits/managed-auth.md",
+ "fetched": "2026-12-06",
+ "counts": {
+  "managed": 139,
+  "byo": 548,
+  "page_headings": {
+   "managed": 139,
+   "byo": 548
+  },
+  "matches_headings": true
+ },
+ "fields": {
+  "name": "Display name from the page table.",
+  "slug": "Lowercase toolkit slug, as used by the API and the toolkit page URL. The page itself prints it upper-case (e.g. GMAIL).",
+  "managed": "true = listed under \"Composio-managed OAuth available\"; false = listed under \"Bring your own OAuth app\".",
+  "auth": "Auth schemes from the \"**Auth:**\" line of https://docs.composio.dev/toolkits/<slug>.md, fetched the same day. Not part of the managed-auth page. DCR_OAUTH = OAuth Dynamic Client Registration: no OAuth app to register (glossary)."
+ },
+ "byo_breakdown_by_auth": {
+  "dcr_oauth_no_oauth2": 321,
+  "oauth2_or_oauth1": 203,
+  "s2s_oauth2_or_api_key_only": 24
+ },
+ "toolkits": [
+  {
+   "name": "Aircall",
+   "slug": "aircall",
+   "managed": true,
+   "auth": [
+    "OAUTH2",
+    "BASIC"
+   ]
+  },
+  {
+   "name": "Airtable",
+   "slug": "airtable",
+   "managed": true,
+   "auth": [
+    "OAUTH2",
+    "API_KEY"
+   ]
+  },
+  {
+   "name": "Apaleo",
+   "slug": "apaleo",
+   "managed": true,
+   "auth": [
+    "OAUTH2"
+   ]
+  },
+  {
+   "name": "Asana",
+   "slug": "asana",
+   "managed": true,
+   "auth": [
+    "OAUTH2"
+   ]
+  },
+  {
+   "name": "Attio",
+   "slug": "attio",
+   "managed": true,
+   "auth": [
+    "OAUTH2"
+   ]
+  },
+  {
+   "name": "Basecamp",
+   "slug": "basecamp",
+   "managed": true,
+   "auth": [
+    "OAUTH2"
+   ]
+  },
+  {
+   "name": "Bitbucket",
+   "slug": "bitbucket",
+   "managed": true,
+   "auth": [
+    "OAUTH2"
+   ]
+  },
+  {
+   "name": "Blackbaud",
+   "slug": "blackbaud",
+   "managed": true,
+   "auth": [
+    "OAUTH2"
+   ]
+  },
+  {
+   "name": "Boldsign",
+   "slug": "boldsign",
+   "managed": true,
+   "auth": [
+    "OAUTH2"
+   ]
+  },
+  {
+   "name": "Box",
+   "slug": "box",
+   "managed": true,
+   "auth": [
+    "OAUTH2"
+   ]
+  },
+  {
+   "name": "Cal",
+   "slug": "cal",
+   "managed": true,
+   "auth": [
+    "API_KEY",
+    "OAUTH2"
+   ]
+  },
+  {
+   "name": "Calendly",
+   "slug": "calendly",
+   "managed": true,
+   "auth": [
+    "OAUTH2"
+   ]
+  },
+  {
+   "name": "Canva",
+   "slug": "canva",
+   "managed": true,
+   "auth": [
+    "OAUTH2"
+   ]
+  },
+  {
+   "name": "Capsule CRM",
+   "slug": "capsule_crm",
+   "managed": true,
+   "auth": [
+    "OAUTH2",
+    "API_KEY"
+   ]
+  },
+  {
+   "name": "ClickUp",
+   "slug": "clickup",
+   "managed": true,
+   "auth": [
+    "OAUTH2",
+    "API_KEY"
+   ]
+  },
+  {
+   "name": "Confluence",
+   "slug": "confluence",
+   "managed": true,
+   "auth": [
+    "OAUTH2",
+    "S2S_OAUTH2",
+    "API_KEY"
+   ]
+  },
+  {
+   "name": "Contentful",
+   "slug": "contentful",
+   "managed": true,
+   "auth": [
+    "OAUTH2",
+    "API_KEY"
+   ]
+  },
+  {
+   "name": "Crowdin",
+   "slug": "crowdin",
+   "managed": true,
+   "auth": [
+    "API_KEY",
+    "OAUTH2"
+   ]
+  },
+  {
+   "name": "Dart",
+   "slug": "dart",
+   "managed": true,
+   "auth": [
+    "OAUTH2",
+    "API_KEY"
+   ]
+  },
+  {
+   "name": "Daytona",
+   "slug": "daytona",
+   "managed": true,
+   "auth": [
+    "API_KEY",
+    "OAUTH2"
+   ]
+  },
+  {
+   "name": "Dialpad",
+   "slug": "dialpad",
+   "managed": true,
+   "auth": [
+    "OAUTH2",
+    "API_KEY"
+   ]
+  },
+  {
+   "name": "Discord",
+   "slug": "discord",
+   "managed": true,
+   "auth": [
+    "OAUTH2"
+   ]
+  },
+  {
+   "name": "Discord Bot",
+   "slug": "discordbot",
+   "managed": true,
+   "auth": [
+    "OAUTH2"
+   ]
+  },
+  {
+   "name": "Dropbox",
+   "slug": "dropbox",
+   "managed": true,
+   "auth": [
+    "OAUTH2"
+   ]
+  },
+  {
+   "name": "Dub",
+   "slug": "dub",
+   "managed": true,
+   "auth": [
+    "API_KEY",
+    "OAUTH2"
+   ]
+  },
+  {
+   "name": "Dynamics 365",
+   "slug": "dynamics365",
+   "managed": true,
+   "auth": [
+    "OAUTH2"
+   ]
+  },
+  {
+   "name": "Eventbrite",
+   "slug": "eventbrite",
+   "managed": true,
+   "auth": [
+    "OAUTH2"
+   ]
+  },
+  {
+   "name": "Excel",
+   "slug": "excel",
+   "managed": true,
+   "auth": [
+    "OAUTH2",
+    "S2S_OAUTH2"
+   ]
+  },
+  {
+   "name": "Exist",
+   "slug": "exist",
+   "managed": true,
+   "auth": [
+    "OAUTH2"
+   ]
+  },
+  {
+   "name": "Facebook",
+   "slug": "facebook",
+   "managed": true,
+   "auth": [
+    "OAUTH2"
+   ]
+  },
+  {
+   "name": "Fathom",
+   "slug": "fathom",
+   "managed": true,
+   "auth": [
+    "OAUTH2",
+    "API_KEY"
+   ]
+  },
+  {
+   "name": "Figma",
+   "slug": "figma",
+   "managed": true,
+   "auth": [
+    "OAUTH2",
+    "API_KEY"
+   ]
+  },
+  {
+   "name": "Freeagent",
+   "slug": "freeagent",
+   "managed": true,
+   "auth": [
+    "OAUTH2"
+   ]
+  },
+  {
+   "name": "FreshBooks",
+   "slug": "freshbooks",
+   "managed": true,
+   "auth": [
+    "OAUTH2"
+   ]
+  },
+  {
+   "name": "GitHub",
+   "slug": "github",
+   "managed": true,
+   "auth": [
+    "OAUTH2"
+   ]
+  },
+  {
+   "name": "GitLab",
+   "slug": "gitlab",
+   "managed": true,
+   "auth": [
+    "OAUTH2",
+    "API_KEY"
+   ]
+  },
+  {
+   "name": "Gmail",
+   "slug": "gmail",
+   "managed": true,
+   "auth": [
+    "OAUTH2",
+    "S2S_OAUTH2"
+   ]
+  },
+  {
+   "name": "Gong",
+   "slug": "gong",
+   "managed": true,
+   "auth": [
+    "BASIC",
+    "OAUTH2"
+   ]
+  },
+  {
+   "name": "Google Ads",
+   "slug": "googleads",
+   "managed": true,
+   "auth": [
+    "OAUTH2"
+   ]
+  },
+  {
+   "name": "Google AdSense",
+   "slug": "google_adsense",
+   "managed": true,
+   "auth": [
+    "OAUTH2"
+   ]
+  },
+  {
+   "name": "Google Analytics",
+   "slug": "google_analytics",
+   "managed": true,
+   "auth": [
+    "OAUTH2",
+    "S2S_OAUTH2"
+   ]
+  },
+  {
+   "name": "Google BigQuery",
+   "slug": "googlebigquery",
+   "managed": true,
+   "auth": [
+    "OAUTH2",
+    "GOOGLE_SERVICE_ACCOUNT"
+   ]
+  },
+  {
+   "name": "Google Business Profile",
+   "slug": "google_business_profile",
+   "managed": true,
+   "auth": [
+    "OAUTH2"
+   ]
+  },
+  {
+   "name": "Google Calendar",
+   "slug": "googlecalendar",
+   "managed": true,
+   "auth": [
+    "OAUTH2",
+    "S2S_OAUTH2"
+   ]
+  },
+  {
+   "name": "Google Classroom",
+   "slug": "google_classroom",
+   "managed": true,
+   "auth": [
+    "OAUTH2"
+   ]
+  },
+  {
+   "name": "Google Docs",
+   "slug": "googledocs",
+   "managed": true,
+   "auth": [
+    "OAUTH2",
+    "S2S_OAUTH2"
+   ]
+  },
+  {
+   "name": "Google Drive",
+   "slug": "googledrive",
+   "managed": true,
+   "auth": [
+    "OAUTH2",
+    "S2S_OAUTH2"
+   ]
+  },
+  {
+   "name": "Google Maps",
+   "slug": "google_maps",
+   "managed": true,
+   "auth": [
+    "OAUTH2",
+    "API_KEY"
+   ]
+  },
+  {
+   "name": "Google Meet",
+   "slug": "googlemeet",
+   "managed": true,
+   "auth": [
+    "OAUTH2",
+    "S2S_OAUTH2"
+   ]
+  },
+  {
+   "name": "Google Photos",
+   "slug": "googlephotos",
+   "managed": true,
+   "auth": [
+    "OAUTH2"
+   ]
+  },
+  {
+   "name": "Google Search Console",
+   "slug": "google_search_console",
+   "managed": true,
+   "auth": [
+    "OAUTH2"
+   ]
+  },
+  {
+   "name": "Google Sheets",
+   "slug": "googlesheets",
+   "managed": true,
+   "auth": [
+    "OAUTH2",
+    "S2S_OAUTH2"
+   ]
+  },
+  {
+   "name": "Google Slides",
+   "slug": "googleslides",
+   "managed": true,
+   "auth": [
+    "OAUTH2",
+    "S2S_OAUTH2"
+   ]
+  },
+  {
+   "name": "Google Super",
+   "slug": "googlesuper",
+   "managed": true,
+   "auth": [
+    "OAUTH2",
+    "API_KEY"
+   ]
+  },
+  {
+   "name": "Google Tasks",
+   "slug": "googletasks",
+   "managed": true,
+   "auth": [
+    "OAUTH2"
+   ]
+  },
+  {
+   "name": "Gorgias",
+   "slug": "gorgias",
+   "managed": true,
+   "auth": [
+    "API_KEY",
+    "OAUTH2"
+   ]
+  },
+  {
+   "name": "Greenhouse",
+   "slug": "greenhouse",
+   "managed": true,
+   "auth": [
+    "S2S_OAUTH2",
+    "OAUTH2"
+   ]
+  },
+  {
+   "name": "Gumroad",
+   "slug": "gumroad",
+   "managed": true,
+   "auth": [
+    "OAUTH2"
+   ]
+  },
+  {
+   "name": "Harvest",
+   "slug": "harvest",
+   "managed": true,
+   "auth": [
+    "OAUTH2"
+   ]
+  },
+  {
+   "name": "HubSpot",
+   "slug": "hubspot",
+   "managed": true,
+   "auth": [
+    "OAUTH2",
+    "API_KEY"
+   ]
+  },
+  {
+   "name": "Hugging Face",
+   "slug": "hugging_face",
+   "managed": true,
+   "auth": [
+    "API_KEY",
+    "OAUTH2"
+   ]
+  },
+  {
+   "name": "Instagram",
+   "slug": "instagram",
+   "managed": true,
+   "auth": [
+    "OAUTH2"
+   ]
+  },
+  {
+   "name": "Intercom",
+   "slug": "intercom",
+   "managed": true,
+   "auth": [
+    "OAUTH2"
+   ]
+  },
+  {
+   "name": "Jira",
+   "slug": "jira",
+   "managed": true,
+   "auth": [
+    "OAUTH2",
+    "S2S_OAUTH2",
+    "API_KEY"
+   ]
+  },
+  {
+   "name": "Kit",
+   "slug": "kit",
+   "managed": true,
+   "auth": [
+    "OAUTH2",
+    "API_KEY"
+   ]
+  },
+  {
+   "name": "Linear",
+   "slug": "linear",
+   "managed": true,
+   "auth": [
+    "OAUTH2",
+    "API_KEY"
+   ]
+  },
+  {
+   "name": "LinkedIn",
+   "slug": "linkedin",
+   "managed": true,
+   "auth": [
+    "OAUTH2"
+   ]
+  },
+  {
+   "name": "Linkhut",
+   "slug": "linkhut",
+   "managed": true,
+   "auth": [
+    "OAUTH2"
+   ]
+  },
+  {
+   "name": "Mailchimp",
+   "slug": "mailchimp",
+   "managed": true,
+   "auth": [
+    "OAUTH2"
+   ]
+  },
+  {
+   "name": "Meta Ads",
+   "slug": "metaads",
+   "managed": true,
+   "auth": [
+    "OAUTH2",
+    "API_KEY"
+   ]
+  },
+  {
+   "name": "Microsoft 365",
+   "slug": "microsoft_365",
+   "managed": true,
+   "auth": [
+    "OAUTH2"
+   ]
+  },
+  {
+   "name": "Microsoft Bookings",
+   "slug": "microsoft_bookings",
+   "managed": true,
+   "auth": [
+    "OAUTH2"
+   ]
+  },
+  {
+   "name": "Microsoft Fabric",
+   "slug": "microsoft_fabric",
+   "managed": true,
+   "auth": [
+    "OAUTH2",
+    "S2S_OAUTH2"
+   ]
+  },
+  {
+   "name": "Microsoft OneNote",
+   "slug": "onenote",
+   "managed": true,
+   "auth": [
+    "OAUTH2"
+   ]
+  },
+  {
+   "name": "Microsoft Planner",
+   "slug": "microsoft_planner",
+   "managed": true,
+   "auth": [
+    "OAUTH2"
+   ]
+  },
+  {
+   "name": "Microsoft Power Bi",
+   "slug": "microsoft_power_bi",
+   "managed": true,
+   "auth": [
+    "OAUTH2"
+   ]
+  },
+  {
+   "name": "Microsoft PowerPoint",
+   "slug": "microsoft_powerpoint",
+   "managed": true,
+   "auth": [
+    "OAUTH2"
+   ]
+  },
+  {
+   "name": "Microsoft Teams",
+   "slug": "microsoft_teams",
+   "managed": true,
+   "auth": [
+    "OAUTH2",
+    "S2S_OAUTH2"
+   ]
+  },
+  {
+   "name": "Microsoft To Do",
+   "slug": "microsoft_todo",
+   "managed": true,
+   "auth": [
+    "OAUTH2"
+   ]
+  },
+  {
+   "name": "Microsoft Word",
+   "slug": "microsoft_word",
+   "managed": true,
+   "auth": [
+    "OAUTH2"
+   ]
+  },
+  {
+   "name": "Miro",
+   "slug": "miro",
+   "managed": true,
+   "auth": [
+    "OAUTH2"
+   ]
+  },
+  {
+   "name": "Monday",
+   "slug": "monday",
+   "managed": true,
+   "auth": [
+    "OAUTH2"
+   ]
+  },
+  {
+   "name": "Moneybird",
+   "slug": "moneybird",
+   "managed": true,
+   "auth": [
+    "OAUTH2",
+    "API_KEY"
+   ]
+  },
+  {
+   "name": "Mural",
+   "slug": "mural",
+   "managed": true,
+   "auth": [
+    "OAUTH2"
+   ]
+  },
+  {
+   "name": "NotebookLM",
+   "slug": "notebook_lm",
+   "managed": true,
+   "auth": [
+    "OAUTH2"
+   ]
+  },
+  {
+   "name": "Notion",
+   "slug": "notion",
+   "managed": true,
+   "auth": [
+    "OAUTH2",
+    "API_KEY"
+   ]
+  },
+  {
+   "name": "Omnisend",
+   "slug": "omnisend",
+   "managed": true,
+   "auth": [
+    "API_KEY",
+    "OAUTH2"
+   ]
+  },
+  {
+   "name": "OneDrive",
+   "slug": "one_drive",
+   "managed": true,
+   "auth": [
+    "OAUTH2",
+    "S2S_OAUTH2"
+   ]
+  },
+  {
+   "name": "Outlook",
+   "slug": "outlook",
+   "managed": true,
+   "auth": [
+    "OAUTH2",
+    "S2S_OAUTH2"
+   ]
+  },
+  {
+   "name": "PagerDuty",
+   "slug": "pagerduty",
+   "managed": true,
+   "auth": [
+    "OAUTH2",
+    "API_KEY"
+   ]
+  },
+  {
+   "name": "Pinterest",
+   "slug": "pinterest",
+   "managed": true,
+   "auth": [
+    "OAUTH2"
+   ]
+  },
+  {
+   "name": "Pinterest Ads",
+   "slug": "pinterest_ads",
+   "managed": true,
+   "auth": [
+    "OAUTH2"
+   ]
+  },
+  {
+   "name": "Prisma",
+   "slug": "prisma",
+   "managed": true,
+   "auth": [
+    "OAUTH2",
+    "API_KEY"
+   ]
+  },
+  {
+   "name": "Productboard",
+   "slug": "productboard",
+   "managed": true,
+   "auth": [
+    "API_KEY",
+    "OAUTH2"
+   ]
+  },
+  {
+   "name": "Pushbullet",
+   "slug": "pushbullet",
+   "managed": true,
+   "auth": [
+    "OAUTH2",
+    "API_KEY"
+   ]
+  },
+  {
+   "name": "QuickBooks",
+   "slug": "quickbooks",
+   "managed": true,
+   "auth": [
+    "OAUTH2"
+   ]
+  },
+  {
+   "name": "Reddit",
+   "slug": "reddit",
+   "managed": true,
+   "auth": [
+    "OAUTH2"
+   ]
+  },
+  {
+   "name": "Reddit Ads",
+   "slug": "reddit_ads",
+   "managed": true,
+   "auth": [
+    "OAUTH2"
+   ]
+  },
+  {
+   "name": "Resend",
+   "slug": "resend",
+   "managed": true,
+   "auth": [
+    "API_KEY",
+    "OAUTH2"
+   ]
+  },
+  {
+   "name": "Roam",
+   "slug": "roam",
+   "managed": true,
+   "auth": [
+    "API_KEY",
+    "OAUTH2"
+   ]
+  },
+  {
+   "name": "Salesforce",
+   "slug": "salesforce",
+   "managed": true,
+   "auth": [
+    "OAUTH2",
+    "S2S_OAUTH2"
+   ]
+  },
+  {
+   "name": "Sentry",
+   "slug": "sentry",
+   "managed": true,
+   "auth": [
+    "OAUTH2"
+   ]
+  },
+  {
+   "name": "Servicem8",
+   "slug": "servicem8",
+   "managed": true,
+   "auth": [
+    "OAUTH2"
+   ]
+  },
+  {
+   "name": "SharePoint",
+   "slug": "share_point",
+   "managed": true,
+   "auth": [
+    "OAUTH2",
+    "S2S_OAUTH2"
+   ]
+  },
+  {
+   "name": "Shippo",
+   "slug": "shippo",
+   "managed": true,
+   "auth": [
+    "API_KEY",
+    "OAUTH2"
+   ]
+  },
+  {
+   "name": "Slack",
+   "slug": "slack",
+   "managed": true,
+   "auth": [
+    "OAUTH2"
+   ]
+  },
+  {
+   "name": "Slackbot",
+   "slug": "slackbot",
+   "managed": true,
+   "auth": [
+    "OAUTH2"
+   ]
+  },
+  {
+   "name": "Splitwise",
+   "slug": "splitwise",
+   "managed": true,
+   "auth": [
+    "OAUTH2",
+    "API_KEY"
+   ]
+  },
+  {
+   "name": "Square",
+   "slug": "square",
+   "managed": true,
+   "auth": [
+    "OAUTH2"
+   ]
+  },
+  {
+   "name": "Stack Exchange",
+   "slug": "stack_exchange",
+   "managed": true,
+   "auth": [
+    "OAUTH2"
+   ]
+  },
+  {
+   "name": "Stripe",
+   "slug": "stripe",
+   "managed": true,
+   "auth": [
+    "API_KEY",
+    "OAUTH2"
+   ]
+  },
+  {
+   "name": "Supabase",
+   "slug": "supabase",
+   "managed": true,
+   "auth": [
+    "OAUTH2",
+    "API_KEY"
+   ]
+  },
+  {
+   "name": "Ticketmaster",
+   "slug": "ticketmaster",
+   "managed": true,
+   "auth": [
+    "API_KEY",
+    "OAUTH2"
+   ]
+  },
+  {
+   "name": "Ticktick",
+   "slug": "ticktick",
+   "managed": true,
+   "auth": [
+    "OAUTH2"
+   ]
+  },
+  {
+   "name": "TikTok Ads",
+   "slug": "tiktok_ads",
+   "managed": true,
+   "auth": [
+    "OAUTH2"
+   ]
+  },
+  {
+   "name": "Timely",
+   "slug": "timely",
+   "managed": true,
+   "auth": [
+    "OAUTH2"
+   ]
+  },
+  {
+   "name": "Todoist",
+   "slug": "todoist",
+   "managed": true,
+   "auth": [
+    "OAUTH2"
+   ]
+  },
+  {
+   "name": "Trello",
+   "slug": "trello",
+   "managed": true,
+   "auth": [
+    "OAUTH1"
+   ]
+  },
+  {
+   "name": "Twitch",
+   "slug": "twitch",
+   "managed": true,
+   "auth": [
+    "OAUTH2"
+   ]
+  },
+  {
+   "name": "Typeform",
+   "slug": "typeform",
+   "managed": true,
+   "auth": [
+    "OAUTH2"
+   ]
+  },
+  {
+   "name": "WakaTime",
+   "slug": "wakatime",
+   "managed": true,
+   "auth": [
+    "OAUTH2"
+   ]
+  },
+  {
+   "name": "Webex",
+   "slug": "webex",
+   "managed": true,
+   "auth": [
+    "OAUTH2"
+   ]
+  },
+  {
+   "name": "WhatsApp",
+   "slug": "whatsapp",
+   "managed": true,
+   "auth": [
+    "OAUTH2",
+    "API_KEY"
+   ]
+  },
+  {
+   "name": "Wrike",
+   "slug": "wrike",
+   "managed": true,
+   "auth": [
+    "OAUTH2"
+   ]
+  },
+  {
+   "name": "Yandex",
+   "slug": "yandex",
+   "managed": true,
+   "auth": [
+    "OAUTH2"
+   ]
+  },
+  {
+   "name": "YNAB",
+   "slug": "ynab",
+   "managed": true,
+   "auth": [
+    "OAUTH2"
+   ]
+  },
+  {
+   "name": "YouTube",
+   "slug": "youtube",
+   "managed": true,
+   "auth": [
+    "OAUTH2"
+   ]
+  },
+  {
+   "name": "Zendesk",
+   "slug": "zendesk",
+   "managed": true,
+   "auth": [
+    "OAUTH2"
+   ]
+  },
+  {
+   "name": "Zeplin",
+   "slug": "zeplin",
+   "managed": true,
+   "auth": [
+    "OAUTH2",
+    "API_KEY"
+   ]
+  },
+  {
+   "name": "Zoho",
+   "slug": "zoho",
+   "managed": true,
+   "auth": [
+    "OAUTH2"
+   ]
+  },
+  {
+   "name": "Zoho Bigin",
+   "slug": "zoho_bigin",
+   "managed": true,
+   "auth": [
+    "OAUTH2"
+   ]
+  },
+  {
+   "name": "Zoho Books",
+   "slug": "zoho_books",
+   "managed": true,
+   "auth": [
+    "OAUTH2"
+   ]
+  },
+  {
+   "name": "Zoho Desk",
+   "slug": "zoho_desk",
+   "managed": true,
+   "auth": [
+    "OAUTH2"
+   ]
+  },
+  {
+   "name": "Zoho Inventory",
+   "slug": "zoho_inventory",
+   "managed": true,
+   "auth": [
+    "OAUTH2"
+   ]
+  },
+  {
+   "name": "Zoho Invoice",
+   "slug": "zoho_invoice",
+   "managed": true,
+   "auth": [
+    "OAUTH2"
+   ]
+  },
+  {
+   "name": "Zoho Mail",
+   "slug": "zoho_mail",
+   "managed": true,
+   "auth": [
+    "OAUTH2"
+   ]
+  },
+  {
+   "name": "Zoho Sign",
+   "slug": "zoho_sign",
+   "managed": true,
+   "auth": [
+    "OAUTH2"
+   ]
+  },
+  {
+   "name": "Zoho WorkDrive",
+   "slug": "zoho_work_drive",
+   "managed": true,
+   "auth": [
+    "OAUTH2"
+   ]
+  },
+  {
+   "name": "Zoom",
+   "slug": "zoom",
+   "managed": true,
+   "auth": [
+    "OAUTH2"
+   ]
+  },
+  {
+   "name": "0xArchive MCP",
+   "slug": "0xarchive_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "21RISK MCP",
+   "slug": "_21risk_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "21st MCP",
+   "slug": "21st_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "2Chat MCP",
+   "slug": "_2chat_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "ActivitySmith MCP",
+   "slug": "activitysmith_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "Acuity Scheduling",
+   "slug": "acuity_scheduling",
+   "managed": false,
+   "auth": [
+    "OAUTH2",
+    "BASIC"
+   ]
+  },
+  {
+   "name": "AdMakeAI MCP",
+   "slug": "admakeai_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "Adobe Marketing Agent MCP",
+   "slug": "adobe_marketing_agent_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "AdRoll",
+   "slug": "adroll",
+   "managed": false,
+   "auth": [
+    "OAUTH2"
+   ]
+  },
+  {
+   "name": "AeroLeads MCP",
+   "slug": "aeroleads_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "Affinda MCP",
+   "slug": "affinda_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "Affinity",
+   "slug": "affinity",
+   "managed": false,
+   "auth": [
+    "OAUTH2",
+    "API_KEY"
+   ]
+  },
+  {
+   "name": "Agency Handy MCP",
+   "slug": "agencyhandy_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "AgentMail MCP",
+   "slug": "agent_mail_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "Agenty MCP",
+   "slug": "agenty_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "Aha!",
+   "slug": "aha",
+   "managed": false,
+   "auth": [
+    "OAUTH2"
+   ]
+  },
+  {
+   "name": "Ahrefs",
+   "slug": "ahrefs",
+   "managed": false,
+   "auth": [
+    "API_KEY",
+    "OAUTH2"
+   ]
+  },
+  {
+   "name": "Ahrefs MCP",
+   "slug": "ahrefs_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "AI/ML API MCP",
+   "slug": "ai_ml_api_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "Aikido Security",
+   "slug": "aikido",
+   "managed": false,
+   "auth": [
+    "OAUTH2",
+    "S2S_OAUTH2"
+   ]
+  },
+  {
+   "name": "Airbridge MCP",
+   "slug": "airbridge_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "AirOps MCP",
+   "slug": "airops_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "Airtable MCP",
+   "slug": "airtable_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "Algomo MCP",
+   "slug": "algomo_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "Alpaca",
+   "slug": "alpaca",
+   "managed": false,
+   "auth": [
+    "API_KEY",
+    "OAUTH2"
+   ]
+  },
+  {
+   "name": "Alpic MCP",
+   "slug": "alpic_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "AltText.ai MCP",
+   "slug": "alttext_ai_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "Amplitude MCP",
+   "slug": "amplitude_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "Anam MCP",
+   "slug": "anam_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "Anaplan",
+   "slug": "anaplan",
+   "managed": false,
+   "auth": [
+    "OAUTH2"
+   ]
+  },
+  {
+   "name": "Anchor Browser MCP",
+   "slug": "anchor_browser_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "AnnounceKit MCP",
+   "slug": "announcekit_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "Apify MCP",
+   "slug": "apify_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "APIVerve MCP",
+   "slug": "apiverve_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "Apollo MCP",
+   "slug": "apollo_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "Appwrite MCP",
+   "slug": "appwrite_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "Arcjet MCP",
+   "slug": "arcjet_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "AssemblyAI MCP",
+   "slug": "assemblyai_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "Atlassian MCP",
+   "slug": "atlassian_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "Attio MCP",
+   "slug": "attio_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "AudD MCP",
+   "slug": "audd_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "Audioscrape MCP",
+   "slug": "audioscrape_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "AWeber",
+   "slug": "aweber",
+   "managed": false,
+   "auth": [
+    "OAUTH2"
+   ]
+  },
+  {
+   "name": "Axiom MCP",
+   "slug": "axiom_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "Azure Blob Storage",
+   "slug": "azure_blob_storage",
+   "managed": false,
+   "auth": [
+    "OAUTH2"
+   ]
+  },
+  {
+   "name": "Azure DevOps",
+   "slug": "azure_devops",
+   "managed": false,
+   "auth": [
+    "BASIC",
+    "OAUTH2"
+   ]
+  },
+  {
+   "name": "Azure Monitor Activity Log",
+   "slug": "azure_monitor_activity_log",
+   "managed": false,
+   "auth": [
+    "OAUTH2"
+   ]
+  },
+  {
+   "name": "BambooHR",
+   "slug": "bamboohr",
+   "managed": false,
+   "auth": [
+    "OAUTH2",
+    "API_KEY"
+   ]
+  },
+  {
+   "name": "BankConv MCP",
+   "slug": "bankconv_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "Baserow MCP",
+   "slug": "baserow_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "Beatview MCP",
+   "slug": "beatview_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "beehiiv MCP",
+   "slug": "beehiiv_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "Beeminder",
+   "slug": "beeminder",
+   "managed": false,
+   "auth": [
+    "API_KEY",
+    "OAUTH2"
+   ]
+  },
+  {
+   "name": "Better Stack MCP",
+   "slug": "better_stack_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "bexio",
+   "slug": "bexio",
+   "managed": false,
+   "auth": [
+    "OAUTH2",
+    "BEARER_TOKEN"
+   ]
+  },
+  {
+   "name": "BigCommerce",
+   "slug": "bigcommerce",
+   "managed": false,
+   "auth": [
+    "API_KEY",
+    "OAUTH2"
+   ]
+  },
+  {
+   "name": "BillingMart MCP",
+   "slug": "billingmart_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "Bird MCP",
+   "slug": "bird_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "Bitly",
+   "slug": "bitly",
+   "managed": false,
+   "auth": [
+    "API_KEY",
+    "OAUTH2"
+   ]
+  },
+  {
+   "name": "Bitquery MCP",
+   "slug": "bitquery_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "Bitwarden",
+   "slug": "bitwarden",
+   "managed": false,
+   "auth": [
+    "S2S_OAUTH2"
+   ]
+  },
+  {
+   "name": "Blackboard",
+   "slug": "blackboard",
+   "managed": false,
+   "auth": [
+    "OAUTH2"
+   ]
+  },
+  {
+   "name": "Blitz API MCP",
+   "slug": "blitz_api_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "Bluebox MCP",
+   "slug": "bluebox_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "Borneo",
+   "slug": "borneo",
+   "managed": false,
+   "auth": [
+    "API_KEY",
+    "OAUTH2"
+   ]
+  },
+  {
+   "name": "Box MCP",
+   "slug": "box_mcp",
+   "managed": false,
+   "auth": [
+    "OAUTH2"
+   ]
+  },
+  {
+   "name": "Braintrust MCP",
+   "slug": "braintrust_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "Brevo",
+   "slug": "brevo",
+   "managed": false,
+   "auth": [
+    "API_KEY",
+    "OAUTH2"
+   ]
+  },
+  {
+   "name": "Brex",
+   "slug": "brex",
+   "managed": false,
+   "auth": [
+    "OAUTH2",
+    "API_KEY"
+   ]
+  },
+  {
+   "name": "Bright Data MCP",
+   "slug": "brightdata_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "Buddy.Works",
+   "slug": "buddy_works",
+   "managed": false,
+   "auth": [
+    "OAUTH2",
+    "BEARER_TOKEN"
+   ]
+  },
+  {
+   "name": "Buffer",
+   "slug": "buffer",
+   "managed": false,
+   "auth": [
+    "OAUTH2"
+   ]
+  },
+  {
+   "name": "Calendly MCP",
+   "slug": "calendly_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "Candid MCP",
+   "slug": "candid_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "Canva MCP",
+   "slug": "canva_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "Canvas",
+   "slug": "canvas",
+   "managed": false,
+   "auth": [
+    "OAUTH2",
+    "API_KEY"
+   ]
+  },
+  {
+   "name": "Carbon Voice MCP",
+   "slug": "carbon_voice_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "Carbone MCP",
+   "slug": "carbone_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "Cardboard MCP",
+   "slug": "cardboard_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "Carta",
+   "slug": "carta",
+   "managed": false,
+   "auth": [
+    "OAUTH2",
+    "S2S_OAUTH2"
+   ]
+  },
+  {
+   "name": "Cashfree MCP",
+   "slug": "cashfree_payments_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "Ceramic MCP",
+   "slug": "ceramic_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "ChartMogul MCP",
+   "slug": "chartmogul_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "Chatfuel MCP",
+   "slug": "chatfuel_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "Circleback MCP",
+   "slug": "circleback_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "Clarify MCP",
+   "slug": "clarify_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "Clay MCP",
+   "slug": "clay_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "Clerkfield MCP",
+   "slug": "clerkfield_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "CleverReach",
+   "slug": "cleverreach",
+   "managed": false,
+   "auth": [
+    "OAUTH2"
+   ]
+  },
+  {
+   "name": "ClickFunnels 2.0",
+   "slug": "clickfunnels",
+   "managed": false,
+   "auth": [
+    "OAUTH2",
+    "API_KEY"
+   ]
+  },
+  {
+   "name": "ClickHouse MCP",
+   "slug": "clickhouse_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "ClickUp MCP",
+   "slug": "clickup_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "Clientify MCP",
+   "slug": "clientify_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "Clio Manage",
+   "slug": "clio_manage",
+   "managed": false,
+   "auth": [
+    "OAUTH2"
+   ]
+  },
+  {
+   "name": "Clockify",
+   "slug": "clockify",
+   "managed": false,
+   "auth": [
+    "API_KEY",
+    "OAUTH2"
+   ]
+  },
+  {
+   "name": "Close MCP",
+   "slug": "close_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "Cloud 66",
+   "slug": "cloud_66",
+   "managed": false,
+   "auth": [
+    "OAUTH2"
+   ]
+  },
+  {
+   "name": "Cloudflare MCP",
+   "slug": "cloudflare_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "Cloudinary Analysis MCP",
+   "slug": "cloudinary_analysis_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "Clover",
+   "slug": "clover",
+   "managed": false,
+   "auth": [
+    "OAUTH2",
+    "API_KEY"
+   ]
+  },
+  {
+   "name": "Clueso MCP",
+   "slug": "clueso_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "Coinbase Agents MCP",
+   "slug": "coinbase_agents_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "Coinbase Wallet MCP",
+   "slug": "coinbase_wallet_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "Commerce Layer",
+   "slug": "commerce_layer",
+   "managed": false,
+   "auth": [
+    "S2S_OAUTH2"
+   ]
+  },
+  {
+   "name": "Common Room MCP",
+   "slug": "common_room_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "Conqueror MCP",
+   "slug": "conqueror_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "Consensus MCP",
+   "slug": "consensus_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "Constant Contact",
+   "slug": "constant_contact",
+   "managed": false,
+   "auth": [
+    "OAUTH2"
+   ]
+  },
+  {
+   "name": "Contacts+",
+   "slug": "contacts_plus",
+   "managed": false,
+   "auth": [
+    "OAUTH2"
+   ]
+  },
+  {
+   "name": "Contentful MCP",
+   "slug": "contentful_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "Contentsquare MCP",
+   "slug": "contentsquare_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "Coupa",
+   "slug": "coupa",
+   "managed": false,
+   "auth": [
+    "OAUTH2"
+   ]
+  },
+  {
+   "name": "Cradl AI",
+   "slug": "cradl_ai",
+   "managed": false,
+   "auth": [
+    "S2S_OAUTH2"
+   ]
+  },
+  {
+   "name": "Craft MCP",
+   "slug": "craft_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "Creatify MCP",
+   "slug": "creatify_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "Creatomate MCP",
+   "slug": "creatomate_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "CrowdStrike Falcon",
+   "slug": "crowdstrike_falcon",
+   "managed": false,
+   "auth": [
+    "S2S_OAUTH2"
+   ]
+  },
+  {
+   "name": "Customer.io MCP",
+   "slug": "customerio_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "Cypress MCP",
+   "slug": "cypress_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "D2L Brightspace",
+   "slug": "d2lbrightspace",
+   "managed": false,
+   "auth": [
+    "OAUTH2"
+   ]
+  },
+  {
+   "name": "Data Galactica MCP",
+   "slug": "datagalactica_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "Databox MCP",
+   "slug": "databox_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "Databricks",
+   "slug": "databricks",
+   "managed": false,
+   "auth": [
+    "OAUTH2",
+    "API_KEY"
+   ]
+  },
+  {
+   "name": "Datadog",
+   "slug": "datadog",
+   "managed": false,
+   "auth": [
+    "OAUTH2",
+    "API_KEY",
+    "BEARER_TOKEN"
+   ]
+  },
+  {
+   "name": "Datadog MCP",
+   "slug": "datadog_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "DataForB2B MCP",
+   "slug": "dataforb2b_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "dbt Cloud",
+   "slug": "dbt_cloud",
+   "managed": false,
+   "auth": [
+    "BEARER_TOKEN",
+    "OAUTH2"
+   ]
+  },
+  {
+   "name": "Deel",
+   "slug": "deel",
+   "managed": false,
+   "auth": [
+    "OAUTH2"
+   ]
+  },
+  {
+   "name": "DeepL MCP",
+   "slug": "deepl_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "Deputy",
+   "slug": "deputy",
+   "managed": false,
+   "auth": [
+    "OAUTH2"
+   ]
+  },
+  {
+   "name": "Descope MCP",
+   "slug": "descope_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "Descript MCP",
+   "slug": "descript_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "Details MCP",
+   "slug": "details_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "Deutero MCP",
+   "slug": "deutero_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "DevCycle",
+   "slug": "dev_cycle",
+   "managed": false,
+   "auth": [
+    "S2S_OAUTH2"
+   ]
+  },
+  {
+   "name": "DevCycle MCP",
+   "slug": "devcycle_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "DigitalOcean",
+   "slug": "digital_ocean",
+   "managed": false,
+   "auth": [
+    "API_KEY",
+    "OAUTH2"
+   ]
+  },
+  {
+   "name": "DigitalOcean MCP",
+   "slug": "digitalocean_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "Disqus",
+   "slug": "disqus",
+   "managed": false,
+   "auth": [
+    "OAUTH2"
+   ]
+  },
+  {
+   "name": "DocsAutomator MCP",
+   "slug": "docsautomator_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "DocuPost MCP",
+   "slug": "docupost_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "DocuSign",
+   "slug": "docusign",
+   "managed": false,
+   "auth": [
+    "OAUTH2"
+   ]
+  },
+  {
+   "name": "DoneThat MCP",
+   "slug": "donethat_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "Dribbble",
+   "slug": "dribbble",
+   "managed": false,
+   "auth": [
+    "OAUTH2"
+   ]
+  },
+  {
+   "name": "Dropbox Sign",
+   "slug": "dropbox_sign",
+   "managed": false,
+   "auth": [
+    "API_KEY",
+    "OAUTH2"
+   ]
+  },
+  {
+   "name": "Dynatrace",
+   "slug": "dynatrace",
+   "managed": false,
+   "auth": [
+    "OAUTH2"
+   ]
+  },
+  {
+   "name": "Earnings Feed MCP",
+   "slug": "earningsfeed_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "Easy Email Verification MCP",
+   "slug": "easy_email_verification_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "eBay",
+   "slug": "ebay",
+   "managed": false,
+   "auth": [
+    "S2S_OAUTH2"
+   ]
+  },
+  {
+   "name": "Educaplay MCP",
+   "slug": "educaplay_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "Egnyte",
+   "slug": "egnyte",
+   "managed": false,
+   "auth": [
+    "OAUTH2"
+   ]
+  },
+  {
+   "name": "Elastic Email MCP",
+   "slug": "elasticemail_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "Elead",
+   "slug": "elead",
+   "managed": false,
+   "auth": [
+    "S2S_OAUTH2"
+   ]
+  },
+  {
+   "name": "Elfsight MCP",
+   "slug": "elfsight_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "Emelia MCP",
+   "slug": "emelia_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "Enhancv MCP",
+   "slug": "enhancv_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "Epic Games",
+   "slug": "epic_games",
+   "managed": false,
+   "auth": [
+    "OAUTH2"
+   ]
+  },
+  {
+   "name": "Era Context MCP",
+   "slug": "era_context_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "Eraser MCP",
+   "slug": "eraser_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "Everhour MCP",
+   "slug": "everhour_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "Expo MCP",
+   "slug": "expo_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "Extend MCP",
+   "slug": "extend_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "FairValid MCP",
+   "slug": "fairvalid_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "Fathom MCP",
+   "slug": "fathom_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "Fellow.ai MCP",
+   "slug": "fellow_ai_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "Felt MCP",
+   "slug": "felt_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "Fever MCP",
+   "slug": "fever_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "Financial Datasets AI MCP",
+   "slug": "financial_datasets_ai_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "FineGuide MCP",
+   "slug": "fineguide_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "FLORA MCP",
+   "slug": "flora_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "Flowstep MCP",
+   "slug": "flowstep_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "folk MCP",
+   "slug": "folk_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "Follow Up Boss",
+   "slug": "follow_up_boss",
+   "managed": false,
+   "auth": [
+    "API_KEY",
+    "OAUTH2"
+   ]
+  },
+  {
+   "name": "Formcarry MCP",
+   "slug": "formcarry_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "Fotor MCP",
+   "slug": "fotor_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "Frame.io V4",
+   "slug": "frame_io_v4",
+   "managed": false,
+   "auth": [
+    "OAUTH2"
+   ]
+  },
+  {
+   "name": "Frameo MCP",
+   "slug": "frameo_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "Framer MCP",
+   "slug": "framer_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "freee",
+   "slug": "freee",
+   "managed": false,
+   "auth": [
+    "OAUTH2"
+   ]
+  },
+  {
+   "name": "Freshsales",
+   "slug": "freshsales",
+   "managed": false,
+   "auth": [
+    "API_KEY",
+    "OAUTH2"
+   ]
+  },
+  {
+   "name": "Front",
+   "slug": "front",
+   "managed": false,
+   "auth": [
+    "API_KEY",
+    "OAUTH2"
+   ]
+  },
+  {
+   "name": "FuseAI MCP",
+   "slug": "fuseai_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "Gagelist",
+   "slug": "gagelist",
+   "managed": false,
+   "auth": [
+    "S2S_OAUTH2"
+   ]
+  },
+  {
+   "name": "Gender API MCP",
+   "slug": "gender_api_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "GetResponse",
+   "slug": "getresponse",
+   "managed": false,
+   "auth": [
+    "API_KEY",
+    "OAUTH2"
+   ]
+  },
+  {
+   "name": "GetResponse MCP",
+   "slug": "getresponse_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "GitBook MCP",
+   "slug": "gitbook_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "Glen MCP",
+   "slug": "glen_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "Glide MCP",
+   "slug": "glide_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "GoCardless MCP",
+   "slug": "gocardless_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "Google Admin",
+   "slug": "google_admin",
+   "managed": false,
+   "auth": [
+    "OAUTH2"
+   ]
+  },
+  {
+   "name": "Google Apps Script",
+   "slug": "google_apps_script",
+   "managed": false,
+   "auth": [
+    "OAUTH2"
+   ]
+  },
+  {
+   "name": "Google Chat",
+   "slug": "google_chat",
+   "managed": false,
+   "auth": [
+    "OAUTH2"
+   ]
+  },
+  {
+   "name": "Google Cloud Console",
+   "slug": "google_cloud_console",
+   "managed": false,
+   "auth": [
+    "OAUTH2",
+    "API_KEY"
+   ]
+  },
+  {
+   "name": "Google Cloud Logging",
+   "slug": "google_cloud_logging",
+   "managed": false,
+   "auth": [
+    "OAUTH2"
+   ]
+  },
+  {
+   "name": "Google Data Studio",
+   "slug": "google_data_studio",
+   "managed": false,
+   "auth": [
+    "OAUTH2"
+   ]
+  },
+  {
+   "name": "Google Drive Activity",
+   "slug": "google_drive_activity",
+   "managed": false,
+   "auth": [
+    "OAUTH2"
+   ]
+  },
+  {
+   "name": "Google Keep",
+   "slug": "googlekeep",
+   "managed": false,
+   "auth": [
+    "OAUTH2"
+   ]
+  },
+  {
+   "name": "Google Merchant Center",
+   "slug": "google_merchant",
+   "managed": false,
+   "auth": [
+    "OAUTH2"
+   ]
+  },
+  {
+   "name": "Google Site Verification",
+   "slug": "google_site_verification",
+   "managed": false,
+   "auth": [
+    "OAUTH2"
+   ]
+  },
+  {
+   "name": "Google Tag Manager",
+   "slug": "google_tag_manager",
+   "managed": false,
+   "auth": [
+    "OAUTH2"
+   ]
+  },
+  {
+   "name": "Googlecontacts",
+   "slug": "googlecontacts",
+   "managed": false,
+   "auth": [
+    "OAUTH2"
+   ]
+  },
+  {
+   "name": "Googleforms",
+   "slug": "googleforms",
+   "managed": false,
+   "auth": [
+    "OAUTH2"
+   ]
+  },
+  {
+   "name": "GoTo Training",
+   "slug": "go_to_training",
+   "managed": false,
+   "auth": [
+    "OAUTH2"
+   ]
+  },
+  {
+   "name": "Grafana Cloud MCP",
+   "slug": "grafana_cloud_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "Granola MCP",
+   "slug": "granola_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "Greptile MCP",
+   "slug": "greptile_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "GrowthBook MCP",
+   "slug": "growthbook_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "GTmetrix MCP",
+   "slug": "gtmetrix_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "Gusto",
+   "slug": "gusto",
+   "managed": false,
+   "auth": [
+    "OAUTH2"
+   ]
+  },
+  {
+   "name": "HaloPSA",
+   "slug": "halopsa",
+   "managed": false,
+   "auth": [
+    "OAUTH2"
+   ]
+  },
+  {
+   "name": "Hashnode MCP",
+   "slug": "hashnode_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "HelixDB MCP",
+   "slug": "helixdb_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "Help Scout",
+   "slug": "help_scout",
+   "managed": false,
+   "auth": [
+    "OAUTH2"
+   ]
+  },
+  {
+   "name": "Hex MCP",
+   "slug": "hex_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "Higgsfield MCP",
+   "slug": "higgsfield_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "HighLevel Agency",
+   "slug": "highlevel_agency",
+   "managed": false,
+   "auth": [
+    "OAUTH2"
+   ]
+  },
+  {
+   "name": "HighLevel Location",
+   "slug": "highlevel_location",
+   "managed": false,
+   "auth": [
+    "OAUTH2",
+    "BEARER_TOKEN"
+   ]
+  },
+  {
+   "name": "Hjarni MCP",
+   "slug": "hjarni_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "Honeycomb MCP",
+   "slug": "honeycomb_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "Hostinger MCP",
+   "slug": "hostinger_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "Hunter MCP",
+   "slug": "hunter_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "Hypotize MCP",
+   "slug": "hypotize_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "Icons8 MCP",
+   "slug": "icons8_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "Ideogram MCP",
+   "slug": "ideogram_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "Ignav Flights MCP",
+   "slug": "ignav_flights_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "Imejis.io MCP",
+   "slug": "imejis_io_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "Imply Polaris",
+   "slug": "imply_polaris",
+   "managed": false,
+   "auth": [
+    "API_KEY",
+    "S2S_OAUTH2"
+   ]
+  },
+  {
+   "name": "Infisical",
+   "slug": "infisical",
+   "managed": false,
+   "auth": [
+    "OAUTH2",
+    "BEARER_TOKEN"
+   ]
+  },
+  {
+   "name": "Instatus MCP",
+   "slug": "instatus_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "Ironclad",
+   "slug": "ironclad",
+   "managed": false,
+   "auth": [
+    "OAUTH2"
+   ]
+  },
+  {
+   "name": "Jam MCP",
+   "slug": "jam_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "Jentic MCP",
+   "slug": "jentic_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "Jibble",
+   "slug": "jibble",
+   "managed": false,
+   "auth": [
+    "S2S_OAUTH2"
+   ]
+  },
+  {
+   "name": "Jira Service Management",
+   "slug": "jira_service_management",
+   "managed": false,
+   "auth": [
+    "OAUTH2"
+   ]
+  },
+  {
+   "name": "Jobber",
+   "slug": "jobber",
+   "managed": false,
+   "auth": [
+    "OAUTH2"
+   ]
+  },
+  {
+   "name": "Judge.me",
+   "slug": "judge_me",
+   "managed": false,
+   "auth": [
+    "OAUTH2"
+   ]
+  },
+  {
+   "name": "Kahoot MCP",
+   "slug": "kahoot_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "Kajabi",
+   "slug": "kajabi",
+   "managed": false,
+   "auth": [
+    "S2S_OAUTH2"
+   ]
+  },
+  {
+   "name": "Kapso MCP",
+   "slug": "kapso_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "Kapwing MCP",
+   "slug": "kapwing_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "Keiki MCP",
+   "slug": "keiki_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "Kernel MCP",
+   "slug": "kernel_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "Kick",
+   "slug": "kick",
+   "managed": false,
+   "auth": [
+    "OAUTH2"
+   ]
+  },
+  {
+   "name": "Kintone REST",
+   "slug": "kintone_rest",
+   "managed": false,
+   "auth": [
+    "OAUTH2"
+   ]
+  },
+  {
+   "name": "Klaviyo",
+   "slug": "klaviyo",
+   "managed": false,
+   "auth": [
+    "API_KEY",
+    "OAUTH2"
+   ]
+  },
+  {
+   "name": "Klaviyo MCP",
+   "slug": "klaviyo_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "Kommo",
+   "slug": "kommo",
+   "managed": false,
+   "auth": [
+    "OAUTH2"
+   ]
+  },
+  {
+   "name": "Kong Konnect MCP",
+   "slug": "konghq_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "Krea MCP",
+   "slug": "krea_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "Kroger",
+   "slug": "kroger",
+   "managed": false,
+   "auth": [
+    "OAUTH2",
+    "S2S_OAUTH2"
+   ]
+  },
+  {
+   "name": "Kuliko AI MCP",
+   "slug": "kuliko_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "Lark",
+   "slug": "lark",
+   "managed": false,
+   "auth": [
+    "OAUTH2"
+   ]
+  },
+  {
+   "name": "LaunchDarkly",
+   "slug": "launch_darkly",
+   "managed": false,
+   "auth": [
+    "API_KEY",
+    "OAUTH2"
+   ]
+  },
+  {
+   "name": "LaunchDarkly MCP",
+   "slug": "launch_darkly_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "Lawmatics",
+   "slug": "lawmatics",
+   "managed": false,
+   "auth": [
+    "OAUTH2"
+   ]
+  },
+  {
+   "name": "Legal Data Hunter MCP",
+   "slug": "legal_data_hunter_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "Lever",
+   "slug": "lever",
+   "managed": false,
+   "auth": [
+    "API_KEY",
+    "OAUTH2"
+   ]
+  },
+  {
+   "name": "Lightspeed Retail X-Series",
+   "slug": "lightspeed",
+   "managed": false,
+   "auth": [
+    "OAUTH2"
+   ]
+  },
+  {
+   "name": "LILT MCP",
+   "slug": "lilt_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "Linear MCP",
+   "slug": "linear_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "Linkedin Ads",
+   "slug": "linkedin_ads",
+   "managed": false,
+   "auth": [
+    "OAUTH2"
+   ]
+  },
+  {
+   "name": "Linkly MCP",
+   "slug": "linkly_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "Linode",
+   "slug": "linode",
+   "managed": false,
+   "auth": [
+    "OAUTH2",
+    "API_KEY"
+   ]
+  },
+  {
+   "name": "LiveChat",
+   "slug": "livechat",
+   "managed": false,
+   "auth": [
+    "OAUTH2"
+   ]
+  },
+  {
+   "name": "Livestorm MCP",
+   "slug": "livestorm_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "LlamaIndex MCP",
+   "slug": "llamaindex_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "Lodgify",
+   "slug": "lodgify",
+   "managed": false,
+   "auth": [
+    "API_KEY",
+    "OAUTH2"
+   ]
+  },
+  {
+   "name": "Logfire MCP",
+   "slug": "logfire_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "Logo.dev MCP",
+   "slug": "logo_dev_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "LogRocket MCP",
+   "slug": "logrocket_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "Longbridge MCP",
+   "slug": "longbridge_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "LottieFiles MCP",
+   "slug": "lottiefiles_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "Lucid MCP",
+   "slug": "lucid_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "LunarCrush MCP",
+   "slug": "lunarcrush_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "Magic Patterns MCP",
+   "slug": "magic_patterns_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "Mailercloud MCP",
+   "slug": "mailercloud_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "MailUp",
+   "slug": "mail_up",
+   "managed": false,
+   "auth": [
+    "OAUTH2"
+   ]
+  },
+  {
+   "name": "MarcoPolo MCP",
+   "slug": "marcopolo_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "Marky MCP",
+   "slug": "mymarky_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "Matterport",
+   "slug": "matterport",
+   "managed": false,
+   "auth": [
+    "BASIC",
+    "OAUTH2"
+   ]
+  },
+  {
+   "name": "MeisterTask",
+   "slug": "meister_task",
+   "managed": false,
+   "auth": [
+    "OAUTH2"
+   ]
+  },
+  {
+   "name": "Mem0 MCP",
+   "slug": "mem0_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "Memelord MCP",
+   "slug": "memelord_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH",
+    "API_KEY"
+   ]
+  },
+  {
+   "name": "Mercury MCP",
+   "slug": "mercury_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "Metricool MCP",
+   "slug": "metricool_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "Microsoft 365 Copilot",
+   "slug": "microsoft_copilot",
+   "managed": false,
+   "auth": [
+    "OAUTH2",
+    "S2S_OAUTH2"
+   ]
+  },
+  {
+   "name": "Microsoft Advertising",
+   "slug": "microsoft_advertising",
+   "managed": false,
+   "auth": [
+    "OAUTH2"
+   ]
+  },
+  {
+   "name": "Microsoft Defender",
+   "slug": "microsoft_defender",
+   "managed": false,
+   "auth": [
+    "OAUTH2",
+    "S2S_OAUTH2"
+   ]
+  },
+  {
+   "name": "Microsoft Entra ID",
+   "slug": "microsoft_entra_id",
+   "managed": false,
+   "auth": [
+    "OAUTH2",
+    "S2S_OAUTH2"
+   ]
+  },
+  {
+   "name": "Microsoft Intune",
+   "slug": "microsoft_intune",
+   "managed": false,
+   "auth": [
+    "OAUTH2",
+    "S2S_OAUTH2"
+   ]
+  },
+  {
+   "name": "Microsoft Purview",
+   "slug": "microsoft_purview",
+   "managed": false,
+   "auth": [
+    "OAUTH2",
+    "S2S_OAUTH2"
+   ]
+  },
+  {
+   "name": "Microsoft Sentinel",
+   "slug": "microsoft_sentinel",
+   "managed": false,
+   "auth": [
+    "OAUTH2",
+    "S2S_OAUTH2"
+   ]
+  },
+  {
+   "name": "Microsoft Viva Engage",
+   "slug": "microsoft_viva_engage",
+   "managed": false,
+   "auth": [
+    "OAUTH2"
+   ]
+  },
+  {
+   "name": "Midpage MCP",
+   "slug": "midpage_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "Mintlify MCP",
+   "slug": "mintlify_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "Mixpanel MCP",
+   "slug": "mixpanel_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "Mobbin MCP",
+   "slug": "mobbin_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "Mobile Text Alerts MCP",
+   "slug": "mobile_text_alerts_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "Modem MCP",
+   "slug": "modem_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "Monday MCP",
+   "slug": "monday_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "Money Forward",
+   "slug": "money_forward",
+   "managed": false,
+   "auth": [
+    "OAUTH2"
+   ]
+  },
+  {
+   "name": "MongoDB",
+   "slug": "mongodb",
+   "managed": false,
+   "auth": [
+    "S2S_OAUTH2"
+   ]
+  },
+  {
+   "name": "MongoDB MCP",
+   "slug": "mongodb_mcp",
+   "managed": false,
+   "auth": [
+    "S2S_OAUTH2"
+   ]
+  },
+  {
+   "name": "Morgen MCP",
+   "slug": "morgen_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "MotherDuck MCP",
+   "slug": "motherduck_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "Motion by Mosaic MCP",
+   "slug": "mosaic_motion_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "Mux MCP",
+   "slug": "mux_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "Navan",
+   "slug": "navan",
+   "managed": false,
+   "auth": [
+    "S2S_OAUTH2"
+   ]
+  },
+  {
+   "name": "Needle MCP",
+   "slug": "needle_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "Neo4J",
+   "slug": "neo4j",
+   "managed": false,
+   "auth": [
+    "OAUTH2",
+    "BASIC",
+    "API_KEY",
+    "S2S_OAUTH2"
+   ]
+  },
+  {
+   "name": "Neon",
+   "slug": "neon",
+   "managed": false,
+   "auth": [
+    "API_KEY",
+    "OAUTH2"
+   ]
+  },
+  {
+   "name": "Neon MCP",
+   "slug": "neon_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "Netlify MCP",
+   "slug": "netlify_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "Netsuite",
+   "slug": "netsuite",
+   "managed": false,
+   "auth": [
+    "OAUTH2"
+   ]
+  },
+  {
+   "name": "NewsCatcher MCP",
+   "slug": "newscatcher_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "Nmbrs",
+   "slug": "nmbrs",
+   "managed": false,
+   "auth": [
+    "OAUTH2"
+   ]
+  },
+  {
+   "name": "NocoDB MCP",
+   "slug": "nocodb_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "Notion MCP",
+   "slug": "notion_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "Notra MCP",
+   "slug": "usenotra_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "Octagon MCP",
+   "slug": "octagon_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "Oh Dear MCP",
+   "slug": "ohdear_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "Onepage MCP",
+   "slug": "onepage_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "ONLYOFFICE DocSpace MCP",
+   "slug": "onlyoffice_docspace_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "OpenAlex MCP",
+   "slug": "openalex_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "Openlayer MCP",
+   "slug": "openlayer_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "OpenRouter MCP",
+   "slug": "openrouter_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "OpenSEO MCP",
+   "slug": "openseo_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "OpenTable",
+   "slug": "open_table",
+   "managed": false,
+   "auth": [
+    "S2S_OAUTH2"
+   ]
+  },
+  {
+   "name": "Opik MCP",
+   "slug": "opik_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "Opper MCP",
+   "slug": "opper_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "ORCID",
+   "slug": "orcid",
+   "managed": false,
+   "auth": [
+    "OAUTH2",
+    "S2S_OAUTH2"
+   ]
+  },
+  {
+   "name": "OrgX MCP",
+   "slug": "orgx_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "Orshot MCP",
+   "slug": "orshot_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "Otter.ai MCP",
+   "slug": "otter_ai_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "Outbound MCP",
+   "slug": "outbound_dev_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "Padlet MCP",
+   "slug": "padlet_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "PandaDoc MCP",
+   "slug": "pandadoc_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "Parallel Task MCP",
+   "slug": "parallel_task_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "Park Graph MCP",
+   "slug": "park_graph_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "Parma",
+   "slug": "parma",
+   "managed": false,
+   "auth": [
+    "OAUTH2",
+    "API_KEY"
+   ]
+  },
+  {
+   "name": "Particl MCP",
+   "slug": "particl_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "Paypal",
+   "slug": "paypal",
+   "managed": false,
+   "auth": [
+    "S2S_OAUTH2"
+   ]
+  },
+  {
+   "name": "PayPal Zettle",
+   "slug": "zettle",
+   "managed": false,
+   "auth": [
+    "OAUTH2",
+    "S2S_OAUTH2"
+   ]
+  },
+  {
+   "name": "Peec AI MCP",
+   "slug": "peec_ai_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "Perigon MCP",
+   "slug": "perigon_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "Personio",
+   "slug": "personio",
+   "managed": false,
+   "auth": [
+    "S2S_OAUTH2"
+   ]
+  },
+  {
+   "name": "Perspective AI MCP",
+   "slug": "getperspective_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "Photon MCP",
+   "slug": "photon_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "Picsart MCP",
+   "slug": "picsart_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "Pinata MCP",
+   "slug": "pinata_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "Pinecone",
+   "slug": "pinecone",
+   "managed": false,
+   "auth": [
+    "API_KEY",
+    "OAUTH2"
+   ]
+  },
+  {
+   "name": "PingOne",
+   "slug": "pingone",
+   "managed": false,
+   "auth": [
+    "OAUTH2",
+    "S2S_OAUTH2"
+   ]
+  },
+  {
+   "name": "Pipedrive",
+   "slug": "pipedrive",
+   "managed": false,
+   "auth": [
+    "OAUTH2",
+    "API_KEY"
+   ]
+  },
+  {
+   "name": "Pixelbin MCP",
+   "slug": "pixelbin_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "Plaid MCP",
+   "slug": "plaid_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "Plain MCP",
+   "slug": "plain_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "PlanetScale",
+   "slug": "planetscale",
+   "managed": false,
+   "auth": [
+    "OAUTH2"
+   ]
+  },
+  {
+   "name": "Podio",
+   "slug": "podio",
+   "managed": false,
+   "auth": [
+    "OAUTH2"
+   ]
+  },
+  {
+   "name": "Polar",
+   "slug": "polar",
+   "managed": false,
+   "auth": [
+    "OAUTH2",
+    "API_KEY"
+   ]
+  },
+  {
+   "name": "Portant MCP",
+   "slug": "portant_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "Porter MCP",
+   "slug": "porter_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "PostHog MCP",
+   "slug": "posthog_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "Postman MCP",
+   "slug": "postman_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "PredictLeads MCP",
+   "slug": "predictleads_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "Printful",
+   "slug": "printful",
+   "managed": false,
+   "auth": [
+    "OAUTH2",
+    "API_KEY"
+   ]
+  },
+  {
+   "name": "Process Street MCP",
+   "slug": "process_street_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "Procore Company Admin",
+   "slug": "procore_company_admin",
+   "managed": false,
+   "auth": [
+    "OAUTH2"
+   ]
+  },
+  {
+   "name": "Procore Core",
+   "slug": "procore_core",
+   "managed": false,
+   "auth": [
+    "OAUTH2"
+   ]
+  },
+  {
+   "name": "Procore Field Operations",
+   "slug": "procore_field_operations",
+   "managed": false,
+   "auth": [
+    "OAUTH2"
+   ]
+  },
+  {
+   "name": "Procore Financials",
+   "slug": "procore_financials",
+   "managed": false,
+   "auth": [
+    "OAUTH2"
+   ]
+  },
+  {
+   "name": "Procore Preconstruction",
+   "slug": "procore_preconstruction",
+   "managed": false,
+   "auth": [
+    "OAUTH2"
+   ]
+  },
+  {
+   "name": "Procore Project Documents",
+   "slug": "procore_project_documents",
+   "managed": false,
+   "auth": [
+    "OAUTH2"
+   ]
+  },
+  {
+   "name": "Procore Quality & Safety",
+   "slug": "procore_quality_safety",
+   "managed": false,
+   "auth": [
+    "OAUTH2"
+   ]
+  },
+  {
+   "name": "Procore Resource Management",
+   "slug": "procore_resource_management",
+   "managed": false,
+   "auth": [
+    "OAUTH2"
+   ]
+  },
+  {
+   "name": "Product Hunt",
+   "slug": "product_hunt",
+   "managed": false,
+   "auth": [
+    "OAUTH2",
+    "BEARER_TOKEN"
+   ]
+  },
+  {
+   "name": "Product Hunt MCP",
+   "slug": "product_hunt_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "Productboard MCP",
+   "slug": "productboard_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "ProductNow MCP",
+   "slug": "productnow_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "Pylon MCP",
+   "slug": "pylon_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "QuickNode MCP",
+   "slug": "quicknode_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "Quire",
+   "slug": "quire",
+   "managed": false,
+   "auth": [
+    "OAUTH2"
+   ]
+  },
+  {
+   "name": "Quire MCP",
+   "slug": "quire_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "Quo MCP",
+   "slug": "quo_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "Railway",
+   "slug": "railway",
+   "managed": false,
+   "auth": [
+    "API_KEY",
+    "OAUTH2"
+   ]
+  },
+  {
+   "name": "Railway MCP",
+   "slug": "railway_mcp",
+   "managed": false,
+   "auth": [
+    "OAUTH2"
+   ]
+  },
+  {
+   "name": "Ramp",
+   "slug": "ramp",
+   "managed": false,
+   "auth": [
+    "OAUTH2"
+   ]
+  },
+  {
+   "name": "Ramp MCP",
+   "slug": "ramp_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "Razorpay",
+   "slug": "razorpay",
+   "managed": false,
+   "auth": [
+    "API_KEY",
+    "OAUTH2"
+   ]
+  },
+  {
+   "name": "RD Station Marketing",
+   "slug": "rd_station_marketing",
+   "managed": false,
+   "auth": [
+    "OAUTH2"
+   ]
+  },
+  {
+   "name": "Read AI MCP",
+   "slug": "read_ai_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "Rebrandly",
+   "slug": "rebrandly",
+   "managed": false,
+   "auth": [
+    "OAUTH2"
+   ]
+  },
+  {
+   "name": "Recraft MCP",
+   "slug": "recraft_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "Recruitee",
+   "slug": "recruitee",
+   "managed": false,
+   "auth": [
+    "API_KEY",
+    "OAUTH2"
+   ]
+  },
+  {
+   "name": "Reloadly",
+   "slug": "reloadly",
+   "managed": false,
+   "auth": [
+    "S2S_OAUTH2"
+   ]
+  },
+  {
+   "name": "Resend MCP",
+   "slug": "resend_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "Rillet",
+   "slug": "rillet",
+   "managed": false,
+   "auth": [
+    "API_KEY",
+    "OAUTH2",
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "Roblox",
+   "slug": "roblox",
+   "managed": false,
+   "auth": [
+    "API_KEY",
+    "OAUTH2"
+   ]
+  },
+  {
+   "name": "Roboflow MCP",
+   "slug": "roboflow_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "Rootly MCP",
+   "slug": "rootly_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "Sage Intacct",
+   "slug": "sage_intacct",
+   "managed": false,
+   "auth": [
+    "OAUTH2"
+   ]
+  },
+  {
+   "name": "Salesforce Data 360",
+   "slug": "salesforce_data_360",
+   "managed": false,
+   "auth": [
+    "OAUTH2"
+   ]
+  },
+  {
+   "name": "Salesforce Service Cloud",
+   "slug": "salesforce_service_cloud",
+   "managed": false,
+   "auth": [
+    "OAUTH2"
+   ]
+  },
+  {
+   "name": "Sanity MCP",
+   "slug": "sanity_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "SavvyCal",
+   "slug": "savvycal",
+   "managed": false,
+   "auth": [
+    "OAUTH2",
+    "API_KEY"
+   ]
+  },
+  {
+   "name": "Scheduleonce",
+   "slug": "scheduleonce",
+   "managed": false,
+   "auth": [
+    "API_KEY",
+    "OAUTH2"
+   ]
+  },
+  {
+   "name": "Schedulin MCP",
+   "slug": "schedulin_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "Scorecard MCP",
+   "slug": "scorecard_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "Search Atlas MCP",
+   "slug": "searchatlas_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "Search1API MCP",
+   "slug": "search1api_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "SearchAPI MCP",
+   "slug": "searchapi_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "Sellfy MCP",
+   "slug": "sellfy_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "Semrush MCP",
+   "slug": "semrush_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "Sendloop",
+   "slug": "sendloop",
+   "managed": false,
+   "auth": [
+    "API_KEY",
+    "OAUTH2"
+   ]
+  },
+  {
+   "name": "SendPulse",
+   "slug": "send_pulse",
+   "managed": false,
+   "auth": [
+    "API_KEY",
+    "S2S_OAUTH2"
+   ]
+  },
+  {
+   "name": "Sentry MCP",
+   "slug": "sentry_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "Serpstat MCP",
+   "slug": "serpstat_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "ServiceM8 MCP",
+   "slug": "servicem8_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "ServiceNow",
+   "slug": "servicenow",
+   "managed": false,
+   "auth": [
+    "BASIC",
+    "OAUTH2",
+    "S2S_OAUTH2"
+   ]
+  },
+  {
+   "name": "ServiceTitan",
+   "slug": "servicetitan",
+   "managed": false,
+   "auth": [
+    "S2S_OAUTH2"
+   ]
+  },
+  {
+   "name": "SharePoint Graph",
+   "slug": "sharepoint_graph",
+   "managed": false,
+   "auth": [
+    "OAUTH2",
+    "S2S_OAUTH2"
+   ]
+  },
+  {
+   "name": "Shipeasy MCP",
+   "slug": "shipeasy_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "Shopify",
+   "slug": "shopify",
+   "managed": false,
+   "auth": [
+    "OAUTH2",
+    "S2S_OAUTH2"
+   ]
+  },
+  {
+   "name": "Shotlane MCP",
+   "slug": "shotlane_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "Sideshow MCP",
+   "slug": "sideshow_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "Signeasy",
+   "slug": "signeasy",
+   "managed": false,
+   "auth": [
+    "OAUTH2"
+   ]
+  },
+  {
+   "name": "SignNow",
+   "slug": "sign_now",
+   "managed": false,
+   "auth": [
+    "OAUTH2"
+   ]
+  },
+  {
+   "name": "SignWith MCP",
+   "slug": "signwith_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "SimpleLocalize MCP",
+   "slug": "simplelocalize_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "Simplescraper MCP",
+   "slug": "simplescraper_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "SingularityApp MCP",
+   "slug": "singularityapp_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "Site24x7",
+   "slug": "site24x7",
+   "managed": false,
+   "auth": [
+    "OAUTH2"
+   ]
+  },
+  {
+   "name": "Slite MCP",
+   "slug": "slite_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "Smartsheet",
+   "slug": "smartsheet",
+   "managed": false,
+   "auth": [
+    "OAUTH2",
+    "BEARER_TOKEN"
+   ]
+  },
+  {
+   "name": "Smokeball",
+   "slug": "smokeball",
+   "managed": false,
+   "auth": [
+    "OAUTH2"
+   ]
+  },
+  {
+   "name": "Snapchat",
+   "slug": "snapchat",
+   "managed": false,
+   "auth": [
+    "OAUTH2"
+   ]
+  },
+  {
+   "name": "SnapRender MCP",
+   "slug": "snaprender_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "Snitcher MCP",
+   "slug": "snitcher_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "Snowflake",
+   "slug": "snowflake",
+   "managed": false,
+   "auth": [
+    "OAUTH2"
+   ]
+  },
+  {
+   "name": "Snyk",
+   "slug": "snyk",
+   "managed": false,
+   "auth": [
+    "OAUTH2"
+   ]
+  },
+  {
+   "name": "Sophos Central",
+   "slug": "sophos_central",
+   "managed": false,
+   "auth": [
+    "S2S_OAUTH2"
+   ]
+  },
+  {
+   "name": "SoundCloud",
+   "slug": "soundcloud",
+   "managed": false,
+   "auth": [
+    "OAUTH2"
+   ]
+  },
+  {
+   "name": "Spider MCP",
+   "slug": "spider_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "Splice MCP",
+   "slug": "splice_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "Spotify",
+   "slug": "spotify",
+   "managed": false,
+   "auth": [
+    "OAUTH2"
+   ]
+  },
+  {
+   "name": "Spreaker",
+   "slug": "spreaker",
+   "managed": false,
+   "auth": [
+    "OAUTH2"
+   ]
+  },
+  {
+   "name": "Sprout Social",
+   "slug": "sprout_social",
+   "managed": false,
+   "auth": [
+    "S2S_OAUTH2",
+    "API_KEY"
+   ]
+  },
+  {
+   "name": "Squarespace",
+   "slug": "squarespace",
+   "managed": false,
+   "auth": [
+    "API_KEY",
+    "OAUTH2"
+   ]
+  },
+  {
+   "name": "Starcovery MCP",
+   "slug": "starcovery_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "Statsig MCP",
+   "slug": "statsig_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "Storyblok",
+   "slug": "storyblok",
+   "managed": false,
+   "auth": [
+    "API_KEY",
+    "OAUTH2"
+   ]
+  },
+  {
+   "name": "Stripe MCP",
+   "slug": "stripe_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "Stytch MCP",
+   "slug": "stytch_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "Suno MCP",
+   "slug": "suno_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "Supabase MCP",
+   "slug": "supabase_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "Supabase Read MCP",
+   "slug": "supabase_read_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "Supadata MCP",
+   "slug": "supadata_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "Superhuman Docs MCP",
+   "slug": "superhuman_docs_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "SurveyMonkey",
+   "slug": "survey_monkey",
+   "managed": false,
+   "auth": [
+    "OAUTH2",
+    "API_KEY"
+   ]
+  },
+  {
+   "name": "Survicate MCP",
+   "slug": "survicate_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "Synthesize Bio MCP",
+   "slug": "synthesize_bio_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "Tally",
+   "slug": "tally",
+   "managed": false,
+   "auth": [
+    "API_KEY",
+    "OAUTH2"
+   ]
+  },
+  {
+   "name": "Tally MCP",
+   "slug": "tally_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "Tavily MCP",
+   "slug": "tavily_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "Teamleader Focus",
+   "slug": "teamleader",
+   "managed": false,
+   "auth": [
+    "OAUTH2"
+   ]
+  },
+  {
+   "name": "Templated MCP",
+   "slug": "templated_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "TheirStack MCP",
+   "slug": "theirstack_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "ThoughtSpot Spotter MCP",
+   "slug": "thoughtspot_spotter_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "Threads",
+   "slug": "threads",
+   "managed": false,
+   "auth": [
+    "OAUTH2"
+   ]
+  },
+  {
+   "name": "ThunderPhone MCP",
+   "slug": "thunderphone_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "Ticket Tailor MCP",
+   "slug": "ticket_tailor_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "Ticketdesk AI MCP",
+   "slug": "ticketdesk_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "TIDAL",
+   "slug": "tidal",
+   "managed": false,
+   "auth": [
+    "OAUTH2"
+   ]
+  },
+  {
+   "name": "Tiktok",
+   "slug": "tiktok",
+   "managed": false,
+   "auth": [
+    "OAUTH2"
+   ]
+  },
+  {
+   "name": "TinyFish MCP",
+   "slug": "tinyfish_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "Tipalti",
+   "slug": "tipalti",
+   "managed": false,
+   "auth": [
+    "OAUTH2",
+    "S2S_OAUTH2"
+   ]
+  },
+  {
+   "name": "Todoist MCP",
+   "slug": "todoist_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "Toneden",
+   "slug": "toneden",
+   "managed": false,
+   "auth": [
+    "API_KEY",
+    "OAUTH2"
+   ]
+  },
+  {
+   "name": "Transifex MCP",
+   "slug": "transifex_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "Trello MCP",
+   "slug": "trello_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "Trellus MCP",
+   "slug": "trellus_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "TrueList MCP",
+   "slug": "truelist_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "TruthScan MCP",
+   "slug": "truthscan_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "Twelve Data MCP",
+   "slug": "twelve_data_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "Twilio",
+   "slug": "twilio",
+   "managed": false,
+   "auth": [
+    "API_KEY",
+    "BASIC",
+    "S2S_OAUTH2"
+   ]
+  },
+  {
+   "name": "Twitter",
+   "slug": "twitter",
+   "managed": false,
+   "auth": [
+    "OAUTH2"
+   ]
+  },
+  {
+   "name": "Typeform MCP",
+   "slug": "typeform_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "Typefully MCP",
+   "slug": "typefully_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "Uku MCP",
+   "slug": "uku_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "Unbounce MCP",
+   "slug": "unbounce_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "Universe",
+   "slug": "universe",
+   "managed": false,
+   "auth": [
+    "OAUTH2"
+   ]
+  },
+  {
+   "name": "Unkey MCP",
+   "slug": "unkey_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "Unsplash",
+   "slug": "unsplash",
+   "managed": false,
+   "auth": [
+    "OAUTH2",
+    "API_KEY"
+   ]
+  },
+  {
+   "name": "Unstoppable Domains MCP",
+   "slug": "unstoppabledomains_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "Upstash MCP",
+   "slug": "upstash_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "UserJot MCP",
+   "slug": "userjot_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "Vantage MCP",
+   "slug": "vantage_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "Vapi MCP",
+   "slug": "vapi_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "VEED MCP",
+   "slug": "veed_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "Vercel",
+   "slug": "vercel",
+   "managed": false,
+   "auth": [
+    "OAUTH2",
+    "API_KEY"
+   ]
+  },
+  {
+   "name": "Vercel MCP",
+   "slug": "vercel_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "Vibe",
+   "slug": "vibe",
+   "managed": false,
+   "auth": [
+    "OAUTH2",
+    "S2S_OAUTH2"
+   ]
+  },
+  {
+   "name": "Vibe Prospecting MCP",
+   "slug": "vibe_prospecting_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "VideoDB MCP",
+   "slug": "videodb_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "vidIQ MCP",
+   "slug": "vidiq_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH",
+    "API_KEY"
+   ]
+  },
+  {
+   "name": "ViewMax MCP",
+   "slug": "viewmax_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "Vimeo",
+   "slug": "vimeo",
+   "managed": false,
+   "auth": [
+    "OAUTH2"
+   ]
+  },
+  {
+   "name": "VirusTotal MCP",
+   "slug": "virustotal_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "Webflow",
+   "slug": "webflow",
+   "managed": false,
+   "auth": [
+    "OAUTH2",
+    "API_KEY"
+   ]
+  },
+  {
+   "name": "Webflow MCP",
+   "slug": "webflow_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "Webshare MCP",
+   "slug": "webshare_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "Whimsical MCP",
+   "slug": "whimsical_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "Whop",
+   "slug": "whop",
+   "managed": false,
+   "auth": [
+    "API_KEY",
+    "OAUTH2"
+   ]
+  },
+  {
+   "name": "WildApricot",
+   "slug": "wild_apricot",
+   "managed": false,
+   "auth": [
+    "S2S_OAUTH2"
+   ]
+  },
+  {
+   "name": "Wispr Flow MCP",
+   "slug": "wispr_flow_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "Wix",
+   "slug": "wix",
+   "managed": false,
+   "auth": [
+    "OAUTH2",
+    "API_KEY"
+   ]
+  },
+  {
+   "name": "Wix MCP",
+   "slug": "wix_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "Wonder MCP",
+   "slug": "wonder_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "Wonderchat MCP",
+   "slug": "wonderchat_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "WoopSocial MCP",
+   "slug": "woopsocial_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "WordPress.com",
+   "slug": "wordpress_com",
+   "managed": false,
+   "auth": [
+    "OAUTH2"
+   ]
+  },
+  {
+   "name": "Workable",
+   "slug": "workable",
+   "managed": false,
+   "auth": [
+    "OAUTH2",
+    "API_KEY"
+   ]
+  },
+  {
+   "name": "Workday",
+   "slug": "workday",
+   "managed": false,
+   "auth": [
+    "OAUTH2"
+   ]
+  },
+  {
+   "name": "Workday Adaptive Planning",
+   "slug": "workday_adaptive_planning",
+   "managed": false,
+   "auth": [
+    "OAUTH2"
+   ]
+  },
+  {
+   "name": "WorkOS MCP",
+   "slug": "workos_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "X MCP",
+   "slug": "x_mcp",
+   "managed": false,
+   "auth": [
+    "OAUTH2"
+   ]
+  },
+  {
+   "name": "Xero",
+   "slug": "xero",
+   "managed": false,
+   "auth": [
+    "OAUTH2"
+   ]
+  },
+  {
+   "name": "Zelt",
+   "slug": "zelt",
+   "managed": false,
+   "auth": [
+    "OAUTH2"
+   ]
+  },
+  {
+   "name": "Zernio MCP",
+   "slug": "zernio_mcp",
+   "managed": false,
+   "auth": [
+    "DCR_OAUTH"
+   ]
+  },
+  {
+   "name": "Zoho Analytics",
+   "slug": "zoho_analytics",
+   "managed": false,
+   "auth": [
+    "OAUTH2"
+   ]
+  },
+  {
+   "name": "Zoho Billing",
+   "slug": "zoho_billing",
+   "managed": false,
+   "auth": [
+    "OAUTH2"
+   ]
+  },
+  {
+   "name": "Zoho Bookings",
+   "slug": "zoho_bookings",
+   "managed": false,
+   "auth": [
+    "OAUTH2"
+   ]
+  },
+  {
+   "name": "Zoho BugTracker",
+   "slug": "zoho_bugtracker",
+   "managed": false,
+   "auth": [
+    "OAUTH2"
+   ]
+  },
+  {
+   "name": "Zoho Calendar",
+   "slug": "zoho_calendar",
+   "managed": false,
+   "auth": [
+    "OAUTH2"
+   ]
+  },
+  {
+   "name": "Zoho Campaigns",
+   "slug": "zoho_campaigns",
+   "managed": false,
+   "auth": [
+    "OAUTH2"
+   ]
+  },
+  {
+   "name": "Zoho Cliq",
+   "slug": "zoho_cliq",
+   "managed": false,
+   "auth": [
+    "OAUTH2"
+   ]
+  },
+  {
+   "name": "Zoho Creator",
+   "slug": "zoho_creator",
+   "managed": false,
+   "auth": [
+    "OAUTH2"
+   ]
+  },
+  {
+   "name": "Zoho Expense",
+   "slug": "zoho_expense",
+   "managed": false,
+   "auth": [
+    "OAUTH2"
+   ]
+  },
+  {
+   "name": "Zoho Forms",
+   "slug": "zoho_forms",
+   "managed": false,
+   "auth": [
+    "OAUTH2"
+   ]
+  },
+  {
+   "name": "Zoho FSM",
+   "slug": "zoho_fsm",
+   "managed": false,
+   "auth": [
+    "OAUTH2"
+   ]
+  },
+  {
+   "name": "Zoho Meeting",
+   "slug": "zoho_meeting",
+   "managed": false,
+   "auth": [
+    "OAUTH2"
+   ]
+  },
+  {
+   "name": "Zoho People",
+   "slug": "zoho_people",
+   "managed": false,
+   "auth": [
+    "OAUTH2"
+   ]
+  },
+  {
+   "name": "Zoho Projects",
+   "slug": "zoho_projects",
+   "managed": false,
+   "auth": [
+    "OAUTH2"
+   ]
+  },
+  {
+   "name": "Zoho Recruit",
+   "slug": "zoho_recruit",
+   "managed": false,
+   "auth": [
+    "OAUTH2"
+   ]
+  },
+  {
+   "name": "Zoho SalesIQ",
+   "slug": "zoho_salesiq",
+   "managed": false,
+   "auth": [
+    "OAUTH2"
+   ]
+  },
+  {
+   "name": "Zoho Sheet",
+   "slug": "zoho_sheet",
+   "managed": false,
+   "auth": [
+    "OAUTH2"
+   ]
+  },
+  {
+   "name": "Zoom Team Chat",
+   "slug": "zoom_chat",
+   "managed": false,
+   "auth": [
+    "OAUTH2"
+   ]
+  },
+  {
+   "name": "Zoominfo",
+   "slug": "zoominfo",
+   "managed": false,
+   "auth": [
+    "OAUTH2"
+   ]
+  }
+ ]
+}
