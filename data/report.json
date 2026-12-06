@@ -5021,14 +5021,14 @@
       }
     ],
     "passed": false,
-    "note": "early round; re-judge of eval/results/2026-12-06-2.json by claude-sonnet-5-5"
+    "note": "early round; re-judge of eval/results/2026-12-06-2.json by claude-sonnet-5-5; The 0.20 USD cap stopped this judging before linkedin; linkedin and twitter were judged once more in a second call with the same setup at 2026-12-06T22:33:00.810Z and added here. Every app is judged once."
   },
   "runs": [
     {
       "run_at": "2026-12-06T20:21:56.867Z",
       "judged_at": "2026-12-06T22:30:26.733Z",
       "source": "eval/results/2026-12-06-2-rejudge-4.json",
-      "note": "early round; re-judge of eval/results/2026-12-06-2.json by claude-sonnet-5-5",
+      "note": "early round; re-judge of eval/results/2026-12-06-2.json by claude-sonnet-5-5; The 0.20 USD cap stopped this judging before linkedin; linkedin and twitter were judged once more in a second call with the same setup at 2026-12-06T22:33:00.810Z and added here. Every app is judged once.",
       "checks": [
         {
           "check": "Runs that finish with a valid guide",

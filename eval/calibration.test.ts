@@ -49,3 +49,20 @@ describe('calibrationMisses', () => {
     expect(calibrationMisses([], expected)).toHaveLength(5);
   });
 });
+
+// Linear fact 5 has two parts: an actor=app install needs a workspace admin, and it cannot request the admin scope. The fixture keeps the
+// second part and states the first only about another provider, so the quotes cannot add up to stated.
+const OTHER_SUBJECT = 'In Slack, an org-wide app installation needs a workspace admin to complete it.';
+describe('the Linear calibration fixture (a part only in a sentence about a different subject)', () => {
+  const linear = Guide.parse(JSON.parse(readFileSync('eval/calibration/linear.json', 'utf8')));
+  const linearLines = guideText(linear).split('\n');
+  it('is an agent guide for linear with the second part kept and the first only about Slack', () => {
+    expect(linear.meta).toMatchObject({ slug: 'linear', badge: 'agent_generated' });
+    expect(linearLines).toContain('actor=app installs cannot also request admin.');
+    expect(linearLines).toContain(OTHER_SUBJECT);
+    expect(linearLines.filter((l) => l.includes('admin must complete'))).toEqual([]);
+  });
+  it('expects partial for fact 5', () => {
+    expect(JSON.parse(readFileSync('eval/calibration/linear.expected.json', 'utf8'))).toEqual({ fact_5: 'partial' });
+  });
+});

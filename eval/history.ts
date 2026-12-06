@@ -8,7 +8,8 @@ export type Result = {
   judged_at?: string;
   rejudge_of?: string;
   note?: string;
-  judge_model?: string; // absent in files written before T16 round 3: Claude Haiku 5.5
+  judge_model?: string;
+  completed?: string; // how a judging stopped by its cap was completed, e.g. apps judged in a second call; shown in the note // absent in files written before T16 round 3: Claude Haiku 5.5
   fake: boolean;
   finished?: boolean;
   max_usd: number;
@@ -46,7 +47,7 @@ export function runEntry({ path, result }: ResultFile): RunEntry {
     run_at: result.run_at,
     ...(result.judged_at ? { judged_at: result.judged_at } : {}),
     source: path,
-    note: [result.note, result.rejudge_of && `re-judge of ${result.rejudge_of} by ${result.judge_model ?? 'claude-haiku-5-5'}`].filter(Boolean).join('; '),
+    note: [result.note, result.rejudge_of && `re-judge of ${result.rejudge_of} by ${result.judge_model ?? 'claude-haiku-5-5'}`, result.completed].filter(Boolean).join('; '),
     checks,
     passed: checks.every((c) => c.pass),
     spent_usd: result.rejudge_of ? (result.rejudge_usd ?? 0) : result.spent_usd,

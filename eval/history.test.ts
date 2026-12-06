@@ -62,4 +62,11 @@ describe('runEntry', () => {
     expect(runEntry(file('y.json', { rejudge_of: 'z.json', rejudge_usd: 0.01 })).note).toBe('re-judge of z.json by claude-haiku-5-5'); // no judge_model: written before Sonnet
     expect(runEntry(file('w.json', { rejudge_of: 'z.json', judge_model: 'claude-sonnet-5-5' })).note).toBe('re-judge of z.json by claude-sonnet-5-5');
   });
+
+  it('adds how a capped judging was completed to the note, so /report shows it', () => {
+    const completed = 'linkedin and twitter judged in a second call';
+    expect(runEntry(file('v.json', { note: 'early round', rejudge_of: 'z.json', judge_model: 'claude-sonnet-5-5', completed })).note).toBe(
+      'early round; re-judge of z.json by claude-sonnet-5-5; linkedin and twitter judged in a second call',
+    );
+  });
 });
