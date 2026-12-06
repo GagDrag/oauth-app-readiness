@@ -1,9 +1,41 @@
-import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import * as z from 'zod';
 import { Guide, GuideDraft, verifiedShare } from './guide';
 
-const seed = () => JSON.parse(readFileSync('data/guides/github.json', 'utf8'));
+// A small valid guide owned by this file, so editing a seed in data/guides/ cannot change these tests (data/data.test.ts checks the seeds).
+const day = '2026-12-06';
+const claim = (over: object = {}) => ({ text: 'A claim.', level: 'docs', sources: [{ url: 'https://example.com/docs', quote: 'A quote.' }], checked_on: day, verify: 'pending', ...over });
+const unsourced = () => claim({ level: 'unverified', sources: [], verify: 'no_source' });
+const stage = () => ({ band: 'unknown', time: unsourced(), conditions: [] });
+const fixture = (): any => ({
+  meta: {
+    schema_version: 1,
+    slug: 'acme',
+    app: 'Acme',
+    toolkit: '',
+    composio_status: 'not_in_composio',
+    badge: 'hand_checked',
+    checked_on: day,
+    not_found: [{ section: 'cost', what: 'No price list.', checked: ['https://example.com/pricing'] }],
+    field_notes: [{ id: '1', date: day, did: 'Created the app', saw: 'It worked', minutes: 3 }],
+    run: { model: '', cost_usd: 0, seconds: 0 },
+  },
+  body: {
+    summary: unsourced(),
+    tracks: [{ name: 'Default', scopes: [], difficulty: 'self_serve', cost_to_unlimited: 'none', stages: { own_account: stage(), limited: stage(), unlimited: stage() }, traction_gate: [] }],
+    composio: { today: unsourced(), move_when: unsourced(), own_vs_managed: unsourced() },
+    cost: [],
+    listing: [claim({ level: 'community', sources: [{ url: 'https://forum.example.com/t/1', quote: '' }] })],
+    customer_approval: [],
+    steps: [],
+    requirements: [],
+    gotchas: [claim()],
+    upcoming: [],
+    blockers: [],
+    agent_can: [],
+  },
+});
+// Each needle matches only the message of the rule under test, so the test fails if that rule is removed.
 const rejects = (g: unknown, needle: RegExp) => {
   const r = Guide.safeParse(g);
   expect(r.success).toBe(false);
@@ -11,62 +43,78 @@ const rejects = (g: unknown, needle: RegExp) => {
 };
 
 describe('Guide', () => {
-  it('accepts the hand-checked GitHub seed', () => {
-    expect(() => Guide.parse(seed())).not.toThrow();
+  it('accepts the fixture', () => {
+    expect(Guide.safeParse(fixture()).error).toBeUndefined();
+  });
+
+  it('a guide has 1 to 4 tracks', () => {
+    const g = fixture();
+    g.body.tracks = [];
+    rejects(g, /1 to 4 tracks/);
   });
 
   it('rule 1: a docs claim needs an http(s) source with a quote', () => {
-    const g = seed();
+    const g = fixture();
     g.body.gotchas[0].sources[0].quote = '  ';
-    rejects(g, /docs/);
+    rejects(g, /a docs claim needs/);
   });
 
   it('rule 2: a community claim needs an http(s) source', () => {
-    const g = seed();
-    g.body.listing[1].sources[0].url = '#fn-1';
-    rejects(g, /community/);
+    const g = fixture();
+    g.body.listing[0].sources[0].url = '#fn-1';
+    rejects(g, /a community claim needs/);
   });
 
   it('rule 3: an agent-generated guide never holds tested', () => {
-    const g = seed();
+    const g = fixture();
     g.meta.badge = 'agent_generated';
-    g.meta.field_notes = [{ id: '1', date: '2026-12-06', did: 'Created the app', saw: 'It worked', minutes: 3 }];
-    g.body.gotchas[0] = { ...g.body.gotchas[0], level: 'tested', sources: [{ url: '#fn-1', quote: '' }] };
-    rejects(g, /tested/);
+    g.body.gotchas[0] = claim({ level: 'tested', sources: [{ url: '#fn-1', quote: '' }] });
+    rejects(g, /only a hand-checked guide/);
   });
 
   it('rule 3: tested needs a #fn- source that matches a field note', () => {
-    const g = seed();
-    g.meta.field_notes = [{ id: '1', date: '2026-12-06', did: 'Created the app', saw: 'It worked', minutes: 3 }];
-    g.body.gotchas[0] = { ...g.body.gotchas[0], level: 'tested', sources: [{ url: '#fn-2', quote: '' }] };
-    rejects(g, /field note/);
+    const g = fixture();
+    g.body.gotchas[0] = claim({ level: 'tested', sources: [{ url: '#fn-2', quote: '' }] });
+    rejects(g, /matches a field note/);
     g.body.gotchas[0].sources[0].url = '#fn-1';
     expect(Guide.safeParse(g).success).toBe(true);
   });
 
   it('rule 4: no sources means unverified and no_source', () => {
-    const g = seed();
-    g.body.gotchas[0].sources = [];
-    rejects(g, /no source/);
+    const g = fixture();
+    g.body.gotchas[0] = claim({ level: 'unverified', sources: [] });
+    rejects(g, /a claim with no source/);
   });
 
   it('rule 5: rejects a javascript: URL', () => {
-    const g = seed();
-    g.body.gotchas[0].sources[0].url = 'javascript:alert(1)';
-    rejects(g, /http/);
+    const g = fixture();
+    g.body.gotchas[0] = claim({ level: 'unverified', sources: [{ url: 'javascript:alert(1)', quote: '' }] });
+    rejects(g, /source URLs must be/);
   });
 
-  it('rule 5: a not-found entry names at least one checked URL', () => {
-    const g = seed();
+  it('rule 5: a not-found entry names at least one checked http(s) URL', () => {
+    const g = fixture();
     g.meta.not_found[0].checked = [];
-    rejects(g, /not.found/i);
+    rejects(g, /must name at least one checked/);
+    const h = fixture();
+    h.meta.not_found[0].checked = ['javascript:alert(1)'];
+    rejects(h, /must name at least one checked/);
+  });
+
+  it('official_domains defaults to empty and holds host names only', () => {
+    expect(Guide.parse(fixture()).meta.official_domains).toEqual([]);
+    const g = fixture();
+    g.meta.official_domains = ['docs.github.com', 'github.com'];
+    expect(Guide.parse(g).meta.official_domains).toEqual(['docs.github.com', 'github.com']);
+    g.meta.official_domains = ['https://github.com/x'];
+    expect(Guide.safeParse(g).success).toBe(false);
   });
 
   it('rule 6: rejects unknown keys', () => {
-    const g = seed();
+    const g = fixture();
     g.body.gotchas[0].confidence = 0.9;
     expect(Guide.safeParse(g).success).toBe(false);
-    const h = seed();
+    const h = fixture();
     h.meta.extra = true;
     expect(Guide.safeParse(h).success).toBe(false);
   });
@@ -74,14 +122,11 @@ describe('Guide', () => {
 
 describe('verifiedShare', () => {
   it('counts confirmed claims out of claims with an http(s) source', () => {
-    const g = Guide.parse(seed());
-    const before = verifiedShare(g);
-    expect(before.n).toBe(0);
-    expect(before.m).toBeGreaterThan(10);
+    const g = Guide.parse(fixture());
+    expect(verifiedShare(g)).toEqual({ n: 0, m: 2 });
     g.body.gotchas[0].verify = 'confirmed';
-    g.body.gotchas[1].verify = 'confirmed';
     g.body.summary.verify = 'confirmed'; // no source: never counted
-    expect(verifiedShare(g)).toEqual({ n: 2, m: before.m });
+    expect(verifiedShare(g)).toEqual({ n: 1, m: 2 });
   });
 });
 

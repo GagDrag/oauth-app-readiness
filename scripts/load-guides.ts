@@ -12,6 +12,7 @@ if (target !== '--local' && target !== '--remote') {
   process.exit(1);
 }
 
+const D1_MAX_STATEMENT_BYTES = 100_000; // D1 rejects a single SQL statement larger than 100 KB
 const sql = (s: string) => `'${s.replaceAll("'", "''")}'`;
 const now = new Date().toISOString();
 const statements: string[] = [];
@@ -20,10 +21,12 @@ for (const dir of ['data/guides', 'data/batch/guides']) {
   for (const file of readdirSync(dir).filter((f) => f.endsWith('.json'))) {
     const guide = Guide.parse(JSON.parse(readFileSync(join(dir, file), 'utf8'))); // throws with the failing rule
     if (`${guide.meta.slug}.json` !== file) throw new Error(`${dir}/${file}: slug is ${guide.meta.slug}`);
-    statements.push(
+    const statement =
       `INSERT INTO guides (slug, json, badge, status, updated_at) VALUES (${sql(guide.meta.slug)}, ${sql(JSON.stringify(guide))}, ${sql(guide.meta.badge)}, 'ready', ${sql(now)}) ` +
-        `ON CONFLICT(slug) DO UPDATE SET json = excluded.json, badge = excluded.badge, status = 'ready', updated_at = excluded.updated_at;`,
-    );
+        `ON CONFLICT(slug) DO UPDATE SET json = excluded.json, badge = excluded.badge, status = 'ready', updated_at = excluded.updated_at;`;
+    const bytes = Buffer.byteLength(statement);
+    if (bytes > D1_MAX_STATEMENT_BYTES) throw new Error(`${dir}/${file}: the INSERT is ${bytes} bytes, over D1's 100 KB statement limit. Shorten the guide.`);
+    statements.push(statement);
   }
 }
 

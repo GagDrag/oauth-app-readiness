@@ -6,6 +6,7 @@ import { normalise } from '../shared/slug';
 import { INDEX_SQL } from './index-sql';
 import { capUsd, decide, RESERVE_USD, type DecideInput } from './limits';
 import { sseStream } from './sse';
+import { measure } from './measure';
 import { verifyTurnstile } from './turnstile';
 
 const json = (body: unknown, status = 200) => Response.json(body, { status, headers: { 'cache-control': 'no-store' } });
@@ -20,6 +21,7 @@ export default {
     const guide = pathname.match(/^\/api\/guides\/([a-z0-9_]+)$/);
     if (get && guide) return getGuide(env, guide[1]);
     if (request.method === 'POST' && pathname === '/api/generate') return generate(request, env, ctx);
+    if (request.method === 'POST' && pathname === '/api/_measure') return measure(request, env, ctx); // TEMPORARY (T00 spike)
     return json({ error: 'Not found.' }, 404);
   },
 } satisfies ExportedHandler<Env>;
