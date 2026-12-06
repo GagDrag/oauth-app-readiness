@@ -1,0 +1,218 @@
+[
+  {
+    "slug": "linkedin",
+    "claim": "Community Management must be the only product on its app (re-check 12)",
+    "outcome": "corrected",
+    "before": "Community Management must be the only product on its app, so a dev who wants sign-in and Page posting needs two client IDs.",
+    "after": "The only-product rule holds for the Development tier request. After Standard tier approval, LinkedIn's FAQ says you can request it on an existing Advertising API app and discard the verification app.",
+    "source": "https://learn.microsoft.com/en-us/linkedin/marketing/community-management/community-management-overview",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "linkedin",
+    "claim": "Rejected Community Management app cannot re-apply (re-check 12)",
+    "outcome": "confirmed",
+    "before": "A rejected app cannot re-apply for Development or Standard tier; create a new app and submit a new Development tier request.",
+    "after": "A rejected app cannot re-apply for Development or Standard tier; create a new app and submit a new Development tier request.",
+    "source": "https://learn.microsoft.com/en-us/linkedin/marketing/community-management-app-review",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "linkedin",
+    "claim": "Insufficient Details gets a Reapply button (re-check 12)",
+    "outcome": "confirmed",
+    "before": "Exception: an \"Insufficient Details\" outcome gets a Reapply button on the same app.",
+    "after": "Exception: an \"Insufficient Details\" outcome gets a Reapply button on the same app.",
+    "source": "https://learn.microsoft.com/en-us/linkedin/shared/linkedin-api-partner-support-guide",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "linkedin",
+    "claim": "Two client IDs for sign-in plus Page access",
+    "outcome": "corrected",
+    "before": "A dev who wants both sign-in and Page posting needs two client IDs.",
+    "after": "Two apps is the safe default but not proven necessary: LinkedIn does not say whether Standard tier can be added to an app with Sign In with LinkedIn using OpenID Connect. 2 developer reports (GitHub, 2026) use two apps.",
+    "source": "https://learn.microsoft.com/en-us/linkedin/marketing/community-management/community-management-overview",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "linkedin",
+    "claim": "Composio redirect URI v1 and v3 (re-check 15)",
+    "outcome": "confirmed",
+    "before": "Composio documents the v3 callback /api/v3/toolkits/auth/callback; toolkit pages still show the v1 /api/v1/auth-apps/add, and both are supported.",
+    "after": "Composio documents the v3 callback /api/v3/toolkits/auth/callback; toolkit pages still show the v1 /api/v1/auth-apps/add, and both are supported.",
+    "source": "https://docs.composio.dev/docs/authentication/white-labeling-authentication.md",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "linkedin",
+    "claim": "Redirect URI to register for LinkedIn",
+    "outcome": "corrected",
+    "before": "Add the redirect URL https://backend.composio.dev/api/v1/auth-apps/add.",
+    "after": "Register the redirect URI your Composio auth config shows; Composio pages show both a v1 and a v3 value, and they must match exactly.",
+    "source": "https://docs.composio.dev/toolkits/linkedin.md",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "linkedin",
+    "claim": "Track 1 difficulty: self_serve",
+    "outcome": "confirmed",
+    "before": "Sign In with LinkedIn using OpenID Connect and Share on LinkedIn are Open Permissions, available to all developers without special approval.",
+    "after": "Sign In with LinkedIn using OpenID Connect and Share on LinkedIn are Open Permissions, available to all developers without special approval.",
+    "source": "https://learn.microsoft.com/en-us/linkedin/shared/authentication/getting-access",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "linkedin",
+    "claim": "Track 1 own_account time: minutes",
+    "outcome": "confirmed",
+    "before": "The open products are added from the Products tab by self-service, with no review.",
+    "after": "The open products are added from the Products tab by self-service, with no review.",
+    "source": "https://learn.microsoft.com/en-us/linkedin/shared/authentication/getting-access",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "linkedin",
+    "claim": "Track 1 condition: app tied to a LinkedIn Page for good",
+    "outcome": "confirmed",
+    "before": "Apps are permanently associated with a LinkedIn Page and cannot be transferred.",
+    "after": "Apps are permanently associated with a LinkedIn Page and cannot be transferred.",
+    "source": "https://www.linkedin.com/help/linkedin/answer/a1667239",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "linkedin",
+    "claim": "Track 1 limited stage: none",
+    "outcome": "confirmed",
+    "before": "No user cap, test-user list or warning screen found for the open products.",
+    "after": "No user cap, test-user list or warning screen found for the open products.",
+    "source": "https://learn.microsoft.com/en-us/linkedin/shared/authentication/getting-access",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "linkedin",
+    "claim": "Track 1 unlimited time: minutes, no production review",
+    "outcome": "confirmed",
+    "before": "Any member can connect once the open products are added; no production review or cap.",
+    "after": "Any member can connect once the open products are added; no production review or cap.",
+    "source": "https://learn.microsoft.com/en-us/linkedin/shared/authentication/getting-access",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "linkedin",
+    "claim": "Track 1 condition: 60-day tokens, no refresh token",
+    "outcome": "confirmed",
+    "before": "Access tokens last 60 days; programmatic refresh tokens are for a limited set of partners.",
+    "after": "Access tokens last 60 days; programmatic refresh tokens are for a limited set of partners.",
+    "source": "https://learn.microsoft.com/en-us/linkedin/shared/authentication/authorization-code-flow",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "linkedin",
+    "claim": "Track 1 condition: Share on LinkedIn daily limits",
+    "outcome": "confirmed",
+    "before": "Share on LinkedIn: 150 requests per member and 100,000 per app per day.",
+    "after": "Share on LinkedIn: 150 requests per member and 100,000 per app per day.",
+    "source": "https://learn.microsoft.com/en-us/linkedin/consumer/integrations/self-serve/share-on-linkedin",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "linkedin",
+    "claim": "Track 2 difficulty",
+    "outcome": "corrected",
+    "before": "Community Management difficulty: heavy review.",
+    "after": "Community Management difficulty: partner_gated (legal entity, business email, Page super-admin verification, two tiers).",
+    "source": "https://learn.microsoft.com/en-us/linkedin/marketing/community-management-app-review",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "linkedin",
+    "claim": "Track 2 own_account time: no published time, community waits",
+    "outcome": "corrected",
+    "before": "Three projects blocked waiting on Community Management review: shots #417, trypost PR #555, halimiz-podcast #54.",
+    "after": "trypost PR #555 is a code change, not a wait report. The 3 open waits are smalley-website #31 (since 2026-07-20), shots #417 (since 2026-11-04) and halimiz-podcast #54 (since 2026-12-01).",
+    "source": "https://github.com/trypostit/trypost/pull/555",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "linkedin",
+    "claim": "Track 2 condition: registered legal organizations only",
+    "outcome": "confirmed",
+    "before": "Community Management is only for registered legal organizations with commercial use cases.",
+    "after": "Community Management is only for registered legal organizations with commercial use cases.",
+    "source": "https://learn.microsoft.com/en-us/linkedin/marketing/community-management-app-review",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "linkedin",
+    "claim": "Track 2 limited: Development tier call limits",
+    "outcome": "confirmed",
+    "before": "Development tier: 500 calls per app and 100 per member per 24 hours.",
+    "after": "Development tier: 500 calls per app and 100 per member per 24 hours.",
+    "source": "https://learn.microsoft.com/en-us/linkedin/marketing/increasing-access",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "linkedin",
+    "claim": "Track 2 limited: apply for Standard within twelve months",
+    "outcome": "confirmed",
+    "before": "If you do not apply for Standard tier within twelve months, LinkedIn removes API access.",
+    "after": "If you do not apply for Standard tier within twelve months, LinkedIn removes API access.",
+    "source": "https://learn.microsoft.com/en-us/linkedin/marketing/lms-faq",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "linkedin",
+    "claim": "Track 2 unlimited time: community range",
+    "outcome": "confirmed",
+    "before": "No official time. A Reddit commenter waited 3 months (via envoapi.com); vendor blogs estimate 1 to 4 weeks and 3 to 4 months.",
+    "after": "No official time. A Reddit commenter waited 3 months (via envoapi.com); vendor blogs estimate 1 to 4 weeks and 3 to 4 months.",
+    "source": "https://www.getphyllo.com/post/linkedin-api-access-in-2026-partner-program-approval-timeline-alternatives",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "linkedin",
+    "claim": "Track 2 unlimited condition: Standard tier rejection burns the app",
+    "outcome": "confirmed",
+    "before": "A rejected Standard tier request cannot be re-applied with the existing app.",
+    "after": "A rejected Standard tier request cannot be re-applied with the existing app.",
+    "source": "https://learn.microsoft.com/en-us/linkedin/marketing/community-management-app-review",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "linkedin",
+    "claim": "Composio today: managed app",
+    "outcome": "confirmed",
+    "before": "LinkedIn has a Composio managed app; default scopes openid, profile, email, w_member_social.",
+    "after": "LinkedIn has a Composio managed app; default scopes openid, profile, email, w_member_social.",
+    "source": "https://docs.composio.dev/toolkits/linkedin.md",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "linkedin",
+    "claim": "Composio move_when: users must reconnect",
+    "outcome": "confirmed",
+    "before": "Moving from the managed app to your own OAuth app means existing users must reconnect.",
+    "after": "Moving from the managed app to your own OAuth app means existing users must reconnect.",
+    "source": "https://docs.composio.dev/docs/migration-guide/managed-to-own-app.md",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "linkedin",
+    "claim": "Composio own_vs_managed: own app better",
+    "outcome": "confirmed",
+    "before": "Use your own app for production to avoid the shared app's strict rate limits and show your own name and logo.",
+    "after": "Use your own app for production to avoid the shared app's strict rate limits and show your own name and logo.",
+    "source": "https://docs.composio.dev/toolkits/linkedin.md",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "linkedin",
+    "claim": "Cost: no API access fee",
+    "outcome": "confirmed",
+    "before": "No fee found for API access on the open products or Community Management.",
+    "after": "No fee found for API access on the open products or Community Management.",
+    "source": "https://learn.microsoft.com/en-us/linkedin/marketing/increasing-access",
+    "checked_on": "2026-12-06"
+  }
+]

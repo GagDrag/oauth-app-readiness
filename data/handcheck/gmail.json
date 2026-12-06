@@ -1,0 +1,182 @@
+[
+  {
+    "slug": "gmail",
+    "claim": "Workspace AI Tools Addendum: AI agent tools must use a Google MCP",
+    "outcome": "corrected",
+    "before": "Upcoming item: from 2027-02-01 external AI agents must use MCP or gwscli; the Addendum (2026-11-24) says agent tools must use a Google MCP; Composio Gmail toolkit likely covered (inferred).",
+    "after": "Gotcha with no future date: the Addendum says a tool that obtains Workspace user data must use a Google MCP where it is or is driven by an AI agent. Separate unverified claim: whether an agent built on Composio counts is not stated by Google or Composio.",
+    "source": "https://workspace.google.com/terms/ai-tools/",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "gmail",
+    "claim": "Quota page: external AI agents held to Standard Tier from 2027-02-01",
+    "outcome": "corrected",
+    "before": "From 2027-02-01 external AI agents calling Workspace REST APIs directly get Standard Tier quotas and must use MCP or gwscli.",
+    "after": "Upcoming 2027-02-01: external AI agents calling Workspace REST APIs directly are limited to Standard Tier quotas. The page does not define \"external\" and exempts internal agentic use; the MCP line sits under the Scaled Tier.",
+    "source": "https://developers.google.com/workspace/guides/quota-pricing",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "gmail",
+    "claim": "CASA lab price (TAC)",
+    "outcome": "corrected",
+    "before": "TAC AL1 Basic $675 and Premium $855; AL2 about $3.6k to $5.4k; vendor page not re-confirmed (Cloudflare challenge).",
+    "after": "One authorised lab (TAC) lists 4,500 US dollars a year for AL2, and 675 to 855 for AL1; community level, one lab's own price, page loaded today. $3,600 is an AL1 bundle and $5,400 an AL2 bundle with SOC 2 and HIPAA.",
+    "source": "https://casa.tacsecurity.com/",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "gmail",
+    "claim": "Google charges no fee for the security assessment",
+    "outcome": "confirmed",
+    "before": "Google does not charge the developer any fees for security assessment; you pay the lab.",
+    "after": "Google does not charge the developer any fees for security assessment; you pay the lab.",
+    "source": "https://support.google.com/cloud/answer/13463817",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "gmail",
+    "claim": "100-new-user cap covers the project lifetime and cannot be reset",
+    "outcome": "confirmed",
+    "before": "Unverified production apps are capped at 100 new users over the whole life of the project; the cap cannot be reset.",
+    "after": "Unverified production apps are capped at 100 new users over the whole life of the project; the cap cannot be reset.",
+    "source": "https://support.google.com/cloud/answer/15549945",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "gmail",
+    "claim": "Unverified app screen and 100 new users before verification",
+    "outcome": "confirmed",
+    "before": "Unverified apps show the unverified app screen and are limited to 100 new users.",
+    "after": "Unverified apps show the unverified app screen and are limited to 100 new users.",
+    "source": "https://support.google.com/cloud/answer/7454865",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "gmail",
+    "claim": "Personal mode skips verification, cap and 7-day expiry; one-time choice",
+    "outcome": "confirmed",
+    "before": "Personal mode needs no verification, has no user cap or 7-day expiry, and cannot be changed to External or Internal later.",
+    "after": "Personal mode needs no verification, has no user cap or 7-day expiry, and cannot be changed to External or Internal later.",
+    "source": "https://support.google.com/cloud/answer/15549945",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "gmail",
+    "claim": "Testing mode: 100 test users, warning screen, 7-day authorization expiry",
+    "outcome": "confirmed",
+    "before": "Testing is limited to 100 test users who see a warning; their authorizations and refresh tokens expire after 7 days.",
+    "after": "Testing is limited to 100 test users who see a warning; their authorizations and refresh tokens expire after 7 days.",
+    "source": "https://support.google.com/cloud/answer/15549945",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "gmail",
+    "claim": "Internal user type: org members only, admin may need to allow restricted Gmail scopes",
+    "outcome": "confirmed",
+    "before": "Internal apps are limited to the organization and need no verification; admins may need to allow restricted Gmail scopes.",
+    "after": "Internal apps are limited to the organization and need no verification; admins may need to allow restricted Gmail scopes.",
+    "source": "https://support.google.com/cloud/answer/15549945",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "gmail",
+    "claim": "Limited stage opens on publishing, before verification",
+    "outcome": "confirmed",
+    "before": "Publishing the app to production does not verify it.",
+    "after": "Publishing the app to production does not verify it.",
+    "source": "https://docs.composio.dev/toolkits/gmail.md",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "gmail",
+    "claim": "Track 1 difficulty: Composio default scopes are restricted",
+    "outcome": "confirmed",
+    "before": "Composio requests https://mail.google.com/, a restricted scope, so a public app needs restricted-scope verification and possibly a security assessment.",
+    "after": "Composio requests https://mail.google.com/, a restricted scope, so a public app needs restricted-scope verification and possibly a security assessment.",
+    "source": "https://docs.composio.dev/toolkits/gmail.md",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "gmail",
+    "claim": "Track 1 production time",
+    "outcome": "corrected",
+    "before": "Plan 2 to 4 months for restricted Gmail scopes; the official 6 weeks is a floor (inferred).",
+    "after": "Google estimates 2-3 business days for brand verification and 6 weeks for restricted-scope verification, not guaranteed. 3 developer reports (2026) took about 2 to 3 months, or 6+ weeks with no answer after a resubmission. No own estimate is given.",
+    "source": "https://support.google.com/cloud/answer/13463817",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "gmail",
+    "claim": "Restricted scopes need a yearly security assessment when data passes through a server",
+    "outcome": "confirmed",
+    "before": "Restricted-scope apps that access data through a third-party server need a security assessment, reverified at least every 12 months.",
+    "after": "Restricted-scope apps that access data through a third-party server need a security assessment, reverified at least every 12 months.",
+    "source": "https://developers.google.com/identity/protocols/oauth2/production-readiness/restricted-scope-verification",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "gmail",
+    "claim": "Track 2 (gmail.send) difficulty and time",
+    "outcome": "confirmed",
+    "before": "gmail.send is a sensitive scope; sensitive verification takes up to 10 days (developer page) or 10 business days (FAQ).",
+    "after": "gmail.send is a sensitive scope; sensitive verification takes up to 10 days (developer page) or 10 business days (FAQ).",
+    "source": "https://developers.google.com/identity/protocols/oauth2/production-readiness/sensitive-scope-verification",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "gmail",
+    "claim": "Google sets the CASA assurance level; AL2 stays AL2",
+    "outcome": "confirmed",
+    "before": "Google assigns AL1 or AL2; once validated at AL2 an app stays at AL2.",
+    "after": "Google assigns AL1 or AL2; once validated at AL2 an app stays at AL2.",
+    "source": "https://support.google.com/cloud/answer/13465431",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "gmail",
+    "claim": "Composio box: managed app exists, quota shared, some scopes blocked",
+    "outcome": "confirmed",
+    "before": "Gmail has a Composio managed app; its quota is shared with other users; gmail.settings.basic can hit the app-blocked screen on it.",
+    "after": "Gmail has a Composio managed app; its quota is shared with other users; gmail.settings.basic can hit the app-blocked screen on it.",
+    "source": "https://docs.composio.dev/toolkits/gmail.md",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "gmail",
+    "claim": "Composio box: moving to your own app forces reconnects",
+    "outcome": "confirmed",
+    "before": "Existing users must reconnect when you move from the managed app to your own OAuth app.",
+    "after": "Existing users must reconnect when you move from the managed app to your own OAuth app.",
+    "source": "https://docs.composio.dev/docs/migration-guide/managed-to-own-app.md",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "gmail",
+    "claim": "Composio box: own app needs verification and a domain you own",
+    "outcome": "confirmed",
+    "before": "With default scopes your own app needs restricted-scope verification and a verified domain, so you need a callback on your own domain.",
+    "after": "With default scopes your own app needs restricted-scope verification and a verified domain, so you need a callback on your own domain.",
+    "source": "https://composio.dev/auth/gmail",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "gmail",
+    "claim": "Redirect URI: v1 and v3 both documented",
+    "outcome": "confirmed",
+    "before": "Register the v3 callback; toolkit pages show v1 /api/v1/auth-apps/add; both work per Composio docs.",
+    "after": "Copy the redirect URI your auth config shows and register exactly that in Google; Composio calls v1 a supported legacy callback.",
+    "source": "https://docs.composio.dev/docs/authentication/white-labeling-authentication.md",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "gmail",
+    "claim": "Own-domain callback forwarder for Google verification",
+    "outcome": "corrected",
+    "before": "composio-auth.md: custom domain none; providers-hard.md: likely fix is a 302 forwarder, inferred.",
+    "after": "Docs: Google makes you verify every domain on the OAuth client and you cannot verify composio.dev; Composio documents a 302 callback forwarder on your own domain. Shown as a step and a gotcha.",
+    "source": "https://composio.dev/auth/gmail",
+    "checked_on": "2026-12-06"
+  }
+]

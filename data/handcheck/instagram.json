@@ -1,0 +1,227 @@
+[
+  {
+    "slug": "instagram",
+    "claim": "Re-check 10: new Meta apps cannot set up Instagram Login; Unified Login needs a business portfolio",
+    "outcome": "confirmed",
+    "before": "Newly created Meta apps cannot set up \"Instagram API with Instagram Login\"; they get Unified Login, which needs a business portfolio.",
+    "after": "Newly created Meta apps cannot set up \"Instagram API with Instagram Login\"; they get Unified Login, which needs a business portfolio.",
+    "source": "https://developers.facebook.com/documentation/instagram-platform/instagram-api-with-instagram-login/migration-guide.md",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "instagram",
+    "claim": "Re-check 10: start date of the Instagram Login change",
+    "outcome": "corrected",
+    "before": "As of late October 2026, new Meta apps cannot use \"API setup with Instagram login\".",
+    "after": "Reported from late October 2026 (4 GitHub issues, Oct to Nov 2026). Meta's migration guide gives no date and the Instagram changelog has no entry.",
+    "source": "https://developers.facebook.com/documentation/instagram-platform/changelog.md",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "instagram",
+    "claim": "Re-check 11: Meta App Review time",
+    "outcome": "corrected",
+    "before": "Official \"less than one week\" per round; Meta's dashboard now says \"Most submissions are reviewed within 20 days\", real rounds 8-22 days.",
+    "after": "Meta's docs say under a week, often 2-3 days, per submission. Shown beside it: 3 vendor blogs (2026) report the dashboard estimates about 20 days per round; they disagree on the date (June, August, November 2026) and on days or business days. The dashboard could not be seen.",
+    "source": "https://developers.facebook.com/docs/resp-plat-initiatives/app-review/introduction",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "instagram",
+    "claim": "Instagram Clock 2 range",
+    "outcome": "corrected",
+    "before": "Any business can connect in roughly 3 weeks to 3 months in 2026 (rounds of 8-22 days, often 2-3 rounds).",
+    "after": "Band weeks. Time shows the official figure and the vendor 20-day reports side by side; the 3 weeks to 3 months range rested on search summaries and was dropped.",
+    "source": "https://developers.facebook.com/docs/resp-plat-initiatives/app-review/introduction",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "instagram",
+    "claim": "Re-check 15: Composio redirect URI v1 and v3",
+    "outcome": "confirmed",
+    "before": "Register https://backend.composio.dev/api/v3/toolkits/auth/callback; toolkit pages still show the v1 /api/v1/auth-apps/add; both work per Composio docs.",
+    "after": "Copy the redirect URI your auth config shows; Composio names v3 and calls v1 a supported legacy callback. The Instagram auth config defaults to v1.",
+    "source": "https://docs.composio.dev/docs/authentication/white-labeling-authentication.md",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "instagram",
+    "claim": "Composio Instagram default scopes",
+    "outcome": "corrected",
+    "before": "Toolkit page: no own-app steps, no redirect URI, no default scopes on the page.",
+    "after": "The toolkit page's auth config data lists default scopes instagram_business_basic, instagram_business_manage_messages, instagram_business_manage_comments, instagram_business_content_publish, instagram_business_manage_insights, and the v1 redirect URI as default.",
+    "source": "https://docs.composio.dev/toolkits/instagram",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "instagram",
+    "claim": "Track 1 difficulty: heavy_review",
+    "outcome": "confirmed",
+    "before": "Instagram: heavy review; every permission needs App Review with screencasts plus Business Verification.",
+    "after": "Instagram: heavy review; every permission needs App Review with screencasts plus Business Verification.",
+    "source": "https://developers.facebook.com/documentation/instagram-platform/instagram-api-with-unified-login/permissions.md",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "instagram",
+    "claim": "Track 2 difficulty: review_for_public_use",
+    "outcome": "confirmed",
+    "before": "Facebook Login public_profile and email: no App Review, but Advanced Access needs Business Verification and Live mode.",
+    "after": "Facebook Login public_profile and email: no App Review, but Advanced Access needs Business Verification and Live mode.",
+    "source": "https://developers.facebook.com/documentation/facebook-login/guides/permissions/review.md",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "instagram",
+    "claim": "Track 3 difficulty: heavy_review",
+    "outcome": "confirmed",
+    "before": "Every other Facebook Login permission needs App Review with a screencast.",
+    "after": "Every other Facebook Login permission needs App Review with a screencast.",
+    "source": "https://developers.facebook.com/documentation/development/create-an-app/facebook-login-use-case.md",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "instagram",
+    "claim": "Condition: new apps get Unified Login and need a business portfolio",
+    "outcome": "confirmed",
+    "before": "Unified Login tab only appears for apps owned by a business portfolio.",
+    "after": "Unified Login tab only appears for apps owned by a business portfolio.",
+    "source": "https://developers.facebook.com/documentation/instagram-platform/instagram-api-with-unified-login/get-started.md",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "instagram",
+    "claim": "Condition: professional Instagram accounts only",
+    "outcome": "confirmed",
+    "before": "All current setups work only with professional (Business or Creator) accounts.",
+    "after": "All current setups work only with professional (Business or Creator) accounts.",
+    "source": "https://developers.facebook.com/documentation/instagram-platform/instagram-api-with-instagram-login/migration-guide.md",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "instagram",
+    "claim": "Condition: test users not supported for Unified Login",
+    "outcome": "confirmed",
+    "before": "Unified Login needs an Instagram professional account for testing; test users aren't supported.",
+    "after": "Unified Login needs an Instagram professional account for testing; test users aren't supported.",
+    "source": "https://developers.facebook.com/documentation/instagram-platform/instagram-api-with-unified-login/get-started.md",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "instagram",
+    "claim": "Limited stage: role users only before review",
+    "outcome": "confirmed",
+    "before": "Standard Access (default) = only people with a role on the app.",
+    "after": "Standard Access (default) = only people with a role on the app.",
+    "source": "https://developers.facebook.com/documentation/instagram-platform/instagram-api-with-unified-login/permissions.md",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "instagram",
+    "claim": "Limited stage: role users only (Facebook Login)",
+    "outcome": "confirmed",
+    "before": "Standard Access permissions can only be requested from role users.",
+    "after": "Standard Access permissions can only be requested from role users.",
+    "source": "https://developers.facebook.com/docs/graph-api/overview/access-levels",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "instagram",
+    "claim": "Condition: 50 testers, testers must be employees or under agreement",
+    "outcome": "confirmed",
+    "before": "Most apps up to 50 testers; testers must be employees or under agreement to test.",
+    "after": "Most apps up to 50 testers; testers must be employees or under agreement to test.",
+    "source": "https://developers.facebook.com/documentation/development/build-and-test/app-roles.md",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "instagram",
+    "claim": "Condition: Advanced Access through App Review and Live mode",
+    "outcome": "confirmed",
+    "before": "Non-role users need Advanced Access per permission through App Review, and the app in Live mode.",
+    "after": "Non-role users need Advanced Access per permission through App Review, and the app in Live mode.",
+    "source": "https://developers.facebook.com/documentation/instagram-platform/instagram-api-with-unified-login/permissions.md",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "instagram",
+    "claim": "Condition: screencast per permission and API call within 30 days",
+    "outcome": "confirmed",
+    "before": "One screencast per permission; at least one successful call per permission within 30 days before submitting.",
+    "after": "One screencast per permission; at least one successful call per permission within 30 days before submitting.",
+    "source": "https://developers.facebook.com/documentation/resp-plat-initiatives/individual-processes/app-review/submission-guide.md",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "instagram",
+    "claim": "Condition: Business Verification required for Advanced Access",
+    "outcome": "confirmed",
+    "before": "Business Verification is required to get Advanced Access.",
+    "after": "Business Verification is required to get Advanced Access.",
+    "source": "https://developers.facebook.com/documentation/development/release/business-verification.md",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "instagram",
+    "claim": "Facebook Login public_profile/email time to unlimited",
+    "outcome": "corrected",
+    "before": "Days to about 2 weeks, driven by Business Verification time (inferred).",
+    "after": "Band unknown: Meta publishes no Business Verification time.",
+    "source": "https://developers.facebook.com/documentation/development/release/business-verification.md",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "instagram",
+    "claim": "Condition: Live mode needs privacy policy, terms, icon, category, purpose",
+    "outcome": "confirmed",
+    "before": "Terms of service URL, icon, category, purpose and display name are required for Live mode.",
+    "after": "Terms of service URL, icon, category, purpose and display name are required for Live mode.",
+    "source": "https://developers.facebook.com/documentation/development/create-an-app/app-dashboard/basic-settings.md",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "instagram",
+    "claim": "Business Verification for public_profile and email alone",
+    "outcome": "could_not_verify",
+    "before": "Unclear if Business Verification is needed for public_profile/email alone; Meta pages disagree.",
+    "after": "Unclear if Business Verification is needed for public_profile/email alone; Meta pages disagree.",
+    "source": "https://developers.facebook.com/docs/graph-api/overview/access-levels",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "instagram",
+    "claim": "Cost: no Meta fee",
+    "outcome": "could_not_verify",
+    "before": "No fee for registration, app creation, App Review or Business Verification found on any Meta page checked.",
+    "after": "No fee for registration, app creation, App Review or Business Verification found on any Meta page checked.",
+    "source": "https://developers.facebook.com/documentation/resp-plat-initiatives/individual-processes/app-review/submission-guide.md",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "instagram",
+    "claim": "Composio today: managed app available",
+    "outcome": "confirmed",
+    "before": "Instagram is Composio-managed (OAUTH2, managed = Yes); comment replies may fail on the managed app.",
+    "after": "Instagram is Composio-managed (OAUTH2, managed = Yes); comment replies may fail on the managed app.",
+    "source": "https://docs.composio.dev/toolkits/instagram.md",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "instagram",
+    "claim": "Composio move_when: every user must reconnect",
+    "outcome": "confirmed",
+    "before": "Moving from the managed app to your own OAuth app means existing users must reconnect.",
+    "after": "Moving from the managed app to your own OAuth app means existing users must reconnect.",
+    "source": "https://docs.composio.dev/docs/migration-guide/managed-to-own-app.md",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "instagram",
+    "claim": "Composio own_vs_managed: own app harder; new apps cannot set up Instagram Login",
+    "outcome": "confirmed",
+    "before": "A BYO app created today would be Unified Login or Facebook Login, not Instagram Login.",
+    "after": "A BYO app created today would be Unified Login or Facebook Login, not Instagram Login.",
+    "source": "https://developers.facebook.com/documentation/instagram-platform/instagram-api-with-instagram-login/migration-guide.md",
+    "checked_on": "2026-12-06"
+  }
+]

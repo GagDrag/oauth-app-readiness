@@ -1,0 +1,27 @@
+[
+  {
+    "fact": "A newly created Meta app can't set up the Instagram API with Instagram Login; it must use Unified Login, which needs the app to be owned by a business portfolio.",
+    "why_it_matters": "Composio's default Instagram scopes are Instagram Login permissions, so a developer creating a fresh Meta app can't follow that setup.",
+    "source": "https://developers.facebook.com/documentation/instagram-platform/instagram-api-with-instagram-login/migration-guide.md"
+  },
+  {
+    "fact": "Only Instagram professional accounts (Business or Creator) can connect; personal accounts can't.",
+    "why_it_matters": "Users with personal accounts must switch to a professional account in Instagram before connecting.",
+    "source": "https://developers.facebook.com/documentation/instagram-platform/instagram-api-with-instagram-login/migration-guide.md"
+  },
+  {
+    "fact": "Before App Review, only people with a role on the Meta app can connect; everyone else needs Advanced Access to each permission through App Review and the app in Live mode.",
+    "why_it_matters": "It defines who can use an own Meta app before approval.",
+    "source": "https://developers.facebook.com/documentation/instagram-platform/instagram-api-with-unified-login/permissions.md"
+  },
+  {
+    "fact": "Advanced Access requires the app to be connected to a business that has completed Business Verification.",
+    "why_it_matters": "A developer without a legal business cannot open the app to outside users.",
+    "source": "https://developers.facebook.com/documentation/development/release/business-verification.md"
+  },
+  {
+    "fact": "Meta's docs say an App Review decision usually comes in under a week, often 2-3 days, per submission.",
+    "why_it_matters": "It sets the wait per review round, and each rejection adds another round.",
+    "source": "https://developers.facebook.com/docs/resp-plat-initiatives/app-review/introduction"
+  }
+]
