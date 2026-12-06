@@ -63,6 +63,14 @@
         "checked": [
           "https://developers.notion.com/page/changelog"
         ]
+      },
+      {
+        "section": "agent_can",
+        "what": "An API endpoint or CLI command that creates a connection (integration).",
+        "checked": [
+          "https://developers.notion.com/cli/get-started/overview",
+          "https://developers.notion.com/reference/intro"
+        ]
       }
     ],
     "field_notes": [],
@@ -214,7 +222,7 @@
         "verify": "pending"
       },
       "own_vs_managed": {
-        "text": "Your own integration is better here and cheap to get: no Notion review, and your name and logo on the consent screen and in Notion activity. Composio needs it set to Public.",
+        "text": "Your own public integration is the better choice here: Composio recommends it for production and Notion needs no review to use it.",
         "level": "docs",
         "sources": [
           {
@@ -224,9 +232,17 @@
           {
             "url": "https://docs.composio.dev/toolkits/notion.md",
             "quote": "Composio's OAuth flow requires a public integration."
+          },
+          {
+            "url": "https://docs.composio.dev/toolkits/notion.md",
+            "quote": "For production Notion integrations, we strongly recommend using your own Notion app so your users' tokens are isolated to your product."
+          },
+          {
+            "url": "https://developers.notion.com/guides/authorization/overview",
+            "quote": "You can start authorization as soon as you configure the integration’s client credentials and redirect URI; Marketplace submission or review is not required."
           }
         ],
-        "checked_on": "2026-12-06",
+        "checked_on": "2026-12-07",
         "verify": "pending"
       }
     },
@@ -383,7 +399,7 @@
         }
       },
       {
-        "actor": "agent",
+        "actor": "you",
         "stage": "own_account",
         "time": "2 min",
         "claim": {
@@ -400,7 +416,7 @@
         }
       },
       {
-        "actor": "agent",
+        "actor": "you",
         "stage": "own_account",
         "time": "2-5 min",
         "claim": {
@@ -699,7 +715,7 @@
     ],
     "agent_can": [
       {
-        "text": "Notion's CLI covers login, Workers and API calls. No API or CLI command creates a connection, so an agent needs a logged-in browser for the Developer portal.",
+        "text": "Notion's CLI covers login, Workers and API calls.",
         "level": "docs",
         "sources": [
           {
@@ -707,8 +723,15 @@
             "quote": "and make API requests — all from your terminal."
           }
         ],
-        "checked_on": "2026-12-06",
+        "checked_on": "2026-12-07",
         "verify": "pending"
+      },
+      {
+        "text": "No API or CLI command to create a connection was found, so plan on a logged-in browser for the Developer portal.",
+        "level": "unverified",
+        "sources": [],
+        "checked_on": "2026-12-07",
+        "verify": "no_source"
       },
       {
         "text": "Login can ask for an email code, SSO or 2FA, which a human must handle. After that an agent can do every step except approving the page picker.",

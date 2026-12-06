@@ -76,9 +76,13 @@
         {
           "url": "https://developer.xero.com/documentation/xero-app-store/app-partner-guides/building-and-growing-your-app/",
           "quote": "have ten active customer connections"
+        },
+        {
+          "url": "https://developer.xero.com/pricing",
+          "quote": "Monthly Tier Fee No charge $35 AUD $245 AUD $1445 AUD Price on Application"
         }
       ],
-      "checked_on": "2026-12-06",
+      "checked_on": "2026-12-07",
       "verify": "pending"
     },
     "tracks": [
@@ -292,23 +296,15 @@
         "verify": "pending"
       },
       "own_vs_managed": {
-        "text": "Your own OAuth app is the only option. Register the redirect URI your Composio auth config shows, and make sure it matches oauth_redirect_uri exactly. Composio's docs name /api/v3/toolkits/auth/callback and call /api/v1/auth-apps/add a supported legacy callback; the Xero toolkit page still shows the v1 value. Composio also documents a callback forwarder on your own domain.",
+        "text": "Your own OAuth app is the only option, because Composio has no managed Xero app.",
         "level": "docs",
         "sources": [
           {
-            "url": "https://docs.composio.dev/docs/authentication/white-labeling-authentication.md",
-            "quote": "Some toolkit defaults use the supported legacy callback /api/v1/auth-apps/add; don't rely on a default that differs from your provider registration."
-          },
-          {
             "url": "https://docs.composio.dev/toolkits/xero.md",
-            "quote": "It must exactly match the oauth_redirect_uri field in your Composio auth config."
-          },
-          {
-            "url": "https://docs.composio.dev/docs/authentication/white-labeling-authentication.md",
-            "quote": "If the toolkit and provider support a custom redirect URI, you can register an HTTPS endpoint you control"
+            "quote": "Composio has no managed OAuth app for Xero, so you need your own Xero app."
           }
         ],
-        "checked_on": "2026-12-06",
+        "checked_on": "2026-12-07",
         "verify": "pending"
       }
     },
@@ -478,7 +474,7 @@
         }
       },
       {
-        "actor": "agent",
+        "actor": "you",
         "stage": "own_account",
         "time": "2 min",
         "claim": {
@@ -495,7 +491,7 @@
         }
       },
       {
-        "actor": "agent",
+        "actor": "you",
         "stage": "own_account",
         "time": "2 min",
         "claim": {
@@ -849,9 +845,13 @@
           {
             "url": "https://developer.xero.com/documentation/guides/oauth2/limits/",
             "quote": "Minute Limit: 60 calls per minute"
+          },
+          {
+            "url": "https://developer.xero.com/documentation/guides/oauth2/limits/",
+            "quote": "Concurrent Limit: 5 calls in progress at one time"
           }
         ],
-        "checked_on": "2026-12-06",
+        "checked_on": "2026-12-07",
         "verify": "pending"
       },
       {
@@ -893,6 +893,26 @@
         ],
         "checked_on": "2026-12-06",
         "verify": "pending"
+      },
+      {
+        "text": "Register the redirect URI your Composio auth config shows, and make sure it matches oauth_redirect_uri exactly. Composio's docs name /api/v3/toolkits/auth/callback and call /api/v1/auth-apps/add a supported legacy callback. The Xero toolkit page still shows the v1 value. Composio also documents a callback forwarder on your own domain.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/docs/authentication/white-labeling-authentication.md",
+            "quote": "Some toolkit defaults use the supported legacy callback /api/v1/auth-apps/add; don't rely on a default that differs from your provider registration."
+          },
+          {
+            "url": "https://docs.composio.dev/toolkits/xero.md",
+            "quote": "It must exactly match the oauth_redirect_uri field in your Composio auth config."
+          },
+          {
+            "url": "https://docs.composio.dev/docs/authentication/white-labeling-authentication.md",
+            "quote": "If the toolkit and provider support a custom redirect URI, you can register an HTTPS endpoint you control"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "pending"
       }
     ],
     "upcoming": [
@@ -929,11 +949,16 @@
     ],
     "blockers": [
       {
-        "text": "A customer whose organisation already has five uncertified apps must disconnect one before yours can connect, until you are certified.",
-        "level": "unverified",
-        "sources": [],
-        "checked_on": "2026-12-06",
-        "verify": "no_source"
+        "text": "A customer organisation that already has five uncertified apps cannot connect yours while your app is uncertified.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://developer.xero.com/documentation/guides/oauth2/limits/",
+            "quote": "Each organisation or practice is limited to connecting a maximum of five uncertified apps."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "pending"
       },
       {
         "text": "If certification finds gaps, you fix them before it continues.",

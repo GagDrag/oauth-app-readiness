@@ -331,5 +331,41 @@
     "after": "The GitHub toolkit page gives https://backend.composio.dev/api/v1/auth-apps/add and says it must exactly match oauth_redirect_uri.",
     "source": "https://docs.composio.dev/toolkits/github.md",
     "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "github",
+    "claim": "Customer-side approval is the default, not the exception",
+    "outcome": "corrected",
+    "before": "OAuth Apps need approval from each organization that has access restrictions on, and cannot be approved per repository.",
+    "after": "OAuth app access restrictions are on by default for new organizations, so expect an owner to approve your OAuth App in most customer orgs. Approval is per organization, not per repository.",
+    "source": "https://docs.github.com/en/organizations/managing-oauth-access-to-your-organizations-data/about-oauth-app-access-restrictions",
+    "checked_on": "2026-12-07"
+  },
+  {
+    "slug": "github",
+    "claim": "OAuth App unlimited stage: org restrictions on by default",
+    "outcome": "corrected",
+    "before": "Members of an organization with OAuth app access restrictions cannot authorize your app for that organization until an owner approves it.",
+    "after": "OAuth app access restrictions are on by default for new organizations, so members cannot authorize your app for their organization until an owner approves it.",
+    "source": "https://docs.github.com/en/organizations/managing-oauth-access-to-your-organizations-data/about-oauth-app-access-restrictions",
+    "checked_on": "2026-12-07"
+  },
+  {
+    "slug": "github",
+    "claim": "Step actor: the step pastes the client secret (agent brief rule: an agent never handles a secret)",
+    "outcome": "corrected",
+    "before": "agent: In Composio, create a GitHub auth config with your own client ID and secret, and remove the default scopes your tools do not need.",
+    "after": "you: In Composio, create a GitHub auth config with your own client ID and secret, and remove the default scopes your tools do not need.",
+    "source": "https://docs.composio.dev/toolkits/github.md",
+    "checked_on": "2026-12-07"
+  },
+  {
+    "slug": "github",
+    "claim": "Composio box: one decision sentence; redirect advice moved to gotchas",
+    "outcome": "corrected",
+    "before": "Your own OAuth App is easy on Composio. A GitHub App works too, but Composio does not hand users the install link, so you must send it yourself.",
+    "after": "Your own OAuth App is easy to set up; a GitHub App also works, but you must send users its install link yourself.",
+    "source": "https://docs.composio.dev/toolkits/github.md",
+    "checked_on": "2026-12-07"
   }
 ]

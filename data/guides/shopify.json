@@ -208,18 +208,26 @@
           "own_account": {
             "band": "minutes",
             "time": {
-              "text": "Under an hour to a first test connection. Before review, a public app works on dev stores, including customer data once you fill in the access request.",
-              "level": "docs",
-              "sources": [
-                {
-                  "url": "https://shopify.dev/docs/apps/launch/protected-customer-data.md",
-                  "quote": "If your app is for testing or installed only on a development store, you can access customer data in development after Step 6. You don't need to submit for review."
-                }
-              ],
-              "checked_on": "2026-12-06",
-              "verify": "pending"
+              "text": "Under an hour to a first test connection on a development store (not an official number).",
+              "level": "unverified",
+              "sources": [],
+              "checked_on": "2026-12-07",
+              "verify": "no_source"
             },
-            "conditions": []
+            "conditions": [
+              {
+                "text": "Before review, a public app works on development stores, including customer data once you fill in the access request.",
+                "level": "docs",
+                "sources": [
+                  {
+                    "url": "https://shopify.dev/docs/apps/launch/protected-customer-data.md",
+                    "quote": "If your app is for testing or installed only on a development store, you can access customer data in development after Step 6. You don't need to submit for review."
+                  }
+                ],
+                "checked_on": "2026-12-07",
+                "verify": "pending"
+              }
+            ]
           },
           "limited": {
             "band": "not_applicable",
@@ -235,7 +243,7 @@
           "unlimited": {
             "band": "weeks",
             "time": {
-              "text": "Shopify publishes no review time. 5 developer reports in 2026: 9 to 10 business days per review round, a month or more in total, and 4 months after four rejections. A rejection sends you to the back of the queue.",
+              "text": "Shopify publishes no review time. Developer reports in 4 forum threads in 2026: 9 to 10 business days per review round, a month or more in total, and 4 months after four rejections. A rejection sends you to the back of the queue.",
               "level": "community",
               "sources": [
                 {
@@ -255,7 +263,7 @@
                   "quote": "it took 1 month to even get looked at."
                 }
               ],
-              "checked_on": "2026-12-06",
+              "checked_on": "2026-12-07",
               "verify": "pending"
             },
             "conditions": [
@@ -356,19 +364,19 @@
         "verify": "pending"
       },
       "own_vs_managed": {
-        "text": "Register the redirect URI your Composio auth config shows, and make sure it matches oauth_redirect_uri exactly. Composio's docs name /api/v3/toolkits/auth/callback and call /api/v1/auth-apps/add a supported legacy callback. You can also register a callback on your own domain that forwards to Composio's.",
+        "text": "You need your own OAuth app either way; choose custom distribution for one store or the App Store for any merchant.",
         "level": "docs",
         "sources": [
           {
-            "url": "https://docs.composio.dev/docs/authentication/white-labeling-authentication.md",
-            "quote": "don't rely on a default that differs from your provider registration."
+            "url": "https://docs.composio.dev/toolkits/shopify.md",
+            "quote": "Composio-managed OAuth available? No"
           },
           {
-            "url": "https://docs.composio.dev/docs/authentication/white-labeling-authentication.md",
-            "quote": "you can register an HTTPS endpoint you control"
+            "url": "https://shopify.dev/docs/apps/launch/distribution/select-distribution-method.md",
+            "quote": "A custom app can be installed on multiple stores when those stores belong to the same Plus organization."
           }
         ],
-        "checked_on": "2026-12-06",
+        "checked_on": "2026-12-07",
         "verify": "pending"
       }
     },
@@ -484,7 +492,7 @@
     ],
     "steps": [
       {
-        "actor": "agent",
+        "actor": "you",
         "stage": "own_account",
         "time": "2-5 min",
         "claim": {
@@ -604,7 +612,7 @@
       },
       {
         "actor": "you",
-        "stage": "listing",
+        "stage": "unlimited",
         "time": "minutes",
         "claim": {
           "text": "App Store track: register for the App Store and pay the 19 US dollar fee.",
@@ -621,7 +629,7 @@
       },
       {
         "actor": "you",
-        "stage": "listing",
+        "stage": "unlimited",
         "time": "days to weeks",
         "claim": {
           "text": "Build what review checks: an embedded admin UI with App Bridge, Shopify billing if you charge, compliance webhooks and an install that starts on Shopify.",
@@ -642,7 +650,7 @@
       },
       {
         "actor": "you",
-        "stage": "listing",
+        "stage": "unlimited",
         "time": "under an hour",
         "claim": {
           "text": "Request protected customer data access in the Dev Dashboard before you submit.",
@@ -659,7 +667,7 @@
       },
       {
         "actor": "you",
-        "stage": "listing",
+        "stage": "unlimited",
         "time": "hours",
         "claim": {
           "text": "Prepare the listing, a 1200 x 1200 icon, a demo screencast, test credentials and an emergency contact, then pass the automated checks.",
@@ -680,10 +688,10 @@
       },
       {
         "actor": "wait",
-        "stage": "listing",
+        "stage": "unlimited",
         "time": "weeks to months",
         "claim": {
-          "text": "Shopify publishes no review time. 5 developer reports in 2026: 9 to 10 business days per review round, a month or more in total, and 4 months after four rejections. A rejection sends you to the back of the queue.",
+          "text": "Shopify publishes no review time. Developer reports in 4 forum threads in 2026: 9 to 10 business days per review round, a month or more in total, and 4 months after four rejections. A rejection sends you to the back of the queue.",
           "level": "community",
           "sources": [
             {
@@ -703,7 +711,7 @@
               "quote": "it took 1 month to even get looked at."
             }
           ],
-          "checked_on": "2026-12-06",
+          "checked_on": "2026-12-07",
           "verify": "pending"
         }
       }
@@ -886,9 +894,17 @@
           {
             "url": "https://shopify.dev/docs/apps/build/authentication-authorization/access-token-types/offline-access-tokens.md",
             "quote": "Refresh token for an expiring offline access token"
+          },
+          {
+            "url": "https://shopify.dev/docs/apps/build/authentication-authorization/access-token-types/offline-access-tokens.md",
+            "quote": "1 hour (expires_in is 3600)"
+          },
+          {
+            "url": "https://shopify.dev/docs/apps/build/authentication-authorization/access-token-types/offline-access-tokens.md",
+            "quote": "90 days (refresh_token_expires_in is 7776000) when issued"
           }
         ],
-        "checked_on": "2026-12-06",
+        "checked_on": "2026-12-07",
         "verify": "pending"
       },
       {
@@ -954,6 +970,22 @@
         ],
         "checked_on": "2026-12-06",
         "verify": "pending"
+      },
+      {
+        "text": "Register the redirect URI your Composio auth config shows, and make sure it matches oauth_redirect_uri exactly. Composio's docs name /api/v3/toolkits/auth/callback and call /api/v1/auth-apps/add a supported legacy callback. You can also register a callback on your own domain that forwards to Composio's.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/docs/authentication/white-labeling-authentication.md",
+            "quote": "don't rely on a default that differs from your provider registration."
+          },
+          {
+            "url": "https://docs.composio.dev/docs/authentication/white-labeling-authentication.md",
+            "quote": "you can register an HTTPS endpoint you control"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "pending"
       }
     ],
     "upcoming": [
@@ -981,9 +1013,13 @@
             {
               "url": "https://shopify.dev/docs/apps/build/authentication-authorization/access-token-types/offline-access-tokens.md",
               "quote": "Public apps that still use non-expiring offline access tokens are delisted and blocked from new installs on January 1, 2027."
+            },
+            {
+              "url": "https://shopify.dev/docs/apps/build/authentication-authorization/access-token-types/offline-access-tokens.md",
+              "quote": "Their GraphQL Admin API and REST Admin API requests are rejected from April 1, 2027."
             }
           ],
-          "checked_on": "2026-12-06",
+          "checked_on": "2026-12-07",
           "verify": "pending"
         }
       },

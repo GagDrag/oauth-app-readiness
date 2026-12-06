@@ -237,19 +237,15 @@
         "verify": "pending"
       },
       "own_vs_managed": {
-        "text": "Your own OAuth app is easy on Linear: no review, just set distribution to public. Register the redirect URI your Composio auth config shows, and make sure it matches oauth_redirect_uri exactly. Composio's docs name /api/v3/toolkits/auth/callback and call /api/v1/auth-apps/add a supported legacy callback.",
+        "text": "Your own OAuth app is the easy path on Linear: set its distribution to public and other workspaces can install it.",
         "level": "docs",
         "sources": [
           {
-            "url": "https://docs.composio.dev/docs/authentication/white-labeling-authentication.md",
-            "quote": "Some toolkit defaults use the supported legacy callback"
-          },
-          {
-            "url": "https://docs.composio.dev/toolkits/linear.md",
-            "quote": "It must exactly match the `oauth_redirect_uri` field in your Composio auth config."
+            "url": "https://linear.app/developers/oauth-app-manifests",
+            "quote": "Whether the app should be available only in the current workspace or installable by other workspaces."
           }
         ],
-        "checked_on": "2026-12-06",
+        "checked_on": "2026-12-07",
         "verify": "pending"
       }
     },
@@ -385,7 +381,7 @@
         "stage": "own_account",
         "time": "2-5 min",
         "claim": {
-          "text": "Create the OAuth app with distribution public and the redirect URI your Composio auth config shows. A prefilled link or JSON manifest can fill the form.",
+          "text": "Build a prefilled link or JSON manifest for the OAuth app, with distribution public and the redirect URI your Composio auth config shows.",
           "level": "docs",
           "sources": [
             {
@@ -393,12 +389,29 @@
               "quote": "OAuth app manifests let developers define a Linear OAuth app as structured data instead of filling the form manually."
             }
           ],
-          "checked_on": "2026-12-06",
+          "checked_on": "2026-12-07",
           "verify": "pending"
         }
       },
       {
-        "actor": "agent",
+        "actor": "you",
+        "stage": "own_account",
+        "time": "1-2 min",
+        "claim": {
+          "text": "As a workspace admin, open the link logged in to Linear, check the form and submit it.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://linear.app/docs/api-and-webhooks",
+              "quote": "Admin permissions in your workspace are necessary to view this page."
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "pending"
+        }
+      },
+      {
+        "actor": "you",
         "stage": "own_account",
         "time": "2-5 min",
         "claim": {
@@ -610,9 +623,17 @@
           {
             "url": "https://linear.app/developers/rate-limiting",
             "quote": "If you temporarily require higher limits, you can request them by contacting Linear support"
+          },
+          {
+            "url": "https://linear.app/developers/rate-limiting",
+            "quote": "OAuth App 5,000 User (or App User) 1 hour"
+          },
+          {
+            "url": "https://linear.app/developers/rate-limiting",
+            "quote": "OAuth app 2,000,000 User (or App User) 1 hour"
           }
         ],
-        "checked_on": "2026-12-06",
+        "checked_on": "2026-12-07",
         "verify": "pending"
       },
       {
@@ -622,9 +643,13 @@
           {
             "url": "https://linear.app/changelog",
             "quote": "OAuth token requests are now rate limited."
+          },
+          {
+            "url": "https://linear.app/changelog",
+            "quote": "Repeated requests with an invalid client secret or very high request rates from one IP receive 429 temporarily_unavailable with a Retry-After header"
           }
         ],
-        "checked_on": "2026-12-06",
+        "checked_on": "2026-12-07",
         "verify": "pending"
       },
       {
@@ -665,6 +690,22 @@
           }
         ],
         "checked_on": "2026-12-06",
+        "verify": "pending"
+      },
+      {
+        "text": "Register the redirect URI your Composio auth config shows, and make sure it matches oauth_redirect_uri exactly. Composio's docs name /api/v3/toolkits/auth/callback and call /api/v1/auth-apps/add a supported legacy callback.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/docs/authentication/white-labeling-authentication.md",
+            "quote": "Some toolkit defaults use the supported legacy callback"
+          },
+          {
+            "url": "https://docs.composio.dev/toolkits/linear.md",
+            "quote": "It must exactly match the `oauth_redirect_uri` field in your Composio auth config."
+          }
+        ],
+        "checked_on": "2026-12-07",
         "verify": "pending"
       }
     ],

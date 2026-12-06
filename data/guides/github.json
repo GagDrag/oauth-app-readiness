@@ -88,15 +88,19 @@
             },
             "conditions": [
               {
-                "text": "Members of an organization with OAuth app access restrictions cannot authorize your app for that organization until an owner approves it.",
+                "text": "OAuth app access restrictions are on by default for new organizations, so members cannot authorize your app for their organization until an owner approves it.",
                 "level": "docs",
                 "sources": [
+                  {
+                    "url": "https://docs.github.com/en/organizations/managing-oauth-access-to-your-organizations-data/about-oauth-app-access-restrictions",
+                    "quote": "When you create a new organization, OAuth app access restrictions are enabled by default."
+                  },
                   {
                     "url": "https://docs.github.com/en/organizations/managing-oauth-access-to-your-organizations-data/about-oauth-app-access-restrictions",
                     "quote": "When OAuth app access restrictions are enabled, organization members and outside collaborators cannot authorize OAuth app access to organization resources."
                   }
                 ],
-                "checked_on": "2026-12-06",
+                "checked_on": "2026-12-07",
                 "verify": "pending"
               }
             ]
@@ -199,7 +203,7 @@
         "verify": "pending"
       },
       "own_vs_managed": {
-        "text": "Your own OAuth App is easy on Composio. A GitHub App works too, but Composio does not hand users the install link, so you must send it yourself.",
+        "text": "Your own OAuth App is easy to set up; a GitHub App also works, but you must send users its install link yourself.",
         "level": "docs",
         "sources": [
           {
@@ -207,7 +211,7 @@
             "quote": "Composio does not currently provide the GitHub App installation link automatically during this flow."
           }
         ],
-        "checked_on": "2026-12-06",
+        "checked_on": "2026-12-07",
         "verify": "pending"
       }
     },
@@ -280,15 +284,19 @@
     ],
     "customer_approval": [
       {
-        "text": "OAuth Apps need approval from each organization that has access restrictions on, and cannot be approved per repository.",
+        "text": "OAuth app access restrictions are on by default for new organizations, so expect an owner to approve your OAuth App in most customer orgs. Approval is per organization, not per repository.",
         "level": "docs",
         "sources": [
+          {
+            "url": "https://docs.github.com/en/organizations/managing-oauth-access-to-your-organizations-data/about-oauth-app-access-restrictions",
+            "quote": "When you create a new organization, OAuth app access restrictions are enabled by default."
+          },
           {
             "url": "https://docs.github.com/en/organizations/managing-programmatic-access-to-your-organization/limiting-oauth-app-and-github-app-access-requests",
             "quote": "OAuth apps require organization approval by default and cannot be approved on a per-repository basis."
           }
         ],
-        "checked_on": "2026-12-06",
+        "checked_on": "2026-12-07",
         "verify": "pending"
       },
       {
@@ -386,7 +394,7 @@
         }
       },
       {
-        "actor": "agent",
+        "actor": "you",
         "stage": "own_account",
         "time": "2-5 min",
         "claim": {

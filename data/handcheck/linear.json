@@ -196,5 +196,50 @@
     "after": "GraphQL oauthApplicationCreate is [ALPHA] and creates apps private to the current workspace.",
     "source": "https://raw.githubusercontent.com/linear/linear/master/packages/sdk/src/schema.graphql",
     "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "linear",
+    "claim": "Step: create the OAuth app (actor)",
+    "outcome": "corrected",
+    "before": "agent: Create the OAuth app with distribution public and the redirect URI your Composio auth config shows. A prefilled link or JSON manifest can fill the form.",
+    "after": "agent: Build a prefilled link or JSON manifest for the OAuth app, with distribution public and the redirect URI your Composio auth config shows. / you: As a workspace admin, open the link logged in to Linear, check the form and submit it.",
+    "source": "https://linear.app/developers/oauth-app-manifests",
+    "checked_on": "2026-12-07"
+  },
+  {
+    "slug": "linear",
+    "claim": "Rate limits: quote now states the numbers",
+    "outcome": "corrected",
+    "before": "OAuth apps get 5,000 requests and 2,000,000 complexity points per hour per user, with higher limits on Business and Enterprise plans. Linear support can raise them case by case. (quotes: Requests authenticated using an API key or an OAuth app receive rate limits based on the workspace’s plan. | If you temporarily require higher limits, you can request them by contacting Linear support)",
+    "after": "OAuth apps get 5,000 requests and 2,000,000 complexity points per hour per user, with higher limits on Business and Enterprise plans. Linear support can raise them case by case. (added quotes: OAuth App 5,000 User (or App User) 1 hour | OAuth app 2,000,000 User (or App User) 1 hour)",
+    "source": "https://linear.app/developers/rate-limiting",
+    "checked_on": "2026-12-07"
+  },
+  {
+    "slug": "linear",
+    "claim": "Token request rate limit: quote now states the trigger",
+    "outcome": "corrected",
+    "before": "Token requests are rate limited: an invalid client secret or a burst from one IP gets HTTP 429 with Retry-After. (quotes: OAuth token requests are now rate limited.)",
+    "after": "Token requests are rate limited: an invalid client secret or a burst from one IP gets HTTP 429 with Retry-After. (added quotes: Repeated requests with an invalid client secret or very high request rates from one IP receive 429 temporarily_unavailable with a Retry-After header)",
+    "source": "https://linear.app/changelog",
+    "checked_on": "2026-12-07"
+  },
+  {
+    "slug": "linear",
+    "claim": "Step actor: the step pastes the client secret into Composio",
+    "outcome": "corrected",
+    "before": "agent: Create a Linear auth config in Composio with your client ID and secret, and remove the default scopes your tools do not need.",
+    "after": "you: Create a Linear auth config in Composio with your client ID and secret, and remove the default scopes your tools do not need.",
+    "source": "https://docs.composio.dev/toolkits/linear.md",
+    "checked_on": "2026-12-07"
+  },
+  {
+    "slug": "linear",
+    "claim": "Composio box: one decision sentence; redirect advice moved to gotchas",
+    "outcome": "corrected",
+    "before": "Your own OAuth app is easy on Linear: no review, just set distribution to public. Register the redirect URI your Composio auth config shows, and make sure it matches oauth_redirect_uri exactly. Composio's docs name /api/v3/toolkits/auth/callback and call /api/v1/auth-apps/add a supported legacy callback.",
+    "after": "Your own OAuth app is the easy path on Linear: set its distribution to public and other workspaces can install it.",
+    "source": "https://linear.app/developers/oauth-app-manifests",
+    "checked_on": "2026-12-07"
   }
 ]

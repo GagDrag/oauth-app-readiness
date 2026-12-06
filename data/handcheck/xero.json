@@ -250,5 +250,59 @@
     "after": "Official duration: NOT FOUND.",
     "source": "https://developer.xero.com/documentation/xero-app-store/app-partner-guides/certification-checkpoints/",
     "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "xero",
+    "claim": "API limits: quote now states 5 concurrent calls",
+    "outcome": "corrected",
+    "before": "Each organisation allows 60 calls a minute and 5 at once. (quotes: Minute Limit: 60 calls per minute)",
+    "after": "Each organisation allows 60 calls a minute and 5 at once. (added quotes: Concurrent Limit: 5 calls in progress at one time)",
+    "source": "https://developer.xero.com/documentation/guides/oauth2/limits/",
+    "checked_on": "2026-12-07"
+  },
+  {
+    "slug": "xero",
+    "claim": "Summary: quote now states A$35 a month",
+    "outcome": "corrected",
+    "before": "You need your own Xero OAuth app from the first connection: up to 5 connections free, 50 for A$35 a month, and past 50 you need certification, which needs 10 active customers first. (quotes: Composio has no managed OAuth app for Xero, so you need your own Xero app. | you are then able to upgrade to the Core Tier which allows up to 50 connections | have ten active customer connections)",
+    "after": "You need your own Xero OAuth app from the first connection: up to 5 connections free, 50 for A$35 a month, and past 50 you need certification, which needs 10 active customers first. (added quotes: Monthly Tier Fee No charge $35 AUD $245 AUD $1445 AUD Price on Application)",
+    "source": "https://developer.xero.com/pricing",
+    "checked_on": "2026-12-07"
+  },
+  {
+    "slug": "xero",
+    "claim": "Step actor: connecting needs a Xero login with MFA and a consent click",
+    "outcome": "corrected",
+    "before": "agent: Connect the demo company and check that the connected account shows Active.",
+    "after": "you: Connect the demo company and check that the connected account shows Active.",
+    "source": "https://docs.composio.dev/toolkits/xero.md",
+    "checked_on": "2026-12-07"
+  },
+  {
+    "slug": "xero",
+    "claim": "Step actor: the step generates the client secret and pastes it into Composio",
+    "outcome": "corrected",
+    "before": "agent: Generate a client secret, then create a Xero auth config in Composio with your own credentials. Keep offline_access in the scopes.",
+    "after": "you: Generate a client secret, then create a Xero auth config in Composio with your own credentials. Keep offline_access in the scopes.",
+    "source": "https://docs.composio.dev/toolkits/xero.md",
+    "checked_on": "2026-12-07"
+  },
+  {
+    "slug": "xero",
+    "claim": "Blocker: five-uncertified-apps cap (now sourced)",
+    "outcome": "corrected",
+    "before": "[unverified] A customer whose organisation already has five uncertified apps must disconnect one before yours can connect, until you are certified.",
+    "after": "[docs] A customer organisation that already has five uncertified apps cannot connect yours while your app is uncertified.",
+    "source": "https://developer.xero.com/documentation/guides/oauth2/limits/",
+    "checked_on": "2026-12-07"
+  },
+  {
+    "slug": "xero",
+    "claim": "Composio box: one decision sentence; redirect advice moved to gotchas",
+    "outcome": "corrected",
+    "before": "Your own OAuth app is the only option. Register the redirect URI your Composio auth config shows, and make sure it matches oauth_redirect_uri exactly. Composio's docs name /api/v3/toolkits/auth/callback and call /api/v1/auth-apps/add a supported legacy callback; the Xero toolkit page still shows the v1 value. Composio also documents a callback forwarder on your own domain.",
+    "after": "Your own OAuth app is the only option, because Composio has no managed Xero app.",
+    "source": "https://docs.composio.dev/toolkits/xero.md",
+    "checked_on": "2026-12-07"
   }
 ]

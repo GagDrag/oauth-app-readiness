@@ -232,5 +232,41 @@
     "after": "The ntn CLI covers login, Workers, API calls and files only; no connection-create endpoint in the API index.",
     "source": "https://developers.notion.com/llms.txt",
     "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "notion",
+    "claim": "No API or CLI creates a connection (negative without a quote)",
+    "outcome": "corrected",
+    "before": "[docs] Notion's CLI covers login, Workers and API calls. No API or CLI command creates a connection, so an agent needs a logged-in browser for the Developer portal.",
+    "after": "[docs] Notion's CLI covers login, Workers and API calls. [unverified] No API or CLI command to create a connection was found; added to meta.not_found.",
+    "source": "https://developers.notion.com/cli/get-started/overview",
+    "checked_on": "2026-12-07"
+  },
+  {
+    "slug": "notion",
+    "claim": "Step actor: the step copies the client secret",
+    "outcome": "corrected",
+    "before": "agent: Choose capabilities (Notion has no OAuth scopes), then copy the client ID and secret.",
+    "after": "you: Choose capabilities (Notion has no OAuth scopes), then copy the client ID and secret.",
+    "source": "https://docs.composio.dev/toolkits/notion.md",
+    "checked_on": "2026-12-07"
+  },
+  {
+    "slug": "notion",
+    "claim": "Step actor: the step pastes the client secret into Composio",
+    "outcome": "corrected",
+    "before": "agent: In Composio, create a Notion auth config with your own client ID and secret. Leave scopes empty.",
+    "after": "you: In Composio, create a Notion auth config with your own client ID and secret. Leave scopes empty.",
+    "source": "https://docs.composio.dev/toolkits/notion.md",
+    "checked_on": "2026-12-07"
+  },
+  {
+    "slug": "notion",
+    "claim": "Composio box: one decision sentence; redirect advice moved to gotchas",
+    "outcome": "corrected",
+    "before": "Your own integration is better here and cheap to get: no Notion review, and your name and logo on the consent screen and in Notion activity. Composio needs it set to Public.",
+    "after": "Your own public integration is the better choice here: Composio recommends it for production and Notion needs no review to use it.",
+    "source": "https://docs.composio.dev/toolkits/notion.md",
+    "checked_on": "2026-12-07"
   }
 ]

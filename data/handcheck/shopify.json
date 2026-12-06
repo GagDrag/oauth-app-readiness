@@ -250,5 +250,113 @@
     "after": "About 30 to 60 minutes (not an official number).",
     "source": "https://docs.composio.dev/toolkits/shopify.md",
     "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "shopify",
+    "claim": "App Store track: own-account stage time (second checker, blocker)",
+    "outcome": "corrected",
+    "before": "[docs] Under an hour to a first test connection. Before review, a public app works on dev stores, including customer data once you fill in the access request.",
+    "after": "[unverified] Under an hour to a first test connection on a development store (not an official number). The dev-store sentence moved to conditions as docs.",
+    "source": "https://shopify.dev/docs/apps/launch/protected-customer-data.md",
+    "checked_on": "2026-12-07"
+  },
+  {
+    "slug": "shopify",
+    "claim": "Step 7 stage (App Store review is the production gate, ADR 0002)",
+    "outcome": "corrected",
+    "before": "stage listing: App Store track: register for the App Store and pay the 19 US dollar fee.",
+    "after": "stage unlimited: App Store track: register for the App Store and pay the 19 US dollar fee.",
+    "source": "https://shopify.dev/docs/apps/launch/app-store-review/submit-app-for-review.md",
+    "checked_on": "2026-12-07"
+  },
+  {
+    "slug": "shopify",
+    "claim": "Step 8 stage (App Store review is the production gate, ADR 0002)",
+    "outcome": "corrected",
+    "before": "stage listing: Build what review checks: an embedded admin UI with App Bridge, Shopify billing if you charge, compliance webhooks and an install that starts on Shopify.",
+    "after": "stage unlimited: Build what review checks: an embedded admin UI with App Bridge, Shopify billing if you charge, compliance webhooks and an install that starts on Shopify.",
+    "source": "https://shopify.dev/docs/apps/launch/app-store-review/submit-app-for-review.md",
+    "checked_on": "2026-12-07"
+  },
+  {
+    "slug": "shopify",
+    "claim": "Step 9 stage (App Store review is the production gate, ADR 0002)",
+    "outcome": "corrected",
+    "before": "stage listing: Request protected customer data access in the Dev Dashboard before you submit.",
+    "after": "stage unlimited: Request protected customer data access in the Dev Dashboard before you submit.",
+    "source": "https://shopify.dev/docs/apps/launch/app-store-review/submit-app-for-review.md",
+    "checked_on": "2026-12-07"
+  },
+  {
+    "slug": "shopify",
+    "claim": "Step 10 stage (App Store review is the production gate, ADR 0002)",
+    "outcome": "corrected",
+    "before": "stage listing: Prepare the listing, a 1200 x 1200 icon, a demo screencast, test credentials and an emergency contact, then pass the automated checks.",
+    "after": "stage unlimited: Prepare the listing, a 1200 x 1200 icon, a demo screencast, test credentials and an emergency contact, then pass the automated checks.",
+    "source": "https://shopify.dev/docs/apps/launch/app-store-review/submit-app-for-review.md",
+    "checked_on": "2026-12-07"
+  },
+  {
+    "slug": "shopify",
+    "claim": "Step 11 stage (App Store review is the production gate, ADR 0002)",
+    "outcome": "corrected",
+    "before": "stage listing: Shopify publishes no review time. 5 developer reports in 2026: 9 to 10 business days per review round, a month or more in total, and 4 months after four rejections. A rejection sends you to the back of the queue.",
+    "after": "stage unlimited: Shopify publishes no review time. 5 developer reports in 2026: 9 to 10 business days per review round, a month or more in total, and 4 months after four rejections. A rejection sends you to the back of the queue.",
+    "source": "https://shopify.dev/docs/apps/launch/app-store-review/submit-app-for-review.md",
+    "checked_on": "2026-12-07"
+  },
+  {
+    "slug": "shopify",
+    "claim": "App Store review time: count of reports",
+    "outcome": "corrected",
+    "before": "Shopify publishes no review time. 5 developer reports in 2026: 9 to 10 business days per review round, a month or more in total, and 4 months after four rejections. A rejection sends you to the back of the queue.",
+    "after": "Shopify publishes no review time. Developer reports in 4 forum threads in 2026: 9 to 10 business days per review round, a month or more in total, and 4 months after four rejections. A rejection sends you to the back of the queue.",
+    "source": "https://community.shopify.dev/t/how-many-days-does-it-take-to-approve-an-shopify-app/32984",
+    "checked_on": "2026-12-07"
+  },
+  {
+    "slug": "shopify",
+    "claim": "App Store review time: count of reports",
+    "outcome": "corrected",
+    "before": "Shopify publishes no review time. 5 developer reports in 2026: 9 to 10 business days per review round, a month or more in total, and 4 months after four rejections. A rejection sends you to the back of the queue.",
+    "after": "Shopify publishes no review time. Developer reports in 4 forum threads in 2026: 9 to 10 business days per review round, a month or more in total, and 4 months after four rejections. A rejection sends you to the back of the queue.",
+    "source": "https://community.shopify.dev/t/how-many-days-does-it-take-to-approve-an-shopify-app/32984",
+    "checked_on": "2026-12-07"
+  },
+  {
+    "slug": "shopify",
+    "claim": "Expiring offline tokens: quote now states 1 hour and 90 days",
+    "outcome": "corrected",
+    "before": "New apps get expiring offline tokens: the access token lasts 1 hour and the refresh token 90 days. Composio does not say how it handles the refresh. (quotes: All apps created on or after December 1, 2026 must use expiring offline access tokens. | Refresh token for an expiring offline access token)",
+    "after": "New apps get expiring offline tokens: the access token lasts 1 hour and the refresh token 90 days. Composio does not say how it handles the refresh. (added quotes: 1 hour (expires_in is 3600) | 90 days (refresh_token_expires_in is 7776000) when issued)",
+    "source": "https://shopify.dev/docs/apps/build/authentication-authorization/access-token-types/offline-access-tokens.md",
+    "checked_on": "2026-12-07"
+  },
+  {
+    "slug": "shopify",
+    "claim": "Non-expiring tokens: quote now states April 1, 2027",
+    "outcome": "corrected",
+    "before": "Public apps still on non-expiring offline tokens are delisted and blocked from new installs. Their Admin API calls are rejected from April 1, 2027. (quotes: Public apps that still use non-expiring offline access tokens are delisted and blocked from new installs on January 1, 2027.)",
+    "after": "Public apps still on non-expiring offline tokens are delisted and blocked from new installs. Their Admin API calls are rejected from April 1, 2027. (added quotes: Their GraphQL Admin API and REST Admin API requests are rejected from April 1, 2027.)",
+    "source": "https://shopify.dev/docs/apps/build/authentication-authorization/access-token-types/offline-access-tokens.md",
+    "checked_on": "2026-12-07"
+  },
+  {
+    "slug": "shopify",
+    "claim": "Step actor: a person must log the CLI or Dev Dashboard in",
+    "outcome": "corrected",
+    "before": "agent: Create the app in the Dev Dashboard, or with shopify app init --name --organization-id after a person logs the CLI in once.",
+    "after": "you: Create the app in the Dev Dashboard, or with shopify app init --name --organization-id after a person logs the CLI in once.",
+    "source": "https://shopify.dev/docs/api/shopify-cli/app/app-init.md",
+    "checked_on": "2026-12-07"
+  },
+  {
+    "slug": "shopify",
+    "claim": "Composio box: one decision sentence; redirect advice moved to gotchas",
+    "outcome": "corrected",
+    "before": "Register the redirect URI your Composio auth config shows, and make sure it matches oauth_redirect_uri exactly. Composio's docs name /api/v3/toolkits/auth/callback and call /api/v1/auth-apps/add a supported legacy callback. You can also register a callback on your own domain that forwards to Composio's.",
+    "after": "You need your own OAuth app either way; choose custom distribution for one store or the App Store for any merchant.",
+    "source": "https://docs.composio.dev/toolkits/shopify.md",
+    "checked_on": "2026-12-07"
   }
 ]
