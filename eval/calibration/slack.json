@@ -484,22 +484,6 @@
         }
       },
       {
-        "item": "Policy and agreements",
-        "need": "required",
-        "claim": {
-          "text": "Distributing through the Marketplace means agreeing to the App Developer Policy, the Slack Marketplace Agreement, the Security Review and the Brand Guidelines.",
-          "level": "docs",
-          "sources": [
-            {
-              "url": "https://api.slack.com/developer-policies",
-              "quote": "By distributing your app through the Slack Marketplace, you agree to abide by the following core policies and terms:\n\n- App Developer Policy\n- Slack M..."
-            }
-          ],
-          "checked_on": "2026-12-06",
-          "verify": "unreachable"
-        }
-      },
-      {
         "item": "HTTPS redirect URLs",
         "need": "required",
         "claim": {
@@ -559,6 +543,13 @@
         ],
         "checked_on": "2026-12-06",
         "verify": "confirmed"
+      },
+      {
+        "text": "Slack's API terms do not allow commercial distribution of an app without a separate agreement with Slack.",
+        "level": "unverified",
+        "sources": [],
+        "checked_on": "2026-12-06",
+        "verify": "no_source"
       }
     ],
     "upcoming": [],

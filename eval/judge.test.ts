@@ -3,10 +3,11 @@ import { describe, expect, it } from 'vitest';
 import { Guide } from '../shared/guide';
 import { readFileSync } from 'node:fs';
 import type { FactVerdict } from './compare';
+import { HAND_CHECKED } from './compare';
 import { guideText, JUDGE_PROMPT, makeJudge, tally, verdictSchema, votesOf } from './judge';
 
 const text = 'Apps need a provider review first.\nReview takes about two weeks to finish.';
-const v = (verdict: FactVerdict['verdict'], sentence = ''): FactVerdict => ({ verdict, sentence });
+const v = (verdict: FactVerdict['verdict'], ...quotes: string[]): FactVerdict => ({ verdict, quotes });
 
 describe('tally', () => {
   it('takes the majority per fact', () => {
@@ -35,6 +36,19 @@ describe('tally', () => {
     expect(tally([[v('partial', 'Not in the guide.')], [v('partial', 'Not in the guide.')]], text)).toMatchObject({ verdicts: [v('missing')], unmatched: 2 });
   });
 
+  it('takes up to three quotes from different lines for one verdict, each checked on its own', () => {
+    const both = v('stated', 'Apps need a provider review first.', 'Review takes about two weeks to finish.');
+    expect(tally([[both], [both]], text)).toEqual({ verdicts: [both], split_votes: 0, unmatched: 0 });
+    const oneBad = v('stated', 'Apps need a provider review first.', 'A quote that is not in the guide.');
+    expect(tally([[oneBad], [oneBad]], text)).toMatchObject({ verdicts: [v('missing')], unmatched: 2 });
+  });
+
+  it('counts a vote with more than three quotes, or none, as missing', () => {
+    const q = 'Apps need a provider review first.';
+    expect(tally([[v('stated', q, q, q, q)], [v('stated', q, q, q, q)]], text)).toMatchObject({ verdicts: [v('missing')], unmatched: 2 });
+    expect(tally([[v('stated')], [v('stated')]], text)).toMatchObject({ verdicts: [v('missing')], unmatched: 2 });
+  });
+
   it('takes the majority of two valid votes, and counts a 1 to 1 split as missing', () => {
     const stated = v('stated', 'Apps need a provider review first.');
     expect(tally([[stated], [stated]], text)).toEqual({ verdicts: [stated], split_votes: 0, unmatched: 0 });
@@ -50,18 +64,18 @@ describe('tally', () => {
 });
 
 describe('verdictSchema', () => {
-  const one = { verdict: 'stated', sentence: 's' };
+  const one = { verdict: 'stated', quotes: ['s'] };
   it('wants exactly one verdict per fact, keyed by fact number', () => {
     const s = verdictSchema(3);
     expect(s.safeParse({ fact_1: one, fact_2: one, fact_3: one }).success).toBe(true);
     expect(s.safeParse({ fact_1: one, fact_2: one }).success).toBe(false);
     expect(s.safeParse({ fact_1: one, fact_2: one, fact_3: one, fact_4: one }).success).toBe(false);
-    expect(s.safeParse({ fact_1: one, fact_2: one, fact_3: { verdict: 'maybe', sentence: '' } }).success).toBe(false);
+    expect(s.safeParse({ fact_1: one, fact_2: one, fact_3: { verdict: 'maybe', quotes: [] } }).success).toBe(false);
   });
 });
 
 describe('votesOf', () => {
-  const one = (verdict: string) => ({ verdict, sentence: '' });
+  const one = (verdict: string) => ({ verdict, quotes: [] });
   it('reads a vote in fact order', () => {
     expect(votesOf({ fact_2: one('missing'), fact_1: one('partial') }, 2)).toEqual([v('partial'), v('missing')]);
   });
@@ -77,7 +91,7 @@ describe('makeJudge', () => {
   const sentence = guideText(guide).split('\n')[0];
   const facts = [1, 2].map((i) => ({ fact: `fact ${i}`, why_it_matters: '', source: 'https://example.com' }));
   const usage = { input_tokens: 10_000, output_tokens: 1_000 };
-  const good = { fact_1: { verdict: 'stated', sentence }, fact_2: { verdict: 'missing', sentence: '' } };
+  const good = { fact_1: { verdict: 'stated', quotes: [sentence] }, fact_2: { verdict: 'missing', quotes: [] } };
   // Each call takes the next answer: an object is a returned message, an Error is a rejected call.
   const fakeApi = (answers: unknown[]) => {
     let i = 0;
@@ -159,11 +173,16 @@ describe('makeJudge', () => {
 
 describe('JUDGE_PROMPT', () => {
   it('defines each verdict in plain words', () => {
-    expect(JUDGE_PROMPT).toContain('stated: the guide states every part of the fact');
+    expect(JUDGE_PROMPT).toContain('stated: the guide states every part of the fact, in one sentence or spread over up to three sentences');
+    expect(JUDGE_PROMPT).toContain('copy up to three guide sentences');
     expect(JUDGE_PROMPT).toContain('partial: the guide states at least one full part of the fact and says nothing against the other parts');
     expect(JUDGE_PROMPT).toContain('contradicted: the guide says the opposite of the fact, or of one part of it, about the same thing');
     expect(JUDGE_PROMPT).toContain('missing: anything else');
     expect(JUDGE_PROMPT).toContain('a different subject');
     expect(JUDGE_PROMPT).toContain('not found');
+  });
+
+  it('names no app', () => {
+    expect(HAND_CHECKED.filter((s) => JUDGE_PROMPT.toLowerCase().includes(s))).toEqual([]);
   });
 });
