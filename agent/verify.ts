@@ -11,7 +11,7 @@ const MAX_FETCHES = 10;
 const PARALLEL_FETCHES = 5; // a Worker opens at most 6 connections at once
 const FETCH_TIMEOUT_MS = 8_000;
 const MAX_PAGE_BYTES = 2 * 1024 * 1024;
-const MAX_PAGE_CHARS = 300_000; // bounds the CPU of the quote check
+export const MAX_PAGE_CHARS = 300_000; // bounds the CPU of the quote check
 const MAX_REDIRECTS = 2;
 const MAX_REQUESTS = 20; // page fetches per run, redirects included. With 3 verifier calls (up to 9 with SDK retries) and about 15 research and writer calls, a run makes about 44 of the 50 subrequests allowed
 const EXCERPT_CHARS = 1_500;
@@ -42,7 +42,7 @@ export function applyVerdict(claim: Claim, outcome: Outcome): Claim {
 }
 
 // Pages fetched as Markdown carry links and inline markup inside sentences; quotes are stored in the rendered wording.
-const flat = (s: string) =>
+export const flat = (s: string) =>
   s
     // Bounded, and the text part stops at the next "[": linear even on a page full of unmatched brackets.
     .replace(/!?\[([^[\]\n]{0,300})\]\([^()\s]{0,500}\)/g, '$1')
@@ -157,7 +157,7 @@ async function readCapped(res: Response): Promise<string> {
   return text.slice(0, MAX_PAGE_BYTES);
 }
 
-async function fetchText(url: string, fetch: Deps['fetch'], budget: { left: number }): Promise<string | null> {
+export async function fetchText(url: string, fetch: Deps['fetch'], budget: { left: number }): Promise<string | null> {
   try {
     const signal = AbortSignal.timeout(FETCH_TIMEOUT_MS); // starts now, when this fetch really starts
     let res: Response | undefined;

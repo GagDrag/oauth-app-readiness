@@ -189,13 +189,51 @@ describe('LineParser', () => {
     expect(p.dropped).toBe(0);
   });
 
-  it('can continue numbering from an earlier run', () => {
-    const p = new LineParser(5);
-    expect([...p.push('C|cost|A', []), ...p.end()]).toMatchObject([{ row: { id: 'c6' } }]);
-  });
-
   it('numbers ids c1, c2, ... in order and only counts claims', () => {
     const { out } = run([['C|cost|A\nNF|cost|B|https://x.com\nC|cost|C\nC|cost|D\n', []]]);
     expect(out.flatMap((o) => (o.type === 'claim' ? [o.row.id] : []))).toEqual(['c1', 'c2', 'c3']);
+  });
+
+  describe('source and quote fields (T26)', () => {
+    const claimOf = (line: string) => run([[line + '\n', []]]).out[0];
+
+    it('reads a source URL and an exact quote after the fact', () => {
+      expect(claimOf('C|limited|Unlisted apps are capped.|https://docs.acme.com/limits|Unlisted apps can be installed in up to 10 workspaces.')).toEqual({
+        type: 'claim',
+        row: { id: 'c1', section: 'limited', text: 'Unlisted apps are capped.', citations: [] },
+        quote: { url: 'https://docs.acme.com/limits', text: 'Unlisted apps can be installed in up to 10 workspaces.' },
+      });
+    });
+
+    it('keeps pipes inside the quote (a table row)', () => {
+      expect(claimOf('C|limited|The cap is 10.|https://docs.acme.com/t|Workspaces | 10 | 100')).toMatchObject({
+        row: { text: 'The cap is 10.' },
+        quote: { url: 'https://docs.acme.com/t', text: 'Workspaces | 10 | 100' },
+      });
+    });
+
+    it('a URL that is the fact stays in the text when the source follows it', () => {
+      expect(claimOf('C|composio|The default redirect URI is|https://backend.acme.dev/cb|https://docs.composio.dev/t.md|Redirect URI https://backend.acme.dev/cb')).toMatchObject({
+        row: { text: 'The default redirect URI is|https://backend.acme.dev/cb' },
+        quote: { url: 'https://docs.composio.dev/t.md', text: 'Redirect URI https://backend.acme.dev/cb' },
+      });
+    });
+
+    it('a line without a quote has no quote (old format, or a URL with nothing after it)', () => {
+      expect(claimOf('C|cost|Free.')).not.toHaveProperty('quote');
+      expect(claimOf('C|cost|Registering is free.|https://acme.com/pricing')).toEqual({
+        type: 'claim',
+        row: { id: 'c1', section: 'cost', text: 'Registering is free.', citations: [] },
+      });
+    });
+
+    it('a cited block after the source keeps its citation and the line keeps its typed quote', () => {
+      const { out } = run([
+        ['C|cost|Registering is free.|https://acme.com/pricing|', []],
+        ['Registration costs nothing.', [q('https://acme.com/pricing', 'Registration costs nothing.')]],
+        ['\nC|cost|Next.', []],
+      ]);
+      expect(out[0]).toMatchObject({ row: { text: 'Registering is free.', citations: [q('https://acme.com/pricing', 'Registration costs nothing.')] } });
+    });
   });
 });

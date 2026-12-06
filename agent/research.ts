@@ -4,9 +4,10 @@ import type { ClaimRow } from '../shared/events';
 import type { Level } from '../shared/guide';
 import { BETAS, costUsd, MODELS, PRICES, RESEARCH, TOOLS, type Usage } from './config';
 import { aboutComposio, levelOf, officialDomains } from './levels';
-import { LineParser, type Cite, type Parsed } from './parse';
+import { LineParser, type Cite, type Parsed, type Quote } from './parse';
 import { RESEARCH_PROMPT } from './prompts/research';
 import { RunError, withCost, type Deps, type Sink } from './run';
+import { fetchText, flat, MAX_PAGE_CHARS } from './verify';
 
 export type ResearchInput = { query: string; app: string; toolkit: string; toolkitPageUrl: string };
 export type ResearchClaim = ClaimRow & { level: Level };
@@ -66,38 +67,24 @@ export function researchParams(input: ResearchInput) {
   };
 }
 
-/** Runs the research call; a run whose claim lines carry no citation at all is retried once, and both runs are paid for. */
-export async function research(input: ResearchInput, sink: Sink, deps: Deps): Promise<ResearchResult> {
-  const first = await researchOnce(input, sink, deps, 0);
-  if (!first.uncited) return first.result;
-  const a = first.result;
-  deps.log('research: no claim line has a citation, retrying once', { claims: a.claims.length });
-  await sink({ type: 'restart', reason: 'The sources did not come through. Researching again.' });
-  const second = await researchOnce(input, sink, deps, a.claims.length).catch((err) => {
-    throw withCost(err, a.costUsd);
-  });
-  const b = second.result;
-  const both = {
-    ...b,
-    costUsd: a.costUsd + b.costUsd,
-    searches: a.searches + b.searches,
-    usage: {
-      input_tokens: a.usage.input_tokens + b.usage.input_tokens,
-      output_tokens: a.usage.output_tokens + b.usage.output_tokens,
-      cache_read_input_tokens: (a.usage.cache_read_input_tokens ?? 0) + (b.usage.cache_read_input_tokens ?? 0),
-      cache_creation_input_tokens: (a.usage.cache_creation_input_tokens ?? 0) + (b.usage.cache_creation_input_tokens ?? 0),
-    },
-  };
-  if (second.uncited) {
-    deps.log('research: still no citations after the retry', { cost_usd: both.costUsd });
-    throw new RunError('The research found no sources this time. Try again in a minute.', true, both.costUsd);
-  }
-  return both;
-}
+const MIN_QUOTE_CHARS = 20; // the eval judge's floor for a quote that means something
+const OWN_FETCHES = 8; // search-result pages our code reads to check quotes, per run
+const OWN_REQUESTS = 16; // those fetches with their redirects
 
-async function researchOnce(input: ResearchInput, sink: Sink, deps: Deps, startAt: number): Promise<{ result: ResearchResult; uncited: boolean }> {
+// What does not count when a quote is compared with a page: case, whitespace, Markdown links and emphasis, typographic quotes and dashes.
+const norm = (s: string) =>
+  flat(s.slice(0, MAX_PAGE_CHARS)).replace(/[‘’]/g, "'").replace(/[“”]/g, '"').replace(/[–—]/g, '-').toLowerCase();
+const key = (url: string) => url.trim().replace(/#.*$/, '').replace(/\/+$/, '');
+
+/**
+ * Runs the research call (one request, plus pause_turn resumes). A claim is sourced by the API's citation, or else by the
+ * URL and exact quote the model typed on its line: our code keeps that quote as the claim's citation only when the URL is a
+ * page this request fetched or a result it searched, and the quote (20 characters or more) is in that page's text. For a
+ * search result our code fetches the page itself. Any other claim stays unverified; a run never restarts for want of citations.
+ */
+export async function research(input: ResearchInput, sink: Sink, deps: Deps): Promise<ResearchResult> {
   const params = researchParams(input);
-  const parser = new LineParser(startAt);
+  const parser = new LineParser();
   const pages = new Map<string, string>();
   const docs: string[] = []; // URL of each fetched document, in order, for document_index
   const toolInput = new Map<string, string>(); // server_tool_use id -> url or query
@@ -108,12 +95,39 @@ async function researchOnce(input: ResearchInput, sink: Sink, deps: Deps, startA
   let cost = 0;
   let searches = 0;
   let container: string | undefined;
+  // Pages this request read (key -> canonical URL and normalised text), search results it saw, and pages our code fetched.
+  const read = new Map<string, { url: string; text?: string }>();
+  const found = new Map<string, string>();
+  const own = new Map<string, Promise<string | undefined>>();
+  const checks: Promise<void>[] = [];
+  const budget = { left: OWN_REQUESTS };
+  const tally = { api_cited: 0, quote_on_fetched_page: 0, quote_on_search_page: 0, quote_not_on_page: 0, url_not_read: 0, quote_too_short: 0, no_quote: 0 };
+
+  // Page text is untrusted: it is only ever searched for the quote, never read as instructions.
+  const prove = (row: ClaimRow, q: Quote | undefined) => {
+    if (row.citations.length) return void tally.api_cited++;
+    if (!q) return void tally.no_quote++;
+    const want = norm(q.text);
+    if (want.length < MIN_QUOTE_CHARS) return void tally.quote_too_short++;
+    const attach = (url: string, page: string | undefined, how: 'quote_on_fetched_page' | 'quote_on_search_page') => {
+      if (page?.includes(want)) row.citations.push({ url, cited_text: q.text }), tally[how]++;
+      else tally.quote_not_on_page++;
+    };
+    const k = key(q.url);
+    const doc = read.get(k);
+    if (doc) return attach(doc.url, doc.text, 'quote_on_fetched_page');
+    const url = found.get(k);
+    if (!url || (!own.has(k) && own.size >= OWN_FETCHES)) return void tally.url_not_read++;
+    if (!own.has(k)) own.set(k, fetchText(url, deps.fetch, budget).then((t) => (t ? norm(t) : undefined)));
+    checks.push(own.get(k)!.then((page) => attach(url, page, 'quote_on_search_page')));
+  };
 
   const emit = async (items: Parsed[]) => {
     for (const p of items) {
       if (p.type === 'claim') {
+        prove(p.row, p.quote);
         rows.push(p.row);
-        await sink({ type: 'claim', ...p.row });
+        await sink({ type: 'claim', ...p.row, citations: [...p.row.citations] });
       } else if (p.type === 'not_found') {
         const { type, ...nf } = p;
         notFound.push(nf);
@@ -140,7 +154,8 @@ async function researchOnce(input: ResearchInput, sink: Sink, deps: Deps, startA
         return;
       }
       case 'web_search_tool_result':
-        if (!Array.isArray(block.content)) {
+        if (Array.isArray(block.content)) for (const r of block.content) found.set(key(r.url), r.url);
+        else {
           // shortcut: a failed search has no URL, so the event carries the query; add a search_failed event if the UI needs it.
           await sink({ type: 'read_failed', url: toolInput.get(block.tool_use_id) ?? '', code: block.content.error_code });
         }
@@ -152,7 +167,11 @@ async function researchOnce(input: ResearchInput, sink: Sink, deps: Deps, startA
           return;
         }
         docs.push(c.url);
-        if (c.content.source.type === 'text') pages.set(c.url, c.content.source.data);
+        const text = c.content.source.type === 'text' ? c.content.source.data : undefined;
+        if (text !== undefined) pages.set(c.url, text);
+        const doc = { url: c.url, text: text === undefined ? undefined : norm(text) };
+        read.set(key(c.url), doc);
+        read.set(key(toolInput.get(block.tool_use_id) ?? c.url), doc); // the URL the model asked for, before redirects
         return;
       }
       case 'thinking': {
@@ -204,8 +223,9 @@ async function researchOnce(input: ResearchInput, sink: Sink, deps: Deps, startA
   }
   // A line cut off by max_tokens or a last pause is unfinished: drop it rather than keep half a claim.
   await emit(stop === 'end_turn' ? parser.end() : parser.cut());
-  // No citation on any claim line: seen when the tools ran from code execution (see allowed_callers) and once with direct calls.
-  const uncited = rows.length >= 5 && rows.every((r) => r.citations.length === 0);
+  const t0 = deps.now();
+  await Promise.all(checks); // our fetches started while the lines streamed; each has its own timeout
+  deps.log('research sources', { claims: rows.length, ...tally, own_fetches: own.size, wait_ms: deps.now() - t0 });
 
   const official = officialDomains(domains);
   const result = {
@@ -219,5 +239,5 @@ async function researchOnce(input: ResearchInput, sink: Sink, deps: Deps, startA
     searches,
     dropped: parser.dropped,
   };
-  return { result, uncited };
+  return result;
 }

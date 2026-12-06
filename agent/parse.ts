@@ -1,5 +1,5 @@
 // Turns the research call's text blocks and citations into claim rows (spec section 6 step 3).
-// Line format: C|<section>|<text>   NF|<section>|<what>|<url>,<url>   DOMAINS|<host>,<host>
+// Line format: C|<section>|<text>|<source url>|<exact quote>   NF|<section>|<what>|<url>,<url>   DOMAINS|<host>,<host>
 import type { ClaimRow } from '../shared/events';
 
 export const SECTIONS = [
@@ -22,8 +22,10 @@ export const SECTIONS = [
 ] as const;
 
 export type Cite = { url: string; cited_text: string };
+/** A source the model typed on the line: our code checks the quote is on that page before it counts (research.ts). */
+export type Quote = { url: string; text: string };
 export type Parsed =
-  | { type: 'claim'; row: ClaimRow }
+  | { type: 'claim'; row: ClaimRow; quote?: Quote }
   | { type: 'not_found'; section: string; what: string; checked: string[] }
   | { type: 'domains'; hosts: string[] };
 
@@ -41,8 +43,7 @@ const host = (s: string) =>
  */
 export class LineParser {
   dropped = 0;
-  /** startAt: claims already numbered by an earlier run, so ids stay unique across a retry. */
-  constructor(private claims = 0) {}
+  private claims = 0;
   private lines: { text: string; cites: Cite[] }[] = [{ text: '', cites: [] }]; // the last one is open
 
   push(text: string, citations: Cite[]): Parsed[] {
@@ -114,14 +115,19 @@ export class LineParser {
     const [tag, ...rest] = line.split('|');
     switch (tag.trim().toUpperCase()) {
       case 'C': {
-        const [sec = '', ...words] = rest;
+        const [sec = '', ...fields] = rest;
+        // The source is the first bare URL field followed by a quote that is not another URL; the quote may hold pipes (a table row).
+        const at = fields.findIndex((f, i) => i > 0 && isHttp(f.trim()) && !!fields[i + 1]?.trim() && !isHttp(fields[i + 1].trim()));
+        const words = at > 0 ? fields.slice(0, at) : fields;
+        const quote = at > 0 ? { url: fields[at].trim(), text: fields.slice(at + 1).join('|').trim() } : undefined;
         // A last field that is empty, or only URLs after a finished sentence, is a source typed as text (not a citation).
         // A URL after "Default redirect URI:" is the fact itself and stays. Split, not a regex: model text must not backtrack.
         const onlyUrls = (f: string) => f.split(/[\s,]+/).filter(Boolean).every(isHttp);
         while (words.length > 1 && (!words[words.length - 1].trim() || (onlyUrls(words[words.length - 1]) && /[.!?]\s*$/.test(words[words.length - 2])))) words.pop();
         const text = words.join('|').trim();
         if (!sec.trim() || !text) return 'malformed';
-        return { type: 'claim', row: { id: `c${++this.claims}`, section: section(sec), text, citations } };
+        const row = { id: `c${++this.claims}`, section: section(sec), text, citations };
+        return quote ? { type: 'claim', row, quote } : { type: 'claim', row };
       }
       case 'NF': {
         const [sec = '', what = '', urls = ''] = rest;
