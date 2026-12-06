@@ -3,7 +3,7 @@ import type Anthropic from '@anthropic-ai/sdk';
 import type { ClaimRow } from '../shared/events';
 import type { Level } from '../shared/guide';
 import { BETAS, costUsd, MODELS, PRICES, RESEARCH, TOOLS, type Usage } from './config';
-import { levelOf, officialDomains } from './levels';
+import { aboutComposio, levelOf, officialDomains } from './levels';
 import { LineParser, type Cite, type Parsed } from './parse';
 import { RESEARCH_PROMPT } from './prompts/research';
 import { RunError, withCost, type Deps, type Sink } from './run';
@@ -51,12 +51,12 @@ export function researchParams(input: ResearchInput) {
     cache_control: { type: 'ephemeral' as const },
     system: RESEARCH_PROMPT,
     tools: [
-      // Direct calls only: a call made from code execution (dynamic filtering) hides the page from the model, so it cannot cite it.
-      { type: TOOLS.web_search, name: 'web_search' as const, max_uses: RESEARCH.search_max_uses, allowed_callers: ['direct' as const] },
+      // Direct calls only (RESEARCH.allowed_callers): a call made from code execution hides the page from the model, so it cannot cite it.
+      { type: TOOLS.web_search, name: 'web_search' as const, max_uses: RESEARCH.search_max_uses, allowed_callers: [...RESEARCH.allowed_callers] },
       {
         type: TOOLS.web_fetch,
         name: 'web_fetch' as const,
-        allowed_callers: ['direct' as const],
+        allowed_callers: [...RESEARCH.allowed_callers],
         max_uses: RESEARCH.fetch_max_uses,
         citations: { enabled: true },
         max_content_tokens: RESEARCH.fetch_max_content_tokens,
@@ -209,7 +209,7 @@ async function researchOnce(input: ResearchInput, sink: Sink, deps: Deps, startA
 
   const official = officialDomains(domains);
   const result = {
-    claims: rows.map((r) => ({ ...r, level: levelOf(r.citations, official, r.section === 'composio') })),
+    claims: rows.map((r) => ({ ...r, level: levelOf(r.citations, official, aboutComposio(r.section, r.text)) })),
     notFound,
     // every host treated as official, shown in the guide's meta.official_domains
     domains: [...official, ...(input.toolkit ? ['docs.composio.dev'] : [])],

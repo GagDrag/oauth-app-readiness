@@ -65,11 +65,25 @@ describe('writeDraft number guard', () => {
     expect(logs).toHaveLength(1);
   });
 
-  it('accepts numbers found in the cited quotes, and the same number written with a thousands comma', async () => {
-    const ok = withText({ text: 'You need 10 active workspaces first.', refs: ['c2'] }, [{ text: 'Up to 1,000 objects per request.', refs: ['c3'] }]);
+  it('accepts numbers found in the cited quotes, any case and spacing, and the same number written with a thousands comma', async () => {
+    const ok = withText({ text: 'Review takes up to 10 Business   days, then 10 weeks.', refs: ['c1'] }, [
+      { text: 'Up to 1,000 objects per request.', refs: ['c3'] },
+      { text: 'Install on 10 or more workspaces.', refs: ['c2'] },
+    ]);
     const { draft, logs } = await guard(ok);
     expect(draft).toEqual(ok);
     expect(logs).toHaveLength(0);
+  });
+
+  it('catches a unit the writer changed: 10 days against 10 business days', async () => {
+    const { draft, logs } = await guard(withText({ text: 'The preliminary review takes up to 10 days.', refs: ['c1'] }));
+    expect(draft.summary.text).toBe(claims[0].text);
+    expect(logs[0][1]).toMatchObject({ missing: ['10 days'] });
+  });
+
+  it('catches a changed word after the number even when the meaning is close (no exceptions)', async () => {
+    const { draft } = await guard(withText({ text: 'You need 10 active workspaces first.', refs: ['c2'] }));
+    expect(draft.summary.text).toBe(claims[1].text);
   });
 
   it('catches a number taken from the wrong claim', async () => {

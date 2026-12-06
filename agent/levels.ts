@@ -40,6 +40,9 @@ export function isCommunity(url: string): boolean {
 
 const isComposioDocs = (u: URL) => u.hostname === 'docs.composio.dev' || (u.hostname === 'composio.dev' && /^\/auth(\/|$)/.test(u.pathname));
 
+/** A claim is about Composio itself when it sits in section composio or names Composio; only then do Composio docs count as official. */
+export const aboutComposio = (section: string, text: string) => section === 'composio' || /composio/i.test(text);
+
 /** domains: the provider's official hosts from the model's DOMAINS line. aboutComposio: the claim is about Composio itself. */
 export function isOfficial(url: string, domains: string[], aboutComposio = false): boolean {
   const u = parse(url);

@@ -102,8 +102,8 @@ describe('Guide', () => {
   });
 
   it('official_domains defaults to empty and holds host names only', () => {
-    expect(Guide.parse(seed()).meta.official_domains).toEqual([]);
-    const g = seed();
+    expect(Guide.parse(fixture()).meta.official_domains).toEqual([]);
+    const g = fixture();
     g.meta.official_domains = ['docs.github.com', 'github.com'];
     expect(Guide.parse(g).meta.official_domains).toEqual(['docs.github.com', 'github.com']);
     g.meta.official_domains = ['https://github.com/x'];

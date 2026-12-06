@@ -18,19 +18,24 @@ export type WriteInput = {
 const { parse: _, ...FORMAT } = betaZodOutputFormat(GuideDraft);
 const FAILED = 'The guide could not be written this time. Try again in a few minutes.';
 
-const numbers = (s: string) => (s.match(/\d+(?:[.,]\d+)*/g) ?? []).map((n) => String(Number(n.replace(/,/g, ''))));
+// Each number with the word after it ("10 business"), lower-case; "1,000" and "1000" are the same number.
+const numbers = (s: string) =>
+  [...s.toLowerCase().matchAll(/(\d+(?:[.,]\d+)*)(?:[\s-]+([a-z]+))?/g)].map(([, n, w]) => [String(Number(n.replace(/,/g, ''))), w]);
+const withWord = (s: string) => numbers(s).map(([n, w]) => (w ? `${n} ${w}` : n));
 
 /**
- * The writer must not change facts: every number in a draft claim must appear in the text or cited quotes of the
- * research claims it references. If one does not, the draft text is replaced by those claims' text, unchanged.
+ * The writer must not change facts: every number in a draft claim, with the word after it, must appear in the text or
+ * cited quotes of the research claims it references ("10 days" fails against "10 business days"). If one does not,
+ * the draft text is replaced by those claims' text, unchanged.
  */
 export function keepNumbers(draft: GuideDraft, claims: ResearchClaim[], log: Deps['log']): GuideDraft {
   const byId = new Map(claims.map((c) => [c.id, c]));
   return mapDraftClaims(draft, (dc: DraftClaim) => {
     const used = dc.refs.flatMap((r) => byId.get(r) ?? []);
     if (used.length === 0) return dc; // no refs: shown as Unverified anyway
-    const known = new Set(used.flatMap((c) => [c.text, ...c.citations.map((x) => x.cited_text)]).flatMap(numbers));
-    const missing = numbers(dc.text).filter((n) => !known.has(n));
+    const sources = used.flatMap((c) => [c.text, ...c.citations.map((x) => x.cited_text)]);
+    const known = new Set([...sources.flatMap(withWord), ...sources.flatMap(numbers).map(([n]) => n)]);
+    const missing = withWord(dc.text).filter((n) => !known.has(n));
     if (missing.length === 0) return dc;
     const text = used.map((c) => c.text).join(' ');
     log('writer changed a number, kept the research text', {

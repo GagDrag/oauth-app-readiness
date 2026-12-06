@@ -33,7 +33,7 @@ const draft = (tracks = 1) => ({
     traction_gate: [dc('10 active workspaces first.', ['c13'])],
   })),
   composio: { today: dc('Use the managed app.', ['c24']), move_when: dc('When you need your branding.', ['c1']), own_vs_managed: dc('Moving forces reconnects.', []) },
-  cost: [], listing: [], customer_approval: [], steps: [], requirements: [], gotchas: [dc('Unknown ref.', ['c999'])], upcoming: [], blockers: [], agent_can: [],
+  cost: [], listing: [dc('Unlisted apps show a warning.', ['c10'])], customer_approval: [], steps: [], requirements: [], gotchas: [dc('Unknown ref.', ['c999'])], upcoming: [], blockers: [], agent_can: [],
 });
 
 function setup(turns: string[]) {
@@ -75,8 +75,10 @@ describe('runGuide', () => {
     expect(() => Guide.parse(guide)).not.toThrow();
     expect(guide.meta).toMatchObject({ slug: 'slack', badge: 'agent_generated', checked_on: '2026-12-06', run: { model: 'claude-sonnet-5-5' } });
     expect(guide.body.summary.level).toBe('docs');
-    // c1 cites the Composio page but sits in section summary, so it is not about Composio and stays community
-    expect(guide.body.composio.move_when.level).toBe('community');
+    // c1 sits in section summary but names Composio, so the Composio docs page counts as official
+    expect(guide.body.composio.move_when.level).toBe('docs');
+    // c10 cites only the Composio page for a fact about Slack, so it stays community
+    expect(guide.body.listing[0].level).toBe('community');
     expect(guide.meta.official_domains).toEqual(['docs.slack.dev', 'api.slack.com', 'slack.com', 'docs.composio.dev']);
     expect(guide.body.gotchas[0]).toMatchObject({ level: 'unverified', verify: 'no_source' });
     const done = s.events.at(-1) as Extract<RunEvent, { type: 'done' }>;

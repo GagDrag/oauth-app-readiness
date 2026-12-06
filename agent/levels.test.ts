@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { isOfficial, levelOf, officialDomains, weakest } from './levels';
+import { aboutComposio, isOfficial, levelOf, officialDomains, weakest } from './levels';
 
 const cite = (url: string, cited_text = 'a short exact quote') => ({ url, cited_text });
 
@@ -69,6 +69,16 @@ describe('levelOf', () => {
     expect(levelOf([cite('https://composio.dev/blog/slack-review-takes-2-days')], ['composio.dev'], true)).toBe('community');
     expect(levelOf(docsPage, ['docs.composio.dev', 'composio.dev'], false)).toBe('community');
     expect(officialDomains(['docs.composio.dev', 'dashboard.composio.dev', 'slack.com'])).toEqual(['slack.com']);
+  });
+
+  it('counts a claim as about Composio when it sits in section composio or names Composio', () => {
+    const docsPage = [cite('https://docs.composio.dev/toolkits/slack.md')];
+    const level = (section: string, text: string) => levelOf(docsPage, slack, aboutComposio(section, text));
+    expect(level('composio', 'The managed app requests channels:history.')).toBe('docs');
+    expect(level('gotchas', 'Moving off the COMPOSIO managed app forces every user to reconnect.')).toBe('docs');
+    // a provider fact that only cites a Composio page stays community
+    expect(level('gotchas', 'Slack review takes up to 10 weeks.')).toBe('community');
+    expect(level('summary', 'Slack apps need a review before public use.')).toBe('community');
   });
 
   it('gives unverified to an uncited claim', () => {
