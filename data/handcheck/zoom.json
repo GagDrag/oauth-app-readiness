@@ -1,0 +1,209 @@
+[
+  {
+    "slug": "zoom",
+    "claim": "#8 Zoom redirect domain must be verified as yours",
+    "outcome": "corrected",
+    "before": "Zoom requires the OAuth redirect domain to be verified as yours, so a Composio user cannot pass with backend.composio.dev and must ask on the devforum.",
+    "after": "At Marketplace submission, every domain in the app's URLs must be verified as yours, including the OAuth redirect URL. backend.composio.dev cannot pass, so put a callback forwarder on your own domain, which Composio documents (not yet tested with Zoom). The devforum advice is dropped.",
+    "source": "https://developers.zoom.us/docs/distribute/app-submission/verify-domains.md",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "zoom",
+    "claim": "#15 Composio redirect URI",
+    "outcome": "corrected",
+    "before": "The redirect URI to register is https://backend.composio.dev/api/v3/toolkits/auth/callback; the toolkit pages still show the v1 /api/v1/auth-apps/add, and both work.",
+    "after": "Copy the redirect URI your auth config shows. Composio's Zoom page shows /api/v1/auth-apps/add, while its white-labeling page names /api/v3/toolkits/auth/callback and calls v1 a supported legacy callback.",
+    "source": "https://docs.composio.dev/docs/authentication/white-labeling-authentication.md",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "zoom",
+    "claim": "composio-auth.md line 104: no custom domain for the callback",
+    "outcome": "corrected",
+    "before": "Custom domain: none in Composio Cloud.",
+    "after": "Composio documents a callback forwarder: an HTTPS endpoint on your own domain that redirects to Composio's callback with the query string unchanged. The Connect Link host still cannot change.",
+    "source": "https://docs.composio.dev/docs/authentication/white-labeling-authentication.md",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "zoom",
+    "claim": "Managed Zoom app cannot request webinar:write",
+    "outcome": "confirmed",
+    "before": "The managed Zoom app cannot request webinar:write, so creating webinars needs your own Zoom OAuth app.",
+    "after": "The managed Zoom app cannot request webinar:write, so creating webinars needs your own Zoom OAuth app.",
+    "source": "https://github.com/ComposioHQ/composio/issues/4253",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "zoom",
+    "claim": "Summary",
+    "outcome": "confirmed",
+    "before": "Start on Composio's managed Zoom app unless you need to create webinars, because your own Zoom app needs Zoom's full review and a redirect domain you own before anyone outside your Zoom account can connect.",
+    "after": "Start on Composio's managed Zoom app unless you need to create webinars, because your own Zoom app needs Zoom's full review and a redirect domain you own before anyone outside your Zoom account can connect.",
+    "source": "https://developers.zoom.us/docs/distribute/app-review-process.md",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "zoom",
+    "claim": "Difficulty: heavy review",
+    "outcome": "confirmed",
+    "before": "Heavy review: anyone outside your own Zoom account needs an approved beta URL or the full Marketplace review (functional, then security with OWASP Top 10 testing). Unlisted apps get the same review.",
+    "after": "Heavy review: anyone outside your own Zoom account needs an approved beta URL or the full Marketplace review (functional, then security with OWASP Top 10 testing). Unlisted apps get the same review.",
+    "source": "https://developers.zoom.us/docs/distribute/app-review-process.md",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "zoom",
+    "claim": "Own-account stage time",
+    "outcome": "could_not_verify",
+    "before": "About 15 to 60 minutes; inferred from the number of steps, no source states a time.",
+    "after": "About 15 to 60 minutes; inferred from the number of steps, no source states a time.",
+    "source": "https://developers.zoom.us/docs/integrations/create.md",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "zoom",
+    "claim": "Limited stage time (beta authorization URL)",
+    "outcome": "confirmed",
+    "before": "Zoom must approve a beta authorization URL before outside accounts can use it. The sharing page says Zoom answers within 3 to 4 business days; the FAQ says 72 hours once all requirements are met.",
+    "after": "Zoom must approve a beta authorization URL before outside accounts can use it. The sharing page says Zoom answers within 3 to 4 business days; the FAQ says 72 hours once all requirements are met.",
+    "source": "https://developers.zoom.us/docs/distribute/sharing-private-and-beta-apps.md",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "zoom",
+    "claim": "Beta URL caps and duration",
+    "outcome": "confirmed",
+    "before": "Beta URL: at most 10 installs for an account-level app and 100 for a user-level app, 4 weeks plus two 4-week extensions, 90 days in total.",
+    "after": "Beta URL: at most 10 installs for an account-level app and 100 for a user-level app, 4 weeks plus two 4-week extensions, 90 days in total.",
+    "source": "https://developers.zoom.us/docs/distribute/app-submission/authorization-url-faq.md",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "zoom",
+    "claim": "Unlimited stage time: first response",
+    "outcome": "confirmed",
+    "before": "Zoom's blog says the app review submission response time is within 5 business days.",
+    "after": "Zoom's blog says the app review submission response time is within 5 business days.",
+    "source": "https://developers.zoom.us/blog/how-long-does-app-review-take.md",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "zoom",
+    "claim": "Unlimited stage time: current queue",
+    "outcome": "confirmed",
+    "before": "Zoom staff wrote on Nov 20, 2026 that all reviews are significantly delayed; 6 devforum threads from Oct to Dec 2026 report waits of 2 weeks to about a month.",
+    "after": "Zoom staff wrote on Nov 20, 2026 that all reviews are significantly delayed; 6 devforum threads from Oct to Dec 2026 report waits of 2 weeks to about a month.",
+    "source": "https://devforum.zoom.us/t/app-review-waiting-for-approval/148122",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "zoom",
+    "claim": "Cost: no fee to create or publish",
+    "outcome": "confirmed",
+    "before": "No fee was found to create, test or publish a Zoom app. A free account can publish but must add a credit card or fill in a sanctions form.",
+    "after": "No fee was found to create, test or publish a Zoom app. A free account can publish but must add a credit card or fill in a sanctions form.",
+    "source": "https://developers.zoom.us/docs/distribute/app-submission/common-rejection-issues.md",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "zoom",
+    "claim": "Cost: 15% commission only for apps sold through Zoom",
+    "outcome": "confirmed",
+    "before": "Selling through Zoom's own billing is optional; if you use it, Zoom keeps 15%.",
+    "after": "Selling through Zoom's own billing is optional; if you use it, Zoom keeps 15%.",
+    "source": "https://developers.zoom.us/docs/distribute/monetization/pricing-fees-faq.md",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "zoom",
+    "claim": "Composio box: today",
+    "outcome": "confirmed",
+    "before": "Zoom has a Composio managed app, so you can connect users today without your own OAuth app or any Zoom review. It cannot create webinars.",
+    "after": "Zoom has a Composio managed app, so you can connect users today without your own OAuth app or any Zoom review. It cannot create webinars.",
+    "source": "https://docs.composio.dev/toolkits/zoom.md",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "zoom",
+    "claim": "Composio box: move_when",
+    "outcome": "confirmed",
+    "before": "Move to your own OAuth app when you need webinars or your own name on the consent screen, and finish Zoom's review first. Moving off the managed app forces every user to reconnect.",
+    "after": "Move to your own OAuth app when you need webinars or your own name on the consent screen, and finish Zoom's review first. Moving off the managed app forces every user to reconnect.",
+    "source": "https://docs.composio.dev/docs/migration-guide/managed-to-own-app.md",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "zoom",
+    "claim": "Composio box: own_vs_managed",
+    "outcome": "confirmed",
+    "before": "Your own app is worse until Zoom approves it: only your own Zoom account can use it before review, and the review needs a redirect domain you own. Its one gain is scope control; a Composio contributor confirmed on GitHub (1 report) that webinar:write needs your own app.",
+    "after": "Your own app is worse until Zoom approves it: only your own Zoom account can use it before review, and the review needs a redirect domain you own. Its one gain is scope control; a Composio contributor confirmed on GitHub (1 report) that webinar:write needs your own app.",
+    "source": "https://github.com/ComposioHQ/composio/issues/4253",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "zoom",
+    "claim": "Second check: Summary: who can use your own app before review",
+    "outcome": "corrected",
+    "before": "Start on Composio's managed Zoom app unless you need to create webinars, because your own Zoom app needs Zoom's full review and a redirect domain you own before anyone outside your Zoom account can connect.",
+    "after": "Start on Composio's managed Zoom app unless you need webinars: your own Zoom app reaches outside users only through a capped beta URL Zoom must approve, or after Zoom's full review, which checks at submission that you own the redirect domain.",
+    "source": "https://developers.zoom.us/docs/distribute/sharing-private-and-beta-apps.md",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "zoom",
+    "claim": "Second check: Composio box own_vs_managed: use before review",
+    "outcome": "corrected",
+    "before": "Your own app is worse until Zoom approves it: only your own Zoom account can use it before review, and the review needs a redirect domain you own. Its one gain is scope control; a Composio contributor confirmed on GitHub (1 report) that webinar:write needs your own app.",
+    "after": "Your own app is worse until Zoom approves it: before a beta URL is approved or the review passes, only your own Zoom account can use it, and the review needs a redirect domain you own. Its one gain is scope control; a Composio contributor confirmed on GitHub (1 report) that webinar:write needs your own app.",
+    "source": "https://developers.zoom.us/docs/distribute/sharing-private-and-beta-apps.md",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "zoom",
+    "claim": "Second check: Step actor: connect and consent",
+    "outcome": "corrected",
+    "before": "agent: Create a Composio auth config with the Development client ID and secret, then add the app to your own account from Local Test and connect.",
+    "after": "agent: Create a Composio auth config with the Development client ID and secret. / you: Add the app to your own account from Local Test, connect through Composio and approve the consent screen yourself.",
+    "source": "https://developers.zoom.us/docs/integrations/create.md",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "zoom",
+    "claim": "Second check: Step actor: choose listed or unlisted",
+    "outcome": "corrected",
+    "before": "agent: Choose listed or unlisted.",
+    "after": "you: Choose listed or unlisted.",
+    "source": "https://developers.zoom.us/docs/distribute/app-review-process.md",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "zoom",
+    "claim": "Second check: Unlimited stage time: thread count and shortest wait",
+    "outcome": "corrected",
+    "before": "Expect weeks. Zoom staff wrote on Nov 20, 2026 that all reviews are significantly delayed, and 6 independent devforum threads from Oct to Dec 2026 report waits of 2 weeks to about a month. One app was approved 8 days after submission.",
+    "after": "Expect weeks. Zoom staff wrote on Nov 20, 2026 that all reviews are significantly delayed, and 5 devforum threads from Oct to Dec 2026 report waits of about a week to about a month.",
+    "source": "https://devforum.zoom.us/t/app-marketplace-review-delay-wisprdraft-pending-approval-for-over-a-week/147808",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "zoom",
+    "claim": "Second check: Eval fact: who can use your own app before review",
+    "outcome": "corrected",
+    "before": "Before anyone outside your own Zoom account can use your own Zoom app, it must pass Zoom's Marketplace review, including a security review with OWASP Top 10 testing, and unlisted apps get the same review.",
+    "after": "Outside users can use your own Zoom app only through a beta authorization URL Zoom approves (capped installs) or after Zoom's Marketplace review, which includes a security review with OWASP Top 10 testing; unlisted apps get the same review.",
+    "source": "https://developers.zoom.us/docs/distribute/sharing-private-and-beta-apps.md",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "zoom",
+    "claim": "Step actor: secrets are you steps",
+    "outcome": "corrected",
+    "before": "agent: Create a Composio auth config with the Development client ID and secret.",
+    "after": "agent: Create a Composio auth config that uses your own credentials. / you: Paste the Development client ID and secret into the auth config. Secrets stay with you.",
+    "source": "https://developers.zoom.us/docs/build-flow/local-test.md",
+    "checked_on": "2026-12-06"
+  }
+]

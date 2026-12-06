@@ -101,6 +101,15 @@ describe('Guide', () => {
     rejects(h, /must name at least one checked/);
   });
 
+  it('official_domains defaults to empty and holds host names only', () => {
+    expect(Guide.parse(fixture()).meta.official_domains).toEqual([]);
+    const g = fixture();
+    g.meta.official_domains = ['docs.github.com', 'github.com'];
+    expect(Guide.parse(g).meta.official_domains).toEqual(['docs.github.com', 'github.com']);
+    g.meta.official_domains = ['https://github.com/x'];
+    expect(Guide.safeParse(g).success).toBe(false);
+  });
+
   it('rule 6: rejects unknown keys', () => {
     const g = fixture();
     g.body.gotchas[0].confidence = 0.9;

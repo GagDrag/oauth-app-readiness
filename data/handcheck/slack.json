@@ -1,0 +1,200 @@
+[
+  {
+    "slug": "slack",
+    "claim": "Existing unlisted installs and the slow history limit (re-check #4)",
+    "outcome": "could_not_verify",
+    "before": "Slack's lower history-read limits (1 request per minute, 15 objects) do not apply to existing installs of unlisted apps.",
+    "after": "Slack's own pages disagree on whether the slow history limit hits existing installs of unlisted apps: the changelog says no, the RSS feed says from March 3, 2026. Test it. New installs get the slow limit either way.",
+    "source": "https://docs.slack.dev/changelog/2025/05/29/rate-limit-changes-for-non-marketplace-apps",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "slack",
+    "claim": "Slack's terms reserve commercial distribution for the Marketplace (re-check #5)",
+    "outcome": "confirmed",
+    "before": "Slack's terms say you may not Commercially Distribute an app without a separate agreement, and for most apps that agreement means submitting to the Marketplace. Commercial covers paid, freemium and free apps tied to a paid product.",
+    "after": "Slack's terms say you may not Commercially Distribute an app without a separate agreement, and for most apps that agreement means submitting to the Marketplace. Commercial covers paid, freemium and free apps tied to a paid product.",
+    "source": "https://slack.com/terms/api",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "slack",
+    "claim": "Charging for an unlisted app always breaks Slack's terms",
+    "outcome": "corrected",
+    "before": "Slack's terms reserve commercial distribution for the Marketplace, so an unlisted public app used commercially breaks the terms.",
+    "after": "If you plan to list, Slack's guidelines let you charge before approval while you build up to the install minimum. Apps built for a single customer are exempt from the commercial-distribution terms.",
+    "source": "https://docs.slack.dev/slack-marketplace/slack-marketplace-app-guidelines-and-requirements",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "slack",
+    "claim": "Composio redirect URI (re-check #15)",
+    "outcome": "corrected",
+    "before": "Register https://backend.composio.dev/api/v3/toolkits/auth/callback; the toolkit pages still show the v1 /api/v1/auth-apps/add, and both work.",
+    "after": "Composio's pages show two redirect URIs (v1 and v3). Copy the one your auth config shows.",
+    "source": "https://docs.composio.dev/docs/authentication/white-labeling-authentication.md",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "slack",
+    "claim": "Slack Marketplace needs 10 active workspace installs",
+    "outcome": "confirmed",
+    "before": "Apps submitting to the Slack Marketplace need at least 10 installs on active workspaces and must stay at 10 or more for the whole review.",
+    "after": "Apps submitting to the Slack Marketplace need at least 10 installs on active workspaces and must stay at 10 or more for the whole review.",
+    "source": "https://docs.slack.dev/changelog/2026/09/01/slack-marketplace-install-requirement",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "slack",
+    "claim": "30-day wait after a low-usage submission",
+    "outcome": "corrected",
+    "before": "The \"30 days before resubmitting\" rule for low-usage apps was not found (seen only in a search summary).",
+    "after": "Low-usage submissions (under 10 active workspaces and under 20 monthly active users) are not reviewed and cannot resubmit for 30 days.",
+    "source": "https://docs.slack.dev/changelog/2026/11/02/slack-marketplace-submission-criteria",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "slack",
+    "claim": "Summary",
+    "outcome": "confirmed",
+    "before": "Composio's Standard managed app is Slack-approved, while your own unlisted app gets the slow history limit until it has 10 active installs and passes Marketplace review.",
+    "after": "Composio's Standard managed app is Slack-approved, while your own unlisted app gets the slow history limit until it has 10 active installs and passes Marketplace review.",
+    "source": "https://docs.composio.dev/toolkits/slack.md",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "slack",
+    "claim": "Difficulty: heavy review",
+    "outcome": "confirmed",
+    "before": "Heavy review: compliant distribution to any workspace needs the Marketplace, with 10 active installs first, then up to 10 business days plus up to 10 weeks of review.",
+    "after": "Heavy review: compliant distribution to any workspace needs the Marketplace, with 10 active installs first, then up to 10 business days plus up to 10 weeks of review.",
+    "source": "https://docs.slack.dev/slack-marketplace/slack-marketplace-review-guide",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "slack",
+    "claim": "Own-account stage time",
+    "outcome": "corrected",
+    "before": "About 10 to 60 minutes to a first test connection in your own workspace; nothing is reviewed.",
+    "after": "Minutes. Slack reviews nothing for an app that stays in your own workspace, and it gets every capability there.",
+    "source": "https://docs.slack.dev/distribution/",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "slack",
+    "claim": "Limited stage time: unlisted public distribution",
+    "outcome": "confirmed",
+    "before": "Unlisted public distribution is same day: the Manage Distribution checklist is self-certified, with no review.",
+    "after": "Unlisted public distribution is same day: the Manage Distribution checklist is self-certified, with no review.",
+    "source": "https://docs.slack.dev/distribution/",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "slack",
+    "claim": "Limited stage condition: slow history limit for unlisted apps",
+    "outcome": "confirmed",
+    "before": "New installs of unlisted apps get conversations.history and conversations.replies at 1 request per minute and 15 objects per request; internal customer-built apps are exempt.",
+    "after": "New installs of unlisted apps get conversations.history and conversations.replies at 1 request per minute and 15 objects per request; internal customer-built apps are exempt.",
+    "source": "https://docs.slack.dev/changelog/2025/05/29/rate-limit-changes-for-non-marketplace-apps",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "slack",
+    "claim": "Unlimited stage time: Marketplace review",
+    "outcome": "confirmed",
+    "before": "Marketplace review: the preliminary part takes up to 10 business days and the functional review up to 10 weeks for new submissions, after reaching 10 active installs.",
+    "after": "Marketplace review: the preliminary part takes up to 10 business days and the functional review up to 10 weeks for new submissions, after reaching 10 active installs.",
+    "source": "https://docs.slack.dev/slack-marketplace/slack-marketplace-review-guide",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "slack",
+    "claim": "Cost: Marketplace listing is free",
+    "outcome": "confirmed",
+    "before": "Slack does not charge for Marketplace inclusion.",
+    "after": "Slack does not charge for Marketplace inclusion.",
+    "source": "https://docs.slack.dev/changelog/2025/05/29/rate-limit-changes-for-non-marketplace-apps",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "slack",
+    "claim": "Cost: developer sandboxes are free",
+    "outcome": "confirmed",
+    "before": "Basic developer sandboxes need no paid plan or payment method.",
+    "after": "Basic developer sandboxes need no paid plan or payment method.",
+    "source": "https://docs.slack.dev/tools/developer-sandboxes/",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "slack",
+    "claim": "Composio box: today",
+    "outcome": "confirmed",
+    "before": "Composio has two managed Slack apps. Slack approved Standard and gives it higher rate limits, but it lacks the four message triggers; Legacy is not approved, gets lower limits and receives every trigger.",
+    "after": "Composio has two managed Slack apps. Slack approved Standard and gives it higher rate limits, but it lacks the four message triggers; Legacy is not approved, gets lower limits and receives every trigger.",
+    "source": "https://docs.composio.dev/toolkits/slack.md",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "slack",
+    "claim": "Composio box: move_when",
+    "outcome": "confirmed",
+    "before": "Use your own Slack app for message triggers under your own name or scopes neither managed app requests. Existing users must reconnect when you move off the managed app.",
+    "after": "Use your own Slack app for message triggers under your own name or scopes neither managed app requests. Existing users must reconnect when you move off the managed app.",
+    "source": "https://docs.composio.dev/toolkits/managed-auth",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "slack",
+    "claim": "Composio box: own_vs_managed",
+    "outcome": "confirmed",
+    "before": "Your own unlisted Slack app gets the slow history limit for new installs in other workspaces, which is worse than Composio's Slack-approved Standard app.",
+    "after": "Your own unlisted Slack app gets the slow history limit for new installs in other workspaces, which is worse than Composio's Slack-approved Standard app.",
+    "source": "https://docs.slack.dev/changelog/2025/05/29/rate-limit-changes-for-non-marketplace-apps",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "slack",
+    "claim": "Limited stage condition: not-listed notice on install",
+    "outcome": "confirmed",
+    "before": "Users see \"This app isn't listed in the Slack Marketplace\" when they install a non-Marketplace app (shown only for the Legacy managed app in the Composio box).",
+    "after": "Users see \"This app isn't listed in the Slack Marketplace\" when they install a non-Marketplace app (shown only for the Legacy managed app in the Composio box).",
+    "source": "https://docs.composio.dev/toolkits/slack.md",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "slack",
+    "claim": "Second check: Composio box own_vs_managed: install warning",
+    "outcome": "corrected",
+    "before": "Your own app can be worse than Standard. Until Slack lists it in the Marketplace, new installs in other workspaces get the slow history limit, while Standard is already approved.",
+    "after": "Your own app can be worse than Standard. Until Slack lists it in the Marketplace, installers see a not-listed-in-Marketplace warning and new installs in other workspaces get the slow history limit, while Standard is already approved.",
+    "source": "https://docs.composio.dev/toolkits/slack.md",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "slack",
+    "claim": "Second check: Blocker: no appeal",
+    "outcome": "corrected",
+    "before": "There is no appeal: you fix every piece of feedback and resubmit. [docs]",
+    "after": "Slack publishes no appeal process: you fix every piece of feedback and resubmit. [unverified]",
+    "source": "https://docs.slack.dev/slack-marketplace/slack-marketplace-review-guide",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "slack",
+    "claim": "Second check: Summary: what is rate-limited",
+    "outcome": "corrected",
+    "before": "Start on Composio's Standard managed app, which Slack has approved: your own Slack app stays rate-limited in other workspaces until it has 10 active installs and passes Marketplace review.",
+    "after": "Start on Composio's Standard managed app, which Slack has approved: your own Slack app has its history reads capped in other workspaces until it has 10 active installs and passes Marketplace review.",
+    "source": "https://docs.slack.dev/changelog/2025/05/29/rate-limit-changes-for-non-marketplace-apps",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "slack",
+    "claim": "Step actor: secrets are you steps",
+    "outcome": "corrected",
+    "before": "agent: Create a Composio auth config with your client ID and secret (and the verification token for triggers). Trim the default scopes to what you use.",
+    "after": "agent: Create a Composio auth config that uses your own OAuth app, and trim the default scopes to what you use. / you: Paste the client ID and secret (and the verification token for triggers) into the auth config. Secrets stay with you.",
+    "source": "https://docs.composio.dev/toolkits/slack.md",
+    "checked_on": "2026-12-06"
+  }
+]
