@@ -331,5 +331,122 @@
     "after": "[agent] Read the default redirect URI and default scopes from the auth fields on Composio's LinkedIn toolkit page, and list the scopes your tools need. No login or secret is needed. / [you] Register the default redirect URI in the LinkedIn app, then create the LinkedIn auth config with the client ID and secret. Check that the redirect URI the form shows matches the app, and remove the default scopes your tools do not need. Corrects a master ruling: the auth config needs client_id and client_secret at creation (auth_config_creation.required), so no agent step can create it.",
     "source": "https://docs.composio.dev/toolkits/linkedin",
     "checked_on": "2026-12-07"
+  },
+  {
+    "slug": "linkedin",
+    "claim": "/body/tracks/0/stages/unlimited/time: The quote says open permissions need no approval but not that the two products are among them; the self-service sentence above the Open Permissions table does.",
+    "outcome": "corrected",
+    "before": "Any LinkedIn member can connect as soon as the two products are on your app. There is no production review.",
+    "after": "Any LinkedIn member can connect as soon as the two products are on your app. There is no production review. [added quote \"The following permissions are available to all developers, and may be added via self-service through the LinkedIn Developer Portal , under the Products tab on your application page.\" (https://learn.microsoft.com/en-us/linkedin/shared/authentication/getting-access)]",
+    "source": "https://learn.microsoft.com/en-us/linkedin/shared/authentication/getting-access",
+    "checked_on": "2026-12-07"
+  },
+  {
+    "slug": "linkedin",
+    "claim": "/body/tracks/1/stages/own_account/time: No quote said access waits on approval, that LinkedIn publishes no time, or gave the 2026-11-04 and 2026-12-01 dates; these quotes do.",
+    "outcome": "corrected",
+    "before": "No call works until LinkedIn approves the Development tier, and LinkedIn publishes no time. 3 developer reports (GitHub, 2026) were still waiting: one submitted on 2026-07-20, one opened on 2026-11-04, one wrote on 2026-12-01 that it was waiting on review.",
+    "after": "No call works until LinkedIn approves the Development tier, and LinkedIn publishes no time. 3 developer reports (GitHub, 2026) were still waiting: one submitted on 2026-07-20, one opened on 2026-11-04, one wrote on 2026-12-01 that it was waiting on review. [added quote \"If your application is reviewed and approved, you'll get Community Management Development tier access.\" (https://learn.microsoft.com/en-us/linkedin/marketing/community-management-app-review); added quote \"LinkedIn publishes no target timeline\" (https://www.getphyllo.com/post/linkedin-api-access-in-2026-partner-program-approval-timeline-alternatives); added quote \"opened on Nov 4, 2026\" (https://github.com/PlaybookMediaLLC/shots/issues/417); added quote \"commented on Dec 1, 2026\" (https://github.com/Derinbay-Labs/halimiz-podcast/issues/54)]",
+    "source": "https://learn.microsoft.com/en-us/linkedin/marketing/community-management-app-review",
+    "checked_on": "2026-12-07"
+  },
+  {
+    "slug": "linkedin",
+    "claim": "/body/tracks/1/stages/own_account/conditions/2: The Reapply quote is cut before \"Insufficient Details\", so no quote ties the exception to that outcome; the full sentence does (the model also saw only the first quote).",
+    "outcome": "corrected",
+    "before": "A rejection burns the app: it cannot re-apply, so you create a new app and start over. The exception is an \"Insufficient Details\" outcome, which gets a Reapply button on the same app.",
+    "after": "A rejection burns the app: it cannot re-apply, so you create a new app and start over. The exception is an \"Insufficient Details\" outcome, which gets a Reapply button on the same app. [replaced quote \"and the Reapply flow is enabled, allowing you to submit a new request without creating a new application.\" with \"In all such scenarios, the request is marked as Insufficient Details , and the Reapply flow is enabled, allowing you to submit a new request without creating a new application.\"]",
+    "source": "https://learn.microsoft.com/en-us/linkedin/shared/linkedin-api-partner-support-guide",
+    "checked_on": "2026-12-07"
+  },
+  {
+    "slug": "linkedin",
+    "claim": "/body/tracks/1/stages/unlimited/time: \"Standard tier needs a second review\" is in no quote; the review page states it (the three time figures are in the other cited quotes the model never saw).",
+    "outcome": "corrected",
+    "before": "Standard tier needs a second review. The reports found do not name a tier: 1 developer was still waiting after 3 months for Community Management approval (Reddit, via a vendor blog); 1 vendor blog says the access request review commonly takes one to four weeks; another says to plan three to four months for LinkedIn partner approval in general.",
+    "after": "Standard tier needs a second review. The reports found do not name a tier: 1 developer was still waiting after 3 months for Community Management approval (Reddit, via a vendor blog); 1 vendor blog says the access request review commonly takes one to four weeks; another says to plan three to four months for LinkedIn partner approval in general. [added quote \"To get access to Standard tier, you'll be required to complete this access request form and submit a screen recording of your app. Your application and access request form will be reviewed for the following\" (https://learn.microsoft.com/en-us/linkedin/marketing/community-management-app-review)]",
+    "source": "https://learn.microsoft.com/en-us/linkedin/marketing/community-management-app-review",
+    "checked_on": "2026-12-07"
+  },
+  {
+    "slug": "linkedin",
+    "claim": "/body/tracks/1/stages/unlimited/conditions/0: No quote states the only-product rule or that it applies to the Development tier request; the same FAQ page does.",
+    "outcome": "corrected",
+    "before": "The \"only product\" rule is for the Development tier request. After Standard tier approval, LinkedIn's FAQ says you can request it on an existing Advertising API app and discard the verification app.",
+    "after": "The \"only product\" rule is for the Development tier request. After Standard tier approval, LinkedIn's FAQ says you can request it on an existing Advertising API app and discard the verification app. [added quote \"Only request Community Management API Development Tier access with new developer applications that don't have access to other API products.\" (https://learn.microsoft.com/en-us/linkedin/marketing/community-management/community-management-overview)]",
+    "source": "https://learn.microsoft.com/en-us/linkedin/marketing/community-management/community-management-overview",
+    "checked_on": "2026-12-07"
+  },
+  {
+    "slug": "linkedin",
+    "claim": "/body/composio/today: The quote never names a Company Page scope; the sentence before it shows the organization scope conflicts with the managed default w_member_social.",
+    "outcome": "corrected",
+    "before": "LinkedIn has a Composio managed app with the default scopes openid, profile, email and w_member_social, so members can connect today. Company Page scopes need your own OAuth app.",
+    "after": "LinkedIn has a Composio managed app with the default scopes openid, profile, email and w_member_social, so members can connect today. Company Page scopes need your own OAuth app. [replaced quote \"If you need conflicting scopes, create your own OAuth app with the required permissions.\" with \"For example, `w_member_social` and `r_organization_admin` cannot be used together. If you need conflicting scopes, create your own OAuth app with the required permissions.\"]",
+    "source": "https://docs.composio.dev/toolkits/linkedin.md",
+    "checked_on": "2026-12-07"
+  },
+  {
+    "slug": "linkedin",
+    "claim": "/body/composio/move_when: The consent-screen name and Company Page reasons are in no cited quote; the same Composio page states both.",
+    "outcome": "corrected",
+    "before": "Move to your own OAuth app when you hit 429 errors on the shared app, want your own name on the consent screen, or need Company Page scopes. Every connected user must reconnect when you move.",
+    "after": "Move to your own OAuth app when you hit 429 errors on the shared app, want your own name on the consent screen, or need Company Page scopes. Every connected user must reconnect when you move. [added quote \"Use your own LinkedIn app for production, to avoid the shared app's rate limits and to show your own app name and logo on the consent screen.\" (https://docs.composio.dev/toolkits/linkedin.md); added quote \"For example, `w_member_social` and `r_organization_admin` cannot be used together. If you need conflicting scopes, create your own OAuth app with the required permissions.\" (https://docs.composio.dev/toolkits/linkedin.md)]",
+    "source": "https://docs.composio.dev/toolkits/linkedin.md",
+    "checked_on": "2026-12-07"
+  },
+  {
+    "slug": "linkedin",
+    "claim": "/body/composio/own_vs_managed: No quote shows that the default scopes are open permissions; the Open Permissions table lists them as self-service.",
+    "outcome": "corrected",
+    "before": "Use your own OAuth app for production: Composio recommends it to avoid the shared app's rate limits and show your own name and logo, and the default scopes need no LinkedIn review.",
+    "after": "Use your own OAuth app for production: Composio recommends it to avoid the shared app's rate limits and show your own name and logo, and the default scopes need no LinkedIn review. [added quote \"The following permissions are available to all developers, and may be added via self-service through the LinkedIn Developer Portal , under the Products tab on your application page.\" (https://learn.microsoft.com/en-us/linkedin/shared/authentication/getting-access); added quote \"Share on LinkedIn w_member_social Member Auth : Post, comment and like posts on behalf of an authenticated member.\" (https://learn.microsoft.com/en-us/linkedin/shared/authentication/getting-access)]",
+    "source": "https://learn.microsoft.com/en-us/linkedin/shared/authentication/getting-access",
+    "checked_on": "2026-12-07"
+  },
+  {
+    "slug": "linkedin",
+    "claim": "/body/steps/1/claim: The app-form fields are in no quote; Composio's steps list name, Page and logo and a vendor walkthrough of the form shows the privacy policy URL field.",
+    "outcome": "corrected",
+    "before": "Create the app (name, Page, privacy policy URL, logo) and add Sign In with LinkedIn using OpenID Connect and Share on LinkedIn. Both are granted without review.",
+    "after": "Create the app (name, Page, privacy policy URL, logo) and add Sign In with LinkedIn using OpenID Connect and Share on LinkedIn. Both are granted without review. [added quote \"Enter the app name, your company's LinkedIn page URL, and the logo users see when they authorize.\" (https://docs.composio.dev/toolkits/linkedin.md); added quote \"The following permissions are available to all developers, and may be added via self-service through the LinkedIn Developer Portal , under the Products tab on your application page.\" (https://learn.microsoft.com/en-us/linkedin/shared/authentication/getting-access)]",
+    "source": "https://docs.composio.dev/toolkits/linkedin.md",
+    "checked_on": "2026-12-07"
+  },
+  {
+    "slug": "linkedin",
+    "claim": "/body/steps/3/claim: docs.composio.dev serves the verifier markdown (Accept text/plain) without the HTML-only auth field labels; the markdown states the redirect URI and default scopes.",
+    "outcome": "corrected",
+    "before": "Read the default redirect URI and default scopes from the auth fields on Composio's LinkedIn toolkit page, and list the scopes your tools need. No login or secret is needed.",
+    "after": "Read the default redirect URI and default scopes from the auth fields on Composio's LinkedIn toolkit page, and list the scopes your tools need. No login or secret is needed. [added quote \"add the authorized redirect URL `https://backend.composio.dev/api/v1/auth-apps/add`\" (https://docs.composio.dev/toolkits/linkedin.md); added quote \"The default auth config requests `openid`, `profile`, `email`, and `w_member_social`.\" (https://docs.composio.dev/toolkits/linkedin.md)]",
+    "source": "https://docs.composio.dev/toolkits/linkedin.md",
+    "checked_on": "2026-12-07"
+  },
+  {
+    "slug": "linkedin",
+    "claim": "/body/steps/4/claim: No quote backs trimming the default scopes; the page says the app must have every requested scope (redirect checks are in the other cited quotes).",
+    "outcome": "corrected",
+    "before": "Register the default redirect URI in the LinkedIn app, then create the LinkedIn auth config with the client ID and secret. Check that the redirect URI the form shows matches the app, and remove the default scopes your tools do not need.",
+    "after": "Register the default redirect URI in the LinkedIn app, then create the LinkedIn auth config with the client ID and secret. Check that the redirect URI the form shows matches the app, and remove the default scopes your tools do not need. [added quote \"Your LinkedIn app must have access to every scope you request.\" (https://docs.composio.dev/toolkits/linkedin.md)]",
+    "source": "https://docs.composio.dev/toolkits/linkedin.md",
+    "checked_on": "2026-12-07"
+  },
+  {
+    "slug": "linkedin",
+    "claim": "/body/steps/8/claim: The form contents (legal name, address, website, privacy policy, business email) are in no quote; the review page lists them.",
+    "outcome": "corrected",
+    "before": "Submit the Development tier form with your legal name, address, website, privacy policy and a business email, then finish the vetting survey within 21 days.",
+    "after": "Submit the Development tier form with your legal name, address, website, privacy policy and a business email, then finish the vetting survey within 21 days. [added quote \"Be prepared to share your business email address and your organization’s legal name, registered address, website, and privacy policy.\" (https://learn.microsoft.com/en-us/linkedin/marketing/community-management-app-review)]",
+    "source": "https://learn.microsoft.com/en-us/linkedin/marketing/community-management-app-review",
+    "checked_on": "2026-12-07"
+  },
+  {
+    "slug": "linkedin",
+    "claim": "/body/blockers/0: The Reapply quote is cut before \"Insufficient Details\", so no quote ties the exception to that outcome; the full sentence does.",
+    "outcome": "corrected",
+    "before": "A rejected Community Management request burns the app. Create a new app and start at the Development tier; only \"Insufficient Details\" gets a Reapply button.",
+    "after": "A rejected Community Management request burns the app. Create a new app and start at the Development tier; only \"Insufficient Details\" gets a Reapply button. [replaced quote \"and the Reapply flow is enabled, allowing you to submit a new request without creating a new application.\" with \"In all such scenarios, the request is marked as Insufficient Details , and the Reapply flow is enabled, allowing you to submit a new request without creating a new application.\"]",
+    "source": "https://learn.microsoft.com/en-us/linkedin/shared/linkedin-api-partner-support-guide",
+    "checked_on": "2026-12-07"
   }
 ]

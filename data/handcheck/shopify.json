@@ -376,5 +376,185 @@
     "after": "[agent] Read the default redirect URI and default scopes from the auth fields on Composio's Shopify toolkit page, and list the scopes your tools need. No login or secret is needed. / [you] Copy the client ID and secret from the Dev Dashboard into a new Composio auth config. They are only shown in the dashboard. Check that the redirect URI the form shows is the one in the app version, and remove the default scopes your tools do not need. Corrects a master ruling: the auth config needs client_id and client_secret at creation (auth_config_creation.required), so no agent step can create it.",
     "source": "https://docs.composio.dev/toolkits/shopify",
     "checked_on": "2026-12-07"
+  },
+  {
+    "slug": "shopify",
+    "claim": "/body/tracks/0/stages/unlimited/time: \"No Shopify approval\" is only in the distribution table, where the custom distribution row reads \"No\" under Approval required.",
+    "outcome": "corrected",
+    "before": "No Shopify approval. Generate an install link and send it to the store owner.",
+    "after": "No Shopify approval. Generate an install link and send it to the store owner. [added quote \"for all options | No | Can't charge merchants through\" (https://shopify.dev/docs/apps/launch/distribution.md)]",
+    "source": "https://shopify.dev/docs/apps/launch/distribution.md",
+    "checked_on": "2026-12-07"
+  },
+  {
+    "slug": "shopify",
+    "claim": "/body/tracks/1/stages/unlimited/time: No cited quote gives the 4 months, the four rejections or the back-of-the-queue effect; the same threads state them.",
+    "outcome": "corrected",
+    "before": "Shopify publishes no review time. Developer reports in 4 forum threads in 2026: 9 to 10 business days per review round, a month or more in total, and 4 months after four rejections. A rejection sends you to the back of the queue.",
+    "after": "Shopify publishes no review time. Developer reports in 4 forum threads in 2026: 9 to 10 business days per review round, a month or more in total, and 4 months after four rejections. A rejection sends you to the back of the queue. [added quote \"There was 1 minor issue and it got moved to the back of the queue\" (https://community.shopify.dev/t/longer-app-store-review-times-what-you-need-to-know/31728); added quote \"We’ve been trying to get our Shopify app (Smartix) through review for four months\" (https://community.shopify.dev/t/app-stuck-in-repeated-review-failures-for-4-months-how-can-we-break-the-cycle/39545); added quote \"we’ve now experienced four rejections\" (https://community.shopify.dev/t/app-stuck-in-repeated-review-failures-for-4-months-how-can-we-break-the-cycle/39545)]",
+    "source": "https://community.shopify.dev/t/longer-app-store-review-times-what-you-need-to-know/31728",
+    "checked_on": "2026-12-07"
+  },
+  {
+    "slug": "shopify",
+    "claim": "/body/tracks/1/stages/unlimited/conditions/1: The quotes cover the approval and the timing but not that names, addresses and orders count as protected customer data.",
+    "outcome": "corrected",
+    "before": "Customer data (names, addresses, orders) needs its own protected customer data approval. Request it before you submit: you cannot apply during review.",
+    "after": "Customer data (names, addresses, orders) needs its own protected customer data approval. Request it before you submit: you cannot apply during review. [added quote \"Data that defines facts about a single customer, including name, addresses, email, and phone number.\" (https://shopify.dev/docs/apps/launch/protected-customer-data.md); added quote \"Orders, draft orders, abandoned checkouts, refunds, transactions, and other data that relate to a single customer.\" (https://shopify.dev/docs/apps/launch/protected-customer-data.md)]",
+    "source": "https://shopify.dev/docs/apps/launch/protected-customer-data.md",
+    "checked_on": "2026-12-07"
+  },
+  {
+    "slug": "shopify",
+    "claim": "/body/composio/own_vs_managed: No cited quote says that reaching many merchants means the App Store.",
+    "outcome": "corrected",
+    "before": "You need your own OAuth app either way; choose custom distribution for one store or the App Store for any merchant.",
+    "after": "You need your own OAuth app either way; choose custom distribution for one store or the App Store for any merchant. [added quote \"If you distribute your app to multiple merchants, you need to publish it through the Shopify App Store.\" (https://shopify.dev/docs/apps/launch/distribution/revenue-share.md)]",
+    "source": "https://shopify.dev/docs/apps/launch/distribution/revenue-share.md",
+    "checked_on": "2026-12-07"
+  },
+  {
+    "slug": "shopify",
+    "claim": "/body/customer_approval/0: The quote covers only the custom install link, not the App Store path for public apps.",
+    "outcome": "corrected",
+    "before": "The store owner installs the app: from your install link for a custom app, or from the App Store for a public app. No other admin approval was found.",
+    "after": "The store owner installs the app: from your install link for a custom app, or from the App Store for a public app. No other admin approval was found. [added quote \"If you distribute your app to multiple merchants, you need to publish it through the Shopify App Store.\" (https://shopify.dev/docs/apps/launch/distribution/revenue-share.md)]",
+    "source": "https://shopify.dev/docs/apps/launch/distribution/revenue-share.md",
+    "checked_on": "2026-12-07"
+  },
+  {
+    "slug": "shopify",
+    "claim": "/body/steps/0/claim: The quote names only --name; the --organization-id flag, the browser login and the Dev Dashboard path come from other lines.",
+    "outcome": "corrected",
+    "before": "Create the app in the Dev Dashboard, or with shopify app init --name --organization-id after a person logs the CLI in once.",
+    "after": "Create the app in the Dev Dashboard, or with shopify app init --name --organization-id after a person logs the CLI in once. [added quote \"In non-interactive environments, provide this flag or both --name and --organization-id.\" (https://shopify.dev/docs/api/shopify-cli/app/app-init.md); added quote \"Disable interactive prompts and browser authentication.\" (https://shopify.dev/docs/api/shopify-cli/app/app-init.md); added quote \"Click **Create App**, enter an app name, and click **Create**.\" (https://docs.composio.dev/toolkits/shopify.md)]",
+    "source": "https://shopify.dev/docs/api/shopify-cli/app/app-init.md",
+    "checked_on": "2026-12-07"
+  },
+  {
+    "slug": "shopify",
+    "claim": "/body/steps/2/claim: The quote covers scopes only, not setting the redirect URI or releasing a version.",
+    "outcome": "corrected",
+    "before": "Set the scopes on your list and the default redirect URI, then release a version.",
+    "after": "Set the scopes on your list and the default redirect URI, then release a version. [added quote \"Set the redirect URL to `https://backend.composio.dev/api/v1/auth-apps/add`.\" (https://docs.composio.dev/toolkits/shopify.md); added quote \"Click **Release**, optionally add a version name and message, and click **Release** again.\" (https://docs.composio.dev/toolkits/shopify.md)]",
+    "source": "https://docs.composio.dev/toolkits/shopify.md",
+    "checked_on": "2026-12-07"
+  },
+  {
+    "slug": "shopify",
+    "claim": "/body/steps/3/claim: The short quote does not say which settings live only in the dashboard, and no quote covers removing unused default scopes.",
+    "outcome": "corrected",
+    "before": "Copy the client ID and secret from the Dev Dashboard into a new Composio auth config. They are only shown in the dashboard. Check that the redirect URI the form shows is the one in the app version, and remove the default scopes your tools do not need.",
+    "after": "Copy the client ID and secret from the Dev Dashboard into a new Composio auth config. They are only shown in the dashboard. Check that the redirect URI the form shows is the one in the app version, and remove the default scopes your tools do not need. [replaced quote \"A few settings live only here\" with \"A few settings live only here, not in your `shopify.app.toml`: your app's client ID and secrets, the icon and contact email that merchants see, an [IP allowlist]\"; added quote \"Select the same scopes on the Shopify app, and remove the ones you don't need from both.\" (https://docs.composio.dev/toolkits/shopify.md)]",
+    "source": "https://shopify.dev/docs/apps/build/dev-dashboard.md",
+    "checked_on": "2026-12-07"
+  },
+  {
+    "slug": "shopify",
+    "claim": "/body/steps/6/claim: The quote lacks \"permanent myshopify\" and the install approval that the claim states.",
+    "outcome": "corrected",
+    "before": "Connect a test store: enter its permanent myshopify subdomain in Composio and approve the install.",
+    "after": "Connect a test store: enter its permanent myshopify subdomain in Composio and approve the install. [replaced quote \"enter the store subdomain\" with \"enter the store subdomain: the permanent `myshopify.com` name, not a custom domain.\"; added quote \"Install the app on the store and grant the permissions.\" (https://docs.composio.dev/toolkits/shopify.md)]",
+    "source": "https://docs.composio.dev/toolkits/shopify.md",
+    "checked_on": "2026-12-07"
+  },
+  {
+    "slug": "shopify",
+    "claim": "/body/steps/9/claim: App Bridge, Shopify billing, compliance webhooks and install from Shopify are each stated on the cited pages but not in the quotes.",
+    "outcome": "corrected",
+    "before": "Build what review checks: an embedded admin UI with App Bridge, Shopify billing if you charge, compliance webhooks and an install that starts on Shopify.",
+    "after": "Build what review checks: an embedded admin UI with App Bridge, Shopify billing if you charge, compliance webhooks and an install that starts on Shopify. [replaced quote \"to provide an embedded admin experience\" with \"integrate with platform tools like [Shopify App Bridge](https://shopify.dev/docs/api/app-bridge) to provide an embedded admin experience\"; added quote \"Apps that are distributed through the Shopify App Store must subscribe to [compliance webhooks]\" (https://shopify.dev/docs/apps/launch/app-store-review/submit-app-for-review.md); added quote \"Apps that use off-platform billing cannot be distributed through the Shopify App store\" (https://shopify.dev/docs/apps/launch/shopify-app-store/app-store-requirements.md); added quote \"Apps must be installed and initiated only on Shopify services.\" (https://shopify.dev/docs/apps/launch/shopify-app-store/app-store-requirements.md)]",
+    "source": "https://shopify.dev/docs/apps/launch/shopify-app-store/app-store-requirements.md",
+    "checked_on": "2026-12-07"
+  },
+  {
+    "slug": "shopify",
+    "claim": "/body/steps/11/claim: The quotes cover only the icon and automated checks; the listing, screencast, test credentials and emergency contact need their own quotes.",
+    "outcome": "corrected",
+    "before": "Prepare the listing, a 1200 x 1200 icon, a demo screencast, test credentials and an emergency contact, then pass the automated checks.",
+    "after": "Prepare the listing, a 1200 x 1200 icon, a demo screencast, test credentials and an emergency contact, then pass the automated checks. [added quote \"Every app submission must specify a primary language and create at least one Shopify App Store listing.\" (https://shopify.dev/docs/apps/launch/app-store-review/submit-app-for-review.md); added quote \"Include a screencast to demonstrate your app’s onboarding and features as described in its listing.\" (https://shopify.dev/docs/apps/launch/shopify-app-store/app-store-requirements.md); added quote \"so we can review your app. Make sure to keep these account credentials up to date.\" (https://shopify.dev/docs/apps/launch/shopify-app-store/app-store-requirements.md); added quote \"You need to provide an email and phone number in case critical technical issues with your app arise\" (https://shopify.dev/docs/apps/launch/app-store-review/submit-app-for-review.md)]",
+    "source": "https://shopify.dev/docs/apps/launch/app-store-review/submit-app-for-review.md",
+    "checked_on": "2026-12-07"
+  },
+  {
+    "slug": "shopify",
+    "claim": "/body/steps/12/claim: Same claim as tracks/1 time: the 4 months, four rejections and back-of-the-queue effect need their own quotes.",
+    "outcome": "corrected",
+    "before": "Shopify publishes no review time. Developer reports in 4 forum threads in 2026: 9 to 10 business days per review round, a month or more in total, and 4 months after four rejections. A rejection sends you to the back of the queue.",
+    "after": "Shopify publishes no review time. Developer reports in 4 forum threads in 2026: 9 to 10 business days per review round, a month or more in total, and 4 months after four rejections. A rejection sends you to the back of the queue. [added quote \"There was 1 minor issue and it got moved to the back of the queue\" (https://community.shopify.dev/t/longer-app-store-review-times-what-you-need-to-know/31728); added quote \"We’ve been trying to get our Shopify app (Smartix) through review for four months\" (https://community.shopify.dev/t/app-stuck-in-repeated-review-failures-for-4-months-how-can-we-break-the-cycle/39545); added quote \"we’ve now experienced four rejections\" (https://community.shopify.dev/t/app-stuck-in-repeated-review-failures-for-4-months-how-can-we-break-the-cycle/39545)]",
+    "source": "https://community.shopify.dev/t/longer-app-store-review-times-what-you-need-to-know/31728",
+    "checked_on": "2026-12-07"
+  },
+  {
+    "slug": "shopify",
+    "claim": "/body/requirements/0/claim: The quote lacks the November 2026 date and that the post is about App Store submissions; the post header states both.",
+    "outcome": "corrected",
+    "before": "Not needed for custom distribution. A Shopify staff post (November 2026) says it \"will soon be required\" for partners submitting new App Store apps.",
+    "after": "Not needed for custom distribution. A Shopify staff post (November 2026) says it \"will soon be required\" for partners submitting new App Store apps. [added quote \"jzaz November 10, 2026, 4:53pm 1 Hi everyone, We’re updating App Store submission requirements\" (https://community.shopify.dev/t/updates-to-app-store-submission-requirements-build-grow-then-expand/39596)]",
+    "source": "https://community.shopify.dev/t/updates-to-app-store-submission-requirements-build-grow-then-expand/39596",
+    "checked_on": "2026-12-07"
+  },
+  {
+    "slug": "shopify",
+    "claim": "/body/gotchas/0: No cited quote says Composio has four Cloud IPs or to add all four.",
+    "outcome": "corrected",
+    "before": "Since November 20, 2026, Shopify delists public apps without an IP allowlist and blocks new installs. Composio publishes its four Cloud outbound IPs. Add all four to your app's allowlist. BYOC or self-hosted Composio uses its own addresses.",
+    "after": "Since November 20, 2026, Shopify delists public apps without an IP allowlist and blocks new installs. Composio publishes its four Cloud outbound IPs. Add all four to your app's allowlist. BYOC or self-hosted Composio uses its own addresses. [added quote \"Add all four. Requests can come from any of them, so a partial list makes connections fail intermittently.\" (https://docs.composio.dev/docs/security/outbound-ips.md)]",
+    "source": "https://docs.composio.dev/docs/security/outbound-ips.md",
+    "checked_on": "2026-12-07"
+  },
+  {
+    "slug": "shopify",
+    "claim": "/body/agent_can/1: The short quote does not list the secret, icon, contact email and IP allowlist that the claim names.",
+    "outcome": "corrected",
+    "before": "The client secret, IP allowlist, icon and contact email live only in the Dev Dashboard, so an agent needs a logged-in browser for them.",
+    "after": "The client secret, IP allowlist, icon and contact email live only in the Dev Dashboard, so an agent needs a logged-in browser for them. [replaced quote \"A few settings live only here\" with \"A few settings live only here, not in your `shopify.app.toml`: your app's client ID and secrets, the icon and contact email that merchants see, an [IP allowlist]\"]",
+    "source": "https://shopify.dev/docs/apps/build/dev-dashboard.md",
+    "checked_on": "2026-12-07"
+  },
+  {
+    "slug": "shopify",
+    "claim": "/body/gotchas/8: The quote names neither the v3 callback nor the legacy v1 callback that the claim cites; the next sentences on the same page do.",
+    "outcome": "corrected",
+    "before": "Register the redirect URI your Composio auth config shows, and make sure it matches oauth_redirect_uri exactly. Composio's docs name /api/v3/toolkits/auth/callback and call /api/v1/auth-apps/add a supported legacy callback. You can also register a callback on your own domain that forwards to Composio's.",
+    "after": "Register the redirect URI your Composio auth config shows, and make sure it matches oauth_redirect_uri exactly. Composio's docs name /api/v3/toolkits/auth/callback and call /api/v1/auth-apps/add a supported legacy callback. You can also register a callback on your own domain that forwards to Composio's. [replaced quote \"don't rely on a default that differs from your provider registration.\" with \"Some toolkit defaults use the supported legacy callback `/api/v1/auth-apps/add`; don't rely on a default that differs from your provider registration.\"; added quote \"Register `https://backend.composio.dev/api/v3/toolkits/auth/callback` as the provider's authorized redirect URI.\" (https://docs.composio.dev/docs/authentication/white-labeling-authentication.md)]",
+    "source": "https://docs.composio.dev/docs/authentication/white-labeling-authentication.md",
+    "checked_on": "2026-12-07"
+  },
+  {
+    "slug": "shopify",
+    "claim": "Difficulty of the App Store track (master ruling after the first eval round)",
+    "outcome": "corrected",
+    "before": "difficulty: heavy_review",
+    "after": "difficulty: review_for_public_use (no security assessment, pen test, audit or business verification in the sources)",
+    "source": "https://community.shopify.dev/t/how-many-days-does-it-take-to-approve-an-shopify-app/32984",
+    "checked_on": "2026-12-07"
+  },
+  {
+    "slug": "shopify",
+    "claim": "Track order (master ruling after the first eval round)",
+    "outcome": "corrected",
+    "before": "track 1: One store: custom distribution; track 2: Any merchant: Shopify App Store (public distribution)",
+    "after": "track 1: Any merchant: Shopify App Store (public distribution); track 2: One store: custom distribution",
+    "source": "https://community.shopify.dev/t/how-many-days-does-it-take-to-approve-an-shopify-app/32984",
+    "checked_on": "2026-12-07"
+  },
+  {
+    "slug": "shopify",
+    "claim": "Step order (master ruling after the first eval round)",
+    "outcome": "corrected",
+    "before": "custom-track install-link step before the App Store steps",
+    "after": "custom-track install-link step after the App Store steps",
+    "source": "https://shopify.dev/docs/apps/launch/distribution/select-distribution-method.md",
+    "checked_on": "2026-12-07"
+  },
+  {
+    "slug": "shopify",
+    "claim": "Summary leads with track 1 (master ruling after the first eval round)",
+    "outcome": "corrected",
+    "before": "You need your own OAuth app: one store connects within an hour with no review, but any merchant needs Shopify App Store review, which has no published time.",
+    "after": "You need your own OAuth app: any merchant needs Shopify App Store review, which has no published time, but one store connects within an hour with no review.",
+    "source": "",
+    "checked_on": "2026-12-07"
   }
 ]

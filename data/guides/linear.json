@@ -44,6 +44,7 @@
       }
     ],
     "field_notes": [],
+    "official_domains": [],
     "run": {
       "model": "",
       "cost_usd": 0,
@@ -82,7 +83,7 @@
             "conditions": [
               {
                 "text": "Only a workspace admin can open the page that creates OAuth apps.",
-                "level": "docs",
+                "level": "unverified",
                 "sources": [
                   {
                     "url": "https://linear.app/docs/api-and-webhooks",
@@ -90,7 +91,7 @@
                   }
                 ],
                 "checked_on": "2026-12-06",
-                "verify": "pending"
+                "verify": "downgraded"
               }
             ]
           },
@@ -109,7 +110,7 @@
             "band": "minutes",
             "time": {
               "text": "Set the app's distribution to public and other workspaces can install it. A private app works only in your own workspace.",
-              "level": "docs",
+              "level": "unverified",
               "sources": [
                 {
                   "url": "https://linear.app/developers/oauth-app-manifests",
@@ -117,7 +118,7 @@
                 }
               ],
               "checked_on": "2026-12-06",
-              "verify": "pending"
+              "verify": "downgraded"
             },
             "conditions": [
               {
@@ -134,7 +135,7 @@
                   }
                 ],
                 "checked_on": "2026-12-06",
-                "verify": "pending"
+                "verify": "confirmed"
               }
             ]
           }
@@ -178,7 +179,7 @@
             "band": "minutes",
             "time": {
               "text": "Any workspace can install a public app as the app actor, but only a workspace admin can complete that install.",
-              "level": "docs",
+              "level": "unverified",
               "sources": [
                 {
                   "url": "https://linear.app/developers/agents",
@@ -186,7 +187,7 @@
                 }
               ],
               "checked_on": "2026-12-06",
-              "verify": "pending"
+              "verify": "downgraded"
             },
             "conditions": [
               {
@@ -199,7 +200,7 @@
                   }
                 ],
                 "checked_on": "2026-12-06",
-                "verify": "pending"
+                "verify": "confirmed"
               }
             ]
           }
@@ -218,11 +219,11 @@
           }
         ],
         "checked_on": "2026-12-06",
-        "verify": "pending"
+        "verify": "confirmed"
       },
       "move_when": {
         "text": "Move to your own OAuth app when you need your name on the consent screen, your own rate limits or scopes outside Composio's set. Every user connected through the managed app must reconnect when you move.",
-        "level": "docs",
+        "level": "unverified",
         "sources": [
           {
             "url": "https://docs.composio.dev/docs/migration-guide/managed-to-own-app.md",
@@ -234,11 +235,11 @@
           }
         ],
         "checked_on": "2026-12-06",
-        "verify": "pending"
+        "verify": "downgraded"
       },
       "own_vs_managed": {
-        "text": "Your own OAuth app is the easy path on Linear: set its distribution to public and other workspaces can install it.",
-        "level": "docs",
+        "text": "Your own OAuth app works for other workspaces on Linear: set its distribution to public and other workspaces can install it.",
+        "level": "unverified",
         "sources": [
           {
             "url": "https://linear.app/developers/oauth-app-manifests",
@@ -246,7 +247,7 @@
           }
         ],
         "checked_on": "2026-12-07",
-        "verify": "pending"
+        "verify": "downgraded"
       }
     },
     "cost": [
@@ -264,7 +265,7 @@
           }
         ],
         "checked_on": "2026-12-06",
-        "verify": "pending"
+        "verify": "confirmed"
       },
       {
         "text": "No fee was found for creating an OAuth app or for an Integration Directory listing.",
@@ -289,11 +290,11 @@
           }
         ],
         "checked_on": "2026-12-06",
-        "verify": "pending"
+        "verify": "confirmed"
       },
       {
         "text": "Linear's agents page says to submit an agent to the directory to make it available to other workspaces, while its manifest docs say a public app is already installable by other workspaces.",
-        "level": "docs",
+        "level": "unverified",
         "sources": [
           {
             "url": "https://linear.app/developers/agents",
@@ -305,13 +306,13 @@
           }
         ],
         "checked_on": "2026-12-06",
-        "verify": "pending"
+        "verify": "disputed"
       }
     ],
     "customer_approval": [
       {
         "text": "Since 2026-09-03, workspaces on any paid plan can require admin approval before members install third-party apps. It is off until a workspace admin (the owner on Enterprise) turns it on.",
-        "level": "docs",
+        "level": "unverified",
         "sources": [
           {
             "url": "https://linear.app/changelog/2026-09-03-priority-inbox",
@@ -323,11 +324,15 @@
           },
           {
             "url": "https://linear.app/docs/third-party-application-approvals",
-            "quote": "can turn on third-party application approvals from Settings > Administration > Security"
+            "quote": "A workspace owner in an Enterprise workspace—or a workspace admin in any other paid workspace—can turn on third-party application approvals from Settings > Administration > Security"
+          },
+          {
+            "url": "https://linear.app/changelog/2026-09-03-priority-inbox",
+            "quote": "September 3, 2026"
           }
         ],
         "checked_on": "2026-12-06",
-        "verify": "pending"
+        "verify": "downgraded"
       },
       {
         "text": "With approvals on, the member sees a request screen and admins get an email and an in-app notice.",
@@ -343,11 +348,11 @@
           }
         ],
         "checked_on": "2026-12-06",
-        "verify": "pending"
+        "verify": "confirmed"
       },
       {
         "text": "Installing as the app (actor=app) always needs a workspace admin, whether or not approvals are on.",
-        "level": "docs",
+        "level": "unverified",
         "sources": [
           {
             "url": "https://linear.app/developers/agents",
@@ -355,7 +360,7 @@
           }
         ],
         "checked_on": "2026-12-06",
-        "verify": "pending"
+        "verify": "downgraded"
       }
     ],
     "steps": [
@@ -373,7 +378,7 @@
             }
           ],
           "checked_on": "2026-12-06",
-          "verify": "pending"
+          "verify": "confirmed"
         }
       },
       {
@@ -382,7 +387,7 @@
         "time": "2 min",
         "claim": {
           "text": "Read the default redirect URI and default scopes from the auth fields on Composio's Linear toolkit page, and list the scopes your tools need. No login or secret is needed.",
-          "level": "docs",
+          "level": "unverified",
           "sources": [
             {
               "url": "https://docs.composio.dev/toolkits/linear",
@@ -391,10 +396,18 @@
             {
               "url": "https://docs.composio.dev/toolkits/linear",
               "quote": "Scopes to request from the user, comma separated"
+            },
+            {
+              "url": "https://docs.composio.dev/toolkits/linear.md",
+              "quote": "It must exactly match the `oauth_redirect_uri` field in your Composio auth config."
+            },
+            {
+              "url": "https://docs.composio.dev/toolkits/linear.md",
+              "quote": "The default auth config requests `read`, `write`, `issues:create`, and `comments:create`."
             }
           ],
           "checked_on": "2026-12-07",
-          "verify": "pending"
+          "verify": "downgraded"
         }
       },
       {
@@ -408,10 +421,22 @@
             {
               "url": "https://linear.app/developers/oauth-app-manifests",
               "quote": "OAuth app manifests let developers define a Linear OAuth app as structured data instead of filling the form manually."
+            },
+            {
+              "url": "https://linear.app/developers/oauth-app-manifests",
+              "quote": "Use URL parameters when you want to send someone directly to a pre-filled app setup page."
+            },
+            {
+              "url": "https://linear.app/developers/oauth-app-manifests",
+              "quote": "Whether the app should be available only in the current workspace or installable by other workspaces."
+            },
+            {
+              "url": "https://linear.app/developers/oauth-app-manifests",
+              "quote": "A redirect URI registered for the OAuth app."
             }
           ],
           "checked_on": "2026-12-07",
-          "verify": "pending"
+          "verify": "confirmed"
         }
       },
       {
@@ -420,15 +445,19 @@
         "time": "1-2 min",
         "claim": {
           "text": "As a workspace admin, open the link logged in to Linear, check the form and submit it.",
-          "level": "docs",
+          "level": "unverified",
           "sources": [
             {
               "url": "https://linear.app/docs/api-and-webhooks",
-              "quote": "Admin permissions in your workspace are necessary to view this page."
+              "quote": "Create and manage webhooks and OAuth applications in Settings > Administration > API. Admin permissions in your workspace are necessary to view this page."
+            },
+            {
+              "url": "https://linear.app/developers/oauth-app-manifests",
+              "quote": "Use URL parameters when you want to send someone directly to a pre-filled app setup page."
             }
           ],
           "checked_on": "2026-12-07",
-          "verify": "pending"
+          "verify": "downgraded"
         }
       },
       {
@@ -437,7 +466,7 @@
         "time": "2-5 min",
         "claim": {
           "text": "Create a Linear auth config in Composio with your client ID and secret. Check that the redirect URI the form shows is the one in the OAuth app, and remove the default scopes your tools do not need.",
-          "level": "docs",
+          "level": "unverified",
           "sources": [
             {
               "url": "https://docs.composio.dev/toolkits/linear.md",
@@ -453,7 +482,7 @@
             }
           ],
           "checked_on": "2026-12-07",
-          "verify": "pending"
+          "verify": "downgraded"
         }
       },
       {
@@ -474,7 +503,7 @@
         "time": "minutes to never",
         "claim": {
           "text": "In a paid workspace with approvals on, a member requests your app and an admin approves or denies it.",
-          "level": "docs",
+          "level": "unverified",
           "sources": [
             {
               "url": "https://linear.app/docs/third-party-application-approvals",
@@ -482,7 +511,7 @@
             }
           ],
           "checked_on": "2026-12-06",
-          "verify": "pending"
+          "verify": "downgraded"
         }
       },
       {
@@ -491,7 +520,7 @@
         "time": "not published",
         "claim": {
           "text": "Optional: apply to the Integration Directory with Linear's form and send the icons and showcase images to integrations@linear.app. Linear publishes no review time.",
-          "level": "docs",
+          "level": "unverified",
           "sources": [
             {
               "url": "https://linear.app/developers/integration-directory",
@@ -499,7 +528,7 @@
             }
           ],
           "checked_on": "2026-12-06",
-          "verify": "pending"
+          "verify": "downgraded"
         }
       }
     ],
@@ -517,7 +546,7 @@
             }
           ],
           "checked_on": "2026-12-06",
-          "verify": "pending"
+          "verify": "confirmed"
         }
       },
       {
@@ -533,7 +562,7 @@
             }
           ],
           "checked_on": "2026-12-06",
-          "verify": "pending"
+          "verify": "confirmed"
         }
       },
       {
@@ -549,7 +578,7 @@
             }
           ],
           "checked_on": "2026-12-06",
-          "verify": "pending"
+          "verify": "confirmed"
         }
       },
       {
@@ -557,15 +586,19 @@
         "need": "depends",
         "claim": {
           "text": "Not needed for the app itself. The Integration Directory accepts apps from formal companies.",
-          "level": "docs",
+          "level": "unverified",
           "sources": [
             {
               "url": "https://linear.app/developers/integration-directory",
               "quote": "We’ll accept integrations that we think are useful to the community and are built by formal companies."
+            },
+            {
+              "url": "https://linear.app/developers/oauth-app-manifests",
+              "quote": "The person or company responsible for the application."
             }
           ],
           "checked_on": "2026-12-06",
-          "verify": "pending"
+          "verify": "downgraded"
         }
       },
       {
@@ -599,7 +632,7 @@
           }
         ],
         "checked_on": "2026-12-06",
-        "verify": "pending"
+        "verify": "confirmed"
       },
       {
         "text": "If a refresh succeeds but the response is lost, you can retry with the same refresh token within 30 minutes.",
@@ -611,11 +644,11 @@
           }
         ],
         "checked_on": "2026-12-06",
-        "verify": "pending"
+        "verify": "confirmed"
       },
       {
         "text": "Composio's pages disagree on the default scopes: the toolkit page lists read, write, issues:create and comments:create and makes admin optional, while composio.dev/auth/linear lists admin too. Check the Scopes field of your auth config.",
-        "level": "docs",
+        "level": "unverified",
         "sources": [
           {
             "url": "https://docs.composio.dev/toolkits/linear.md",
@@ -623,11 +656,11 @@
           },
           {
             "url": "https://composio.dev/auth/linear",
-            "quote": "By default, Composio will have the following scopes:"
+            "quote": "By default, Composio will have the following scopes: admin - Admin Access read - Read Access write - Write Access"
           }
         ],
         "checked_on": "2026-12-06",
-        "verify": "pending"
+        "verify": "disputed"
       },
       {
         "text": "The app name must not contain \"Linear\".",
@@ -639,11 +672,11 @@
           }
         ],
         "checked_on": "2026-12-06",
-        "verify": "pending"
+        "verify": "confirmed"
       },
       {
         "text": "OAuth apps get 5,000 requests and 2,000,000 complexity points per hour per user, with higher limits on Business and Enterprise plans. Linear support can raise them case by case.",
-        "level": "docs",
+        "level": "unverified",
         "sources": [
           {
             "url": "https://linear.app/developers/rate-limiting",
@@ -660,10 +693,14 @@
           {
             "url": "https://linear.app/developers/rate-limiting",
             "quote": "OAuth app 2,000,000 User (or App User) 1 hour"
+          },
+          {
+            "url": "https://linear.app/developers/rate-limiting",
+            "quote": "Business 2x standard limits Enterprise 5x standard limits"
           }
         ],
         "checked_on": "2026-12-07",
-        "verify": "pending"
+        "verify": "disputed"
       },
       {
         "text": "Token requests are rate limited: an invalid client secret or a burst from one IP gets HTTP 429 with Retry-After.",
@@ -679,11 +716,11 @@
           }
         ],
         "checked_on": "2026-12-07",
-        "verify": "pending"
+        "verify": "confirmed"
       },
       {
         "text": "If you want the redirect URI on your own domain, Composio documents a 302 forwarder. The browser still passes through backend.composio.dev.",
-        "level": "docs",
+        "level": "unverified",
         "sources": [
           {
             "url": "https://docs.composio.dev/docs/authentication/white-labeling-authentication.md",
@@ -692,10 +729,14 @@
           {
             "url": "https://docs.composio.dev/docs/authentication/white-labeling-authentication.md",
             "quote": "A 302 forwarder does not hide Composio"
+          },
+          {
+            "url": "https://docs.composio.dev/docs/authentication/white-labeling-authentication.md",
+            "quote": "The browser still visits `backend.composio.dev` after your endpoint."
           }
         ],
         "checked_on": "2026-12-06",
-        "verify": "pending"
+        "verify": "downgraded"
       },
       {
         "text": "1 developer report: Linear rejects a PKCE app-actor token exchange without the client secret, though Linear's docs call the secret optional.",
@@ -707,19 +748,31 @@
           }
         ],
         "checked_on": "2026-12-06",
-        "verify": "pending"
+        "verify": "confirmed"
       },
       {
-        "text": "3 developer reports in one n8n issue: authorizing with the old actor=application value returned HTTP 503 until the URL used actor=app.",
-        "level": "community",
+        "text": "3 developers in one n8n issue hit an error authorizing with the old actor=application value (2 said HTTP 503); a contributor said to use actor=app instead.",
+        "level": "unverified",
         "sources": [
           {
             "url": "https://github.com/n8n-io/n8n/issues/16250",
             "quote": "when I set the actor as User it works fine, but when I set it as Application it returns 503"
+          },
+          {
+            "url": "https://github.com/n8n-io/n8n/issues/16250",
+            "quote": "I can confirm it works fine with Actor = User, but when using Actor = Application, then it fails with the same error 503 reported here."
+          },
+          {
+            "url": "https://github.com/n8n-io/n8n/issues/16250",
+            "quote": "This happens because the OAuth page opens with the wrong actor parameter"
+          },
+          {
+            "url": "https://github.com/n8n-io/n8n/issues/16250",
+            "quote": "You can connect your app by taking the URL that opens and replacing the actor value."
           }
         ],
         "checked_on": "2026-12-06",
-        "verify": "pending"
+        "verify": "downgraded"
       },
       {
         "text": "Register the redirect URI your Composio auth config shows, and make sure it matches oauth_redirect_uri exactly. Composio's docs name /api/v3/toolkits/auth/callback and call /api/v1/auth-apps/add a supported legacy callback.",
@@ -735,26 +788,30 @@
           }
         ],
         "checked_on": "2026-12-07",
-        "verify": "pending"
+        "verify": "confirmed"
       }
     ],
     "upcoming": [],
     "blockers": [
       {
         "text": "An admin who denies your app blocks that workspace. The member who asked sees the admin's reason, if one was given.",
-        "level": "docs",
+        "level": "unverified",
         "sources": [
           {
             "url": "https://linear.app/docs/third-party-application-approvals",
-            "quote": "When denying a request, they can include an optional reason."
+            "quote": "When denying a request, they can include an optional reason. This reason will be shared with the member who made the request."
+          },
+          {
+            "url": "https://linear.app/docs/third-party-application-approvals",
+            "quote": "If the application has already been denied previously, Linear will let the requestor know and share the reason."
           }
         ],
         "checked_on": "2026-12-06",
-        "verify": "pending"
+        "verify": "downgraded"
       },
       {
         "text": "A directory rejection has no formal appeal. Linear says to email integrations@linear.app if you think the app should be included.",
-        "level": "docs",
+        "level": "unverified",
         "sources": [
           {
             "url": "https://linear.app/developers/integration-directory",
@@ -762,7 +819,7 @@
           }
         ],
         "checked_on": "2026-12-06",
-        "verify": "pending"
+        "verify": "downgraded"
       }
     ],
     "agent_can": [
@@ -776,7 +833,7 @@
           }
         ],
         "checked_on": "2026-12-06",
-        "verify": "pending"
+        "verify": "confirmed"
       },
       {
         "text": "The GraphQL API can create OAuth apps, but the mutation is alpha, needs an existing OAuth app and makes apps private to one workspace, so it cannot make the public app other workspaces need.",
@@ -788,7 +845,7 @@
           }
         ],
         "checked_on": "2026-12-06",
-        "verify": "pending"
+        "verify": "unreachable"
       },
       {
         "text": "The consent screen and any login, passkey or 2FA prompt need a human.",

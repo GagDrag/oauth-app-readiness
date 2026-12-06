@@ -26,6 +26,7 @@
       }
     ],
     "field_notes": [],
+    "official_domains": [],
     "run": {
       "model": "",
       "cost_usd": 0,
@@ -101,7 +102,7 @@
                   }
                 ],
                 "checked_on": "2026-12-07",
-                "verify": "pending"
+                "verify": "confirmed"
               }
             ]
           }
@@ -148,7 +149,7 @@
                 }
               ],
               "checked_on": "2026-12-06",
-              "verify": "pending"
+              "verify": "confirmed"
             },
             "conditions": [
               {
@@ -161,7 +162,7 @@
                   }
                 ],
                 "checked_on": "2026-12-06",
-                "verify": "pending"
+                "verify": "confirmed"
               }
             ]
           }
@@ -180,11 +181,11 @@
           }
         ],
         "checked_on": "2026-12-06",
-        "verify": "pending"
+        "verify": "confirmed"
       },
       "move_when": {
         "text": "Move to your own OAuth app when you need your own rate limits or your own name on the consent screen. Every user connected through the managed app must reconnect when you move.",
-        "level": "docs",
+        "level": "unverified",
         "sources": [
           {
             "url": "https://docs.composio.dev/docs/migration-guide/managed-to-own-app.md",
@@ -200,19 +201,23 @@
           }
         ],
         "checked_on": "2026-12-06",
-        "verify": "pending"
+        "verify": "downgraded"
       },
       "own_vs_managed": {
-        "text": "Your own OAuth App is easy to set up; a GitHub App also works, but you must send users its install link yourself.",
+        "text": "Your own OAuth App works with Composio; a GitHub App also works, but you must send users its install link yourself.",
         "level": "docs",
         "sources": [
           {
             "url": "https://docs.composio.dev/toolkits/github.md",
             "quote": "Composio does not currently provide the GitHub App installation link automatically during this flow."
+          },
+          {
+            "url": "https://docs.composio.dev/toolkits/github.md",
+            "quote": "Yes. You can bring your own GitHub App by configuring its client ID and client secret in the GitHub auth config."
           }
         ],
         "checked_on": "2026-12-07",
-        "verify": "pending"
+        "verify": "confirmed"
       }
     },
     "cost": [
@@ -233,21 +238,25 @@
           }
         ],
         "checked_on": "2026-12-06",
-        "verify": "pending"
+        "verify": "confirmed"
       }
     ],
     "listing": [
       {
         "text": "Marketplace listing is optional and separate from connecting users. After you request publication, a GitHub onboarding expert contacts you.",
-        "level": "docs",
+        "level": "unverified",
         "sources": [
           {
             "url": "https://docs.github.com/en/apps/github-marketplace/listing-an-app-on-github-marketplace/submitting-your-listing-for-publication",
             "quote": "An onboarding expert will reach out to you with additional information."
+          },
+          {
+            "url": "https://docs.github.com/en/apps/sharing-github-apps/sharing-your-github-app",
+            "quote": "If your GitHub App is public, you can choose to publish it to GitHub Marketplace."
           }
         ],
         "checked_on": "2026-12-06",
-        "verify": "pending"
+        "verify": "downgraded"
       },
       {
         "text": "Marketplace review has no SLA, says 1 GitHub staff reply.",
@@ -259,11 +268,11 @@
           }
         ],
         "checked_on": "2026-12-06",
-        "verify": "pending"
+        "verify": "confirmed"
       },
       {
         "text": "3 developer reports describe Marketplace review waits of 30 days to about 2 months.",
-        "level": "community",
+        "level": "unverified",
         "sources": [
           {
             "url": "https://github.com/orgs/community/discussions/174681",
@@ -279,13 +288,13 @@
           }
         ],
         "checked_on": "2026-12-06",
-        "verify": "pending"
+        "verify": "downgraded"
       }
     ],
     "customer_approval": [
       {
         "text": "OAuth app access restrictions are on by default for new organizations, so expect an owner to approve your OAuth App in most customer orgs. Approval is per organization, not per repository.",
-        "level": "docs",
+        "level": "unverified",
         "sources": [
           {
             "url": "https://docs.github.com/en/organizations/managing-oauth-access-to-your-organizations-data/about-oauth-app-access-restrictions",
@@ -297,7 +306,7 @@
           }
         ],
         "checked_on": "2026-12-07",
-        "verify": "pending"
+        "verify": "downgraded"
       },
       {
         "text": "Members can ask an owner to approve your OAuth App, and the owner is notified.",
@@ -309,19 +318,23 @@
           }
         ],
         "checked_on": "2026-12-06",
-        "verify": "pending"
+        "verify": "confirmed"
       },
       {
         "text": "A GitHub App must be installed on an organization by an owner, or by a repository admin when it asks for no organization permissions.",
-        "level": "docs",
+        "level": "unverified",
         "sources": [
           {
             "url": "https://docs.github.com/en/apps/using-github-apps/installing-a-github-app-from-a-third-party",
             "quote": "Organization owners can install GitHub Apps on their organization."
+          },
+          {
+            "url": "https://docs.github.com/en/apps/using-github-apps/installing-a-github-app-from-a-third-party",
+            "quote": "Repository admins can install GitHub Apps in the organization that owns the repository if the app does not request any organization permissions or the \"Repository administration\" permission."
           }
         ],
         "checked_on": "2026-12-06",
-        "verify": "pending"
+        "verify": "downgraded"
       }
     ],
     "steps": [
@@ -331,7 +344,7 @@
         "time": "1 min",
         "claim": {
           "text": "Pick the owner: your personal account or an organization you administer. An organization keeps the app from depending on one person.",
-          "level": "docs",
+          "level": "unverified",
           "sources": [
             {
               "url": "https://docs.composio.dev/toolkits/github.md",
@@ -339,7 +352,7 @@
             }
           ],
           "checked_on": "2026-12-06",
-          "verify": "pending"
+          "verify": "downgraded"
         }
       },
       {
@@ -347,20 +360,24 @@
         "stage": "own_account",
         "time": "2 min",
         "claim": {
-          "text": "Read the default redirect URI and default scopes from the auth fields on Composio's GitHub toolkit page, and list the scopes your tools need. No login or secret is needed.",
-          "level": "docs",
+          "text": "Read the default redirect URI and default scopes on Composio's GitHub toolkit page, and list the scopes your tools need. No login or secret is needed.",
+          "level": "unverified",
           "sources": [
             {
               "url": "https://docs.composio.dev/toolkits/github",
-              "quote": "Add this Redirect URL to your app's OAuth allow list."
+              "quote": "Authorization callback URL: https://backend.composio.dev/api/v1/auth-apps/add. It must exactly match the oauth_redirect_uri field in your Composio auth config."
             },
             {
               "url": "https://docs.composio.dev/toolkits/github",
               "quote": "Scopes to request from the user, comma separated"
+            },
+            {
+              "url": "https://docs.composio.dev/toolkits/github",
+              "quote": "The default auth config requests repo, user, gist, notifications, project, workflow, and codespace."
             }
           ],
           "checked_on": "2026-12-07",
-          "verify": "pending"
+          "verify": "downgraded"
         }
       },
       {
@@ -369,7 +386,7 @@
         "time": "2-5 min",
         "claim": {
           "text": "In Developer settings, create a new OAuth App with a name, homepage URL and the default redirect URI as the callback URL. You can add up to 10 callback URLs.",
-          "level": "docs",
+          "level": "unverified",
           "sources": [
             {
               "url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/creating-an-oauth-app",
@@ -377,7 +394,7 @@
             }
           ],
           "checked_on": "2026-12-07",
-          "verify": "pending"
+          "verify": "downgraded"
         }
       },
       {
@@ -394,7 +411,7 @@
             }
           ],
           "checked_on": "2026-12-06",
-          "verify": "pending"
+          "verify": "confirmed"
         }
       },
       {
@@ -411,7 +428,7 @@
             }
           ],
           "checked_on": "2026-12-06",
-          "verify": "pending"
+          "verify": "confirmed"
         }
       },
       {
@@ -420,7 +437,7 @@
         "time": "2-5 min",
         "claim": {
           "text": "In Composio, create a GitHub auth config with your own client ID and secret. Check that the redirect URI the form shows is the callback URL in the GitHub app, and remove the default scopes your tools do not need.",
-          "level": "docs",
+          "level": "unverified",
           "sources": [
             {
               "url": "https://docs.composio.dev/toolkits/github.md",
@@ -436,7 +453,7 @@
             }
           ],
           "checked_on": "2026-12-07",
-          "verify": "pending"
+          "verify": "downgraded"
         }
       },
       {
@@ -453,7 +470,7 @@
             }
           ],
           "checked_on": "2026-12-06",
-          "verify": "pending"
+          "verify": "confirmed"
         }
       },
       {
@@ -462,7 +479,7 @@
         "time": "minutes to never",
         "claim": {
           "text": "For each customer organization, a member requests access and an owner approves it.",
-          "level": "docs",
+          "level": "unverified",
           "sources": [
             {
               "url": "https://docs.github.com/en/organizations/managing-oauth-access-to-your-organizations-data/about-oauth-app-access-restrictions",
@@ -470,7 +487,7 @@
             }
           ],
           "checked_on": "2026-12-06",
-          "verify": "pending"
+          "verify": "downgraded"
         }
       }
     ],
@@ -490,7 +507,7 @@
         "item": "Privacy policy",
         "need": "depends",
         "claim": {
-          "text": "Needed only for a Marketplace listing.",
+          "text": "Needed for a Marketplace listing.",
           "level": "docs",
           "sources": [
             {
@@ -499,7 +516,7 @@
             }
           ],
           "checked_on": "2026-12-06",
-          "verify": "pending"
+          "verify": "confirmed"
         }
       },
       {
@@ -519,7 +536,7 @@
             }
           ],
           "checked_on": "2026-12-06",
-          "verify": "pending"
+          "verify": "confirmed"
         }
       }
     ],
@@ -534,7 +551,7 @@
           }
         ],
         "checked_on": "2026-12-06",
-        "verify": "pending"
+        "verify": "confirmed"
       },
       {
         "text": "GitHub App user tokens expire after 8 hours and the refresh token after 6 months.",
@@ -546,7 +563,7 @@
           }
         ],
         "checked_on": "2026-12-06",
-        "verify": "pending"
+        "verify": "confirmed"
       },
       {
         "text": "GitHub issues at most ten tokens per user, app and scope, and creates at most ten per hour. Agents that reconnect in a loop hit this.",
@@ -558,7 +575,7 @@
           }
         ],
         "checked_on": "2026-12-06",
-        "verify": "pending"
+        "verify": "confirmed"
       },
       {
         "text": "An OAuth token that is not used for a year is revoked.",
@@ -570,7 +587,7 @@
           }
         ],
         "checked_on": "2026-12-06",
-        "verify": "pending"
+        "verify": "confirmed"
       },
       {
         "text": "A user or organization can own up to 100 OAuth Apps.",
@@ -582,7 +599,7 @@
           }
         ],
         "checked_on": "2026-12-06",
-        "verify": "pending"
+        "verify": "confirmed"
       },
       {
         "text": "A GitHub App user token cannot reach an organization's resources until the app is also installed on that organization.",
@@ -594,7 +611,7 @@
           }
         ],
         "checked_on": "2026-12-06",
-        "verify": "pending"
+        "verify": "confirmed"
       },
       {
         "text": "Register the redirect URI your Composio auth config shows, and make sure it matches oauth_redirect_uri exactly. Composio's docs name /api/v3/toolkits/auth/callback and call /api/v1/auth-apps/add a supported legacy callback.",
@@ -610,7 +627,7 @@
           }
         ],
         "checked_on": "2026-12-06",
-        "verify": "pending"
+        "verify": "confirmed"
       }
     ],
     "upcoming": [
@@ -626,7 +643,7 @@
             }
           ],
           "checked_on": "2026-12-06",
-          "verify": "pending"
+          "verify": "confirmed"
         }
       },
       {
@@ -641,22 +658,26 @@
             }
           ],
           "checked_on": "2026-12-06",
-          "verify": "pending"
+          "verify": "confirmed"
         }
       }
     ],
     "blockers": [
       {
         "text": "An organization owner who never approves your OAuth App blocks access to that organization. Ask the member to request access so the owner is notified.",
-        "level": "docs",
+        "level": "unverified",
         "sources": [
           {
             "url": "https://docs.github.com/en/organizations/managing-oauth-access-to-your-organizations-data/about-oauth-app-access-restrictions",
             "quote": "When OAuth app access restrictions are enabled, organization members and outside collaborators cannot authorize OAuth app access to organization resources."
+          },
+          {
+            "url": "https://docs.github.com/en/organizations/managing-oauth-access-to-your-organizations-data/about-oauth-app-access-restrictions",
+            "quote": "Users can request owner approval for OAuth apps they'd like to use, and organization owners receive a notification of pending requests."
           }
         ],
         "checked_on": "2026-12-06",
-        "verify": "pending"
+        "verify": "downgraded"
       }
     ],
     "agent_can": [
@@ -670,7 +691,7 @@
           }
         ],
         "checked_on": "2026-12-06",
-        "verify": "pending"
+        "verify": "confirmed"
       },
       {
         "text": "A GitHub App can be created from a manifest: a human confirms one page, then code exchanges the code for credentials. All steps must finish within one hour.",
@@ -682,7 +703,7 @@
           }
         ],
         "checked_on": "2026-12-06",
-        "verify": "pending"
+        "verify": "confirmed"
       },
       {
         "text": "Generating a client secret needs sudo mode, so a human may have to confirm a password, passkey or 2FA prompt.",
@@ -694,7 +715,7 @@
           }
         ],
         "checked_on": "2026-12-06",
-        "verify": "pending"
+        "verify": "confirmed"
       }
     ]
   }

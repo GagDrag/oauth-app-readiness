@@ -207,12 +207,14 @@ Return one verdict per item, with the item's id and a reason of one short senten
  * would not load) makes it unreachable. Only claims whose quote was found go to the model, so "confirmed" always rests on it.
  * A claim nobody checked (past the fetch cap, skipped or refused by the model) stays pending.
  * Never throws for a bad model answer. Sends one verify event per claim of the guide. cost_usd is the verifier's own model cost.
+ * limits: the fetch caps; the defaults suit a live run on the Worker, an offline run may lift them.
  */
 export async function verifyGuide(
   guide: Guide,
   pages: Record<string, string>,
   sink: Sink,
   deps: Deps,
+  limits = { fetches: MAX_FETCHES, requests: MAX_REQUESTS },
 ): Promise<{ guide: Guide; cost_usd: number }> {
   const out = structuredClone(guide);
   const todo = claimsOf(out).filter(({ claim }) => applyVerdict(claim, 'unreachable') !== claim);
@@ -222,8 +224,8 @@ export async function verifyGuide(
   for (const { claim } of todo) for (const url of new Set(claim.sources.map((s) => s.url).filter(isHttp))) cites.set(url, (cites.get(url) ?? 0) + 1);
   const urls = [...cites.keys()].sort((a, b) => cites.get(b)! - cites.get(a)!);
   const read = new Map(urls.filter((u) => pages[u]).map((u) => [u, toPage(pages[u])])); // what the agent saw
-  const toFetch = urls.filter((u) => !read.has(u)).slice(0, MAX_FETCHES);
-  const budget = { left: MAX_REQUESTS };
+  const toFetch = urls.filter((u) => !read.has(u)).slice(0, limits.fetches);
+  const budget = { left: limits.requests };
   const fetched = await pool(toFetch, PARALLEL_FETCHES, (u) => fetchText(u, deps.fetch, budget));
   const refetched = new Map(toFetch.map((u, i) => [u, fetched[i] === null ? null : toPage(fetched[i])]));
 
