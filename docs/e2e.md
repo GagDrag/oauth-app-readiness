@@ -17,14 +17,36 @@ Specs 5 and 6 are skipped unless `E2E_LIVE=1` is set (see "What specs 5 and 6 st
 | Spec | File | What it checks |
 |---|---|---|
 | 1 Library | `e2e/1-library.spec.ts` | The index lists the 13 hand-checked guides (each links to `/g/<slug>`). Every app on `data/batch/list.json` without a guide is listed in priority order as "Generate on demand", with no guide link, difficulty "Not known yet" and no verified share. Each Composio status and each difficulty filter narrows the list to exactly the matching rows, and "Any" brings all rows back |
-| 2 Guide page | `e2e/2-guide-page.spec.ts` | `/g/gmail`, `/g/github`, `/g/slack`: the whole verdict card is inside the viewport with the page unscrolled (bounding box), no sideways scroll, the main sections render, level and verify chips use only their labels, every Sources link is http(s) and every other guide link is http(s) or `#fn-`, no chip reads "checking" and a guide with unchecked claims shows "not checked", no page errors |
+| 2 Guide page | `e2e/2-guide-page.spec.ts` | Every guide `GET /api/guides` lists, one page load per guide and viewport: the whole verdict card is inside the viewport with the page unscrolled (bounding box), no sideways scroll, the main sections render, level and verify chips use only their labels (so a finished guide never shows "checking"), every Sources link is http(s) and every other guide link is http(s) or `#fn-`, no page errors. One test per viewport; it fails with one list of every guide that failed and why, and saves a screenshot of each |
 | 3 Copy buttons | `e2e/3-copy.spec.ts` | Clipboard permission granted, click, read the clipboard. Markdown starts with the app, holds the summary sentence, the checked date and every source URL. The agent brief has one `Rules:` line; its numbered list has one line per step in order, `STOP:` at every "you" and "wait" step and none at "agent" steps; no line outside the list holds step text |
 | 4 Keyboard | `e2e/4-keyboard.spec.ts` | On `/g/github`: Tab visits all 121 links, buttons, selects and disclosure summaries in document order, each with a visible focus ring (`:focus-visible` with an outline of at least 2 px), and one more Tab leaves the page (no focus trap). Enter activates Copy as Markdown and Copy agent brief; the keyboard switches the track. Forced-colors mode keeps the focus ring (run once, at 1280) |
-| Other pages | `e2e/pages.spec.ts` | Home shows "Live generation is not switched on yet", the library, no alert and no empty bot-check box or frame. `/report` says "No data" for the run date, spend, retries and split votes, shows no USD amount and no table. `/method` loads. `/g/no-such-app-e2e` shows "There is no guide for that app yet." |
+| Other pages | `e2e/pages.spec.ts` | Home shows "Live generation is not switched on yet", the library, no alert and no empty bot-check box or frame. `/report` matches `data/report.json` of the checkout in both states: "No data" for the run date, spend, retries and split votes when no eval run is recorded; otherwise the verdict, date, spend, retries, split votes and one criteria row per check. Every number on the page must be a value in the report data or a count of its rows; a self-check proves a made-up number is caught. Run it from the commit that is deployed. `/method` loads. `/g/no-such-app-e2e` shows "There is no guide for that app yet." |
 | 5 Live generation | `e2e/5-live-generation.spec.ts` | Skipped (needs `E2E_LIVE=1`) |
 | 6 Cap reached | `e2e/6-cap-reached.spec.ts` | Skipped (needs `E2E_LIVE=1` and a redeploy) |
 
-## Result, 2026-12-07, against the live site
+## Result, 2026-12-07, second run, every guide (after PR #14)
+
+`npm run e2e`: **29 passed, 0 failed, 5 skipped** (1.2 min). Spec 2 now runs once per viewport over all 13 guides (about 7 s each); the other specs are unchanged and pass as before.
+
+| Guide | 360 x 640 | 1280 x 720 |
+|---|---|---|
+| `/g/github` | pass | pass |
+| `/g/gmail` | pass | pass |
+| `/g/hubspot` | pass | pass |
+| `/g/instagram` | pass | pass |
+| `/g/jira` | pass | pass |
+| `/g/linear` | pass | pass |
+| `/g/linkedin` | pass | pass |
+| `/g/notion` | pass | pass |
+| `/g/shopify` | pass | pass |
+| `/g/slack` | pass | pass |
+| `/g/twitter` | pass | pass |
+| `/g/xero` | pass | pass |
+| `/g/zoom` | pass | pass |
+
+The `/report` test passed on the live site (no eval run yet) and, run against a local `vite dev` with a `data/report.json` built from `eval/results/2026-12-06-2.json` (159 eval rows, Fail, 3.10 USD), it passed with the eval run shown too. That report was not committed. With a 360 x 400 viewport the guide spec failed all 13 guides with one line each ("verdict card outside the first screen: ... bottom 588 px of 400"), which shows the failure list works.
+
+## First run, 2026-12-07, against the live site
 
 `npm run e2e`: **29 passed, 2 failed, 5 skipped** (44 s, Chrome for Testing 159).
 
@@ -51,7 +73,7 @@ In both failing tests the only failed check is the sideways scroll. The verdict 
 
 ## Findings
 
-Found on the live site and not fixed here: this ticket may not touch `web/`.
+Found on the live site in the first run; both fixed in PR #14. The first spec 2 tested only gmail, github and slack, so it missed jira, xero and zoom, which also scrolled sideways; spec 2 now checks every guide.
 
 1. **`/g/gmail` at 360 x 640 scrolls sideways.** Expected the page to be no wider than the 360 px viewport. Saw a page 431 px wide. Cause: in "Verdict in full", the track line `Heavy review · You pay to reach unlimited use · Scopes: https://mail.google.com/, https://www.googleapis.com/auth/userinfo.email, ...` is a plain `<p>` outside `.claims`, so the long scope URLs never wrap (`overflow-wrap: anywhere` is only set on `.claims` and `.sources`). Screenshot, scrolled right: [finding-gmail-360-overflow.png](e2e/finding-gmail-360-overflow.png). 1280 x 720 is fine.
 2. **`/g/slack` at 360 x 640 scrolls sideways.** Expected no sideways scroll. Saw a page 427 px wide. Cause: in "Verdict in full", the row of source links after the summary claim (`docs.composio.dev docs.slack.dev docs.slack.dev docs.slack.dev`) runs to 427 px. That claim sits in a plain `<div>`, not in `.claims`, so its links do not wrap. Screenshot, scrolled right: [finding-slack-360-overflow.png](e2e/finding-slack-360-overflow.png). 1280 x 720 is fine.

@@ -1,5 +1,10 @@
-// The other pages: home while generation is off, /report with no eval run, /method, and an unknown guide.
+// The other pages: home while generation is off, /report with or without an eval run, /method, and an unknown guide.
 import { expect, test } from '@playwright/test';
+import data from '../data/report.json' with { type: 'json' };
+import { Report } from '../shared/report';
+import { summarize } from '../web/report/summary';
+
+const report = Report.parse(data);
 
 test('home says live generation is not switched on yet and shows no broken widget', async ({ page }) => {
   const errors: string[] = [];
@@ -14,17 +19,51 @@ test('home says live generation is not switched on yet and shows no broken widge
   expect(errors).toEqual([]);
 });
 
-test('/report shows "No data" and no made-up number', async ({ page }) => {
+/** Numbers in the text that the report data does not hold: every value and digit run in data/report.json (also rounded
+ * to 2 places, as the page shows USD), and the counts the page derives from its rows. */
+function madeUpNumbers(text: string): string[] {
+  const values = (s: string) => (s.match(/\d+(?:\.\d+)?/g) ?? []).map(Number);
+  const summary = summarize(report);
+  const allowed = new Set([
+    ...values(JSON.stringify(report)).flatMap((n) => [n, Math.round(n * 100) / 100]),
+    report.evals.length,
+    report.field_notes.length,
+    ...(['confirmed', 'corrected', 'could_not_verify'] as const).map((o) => report.hand_checks.filter((c) => c.outcome === o).length),
+    ...summary.fields.flatMap((f) => [f.agree, f.agree + f.partial + f.disagree]),
+  ]);
+  return (text.match(/\d+(?:\.\d+)?/g) ?? []).filter((n) => !allowed.has(Number(n)));
+}
+
+test('the made-up number check catches a number the report does not hold', () => {
+  expect(madeUpNumbers('Spent: 987654.32 USD')).toEqual(['987654.32']);
+  expect(madeUpNumbers(`Report updated ${report.updated_on}.`)).toEqual([]);
+});
+
+// Reads the data/report.json of this checkout, so run it from the commit that is deployed.
+test('/report shows the report data, or "No data", and no made-up number', async ({ page }) => {
   await page.goto('/report');
   await expect(page.getByRole('heading', { level: 1, name: 'Verification report' })).toBeVisible();
   const headline = page.locator('.headline');
-  await expect(headline).toContainText('no eval run is recorded yet');
-  await expect(headline).toContainText('Eval run date: No data. Spent: No data. Retries: No data. Split votes: No data.');
-  await expect(headline).not.toContainText('USD');
-  await expect(page.getByText('No data: the criteria are checked when an eval run is recorded.')).toBeVisible();
-  await expect(page.getByText('No eval rows yet.')).toBeVisible();
-  await expect(page.locator('table')).toHaveCount(0);
-  await expect(page.locator('.fake-run')).toHaveCount(0);
+  await expect(headline).toContainText(`Report updated ${report.updated_on}.`);
+  const run = report.eval_run;
+  if (!run) {
+    await expect(headline).toContainText('no eval run is recorded yet');
+    await expect(headline).toContainText('Eval run date: No data. Spent: No data. Retries: No data. Split votes: No data.');
+    await expect(headline).not.toContainText('USD');
+    await expect(page.getByText('No data: the criteria are checked when an eval run is recorded.')).toBeVisible();
+    await expect(page.locator('.fake-run')).toHaveCount(0);
+  } else {
+    await expect(headline).toContainText(`${run.passed ? 'Pass' : 'Fail'}.`);
+    await expect(headline).toContainText(
+      `Eval run date: ${run.run_at.slice(0, 10)}. Spent: ${run.spent_usd.toFixed(2)} USD. Retries: ${run.retries}. Split votes: ${run.split_votes}.`,
+    );
+    await expect(page.locator('#criteria-caption + thead + tbody tr')).toHaveCount(run.checks.length);
+    await expect(page.locator('.fake-run')).toHaveCount(run.fake ? 1 : 0);
+  }
+  if (report.evals.length === 0) await expect(page.getByText('No eval rows yet.')).toBeVisible();
+  else await expect(page.locator('#agree-caption + thead + tbody tr')).toHaveCount(summarize(report).apps.length);
+
+  expect(madeUpNumbers(await page.locator('main').innerText()), 'numbers on /report that the report data does not hold').toEqual([]);
 });
 
 test('/method loads', async ({ page }) => {
