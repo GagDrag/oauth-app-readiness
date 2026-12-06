@@ -18,4 +18,7 @@ describe('data/report.json', () => {
   it('passes Report', () => {
     expect(() => Report.parse(JSON.parse(readFileSync('data/report.json', 'utf8')))).not.toThrow();
   });
+  it('never holds a --fake eval run', () => {
+    expect(Report.parse(JSON.parse(readFileSync('data/report.json', 'utf8'))).eval_run?.fake).not.toBe(true);
+  });
 });
