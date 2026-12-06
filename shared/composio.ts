@@ -28,5 +28,5 @@ export function composioStatus(slug: string): Status {
   if (!t) return 'not_in_composio';
   if (t.managed) return caveats.some((c) => c.slug === slug) ? 'managed_caveat' : 'managed';
   if (t.auth.some((a) => a === 'OAUTH2' || a === 'OAUTH1' || a === 'S2S_OAUTH2')) return 'own_app_needed';
-  return 'no_app'; // every bring-your-own toolkit without classic OAuth uses DCR_OAUTH in the data file
+  return t.auth.includes('DCR_OAUTH') ? 'no_app' : 'own_app_needed';
 }

@@ -1,0 +1,209 @@
+[
+  {
+    "slug": "hubspot",
+    "claim": "#13 Legacy public apps can no longer be created",
+    "outcome": "confirmed",
+    "before": "Legacy public apps cannot be created since 2026-06-23 (May 26, 2026 for accounts created on or after that date). Existing legacy apps keep working.",
+    "after": "Legacy public apps cannot be created since 2026-06-23 (May 26, 2026 for accounts created on or after that date). Existing legacy apps keep working.",
+    "source": "https://developers.hubspot.com/docs/apps/legacy-apps/public-apps/overview",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "hubspot",
+    "claim": "#13 AI apps must enforce per-user permissions (scope of the rule)",
+    "outcome": "confirmed",
+    "before": "Apps where an AI picks CRM actions must enforce user-level permissions; standard OAuth tokens are not sufficient. Research tagged it a listing-only rule.",
+    "after": "To list on the HubSpot Marketplace, an app where AI picks the CRM actions must enforce user-level permissions. The page is titled \"HubSpot Marketplace restrictions\" and covers \"app types that cannot be listed\", so it does not apply to unlisted apps.",
+    "source": "https://developers.hubspot.com/docs/apps/developer-platform/list-apps/listing-your-app/marketplace-restrictions",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "hubspot",
+    "claim": "#15 Composio redirect URI",
+    "outcome": "corrected",
+    "before": "Register https://backend.composio.dev/api/v3/toolkits/auth/callback; the toolkit pages still show /api/v1/auth-apps/add, and both work.",
+    "after": "Copy the redirect URI your auth config shows. Composio's pages show both a v1 value (HubSpot toolkit page) and a v3 value (white-labeling page, composio.dev/auth/hubspot).",
+    "source": "https://docs.composio.dev/docs/authentication/white-labeling-authentication.md",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "hubspot",
+    "claim": "Summary",
+    "outcome": "confirmed",
+    "before": "Same day to 25 outside accounts behind an \"I accept the risk\" warning; unlimited installs need a Marketplace listing, which needs 3 unaffiliated active accounts first.",
+    "after": "Up to 25 outside HubSpot accounts can connect the same day behind an unverified-app warning; unlimited installs need a Marketplace listing, which you can submit only after 3 unaffiliated accounts actively use the app.",
+    "source": "https://developers.hubspot.com/docs/apps/developer-platform/build-apps/manage-apps-in-hubspot",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "hubspot",
+    "claim": "Difficulty: review for public use",
+    "outcome": "confirmed",
+    "before": "Review for public use: no review up to 25 installs, an approved Marketplace listing for unlimited installs.",
+    "after": "Review for public use: no review up to 25 installs, an approved Marketplace listing for unlimited installs.",
+    "source": "https://developers.hubspot.com/docs/apps/developer-platform/list-apps/listing-your-app/app-marketplace-listing-requirements",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "hubspot",
+    "claim": "Stage time: own account",
+    "outcome": "could_not_verify",
+    "before": "About 1 to 3 hours to a first test connection (inferred from HubSpot's step list).",
+    "after": "About 1 to 3 hours, kept as Unverified: no HubSpot page gives a time.",
+    "source": "https://developers.hubspot.com/docs/apps/developer-platform/build-apps/create-an-app",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "hubspot",
+    "claim": "Stage time: limited (25 installs, same day after the AUP)",
+    "outcome": "confirmed",
+    "before": "Up to 25 installs, unlisted, with the warning, the same day once the AUP is signed.",
+    "after": "Up to 25 installs, unlisted, with the warning, the same day once the AUP is signed.",
+    "source": "https://developers.hubspot.com/docs/apps/developer-platform/build-apps/manage-apps-in-hubspot",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "hubspot",
+    "claim": "Stage time: unlimited (listing review)",
+    "outcome": "confirmed",
+    "before": "Initial review within 10 business days; whole feedback process no more than 60 days from when feedback is shared; roughly 3 weeks to 3+ months overall.",
+    "after": "Initial review within 10 business days; the whole feedback loop up to 60 days after feedback is shared. The 3 weeks to 3+ months total stays our estimate (band: months).",
+    "source": "https://developers.hubspot.com/docs/apps/developer-platform/list-apps/listing-your-app/app-marketplace-listing-requirements",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "hubspot",
+    "claim": "Traction gate: 3 unaffiliated active installs",
+    "outcome": "confirmed",
+    "before": "At least three active, unique installs from unaffiliated production accounts with activity in the past 30 days.",
+    "after": "At least three active, unique installs from unaffiliated production accounts with activity in the past 30 days.",
+    "source": "https://developers.hubspot.com/docs/apps/developer-platform/list-apps/listing-your-app/app-marketplace-listing-requirements",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "hubspot",
+    "claim": "Free accounts count toward the 3 installs",
+    "outcome": "corrected",
+    "before": "Free accounts do count (2 community threads with HubSpot moderator or community-manager answers).",
+    "after": "Community answers disagree: a HubSpot community manager (July 2026) says free accounts don't count, a top contributor (October 2025) says a paid edition is not needed. Shown as Community reports (2), test it.",
+    "source": "https://community.hubspot.com/t/app-migration-and-marketplace-listing-issues/153715",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "hubspot",
+    "claim": "Cost: no fees",
+    "outcome": "confirmed",
+    "before": "No fee to list or certify, no fee for installs, no revenue sharing.",
+    "after": "No fee to list or certify, no fee for installs, no revenue sharing.",
+    "source": "https://developers.hubspot.com/docs/apps/developer-platform/list-apps/apply-for-certification/certification-requirements",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "hubspot",
+    "claim": "Composio box: today",
+    "outcome": "confirmed",
+    "before": "HubSpot is Composio-managed, but the managed app is still awaiting HubSpot approval with no concrete ETA, so users see the unverified-app warning.",
+    "after": "HubSpot is Composio-managed, but the managed app is still awaiting HubSpot approval with no concrete ETA, so users see the unverified-app warning.",
+    "source": "https://docs.composio.dev/toolkits/hubspot.md",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "hubspot",
+    "claim": "Composio box: move_when",
+    "outcome": "confirmed",
+    "before": "Move to your own app for a different scope set or branding; existing users must reconnect.",
+    "after": "Move for scopes the managed app lacks, your own consent screen, or triggers; moving off the managed app forces every user to reconnect.",
+    "source": "https://docs.composio.dev/docs/migration-guide/managed-to-own-app.md",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "hubspot",
+    "claim": "Composio box: own_vs_managed",
+    "outcome": "corrected",
+    "before": "Your own app doesn't remove the warning until it is listed. The managed app avoids your own 25-install cap, but carries Composio's branding and an unverified warning.",
+    "after": "Your own app is no better for users until it is listed: same warning, and a 25-install cap. Whether the managed app has its own cap is not published (moved to not found).",
+    "source": "https://developers.hubspot.com/docs/apps/developer-platform/build-apps/manage-apps-in-hubspot",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "hubspot",
+    "claim": "Composio's HubSpot setup steps are out of date",
+    "outcome": "confirmed",
+    "before": "Composio's steps say to create a developer account and use Apps > Create App (the legacy UI), with the v1 redirect.",
+    "after": "Composio's steps say to create a developer account and use Apps > Create App (the legacy UI), with the v1 redirect.",
+    "source": "https://docs.composio.dev/toolkits/hubspot.md",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "hubspot",
+    "claim": "Private OAuth cap: 10, or 100 for Solution Partners",
+    "outcome": "confirmed",
+    "before": "Private distribution: up to 10 allowlisted accounts; the changelog adds 100 for Solution Partners (not re-checked before).",
+    "after": "Private distribution: up to 10 allowlisted accounts; the changelog adds 100 for Solution Partners (not re-checked before).",
+    "source": "https://developers.hubspot.com/changelog/new-marketplace-distribution-app-install-limits",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "hubspot",
+    "claim": "\"I accept the risk\" box not accepting input",
+    "outcome": "confirmed",
+    "before": "2 community reports (Aug and Oct to Nov 2026) of the text box not accepting typing; installing from the Marketplace listing worked around it in one.",
+    "after": "2 community reports (Aug and Oct to Nov 2026) of the text box not accepting typing; installing from the Marketplace listing worked around it in one.",
+    "source": "https://community.hubspot.com/t/can-t-type-i-accept-the-risk-when-connecting-brevo-with-hubspot-unverified-app-screen/162733",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "hubspot",
+    "claim": "Second check: Upcoming: computed end-of-support date",
+    "outcome": "corrected",
+    "before": "Platform version 2025.2 was released on Sept 2, 2025, and versions become unsupported 18 months after GA, so expect 2025.2 to go unsupported around March 2027 (our arithmetic). Uploads on an unsupported version fail, so start on the newest version. [docs]",
+    "after": "Our arithmetic, not a HubSpot date: 2025.2 was released Sept 2, 2025 and versions go unsupported 18 months after GA, so expect 2025.2 to go unsupported around March 2027. Uploads on an unsupported version fail, so start on the newest version. [unverified]",
+    "source": "https://developers.hubspot.com/docs/developer-tooling/platform/versioning",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "hubspot",
+    "claim": "Second check: Track 1 scopes: listed scopes are only the optional ones",
+    "outcome": "corrected",
+    "before": "Own OAuth app with marketplace distribution (scopes: Composio's default auth config)",
+    "after": "Own OAuth app with marketplace distribution (Composio's default: a broad CRM scope set, plus the 4 optional scopes listed)",
+    "source": "https://docs.composio.dev/toolkits/hubspot.md",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "hubspot",
+    "claim": "Second check: Step stages and order",
+    "outcome": "corrected",
+    "before": "own_account,own_account,own_account,own_account,own_account,limited,own_account,listing,listing,unlimited",
+    "after": "own_account,own_account,own_account,own_account,own_account,own_account,limited,unlimited,unlimited,unlimited",
+    "source": "https://developers.hubspot.com/docs/apps/developer-platform/build-apps/manage-apps-in-hubspot",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "hubspot",
+    "claim": "Second check: Own-account time is our estimate",
+    "outcome": "corrected",
+    "before": "About 1 to 3 hours: sign up, set up the HubSpot CLI, create and upload a project, then paste the client ID and secret into Composio. HubSpot has no wait here.",
+    "after": "About 1 to 3 hours by our estimate: sign up, set up the HubSpot CLI, create and upload a project, then paste the client ID and secret into Composio. HubSpot has no wait here. No source gives a time.",
+    "source": "https://developers.hubspot.com/docs/apps/developer-platform/build-apps/manage-apps-in-hubspot",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "hubspot",
+    "claim": "Second check: Limited condition quote now includes \"I accept the risk\"",
+    "outcome": "corrected",
+    "before": "Quote: double-check all details of the app to confirm that the unverified app matches what you expect.",
+    "after": "Quote: Then type I accept the risk, and click Connect to authorize the app.",
+    "source": "https://developers.hubspot.com/docs/apps/developer-platform/build-apps/manage-apps-in-hubspot",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "hubspot",
+    "claim": "Step actor: secrets are you steps",
+    "outcome": "corrected",
+    "before": "agent: Copy the client ID and secret from the app's Auth tab into a Composio auth config that uses your own credentials. This needs a logged-in browser.",
+    "after": "agent: Create a Composio auth config that uses your own credentials. / you: Copy the client ID and secret from the app's Auth tab into the auth config. Secrets stay with you.",
+    "source": "https://docs.composio.dev/toolkits/hubspot.md",
+    "checked_on": "2026-12-06"
+  }
+]

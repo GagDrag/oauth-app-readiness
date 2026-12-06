@@ -1,5 +1,11 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { caveats, composioStatus, findToolkit } from './composio';
+
+// No toolkit in today's data is unmanaged with only non-OAuth auth, so add one for the test.
+vi.mock('../docs/research/composio-toolkits.json', async (importOriginal) => {
+  const { default: data } = await importOriginal<{ default: { toolkits: unknown[] } }>();
+  return { default: { ...data, toolkits: [...data.toolkits, { name: 'Key Only', slug: 'key_only_test', managed: false, auth: ['API_KEY'] }] } };
+});
 
 describe('composioStatus', () => {
   it.each([
@@ -8,6 +14,7 @@ describe('composioStatus', () => {
     ['xero', 'own_app_needed'],
     ['shopify', 'own_app_needed'],
     ['21st_mcp', 'no_app'],
+    ['key_only_test', 'own_app_needed'],
     ['notarealapp', 'not_in_composio'],
   ])('%s -> %s', (slug, status) => {
     expect(composioStatus(slug)).toBe(status);

@@ -24,6 +24,8 @@ export const RESEARCH = {
   fetch_max_content_tokens: 6000,
   task_budget_tokens: 80_000,
   max_resumes: 3, // pause_turn
+  // Both web tools. Without it the model reads results inside code execution and cites nothing (0 of 155 claim lines, docs/measurements/t00.md).
+  allowed_callers: ['direct'],
 } as const;
 
 // USD per million tokens (claude-api reference, cached 2026-11-03). cache_write = 5-minute TTL = 1.25 x input.
