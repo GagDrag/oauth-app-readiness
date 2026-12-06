@@ -94,6 +94,11 @@ Structured-output limits (Claude rejects optional fields past 24, unions past 16
 - **Xero.** A price ladder (5 / 50 / 1,000 / 10,000 connections) does not fit three stages. `limited` = up to 5 free or 50 on Core; `unlimited` = certification after 10 customers; the 1,000-connection security assessment drops into conditions. The per-customer cap (5 uncertified apps per org) sits in `customer_approval`, which is a cap, not an approval. The AI-training ban goes to `gotchas`.
 - **X.** No review: `limited` is `not_applicable` and `unlimited` equals `own_account`. The gate is billing (`cost_to_unlimited = paid`). Capabilities gated by tier, not scope, and the ban on browser automation go to `gotchas` and `agent_can`. The difficulty enum has no cost axis.
 
+**Rubrics (ruled by the owner's master session after the first eval round, 2026-12-07; they apply to hand-checked guides and to the agent alike):**
+- **Difficulty is the kind of gate, not its length.** `self_serve`: no provider review before outside users connect. `review_for_public_use`: a provider review before unlimited use. `heavy_review`: that review includes a security assessment, penetration test or audit of your app, or verification of your business. `partner_gated`: the provider must accept you as a partner. How long it takes is the job of the stage bands.
+- **Test users count as limited.** A stage where named outside people can connect under a cap (Google test users, Meta app roles, a beta install link) is `limited`, not `own_account`.
+- **Track 1 is the path a multi-user product needs:** the scopes Composio requests by default, for users outside your own account. A one-customer or one-store path is a later track.
+
 ## 5. Composio status
 
 Derived in code (`shared/composio.ts`, test-first) from composio-toolkits.json plus a hand-kept `shared/composio-caveats.json` (slug, caveat text, source URL, quote, checked date; each caveat is held to the same rules as any claim):
