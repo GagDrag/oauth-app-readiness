@@ -1,0 +1,27 @@
+[
+  {
+    "fact": "Composio has a managed Zoom app, so users can connect Zoom today without your own OAuth app or any Zoom review.",
+    "why_it_matters": "Most developers can ship Zoom features now and skip a review that takes weeks.",
+    "source": "https://docs.composio.dev/toolkits/zoom.md"
+  },
+  {
+    "fact": "The managed Zoom app cannot request webinar:write, so creating webinars needs your own Zoom OAuth app.",
+    "why_it_matters": "It is the main reason to leave the managed app, and leaving forces every user to reconnect.",
+    "source": "https://github.com/ComposioHQ/composio/issues/4253"
+  },
+  {
+    "fact": "Before anyone outside your own Zoom account can use your own Zoom app, it must pass Zoom's Marketplace review, including a security review with OWASP Top 10 testing, and unlisted apps get the same review.",
+    "why_it_matters": "Unlisted is not a shortcut, so plan for weeks of review before launch.",
+    "source": "https://developers.zoom.us/docs/distribute/app-review-process.md"
+  },
+  {
+    "fact": "At submission Zoom checks that you own every domain in your app's URLs, including the OAuth redirect URL, so the Composio callback on backend.composio.dev cannot pass and you need a callback forwarder on your own domain.",
+    "why_it_matters": "Without your own redirect domain the Submit step is blocked.",
+    "source": "https://developers.zoom.us/docs/distribute/app-submission/verify-domains.md"
+  },
+  {
+    "fact": "A Zoom-approved beta authorization URL allows at most 10 installs for an account-level app or 100 for a user-level app, for about 90 days, and needs SSDLC, SAST and DAST evidence first.",
+    "why_it_matters": "It is the only way to let outside users try your own app before the full review.",
+    "source": "https://developers.zoom.us/docs/distribute/app-submission/authorization-url-faq.md"
+  }
+]

@@ -1,0 +1,909 @@
+{
+  "meta": {
+    "schema_version": 1,
+    "slug": "zoom",
+    "app": "Zoom",
+    "toolkit": "zoom",
+    "composio_status": "managed_caveat",
+    "badge": "hand_checked",
+    "checked_on": "2026-12-06",
+    "not_found": [
+      {
+        "section": "tracks",
+        "what": "The full list of scopes Composio's default Zoom auth config requests. The toolkit page names five examples only.",
+        "checked": [
+          "https://docs.composio.dev/toolkits/zoom.md",
+          "https://backend.composio.dev/api/v3/toolkits/zoom"
+        ]
+      },
+      {
+        "section": "gotchas",
+        "what": "Whether a callback forwarder on your own domain passes Zoom's domain check in practice. No report found either way.",
+        "checked": [
+          "https://developers.zoom.us/docs/distribute/app-submission/verify-domains.md",
+          "https://docs.composio.dev/docs/authentication/white-labeling-authentication.md",
+          "https://devforum.zoom.us/t/manual-domain-verification-request-composio-dev-oauth-redirect-url/148444"
+        ]
+      },
+      {
+        "section": "limited",
+        "what": "Whether a beta authorization URL needs domain verification. Zoom's pages place the check on the app submission page only.",
+        "checked": [
+          "https://developers.zoom.us/docs/distribute/sharing-private-and-beta-apps.md",
+          "https://developers.zoom.us/docs/distribute/app-submission/authorization-url-faq.md",
+          "https://developers.zoom.us/docs/distribute/app-submission/verify-domains.md"
+        ]
+      },
+      {
+        "section": "unlimited",
+        "what": "An official average or maximum time for the security review.",
+        "checked": [
+          "https://developers.zoom.us/docs/distribute/app-review-process.md",
+          "https://developers.zoom.us/blog/how-long-does-app-review-take.md",
+          "https://devforum.zoom.us/t/app-stuck-in-security-review-from-past-1-week/147395"
+        ]
+      }
+    ],
+    "field_notes": [],
+    "run": {
+      "model": "",
+      "cost_usd": 0,
+      "seconds": 0
+    }
+  },
+  "body": {
+    "summary": {
+      "text": "Start on Composio's managed Zoom app unless you need to create webinars, because your own Zoom app needs Zoom's full review and a redirect domain you own before anyone outside your Zoom account can connect.",
+      "level": "docs",
+      "sources": [
+        {
+          "url": "https://developers.zoom.us/docs/distribute/app-review-process.md",
+          "quote": "Public and unlisted apps undergo a dedicated review process."
+        },
+        {
+          "url": "https://developers.zoom.us/docs/distribute/app-submission/verify-domains.md",
+          "quote": "We perform a one-time verification to make sure that the domains where you receive Zoom callbacks are owned by you."
+        },
+        {
+          "url": "https://github.com/ComposioHQ/composio/issues/4253",
+          "quote": "As a workaround, use a custom Zoom OAuth app with webinar:write:webinar"
+        }
+      ],
+      "checked_on": "2026-12-06",
+      "verify": "pending"
+    },
+    "tracks": [
+      {
+        "name": "General app, user-managed (Composio default scopes)",
+        "scopes": [
+          "meeting:read:meeting",
+          "meeting:write:meeting",
+          "webinar:read:list_webinars",
+          "cloud_recording:read:list_recording_files",
+          "user:read:user"
+        ],
+        "difficulty": "heavy_review",
+        "cost_to_unlimited": "none",
+        "stages": {
+          "own_account": {
+            "band": "minutes",
+            "time": {
+              "text": "Under an hour by our estimate: create a General app, add the redirect URI and scopes, paste the Development client ID and secret into Composio, and add the app to your own account. Zoom reviews nothing at this stage. No source gives a time.",
+              "level": "unverified",
+              "sources": [],
+              "checked_on": "2026-12-06",
+              "verify": "no_source"
+            },
+            "conditions": [
+              {
+                "text": "Before review, only members of your own Zoom account can add the app.",
+                "level": "docs",
+                "sources": [
+                  {
+                    "url": "https://developers.zoom.us/docs/integrations/create.md",
+                    "quote": "we allow beta app access only to members of the developer's Zoom account."
+                  }
+                ],
+                "checked_on": "2026-12-06",
+                "verify": "pending"
+              },
+              {
+                "text": "Publishing only to users in your own Zoom account skips the Marketplace review.",
+                "level": "docs",
+                "sources": [
+                  {
+                    "url": "https://developers.zoom.us/docs/build-flow/publish.md",
+                    "quote": "These apps are intended for internal use and don't require the standard Marketplace review."
+                  }
+                ],
+                "checked_on": "2026-12-06",
+                "verify": "pending"
+              }
+            ]
+          },
+          "limited": {
+            "band": "days",
+            "time": {
+              "text": "Zoom must approve a beta authorization URL before outside accounts can use it. The sharing page says Zoom answers within 3 to 4 business days; the FAQ says 72 hours once all requirements are met.",
+              "level": "docs",
+              "sources": [
+                {
+                  "url": "https://developers.zoom.us/docs/distribute/sharing-private-and-beta-apps.md",
+                  "quote": "A member of the Zoom app review team responds to your request no longer than 3-4 business days."
+                },
+                {
+                  "url": "https://developers.zoom.us/docs/distribute/app-submission/authorization-url-faq.md",
+                  "quote": "72hrs - once all requirements have been met."
+                }
+              ],
+              "checked_on": "2026-12-06",
+              "verify": "pending"
+            },
+            "conditions": [
+              {
+                "text": "You must first upload SSDLC documentation, SAST and DAST scan output, your privacy policy, and three of five security policies. Written summaries of scans are refused.",
+                "level": "docs",
+                "sources": [
+                  {
+                    "url": "https://developers.zoom.us/docs/distribute/sharing-private-and-beta-apps.md",
+                    "quote": "You must also submit any three of the following five artifacts:"
+                  },
+                  {
+                    "url": "https://developers.zoom.us/docs/distribute/sharing-private-and-beta-apps.md",
+                    "quote": "Custom-written summaries are not accepted as scan evidence."
+                  }
+                ],
+                "checked_on": "2026-12-06",
+                "verify": "pending"
+              },
+              {
+                "text": "At most 10 installs for an account-level app or 100 for a user-level app. Ask marketplace.security@zoom.us to raise it.",
+                "level": "docs",
+                "sources": [
+                  {
+                    "url": "https://developers.zoom.us/docs/distribute/app-submission/authorization-url-faq.md",
+                    "quote": "The standard number of additions allowed for a beta account-level application is 10, and the standard number of additions allowed for a beta user-level application is 100."
+                  }
+                ],
+                "checked_on": "2026-12-06",
+                "verify": "pending"
+              },
+              {
+                "text": "The URL lasts 4 weeks plus two 4-week extensions, about 90 days in all. People who already added the app keep it after expiry.",
+                "level": "docs",
+                "sources": [
+                  {
+                    "url": "https://developers.zoom.us/docs/distribute/app-submission/authorization-url-faq.md",
+                    "quote": "With the initial submission plus the 2 extensions, developers gets 90 days to complete their testing."
+                  },
+                  {
+                    "url": "https://developers.zoom.us/docs/distribute/sharing-private-and-beta-apps.md",
+                    "quote": "The expiry does not affect users who have already added the app."
+                  }
+                ],
+                "checked_on": "2026-12-06",
+                "verify": "pending"
+              },
+              {
+                "text": "While the URL is active you may not announce the app or present it as a Zoom integration.",
+                "level": "docs",
+                "sources": [
+                  {
+                    "url": "https://developers.zoom.us/docs/distribute/sharing-private-and-beta-apps.md",
+                    "quote": "Making any information about your app public."
+                  }
+                ],
+                "checked_on": "2026-12-06",
+                "verify": "pending"
+              }
+            ]
+          },
+          "unlimited": {
+            "band": "weeks",
+            "time": {
+              "text": "Expect weeks. Zoom staff wrote on Nov 20, 2026 that all reviews are significantly delayed, and 6 independent devforum threads from Oct to Dec 2026 report waits of 2 weeks to about a month. One app was approved 8 days after submission.",
+              "level": "community",
+              "sources": [
+                {
+                  "url": "https://devforum.zoom.us/t/app-review-waiting-for-approval/148122",
+                  "quote": "All reviews are significantly delayed at the moment, so please be patient as the team completes the security review."
+                },
+                {
+                  "url": "https://devforum.zoom.us/t/application-stuck-in-security-review-since-oct-27th/148056",
+                  "quote": "We’re seeing more submissions than usual right now, so reviews are running behind."
+                },
+                {
+                  "url": "https://devforum.zoom.us/t/request-for-urgent-review-nsdp-portal-app-submitted-oct-16-2026-still-in-review/147865",
+                  "quote": "It has now been nearly a month since submission and the app is still in review."
+                },
+                {
+                  "url": "https://devforum.zoom.us/t/app-review-status-timeokay-resubmitted-nov-10-2026-waiting-3-weeks/148556",
+                  "quote": "The status has stayed at “Create request submitted - Waiting for Zoom approval” for three weeks"
+                },
+                {
+                  "url": "https://devforum.zoom.us/t/app-marketplace-review-delay-wisprdraft-pending-approval-for-over-a-week/147808",
+                  "quote": "Sorry for the delay; the submission was approved yesterday."
+                }
+              ],
+              "checked_on": "2026-12-06",
+              "verify": "pending"
+            },
+            "conditions": [
+              {
+                "text": "Zoom's blog promises a first response within 5 business days. That is the first response, not the approval.",
+                "level": "docs",
+                "sources": [
+                  {
+                    "url": "https://developers.zoom.us/blog/how-long-does-app-review-take.md",
+                    "quote": "The app review submission response time is within 5 business days."
+                  }
+                ],
+                "checked_on": "2026-12-06",
+                "verify": "pending"
+              },
+              {
+                "text": "To submit, every domain in your app's URLs must be verified as yours, including the OAuth redirect URL.",
+                "level": "docs",
+                "sources": [
+                  {
+                    "url": "https://developers.zoom.us/docs/distribute/app-submission/verify-domains.md",
+                    "quote": "We perform a one-time verification to make sure that the domains where you receive Zoom callbacks are owned by you."
+                  },
+                  {
+                    "url": "https://developers.zoom.us/docs/distribute/app-submission/verify-domains.md",
+                    "quote": "Redirect URL for OAuth"
+                  }
+                ],
+                "checked_on": "2026-12-06",
+                "verify": "pending"
+              },
+              {
+                "text": "The review has three parts: submission and branding checks, a functional and compliance review, and a security review with OWASP Top 10 testing.",
+                "level": "docs",
+                "sources": [
+                  {
+                    "url": "https://developers.zoom.us/docs/distribute/app-review-process.md",
+                    "quote": "Apps are tested against the OWASP Top 10 risks and undergo a variety of assessments"
+                  }
+                ],
+                "checked_on": "2026-12-06",
+                "verify": "pending"
+              }
+            ]
+          }
+        },
+        "traction_gate": []
+      }
+    ],
+    "composio": {
+      "today": {
+        "text": "Zoom has a Composio managed app, so you can connect users today without your own OAuth app or any Zoom review. It cannot create webinars.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/zoom.md",
+            "quote": "Composio-managed OAuth available? Yes"
+          },
+          {
+            "url": "https://github.com/ComposioHQ/composio/issues/4253",
+            "quote": "Zoom webinar creation is not currently supported end to end through the managed connection."
+          }
+        ],
+        "checked_on": "2026-12-06",
+        "verify": "pending"
+      },
+      "move_when": {
+        "text": "Move to your own OAuth app when you need webinars or your own name on the consent screen, and finish Zoom's review first. Moving off the managed app forces every user to reconnect.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/docs/migration-guide/managed-to-own-app.md",
+            "quote": "Existing users must reconnect."
+          },
+          {
+            "url": "https://github.com/ComposioHQ/composio/issues/4253",
+            "quote": "As a workaround, use a custom Zoom OAuth app with webinar:write:webinar"
+          }
+        ],
+        "checked_on": "2026-12-06",
+        "verify": "pending"
+      },
+      "own_vs_managed": {
+        "text": "Your own app is worse until Zoom approves it: only your own Zoom account can use it before review, and the review needs a redirect domain you own. Its one gain is scope control; a Composio contributor confirmed on GitHub (1 report) that webinar:write needs your own app.",
+        "level": "community",
+        "sources": [
+          {
+            "url": "https://github.com/ComposioHQ/composio/issues/4253",
+            "quote": "As a workaround, use a custom Zoom OAuth app with webinar:write:webinar"
+          },
+          {
+            "url": "https://developers.zoom.us/docs/integrations/create.md",
+            "quote": "we allow beta app access only to members of the developer's Zoom account."
+          }
+        ],
+        "checked_on": "2026-12-06",
+        "verify": "pending"
+      }
+    },
+    "cost": [
+      {
+        "text": "No fee was found to create, test or publish a Zoom app. A free account can publish but must add a credit card or fill in a sanctions form.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://developers.zoom.us/docs/distribute/app-submission/common-rejection-issues.md",
+            "quote": "Zoom allows free accounts to develop and publish apps."
+          }
+        ],
+        "checked_on": "2026-12-06",
+        "verify": "pending"
+      },
+      {
+        "text": "Selling through Zoom's own billing is optional; if you use it, Zoom keeps 15%.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://developers.zoom.us/docs/distribute/monetization/pricing-fees-faq.md",
+            "quote": "Zoom's standard agency commission is 15% of gross retail sales (excluding taxes)."
+          }
+        ],
+        "checked_on": "2026-12-06",
+        "verify": "pending"
+      },
+      {
+        "text": "A beta URL needs real SAST and DAST scanner output, so budget for scanning tools if you have none.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://developers.zoom.us/docs/distribute/sharing-private-and-beta-apps.md",
+            "quote": "SAST and DAST results must be provided as screenshots or official scanner-generated output."
+          }
+        ],
+        "checked_on": "2026-12-06",
+        "verify": "pending"
+      }
+    ],
+    "listing": [
+      {
+        "text": "Listing is optional, but an unlisted app goes through the same review. Unlisted only hides the app from Marketplace search.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://developers.zoom.us/docs/distribute/app-review-process.md",
+            "quote": "Public and unlisted apps undergo a dedicated review process."
+          },
+          {
+            "url": "https://developers.zoom.us/docs/build-flow/app-listing/eu-and-discoverability.md",
+            "quote": "Unlisted apps are not searchable in the Zoom Marketplace."
+          }
+        ],
+        "checked_on": "2026-12-06",
+        "verify": "pending"
+      }
+    ],
+    "customer_approval": [
+      {
+        "text": "A customer's Zoom account can require admin pre-approval for apps. The user then has to request it and wait for their admin.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://developers.zoom.us/docs/integrations/end-user-auth.md",
+            "quote": "A Zoom account may require an app be pre-approved by a Marketplace admin before the end user may authorize it."
+          }
+        ],
+        "checked_on": "2026-12-06",
+        "verify": "pending"
+      },
+      {
+        "text": "An admin-managed app can only be added by an account admin. The default scopes Composio names are user-level, so users can add the app themselves.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://developers.zoom.us/docs/build-flow/basic-info/app-mgmt.md",
+            "quote": "Admins must add these apps, and the account admin manages them for all users."
+          }
+        ],
+        "checked_on": "2026-12-06",
+        "verify": "pending"
+      }
+    ],
+    "steps": [
+      {
+        "actor": "you",
+        "stage": "own_account",
+        "time": "5-15 min",
+        "claim": {
+          "text": "Use a Zoom account where you are owner or admin, or hold the Zoom for developers role.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://developers.zoom.us/docs/build-flow/manifests.md",
+              "quote": "You are either the Zoom account owner, or account admin or have been assigned the Zoom for developers role."
+            }
+          ],
+          "checked_on": "2026-12-06",
+          "verify": "pending"
+        }
+      },
+      {
+        "actor": "agent",
+        "stage": "own_account",
+        "time": "2 min",
+        "claim": {
+          "text": "Create a user-managed General app.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://docs.composio.dev/toolkits/zoom.md",
+              "quote": "Composio connects users through the OAuth authorization flow, which a General app supports."
+            }
+          ],
+          "checked_on": "2026-12-06",
+          "verify": "pending"
+        }
+      },
+      {
+        "actor": "agent",
+        "stage": "own_account",
+        "time": "10-20 min",
+        "claim": {
+          "text": "Copy the redirect URI your auth config shows into both the Development and Production settings, and add only the scopes your tools need, each with a short reason.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://docs.composio.dev/docs/authentication/white-labeling-authentication.md",
+              "quote": "don't rely on a default that differs from your provider registration."
+            },
+            {
+              "url": "https://developers.zoom.us/docs/integrations/create.md",
+              "quote": "If the Zoom Security Review team determines the requested scope is not necessary for your app, they may reject the scope request."
+            }
+          ],
+          "checked_on": "2026-12-06",
+          "verify": "pending"
+        }
+      },
+      {
+        "actor": "agent",
+        "stage": "own_account",
+        "time": "10 min",
+        "claim": {
+          "text": "Create a Composio auth config with the Development client ID and secret, then add the app to your own account from Local Test and connect.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://developers.zoom.us/docs/build-flow/local-test.md",
+              "quote": "On the Local Test page you can add and preview your app on your local system and share it with internal testers."
+            }
+          ],
+          "checked_on": "2026-12-06",
+          "verify": "pending"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "limited",
+        "time": "3-4 business days after the documents are ready",
+        "claim": {
+          "text": "Optional: upload the security documents and request a beta authorization URL for outside testers.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://developers.zoom.us/docs/distribute/sharing-private-and-beta-apps.md",
+              "quote": "To share the authorization URL with users outside of your developer account, select Request to Share."
+            }
+          ],
+          "checked_on": "2026-12-06",
+          "verify": "pending"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "unlimited",
+        "time": "0.5-3 days",
+        "claim": {
+          "text": "Publish your privacy policy, terms, support and documentation pages on your own company domain, and fill in the listing and Technical Design sections.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://developers.zoom.us/docs/build-flow/app-listing/links.md",
+              "quote": "Hosting these documents on third-party platforms like Google Drive or Dropbox is not permitted."
+            }
+          ],
+          "checked_on": "2026-12-06",
+          "verify": "pending"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "unlimited",
+        "time": "unknown",
+        "claim": {
+          "text": "Put a callback forwarder on your own domain that redirects to Composio's callback with the query string unchanged, and register that URL in Zoom and as the auth config's oauth_redirect_uri. Composio documents this; it is not yet tested with Zoom.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://docs.composio.dev/docs/authentication/white-labeling-authentication.md",
+              "quote": "that endpoint must return a browser redirect to the fixed Composio callback, preserving the original query string"
+            }
+          ],
+          "checked_on": "2026-12-06",
+          "verify": "pending"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "unlimited",
+        "time": "minutes to hours",
+        "claim": {
+          "text": "Verify each of your domains with a DNS TXT record, an HTML file or a meta tag.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://developers.zoom.us/docs/distribute/app-submission/verify-domains.md",
+              "quote": "The time it takes for the changes to take effect on your domain host varies, but generally happens within minutes to a few hours."
+            }
+          ],
+          "checked_on": "2026-12-06",
+          "verify": "pending"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "unlimited",
+        "time": "1-4 h",
+        "claim": {
+          "text": "Write a test plan, add test credentials, make sure the app authorizes with the Production client ID, accept the developer agreement and submit.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://developers.zoom.us/docs/distribute/app-submission/common-rejection-issues.md",
+              "quote": "A test plan is required for each submission, including re-submissions."
+            }
+          ],
+          "checked_on": "2026-12-06",
+          "verify": "pending"
+        }
+      },
+      {
+        "actor": "wait",
+        "stage": "unlimited",
+        "time": "weeks",
+        "claim": {
+          "text": "Zoom runs the functional, compliance and security reviews.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://developers.zoom.us/docs/distribute/app-review-process.md",
+              "quote": "Compliance review is done before security testing."
+            }
+          ],
+          "checked_on": "2026-12-06",
+          "verify": "pending"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "unlimited",
+        "time": "days per round",
+        "claim": {
+          "text": "Answer every review note, then resubmit from the App Submission page. A reply in the notes alone does not reach the reviewers.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://developers.zoom.us/docs/distribute/app-submission/check-review-status.md",
+              "quote": "To send your reply back to the review team, you must go to the App Submission page and resubmit your app for review."
+            }
+          ],
+          "checked_on": "2026-12-06",
+          "verify": "pending"
+        }
+      },
+      {
+        "actor": "agent",
+        "stage": "listing",
+        "time": "minutes",
+        "claim": {
+          "text": "Choose listed or unlisted.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://developers.zoom.us/docs/build-flow/app-listing/eu-and-discoverability.md",
+              "quote": "Unlisted apps are not searchable in the Zoom Marketplace."
+            }
+          ],
+          "checked_on": "2026-12-06",
+          "verify": "pending"
+        }
+      }
+    ],
+    "requirements": [
+      {
+        "item": "Verified domain",
+        "need": "required",
+        "claim": {
+          "text": "Needed to submit for review. The check covers the OAuth redirect URL along with the privacy, terms, webhook and home URLs.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://developers.zoom.us/docs/distribute/app-submission/verify-domains.md",
+              "quote": "The domain validation for app submissions is account-based."
+            }
+          ],
+          "checked_on": "2026-12-06",
+          "verify": "pending"
+        }
+      },
+      {
+        "item": "Privacy policy and terms of use",
+        "need": "required",
+        "claim": {
+          "text": "Both on a domain your company owns, naming the same company as the app.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://developers.zoom.us/docs/build-flow/app-listing/links.md",
+              "quote": "The company name referenced in the privacy policy page must match the app's company name."
+            }
+          ],
+          "checked_on": "2026-12-06",
+          "verify": "pending"
+        }
+      },
+      {
+        "item": "Test plan",
+        "need": "required",
+        "claim": {
+          "text": "Needed for every submission and resubmission.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://developers.zoom.us/docs/distribute/app-submission/common-rejection-issues.md",
+              "quote": "A test plan is required for each submission, including re-submissions."
+            }
+          ],
+          "checked_on": "2026-12-06",
+          "verify": "pending"
+        }
+      },
+      {
+        "item": "Security documents (SSDLC, SAST, DAST)",
+        "need": "depends",
+        "claim": {
+          "text": "Needed for a beta URL. Zoom says they are not a prerequisite for publication, but the security review still applies.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://developers.zoom.us/docs/build-flow/technical-design.md",
+              "quote": "They are not prerequisites for submitting an app for Marketplace publication"
+            }
+          ],
+          "checked_on": "2026-12-06",
+          "verify": "pending"
+        }
+      },
+      {
+        "item": "Credit card or sanctions form",
+        "need": "depends",
+        "claim": {
+          "text": "Free accounts need one of the two before publishing.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://developers.zoom.us/docs/distribute/app-submission/common-rejection-issues.md",
+              "quote": "free account developers must meet one of the following requirements"
+            }
+          ],
+          "checked_on": "2026-12-06",
+          "verify": "pending"
+        }
+      },
+      {
+        "item": "EU trader information",
+        "need": "depends",
+        "claim": {
+          "text": "Needed to serve EU users as a trader; you can opt out of the EU instead.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://developers.zoom.us/docs/build-flow/app-listing/eu-and-discoverability.md",
+              "quote": "If you're certain that you're not a trader as defined by the DSA, email us at integration.testers@zoom.us."
+            }
+          ],
+          "checked_on": "2026-12-06",
+          "verify": "pending"
+        }
+      },
+      {
+        "item": "TLS 1.2 or higher",
+        "need": "required",
+        "claim": {
+          "text": "Your service must support TLS 1.2 or higher.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://developers.zoom.us/docs/distribute/sharing-private-and-beta-apps.md",
+              "quote": "Your application must support TLS 1.2 or higher."
+            }
+          ],
+          "checked_on": "2026-12-06",
+          "verify": "pending"
+        }
+      }
+    ],
+    "gotchas": [
+      {
+        "text": "backend.composio.dev belongs to Composio, so you cannot add Zoom's TXT record, file or meta tag there. Use a callback forwarder on your own domain.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://developers.zoom.us/docs/distribute/app-submission/verify-domains.md",
+            "quote": "Requires you to have permission to login to your domain host and update the TXT record."
+          },
+          {
+            "url": "https://docs.composio.dev/docs/authentication/white-labeling-authentication.md",
+            "quote": "you can register an HTTPS endpoint you control"
+          }
+        ],
+        "checked_on": "2026-12-06",
+        "verify": "pending"
+      },
+      {
+        "text": "Copy the redirect URI your auth config shows. Composio's Zoom page shows /api/v1/auth-apps/add, while its white-labeling page names /api/v3/toolkits/auth/callback and calls v1 a supported legacy callback.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/docs/authentication/white-labeling-authentication.md",
+            "quote": "Some toolkit defaults use the supported legacy callback"
+          },
+          {
+            "url": "https://docs.composio.dev/toolkits/zoom.md",
+            "quote": "It must exactly match the oauth_redirect_uri field in your Composio auth config."
+          }
+        ],
+        "checked_on": "2026-12-06",
+        "verify": "pending"
+      },
+      {
+        "text": "The first submission must authorize with the Production client ID; updates use the Development one. A wrong ID is a common rejection.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://developers.zoom.us/docs/build-flow/publish.md",
+            "quote": "Make sure your environment is using the Production Client ID during authorization."
+          }
+        ],
+        "checked_on": "2026-12-06",
+        "verify": "pending"
+      },
+      {
+        "text": "Do not resubmit while you wait: Zoom staff gave the same warning in 3 devforum threads that it can push you back in the queue.",
+        "level": "community",
+        "sources": [
+          {
+            "url": "https://devforum.zoom.us/t/application-stuck-in-security-review-since-oct-27th/148056",
+            "quote": "Don’t resubmit your app. That can move it back in the queue."
+          },
+          {
+            "url": "https://devforum.zoom.us/t/stalled-in-security-review-since-october-28th/147842",
+            "quote": "Don’t resubmit your app. That can move it back in the queue."
+          },
+          {
+            "url": "https://devforum.zoom.us/t/se-player-for-zoom-security-review-status-unchanged-since-october-21/147735",
+            "quote": "Don’t resubmit your app. That can move it back in the queue."
+          }
+        ],
+        "checked_on": "2026-12-06",
+        "verify": "pending"
+      },
+      {
+        "text": "Refresh tokens expire after 90 days.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://developers.zoom.us/docs/integrations/oauth.md",
+            "quote": "Refresh tokens expire after 90 days."
+          }
+        ],
+        "checked_on": "2026-12-06",
+        "verify": "pending"
+      },
+      {
+        "text": "Adding scopes after publication needs another review, and existing users must reauthorize within 90 days.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://developers.zoom.us/docs/distribute/published-apps/updating.md",
+            "quote": "Existing users can continue using their current authorization for 90 days."
+          }
+        ],
+        "checked_on": "2026-12-06",
+        "verify": "pending"
+      },
+      {
+        "text": "Beta users keep the app after you publish, without reauthorizing.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://developers.zoom.us/docs/distribute/app-submission/enabling-publishing-for-private-and-beta-apps.md",
+            "quote": "can continue using your app without having to re-authorize it"
+          }
+        ],
+        "checked_on": "2026-12-06",
+        "verify": "pending"
+      }
+    ],
+    "upcoming": [],
+    "blockers": [
+      {
+        "text": "The Submit button stays disabled until every domain validates, so a Composio callback blocks submission until you move it to your own domain (1 report, a Zoom staff post from 2023).",
+        "level": "community",
+        "sources": [
+          {
+            "url": "https://devforum.zoom.us/t/domain-validation-explanation/87699",
+            "quote": "If not validated, it will remain unclickable."
+          }
+        ],
+        "checked_on": "2026-12-06",
+        "verify": "pending"
+      },
+      {
+        "text": "Reviewers reject scopes your app does not use. Trim Composio's default scope set to what your agent calls.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://developers.zoom.us/docs/distribute/app-review-process.md",
+            "quote": "Developers may be asked to remove unused or inappropriate scopes."
+          }
+        ],
+        "checked_on": "2026-12-06",
+        "verify": "pending"
+      },
+      {
+        "text": "The security review has no set end date (1 report, a Zoom staff reply in Oct 2026).",
+        "level": "community",
+        "sources": [
+          {
+            "url": "https://devforum.zoom.us/t/app-stuck-in-security-review-from-past-1-week/147395",
+            "quote": "Security review is an in-depth process; that is why we do not have a set ETA for approval when your app reaches that stage."
+          }
+        ],
+        "checked_on": "2026-12-06",
+        "verify": "pending"
+      }
+    ],
+    "agent_can": [
+      {
+        "text": "Zoom's Marketplace API can create a General app from a manifest, given a token with the marketplace:write:app scope.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://developers.zoom.us/docs/api/marketplace.md",
+            "quote": "Create Server to Server OAuth, Meeting SDK or General apps in the Zoom Marketplace."
+          }
+        ],
+        "checked_on": "2026-12-06",
+        "verify": "pending"
+      },
+      {
+        "text": "Technical Design, Beta Test and Publish are not in the manifest, so the review submission stays a browser task.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://developers.zoom.us/docs/build-flow/manifests.md",
+            "quote": "The following app information sections are intentionally excluded from the manifest JSON because they contain information used for app review and publishing"
+          }
+        ],
+        "checked_on": "2026-12-06",
+        "verify": "pending"
+      },
+      {
+        "text": "A person must supply the legal pages, security documents and test plan, accept the developer agreement and answer reviewers. An agent with DNS access can add the TXT record.",
+        "level": "unverified",
+        "sources": [],
+        "checked_on": "2026-12-06",
+        "verify": "no_source"
+      }
+    ]
+  }
+}

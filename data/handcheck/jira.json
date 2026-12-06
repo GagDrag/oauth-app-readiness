@@ -1,0 +1,137 @@
+[
+  {
+    "slug": "jira",
+    "claim": "#15 Composio redirect URI",
+    "outcome": "corrected",
+    "before": "Set the Atlassian Callback URL to https://backend.composio.dev/api/v3/toolkits/auth/callback; the v3 URI is the documented one and Composio's Jira and Confluence pages show the v1 /api/v1/auth-apps/add.",
+    "after": "Copy the redirect URI your auth config shows, so it matches oauth_redirect_uri exactly. Composio's Jira and Confluence pages still show v1 and the white-labeling page names v3 (master ruling).",
+    "source": "https://docs.composio.dev/toolkits/jira.md",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "jira",
+    "claim": "Atlassian 65,000-point rate-limit pool",
+    "outcome": "confirmed",
+    "before": "Each app shares one 65,000-point hourly quota across all tenants by default, enforced from March 2, 2026 for 3LO apps too; over the limit all requests are denied until the hourly reset; no increase on demand.",
+    "after": "Each app shares one 65,000-point hourly quota across all tenants by default, enforced from March 2, 2026 for 3LO apps too; over the limit all requests are denied until the hourly reset; no increase on demand.",
+    "source": "https://developer.atlassian.com/cloud/jira/platform/rate-limiting/",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "jira",
+    "claim": "Summary",
+    "outcome": "confirmed",
+    "before": "Atlassian is the easiest: turning on Sharing needs no review, so anyone can connect within minutes. The real gate is the personal-data declaration.",
+    "after": "Start today on Composio's managed app; your own Atlassian app needs no review to share, only an honest answer on whether you store personal data.",
+    "source": "https://community.developer.atlassian.com/t/sharing-of-oauth-2-0-3lo-app-does-not-show-warning-that-the-app-has-not-yet-been-reviewed-by-atlassian/58967",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "jira",
+    "claim": "Difficulty: self_serve",
+    "outcome": "confirmed",
+    "before": "Self-serve: Sharing has no review; the only review is an optional one that removes the not-reviewed warning.",
+    "after": "Self-serve: Sharing has no review; the only review is an optional one that removes the not-reviewed warning.",
+    "source": "https://developer.atlassian.com/cloud/jira/platform/oauth-2-3lo-apps/",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "jira",
+    "claim": "Stage time: own account",
+    "outcome": "could_not_verify",
+    "before": "About 10 to 30 minutes (inferred from the number of console steps; no source gives a time).",
+    "after": "About 10 to 30 minutes, kept as an unverified estimate with no source.",
+    "source": "https://developer.atlassian.com/cloud/jira/platform/oauth-2-3lo-apps/",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "jira",
+    "claim": "Stage time: limited",
+    "outcome": "corrected",
+    "before": "Limited (capped or unlisted public) stage: minutes if you answer No to the personal-data question, or days to weeks to build the Personal Data Reporting API.",
+    "after": "No limited stage (not_applicable): the official page shows no cap or test-user list once Sharing is on. The personal-data work and the warning are conditions of the unlimited stage.",
+    "source": "https://developer.atlassian.com/cloud/jira/platform/oauth-2-3lo-apps/",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "jira",
+    "claim": "Stage time: unlimited",
+    "outcome": "corrected",
+    "before": "Unlimited/listed: not needed to share; Marketplace approval takes 10-15 business days and removes the warning.",
+    "after": "Unlimited opens minutes after Sharing is turned on (community, 1 Atlassian staff report). Approval is optional, sits under listing, and takes 10-15 business days per one Atlassian page or 5-10 per another.",
+    "source": "https://community.developer.atlassian.com/t/sharing-of-oauth-2-0-3lo-app-does-not-show-warning-that-the-app-has-not-yet-been-reviewed-by-atlassian/58967",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "jira",
+    "claim": "Approval time (optional)",
+    "outcome": "confirmed",
+    "before": "Approvals take 10-15 business days (guidelines); the security workflow page says 5-10 business days for new submissions plus 2-3 for partner verification.",
+    "after": "Approvals take 10-15 business days (guidelines); the security workflow page says 5-10 business days for new submissions plus 2-3 for partner verification.",
+    "source": "https://developer.atlassian.com/platform/marketplace/app-approval-guidelines/",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "jira",
+    "claim": "Cost",
+    "outcome": "confirmed",
+    "before": "No fee found for creating or sharing a 3LO app or for approval.",
+    "after": "No fee found for creating or sharing a 3LO app or for approval; shown as unverified because it rests on the absence of fee text.",
+    "source": "https://developer.atlassian.com/cloud/jira/platform/oauth-2-3lo-apps/",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "jira",
+    "claim": "Composio box: today",
+    "outcome": "confirmed",
+    "before": "Jira and Confluence both have a Composio managed app (Composio-managed OAuth available? Yes).",
+    "after": "Jira and Confluence both have a Composio managed app (Composio-managed OAuth available? Yes).",
+    "source": "https://docs.composio.dev/toolkits/jira.md",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "jira",
+    "claim": "Composio box: move_when",
+    "outcome": "confirmed",
+    "before": "Switch to your own app when you hit provider rate limits; switching means every existing user reconnects.",
+    "after": "Move to your own app when the shared rate limits bite or you want your name on the consent screen. Moving off the managed app forces every user to reconnect.",
+    "source": "https://docs.composio.dev/docs/migration-guide/managed-to-own-app.md",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "jira",
+    "claim": "Composio box: own_vs_managed",
+    "outcome": "confirmed",
+    "before": "Your own app gets its own 65,000-points-per-hour pool, while the managed app shares one pool across all of its tenants.",
+    "after": "Your own app gets its own 65,000-points-per-hour pool, while the managed app shares one pool across all of its tenants.",
+    "source": "https://docs.composio.dev/docs/authentication/custom-app-vs-managed-app.md",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "jira",
+    "claim": "Confluence is a separate managed toolkit",
+    "outcome": "confirmed",
+    "before": "Confluence is its own Composio toolkit, also managed, with the same own-app steps as Jira.",
+    "after": "Confluence is its own Composio toolkit, also managed, with the same own-app steps as Jira.",
+    "source": "https://docs.composio.dev/toolkits/confluence.md",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "jira",
+    "claim": "Personal-data declaration is the real gate",
+    "outcome": "confirmed",
+    "before": "Answering Yes to the personal-data question requires the Personal Data Reporting API; one project was blocked until it built it.",
+    "after": "Answering Yes to the personal-data question requires the Personal Data Reporting API; one project was blocked until it built it.",
+    "source": "https://github.com/corsairdev/corsair/pull/547",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "jira",
+    "claim": "Org admins can block user-installed 3LO apps",
+    "outcome": "confirmed",
+    "before": "Org admins can choose Block user apps, and users can then no longer install 3LO apps themselves (community, Atlassian announcement).",
+    "after": "Org admins can choose Block user apps, and users can then no longer install 3LO apps themselves (community, Atlassian announcement).",
+    "source": "https://community.atlassian.com/forums/App-Central-articles/Introducing-a-new-control-for-end-user-OAuth-2-0-3LO-app/ba-p/1966912",
+    "checked_on": "2026-12-06"
+  }
+]
