@@ -1,4 +1,60 @@
-// Placeholder until T03: how guides are made.
+// /method (spec section 8): what a guide is, the stages, the evidence levels, the verifier, the limits and who built this.
+const AGENTS_URL = 'https://github.com/GagDrag/oauth-app-readiness/tree/main/docs/agents';
+
 export default function Method() {
-  return <h1>Method</h1>;
+  return (
+    <article className="method">
+      <h1>How these guides are made</h1>
+
+      <h2>What a guide is</h2>
+      <p>
+        A guide covers one provider. It says how hard and how slow it is to get your own OAuth app working and approved there, who does each step, what can block
+        you, and whether you can start today on Composio's managed app. It keeps a short list of steps and links to the provider's own pages for the clicking,
+        because those pages change often and the provider keeps them current.
+      </p>
+
+      <h2>Three stages</h2>
+      <p>
+        Each guide gives a time band for three stages. Your own account: your first test connection works. Limited outside use: other people can connect, but the
+        provider caps, warns or throttles them. Unlimited use: anyone can connect, which means you are past the production gate. Listing in a marketplace has its
+        own line, because many providers let you connect users without it.
+      </p>
+
+      <h2>Evidence levels</h2>
+      <ul>
+        <li>Tested by us: we did it during one of our own logged setup attempts, at GitHub, Slack or Google Cloud. Only hand-checked guides can hold this level.</li>
+        <li>Docs say: an official provider or Composio page says so, and the guide stores the quote.</li>
+        <li>Community reports: a forum thread, issue or blog post says so.</li>
+        <li>Unverified: no source we found supports it.</li>
+      </ul>
+      <p>
+        The live agent can give the last three levels and never Tested by us. When it cannot find something, the guide says "not found" and lists the pages it
+        checked.
+      </p>
+
+      <h2>The verifier</h2>
+      <p>
+        After a guide is written, a second pass re-fetches up to 10 cited pages and checks that the page supports the claim. A claim the page does not support drops
+        to Unverified and is marked downgraded, or disputed when the page says the opposite. The verifier can lower a level and cannot raise one, so a claim never
+        looks better supported than its source. On a new guide you may see claims marked "checking" change after the guide appears; a claim the verifier did not reach reads "not checked". The verified share,
+        shown as "N of M", counts the claims the verifier confirmed.
+      </p>
+
+      <h2>Limits on this site</h2>
+      <p>
+        Anyone can generate a guide without an account, and every run pays for model calls. So a bot check guards the form, each IP address can start 10 new guides a
+        day, a guide is reused for 30 days, and generation stops for the day once spending reaches a daily spending cap. Guides that already exist always load.
+      </p>
+
+      <h2>Who built this</h2>
+      <p>
+        AI agents researched the providers, wrote the code and checked the claims. One master agent split the work, gave each agent a written spec that the project
+        owner approved, and reviewed what came back. The specs are in{' '}
+        <a href={AGENTS_URL} rel="noopener noreferrer">
+          docs/agents/
+        </a>{' '}
+        in the repository.
+      </p>
+    </article>
+  );
 }
