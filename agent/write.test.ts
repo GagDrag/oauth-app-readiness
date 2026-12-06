@@ -50,6 +50,8 @@ describe('writeDraft number guard', () => {
     { id: 'c2', section: 'traction_gate', level: 'docs', text: 'Submissions need a minimum number of active installs.', citations: [{ url: 'https://docs.slack.dev/c', cited_text: 'installed on 10 or more active workspaces' }] },
     { id: 'c3', section: 'limited', level: 'docs', text: 'Marketplace apps get up to 1000 objects per request.', citations: [] },
     { id: 'c4', section: 'traction_gate', level: 'docs', text: 'The minimum was cut to 5 workspaces in 2025.', citations: [] },
+    { id: 'c5', section: 'steps', level: 'docs', text: 'Apps use OAuth 2.0 (3LO) and need an app icon of 1024x1024 pixels.', citations: [] },
+    { id: 'c6', section: 'limited', level: 'docs', text: 'An unlisted app can be installed in up to 50 accounts, and each plan includes 5 GB of egress.', citations: [] },
   ];
   const withText = (summary: { text: string; refs: string[] }, gotchas: { text: string; refs: string[] }[] = []) => ({ ...validDraft, summary, gotchas });
 
@@ -91,9 +93,31 @@ describe('writeDraft number guard', () => {
     expect(draft.summary.text).toBe(claims[1].text);
   });
 
-  it('joins the texts of several referenced claims', async () => {
+  it('keeps the sentences whose numbers are supported and drops the others, so the text stays short', async () => {
+    const { draft } = await guard(withText({ text: 'Review takes up to 10 weeks. You need 7 active workspaces.', refs: ['c1', 'c2'] }));
+    expect(draft.summary.text).toBe('Review takes up to 10 weeks.');
+  });
+
+  it('falls back to the shortest referenced claim, not all of them joined, when no sentence survives', async () => {
     const { draft } = await guard(withText({ text: 'Needs 3 workspaces and 2 weeks.', refs: ['c2', 'c4'] }));
-    expect(draft.summary.text).toBe(`${claims[1].text} ${claims[3].text}`);
+    expect(draft.summary.text).toBe(claims[3].text);
+  });
+
+  it('does not fire on identifiers (3LO, 1024x1024), a function word after a number, or a year before a word', async () => {
+    const ok = withText({ text: 'In 2025 Acme cut the minimum to 5 workspaces.', refs: ['c4'] }, [
+      { text: 'Use 3LO apps with a 1024x1024 icon.', refs: ['c5'] },
+      { text: 'Up to 50 with no listing.', refs: ['c6'] },
+    ]);
+    const { draft, logs } = await guard(ok);
+    expect(draft).toEqual(ok);
+    expect(logs).toHaveLength(0);
+  });
+
+  it('still checks a unit written against the number (50GB against 5 GB)', async () => {
+    const ok = withText({ text: 'Each plan includes 5GB of egress.', refs: ['c6'] });
+    expect((await guard(ok)).draft).toEqual(ok);
+    const { draft } = await guard(withText({ text: 'Each plan includes 50GB of egress.', refs: ['c6'] }));
+    expect(draft.summary.text).toBe(claims[5].text);
   });
 
   it('leaves claims without refs or without numbers alone', async () => {

@@ -52,6 +52,13 @@ export class LineParser {
       for (let i = 1; i < text.split('\n').length; i++) this.lines.push({ text: '', cites: [] });
       return out;
     }
+    // A cited block after a finished claim ("...listed." or "...listed.|") repeats the source: keep only its citation.
+    const open = this.lines[this.lines.length - 1];
+    if (citations.length && !text.includes('\n') && /^\s*(?:[-*]\s+)?C\|[^|]*\|.*[.!?|]\s*$/i.test(open.text)) {
+      open.text = open.text.replace(/\|\s*$/, '');
+      open.cites.push(...citations);
+      return out;
+    }
     text.split('\n').forEach((piece, i) => {
       if (i > 0) this.lines.push({ text: '', cites: [] });
       const line = this.lines[this.lines.length - 1];
@@ -103,6 +110,8 @@ export class LineParser {
     switch (tag.trim().toUpperCase()) {
       case 'C': {
         const [sec = '', ...words] = rest;
+        // A last field that is empty or only URLs is a source typed as text, not part of the fact (and not a citation).
+        while (words.length > 1 && /^\s*(https?:\/\/\S+?[\s,]*)*$/i.test(words[words.length - 1])) words.pop();
         const text = words.join('|').trim();
         if (!sec.trim() || !text) return 'malformed';
         return { type: 'claim', row: { id: `c${++this.claims}`, section: section(sec), text, citations } };

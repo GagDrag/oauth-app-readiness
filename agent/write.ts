@@ -18,15 +18,27 @@ export type WriteInput = {
 const { parse: _, ...FORMAT } = betaZodOutputFormat(GuideDraft);
 const FAILED = 'The guide could not be written this time. Try again in a few minutes.';
 
+// Units a number may be written against ("5GB" is "5 gb"). Other letters touching a number make an identifier (3LO, 1024x1024, v2).
+const GLUED_UNIT = /^(k|m|b|kb|mb|gb|tb|ms|s|h|hr|hrs|d|min|mins)$/;
+// A function word after a number says nothing about its unit ("50 with no review").
+const FUNCTION_WORDS = new Set(['a', 'an', 'the', 'and', 'or', 'but', 'with', 'of', 'to', 'for', 'in', 'on', 'at', 'by', 'from', 'as', 'is', 'are', 'was', 'were', 'if', 'than', 'that', 'which', 'it', 'its']);
+
 // Each number with the word after it ("10 business"), lower-case; "1,000" and "1000" are the same number.
+// A year written without a comma (2025) is compared alone: the word after a year is not its unit.
 const numbers = (s: string) =>
-  [...s.toLowerCase().matchAll(/(\d+(?:[.,]\d+)*)(?:[\s-]+([a-z]+))?/g)].map(([, n, w]) => [String(Number(n.replace(/,/g, ''))), w]);
+  [...s.toLowerCase().matchAll(/(?<![a-z0-9.,])(\d+(?:[.,]\d+)*)([a-z]*)(?:[\s-]+([a-z]+))?/g)].flatMap(([, n, glued, after]) => {
+    if (glued && !GLUED_UNIT.test(glued)) return [];
+    const w = glued || after;
+    const bare = /^(19|20)\d\d$/.test(n) || (w !== undefined && FUNCTION_WORDS.has(w));
+    return [[String(Number(n.replace(/,/g, ''))), bare ? undefined : w]];
+  });
 const withWord = (s: string) => numbers(s).map(([n, w]) => (w ? `${n} ${w}` : n));
 
 /**
  * The writer must not change facts: every number in a draft claim, with the word after it, must appear in the text or
  * cited quotes of the research claims it references ("10 days" fails against "10 business days"). If one does not,
- * the draft text is replaced by those claims' text, unchanged.
+ * the sentences holding such numbers are dropped; if none is left, the text is the shortest referenced claim, unchanged.
+ * Either way every number shown is in the referenced claims, and the text stays short.
  */
 export function keepNumbers(draft: GuideDraft, claims: ResearchClaim[], log: Deps['log']): GuideDraft {
   const byId = new Map(claims.map((c) => [c.id, c]));
@@ -35,9 +47,11 @@ export function keepNumbers(draft: GuideDraft, claims: ResearchClaim[], log: Dep
     if (used.length === 0) return dc; // no refs: shown as Unverified anyway
     const sources = used.flatMap((c) => [c.text, ...c.citations.map((x) => x.cited_text)]);
     const known = new Set([...sources.flatMap(withWord), ...sources.flatMap(numbers).map(([n]) => n)]);
-    const missing = withWord(dc.text).filter((n) => !known.has(n));
+    const unknown = (t: string) => withWord(t).filter((n) => !known.has(n));
+    const missing = unknown(dc.text);
     if (missing.length === 0) return dc;
-    const text = used.map((c) => c.text).join(' ');
+    const kept = dc.text.split(/(?<=[.!?])\s+/).filter((s) => unknown(s).length === 0).join(' ').trim();
+    const text = kept || used.map((c) => c.text).reduce((a, b) => (b.length < a.length ? b : a));
     log('writer changed a number, kept the research text', {
       refs: dc.refs,
       missing,

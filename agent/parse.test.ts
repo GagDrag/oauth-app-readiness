@@ -104,6 +104,30 @@ describe('LineParser', () => {
     ]);
   });
 
+  it('keeps the claim once when a cited quote of the source follows the finished claim', () => {
+    // Shapes seen in recorded runs: the claim, then a cited block that repeats the source sentence, with or without a pipe.
+    const cite = q('https://dev.example.com/apps', 'Up to 25 accounts before it is listed.');
+    const { out } = run([
+      ['C|limited|Up to 25 accounts before it is listed.', []],
+      ['Up to 25 accounts before it is listed.', [cite]],
+      ['\nC|cost|Plans are a flat monthly fee per app.|', []],
+      ['Connections (maximum) | 5 | 50 | 1000', [q('https://dev.example.com/pricing', 'Connections (maximum) | 5 | 50 | 1000')]],
+      ['\n', []],
+    ]);
+    expect(out.map((o) => (o.type === 'claim' ? [o.row.text, o.row.citations.length] : null))).toEqual([
+      ['Up to 25 accounts before it is listed.', 1],
+      ['Plans are a flat monthly fee per app.', 1],
+    ]);
+  });
+
+  it('drops a source URL typed as a last field (it is not a citation)', () => {
+    const { out } = run([['C|cost|Registration has a one-time fee.|https://dev.example.com/fees\nC|cost|Free.| https://a.com/x, https://b.com/y\n', []]]);
+    expect(out.map((o) => (o.type === 'claim' ? [o.row.text, o.row.citations] : null))).toEqual([
+      ['Registration has a one-time fee.', []],
+      ['Free.', []],
+    ]);
+  });
+
   it('keeps pipes inside the claim text', () => {
     const { out } = run([['C|steps|Pick scopes a|b in the form.', []]]);
     expect(out[0]).toMatchObject({ row: { text: 'Pick scopes a|b in the form.' } });

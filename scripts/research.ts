@@ -1,16 +1,19 @@
 // Runs the research call for one app and prints its events and claim table.
-// npx tsx --env-file=.dev.vars scripts/research.ts <app> [--record]
+// npx tsx --env-file=.dev.vars scripts/research.ts <app> [--record] [--raw file.jsonl]
 // --record saves the raw stream events to agent/fixtures/research-<slug>.jsonl for offline tests.
 // --replay replays that file instead of calling the API (no cost; wall time is not meaningful).
+// --raw writes every request's raw stream to file.jsonl (debug; put it outside the repo).
 import Anthropic from '@anthropic-ai/sdk';
 import { BetaMessageStream } from '@anthropic-ai/sdk/lib/BetaMessageStream';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { research, toolkitPageUrl } from '../agent/research';
 import type { RunEvent } from '../shared/events';
 import { normalise } from '../shared/slug';
+import { recordRaw } from './record';
 
 const args = process.argv.slice(2);
-const query = args.filter((a) => !a.startsWith('--')).join(' ');
+const rawAt = args.indexOf('--raw');
+const query = args.filter((a, i) => !a.startsWith('--') && (rawAt < 0 || i !== rawAt + 1)).join(' ');
 const n = normalise(query);
 if (!query || 'error' in n) {
   console.error('error' in n ? n.error : 'usage: scripts/research.ts <app> [--record]');
@@ -36,6 +39,8 @@ const anthropic = args.includes('--replay')
         },
       },
     } as unknown as Anthropic)
+  : rawAt >= 0
+  ? recordRaw(client, args[rawAt + 1])
   : client;
 
 const counts: Record<string, number> = {};
