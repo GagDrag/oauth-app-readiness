@@ -1,0 +1,1267 @@
+{
+  "meta": {
+    "schema_version": 1,
+    "slug": "stress_test",
+    "app": "Example Enterprise Collaboration Suite With A Very Long Product Name",
+    "toolkit": "",
+    "composio_status": "managed_caveat",
+    "badge": "agent_generated",
+    "checked_on": "2026-12-06",
+    "not_found": [
+      {
+        "section": "listing",
+        "what": "An official review time or appeal path for a GitHub Marketplace listing.",
+        "checked": [
+          "https://docs.github.com/en/apps/github-marketplace/listing-an-app-on-github-marketplace/submitting-your-listing-for-publication",
+          "https://docs.github.com/en/apps/github-marketplace/creating-apps-for-github-marketplace/requirements-for-listing-an-app"
+        ]
+      },
+      {
+        "section": "own_account",
+        "what": "Whether the consent screen warns about apps that are not on the Marketplace.",
+        "checked": [
+          "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/authorizing-oauth-apps",
+          "https://docs.github.com/en/apps/creating-github-apps/registering-a-github-app/making-a-github-app-public-or-private"
+        ]
+      }
+    ],
+    "field_notes": [],
+    "run": {
+      "model": "claude-sonnet-5-5",
+      "cost_usd": 0.42,
+      "seconds": 131
+    }
+  },
+  "body": {
+    "summary": {
+      "text": "Self-serve. GitHub has no app review for either app type, so any GitHub user can connect the same day. The real gate is each customer organization, whose owner must approve an OAuth App or install a GitHub App. This sentence is padding that makes the text long, to prove the verdict card clamps it and the full text sits in the detail below. This sentence is padding that makes the text long, to prove the verdict card clamps it and the full text sits in the detail below. This sentence is padding that makes the text long, to prove the verdict card clamps it and the full text sits in the detail below.",
+      "level": "unverified",
+      "sources": [],
+      "checked_on": "2026-12-06",
+      "verify": "no_source"
+    },
+    "tracks": [
+      {
+        "name": "Restricted scopes for full mailbox read and write access (the default Composio requests)",
+        "scopes": [
+          "repo",
+          "user",
+          "gist",
+          "notifications",
+          "project",
+          "workflow",
+          "codespace"
+        ],
+        "difficulty": "heavy_review",
+        "cost_to_unlimited": "paid",
+        "stages": {
+          "own_account": {
+            "band": "minutes",
+            "time": {
+              "text": "About 5 to 20 minutes: fill one form, copy the client ID, generate a secret and paste both into Composio. GitHub has no wait. This sentence is padding that makes the text long, to prove the verdict card clamps it and the full text sits in the detail below. This sentence is padding that makes the text long, to prove the verdict card clamps it and the full text sits in the detail below. This sentence is padding that makes the text long, to prove the verdict card clamps it and the full text sits in the detail below.",
+              "level": "unverified",
+              "sources": [],
+              "checked_on": "2026-12-06",
+              "verify": "no_source"
+            },
+            "conditions": []
+          },
+          "limited": {
+            "band": "not_applicable",
+            "time": {
+              "text": "No limited stage: GitHub has no user cap, no test-user list and no review for OAuth Apps. This sentence is padding that makes the text long, to prove the verdict card clamps it and the full text sits in the detail below. This sentence is padding that makes the text long, to prove the verdict card clamps it and the full text sits in the detail below. This sentence is padding that makes the text long, to prove the verdict card clamps it and the full text sits in the detail below.",
+              "level": "unverified",
+              "sources": [],
+              "checked_on": "2026-12-06",
+              "verify": "no_source"
+            },
+            "conditions": []
+          },
+          "unlimited": {
+            "band": "days",
+            "time": {
+              "text": "Any GitHub user can authorize the app as soon as it exists, for their personal account. This sentence is padding that makes the text long, to prove the verdict card clamps it and the full text sits in the detail below. This sentence is padding that makes the text long, to prove the verdict card clamps it and the full text sits in the detail below. This sentence is padding that makes the text long, to prove the verdict card clamps it and the full text sits in the detail below.",
+              "level": "unverified",
+              "sources": [],
+              "checked_on": "2026-12-06",
+              "verify": "no_source"
+            },
+            "conditions": [
+              {
+                "text": "Members of an organization with OAuth app access restrictions cannot authorize your app for that organization until an owner approves it.",
+                "level": "docs",
+                "sources": [
+                  {
+                    "url": "https://docs.github.com/en/organizations/managing-oauth-access-to-your-organizations-data/about-oauth-app-access-restrictions",
+                    "quote": "When OAuth app access restrictions are enabled, organization members and outside collaborators cannot authorize OAuth app access to organization resources."
+                  }
+                ],
+                "checked_on": "2026-12-06",
+                "verify": "pending"
+              }
+            ]
+          }
+        },
+        "traction_gate": []
+      },
+      {
+        "name": "Sensitive scopes, send-only, with a shorter review",
+        "scopes": [],
+        "difficulty": "review_for_public_use",
+        "cost_to_unlimited": "none",
+        "stages": {
+          "own_account": {
+            "band": "weeks",
+            "time": {
+              "text": "About 10 to 30 minutes: register the app, choose permissions, generate a secret and paste the client ID and secret into Composio. This sentence is padding that makes the text long, to prove the verdict card clamps it and the full text sits in the detail below. This sentence is padding that makes the text long, to prove the verdict card clamps it and the full text sits in the detail below. This sentence is padding that makes the text long, to prove the verdict card clamps it and the full text sits in the detail below.",
+              "level": "unverified",
+              "sources": [],
+              "checked_on": "2026-12-06",
+              "verify": "no_source"
+            },
+            "conditions": []
+          },
+          "limited": {
+            "band": "months",
+            "time": {
+              "text": "No limited stage: once the app is public, any account can install it. This sentence is padding that makes the text long, to prove the verdict card clamps it and the full text sits in the detail below. This sentence is padding that makes the text long, to prove the verdict card clamps it and the full text sits in the detail below. This sentence is padding that makes the text long, to prove the verdict card clamps it and the full text sits in the detail below.",
+              "level": "unverified",
+              "sources": [],
+              "checked_on": "2026-12-06",
+              "verify": "no_source"
+            },
+            "conditions": []
+          },
+          "unlimited": {
+            "band": "unknown",
+            "time": {
+              "text": "Set the app to public and any GitHub user can install and authorize it. This sentence is padding that makes the text long, to prove the verdict card clamps it and the full text sits in the detail below. This sentence is padding that makes the text long, to prove the verdict card clamps it and the full text sits in the detail below. This sentence is padding that makes the text long, to prove the verdict card clamps it and the full text sits in the detail below.",
+              "level": "docs",
+              "sources": [
+                {
+                  "url": "https://docs.github.com/en/apps/creating-github-apps/registering-a-github-app/making-a-github-app-public-or-private",
+                  "quote": "If you set your GitHub App registration to public, any user on GitHub can install it and authorize it."
+                }
+              ],
+              "checked_on": "2026-12-06",
+              "verify": "pending"
+            },
+            "conditions": [
+              {
+                "text": "A private GitHub App can only be installed on the account that owns it.",
+                "level": "docs",
+                "sources": [
+                  {
+                    "url": "https://docs.github.com/en/apps/creating-github-apps/registering-a-github-app/making-a-github-app-public-or-private",
+                    "quote": "If you set your GitHub App registration to private, it can only be installed on the account that owns the app."
+                  }
+                ],
+                "checked_on": "2026-12-06",
+                "verify": "pending"
+              }
+            ]
+          }
+        },
+        "traction_gate": []
+      },
+      {
+        "name": "Internal app for a single Workspace organisation only",
+        "scopes": [
+          "repo",
+          "user",
+          "gist",
+          "notifications",
+          "project",
+          "workflow",
+          "codespace"
+        ],
+        "difficulty": "self_serve",
+        "cost_to_unlimited": "none",
+        "stages": {
+          "own_account": {
+            "band": "not_applicable",
+            "time": {
+              "text": "About 5 to 20 minutes: fill one form, copy the client ID, generate a secret and paste both into Composio. GitHub has no wait. This sentence is padding that makes the text long, to prove the verdict card clamps it and the full text sits in the detail below. This sentence is padding that makes the text long, to prove the verdict card clamps it and the full text sits in the detail below. This sentence is padding that makes the text long, to prove the verdict card clamps it and the full text sits in the detail below.",
+              "level": "unverified",
+              "sources": [],
+              "checked_on": "2026-12-06",
+              "verify": "no_source"
+            },
+            "conditions": []
+          },
+          "limited": {
+            "band": "minutes",
+            "time": {
+              "text": "No limited stage: GitHub has no user cap, no test-user list and no review for OAuth Apps. This sentence is padding that makes the text long, to prove the verdict card clamps it and the full text sits in the detail below. This sentence is padding that makes the text long, to prove the verdict card clamps it and the full text sits in the detail below. This sentence is padding that makes the text long, to prove the verdict card clamps it and the full text sits in the detail below.",
+              "level": "unverified",
+              "sources": [],
+              "checked_on": "2026-12-06",
+              "verify": "no_source"
+            },
+            "conditions": []
+          },
+          "unlimited": {
+            "band": "hours",
+            "time": {
+              "text": "Any GitHub user can authorize the app as soon as it exists, for their personal account. This sentence is padding that makes the text long, to prove the verdict card clamps it and the full text sits in the detail below. This sentence is padding that makes the text long, to prove the verdict card clamps it and the full text sits in the detail below. This sentence is padding that makes the text long, to prove the verdict card clamps it and the full text sits in the detail below.",
+              "level": "unverified",
+              "sources": [],
+              "checked_on": "2026-12-06",
+              "verify": "no_source"
+            },
+            "conditions": [
+              {
+                "text": "Members of an organization with OAuth app access restrictions cannot authorize your app for that organization until an owner approves it.",
+                "level": "docs",
+                "sources": [
+                  {
+                    "url": "https://docs.github.com/en/organizations/managing-oauth-access-to-your-organizations-data/about-oauth-app-access-restrictions",
+                    "quote": "When OAuth app access restrictions are enabled, organization members and outside collaborators cannot authorize OAuth app access to organization resources."
+                  }
+                ],
+                "checked_on": "2026-12-06",
+                "verify": "pending"
+              }
+            ]
+          }
+        },
+        "traction_gate": []
+      },
+      {
+        "name": "Partner programme for marketplace distribution and co-selling",
+        "scopes": [],
+        "difficulty": "partner_gated",
+        "cost_to_unlimited": "unknown",
+        "stages": {
+          "own_account": {
+            "band": "days",
+            "time": {
+              "text": "About 10 to 30 minutes: register the app, choose permissions, generate a secret and paste the client ID and secret into Composio. This sentence is padding that makes the text long, to prove the verdict card clamps it and the full text sits in the detail below. This sentence is padding that makes the text long, to prove the verdict card clamps it and the full text sits in the detail below. This sentence is padding that makes the text long, to prove the verdict card clamps it and the full text sits in the detail below.",
+              "level": "unverified",
+              "sources": [],
+              "checked_on": "2026-12-06",
+              "verify": "no_source"
+            },
+            "conditions": []
+          },
+          "limited": {
+            "band": "weeks",
+            "time": {
+              "text": "No limited stage: once the app is public, any account can install it. This sentence is padding that makes the text long, to prove the verdict card clamps it and the full text sits in the detail below. This sentence is padding that makes the text long, to prove the verdict card clamps it and the full text sits in the detail below. This sentence is padding that makes the text long, to prove the verdict card clamps it and the full text sits in the detail below.",
+              "level": "unverified",
+              "sources": [],
+              "checked_on": "2026-12-06",
+              "verify": "no_source"
+            },
+            "conditions": []
+          },
+          "unlimited": {
+            "band": "months",
+            "time": {
+              "text": "Set the app to public and any GitHub user can install and authorize it. This sentence is padding that makes the text long, to prove the verdict card clamps it and the full text sits in the detail below. This sentence is padding that makes the text long, to prove the verdict card clamps it and the full text sits in the detail below. This sentence is padding that makes the text long, to prove the verdict card clamps it and the full text sits in the detail below.",
+              "level": "docs",
+              "sources": [
+                {
+                  "url": "https://docs.github.com/en/apps/creating-github-apps/registering-a-github-app/making-a-github-app-public-or-private",
+                  "quote": "If you set your GitHub App registration to public, any user on GitHub can install it and authorize it."
+                }
+              ],
+              "checked_on": "2026-12-06",
+              "verify": "pending"
+            },
+            "conditions": [
+              {
+                "text": "A private GitHub App can only be installed on the account that owns it.",
+                "level": "docs",
+                "sources": [
+                  {
+                    "url": "https://docs.github.com/en/apps/creating-github-apps/registering-a-github-app/making-a-github-app-public-or-private",
+                    "quote": "If you set your GitHub App registration to private, it can only be installed on the account that owns the app."
+                  }
+                ],
+                "checked_on": "2026-12-06",
+                "verify": "pending"
+              }
+            ]
+          }
+        },
+        "traction_gate": []
+      }
+    ],
+    "composio": {
+      "today": {
+        "text": "GitHub has a Composio managed app, so you can connect users today without registering your own OAuth app. This sentence is padding that makes the text long, to prove the verdict card clamps it and the full text sits in the detail below. This sentence is padding that makes the text long, to prove the verdict card clamps it and the full text sits in the detail below. This sentence is padding that makes the text long, to prove the verdict card clamps it and the full text sits in the detail below.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/github.md",
+            "quote": "Composio-managed OAuth available? Yes"
+          }
+        ],
+        "checked_on": "2026-12-06",
+        "verify": "pending"
+      },
+      "move_when": {
+        "text": "Move to your own OAuth app when you need your own rate limits or your own name on the consent screen. Every user connected through the managed app must reconnect when you move. This sentence is padding that makes the text long, to prove the verdict card clamps it and the full text sits in the detail below. This sentence is padding that makes the text long, to prove the verdict card clamps it and the full text sits in the detail below. This sentence is padding that makes the text long, to prove the verdict card clamps it and the full text sits in the detail below.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/docs/migration-guide/managed-to-own-app.md",
+            "quote": "Existing users must reconnect."
+          }
+        ],
+        "checked_on": "2026-12-06",
+        "verify": "pending"
+      },
+      "own_vs_managed": {
+        "text": "Your own OAuth App is easy on Composio. A GitHub App works too, but Composio does not hand users the install link, so you must send it yourself. This sentence is padding that makes the text long, to prove the verdict card clamps it and the full text sits in the detail below. This sentence is padding that makes the text long, to prove the verdict card clamps it and the full text sits in the detail below. This sentence is padding that makes the text long, to prove the verdict card clamps it and the full text sits in the detail below.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/github.md",
+            "quote": "Composio does not currently provide the GitHub App installation link automatically during this flow."
+          }
+        ],
+        "checked_on": "2026-12-06",
+        "verify": "pending"
+      }
+    },
+    "cost": [
+      {
+        "text": "No fee was found for creating or using an OAuth App or a GitHub App.",
+        "level": "unverified",
+        "sources": [],
+        "checked_on": "2026-12-06",
+        "verify": "no_source"
+      },
+      {
+        "text": "Paid Marketplace plans: GitHub keeps 5% of each sale.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.github.com/en/site-policy/github-terms/github-marketplace-developer-agreement",
+            "quote": "GitHub will remit 95% of the sale price"
+          }
+        ],
+        "checked_on": "2026-12-06",
+        "verify": "pending"
+      }
+    ],
+    "listing": [
+      {
+        "text": "Marketplace listing is optional and separate from connecting users. After you request publication, a GitHub onboarding expert contacts you.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.github.com/en/apps/github-marketplace/listing-an-app-on-github-marketplace/submitting-your-listing-for-publication",
+            "quote": "An onboarding expert will reach out to you with additional information."
+          }
+        ],
+        "checked_on": "2026-12-06",
+        "verify": "pending"
+      },
+      {
+        "text": "Marketplace review has no SLA. Developers report waits from about 3 weeks to over 2 months.",
+        "level": "community",
+        "sources": [
+          {
+            "url": "https://github.com/orgs/community/discussions/145962",
+            "quote": "we do not have a SLA in place here"
+          }
+        ],
+        "checked_on": "2026-12-06",
+        "verify": "pending"
+      }
+    ],
+    "customer_approval": [
+      {
+        "text": "OAuth Apps need approval from each organization that has access restrictions on, and cannot be approved per repository.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.github.com/en/organizations/managing-programmatic-access-to-your-organization/limiting-oauth-app-and-github-app-access-requests",
+            "quote": "OAuth apps require organization approval by default and cannot be approved on a per-repository basis."
+          }
+        ],
+        "checked_on": "2026-12-06",
+        "verify": "pending"
+      },
+      {
+        "text": "Members can ask an owner to approve your OAuth App, and the owner is notified.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.github.com/en/organizations/managing-oauth-access-to-your-organizations-data/about-oauth-app-access-restrictions",
+            "quote": "Users can request owner approval for OAuth apps they'd like to use, and organization owners receive a notification of pending requests."
+          }
+        ],
+        "checked_on": "2026-12-06",
+        "verify": "pending"
+      },
+      {
+        "text": "A GitHub App must be installed on an organization by an owner, or by a repository admin when it asks for no organization permissions.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.github.com/en/apps/using-github-apps/installing-a-github-app-from-a-third-party",
+            "quote": "Organization owners can install GitHub Apps on their organization."
+          }
+        ],
+        "checked_on": "2026-12-06",
+        "verify": "pending"
+      }
+    ],
+    "steps": [
+      {
+        "actor": "you",
+        "stage": "own_account",
+        "time": "1 min",
+        "claim": {
+          "text": "Pick the owner: your personal account or an organization you administer. An organization keeps the app from depending on one person.",
+          "level": "unverified",
+          "sources": [],
+          "checked_on": "2026-12-06",
+          "verify": "no_source"
+        }
+      },
+      {
+        "actor": "agent",
+        "stage": "own_account",
+        "time": "2-5 min",
+        "claim": {
+          "text": "In Developer settings, create a new OAuth App with a name, homepage URL and the callback URL your Composio auth config shows. You can add up to 10 callback URLs.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/creating-an-oauth-app",
+              "quote": "You can enter up to 10 callback URLs."
+            }
+          ],
+          "checked_on": "2026-12-06",
+          "verify": "pending"
+        }
+      },
+      {
+        "actor": "agent",
+        "stage": "own_account",
+        "time": "<1 min",
+        "claim": {
+          "text": "Leave \"Expire user access tokens\" on. It is on by default when available.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/creating-an-oauth-app",
+              "quote": "is available, it is enabled by default."
+            }
+          ],
+          "checked_on": "2026-12-06",
+          "verify": "pending"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "own_account",
+        "time": "1-3 min",
+        "claim": {
+          "text": "Generate a client secret. GitHub asks you to confirm your password, passkey or 2FA first (sudo mode).",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/sudo-mode",
+              "quote": "Generating or removing a client secret"
+            }
+          ],
+          "checked_on": "2026-12-06",
+          "verify": "pending"
+        }
+      },
+      {
+        "actor": "agent",
+        "stage": "own_account",
+        "time": "2-5 min",
+        "claim": {
+          "text": "In Composio, create a GitHub auth config with your own client ID and secret, and remove the default scopes your tools do not need.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://docs.composio.dev/toolkits/github.md",
+              "quote": "Remove any your tools don't need."
+            }
+          ],
+          "checked_on": "2026-12-06",
+          "verify": "pending"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "own_account",
+        "time": "1 min",
+        "claim": {
+          "text": "Connect a test account and approve the consent screen yourself.",
+          "level": "unverified",
+          "sources": [],
+          "checked_on": "2026-12-06",
+          "verify": "no_source"
+        }
+      },
+      {
+        "actor": "wait",
+        "stage": "unlimited",
+        "time": "minutes to never",
+        "claim": {
+          "text": "For each customer organization, a member requests access and an owner approves it.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://docs.github.com/en/organizations/managing-oauth-access-to-your-organizations-data/about-oauth-app-access-restrictions",
+              "quote": "Users can request owner approval for OAuth apps they'd like to use, and organization owners receive a notification of pending requests."
+            }
+          ],
+          "checked_on": "2026-12-06",
+          "verify": "pending"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "limited",
+        "time": "1 min",
+        "claim": {
+          "text": "Pick the owner: your personal account or an organization you administer. An organization keeps the app from depending on one person.",
+          "level": "unverified",
+          "sources": [],
+          "checked_on": "2026-12-06",
+          "verify": "no_source"
+        }
+      },
+      {
+        "actor": "agent",
+        "stage": "limited",
+        "time": "2-5 min",
+        "claim": {
+          "text": "In Developer settings, create a new OAuth App with a name, homepage URL and the callback URL your Composio auth config shows. You can add up to 10 callback URLs.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/creating-an-oauth-app",
+              "quote": "You can enter up to 10 callback URLs."
+            }
+          ],
+          "checked_on": "2026-12-06",
+          "verify": "pending"
+        }
+      },
+      {
+        "actor": "agent",
+        "stage": "limited",
+        "time": "<1 min",
+        "claim": {
+          "text": "Leave \"Expire user access tokens\" on. It is on by default when available.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/creating-an-oauth-app",
+              "quote": "is available, it is enabled by default."
+            }
+          ],
+          "checked_on": "2026-12-06",
+          "verify": "pending"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "limited",
+        "time": "1-3 min",
+        "claim": {
+          "text": "Generate a client secret. GitHub asks you to confirm your password, passkey or 2FA first (sudo mode).",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/sudo-mode",
+              "quote": "Generating or removing a client secret"
+            }
+          ],
+          "checked_on": "2026-12-06",
+          "verify": "pending"
+        }
+      },
+      {
+        "actor": "agent",
+        "stage": "limited",
+        "time": "2-5 min",
+        "claim": {
+          "text": "In Composio, create a GitHub auth config with your own client ID and secret, and remove the default scopes your tools do not need.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://docs.composio.dev/toolkits/github.md",
+              "quote": "Remove any your tools don't need."
+            }
+          ],
+          "checked_on": "2026-12-06",
+          "verify": "pending"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "limited",
+        "time": "1 min",
+        "claim": {
+          "text": "Connect a test account and approve the consent screen yourself.",
+          "level": "unverified",
+          "sources": [],
+          "checked_on": "2026-12-06",
+          "verify": "no_source"
+        }
+      },
+      {
+        "actor": "wait",
+        "stage": "limited",
+        "time": "minutes to never",
+        "claim": {
+          "text": "For each customer organization, a member requests access and an owner approves it.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://docs.github.com/en/organizations/managing-oauth-access-to-your-organizations-data/about-oauth-app-access-restrictions",
+              "quote": "Users can request owner approval for OAuth apps they'd like to use, and organization owners receive a notification of pending requests."
+            }
+          ],
+          "checked_on": "2026-12-06",
+          "verify": "pending"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "listing",
+        "time": "1 min",
+        "claim": {
+          "text": "Pick the owner: your personal account or an organization you administer. An organization keeps the app from depending on one person.",
+          "level": "unverified",
+          "sources": [],
+          "checked_on": "2026-12-06",
+          "verify": "no_source"
+        }
+      },
+      {
+        "actor": "agent",
+        "stage": "listing",
+        "time": "2-5 min",
+        "claim": {
+          "text": "In Developer settings, create a new OAuth App with a name, homepage URL and the callback URL your Composio auth config shows. You can add up to 10 callback URLs.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/creating-an-oauth-app",
+              "quote": "You can enter up to 10 callback URLs."
+            }
+          ],
+          "checked_on": "2026-12-06",
+          "verify": "pending"
+        }
+      },
+      {
+        "actor": "agent",
+        "stage": "listing",
+        "time": "<1 min",
+        "claim": {
+          "text": "Leave \"Expire user access tokens\" on. It is on by default when available.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/creating-an-oauth-app",
+              "quote": "is available, it is enabled by default."
+            }
+          ],
+          "checked_on": "2026-12-06",
+          "verify": "pending"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "listing",
+        "time": "1-3 min",
+        "claim": {
+          "text": "Generate a client secret. GitHub asks you to confirm your password, passkey or 2FA first (sudo mode).",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/sudo-mode",
+              "quote": "Generating or removing a client secret"
+            }
+          ],
+          "checked_on": "2026-12-06",
+          "verify": "pending"
+        }
+      },
+      {
+        "actor": "agent",
+        "stage": "listing",
+        "time": "2-5 min",
+        "claim": {
+          "text": "In Composio, create a GitHub auth config with your own client ID and secret, and remove the default scopes your tools do not need.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://docs.composio.dev/toolkits/github.md",
+              "quote": "Remove any your tools don't need."
+            }
+          ],
+          "checked_on": "2026-12-06",
+          "verify": "pending"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "listing",
+        "time": "1 min",
+        "claim": {
+          "text": "Connect a test account and approve the consent screen yourself.",
+          "level": "unverified",
+          "sources": [],
+          "checked_on": "2026-12-06",
+          "verify": "no_source"
+        }
+      },
+      {
+        "actor": "wait",
+        "stage": "listing",
+        "time": "minutes to never",
+        "claim": {
+          "text": "For each customer organization, a member requests access and an owner approves it.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://docs.github.com/en/organizations/managing-oauth-access-to-your-organizations-data/about-oauth-app-access-restrictions",
+              "quote": "Users can request owner approval for OAuth apps they'd like to use, and organization owners receive a notification of pending requests."
+            }
+          ],
+          "checked_on": "2026-12-06",
+          "verify": "pending"
+        }
+      }
+    ],
+    "requirements": [
+      {
+        "item": "Business verification",
+        "need": "not_required",
+        "claim": {
+          "text": "No business verification is needed to create either app type or to connect users. Paid Marketplace plans need publisher verification.",
+          "level": "unverified",
+          "sources": [],
+          "checked_on": "2026-12-06",
+          "verify": "no_source"
+        }
+      },
+      {
+        "item": "Privacy policy",
+        "need": "depends",
+        "claim": {
+          "text": "Needed only for a Marketplace listing.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://docs.github.com/en/apps/github-marketplace/creating-apps-for-github-marketplace/requirements-for-listing-an-app",
+              "quote": "Listings must have a valid link to a privacy policy"
+            }
+          ],
+          "checked_on": "2026-12-06",
+          "verify": "pending"
+        }
+      },
+      {
+        "item": "Homepage URL",
+        "need": "required",
+        "claim": {
+          "text": "The OAuth App and GitHub App forms both ask for a homepage URL.",
+          "level": "unverified",
+          "sources": [],
+          "checked_on": "2026-12-06",
+          "verify": "no_source"
+        }
+      }
+    ],
+    "gotchas": [
+      {
+        "text": "1. Refresh tokens are single-use: once used, the old refresh token and access token stop working, so two workers refreshing at once can log a user out.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.github.com/en/apps/creating-github-apps/authenticating-with-a-github-app/refreshing-user-access-tokens",
+            "quote": "Once you use a refresh token, that refresh token and the old user access token will no longer work."
+          }
+        ],
+        "checked_on": "2026-12-06",
+        "verify": "pending"
+      },
+      {
+        "text": "2. GitHub App user tokens expire after 8 hours and the refresh token after 6 months.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.github.com/en/apps/creating-github-apps/authenticating-with-a-github-app/refreshing-user-access-tokens",
+            "quote": "The user access token expires after eight hours, and the refresh token expires after six months."
+          }
+        ],
+        "checked_on": "2026-12-06",
+        "verify": "pending"
+      },
+      {
+        "text": "3. GitHub issues at most ten tokens per user, app and scope, and creates at most ten per hour. Agents that reconnect in a loop hit this.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/token-expiration-and-revocation",
+            "quote": "There is a limit of ten tokens that are issued per user/application/scope combination, and a rate limit of ten tokens created per hour."
+          }
+        ],
+        "checked_on": "2026-12-06",
+        "verify": "pending"
+      },
+      {
+        "text": "4. An OAuth token that is not used for a year is revoked.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/token-expiration-and-revocation",
+            "quote": "GitHub will automatically revoke an OAuth token or personal access token when the token hasn't been used in one year."
+          }
+        ],
+        "checked_on": "2026-12-06",
+        "verify": "pending"
+      },
+      {
+        "text": "5. A user or organization can own up to 100 OAuth Apps.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/creating-an-oauth-app",
+            "quote": "A user or organization can own up to 100 OAuth apps."
+          }
+        ],
+        "checked_on": "2026-12-06",
+        "verify": "pending"
+      },
+      {
+        "text": "6. Composio pages show two callback URLs (v1 and v3). Copy the one your auth config shows.",
+        "level": "unverified",
+        "sources": [],
+        "checked_on": "2026-12-06",
+        "verify": "no_source"
+      },
+      {
+        "text": "7. Refresh tokens are single-use: once used, the old refresh token and access token stop working, so two workers refreshing at once can log a user out.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.github.com/en/apps/creating-github-apps/authenticating-with-a-github-app/refreshing-user-access-tokens",
+            "quote": "Once you use a refresh token, that refresh token and the old user access token will no longer work."
+          }
+        ],
+        "checked_on": "2026-12-06",
+        "verify": "pending"
+      },
+      {
+        "text": "8. GitHub App user tokens expire after 8 hours and the refresh token after 6 months.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.github.com/en/apps/creating-github-apps/authenticating-with-a-github-app/refreshing-user-access-tokens",
+            "quote": "The user access token expires after eight hours, and the refresh token expires after six months."
+          }
+        ],
+        "checked_on": "2026-12-06",
+        "verify": "pending"
+      },
+      {
+        "text": "9. GitHub issues at most ten tokens per user, app and scope, and creates at most ten per hour. Agents that reconnect in a loop hit this.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/token-expiration-and-revocation",
+            "quote": "There is a limit of ten tokens that are issued per user/application/scope combination, and a rate limit of ten tokens created per hour."
+          }
+        ],
+        "checked_on": "2026-12-06",
+        "verify": "pending"
+      },
+      {
+        "text": "10. An OAuth token that is not used for a year is revoked.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/token-expiration-and-revocation",
+            "quote": "GitHub will automatically revoke an OAuth token or personal access token when the token hasn't been used in one year."
+          }
+        ],
+        "checked_on": "2026-12-06",
+        "verify": "pending"
+      },
+      {
+        "text": "11. A user or organization can own up to 100 OAuth Apps.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/creating-an-oauth-app",
+            "quote": "A user or organization can own up to 100 OAuth apps."
+          }
+        ],
+        "checked_on": "2026-12-06",
+        "verify": "pending"
+      },
+      {
+        "text": "12. Composio pages show two callback URLs (v1 and v3). Copy the one your auth config shows.",
+        "level": "unverified",
+        "sources": [],
+        "checked_on": "2026-12-06",
+        "verify": "no_source"
+      },
+      {
+        "text": "13. Refresh tokens are single-use: once used, the old refresh token and access token stop working, so two workers refreshing at once can log a user out.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.github.com/en/apps/creating-github-apps/authenticating-with-a-github-app/refreshing-user-access-tokens",
+            "quote": "Once you use a refresh token, that refresh token and the old user access token will no longer work."
+          }
+        ],
+        "checked_on": "2026-12-06",
+        "verify": "pending"
+      },
+      {
+        "text": "14. GitHub App user tokens expire after 8 hours and the refresh token after 6 months.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.github.com/en/apps/creating-github-apps/authenticating-with-a-github-app/refreshing-user-access-tokens",
+            "quote": "The user access token expires after eight hours, and the refresh token expires after six months."
+          }
+        ],
+        "checked_on": "2026-12-06",
+        "verify": "pending"
+      },
+      {
+        "text": "15. GitHub issues at most ten tokens per user, app and scope, and creates at most ten per hour. Agents that reconnect in a loop hit this.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/token-expiration-and-revocation",
+            "quote": "There is a limit of ten tokens that are issued per user/application/scope combination, and a rate limit of ten tokens created per hour."
+          }
+        ],
+        "checked_on": "2026-12-06",
+        "verify": "pending"
+      },
+      {
+        "text": "16. An OAuth token that is not used for a year is revoked.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/token-expiration-and-revocation",
+            "quote": "GitHub will automatically revoke an OAuth token or personal access token when the token hasn't been used in one year."
+          }
+        ],
+        "checked_on": "2026-12-06",
+        "verify": "pending"
+      },
+      {
+        "text": "17. A user or organization can own up to 100 OAuth Apps.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/creating-an-oauth-app",
+            "quote": "A user or organization can own up to 100 OAuth apps."
+          }
+        ],
+        "checked_on": "2026-12-06",
+        "verify": "pending"
+      },
+      {
+        "text": "18. Composio pages show two callback URLs (v1 and v3). Copy the one your auth config shows.",
+        "level": "unverified",
+        "sources": [],
+        "checked_on": "2026-12-06",
+        "verify": "no_source"
+      },
+      {
+        "text": "19. Refresh tokens are single-use: once used, the old refresh token and access token stop working, so two workers refreshing at once can log a user out.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.github.com/en/apps/creating-github-apps/authenticating-with-a-github-app/refreshing-user-access-tokens",
+            "quote": "Once you use a refresh token, that refresh token and the old user access token will no longer work."
+          }
+        ],
+        "checked_on": "2026-12-06",
+        "verify": "pending"
+      },
+      {
+        "text": "20. GitHub App user tokens expire after 8 hours and the refresh token after 6 months.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.github.com/en/apps/creating-github-apps/authenticating-with-a-github-app/refreshing-user-access-tokens",
+            "quote": "The user access token expires after eight hours, and the refresh token expires after six months."
+          }
+        ],
+        "checked_on": "2026-12-06",
+        "verify": "pending"
+      },
+      {
+        "text": "21. GitHub issues at most ten tokens per user, app and scope, and creates at most ten per hour. Agents that reconnect in a loop hit this.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/token-expiration-and-revocation",
+            "quote": "There is a limit of ten tokens that are issued per user/application/scope combination, and a rate limit of ten tokens created per hour."
+          }
+        ],
+        "checked_on": "2026-12-06",
+        "verify": "pending"
+      },
+      {
+        "text": "22. An OAuth token that is not used for a year is revoked.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/token-expiration-and-revocation",
+            "quote": "GitHub will automatically revoke an OAuth token or personal access token when the token hasn't been used in one year."
+          }
+        ],
+        "checked_on": "2026-12-06",
+        "verify": "pending"
+      },
+      {
+        "text": "23. A user or organization can own up to 100 OAuth Apps.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/creating-an-oauth-app",
+            "quote": "A user or organization can own up to 100 OAuth apps."
+          }
+        ],
+        "checked_on": "2026-12-06",
+        "verify": "pending"
+      },
+      {
+        "text": "24. Composio pages show two callback URLs (v1 and v3). Copy the one your auth config shows.",
+        "level": "unverified",
+        "sources": [],
+        "checked_on": "2026-12-06",
+        "verify": "no_source"
+      },
+      {
+        "text": "25. Refresh tokens are single-use: once used, the old refresh token and access token stop working, so two workers refreshing at once can log a user out.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.github.com/en/apps/creating-github-apps/authenticating-with-a-github-app/refreshing-user-access-tokens",
+            "quote": "Once you use a refresh token, that refresh token and the old user access token will no longer work."
+          }
+        ],
+        "checked_on": "2026-12-06",
+        "verify": "pending"
+      },
+      {
+        "text": "26. GitHub App user tokens expire after 8 hours and the refresh token after 6 months.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.github.com/en/apps/creating-github-apps/authenticating-with-a-github-app/refreshing-user-access-tokens",
+            "quote": "The user access token expires after eight hours, and the refresh token expires after six months."
+          }
+        ],
+        "checked_on": "2026-12-06",
+        "verify": "pending"
+      },
+      {
+        "text": "27. GitHub issues at most ten tokens per user, app and scope, and creates at most ten per hour. Agents that reconnect in a loop hit this.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/token-expiration-and-revocation",
+            "quote": "There is a limit of ten tokens that are issued per user/application/scope combination, and a rate limit of ten tokens created per hour."
+          }
+        ],
+        "checked_on": "2026-12-06",
+        "verify": "pending"
+      },
+      {
+        "text": "28. An OAuth token that is not used for a year is revoked.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/token-expiration-and-revocation",
+            "quote": "GitHub will automatically revoke an OAuth token or personal access token when the token hasn't been used in one year."
+          }
+        ],
+        "checked_on": "2026-12-06",
+        "verify": "pending"
+      },
+      {
+        "text": "29. A user or organization can own up to 100 OAuth Apps.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/creating-an-oauth-app",
+            "quote": "A user or organization can own up to 100 OAuth apps."
+          }
+        ],
+        "checked_on": "2026-12-06",
+        "verify": "pending"
+      },
+      {
+        "text": "30. Composio pages show two callback URLs (v1 and v3). Copy the one your auth config shows.",
+        "level": "unverified",
+        "sources": [],
+        "checked_on": "2026-12-06",
+        "verify": "no_source"
+      },
+      {
+        "text": "31. Refresh tokens are single-use: once used, the old refresh token and access token stop working, so two workers refreshing at once can log a user out.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.github.com/en/apps/creating-github-apps/authenticating-with-a-github-app/refreshing-user-access-tokens",
+            "quote": "Once you use a refresh token, that refresh token and the old user access token will no longer work."
+          }
+        ],
+        "checked_on": "2026-12-06",
+        "verify": "pending"
+      },
+      {
+        "text": "32. GitHub App user tokens expire after 8 hours and the refresh token after 6 months.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.github.com/en/apps/creating-github-apps/authenticating-with-a-github-app/refreshing-user-access-tokens",
+            "quote": "The user access token expires after eight hours, and the refresh token expires after six months."
+          }
+        ],
+        "checked_on": "2026-12-06",
+        "verify": "pending"
+      },
+      {
+        "text": "33. GitHub issues at most ten tokens per user, app and scope, and creates at most ten per hour. Agents that reconnect in a loop hit this.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/token-expiration-and-revocation",
+            "quote": "There is a limit of ten tokens that are issued per user/application/scope combination, and a rate limit of ten tokens created per hour."
+          }
+        ],
+        "checked_on": "2026-12-06",
+        "verify": "pending"
+      },
+      {
+        "text": "34. An OAuth token that is not used for a year is revoked.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/token-expiration-and-revocation",
+            "quote": "GitHub will automatically revoke an OAuth token or personal access token when the token hasn't been used in one year."
+          }
+        ],
+        "checked_on": "2026-12-06",
+        "verify": "pending"
+      },
+      {
+        "text": "35. A user or organization can own up to 100 OAuth Apps.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/creating-an-oauth-app",
+            "quote": "A user or organization can own up to 100 OAuth apps."
+          }
+        ],
+        "checked_on": "2026-12-06",
+        "verify": "pending"
+      },
+      {
+        "text": "36. Composio pages show two callback URLs (v1 and v3). Copy the one your auth config shows.",
+        "level": "unverified",
+        "sources": [],
+        "checked_on": "2026-12-06",
+        "verify": "no_source"
+      }
+    ],
+    "upcoming": [
+      {
+        "date": "2027-01-05",
+        "claim": {
+          "text": "New OAuth Apps and GitHub Apps can no longer opt out of expiring user tokens.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://github.blog/changelog/2026-12-04-require-expiring-user-tokens-for-new-github-apps-and-oauth-apps-ga-ga/",
+              "quote": "Starting January 5, 2027, newly registered GitHub Apps and OAuth apps support only expiring user access tokens"
+            }
+          ],
+          "checked_on": "2026-12-06",
+          "verify": "pending"
+        }
+      },
+      {
+        "date": "2027-02-01",
+        "claim": {
+          "text": "Callback URLs with a fragment (#) will be rejected and cannot be registered.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://docs.github.com/en/apps/creating-github-apps/registering-a-github-app/about-the-user-authorization-callback-url",
+              "quote": "You also won't be able to register callback URLs that contain fragments."
+            }
+          ],
+          "checked_on": "2026-12-06",
+          "verify": "pending"
+        }
+      }
+    ],
+    "blockers": [
+      {
+        "text": "An organization owner who never approves your OAuth App blocks access to that organization. Ask the member to request access so the owner is notified.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.github.com/en/organizations/managing-oauth-access-to-your-organizations-data/about-oauth-app-access-restrictions",
+            "quote": "When OAuth app access restrictions are enabled, organization members and outside collaborators cannot authorize OAuth app access to organization resources."
+          }
+        ],
+        "checked_on": "2026-12-06",
+        "verify": "pending"
+      }
+    ],
+    "agent_can": [
+      {
+        "text": "No API creates an OAuth App, so an agent needs a logged-in browser for the form.",
+        "level": "community",
+        "sources": [
+          {
+            "url": "https://github.com/orgs/community/discussions/24813",
+            "quote": "It's currently not possible to automate the creation of an OAuth app."
+          }
+        ],
+        "checked_on": "2026-12-06",
+        "verify": "pending"
+      },
+      {
+        "text": "A GitHub App can be created from a manifest: a human confirms one page, then code exchanges the code for credentials. All steps must finish within one hour.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.github.com/en/apps/sharing-github-apps/registering-a-github-app-from-a-manifest",
+            "quote": "You must complete all three steps in the GitHub App Manifest flow within one hour."
+          }
+        ],
+        "checked_on": "2026-12-06",
+        "verify": "pending"
+      },
+      {
+        "text": "Generating a client secret needs sudo mode, so a human may have to confirm a password, passkey or 2FA prompt.",
+        "level": "unverified",
+        "sources": [],
+        "checked_on": "2026-12-06",
+        "verify": "no_source"
+      }
+    ]
+  }
+}

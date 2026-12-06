@@ -1,0 +1,60 @@
+// Copy as Markdown: the whole guide as plain Markdown, every claim with its evidence level and source URLs.
+import { verifiedShare, type Claim, type Guide } from '../../shared/guide';
+import { ACTOR_LABEL, BADGE_LABEL, BAND_LABEL, COST_LABEL, DIFFICULTY_LABEL, LEVEL_LABEL, RECONNECT, STAGE_LABEL, STAGES, STATUS_LABEL, VERIFY_LABEL } from './labels';
+
+const claim = (c: Claim) => {
+  const verify = VERIFY_LABEL[c.verify];
+  const sources = c.sources.length ? ` Sources: ${c.sources.map((s) => s.url).join(', ')}` : '';
+  return `${c.text} (${LEVEL_LABEL[c.level]}${verify ? `, ${verify}` : ''})${sources}`;
+};
+const list = (title: string, items: string[]) => (items.length ? [`## ${title}`, '', ...items.map((i) => `- ${i}`), ''] : []);
+
+export function toMarkdown(guide: Guide): string {
+  const { meta, body } = guide;
+  const share = verifiedShare(guide);
+  const stageOrder = ['own_account', 'limited', 'unlimited', 'listing'] as const;
+  return [
+    `# ${meta.app}`,
+    '',
+    `${BADGE_LABEL[meta.badge]} guide · ${share.n} of ${share.m} claims confirmed · checked ${meta.checked_on}`,
+    '',
+    claim(body.summary),
+    '',
+    ...body.tracks.flatMap((t) => [
+      `## ${t.name}`,
+      '',
+      `Difficulty: ${DIFFICULTY_LABEL[t.difficulty]}. ${COST_LABEL[t.cost_to_unlimited]}.`,
+      t.scopes.length ? `Scopes: ${t.scopes.join(', ')}` : '',
+      '',
+      ...STAGES.flatMap((k) => [
+        `- ${STAGE_LABEL[k]} (${BAND_LABEL[t.stages[k].band]}): ${claim(t.stages[k].time)}`,
+        ...t.stages[k].conditions.map((c) => `  - ${claim(c)}`),
+      ]),
+      ...t.traction_gate.map((c) => `- Traction gate: ${claim(c)}`),
+      '',
+    ]),
+    '## Composio',
+    '',
+    `Status: ${STATUS_LABEL[meta.composio_status]}`,
+    '',
+    `- Today: ${claim(body.composio.today)}`,
+    `- Move when: ${claim(body.composio.move_when)}`,
+    `- Own app or managed app: ${claim(body.composio.own_vs_managed)}`,
+    '',
+    RECONNECT,
+    '',
+    ...list('Cost', body.cost.map(claim)),
+    ...stageOrder.flatMap((k) =>
+      list(`Steps: ${STAGE_LABEL[k]}`, body.steps.filter((s) => s.stage === k).map((s) => `${ACTOR_LABEL[s.actor]}, ${s.time}: ${claim(s.claim)}`)),
+    ),
+    ...list('Requirements', body.requirements.map((r) => `${r.item} (${r.need.replace('_', ' ')}): ${claim(r.claim)}`)),
+    ...list('Customer-side approval', body.customer_approval.map(claim)),
+    ...list('Gotchas', body.gotchas.map(claim)),
+    ...list('Upcoming changes', body.upcoming.map((u) => `${u.date}: ${claim(u.claim)}`)),
+    ...list('Blockers', body.blockers.map(claim)),
+    ...list('What an agent can do', body.agent_can.map(claim)),
+    ...list('Listing', body.listing.map(claim)),
+    ...list('Not found', meta.not_found.map((n) => `${n.what} Checked: ${n.checked.join(', ')}`)),
+    ...list('Field notes', meta.field_notes.map((n) => `${n.date}, ${n.minutes} min: ${n.did} Saw: ${n.saw}`)),
+  ].join('\n');
+}
