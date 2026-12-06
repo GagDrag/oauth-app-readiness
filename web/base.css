@@ -15,7 +15,10 @@
   color: var(--ink);
   background: var(--bg);
 }
-body { margin: 0; }
+/* Guide data (URLs, scopes, long words) must never widen a page: any text may break where it has to.
+   Tables keep normal wrapping and scroll inside their own .table-wrap instead. */
+body { margin: 0; overflow-wrap: anywhere; }
+table { overflow-wrap: normal; }
 main, .site-nav { max-width: 60rem; margin: 0 auto; padding: 0 1rem; }
 .site-nav { padding-top: 1rem; }
 .site-nav a { margin-right: 1rem; }
