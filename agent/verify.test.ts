@@ -182,6 +182,22 @@ describe('verifyGuide', () => {
     expect(events.filter((e) => e.type === 'verify')).toHaveLength(claimsOf(out).length);
   });
 
+  it('checks an 11th URL when the limits are lifted (offline runs), still at most 5 at a time', async () => {
+    const urls = Array.from({ length: 11 }, (_, i) => `https://a.example/${i}`);
+    let inFlight = 0;
+    let most = 0;
+    const fetch = (async () => {
+      most = Math.max(most, ++inFlight);
+      await new Promise((r) => setTimeout(r, 5));
+      inFlight--;
+      return html(PAGE);
+    }) as typeof globalThis.fetch;
+    const { anthropic } = fakeAnthropic(judge('supports'));
+    const { guide: out } = await verifyGuide(guideWith(urls), {}, () => {}, deps(anthropic, fetch), { fetches: Infinity, requests: Infinity });
+    expect(gotchas(out).filter((v) => v === 'confirmed')).toHaveLength(11);
+    expect(most).toBe(5);
+  });
+
   it('leaves a claim the model left out pending', async () => {
     const g = guideWith(['https://a.example/1', 'https://a.example/2']);
     const pages = { 'https://a.example/1': PAGE, 'https://a.example/2': PAGE };

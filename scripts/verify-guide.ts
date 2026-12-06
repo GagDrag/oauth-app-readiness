@@ -1,14 +1,14 @@
 // Runs the verifier over one guide file and prints the outcome counts, cost and time.
-// Usage: npx tsx --env-file=.dev.vars scripts/verify-guide.ts <file> [--write]
-// --write saves the checked guide back to the file.
+// Usage: npx tsx --env-file=.dev.vars scripts/verify-guide.ts <file> [--write] [--all]
+// --write saves the checked guide back to the file. --all lifts the Worker's fetch caps, so every cited page is checked.
 import Anthropic from '@anthropic-ai/sdk';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { verifyGuide } from '../agent/verify';
 import { Guide, claimsOf } from '../shared/guide';
 
-const [file, flag] = process.argv.slice(2);
-if (!file || (flag !== undefined && flag !== '--write')) {
-  console.error('Usage: npx tsx --env-file=.dev.vars scripts/verify-guide.ts <file> [--write]');
+const [file, ...flags] = process.argv.slice(2);
+if (!file || flags.some((f) => f !== '--write' && f !== '--all')) {
+  console.error('Usage: npx tsx --env-file=.dev.vars scripts/verify-guide.ts <file> [--write] [--all]');
   process.exit(1);
 }
 
@@ -26,9 +26,10 @@ const { guide: checked, cost_usd } = await verifyGuide(
     if (e.verify !== 'confirmed') changes.push(`${e.path}: ${before.get(e.path)} -> ${e.level} (${e.verify})`);
   },
   { anthropic: new Anthropic(), fetch, now: Date.now, log: (message, data) => console.log(message, JSON.stringify(data)) },
+  flags.includes('--all') ? { fetches: Infinity, requests: Infinity } : undefined,
 );
 Guide.parse(checked);
 
 console.log(JSON.stringify({ file, outcomes, cost_usd: Number(cost_usd.toFixed(4)), seconds: (Date.now() - t0) / 1000 }, null, 2));
 console.log(changes.join('\n'));
-if (flag) writeFileSync(file, JSON.stringify(checked, null, 2) + '\n');
+if (flags.includes('--write')) writeFileSync(file, JSON.stringify(checked, null, 2) + '\n');
