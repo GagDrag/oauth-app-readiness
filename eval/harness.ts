@@ -55,7 +55,7 @@ const judgeRow = (slug: string, error: string): EvalRow[] =>
   error ? [{ slug, field: 'judge', expected: 'judge verdicts', got: error, agree: false, scored: false }] : [];
 
 /** The guide as the agent's own work for this app, or an error. */
-function checked(guide: Guide, slug: string): Guide {
+export function checked(guide: Guide, slug: string): Guide {
   const parsed = Guide.safeParse(guide);
   if (!parsed.success) throw new Error(`invalid guide: ${parsed.error.issues.map((i) => i.message).join('; ')}`);
   const g = parsed.data;

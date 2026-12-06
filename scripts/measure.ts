@@ -1,56 +1,37 @@
-// TEMPORARY (CPU measurement) client for POST /api/_measure on a deployed Worker.
-// Runs research, write, verify and full, each as its own request, so wrangler tail shows each step's CPU time.
-// Usage: MEASURE_TOKEN=... npx tsx scripts/measure.ts <worker-url> <app> <out-dir>
-import { mkdirSync, writeFileSync } from 'node:fs';
-import { join } from 'node:path';
+// TEMPORARY (CPU measurement after ADR 0011) client for POST /api/_measure on a deployed Worker.
+// Starts one real run through the proxy path (costs one run, about 0.20 to 0.40 USD), so wrangler tail shows the Worker's CPU time
+// for the proxy request and for the settle request the agent function sends back.
+// Usage: MEASURE_TOKEN=... npx tsx scripts/measure.ts <worker-url> <app> <out-file>
+import { writeFileSync } from 'node:fs';
+import { parseSse } from '../shared/events';
 
-const [base, app, outDir] = process.argv.slice(2);
+const [base, app, out] = process.argv.slice(2);
 const token = process.env.MEASURE_TOKEN;
-if (!base || !app || !outDir || !token) {
-  console.error('Usage: MEASURE_TOKEN=... npx tsx scripts/measure.ts <worker-url> <app> <out-dir>');
+if (!base || !app || !out || !token) {
+  console.error('Usage: MEASURE_TOKEN=... npx tsx scripts/measure.ts <worker-url> <app> <out-file>');
   process.exit(1);
 }
-mkdirSync(outDir, { recursive: true });
 
-type Last = { error?: string; cost_usd?: number; research?: { pages: Record<string, string> }; guide?: unknown };
-
-/** One request: saves the raw NDJSON, prints status, time to first byte, total time, bytes and cost, returns the last line. */
-async function step(name: string, body: unknown): Promise<Last | undefined> {
-  const start = performance.now();
-  const res = await fetch(new URL('/api/_measure', base), {
-    method: 'POST',
-    headers: { authorization: `Bearer ${token}`, 'content-type': 'application/json' },
-    body: JSON.stringify(body),
-  });
-  let firstByte: number | undefined;
-  const chunks: Uint8Array[] = [];
-  for await (const chunk of res.body ?? []) {
-    firstByte ??= (performance.now() - start) / 1000;
-    chunks.push(chunk);
-  }
-  const text = Buffer.concat(chunks).toString('utf8');
-  writeFileSync(join(outDir, `${name}.ndjson`), text);
-  let last: Last | undefined;
-  try {
-    last = JSON.parse(text.trim().split('\n').at(-1) ?? '');
-  } catch {
-    last = undefined;
-  }
-  console.log(
-    JSON.stringify({
-      step: name,
-      status: res.status,
-      first_byte_s: firstByte === undefined ? null : Number(firstByte.toFixed(2)),
-      total_s: Number(((performance.now() - start) / 1000).toFixed(2)),
-      bytes: Buffer.byteLength(text),
-      cost_usd: last?.cost_usd ?? null,
-      error: res.ok ? (last?.error ?? null) : text.slice(0, 200),
-    }),
-  );
-  return res.ok && last && !last.error ? last : undefined;
+const start = performance.now();
+const res = await fetch(new URL('/api/_measure', base), {
+  method: 'POST',
+  headers: { authorization: `Bearer ${token}`, 'content-type': 'application/json' },
+  body: JSON.stringify({ app }),
+});
+let firstByte: number | undefined;
+let text = '';
+for await (const chunk of res.body?.pipeThrough(new TextDecoderStream()) ?? []) {
+  firstByte ??= (performance.now() - start) / 1000;
+  text += chunk;
 }
-
-const r = await step('research', { mode: 'research', app });
-const w = r && (await step('write', { mode: 'write', app, research: r.research }));
-if (w) await step('verify', { mode: 'verify', guide: w.guide, pages: r.research?.pages ?? {} });
-await step('full', { mode: 'full', app });
+writeFileSync(out, text);
+const last = res.ok ? parseSse(text).at(-1) : undefined;
+console.log(
+  JSON.stringify({
+    status: res.status,
+    first_byte_s: firstByte === undefined ? null : Number(firstByte.toFixed(2)),
+    total_s: Number(((performance.now() - start) / 1000).toFixed(2)),
+    bytes: Buffer.byteLength(text),
+    last: last?.type === 'done' ? last : (last ?? text.slice(0, 200)),
+  }),
+);

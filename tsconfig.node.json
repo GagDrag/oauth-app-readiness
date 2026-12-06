@@ -8,8 +8,10 @@
     "scripts",
     "data",
     "eval",
+    "fn",
     "**/*.test.ts",
     "vite.config.ts",
     "vitest.config.ts"
-  ]
+  ],
+  "exclude": ["worker/routes.test.ts"]
 }

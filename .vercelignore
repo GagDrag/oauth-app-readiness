@@ -1,0 +1,5 @@
+# Never upload local secrets or state, even with a plain "vercel deploy" (the deploy is --prebuilt; this is the backstop).
+.dev.vars*
+.env*
+memory.md
+.wrangler/
