@@ -385,5 +385,68 @@
     "after": "[agent] Read the default redirect URI and default scopes from the auth fields on Composio's GitHub toolkit page, and list the scopes your tools need. No login or secret is needed. / [you] In Composio, create a GitHub auth config with your own client ID and secret. Check that the redirect URI the form shows is the callback URL in the GitHub app, and remove the default scopes your tools do not need. Corrects a master ruling: the auth config needs client_id and client_secret at creation (auth_config_creation.required), so no agent step can create it.",
     "source": "https://docs.composio.dev/toolkits/github",
     "checked_on": "2026-12-07"
+  },
+  {
+    "slug": "github",
+    "claim": "/body/composio/own_vs_managed: No cited quote says an OAuth App is easy to set up, so that word is dropped and a quote for GitHub App support is added.",
+    "outcome": "corrected",
+    "before": "Your own OAuth App is easy to set up; a GitHub App also works, but you must send users its install link yourself.",
+    "after": "Your own OAuth App works with Composio; a GitHub App also works, but you must send users its install link yourself. [added quote \"Yes. You can bring your own GitHub App by configuring its client ID and client secret in the GitHub auth config.\" (https://docs.composio.dev/toolkits/github.md)]",
+    "source": "https://docs.composio.dev/toolkits/github.md",
+    "checked_on": "2026-12-07"
+  },
+  {
+    "slug": "github",
+    "claim": "/body/listing/0: The cited quote covers only the onboarding expert; the added quote states that a Marketplace listing is a choice.",
+    "outcome": "corrected",
+    "before": "Marketplace listing is optional and separate from connecting users. After you request publication, a GitHub onboarding expert contacts you.",
+    "after": "Marketplace listing is optional and separate from connecting users. After you request publication, a GitHub onboarding expert contacts you. [added quote \"If your GitHub App is public, you can choose to publish it to GitHub Marketplace.\" (https://docs.github.com/en/apps/sharing-github-apps/sharing-your-github-app)]",
+    "source": "https://docs.github.com/en/apps/sharing-github-apps/sharing-your-github-app",
+    "checked_on": "2026-12-07"
+  },
+  {
+    "slug": "github",
+    "claim": "/body/customer_approval/2: The cited quote covers only owners; the repository-admin case is in the next sentence, which no quote states.",
+    "outcome": "corrected",
+    "before": "A GitHub App must be installed on an organization by an owner, or by a repository admin when it asks for no organization permissions.",
+    "after": "A GitHub App must be installed on an organization by an owner, or by a repository admin when it asks for no organization permissions. [added quote \"Repository admins can install GitHub Apps in the organization that owns the repository if the app does not request any organization permissions or the \"Repository administration\" permission.\" (https://docs.github.com/en/apps/using-github-apps/installing-a-github-app-from-a-third-party)]",
+    "source": "https://docs.github.com/en/apps/using-github-apps/installing-a-github-app-from-a-third-party",
+    "checked_on": "2026-12-07"
+  },
+  {
+    "slug": "github",
+    "claim": "/body/steps/1/claim: The auth-field text exists only in the browser HTML's embedded JSON; docs.composio.dev serves Markdown to the verifier, which gives the same redirect URI and default scopes in other words.",
+    "outcome": "corrected",
+    "before": "Read the default redirect URI and default scopes from the auth fields on Composio's GitHub toolkit page, and list the scopes your tools need. No login or secret is needed.",
+    "after": "Read the default redirect URI and default scopes on Composio's GitHub toolkit page, and list the scopes your tools need. No login or secret is needed. [replaced quote \"Add this Redirect URL to your app's OAuth allow list.\" with \"Authorization callback URL: https://backend.composio.dev/api/v1/auth-apps/add. It must exactly match the oauth_redirect_uri field in your Composio auth config.\"; added quote \"The default auth config requests repo, user, gist, notifications, project, workflow, and codespace.\" (https://docs.composio.dev/toolkits/github)]",
+    "source": "https://docs.composio.dev/toolkits/github",
+    "checked_on": "2026-12-07"
+  },
+  {
+    "slug": "github",
+    "claim": "/body/requirements/1/claim: The quote says listings need a privacy policy link but nothing says it is needed only there.",
+    "outcome": "corrected",
+    "before": "Needed only for a Marketplace listing.",
+    "after": "Needed for a Marketplace listing.",
+    "source": "https://docs.github.com/en/apps/github-marketplace/creating-apps-for-github-marketplace/requirements-for-listing-an-app",
+    "checked_on": "2026-12-07"
+  },
+  {
+    "slug": "github",
+    "claim": "/body/blockers/0: The cited quote says members cannot authorize, but the advice to request access so the owner is notified needs this quote from the same page.",
+    "outcome": "corrected",
+    "before": "An organization owner who never approves your OAuth App blocks access to that organization. Ask the member to request access so the owner is notified.",
+    "after": "An organization owner who never approves your OAuth App blocks access to that organization. Ask the member to request access so the owner is notified. [added quote \"Users can request owner approval for OAuth apps they'd like to use, and organization owners receive a notification of pending requests.\" (https://docs.github.com/en/organizations/managing-oauth-access-to-your-organizations-data/about-oauth-app-access-restrictions)]",
+    "source": "https://docs.github.com/en/organizations/managing-oauth-access-to-your-organizations-data/about-oauth-app-access-restrictions",
+    "checked_on": "2026-12-07"
+  },
+  {
+    "slug": "github",
+    "claim": "/body/requirements/1/claim: earlier correction reverted because the original wording was right (a privacy policy is needed only for a Marketplace listing); the diagnostic run on the original guide confirmed it, but the final run downgraded it (log corrected after the independent check)",
+    "outcome": "corrected",
+    "before": "Needed for a Marketplace listing.",
+    "after": "Needed only for a Marketplace listing.",
+    "source": "https://docs.github.com/en/apps/github-marketplace/creating-apps-for-github-marketplace/requirements-for-listing-an-app",
+    "checked_on": "2026-12-07"
   }
 ]

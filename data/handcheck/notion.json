@@ -286,5 +286,113 @@
     "after": "[agent] Read the default redirect URI from the auth fields on Composio's Notion toolkit page, and list the capabilities your tools need. No login or secret is needed. / [you] In Composio, create a Notion auth config with your own client ID and secret, and leave scopes empty. Check that the redirect URI the form shows is the one in the connection. Corrects a master ruling: the auth config needs client_id and client_secret at creation (auth_config_creation.required), so no agent step can create it.",
     "source": "https://docs.composio.dev/toolkits/notion",
     "checked_on": "2026-12-07"
+  },
+  {
+    "slug": "notion",
+    "claim": "/body/tracks/0/stages/unlimited/time: The quotes say no review is needed but not that any workspace can install; the installation-scope sentence does.",
+    "outcome": "corrected",
+    "before": "Any workspace can install the integration through its OAuth link as soon as it exists. No listing or review is needed.",
+    "after": "Any workspace can install the integration through its OAuth link as soon as it exists. No listing or review is needed. [added quote \"For a public integration, choose Any workspace when you create it.\" (https://developers.notion.com/guides/connections-and-tokens/public-integrations/overview)]",
+    "source": "https://developers.notion.com/guides/connections-and-tokens/public-integrations/overview",
+    "checked_on": "2026-12-07"
+  },
+  {
+    "slug": "notion",
+    "claim": "/body/composio/today: No quote says the managed app shows Composio's name; the page says you need your own integration to get your own name on the consent screen and in activity.",
+    "outcome": "corrected",
+    "before": "Notion has a Composio managed app, so you can connect users today without your own integration. Notion shows Composio's name on the consent screen and on actions.",
+    "after": "Notion has a Composio managed app, so you can connect users today without your own integration. Notion shows Composio's name on the consent screen and on actions. [added quote \"Use your own Notion integration when you want your own name and logo on the consent screen and in Notion's activity\" (https://docs.composio.dev/toolkits/notion.md)]",
+    "source": "https://docs.composio.dev/toolkits/notion.md",
+    "checked_on": "2026-12-07"
+  },
+  {
+    "slug": "notion",
+    "claim": "/body/listing/1: The second quote only says scope is fixed, not that Any workspace is required for listing; the listing page says so.",
+    "outcome": "corrected",
+    "before": "A listing needs a Notion security review, and only integrations installable in Any workspace can be listed.",
+    "after": "A listing needs a Notion security review, and only integrations installable in Any workspace can be listed. [added quote \"Only public connections with an installation scope of Any workspace can be listed on the Marketplace.\" (https://developers.notion.com/guides/connections-and-tokens/public-integrations/marketplace-listing)]",
+    "source": "https://developers.notion.com/guides/connections-and-tokens/public-integrations/marketplace-listing",
+    "checked_on": "2026-12-07"
+  },
+  {
+    "slug": "notion",
+    "claim": "/body/listing/2: \"Fix and resubmit\" is in no quote; the same page says it.",
+    "outcome": "corrected",
+    "before": "Rejections cite brand or trademark issues, quality, or unmet baseline criteria. Fix and resubmit. You can't edit a listing while it waits for review.",
+    "after": "Rejections cite brand or trademark issues, quality, or unmet baseline criteria. Fix and resubmit. You can't edit a listing while it waits for review. [added quote \"We encourage developers to review our feedback, make necessary changes, and resubmit.\" (https://developers.notion.com/guides/connections-and-tokens/public-integrations/marketplace-listing)]",
+    "source": "https://developers.notion.com/guides/connections-and-tokens/public-integrations/marketplace-listing",
+    "checked_on": "2026-12-07"
+  },
+  {
+    "slug": "notion",
+    "claim": "/body/customer_approval/2: The only quote is from a 2021 changelog entry; the current docs say each member authorizes for themselves.",
+    "outcome": "corrected",
+    "before": "Outside those restrictions, any admin or member can authorize your integration for themselves.",
+    "after": "Outside those restrictions, any admin or member can authorize your integration for themselves. [added quote \"If multiple members in a workspace want to use the same OAuth integration, each user needs to complete the authorization flow individually.\" (https://developers.notion.com/guides/connections-and-tokens/public-integrations/overview)]",
+    "source": "https://developers.notion.com/guides/connections-and-tokens/public-integrations/overview",
+    "checked_on": "2026-12-07"
+  },
+  {
+    "slug": "notion",
+    "claim": "/body/steps/1/claim: docs.composio.dev serves the verifier markdown (Accept text/plain) without the HTML-only auth field label; the markdown states the redirect URI.",
+    "outcome": "corrected",
+    "before": "Read the default redirect URI from the auth fields on Composio's Notion toolkit page, and list the capabilities your tools need. No login or secret is needed.",
+    "after": "Read the default redirect URI from the auth fields on Composio's Notion toolkit page, and list the capabilities your tools need. No login or secret is needed. [added quote \"add the redirect URI `https://backend.composio.dev/api/v1/auth-apps/add`\" (https://docs.composio.dev/toolkits/notion.md)]",
+    "source": "https://docs.composio.dev/toolkits/notion.md",
+    "checked_on": "2026-12-07"
+  },
+  {
+    "slug": "notion",
+    "claim": "/body/steps/2/claim: The quote only says scope is fixed; the create steps (OAuth, redirect URI, Any workspace) are in the next section of the same page.",
+    "outcome": "corrected",
+    "before": "In the Developer portal, create a connection with OAuth, installable in Any workspace, with the default redirect URI. Install scope is fixed once created.",
+    "after": "In the Developer portal, create a connection with OAuth, installable in Any workspace, with the default redirect URI. Install scope is fixed once created. [added quote \"Under Authentication method , choose OAuth . Add your redirect URIs , set Installable in to Any workspace , and select Create connection .\" (https://developers.notion.com/guides/connections-and-tokens/public-integrations/overview)]",
+    "source": "https://developers.notion.com/guides/connections-and-tokens/public-integrations/overview",
+    "checked_on": "2026-12-07"
+  },
+  {
+    "slug": "notion",
+    "claim": "/body/requirements/3/claim: \"Listing images and logo\" names the fields but not that they are needed only for a listing; this sentence does.",
+    "outcome": "corrected",
+    "before": "Needed only for a Marketplace listing.",
+    "after": "Needed only for a Marketplace listing. [added quote \"Marketplace listing details (such as descriptions, categories, and images) are managed separately through the Listings section.\" (https://developers.notion.com/guides/authorization/overview)]",
+    "source": "https://developers.notion.com/guides/authorization/overview",
+    "checked_on": "2026-12-07"
+  },
+  {
+    "slug": "notion",
+    "claim": "/body/gotchas/1: The changelog quote stops before what is minted and no quote gives the keep-one-connection advice.",
+    "outcome": "corrected",
+    "before": "Each authorization, including a reconnect, returns a new token pair, and a second connection by the same user can invalidate the older refresh token. Keep one connection per user.",
+    "after": "Each authorization, including a reconnect, returns a new token pair, and a second connection by the same user can invalidate the older refresh token. Keep one connection per user. [replaced quote \"New public connections now mint a fresh\" with \"New public connections now mint a fresh access_token and refresh_token for each successful OAuth authorization instead of returning the existing active token.\"; added quote \"To avoid this, keep one active Notion connection per real user for a given Notion app\" (https://docs.composio.dev/toolkits/notion.md)]",
+    "source": "https://developers.notion.com/page/changelog",
+    "checked_on": "2026-12-07"
+  },
+  {
+    "slug": "notion",
+    "claim": "/body/gotchas/5: No quote says the OAuth integration is limited to selected workspaces; the next sentence does.",
+    "outcome": "corrected",
+    "before": "Composio says its OAuth flow needs a public integration. Notion's scoped OAuth integration (selected workspaces only) uses the same flow, but no source shows it working with Composio.",
+    "after": "Composio says its OAuth flow needs a public integration. Notion's scoped OAuth integration (selected workspaces only) uses the same flow, but no source shows it working with Composio. [replaced quote \"OAuth integrations and public integrations use the same OAuth authorization flow.\" with \"OAuth integrations and public integrations use the same OAuth authorization flow. Here, OAuth integrations are limited to selected workspaces, while public integrations are available to any workspace.\"]",
+    "source": "https://developers.notion.com/guides/connections-and-tokens/overview",
+    "checked_on": "2026-12-07"
+  },
+  {
+    "slug": "notion",
+    "claim": "/body/gotchas/7: No quote shows the forwarder is optional or that Notion works with Composio's default redirect URI; the section heading and the Notion setup steps do.",
+    "outcome": "corrected",
+    "before": "Composio documents a callback forwarder on your own domain. Notion does not need it, and it does not hide Composio from the browser.",
+    "after": "Composio documents a callback forwarder on your own domain. Notion does not need it, and it does not hide Composio from the browser. [added quote \"Optional: register your own provider callback endpoint\" (https://docs.composio.dev/docs/authentication/white-labeling-authentication.md); added quote \"add the redirect URI `https://backend.composio.dev/api/v1/auth-apps/add`\" (https://docs.composio.dev/toolkits/notion.md)]",
+    "source": "https://docs.composio.dev/docs/authentication/white-labeling-authentication.md",
+    "checked_on": "2026-12-07"
+  },
+  {
+    "slug": "notion",
+    "claim": "/body/agent_can/0: The quote is cut so it only names API requests; the full sentence names login and Workers too.",
+    "outcome": "corrected",
+    "before": "Notion's CLI covers login, Workers and API calls.",
+    "after": "Notion's CLI covers login, Workers and API calls. [replaced quote \"and make API requests — all from your terminal.\" with \"Use it to authenticate with Notion, deploy and manage Notion Workers , and make API requests — all from your terminal.\"]",
+    "source": "https://developers.notion.com/cli/get-started/overview",
+    "checked_on": "2026-12-07"
   }
 ]

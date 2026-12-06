@@ -35,6 +35,7 @@
       }
     ],
     "field_notes": [],
+    "official_domains": [],
     "run": {
       "model": "",
       "cost_usd": 0,
@@ -79,7 +80,7 @@
                 }
               ],
               "checked_on": "2026-12-06",
-              "verify": "pending"
+              "verify": "confirmed"
             },
             "conditions": [
               {
@@ -88,39 +89,11 @@
                 "sources": [
                   {
                     "url": "https://support.google.com/cloud/answer/15549945",
-                    "quote": "Personal mode is a one-time selection when configuring a new application"
+                    "quote": "Personal mode is a one-time selection when configuring a new application: once a project is configured with a user type of Personal , it cannot be changed to External or Internal"
                   }
                 ],
                 "checked_on": "2026-12-06",
-                "verify": "pending"
-              },
-              {
-                "text": "Testing mode allows up to 100 listed test users, who see a warning screen before consent.",
-                "level": "docs",
-                "sources": [
-                  {
-                    "url": "https://support.google.com/cloud/answer/15549945",
-                    "quote": "Projects configured with a publishing status of Testing are limited to up to 100 test users listed in the OAuth consent screen."
-                  },
-                  {
-                    "url": "https://support.google.com/cloud/answer/15549945",
-                    "quote": "Google will display a warning message before allowing a specified test user to authorize scopes requested by your project's OAuth clients."
-                  }
-                ],
-                "checked_on": "2026-12-06",
-                "verify": "pending"
-              },
-              {
-                "text": "In Testing mode every test user authorization, including the refresh token, expires after 7 days, so test users must reconnect weekly.",
-                "level": "docs",
-                "sources": [
-                  {
-                    "url": "https://support.google.com/cloud/answer/15549945",
-                    "quote": "Authorizations by a test user will expire seven days from the time of consent."
-                  }
-                ],
-                "checked_on": "2026-12-06",
-                "verify": "pending"
+                "verify": "confirmed"
               }
             ]
           },
@@ -136,9 +109,45 @@
                 }
               ],
               "checked_on": "2026-12-06",
-              "verify": "pending"
+              "verify": "confirmed"
             },
             "conditions": [
+              {
+                "text": "Testing mode allows up to 100 listed test users, who see a warning screen before consent.",
+                "level": "docs",
+                "sources": [
+                  {
+                    "url": "https://support.google.com/cloud/answer/15549945",
+                    "quote": "Projects configured with a publishing status of Testing are limited to up to 100 test users listed in the OAuth consent screen."
+                  },
+                  {
+                    "url": "https://support.google.com/cloud/answer/15549945",
+                    "quote": "Google will display a warning message before allowing a specified test user to authorize scopes requested by your project's OAuth clients."
+                  }
+                ],
+                "checked_on": "2026-12-06",
+                "verify": "confirmed"
+              },
+              {
+                "text": "In Testing mode a test user's authorization for Gmail scopes, including the refresh token, expires 7 days after consent, so test users must reconnect weekly. Only apps asking just for name, email and profile are exempt.",
+                "level": "unverified",
+                "sources": [
+                  {
+                    "url": "https://support.google.com/cloud/answer/15549945",
+                    "quote": "Authorizations by a test user will expire seven days from the time of consent."
+                  },
+                  {
+                    "url": "https://support.google.com/cloud/answer/15549945",
+                    "quote": "If your OAuth client requests an offline access type and receives a refresh token, that token will also expire."
+                  },
+                  {
+                    "url": "https://support.google.com/cloud/answer/15549945",
+                    "quote": "The only exception to this behavior is if your app requests a subset of the following: name, email address, and user profile"
+                  }
+                ],
+                "checked_on": "2026-12-06",
+                "verify": "downgraded"
+              },
               {
                 "text": "Until verified, users see the unverified app screen before consent, and only 100 new users can connect.",
                 "level": "docs",
@@ -149,7 +158,7 @@
                   }
                 ],
                 "checked_on": "2026-12-06",
-                "verify": "pending"
+                "verify": "confirmed"
               },
               {
                 "text": "The 100-user cap counts over the whole life of the project and cannot be reset. It counts users granting unapproved sensitive or restricted scopes.",
@@ -165,11 +174,11 @@
                   }
                 ],
                 "checked_on": "2026-12-06",
-                "verify": "pending"
+                "verify": "confirmed"
               },
               {
                 "text": "Internal user type: only members of your own Google Workspace or Cloud Identity organization can connect, with no verification, but their admin may need to allow restricted Gmail scopes.",
-                "level": "docs",
+                "level": "unverified",
                 "sources": [
                   {
                     "url": "https://support.google.com/cloud/answer/15549945",
@@ -178,10 +187,14 @@
                   {
                     "url": "https://support.google.com/cloud/answer/15549945",
                     "quote": "including high-risk Gmail and Drive scopes, might require additional configuration by your organization's administrators"
+                  },
+                  {
+                    "url": "https://support.google.com/cloud/answer/13463817",
+                    "quote": "How can I mark my app as internal-only so it doesn't require verification?"
                   }
                 ],
                 "checked_on": "2026-12-06",
-                "verify": "pending"
+                "verify": "downgraded"
               }
             ]
           },
@@ -189,7 +202,7 @@
             "band": "months",
             "time": {
               "text": "Google estimates 2-3 business days for brand verification and 6 weeks for restricted-scope verification, and says these estimates are not guaranteed. 3 developer reports (2026) took longer: about 2 to 3 months, or 6+ weeks with no answer after one resubmission.",
-              "level": "community",
+              "level": "unverified",
               "sources": [
                 {
                   "url": "https://support.google.com/cloud/answer/13463817",
@@ -217,20 +230,24 @@
                 }
               ],
               "checked_on": "2026-12-06",
-              "verify": "pending"
+              "verify": "downgraded"
             },
             "conditions": [
               {
                 "text": "A security assessment by a Google-approved lab is required because Composio's servers access the Gmail data.",
-                "level": "docs",
+                "level": "unverified",
                 "sources": [
                   {
                     "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/restricted-scope-verification",
                     "quote": "Every app that requests access to Google users' restricted data and has the ability to access data from or through a third-party server must go through a security assessment from Google-empanelled security assessors."
+                  },
+                  {
+                    "url": "https://docs.composio.dev/docs/security/token-custody.md",
+                    "quote": "Composio stores provider credentials and uses them to execute requests on your behalf."
                   }
                 ],
                 "checked_on": "2026-12-06",
-                "verify": "pending"
+                "verify": "downgraded"
               },
               {
                 "text": "Restricted scopes must be reverified, with a new security assessment, at least every 12 months.",
@@ -242,7 +259,7 @@
                   }
                 ],
                 "checked_on": "2026-12-06",
-                "verify": "pending"
+                "verify": "confirmed"
               }
             ]
           }
@@ -273,7 +290,7 @@
                 }
               ],
               "checked_on": "2026-12-06",
-              "verify": "pending"
+              "verify": "confirmed"
             },
             "conditions": [
               {
@@ -282,39 +299,11 @@
                 "sources": [
                   {
                     "url": "https://support.google.com/cloud/answer/15549945",
-                    "quote": "Personal mode is a one-time selection when configuring a new application"
+                    "quote": "Personal mode is a one-time selection when configuring a new application: once a project is configured with a user type of Personal , it cannot be changed to External or Internal"
                   }
                 ],
                 "checked_on": "2026-12-06",
-                "verify": "pending"
-              },
-              {
-                "text": "Testing mode allows up to 100 listed test users, who see a warning screen before consent.",
-                "level": "docs",
-                "sources": [
-                  {
-                    "url": "https://support.google.com/cloud/answer/15549945",
-                    "quote": "Projects configured with a publishing status of Testing are limited to up to 100 test users listed in the OAuth consent screen."
-                  },
-                  {
-                    "url": "https://support.google.com/cloud/answer/15549945",
-                    "quote": "Google will display a warning message before allowing a specified test user to authorize scopes requested by your project's OAuth clients."
-                  }
-                ],
-                "checked_on": "2026-12-06",
-                "verify": "pending"
-              },
-              {
-                "text": "In Testing mode every test user authorization, including the refresh token, expires after 7 days, so test users must reconnect weekly.",
-                "level": "docs",
-                "sources": [
-                  {
-                    "url": "https://support.google.com/cloud/answer/15549945",
-                    "quote": "Authorizations by a test user will expire seven days from the time of consent."
-                  }
-                ],
-                "checked_on": "2026-12-06",
-                "verify": "pending"
+                "verify": "confirmed"
               }
             ]
           },
@@ -330,9 +319,45 @@
                 }
               ],
               "checked_on": "2026-12-06",
-              "verify": "pending"
+              "verify": "confirmed"
             },
             "conditions": [
+              {
+                "text": "Testing mode allows up to 100 listed test users, who see a warning screen before consent.",
+                "level": "docs",
+                "sources": [
+                  {
+                    "url": "https://support.google.com/cloud/answer/15549945",
+                    "quote": "Projects configured with a publishing status of Testing are limited to up to 100 test users listed in the OAuth consent screen."
+                  },
+                  {
+                    "url": "https://support.google.com/cloud/answer/15549945",
+                    "quote": "Google will display a warning message before allowing a specified test user to authorize scopes requested by your project's OAuth clients."
+                  }
+                ],
+                "checked_on": "2026-12-06",
+                "verify": "confirmed"
+              },
+              {
+                "text": "In Testing mode a test user's authorization for Gmail scopes, including the refresh token, expires 7 days after consent, so test users must reconnect weekly. Only apps asking just for name, email and profile are exempt.",
+                "level": "unverified",
+                "sources": [
+                  {
+                    "url": "https://support.google.com/cloud/answer/15549945",
+                    "quote": "Authorizations by a test user will expire seven days from the time of consent."
+                  },
+                  {
+                    "url": "https://support.google.com/cloud/answer/15549945",
+                    "quote": "If your OAuth client requests an offline access type and receives a refresh token, that token will also expire."
+                  },
+                  {
+                    "url": "https://support.google.com/cloud/answer/15549945",
+                    "quote": "The only exception to this behavior is if your app requests a subset of the following: name, email address, and user profile"
+                  }
+                ],
+                "checked_on": "2026-12-06",
+                "verify": "downgraded"
+              },
               {
                 "text": "Until verified, users see the unverified app screen before consent, and only 100 new users can connect.",
                 "level": "docs",
@@ -343,7 +368,7 @@
                   }
                 ],
                 "checked_on": "2026-12-06",
-                "verify": "pending"
+                "verify": "confirmed"
               },
               {
                 "text": "The 100-user cap counts over the whole life of the project and cannot be reset. It counts users granting unapproved sensitive or restricted scopes.",
@@ -359,11 +384,11 @@
                   }
                 ],
                 "checked_on": "2026-12-06",
-                "verify": "pending"
+                "verify": "confirmed"
               },
               {
                 "text": "Internal user type: only members of your own Google Workspace or Cloud Identity organization can connect, with no verification, but their admin may need to allow restricted Gmail scopes.",
-                "level": "docs",
+                "level": "unverified",
                 "sources": [
                   {
                     "url": "https://support.google.com/cloud/answer/15549945",
@@ -372,10 +397,14 @@
                   {
                     "url": "https://support.google.com/cloud/answer/15549945",
                     "quote": "including high-risk Gmail and Drive scopes, might require additional configuration by your organization's administrators"
+                  },
+                  {
+                    "url": "https://support.google.com/cloud/answer/13463817",
+                    "quote": "How can I mark my app as internal-only so it doesn't require verification?"
                   }
                 ],
                 "checked_on": "2026-12-06",
-                "verify": "pending"
+                "verify": "downgraded"
               }
             ]
           },
@@ -396,10 +425,14 @@
                 {
                   "url": "https://support.google.com/cloud/answer/13463817",
                   "quote": "Please note that these estimates are not guaranteed"
+                },
+                {
+                  "url": "https://support.google.com/cloud/answer/13463817",
+                  "quote": "You won’t be required to get a security assessment for projects with no restricted scopes."
                 }
               ],
               "checked_on": "2026-12-06",
-              "verify": "pending"
+              "verify": "confirmed"
             },
             "conditions": []
           }
@@ -409,7 +442,7 @@
     ],
     "composio": {
       "today": {
-        "text": "Start on Composio's managed Gmail app today; it shares Google's request quota with every Composio customer.",
+        "text": "You can start on Composio's managed Gmail app today, but it shares Google's request quota with other users of that app, so limits are hit sooner.",
         "level": "docs",
         "sources": [
           {
@@ -422,7 +455,7 @@
           }
         ],
         "checked_on": "2026-12-06",
-        "verify": "pending"
+        "verify": "confirmed"
       },
       "move_when": {
         "text": "Move to your own OAuth app when you need a dedicated quota, your own name on Google's consent screen, or scopes the managed app does not cover. Every user connected through the managed app must reconnect when you move.",
@@ -438,11 +471,11 @@
           }
         ],
         "checked_on": "2026-12-06",
-        "verify": "pending"
+        "verify": "confirmed"
       },
       "own_vs_managed": {
-        "text": "Stay on the managed app until its shared quota or scopes hold you back, because your own app with Composio's default scopes needs restricted-scope verification and a security assessment.",
-        "level": "docs",
+        "text": "Stay on the managed app until its shared quota or scopes hold you back, because your own public app with Composio's default scopes needs restricted-scope verification, which can include a security assessment.",
+        "level": "unverified",
         "sources": [
           {
             "url": "https://docs.composio.dev/toolkits/gmail.md",
@@ -450,7 +483,7 @@
           }
         ],
         "checked_on": "2026-12-06",
-        "verify": "pending"
+        "verify": "downgraded"
       }
     },
     "cost": [
@@ -464,7 +497,7 @@
           }
         ],
         "checked_on": "2026-12-06",
-        "verify": "pending"
+        "verify": "confirmed"
       },
       {
         "text": "One authorised lab (TAC) lists 4,500 US dollars a year for AL2, and 675 to 855 for AL1. This is one lab's own price page; other labs' prices were not checked.",
@@ -492,7 +525,7 @@
           }
         ],
         "checked_on": "2026-12-06",
-        "verify": "pending"
+        "verify": "unreachable"
       },
       {
         "text": "Google, not you, sets the assurance level (AL1 or AL2). Once an app is validated at AL2 it stays at AL2 in later years.",
@@ -505,10 +538,14 @@
           {
             "url": "https://support.google.com/cloud/answer/13465431",
             "quote": "Once an application has been validated at the highest level (AL2), it will continue to be validated at that level in subsequent years."
+          },
+          {
+            "url": "https://support.google.com/cloud/answer/13465431",
+            "quote": "CASA utilizes a risk-based, multi-tiered approach to evaluate application risk based on user count, requested scopes, and other application-specific signals."
           }
         ],
         "checked_on": "2026-12-06",
-        "verify": "pending"
+        "verify": "confirmed"
       },
       {
         "text": "Restricted scopes must be reverified, with a new security assessment, at least every 12 months.",
@@ -520,7 +557,7 @@
           }
         ],
         "checked_on": "2026-12-06",
-        "verify": "pending"
+        "verify": "confirmed"
       }
     ],
     "listing": [
@@ -543,7 +580,7 @@
           }
         ],
         "checked_on": "2026-12-06",
-        "verify": "pending"
+        "verify": "confirmed"
       }
     ],
     "steps": [
@@ -552,20 +589,24 @@
         "stage": "own_account",
         "time": "2 min",
         "claim": {
-          "text": "Read the default redirect URI and default scopes from the auth fields on Composio's Gmail toolkit page, and list the scopes your tools need. No login or secret is needed.",
-          "level": "docs",
+          "text": "Read the default redirect URI and default scopes on Composio's Gmail toolkit page, and list the scopes your tools need. No login or secret is needed.",
+          "level": "unverified",
           "sources": [
             {
               "url": "https://docs.composio.dev/toolkits/gmail",
-              "quote": "Add this Redirect URL to your app's OAuth allow list."
+              "quote": "leave Redirect URI set to https://backend.composio.dev/api/v1/auth-apps/add"
             },
             {
               "url": "https://docs.composio.dev/toolkits/gmail",
               "quote": "Scopes to request from the user, comma separated"
+            },
+            {
+              "url": "https://docs.composio.dev/toolkits/gmail",
+              "quote": "The default Gmail auth config requests https://mail.google.com/ (full mailbox access), userinfo.email, userinfo.profile, and People API read scopes"
             }
           ],
           "checked_on": "2026-12-07",
-          "verify": "pending"
+          "verify": "downgraded"
         }
       },
       {
@@ -574,15 +615,19 @@
         "time": "5 min",
         "claim": {
           "text": "Pick the track: Composio's default restricted scopes, or only the scopes your tools need. gmail.send alone avoids restricted-scope verification.",
-          "level": "docs",
+          "level": "unverified",
           "sources": [
             {
               "url": "https://docs.composio.dev/toolkits/gmail.md",
               "quote": "Request only what your tools need."
+            },
+            {
+              "url": "https://developers.google.com/workspace/gmail/api/auth/scopes",
+              "quote": "Sensitive scopes Scope code Description https://www.googleapis.com/auth/gmail.addons.current.message.metadata View your email message metadata when the add-on is running. https://www.googleapis.com/auth/gmail.addons.current.message.readonly View your email messages when the add-on is running. https://www.googleapis.com/auth/gmail.send Send email on your behalf."
             }
           ],
           "checked_on": "2026-12-06",
-          "verify": "pending"
+          "verify": "downgraded"
         }
       },
       {
@@ -596,10 +641,22 @@
             {
               "url": "https://support.google.com/cloud/answer/15549945",
               "quote": "Personal mode is a one-time selection when configuring a new application"
+            },
+            {
+              "url": "https://support.google.com/cloud/answer/15549945",
+              "quote": "Projects configured with a user type of Personal limit authorization requests exclusively to the single Google Account that created the application."
+            },
+            {
+              "url": "https://support.google.com/cloud/answer/15549945",
+              "quote": "Internal Projects associated with a Google Cloud Organization can configure Internal users to limit authorization requests to members of the organization."
+            },
+            {
+              "url": "https://docs.composio.dev/toolkits/gmail.md",
+              "quote": "An External app starts in Testing; add every account that will connect under Test users."
             }
           ],
           "checked_on": "2026-12-06",
-          "verify": "pending"
+          "verify": "confirmed"
         }
       },
       {
@@ -613,10 +670,18 @@
             {
               "url": "https://docs.composio.dev/toolkits/gmail.md",
               "quote": "It must exactly match the `oauth_redirect_uri` field of your Composio auth config."
+            },
+            {
+              "url": "https://docs.composio.dev/toolkits/gmail.md",
+              "quote": "Go to APIs & Services → Library, search for Gmail API, and click Enable."
+            },
+            {
+              "url": "https://docs.composio.dev/toolkits/gmail.md",
+              "quote": "Set Application type to Web application, name the client, and add this URI under Authorized redirect URIs"
             }
           ],
           "checked_on": "2026-12-07",
-          "verify": "pending"
+          "verify": "confirmed"
         }
       },
       {
@@ -633,7 +698,7 @@
             }
           ],
           "checked_on": "2026-12-06",
-          "verify": "pending"
+          "verify": "confirmed"
         }
       },
       {
@@ -654,7 +719,7 @@
             }
           ],
           "checked_on": "2026-12-07",
-          "verify": "pending"
+          "verify": "confirmed"
         }
       },
       {
@@ -680,10 +745,18 @@
             {
               "url": "https://docs.composio.dev/toolkits/gmail.md",
               "quote": "Publishing doesn't verify the app."
+            },
+            {
+              "url": "https://docs.composio.dev/toolkits/gmail.md",
+              "quote": "To let any Google account connect, publish the app under Audience."
+            },
+            {
+              "url": "https://support.google.com/cloud/answer/13463817",
+              "quote": "Failure to get your app verified for sensitive and/or restricted scopes might result in exhaustion of your project's 100-user cap"
             }
           ],
           "checked_on": "2026-12-06",
-          "verify": "pending"
+          "verify": "confirmed"
         }
       },
       {
@@ -700,7 +773,7 @@
             }
           ],
           "checked_on": "2026-12-06",
-          "verify": "pending"
+          "verify": "confirmed"
         }
       },
       {
@@ -717,7 +790,7 @@
             }
           ],
           "checked_on": "2026-12-06",
-          "verify": "pending"
+          "verify": "confirmed"
         }
       },
       {
@@ -738,7 +811,7 @@
             }
           ],
           "checked_on": "2026-12-06",
-          "verify": "pending"
+          "verify": "confirmed"
         }
       },
       {
@@ -755,7 +828,7 @@
             }
           ],
           "checked_on": "2026-12-06",
-          "verify": "pending"
+          "verify": "confirmed"
         }
       },
       {
@@ -772,7 +845,7 @@
             }
           ],
           "checked_on": "2026-12-06",
-          "verify": "pending"
+          "verify": "confirmed"
         }
       },
       {
@@ -781,15 +854,27 @@
         "time": "weeks",
         "claim": {
           "text": "Restricted track only: when Google asks, have an authorised lab run the security assessment, pay the lab and fix its findings.",
-          "level": "docs",
+          "level": "unverified",
           "sources": [
             {
               "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/restricted-scope-verification",
               "quote": "Every app that requests access to Google users' restricted data and has the ability to access data from or through a third-party server must go through a security assessment from Google-empanelled security assessors."
+            },
+            {
+              "url": "https://support.google.com/cloud/answer/13465431",
+              "quote": "the Google Trust and Safety team will contact you when it is time to initiate the security assessment process"
+            },
+            {
+              "url": "https://support.google.com/cloud/answer/13463817",
+              "quote": "The cost for such a service is agreed on between the developer and the assessor without any involvement from Google."
+            },
+            {
+              "url": "https://support.google.com/cloud/answer/13463817",
+              "quote": "To receive an LOA, you must have remediated any critical or high findings from the current year’s assessment test"
             }
           ],
           "checked_on": "2026-12-06",
-          "verify": "pending"
+          "verify": "downgraded"
         }
       }
     ],
@@ -807,7 +892,7 @@
             }
           ],
           "checked_on": "2026-12-06",
-          "verify": "pending"
+          "verify": "confirmed"
         }
       },
       {
@@ -823,7 +908,7 @@
             }
           ],
           "checked_on": "2026-12-06",
-          "verify": "pending"
+          "verify": "confirmed"
         }
       },
       {
@@ -839,7 +924,7 @@
             }
           ],
           "checked_on": "2026-12-06",
-          "verify": "pending"
+          "verify": "confirmed"
         }
       },
       {
@@ -855,7 +940,7 @@
             }
           ],
           "checked_on": "2026-12-06",
-          "verify": "pending"
+          "verify": "confirmed"
         }
       },
       {
@@ -863,15 +948,19 @@
         "need": "depends",
         "claim": {
           "text": "A security assessment by a Google-approved lab is required because Composio's servers access the Gmail data.",
-          "level": "docs",
+          "level": "unverified",
           "sources": [
             {
               "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/restricted-scope-verification",
               "quote": "Every app that requests access to Google users' restricted data and has the ability to access data from or through a third-party server must go through a security assessment from Google-empanelled security assessors."
+            },
+            {
+              "url": "https://docs.composio.dev/docs/security/token-custody.md",
+              "quote": "Composio stores provider credentials and uses them to execute requests on your behalf."
             }
           ],
           "checked_on": "2026-12-06",
-          "verify": "pending"
+          "verify": "downgraded"
         }
       },
       {
@@ -901,7 +990,7 @@
           }
         ],
         "checked_on": "2026-12-06",
-        "verify": "pending"
+        "verify": "confirmed"
       },
       {
         "text": "Composio's pages show two redirect URIs, /api/v1/auth-apps/add and /api/v3/toolkits/auth/callback. Copy the one your auth config shows and register exactly that in Google.",
@@ -914,10 +1003,14 @@
           {
             "url": "https://docs.composio.dev/toolkits/gmail.md",
             "quote": "https://backend.composio.dev/api/v1/auth-apps/add"
+          },
+          {
+            "url": "https://docs.composio.dev/toolkits/gmail.md",
+            "quote": "It must exactly match the oauth_redirect_uri field of your Composio auth config."
           }
         ],
         "checked_on": "2026-12-06",
-        "verify": "pending"
+        "verify": "confirmed"
       },
       {
         "text": "Composio's default scope https://mail.google.com/ is meant only for apps that permanently delete mail. Expect Google's review to ask for narrower scopes.",
@@ -926,10 +1019,14 @@
           {
             "url": "https://developers.google.com/workspace/gmail/api/auth/scopes",
             "quote": "Request this scope only if your application needs to immediately and permanently delete threads and messages, bypassing the trash."
+          },
+          {
+            "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/restricted-scope-verification",
+            "quote": "Determine that each requested scope is necessary for your app feature's intended actions and uses the least privilege necessary to provide the feature."
           }
         ],
         "checked_on": "2026-12-06",
-        "verify": "pending"
+        "verify": "confirmed"
       },
       {
         "text": "Requesting a scope before Google approves it brings back the unverified app screen and the 100-user cap, even on a verified app.",
@@ -941,7 +1038,7 @@
           }
         ],
         "checked_on": "2026-12-06",
-        "verify": "pending"
+        "verify": "confirmed"
       },
       {
         "text": "For a task automation platform, Google's demo video must show how multiple API workflows are created and automated.",
@@ -953,7 +1050,7 @@
           }
         ],
         "checked_on": "2026-12-06",
-        "verify": "pending"
+        "verify": "confirmed"
       },
       {
         "text": "Google's Workspace AI Tools Addendum (last modified November 24, 2026) says a tool that obtains Workspace user data must use a Google MCP where it is or is driven by an AI agent.",
@@ -969,7 +1066,7 @@
           }
         ],
         "checked_on": "2026-12-06",
-        "verify": "pending"
+        "verify": "confirmed"
       },
       {
         "text": "It is unverified whether an agent built on Composio counts under the Addendum. No Google or Composio page says so.",
@@ -981,7 +1078,7 @@
           }
         ],
         "checked_on": "2026-12-06",
-        "verify": "pending"
+        "verify": "confirmed"
       },
       {
         "text": "The same Addendum bars storing Google Technical Information for more than 30 days. That term excludes user data.",
@@ -997,7 +1094,7 @@
           }
         ],
         "checked_on": "2026-12-06",
-        "verify": "pending"
+        "verify": "confirmed"
       },
       {
         "text": "Google says an app with both human-driven features and AI agent workflows must keep separate OAuth client IDs for each.",
@@ -1009,19 +1106,19 @@
           }
         ],
         "checked_on": "2026-12-06",
-        "verify": "pending"
+        "verify": "confirmed"
       },
       {
-        "text": "Google's quota page does not define \"external\" AI agent, so it is unclear whether an agent built on Composio is external.",
+        "text": "Google's quota page does not define \"external\" AI agent; it only describes internal use as a Cloud project used only by the organization's own users. It is unclear whether an agent built on Composio is external.",
         "level": "unverified",
         "sources": [
           {
             "url": "https://developers.google.com/workspace/guides/quota-pricing",
-            "quote": ""
+            "quote": "provided the Cloud project is used exclusively by internal organizational users and doesn't share API or MCP access externally"
           }
         ],
         "checked_on": "2026-12-06",
-        "verify": "pending"
+        "verify": "confirmed"
       },
       {
         "text": "Adding a scope such as gmail.settings.basic on the managed app can bring up Google's \"app is blocked\" or unverified-app screen.",
@@ -1033,7 +1130,7 @@
           }
         ],
         "checked_on": "2026-12-06",
-        "verify": "pending"
+        "verify": "confirmed"
       }
     ],
     "upcoming": [
@@ -1053,7 +1150,7 @@
             }
           ],
           "checked_on": "2026-12-06",
-          "verify": "pending"
+          "verify": "confirmed"
         }
       }
     ],
@@ -1068,7 +1165,7 @@
           }
         ],
         "checked_on": "2026-12-06",
-        "verify": "pending"
+        "verify": "confirmed"
       },
       {
         "text": "Restricted Gmail scopes are only for the app types Google allows under its Limited Use rules.",
@@ -1080,11 +1177,11 @@
           }
         ],
         "checked_on": "2026-12-06",
-        "verify": "pending"
+        "verify": "confirmed"
       },
       {
         "text": "Google gives no review deadline. 1 developer report (2026) had 6+ weeks of silence after resubmitting, despite replies on the email thread.",
-        "level": "community",
+        "level": "unverified",
         "sources": [
           {
             "url": "https://discuss.google.dev/t/oauth-app-verification-stuck-under-review-6-weeks-after-resubmission-no-trust-safety-response/401881",
@@ -1092,7 +1189,7 @@
           }
         ],
         "checked_on": "2026-12-06",
-        "verify": "pending"
+        "verify": "downgraded"
       }
     ],
     "agent_can": [
@@ -1106,7 +1203,7 @@
           }
         ],
         "checked_on": "2026-12-06",
-        "verify": "pending"
+        "verify": "confirmed"
       },
       {
         "text": "No other API was found that creates a general OAuth client, so an agent needs a browser a human has signed in to the Google Cloud console.",
@@ -1125,7 +1222,7 @@
           }
         ],
         "checked_on": "2026-12-06",
-        "verify": "pending"
+        "verify": "confirmed"
       },
       {
         "text": "A human must sign in to Google, record the demo video, own the domain and its DNS, pay the lab and answer Google's emails.",

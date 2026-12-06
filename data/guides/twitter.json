@@ -49,6 +49,7 @@
       }
     ],
     "field_notes": [],
+    "official_domains": [],
     "run": {
       "model": "",
       "cost_usd": 0,
@@ -87,24 +88,28 @@
                 }
               ],
               "checked_on": "2026-12-06",
-              "verify": "pending"
+              "verify": "confirmed"
             },
             "conditions": [
               {
                 "text": "No call works until you have prepaid credits. With a zero balance every call fails with 402.",
-                "level": "docs",
+                "level": "unverified",
                 "sources": [
                   {
                     "url": "https://docs.x.com/x-api/getting-started/pricing",
-                    "quote": "Credits are deducted as you make API requests."
+                    "quote": "Purchase credits upfront in the Developer Console. Credits are deducted as you make API requests."
                   },
                   {
                     "url": "https://docs.x.com/x-api/fundamentals/response-codes-and-errors",
                     "quote": "Account credit balance is depleted"
+                  },
+                  {
+                    "url": "https://docs.x.com/x-api/fundamentals/response-codes-and-errors",
+                    "quote": "Account credit balance is depleted ( 402 Payment Required"
                   }
                 ],
                 "checked_on": "2026-12-06",
-                "verify": "pending"
+                "verify": "downgraded"
               },
               {
                 "text": "You need a verified phone number on the X account to buy credits.",
@@ -116,7 +121,7 @@
                   }
                 ],
                 "checked_on": "2026-12-06",
-                "verify": "pending"
+                "verify": "confirmed"
               },
               {
                 "text": "New apps must use OAuth 2.0 with PKCE. OAuth 1.0a is off for apps created now.",
@@ -128,7 +133,7 @@
                   }
                 ],
                 "checked_on": "2026-12-06",
-                "verify": "pending"
+                "verify": "confirmed"
               }
             ]
           },
@@ -163,7 +168,7 @@
                   }
                 ],
                 "checked_on": "2026-12-06",
-                "verify": "pending"
+                "verify": "confirmed"
               }
             ]
           }
@@ -182,7 +187,7 @@
           }
         ],
         "checked_on": "2026-12-06",
-        "verify": "pending"
+        "verify": "confirmed"
       },
       "move_when": {
         "text": "You start on your own OAuth app, so there is nothing to move from. If you later switch to a different OAuth app, every connected user must reconnect, because tokens belong to the client ID that issued them.",
@@ -198,19 +203,27 @@
           }
         ],
         "checked_on": "2026-12-06",
-        "verify": "pending"
+        "verify": "confirmed"
       },
       "own_vs_managed": {
-        "text": "Your own OAuth app is the only option, and it is also what pays: X bills every call to the app owner's credits, and scopes alone grant no access.",
-        "level": "docs",
+        "text": "Your own X app is the only option: Composio has no managed Twitter app. X charges API use against credits you buy upfront in the Developer Console, and OAuth scopes grant no API access or credits.",
+        "level": "unverified",
         "sources": [
           {
             "url": "https://docs.composio.dev/toolkits/twitter.md",
             "quote": "OAuth scopes don't grant API access or usage credits."
+          },
+          {
+            "url": "https://docs.composio.dev/toolkits/twitter.md",
+            "quote": "Composio has no managed OAuth app for Twitter, so you need your own X developer app."
+          },
+          {
+            "url": "https://docs.x.com/x-api/getting-started/pricing",
+            "quote": "Purchase credits upfront in the Developer Console. Credits are deducted as you make API requests."
           }
         ],
         "checked_on": "2026-12-06",
-        "verify": "pending"
+        "verify": "downgraded"
       }
     },
     "cost": [
@@ -228,7 +241,7 @@
           }
         ],
         "checked_on": "2026-12-06",
-        "verify": "pending"
+        "verify": "confirmed"
       },
       {
         "text": "Prices today: a post read costs $0.005, creating a post $0.015, and a post with a URL $0.20. X says prices can change.",
@@ -252,11 +265,11 @@
           }
         ],
         "checked_on": "2026-12-06",
-        "verify": "pending"
+        "verify": "confirmed"
       },
       {
         "text": "Free credits come only after you pay, and X says they are still rolling out: a one-time $20 after your first card completes its first credit purchase, plus a one-time credit matching your first auto-recharge, up to $50. They expire after 3 months.",
-        "level": "docs",
+        "level": "unverified",
         "sources": [
           {
             "url": "https://docs.x.com/x-api/getting-started/free-credits",
@@ -276,7 +289,7 @@
           }
         ],
         "checked_on": "2026-12-06",
-        "verify": "pending"
+        "verify": "downgraded"
       },
       {
         "text": "The same resource is billed once per UTC day, but X calls this deduplication a soft guarantee.",
@@ -292,7 +305,7 @@
           }
         ],
         "checked_on": "2026-12-06",
-        "verify": "pending"
+        "verify": "confirmed"
       }
     ],
     "listing": [
@@ -303,10 +316,14 @@
           {
             "url": "https://docs.x.com/exhibit",
             "quote": "Grok reviews the submission in the background. The Console asks you to come back in about a minute."
+          },
+          {
+            "url": "https://docs.x.com/x-api/getting-started/getting-access",
+            "quote": "Get started with the X API in three steps: sign up, create an app, and save your credentials."
           }
         ],
         "checked_on": "2026-12-06",
-        "verify": "pending"
+        "verify": "confirmed"
       }
     ],
     "customer_approval": [],
@@ -316,16 +333,20 @@
         "stage": "own_account",
         "time": "5-10 min",
         "claim": {
-          "text": "Sign in to the Developer Console with an X account that has a verified phone, accept the Developer Agreement and describe your use. Accepting is a legal act, so you do it.",
-          "level": "docs",
+          "text": "Sign in to the Developer Console with your X account, accept the Developer Agreement and describe your use. Accepting is a legal act, so you do it.",
+          "level": "unverified",
           "sources": [
             {
               "url": "https://docs.x.com/x-api/getting-started/getting-access",
               "quote": "Review and accept the Developer Agreement and Policy."
+            },
+            {
+              "url": "https://docs.x.com/x-api/getting-started/getting-access",
+              "quote": "Provide basic information about how you’ll use the API."
             }
           ],
           "checked_on": "2026-12-06",
-          "verify": "pending"
+          "verify": "downgraded"
         }
       },
       {
@@ -346,7 +367,7 @@
             }
           ],
           "checked_on": "2026-12-07",
-          "verify": "pending"
+          "verify": "unreachable"
         }
       },
       {
@@ -363,7 +384,7 @@
             }
           ],
           "checked_on": "2026-12-07",
-          "verify": "pending"
+          "verify": "confirmed"
         }
       },
       {
@@ -380,7 +401,7 @@
             }
           ],
           "checked_on": "2026-12-06",
-          "verify": "pending"
+          "verify": "confirmed"
         }
       },
       {
@@ -389,7 +410,7 @@
         "time": "5-10 min",
         "claim": {
           "text": "Add a card, buy credits and set a spending limit.",
-          "level": "docs",
+          "level": "unverified",
           "sources": [
             {
               "url": "https://docs.x.com/x-api/getting-started/pricing",
@@ -397,7 +418,7 @@
             }
           ],
           "checked_on": "2026-12-06",
-          "verify": "pending"
+          "verify": "downgraded"
         }
       },
       {
@@ -418,7 +439,7 @@
             }
           ],
           "checked_on": "2026-12-07",
-          "verify": "pending"
+          "verify": "confirmed"
         }
       },
       {
@@ -435,7 +456,7 @@
             }
           ],
           "checked_on": "2026-12-06",
-          "verify": "pending"
+          "verify": "confirmed"
         }
       }
     ],
@@ -453,7 +474,7 @@
             }
           ],
           "checked_on": "2026-12-06",
-          "verify": "pending"
+          "verify": "confirmed"
         }
       },
       {
@@ -469,7 +490,7 @@
             }
           ],
           "checked_on": "2026-12-06",
-          "verify": "pending"
+          "verify": "confirmed"
         }
       },
       {
@@ -485,7 +506,7 @@
             }
           ],
           "checked_on": "2026-12-06",
-          "verify": "pending"
+          "verify": "confirmed"
         }
       },
       {
@@ -501,7 +522,7 @@
             }
           ],
           "checked_on": "2026-12-06",
-          "verify": "pending"
+          "verify": "confirmed"
         }
       },
       {
@@ -517,7 +538,7 @@
             }
           ],
           "checked_on": "2026-12-06",
-          "verify": "pending"
+          "verify": "confirmed"
         }
       },
       {
@@ -547,7 +568,7 @@
           }
         ],
         "checked_on": "2026-12-06",
-        "verify": "pending"
+        "verify": "confirmed"
       },
       {
         "text": "Some capabilities depend on X's tier, not on scopes. Following, likes and quote-posts were removed from all self-serve tiers in April 2026, even though the follows.write and like.write scopes still exist.",
@@ -556,10 +577,18 @@
           {
             "url": "https://docs.x.com/changelog",
             "quote": "Following, Likes, and Quote-Posts via the API have been removed from all self-serve tiers."
+          },
+          {
+            "url": "https://docs.x.com/fundamentals/authentication/guides/v2-authentication-mapping",
+            "quote": "Like a Tweet POST /2/users/:id/likes Undo a Like of a Tweet DELETE /2/users/:id/likes/:tweet_id ✅ ✅ Scopes: tweet.read users.read like.write"
+          },
+          {
+            "url": "https://docs.x.com/fundamentals/authentication/guides/v2-authentication-mapping",
+            "quote": "Scopes: tweet.read users.read follows.write"
           }
         ],
         "checked_on": "2026-12-06",
-        "verify": "pending"
+        "verify": "confirmed"
       },
       {
         "text": "API replies only work when the original author summoned your account.",
@@ -571,7 +600,7 @@
           }
         ],
         "checked_on": "2026-12-06",
-        "verify": "pending"
+        "verify": "confirmed"
       },
       {
         "text": "Some Composio Twitter tools, such as post analytics, need X's Enterprise plan and return 403 on pay per use whatever the scopes.",
@@ -583,7 +612,7 @@
           }
         ],
         "checked_on": "2026-12-06",
-        "verify": "pending"
+        "verify": "confirmed"
       },
       {
         "text": "X bans browser automation and scraping with permanent suspension, and makes no policy exceptions for self-serve customers.",
@@ -599,11 +628,11 @@
           }
         ],
         "checked_on": "2026-12-06",
-        "verify": "pending"
+        "verify": "confirmed"
       },
       {
         "text": "Register the redirect URI your Composio auth config shows; X needs an exact match, trailing slash included. Composio's Twitter page shows the v1 callback, while its white-labeling page names the v3 one and calls v1 a supported legacy callback.",
-        "level": "docs",
+        "level": "unverified",
         "sources": [
           {
             "url": "https://docs.x.com/fundamentals/developer-apps",
@@ -611,11 +640,19 @@
           },
           {
             "url": "https://docs.composio.dev/docs/authentication/white-labeling-authentication.md",
-            "quote": "don't rely on a default that differs from your provider registration."
+            "quote": "Some toolkit defaults use the supported legacy callback `/api/v1/auth-apps/add`; don't rely on a default that differs from your provider registration."
+          },
+          {
+            "url": "https://docs.composio.dev/toolkits/twitter.md",
+            "quote": "set **Callback URI / Redirect URL** to `https://backend.composio.dev/api/v1/auth-apps/add`."
+          },
+          {
+            "url": "https://docs.composio.dev/docs/authentication/white-labeling-authentication.md",
+            "quote": "Register `https://backend.composio.dev/api/v3/toolkits/auth/callback` as the provider's authorized redirect URI."
           }
         ],
         "checked_on": "2026-12-06",
-        "verify": "pending"
+        "verify": "downgraded"
       },
       {
         "text": "Auto-recharge fires at most once every 5 minutes, so a burst of calls can still run out of credits.",
@@ -627,7 +664,7 @@
           }
         ],
         "checked_on": "2026-12-06",
-        "verify": "pending"
+        "verify": "confirmed"
       },
       {
         "text": "Do not create a second app for the same use case to get around limits.",
@@ -639,7 +676,7 @@
           }
         ],
         "checked_on": "2026-12-06",
-        "verify": "pending"
+        "verify": "confirmed"
       },
       {
         "text": "Changing scopes does not update existing connections. Each user must reconnect to grant the new set.",
@@ -651,7 +688,7 @@
           }
         ],
         "checked_on": "2026-12-06",
-        "verify": "pending"
+        "verify": "confirmed"
       },
       {
         "text": "Legacy Basic plans were deprecated and their subscribers moved to pay per use after June 1, 2026.",
@@ -667,7 +704,7 @@
           }
         ],
         "checked_on": "2026-12-06",
-        "verify": "pending"
+        "verify": "confirmed"
       },
       {
         "text": "Whether legacy Pro is retired is unverified. One vendor blog says Pro subscribers moved to pay per use after September 1, 2026, but X's changelog still named Pro as a self-serve tier on November 30, 2026. New developers start on pay per use either way.",
@@ -679,11 +716,15 @@
           },
           {
             "url": "https://docs.x.com/changelog",
-            "quote": "and Pro), Enterprise, and Partner tiers."
+            "quote": "Both trends.new and news.new are available on self-serve (Pay-Per-Use at $0.005 per delivered event, and Pro), Enterprise, and Partner tiers."
+          },
+          {
+            "url": "https://docs.x.com/x-api/getting-started/pricing",
+            "quote": "The X API uses pay-per-usage pricing. No subscriptions—pay only for what you use."
           }
         ],
         "checked_on": "2026-12-06",
-        "verify": "pending"
+        "verify": "confirmed"
       },
       {
         "text": "A connection made through Composio's old shared app showed Active, yet every call failed with 403 client-not-enrolled. 1 developer report, August 2026. Check a real call, not only the connection status.",
@@ -691,11 +732,19 @@
         "sources": [
           {
             "url": "https://github.com/ComposioHQ/composio/issues/4190",
-            "quote": "which is not attached to a project with paid X API access"
+            "quote": "the failure is only visible at call time - the connection itself reports healthy."
+          },
+          {
+            "url": "https://github.com/ComposioHQ/composio/issues/4190",
+            "quote": "403 Forbidden {\"reason\":\"client-not-enrolled\""
+          },
+          {
+            "url": "https://github.com/ComposioHQ/composio/issues/4190",
+            "quote": "opened on Aug 21, 2026"
           }
         ],
         "checked_on": "2026-12-06",
-        "verify": "pending"
+        "verify": "confirmed"
       }
     ],
     "upcoming": [
@@ -703,30 +752,38 @@
         "date": "2027-01-31",
         "claim": {
           "text": "OAuth 1.0a retires for all apps. Older apps and tools that still use it must move to OAuth 2.0.",
-          "level": "docs",
+          "level": "unverified",
           "sources": [
             {
               "url": "https://docs.x.com/x-api/getting-started/getting-access",
-              "quote": "Existing apps with OAuth 1.0a enabled can continue using it until January 31, 2027"
+              "quote": "Existing apps with OAuth 1.0a enabled can continue using it until January 31, 2027 — see Migrate from OAuth 1.0a to OAuth 2.0"
+            },
+            {
+              "url": "https://docs.x.com/x-api/getting-started/getting-access",
+              "quote": "OAuth 1.0a is disabled for newly created apps and is scheduled to be retired on January 31, 2027 ."
             }
           ],
           "checked_on": "2026-12-06",
-          "verify": "pending"
+          "verify": "downgraded"
         }
       }
     ],
     "blockers": [
       {
         "text": "Suspension of the app or the owning X account is the main blocker. X tells you to check your email for its notice.",
-        "level": "docs",
+        "level": "unverified",
         "sources": [
           {
             "url": "https://docs.x.com/fundamentals/developer-apps",
             "quote": "check your email for a notice from the X platform team"
+          },
+          {
+            "url": "https://docs.x.com/developer-guidelines",
+            "quote": "Violations can result in app suspension, API access revocation, or permanent account bans."
           }
         ],
         "checked_on": "2026-12-06",
-        "verify": "pending"
+        "verify": "downgraded"
       },
       {
         "text": "Running out of credits stops every call with 402 until you top up.",
@@ -738,7 +795,7 @@
           }
         ],
         "checked_on": "2026-12-06",
-        "verify": "pending"
+        "verify": "confirmed"
       },
       {
         "text": "More than 3 million post reads a month, Enterprise-only endpoints or policy exceptions need Enterprise, through a sales form.",
@@ -746,15 +803,23 @@
         "sources": [
           {
             "url": "https://docs.x.com/x-api/getting-started/pricing",
-            "quote": "Pay-per-usage plans are capped at 3 million post reads per monthly billing cycle"
+            "quote": "Pay-per-usage plans are capped at 3 million Post reads per monthly billing cycle . If you need higher volume, upgrade to an Enterprise plan"
           },
           {
             "url": "https://docs.x.com/developer-guidelines",
             "quote": "If you're interested in becoming an Enterprise customer and want to discuss exceptions for your use case, submit the"
+          },
+          {
+            "url": "https://docs.x.com/developer-guidelines",
+            "quote": "X does not make policy exceptions for self-serve customers."
+          },
+          {
+            "url": "https://docs.composio.dev/toolkits/twitter.md",
+            "quote": "Requires an X Enterprise API plan."
           }
         ],
         "checked_on": "2026-12-06",
-        "verify": "pending"
+        "verify": "confirmed"
       }
     ],
     "agent_can": [
@@ -780,11 +845,11 @@
           }
         ],
         "checked_on": "2026-12-06",
-        "verify": "pending"
+        "verify": "confirmed"
       },
       {
         "text": "After setup an agent can track usage through the API and should treat 402 as out of credits.",
-        "level": "docs",
+        "level": "unverified",
         "sources": [
           {
             "url": "https://docs.x.com/x-api/getting-started/pricing",
@@ -792,11 +857,11 @@
           },
           {
             "url": "https://docs.x.com/x-api/fundamentals/response-codes-and-errors",
-            "quote": "Account credit balance is depleted"
+            "quote": "Account credit balance is depleted ( 402 Payment Required"
           }
         ],
         "checked_on": "2026-12-06",
-        "verify": "pending"
+        "verify": "downgraded"
       },
       {
         "text": "An agent on pay per use cannot follow, like or quote-post, and can reply only when summoned. Plan agent features around this.",
@@ -812,7 +877,7 @@
           }
         ],
         "checked_on": "2026-12-06",
-        "verify": "pending"
+        "verify": "confirmed"
       }
     ]
   }

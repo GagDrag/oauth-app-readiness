@@ -412,5 +412,158 @@
     "after": "Box: \"Instagram has a Composio managed app, so you can connect professional accounts today without your own Meta app.\" Gotcha added: \"Comment replies can fail on the managed app because it may lack Meta's comment permission. Your own Meta app with that permission approved is the fix Composio names.\" Fixes a nit from the second check of PR #6.",
     "source": "https://docs.composio.dev/toolkits/instagram.md",
     "checked_on": "2026-12-07"
+  },
+  {
+    "slug": "instagram",
+    "claim": "/body/tracks/0/stages/unlimited/conditions/0: The \"docs' one week\" figure has no quote in this claim.",
+    "outcome": "corrected",
+    "before": "3 vendor blogs (2026) report that Meta's App Review dashboard now estimates about 20 days per round, against the docs' one week. They disagree on timing and wording: one says the dashboard changed on 2 June 2026, one dated 4 August 2026 reports a 20-day wait, and one saw 20 business days on 4 November 2026. We could not see the dashboard.",
+    "after": "3 vendor blogs (2026) report that Meta's App Review dashboard now estimates about 20 days per round, against the docs' one week. They disagree on timing and wording: one says the dashboard changed on 2 June 2026, one dated 4 August 2026 reports a 20-day wait, and one saw 20 business days on 4 November 2026. We could not see the dashboard. [added quote \"It typically takes us less than one week to process your submission\" (https://developers.facebook.com/docs/resp-plat-initiatives/app-review/introduction)]",
+    "source": "https://developers.facebook.com/docs/resp-plat-initiatives/app-review/introduction",
+    "checked_on": "2026-12-07"
+  },
+  {
+    "slug": "instagram",
+    "claim": "/body/tracks/0/stages/unlimited/conditions/2: The quote gives the 30-day window but not that at least one successful call per permission is needed.",
+    "outcome": "corrected",
+    "before": "Each permission in a submission needs its own screencast and at least one successful API call in the 30 days before you submit.",
+    "after": "Each permission in a submission needs its own screencast and at least one successful API call in the 30 days before you submit. [replaced quote \"Calls must be made within 30 days of submitting for App Review\" with \"Make at least 1 successful API call using each permission for which you are requesting advanced access. Calls must be made within 30 days of submitting for App Review\"]",
+    "source": "https://developers.facebook.com/documentation/resp-plat-initiatives/individual-processes/app-review/submission-guide.md",
+    "checked_on": "2026-12-07"
+  },
+  {
+    "slug": "instagram",
+    "claim": "/body/tracks/1/stages/unlimited/conditions/0: No cited quote says the access-levels page covers only apps created with an app type.",
+    "outcome": "corrected",
+    "before": "Meta's access-levels page says Business Verification is required for Advanced Access, but that page covers apps created with an app type, so it may not apply to new use-case apps.",
+    "after": "Meta's access-levels page says Business Verification is required for Advanced Access, but that page covers apps created with an app type, so it may not apply to new use-case apps. [added quote \"This document is only applicable to apps created using an App Type.\" (https://developers.facebook.com/docs/graph-api/overview/access-levels)]",
+    "source": "https://developers.facebook.com/docs/graph-api/overview/access-levels",
+    "checked_on": "2026-12-07"
+  },
+  {
+    "slug": "instagram",
+    "claim": "/body/tracks/1/stages/unlimited/conditions/1: Basic settings marks terms, icon, category and purpose as required for Live but not the privacy policy URL, which the review guide lists as a required App Review setting.",
+    "outcome": "corrected",
+    "before": "Going Live needs a privacy policy URL, terms of service URL, app icon, category and app purpose in Basic settings.",
+    "after": "Going Live needs a terms of service URL, app icon, category and app purpose in Basic settings. App Review also requires a privacy policy URL. [added quote \"The Terms of Service URL links to the Terms of Service for your app that applies to your app users. This field is required to switch your app to Live mode.\" (https://developers.facebook.com/documentation/development/create-an-app/app-dashboard/basic-settings.md); added quote \"The App Icon represents your app in the App Center. This field is required to switch your app to Live mode.\" (https://developers.facebook.com/documentation/development/create-an-app/app-dashboard/basic-settings.md); added quote \"helps users discover new apps based on their search. This field is required to switch your app to Live mode.\" (https://developers.facebook.com/documentation/development/create-an-app/app-dashboard/basic-settings.md); added quote \"how your app will access and use your data or data of others. This field is required to switch your app to Live mode.\" (https://developers.facebook.com/documentation/development/create-an-app/app-dashboard/basic-settings.md); added quote \"The window that appears displays required settings that can be found in the\" (https://developers.facebook.com/documentation/resp-plat-initiatives/individual-processes/app-review/submission-guide.md)]",
+    "source": "https://developers.facebook.com/documentation/development/create-an-app/app-dashboard/basic-settings.md",
+    "checked_on": "2026-12-07"
+  },
+  {
+    "slug": "instagram",
+    "claim": "/body/tracks/2/stages/unlimited/conditions/0: The \"docs' one week\" figure has no quote in this claim.",
+    "outcome": "corrected",
+    "before": "3 vendor blogs (2026) report that Meta's App Review dashboard now estimates about 20 days per round, against the docs' one week. They disagree on timing and wording: one says the dashboard changed on 2 June 2026, one dated 4 August 2026 reports a 20-day wait, and one saw 20 business days on 4 November 2026. We could not see the dashboard.",
+    "after": "3 vendor blogs (2026) report that Meta's App Review dashboard now estimates about 20 days per round, against the docs' one week. They disagree on timing and wording: one says the dashboard changed on 2 June 2026, one dated 4 August 2026 reports a 20-day wait, and one saw 20 business days on 4 November 2026. We could not see the dashboard. [added quote \"It typically takes us less than one week to process your submission\" (https://developers.facebook.com/docs/resp-plat-initiatives/app-review/introduction)]",
+    "source": "https://developers.facebook.com/docs/resp-plat-initiatives/app-review/introduction",
+    "checked_on": "2026-12-07"
+  },
+  {
+    "slug": "instagram",
+    "claim": "/body/composio/move_when: No cited quote covers the missing comment permission or your name on the consent screen.",
+    "outcome": "corrected",
+    "before": "Move to your own Meta app when you need your name on the consent screen or a permission the managed app lacks, such as comment management, but only after a test connection shows Composio's auth config works with a Unified Login app (see blockers). Every user connected through the managed app must reconnect when you move.",
+    "after": "Move to your own Meta app when you need your name on the consent screen or a permission the managed app lacks, such as comment management, but only after a test connection shows Composio's auth config works with a Unified Login app (see blockers). Every user connected through the managed app must reconnect when you move. [added quote \"If a reply-to-comment flow fails because the managed OAuth app does not currently have the required comment permission, use your own Meta OAuth app with that permission configured and approved.\" (https://docs.composio.dev/toolkits/instagram.md); added quote \"Users see your app name when they approve access.\" (https://docs.composio.dev/docs/authentication/custom-app-vs-managed-app.md)]",
+    "source": "https://docs.composio.dev/toolkits/instagram.md",
+    "checked_on": "2026-12-07"
+  },
+  {
+    "slug": "instagram",
+    "claim": "/body/listing/0: The quote covers App Center listing but nothing says users can connect without a listing.",
+    "outcome": "corrected",
+    "before": "No listing is needed to connect users. Live apps can be found through Meta tools and, if eligible, listed in the App Center.",
+    "after": "No listing is needed to connect users. Live apps can be found through Meta tools and, if eligible, listed in the App Center. [added quote \"Apps in Live mode can request permissions from anyone, but only permissions approved through App Review.\" (https://developers.facebook.com/documentation/development/build-and-test/app-modes.md)]",
+    "source": "https://developers.facebook.com/documentation/development/build-and-test/app-modes.md",
+    "checked_on": "2026-12-07"
+  },
+  {
+    "slug": "instagram",
+    "claim": "/body/steps/8/claim: No cited quote says a rejection means resubmitting and waiting again; Meta docs do not say it, a vendor blog does.",
+    "outcome": "corrected",
+    "before": "Meta reviews the submission. A rejection means fixing and submitting again, which starts a new wait.",
+    "after": "Meta reviews the submission. A rejection means fixing and submitting again, which starts a new wait. [added quote \"If we are unable to access your app to test it, your entire submission will be rejected.\" (https://developers.facebook.com/docs/resp-plat-initiatives/app-review/introduction)]",
+    "source": "https://developers.facebook.com/docs/resp-plat-initiatives/app-review/introduction",
+    "checked_on": "2026-12-07"
+  },
+  {
+    "slug": "instagram",
+    "claim": "/body/requirements/2/claim: The quote covers professional accounts in general but not the testing (own account) and every-user cases the claim names.",
+    "outcome": "corrected",
+    "before": "Instagram APIs serve only professional (Business or Creator) accounts, for testing and for every user.",
+    "after": "Instagram APIs serve only professional (Business or Creator) accounts, for testing and for every user. [added quote \"If your app only serves your Instagram professional account or an account you manage, Standard Access is all your app needs.\" (https://developers.facebook.com/documentation/instagram-platform/overview.md); added quote \"You can build an app that serves only an account you own or manage, or an app that serves app users' Instagram professional accounts.\" (https://developers.facebook.com/documentation/instagram-platform/overview.md)]",
+    "source": "https://developers.facebook.com/documentation/instagram-platform/overview.md",
+    "checked_on": "2026-12-07"
+  },
+  {
+    "slug": "instagram",
+    "claim": "/body/requirements/3/claim: Basic settings does not mark the privacy policy URL as required for Live mode; the review guide lists it as a required App Review setting.",
+    "outcome": "corrected",
+    "before": "Both are required to switch the app to Live mode, along with an app icon, category and app purpose.",
+    "after": "The terms of service URL is required to switch the app to Live mode, along with an app icon, category and app purpose. App Review also requires a privacy policy URL. [added quote \"The Terms of Service URL links to the Terms of Service for your app that applies to your app users. This field is required to switch your app to Live mode.\" (https://developers.facebook.com/documentation/development/create-an-app/app-dashboard/basic-settings.md); added quote \"The App Icon represents your app in the App Center. This field is required to switch your app to Live mode.\" (https://developers.facebook.com/documentation/development/create-an-app/app-dashboard/basic-settings.md); added quote \"helps users discover new apps based on their search. This field is required to switch your app to Live mode.\" (https://developers.facebook.com/documentation/development/create-an-app/app-dashboard/basic-settings.md); added quote \"how your app will access and use your data or data of others. This field is required to switch your app to Live mode.\" (https://developers.facebook.com/documentation/development/create-an-app/app-dashboard/basic-settings.md); added quote \"The window that appears displays required settings that can be found in the\" (https://developers.facebook.com/documentation/resp-plat-initiatives/individual-processes/app-review/submission-guide.md)]",
+    "source": "https://developers.facebook.com/documentation/development/create-an-app/app-dashboard/basic-settings.md",
+    "checked_on": "2026-12-07"
+  },
+  {
+    "slug": "instagram",
+    "claim": "/body/gotchas/1: The Instagram default (v1) is visible only in the toolkit page HTML data, which the verifier is served as markdown without it, so no checkable quote states it.",
+    "outcome": "corrected",
+    "before": "Composio's pages show two redirect URIs: the v3 /api/v3/toolkits/auth/callback and the legacy v1 /api/v1/auth-apps/add, which the Instagram auth config uses by default. Copy the one your auth config shows.",
+    "after": "Composio's pages show two redirect URIs: the v3 /api/v3/toolkits/auth/callback and the legacy v1 /api/v1/auth-apps/add, which some toolkit auth configs use by default. Copy the one your auth config shows. [added quote \"Register `https://backend.composio.dev/api/v3/toolkits/auth/callback` as the provider's authorized redirect URI.\" (https://docs.composio.dev/docs/authentication/white-labeling-authentication.md)]",
+    "source": "https://docs.composio.dev/docs/authentication/white-labeling-authentication.md",
+    "checked_on": "2026-12-07"
+  },
+  {
+    "slug": "instagram",
+    "claim": "/body/blockers/0: The Composio toolkit quote with the instagram_business_* defaults is not in the markdown the verifier gets, and nothing cited covered the client ID and secret part.",
+    "outcome": "corrected",
+    "before": "Composio's Instagram auth config defaults to Instagram Login permissions (instagram_business_*) and asks only for a client ID and secret. A new Meta app gets Unified Login, which uses instagram_* permissions and a config_id. Composio does not document this case, so make a test connection before you plan on your own app.",
+    "after": "Composio's Instagram auth config defaults to Instagram Login permissions (instagram_business_*) and asks only for a client ID and secret. A new Meta app gets Unified Login, which uses instagram_* permissions and a config_id. Composio does not document this case, so make a test connection before you plan on your own app. [added quote \"enter your app's client ID, client secret, and scopes.\" (https://docs.composio.dev/docs/migration-guide/managed-to-own-app.md)]",
+    "source": "https://docs.composio.dev/docs/migration-guide/managed-to-own-app.md",
+    "checked_on": "2026-12-07"
+  },
+  {
+    "slug": "instagram",
+    "claim": "Track 3 testers condition moved to the limited stage (master ruling after the first eval round)",
+    "outcome": "corrected",
+    "before": "own_account condition: Testers can grant any permission while the app is in Development mode, so you can test before review.",
+    "after": "limited condition: Testers can grant any permission while the app is in Development mode, so you can test before review.",
+    "source": "https://developers.facebook.com/documentation/development/build-and-test/app-roles.md",
+    "checked_on": "2026-12-07"
+  },
+  {
+    "slug": "instagram",
+    "claim": "Difficulty of track 2, Facebook Login with public_profile and email (master ruling)",
+    "outcome": "corrected",
+    "before": "difficulty: review_for_public_use",
+    "after": "difficulty: self_serve (the docs say these two permissions need no App Review; Business Verification stays an Unverified condition on the unlimited stage)",
+    "source": "https://developers.facebook.com/documentation/facebook-login/guides/permissions/review.md",
+    "checked_on": "2026-12-07"
+  },
+  {
+    "slug": "instagram",
+    "claim": "Blocker: Business Verification for public_profile and email (master ruling)",
+    "outcome": "corrected",
+    "before": "(no blocker)",
+    "after": "Meta's pages disagree on whether these two permissions need Business Verification before people outside your business can grant them. Test it with an outside account before you rely on it.",
+    "source": "https://developers.facebook.com/docs/graph-api/overview/access-levels",
+    "checked_on": "2026-12-07"
+  },
+  {
+    "slug": "instagram",
+    "claim": "/body/gotchas/1: earlier correction reverted; with every quote now sent to the model, the original wording is confirmed and was right",
+    "outcome": "corrected",
+    "before": "Composio's pages show two redirect URIs: the v3 /api/v3/toolkits/auth/callback and the legacy v1 /api/v1/auth-apps/add, which some toolkit auth configs use by default. Copy the one your auth config shows.",
+    "after": "Composio's pages show two redirect URIs: the v3 /api/v3/toolkits/auth/callback and the legacy v1 /api/v1/auth-apps/add, which the Instagram auth config uses by default. Copy the one your auth config shows.",
+    "source": "https://docs.composio.dev/docs/authentication/white-labeling-authentication.md",
+    "checked_on": "2026-12-07"
+  },
+  {
+    "slug": "instagram",
+    "claim": "/body/gotchas/1: restores the earlier correction: no cited quote says the Instagram auth config uses v1 by default (independent check)",
+    "outcome": "corrected",
+    "before": "Composio's pages show two redirect URIs: the v3 /api/v3/toolkits/auth/callback and the legacy v1 /api/v1/auth-apps/add, which the Instagram auth config uses by default. Copy the one your auth config shows.",
+    "after": "Composio's pages show two redirect URIs: the v3 /api/v3/toolkits/auth/callback and the legacy v1 /api/v1/auth-apps/add, which some toolkit auth configs use by default. Copy the one your auth config shows.",
+    "source": "https://docs.composio.dev/docs/authentication/white-labeling-authentication.md",
+    "checked_on": "2026-12-07"
   }
 ]

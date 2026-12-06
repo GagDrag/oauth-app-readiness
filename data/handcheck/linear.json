@@ -259,5 +259,104 @@
     "after": "[agent] Read the default redirect URI and default scopes from the auth fields on Composio's Linear toolkit page, and list the scopes your tools need. No login or secret is needed. / [you] Create a Linear auth config in Composio with your client ID and secret. Check that the redirect URI the form shows is the one in the OAuth app, and remove the default scopes your tools do not need. Corrects a master ruling: the auth config needs client_id and client_secret at creation (auth_config_creation.required), so no agent step can create it.",
     "source": "https://docs.composio.dev/toolkits/linear",
     "checked_on": "2026-12-07"
+  },
+  {
+    "slug": "linear",
+    "claim": "/body/composio/own_vs_managed: \"The easy path\" is a judgment no quote states (Composio also has a managed Linear app); the distribution fact is supported.",
+    "outcome": "corrected",
+    "before": "Your own OAuth app is the easy path on Linear: set its distribution to public and other workspaces can install it.",
+    "after": "Your own OAuth app works for other workspaces on Linear: set its distribution to public and other workspaces can install it.",
+    "source": "https://linear.app/developers/oauth-app-manifests",
+    "checked_on": "2026-12-07"
+  },
+  {
+    "slug": "linear",
+    "claim": "/body/customer_approval/0: No quote gave the date or the owner-on-Enterprise rule; the changelog date and the full sentence on the docs page do.",
+    "outcome": "corrected",
+    "before": "Since 2026-09-03, workspaces on any paid plan can require admin approval before members install third-party apps. It is off until a workspace admin (the owner on Enterprise) turns it on.",
+    "after": "Since 2026-09-03, workspaces on any paid plan can require admin approval before members install third-party apps. It is off until a workspace admin (the owner on Enterprise) turns it on. [replaced quote \"can turn on third-party application approvals from Settings > Administration > Security\" with \"A workspace owner in an Enterprise workspace—or a workspace admin in any other paid workspace—can turn on third-party application approvals from Settings > Administration > Security\"; added quote \"September 3, 2026\" (https://linear.app/changelog/2026-09-03-priority-inbox)]",
+    "source": "https://linear.app/docs/third-party-application-approvals",
+    "checked_on": "2026-12-07"
+  },
+  {
+    "slug": "linear",
+    "claim": "/body/steps/1/claim: docs.composio.dev serves the verifier markdown (Accept text/plain), which lacks the HTML-only auth field labels; the markdown states the redirect URI field and default scopes.",
+    "outcome": "corrected",
+    "before": "Read the default redirect URI and default scopes from the auth fields on Composio's Linear toolkit page, and list the scopes your tools need. No login or secret is needed.",
+    "after": "Read the default redirect URI and default scopes from the auth fields on Composio's Linear toolkit page, and list the scopes your tools need. No login or secret is needed. [added quote \"It must exactly match the `oauth_redirect_uri` field in your Composio auth config.\" (https://docs.composio.dev/toolkits/linear.md); added quote \"The default auth config requests `read`, `write`, `issues:create`, and `comments:create`.\" (https://docs.composio.dev/toolkits/linear.md)]",
+    "source": "https://docs.composio.dev/toolkits/linear.md",
+    "checked_on": "2026-12-07"
+  },
+  {
+    "slug": "linear",
+    "claim": "/body/steps/2/claim: The one quote only says manifests exist; the prefilled link, distribution and redirect URI fields are on the same page.",
+    "outcome": "corrected",
+    "before": "Build a prefilled link or JSON manifest for the OAuth app, with distribution public and the default redirect URI.",
+    "after": "Build a prefilled link or JSON manifest for the OAuth app, with distribution public and the default redirect URI. [added quote \"Use URL parameters when you want to send someone directly to a pre-filled app setup page.\" (https://linear.app/developers/oauth-app-manifests); added quote \"Whether the app should be available only in the current workspace or installable by other workspaces.\" (https://linear.app/developers/oauth-app-manifests); added quote \"A redirect URI registered for the OAuth app.\" (https://linear.app/developers/oauth-app-manifests)]",
+    "source": "https://linear.app/developers/oauth-app-manifests",
+    "checked_on": "2026-12-07"
+  },
+  {
+    "slug": "linear",
+    "claim": "/body/steps/3/claim: The quote never says which page needs admin or that the link opens a prefilled form; the longer sentence and the manifest quote do.",
+    "outcome": "corrected",
+    "before": "As a workspace admin, open the link logged in to Linear, check the form and submit it.",
+    "after": "As a workspace admin, open the link logged in to Linear, check the form and submit it. [replaced quote \"Admin permissions in your workspace are necessary to view this page.\" with \"Create and manage webhooks and OAuth applications in Settings > Administration > API. Admin permissions in your workspace are necessary to view this page.\"; added quote \"Use URL parameters when you want to send someone directly to a pre-filled app setup page.\" (https://linear.app/developers/oauth-app-manifests)]",
+    "source": "https://linear.app/docs/api-and-webhooks",
+    "checked_on": "2026-12-07"
+  },
+  {
+    "slug": "linear",
+    "claim": "/body/requirements/3/claim: No quote said a company is not needed for the app itself; the manifest's developer.name field accepts a person or a company.",
+    "outcome": "corrected",
+    "before": "Not needed for the app itself. The Integration Directory accepts apps from formal companies.",
+    "after": "Not needed for the app itself. The Integration Directory accepts apps from formal companies. [added quote \"The person or company responsible for the application.\" (https://linear.app/developers/oauth-app-manifests)]",
+    "source": "https://linear.app/developers/oauth-app-manifests",
+    "checked_on": "2026-12-07"
+  },
+  {
+    "slug": "linear",
+    "claim": "/body/gotchas/2: The second quote stops before the scope list, so no quote shows admin in it; the page lists admin first, so the disagreement is real.",
+    "outcome": "corrected",
+    "before": "Composio's pages disagree on the default scopes: the toolkit page lists read, write, issues:create and comments:create and makes admin optional, while composio.dev/auth/linear lists admin too. Check the Scopes field of your auth config.",
+    "after": "Composio's pages disagree on the default scopes: the toolkit page lists read, write, issues:create and comments:create and makes admin optional, while composio.dev/auth/linear lists admin too. Check the Scopes field of your auth config. [replaced quote \"By default, Composio will have the following scopes:\" with \"By default, Composio will have the following scopes: admin - Admin Access read - Read Access write - Write Access\"]",
+    "source": "https://composio.dev/auth/linear",
+    "checked_on": "2026-12-07"
+  },
+  {
+    "slug": "linear",
+    "claim": "/body/gotchas/4: \"Higher limits on Business and Enterprise\" is in no quote (the model also saw only the first quote); the plan table on the same page states it, and the numbers are in the other cited quotes.",
+    "outcome": "corrected",
+    "before": "OAuth apps get 5,000 requests and 2,000,000 complexity points per hour per user, with higher limits on Business and Enterprise plans. Linear support can raise them case by case.",
+    "after": "OAuth apps get 5,000 requests and 2,000,000 complexity points per hour per user, with higher limits on Business and Enterprise plans. Linear support can raise them case by case. [added quote \"Business 2x standard limits Enterprise 5x standard limits\" (https://linear.app/developers/rate-limiting)]",
+    "source": "https://linear.app/developers/rate-limiting",
+    "checked_on": "2026-12-07"
+  },
+  {
+    "slug": "linear",
+    "claim": "/body/gotchas/6: No quote names backend.composio.dev; the sentence right after the cited heading does.",
+    "outcome": "corrected",
+    "before": "If you want the redirect URI on your own domain, Composio documents a 302 forwarder. The browser still passes through backend.composio.dev.",
+    "after": "If you want the redirect URI on your own domain, Composio documents a 302 forwarder. The browser still passes through backend.composio.dev. [added quote \"The browser still visits `backend.composio.dev` after your endpoint.\" (https://docs.composio.dev/docs/authentication/white-labeling-authentication.md)]",
+    "source": "https://docs.composio.dev/docs/authentication/white-labeling-authentication.md",
+    "checked_on": "2026-12-07"
+  },
+  {
+    "slug": "linear",
+    "claim": "/body/gotchas/8: The one quote is a single report and says nothing about actor=app; only 2 comments state 503 and the fix comes from a contributor's comment.",
+    "outcome": "corrected",
+    "before": "3 developer reports in one n8n issue: authorizing with the old actor=application value returned HTTP 503 until the URL used actor=app.",
+    "after": "3 developers in one n8n issue hit an error authorizing with the old actor=application value (2 said HTTP 503); a contributor said to use actor=app instead. [added quote \"I can confirm it works fine with Actor = User, but when using Actor = Application, then it fails with the same error 503 reported here.\" (https://github.com/n8n-io/n8n/issues/16250); added quote \"This happens because the OAuth page opens with the wrong actor parameter\" (https://github.com/n8n-io/n8n/issues/16250); added quote \"You can connect your app by taking the URL that opens and replacing the actor value.\" (https://github.com/n8n-io/n8n/issues/16250)]",
+    "source": "https://github.com/n8n-io/n8n/issues/16250",
+    "checked_on": "2026-12-07"
+  },
+  {
+    "slug": "linear",
+    "claim": "/body/blockers/0: The quote said a reason may be given but not that the member sees it or that a denial holds for later installs; the next sentences say both.",
+    "outcome": "corrected",
+    "before": "An admin who denies your app blocks that workspace. The member who asked sees the admin's reason, if one was given.",
+    "after": "An admin who denies your app blocks that workspace. The member who asked sees the admin's reason, if one was given. [replaced quote \"When denying a request, they can include an optional reason.\" with \"When denying a request, they can include an optional reason. This reason will be shared with the member who made the request.\"; added quote \"If the application has already been denied previously, Linear will let the requestor know and share the reason.\" (https://linear.app/docs/third-party-application-approvals)]",
+    "source": "https://linear.app/docs/third-party-application-approvals",
+    "checked_on": "2026-12-07"
   }
 ]

@@ -214,5 +214,131 @@
     "after": "[agent] Read the default redirect URI and default scopes from the auth fields on Composio's Slack toolkit page, and list the scopes your tools need. No login or secret is needed. / [you] Create a Composio auth config with your own client ID and secret, plus the verification token if you use triggers. Check that the redirect URI the form shows is the one in the Slack app, and trim the default scopes to the ones you added. Corrects a master ruling: the auth config needs client_id and client_secret at creation (auth_config_creation.required), so no agent step can create it.",
     "source": "https://docs.composio.dev/toolkits/slack",
     "checked_on": "2026-12-07"
+  },
+  {
+    "slug": "slack",
+    "claim": "/body/summary: No quote says the history cap applies only to apps outside the Marketplace; the full sentence the fourth quote was cut from does (the model also saw only the first quote).",
+    "outcome": "corrected",
+    "before": "Start on Composio's Standard managed app, which Slack has approved: your own Slack app has its history reads capped in other workspaces until it has 10 active installs and passes Marketplace review.",
+    "after": "Start on Composio's Standard managed app, which Slack has approved: your own Slack app has its history reads capped in other workspaces until it has 10 active installs and passes Marketplace review. [replaced quote \"targeted rate limit changes to two specific Web API methods\" with \"We're making targeted rate limit changes to two specific Web API methods: the conversations.history and conversations.replies methods, only for apps distributed outside of the Slack App Marketplace .\"]",
+    "source": "https://docs.slack.dev/changelog/2025/05/29/rate-limit-changes-for-non-marketplace-apps",
+    "checked_on": "2026-12-07"
+  },
+  {
+    "slug": "slack",
+    "claim": "/body/tracks/0/stages/limited/time: The same page says some workspaces allow only Marketplace apps or need admin approval, so \"any workspace can then install\" overstates; the link itself is supported.",
+    "outcome": "corrected",
+    "before": "Same day. You turn on public distribution yourself by finishing a checklist, with no review, and any workspace can then install from your link.",
+    "after": "Same day. You turn on public distribution yourself by finishing a checklist, with no review, and you then get a link other workspaces can install from. [added quote \"Once distribution is enabled, you'll get access to an embeddable Add to Slack button, a shareable URL that kicks off the installation process when clicked\" (https://docs.slack.dev/distribution/)]",
+    "source": "https://docs.slack.dev/distribution/",
+    "checked_on": "2026-12-07"
+  },
+  {
+    "slug": "slack",
+    "claim": "/body/tracks/0/stages/limited/conditions/1: The quote is an answer cut from its question, so it never mentions the not-listed notice; the question line names it.",
+    "outcome": "corrected",
+    "before": "Members who install your unlisted app see a notice that it is not listed in the Slack Marketplace. Listing removes it.",
+    "after": "Members who install your unlisted app see a notice that it is not listed in the Slack Marketplace. Listing removes it. [replaced quote \"When a member of a Slack workspace tries to install a non-Marketplace app.\" with \"When do users see \"This app isn't listed in the Slack Marketplace…\"? When a member of a Slack workspace tries to install a non-Marketplace app.\"]",
+    "source": "https://docs.composio.dev/toolkits/slack.md",
+    "checked_on": "2026-12-07"
+  },
+  {
+    "slug": "slack",
+    "claim": "/body/tracks/0/traction_gate/1: The quote gives only the 30-day wait; \"not reviewed\" and the 10-workspace/20-MAU thresholds are in the sentences above it.",
+    "outcome": "corrected",
+    "before": "Low-usage submissions (under 10 active workspaces and under 20 monthly active users) are not reviewed and cannot resubmit for 30 days.",
+    "after": "Low-usage submissions (under 10 active workspaces and under 20 monthly active users) are not reviewed and cannot resubmit for 30 days. [added quote \"Slack Marketplace submissions that meet the low-usage criteria will not be reviewed.\" (https://docs.slack.dev/changelog/2026/11/02/slack-marketplace-submission-criteria); added quote \"is installed on fewer than 10 active workspaces, and has fewer than 20 monthly active users\" (https://docs.slack.dev/changelog/2026/11/02/slack-marketplace-submission-criteria)]",
+    "source": "https://docs.slack.dev/changelog/2026/11/02/slack-marketplace-submission-criteria",
+    "checked_on": "2026-12-07"
+  },
+  {
+    "slug": "slack",
+    "claim": "/body/composio/move_when: The managed-auth quote is not found: docs.composio.dev serves the verifier markdown that omits the HTML-only Slack section, so the move reasons are unquoted; the Slack toolkit markdown states them.",
+    "outcome": "corrected",
+    "before": "Move to your own Slack app when you need message triggers under your own name, or scopes neither managed app requests. Moving off the managed app forces every user to reconnect.",
+    "after": "Move to your own Slack app when you need message triggers under your own name, or scopes neither managed app requests. Moving off the managed app forces every user to reconnect. [added quote \"Use your own Slack app when you want your own branding, specific scopes, or full control over the app\" (https://docs.composio.dev/toolkits/slack.md); added quote \"Use the Legacy managed app or your own Slack app for those triggers.\" (https://docs.composio.dev/toolkits/slack.md)]",
+    "source": "https://docs.composio.dev/toolkits/slack.md",
+    "checked_on": "2026-12-07"
+  },
+  {
+    "slug": "slack",
+    "claim": "/body/composio/own_vs_managed: No quote ties the slow limit to new installs of non-Marketplace apps or names the not-listed warning; these quotes do.",
+    "outcome": "corrected",
+    "before": "Your own app can be worse than Standard. Until Slack lists it in the Marketplace, installers see a not-listed-in-Marketplace warning and new installs in other workspaces get the slow history limit, while Standard is already approved.",
+    "after": "Your own app can be worse than Standard. Until Slack lists it in the Marketplace, installers see a not-listed-in-Marketplace warning and new installs in other workspaces get the slow history limit, while Standard is already approved. [replaced quote \"When a member of a Slack workspace tries to install a non-Marketplace app.\" with \"When do users see \"This app isn't listed in the Slack Marketplace…\"? When a member of a Slack workspace tries to install a non-Marketplace app.\"; added quote \"New non-Marketplace applications and new installations of existing non-Marketplace applications will be subject to the updated rate limits immediately, as of May 29, 2025.\" (https://docs.slack.dev/changelog/2025/05/29/rate-limit-changes-for-non-marketplace-apps)]",
+    "source": "https://docs.composio.dev/toolkits/slack.md",
+    "checked_on": "2026-12-07"
+  },
+  {
+    "slug": "slack",
+    "claim": "/body/listing/0: The terms say Marketplace submission is the route \"for most Applications\", not all, and the no-commercial-distribution rule was unquoted.",
+    "outcome": "corrected",
+    "before": "The Marketplace listing is also the production gate for commercial use. A new submission needs a demo video.",
+    "after": "For most apps, the Marketplace listing is also the production gate for commercial use. A new submission needs a demo video. [added quote \"You may not Commercially Distribute an Application that integrates with the Slack APIs unless you are authorised to do so under a separate agreement with Slack or our parent company, Salesforce.\" (https://slack.com/terms/api)]",
+    "source": "https://slack.com/terms/api",
+    "checked_on": "2026-12-07"
+  },
+  {
+    "slug": "slack",
+    "claim": "/body/steps/1/claim: docs.composio.dev serves the verifier markdown (Accept text/plain) without the HTML-only auth field labels; the markdown states the redirect URI and default scopes.",
+    "outcome": "corrected",
+    "before": "Read the default redirect URI and default scopes from the auth fields on Composio's Slack toolkit page, and list the scopes your tools need. No login or secret is needed.",
+    "after": "Read the default redirect URI and default scopes from the auth fields on Composio's Slack toolkit page, and list the scopes your tools need. No login or secret is needed. [added quote \"enter `https://backend.composio.dev/api/v1/auth-apps/add`\" (https://docs.composio.dev/toolkits/slack.md); added quote \"The default auth config requests a broad set covering channels, groups, DMs, chat, files, reactions, pins, reminders, search, usergroups, and users.\" (https://docs.composio.dev/toolkits/slack.md)]",
+    "source": "https://docs.composio.dev/toolkits/slack.md",
+    "checked_on": "2026-12-07"
+  },
+  {
+    "slug": "slack",
+    "claim": "/body/steps/3/claim: No quote says the scopes go in as user token scopes; the setup step does.",
+    "outcome": "corrected",
+    "before": "Add the default redirect URI, and add every scope on your list as a user token scope.",
+    "after": "Add the default redirect URI, and add every scope on your list as a user token scope. [added quote \"On the same page, under **Scopes** → **User Token Scopes**, add the scopes your auth config will request.\" (https://docs.composio.dev/toolkits/slack.md)]",
+    "source": "https://docs.composio.dev/toolkits/slack.md",
+    "checked_on": "2026-12-07"
+  },
+  {
+    "slug": "slack",
+    "claim": "/body/steps/4/claim: The verification-token part is in no quote; the same page states it.",
+    "outcome": "corrected",
+    "before": "Create a Composio auth config with your own client ID and secret, plus the verification token if you use triggers. Check that the redirect URI the form shows is the one in the Slack app, and trim the default scopes to the ones you added.",
+    "after": "Create a Composio auth config with your own client ID and secret, plus the verification token if you use triggers. Check that the redirect URI the form shows is the one in the Slack app, and trim the default scopes to the ones you added. [added quote \"Paste the Verification Token if you need Slack triggers\" (https://docs.composio.dev/toolkits/slack.md)]",
+    "source": "https://docs.composio.dev/toolkits/slack.md",
+    "checked_on": "2026-12-07"
+  },
+  {
+    "slug": "slack",
+    "claim": "/body/steps/7/claim: The quote only describes the default (no approval); the distribution page says installs then wait for an admin to approve the request.",
+    "outcome": "corrected",
+    "before": "Workspaces with app approval on wait for an owner to approve your app.",
+    "after": "Workspaces with app approval on wait for an owner to approve your app. [added quote \"Workspaces can also enable admin approval requirements so that users can't directly install apps, but can request installation via a guided interface. Administrators can then screen these requests and selectively approve apps for installation.\" (https://docs.slack.dev/distribution/)]",
+    "source": "https://docs.slack.dev/distribution/",
+    "checked_on": "2026-12-07"
+  },
+  {
+    "slug": "slack",
+    "claim": "/body/gotchas/1: Slack's caveat names user token *:history scopes and a clear use case, not search scopes, and the quote was cut before both.",
+    "outcome": "corrected",
+    "before": "Composio's default scopes include user-token history and search scopes, which Slack says it is unlikely to approve without a clear use case. Trim them before you submit.",
+    "after": "Composio's default scopes include user-token history scopes, which Slack says it is unlikely to approve without a clear use case. Trim them before you submit. [replaced quote \"We are unlikely to approve broad access to workspace message/file data\" with \"We are unlikely to approve broad access to workspace message/file data (e.g. user token * :history scopes) without a clear use case that requires them\"]",
+    "source": "https://docs.slack.dev/slack-marketplace/slack-marketplace-app-guidelines-and-requirements",
+    "checked_on": "2026-12-07"
+  },
+  {
+    "slug": "slack",
+    "claim": "/body/agent_can/0: The quote only says the method creates an app; the sample response shows client_id and client_secret come back.",
+    "outcome": "corrected",
+    "before": "With an app configuration token, an agent can create the app by API and get its client ID and secret back.",
+    "after": "With an app configuration token, an agent can create the app by API and get its client ID and secret back. [added quote \"\"credentials\" : { \"client_id\" : \"...\" , \"client_secret\" : \"...\"\" (https://docs.slack.dev/reference/methods/apps.manifest.create)]",
+    "source": "https://docs.slack.dev/reference/methods/apps.manifest.create",
+    "checked_on": "2026-12-07"
+  },
+  {
+    "slug": "slack",
+    "claim": "Difficulty of track 1 (master ruling after the first eval round)",
+    "outcome": "corrected",
+    "before": "difficulty: heavy_review",
+    "after": "difficulty: review_for_public_use",
+    "source": "https://docs.slack.dev/slack-marketplace/slack-marketplace-review-guide",
+    "checked_on": "2026-12-07"
   }
 ]

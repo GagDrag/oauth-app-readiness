@@ -62,6 +62,7 @@
       }
     ],
     "field_notes": [],
+    "official_domains": [],
     "run": {
       "model": "",
       "cost_usd": 0,
@@ -104,7 +105,7 @@
                 }
               ],
               "checked_on": "2026-12-06",
-              "verify": "pending"
+              "verify": "confirmed"
             },
             "conditions": [
               {
@@ -121,7 +122,7 @@
                   }
                 ],
                 "checked_on": "2026-12-06",
-                "verify": "pending"
+                "verify": "confirmed"
               }
             ]
           },
@@ -140,20 +141,24 @@
             "band": "minutes",
             "time": {
               "text": "Any LinkedIn member can connect as soon as the two products are on your app. There is no production review.",
-              "level": "docs",
+              "level": "unverified",
               "sources": [
                 {
                   "url": "https://learn.microsoft.com/en-us/linkedin/shared/authentication/getting-access",
                   "quote": "Open Permissions are the only permissions that are available to all developers without special approval."
+                },
+                {
+                  "url": "https://learn.microsoft.com/en-us/linkedin/shared/authentication/getting-access",
+                  "quote": "The following permissions are available to all developers, and may be added via self-service through the LinkedIn Developer Portal , under the Products tab on your application page."
                 }
               ],
               "checked_on": "2026-12-06",
-              "verify": "pending"
+              "verify": "downgraded"
             },
             "conditions": [
               {
                 "text": "Access tokens last 60 days and self-serve apps get no refresh token, so users must reconnect about every 60 days.",
-                "level": "docs",
+                "level": "unverified",
                 "sources": [
                   {
                     "url": "https://learn.microsoft.com/en-us/linkedin/shared/authentication/authorization-code-flow",
@@ -165,7 +170,7 @@
                   }
                 ],
                 "checked_on": "2026-12-06",
-                "verify": "pending"
+                "verify": "downgraded"
               },
               {
                 "text": "Share on LinkedIn allows 150 requests per member and 100,000 per app per day.",
@@ -177,7 +182,7 @@
                   }
                 ],
                 "checked_on": "2026-12-06",
-                "verify": "pending"
+                "verify": "confirmed"
               }
             ]
           }
@@ -203,7 +208,7 @@
             "band": "unknown",
             "time": {
               "text": "No call works until LinkedIn approves the Development tier, and LinkedIn publishes no time. 3 developer reports (GitHub, 2026) were still waiting: one submitted on 2026-07-20, one opened on 2026-11-04, one wrote on 2026-12-01 that it was waiting on review.",
-              "level": "community",
+              "level": "unverified",
               "sources": [
                 {
                   "url": "https://github.com/msmalley/smalley-website/issues/31",
@@ -220,10 +225,26 @@
                 {
                   "url": "https://github.com/Derinbay-Labs/halimiz-podcast/issues/54",
                   "quote": "waiting on LinkedIn's review"
+                },
+                {
+                  "url": "https://learn.microsoft.com/en-us/linkedin/marketing/community-management-app-review",
+                  "quote": "If your application is reviewed and approved, you'll get Community Management Development tier access."
+                },
+                {
+                  "url": "https://www.getphyllo.com/post/linkedin-api-access-in-2026-partner-program-approval-timeline-alternatives",
+                  "quote": "LinkedIn publishes no target timeline"
+                },
+                {
+                  "url": "https://github.com/PlaybookMediaLLC/shots/issues/417",
+                  "quote": "opened on Nov 4, 2026"
+                },
+                {
+                  "url": "https://github.com/Derinbay-Labs/halimiz-podcast/issues/54",
+                  "quote": "commented on Dec 1, 2026"
                 }
               ],
               "checked_on": "2026-12-06",
-              "verify": "pending"
+              "verify": "downgraded"
             },
             "conditions": [
               {
@@ -240,7 +261,7 @@
                   }
                 ],
                 "checked_on": "2026-12-06",
-                "verify": "pending"
+                "verify": "confirmed"
               },
               {
                 "text": "Only registered legal organizations with a commercial use case qualify. Individuals and unregistered projects are refused.",
@@ -252,11 +273,11 @@
                   }
                 ],
                 "checked_on": "2026-12-06",
-                "verify": "pending"
+                "verify": "confirmed"
               },
               {
                 "text": "A rejection burns the app: it cannot re-apply, so you create a new app and start over. The exception is an \"Insufficient Details\" outcome, which gets a Reapply button on the same app.",
-                "level": "docs",
+                "level": "unverified",
                 "sources": [
                   {
                     "url": "https://learn.microsoft.com/en-us/linkedin/marketing/community-management-app-review",
@@ -264,11 +285,11 @@
                   },
                   {
                     "url": "https://learn.microsoft.com/en-us/linkedin/shared/linkedin-api-partner-support-guide",
-                    "quote": "and the Reapply flow is enabled, allowing you to submit a new request without creating a new application."
+                    "quote": "In all such scenarios, the request is marked as Insufficient Details , and the Reapply flow is enabled, allowing you to submit a new request without creating a new application."
                   }
                 ],
                 "checked_on": "2026-12-06",
-                "verify": "pending"
+                "verify": "downgraded"
               }
             ]
           },
@@ -284,7 +305,7 @@
                 }
               ],
               "checked_on": "2026-12-06",
-              "verify": "pending"
+              "verify": "confirmed"
             },
             "conditions": [
               {
@@ -301,7 +322,7 @@
                   }
                 ],
                 "checked_on": "2026-12-06",
-                "verify": "pending"
+                "verify": "confirmed"
               },
               {
                 "text": "Apply for the Standard tier within twelve months or LinkedIn removes your access.",
@@ -313,7 +334,7 @@
                   }
                 ],
                 "checked_on": "2026-12-06",
-                "verify": "pending"
+                "verify": "confirmed"
               }
             ]
           },
@@ -334,10 +355,14 @@
                 {
                   "url": "https://www.getphyllo.com/post/linkedin-api-access-in-2026-partner-program-approval-timeline-alternatives",
                   "quote": "Plan for three to four months."
+                },
+                {
+                  "url": "https://learn.microsoft.com/en-us/linkedin/marketing/community-management-app-review",
+                  "quote": "To get access to Standard tier, you'll be required to complete this access request form and submit a screen recording of your app. Your application and access request form will be reviewed for the following"
                 }
               ],
               "checked_on": "2026-12-06",
-              "verify": "pending"
+              "verify": "confirmed"
             },
             "conditions": [
               {
@@ -351,10 +376,14 @@
                   {
                     "url": "https://learn.microsoft.com/en-us/linkedin/marketing/community-management/community-management-overview",
                     "quote": "The newly created developer application was used for verification purposes only and can be discarded."
+                  },
+                  {
+                    "url": "https://learn.microsoft.com/en-us/linkedin/marketing/community-management/community-management-overview",
+                    "quote": "Only request Community Management API Development Tier access with new developer applications that don't have access to other API products."
                   }
                 ],
                 "checked_on": "2026-12-06",
-                "verify": "pending"
+                "verify": "confirmed"
               },
               {
                 "text": "A rejected Standard tier request cannot be re-applied on the same app. You create a new app and start again at the Development tier.",
@@ -366,7 +395,7 @@
                   }
                 ],
                 "checked_on": "2026-12-06",
-                "verify": "pending"
+                "verify": "confirmed"
               }
             ]
           }
@@ -377,7 +406,7 @@
     "composio": {
       "today": {
         "text": "LinkedIn has a Composio managed app with the default scopes openid, profile, email and w_member_social, so members can connect today. Company Page scopes need your own OAuth app.",
-        "level": "docs",
+        "level": "unverified",
         "sources": [
           {
             "url": "https://docs.composio.dev/toolkits/linkedin.md",
@@ -389,15 +418,15 @@
           },
           {
             "url": "https://docs.composio.dev/toolkits/linkedin.md",
-            "quote": "If you need conflicting scopes, create your own OAuth app with the required permissions."
+            "quote": "For example, `w_member_social` and `r_organization_admin` cannot be used together. If you need conflicting scopes, create your own OAuth app with the required permissions."
           }
         ],
         "checked_on": "2026-12-06",
-        "verify": "pending"
+        "verify": "downgraded"
       },
       "move_when": {
         "text": "Move to your own OAuth app when you hit 429 errors on the shared app, want your own name on the consent screen, or need Company Page scopes. Every connected user must reconnect when you move.",
-        "level": "docs",
+        "level": "unverified",
         "sources": [
           {
             "url": "https://docs.composio.dev/toolkits/linkedin.md",
@@ -410,14 +439,22 @@
           {
             "url": "https://docs.composio.dev/docs/migration-guide/managed-to-own-app.md",
             "quote": "Existing users must reconnect."
+          },
+          {
+            "url": "https://docs.composio.dev/toolkits/linkedin.md",
+            "quote": "Use your own LinkedIn app for production, to avoid the shared app's rate limits and to show your own app name and logo on the consent screen."
+          },
+          {
+            "url": "https://docs.composio.dev/toolkits/linkedin.md",
+            "quote": "For example, `w_member_social` and `r_organization_admin` cannot be used together. If you need conflicting scopes, create your own OAuth app with the required permissions."
           }
         ],
         "checked_on": "2026-12-06",
-        "verify": "pending"
+        "verify": "downgraded"
       },
       "own_vs_managed": {
         "text": "Use your own OAuth app for production: Composio recommends it to avoid the shared app's rate limits and show your own name and logo, and the default scopes need no LinkedIn review.",
-        "level": "docs",
+        "level": "unverified",
         "sources": [
           {
             "url": "https://docs.composio.dev/toolkits/linkedin.md",
@@ -426,10 +463,18 @@
           {
             "url": "https://learn.microsoft.com/en-us/linkedin/shared/authentication/getting-access",
             "quote": "Open Permissions are the only permissions that are available to all developers without special approval."
+          },
+          {
+            "url": "https://learn.microsoft.com/en-us/linkedin/shared/authentication/getting-access",
+            "quote": "The following permissions are available to all developers, and may be added via self-service through the LinkedIn Developer Portal , under the Products tab on your application page."
+          },
+          {
+            "url": "https://learn.microsoft.com/en-us/linkedin/shared/authentication/getting-access",
+            "quote": "Share on LinkedIn w_member_social Member Auth : Post, comment and like posts on behalf of an authenticated member."
           }
         ],
         "checked_on": "2026-12-06",
-        "verify": "pending"
+        "verify": "downgraded"
       }
     },
     "cost": [
@@ -462,7 +507,7 @@
             }
           ],
           "checked_on": "2026-12-06",
-          "verify": "pending"
+          "verify": "confirmed"
         }
       },
       {
@@ -471,15 +516,23 @@
         "time": "5 min",
         "claim": {
           "text": "Create the app (name, Page, privacy policy URL, logo) and add Sign In with LinkedIn using OpenID Connect and Share on LinkedIn. Both are granted without review.",
-          "level": "docs",
+          "level": "unverified",
           "sources": [
             {
               "url": "https://learn.microsoft.com/en-us/linkedin/shared/authentication/getting-access",
               "quote": "may be added via self-service through the LinkedIn Developer Portal"
+            },
+            {
+              "url": "https://docs.composio.dev/toolkits/linkedin.md",
+              "quote": "Enter the app name, your company's LinkedIn page URL, and the logo users see when they authorize."
+            },
+            {
+              "url": "https://learn.microsoft.com/en-us/linkedin/shared/authentication/getting-access",
+              "quote": "The following permissions are available to all developers, and may be added via self-service through the LinkedIn Developer Portal , under the Products tab on your application page."
             }
           ],
           "checked_on": "2026-12-06",
-          "verify": "pending"
+          "verify": "downgraded"
         }
       },
       {
@@ -509,10 +562,18 @@
             {
               "url": "https://docs.composio.dev/toolkits/linkedin",
               "quote": "Scopes to request from the user, comma separated"
+            },
+            {
+              "url": "https://docs.composio.dev/toolkits/linkedin.md",
+              "quote": "add the authorized redirect URL `https://backend.composio.dev/api/v1/auth-apps/add`"
+            },
+            {
+              "url": "https://docs.composio.dev/toolkits/linkedin.md",
+              "quote": "The default auth config requests `openid`, `profile`, `email`, and `w_member_social`."
             }
           ],
           "checked_on": "2026-12-07",
-          "verify": "pending"
+          "verify": "confirmed"
         }
       },
       {
@@ -534,10 +595,14 @@
             {
               "url": "https://docs.composio.dev/docs/migration-guide/managed-to-own-app.md",
               "quote": "Copy the **Redirect URI** from the form into your provider app's list of authorized redirect URIs."
+            },
+            {
+              "url": "https://docs.composio.dev/toolkits/linkedin.md",
+              "quote": "Your LinkedIn app must have access to every scope you request."
             }
           ],
           "checked_on": "2026-12-07",
-          "verify": "pending"
+          "verify": "confirmed"
         }
       },
       {
@@ -566,7 +631,7 @@
             }
           ],
           "checked_on": "2026-12-06",
-          "verify": "pending"
+          "verify": "confirmed"
         }
       },
       {
@@ -583,7 +648,7 @@
             }
           ],
           "checked_on": "2026-12-06",
-          "verify": "pending"
+          "verify": "confirmed"
         }
       },
       {
@@ -601,10 +666,14 @@
             {
               "url": "https://learn.microsoft.com/en-us/linkedin/marketing/community-management-app-review",
               "quote": "Personal email addresses won't pass the vetting process."
+            },
+            {
+              "url": "https://learn.microsoft.com/en-us/linkedin/marketing/community-management-app-review",
+              "quote": "Be prepared to share your business email address and your organization’s legal name, registered address, website, and privacy policy."
             }
           ],
           "checked_on": "2026-12-06",
-          "verify": "pending"
+          "verify": "confirmed"
         }
       },
       {
@@ -621,7 +690,7 @@
             }
           ],
           "checked_on": "2026-12-06",
-          "verify": "pending"
+          "verify": "confirmed"
         }
       },
       {
@@ -642,7 +711,7 @@
             }
           ],
           "checked_on": "2026-12-06",
-          "verify": "pending"
+          "verify": "confirmed"
         }
       },
       {
@@ -676,7 +745,7 @@
             }
           ],
           "checked_on": "2026-12-06",
-          "verify": "pending"
+          "verify": "confirmed"
         }
       },
       {
@@ -692,7 +761,7 @@
             }
           ],
           "checked_on": "2026-12-06",
-          "verify": "pending"
+          "verify": "confirmed"
         }
       },
       {
@@ -708,7 +777,7 @@
             }
           ],
           "checked_on": "2026-12-06",
-          "verify": "pending"
+          "verify": "confirmed"
         }
       },
       {
@@ -724,7 +793,7 @@
             }
           ],
           "checked_on": "2026-12-06",
-          "verify": "pending"
+          "verify": "confirmed"
         }
       },
       {
@@ -732,7 +801,7 @@
         "need": "depends",
         "claim": {
           "text": "The app form asks for a URL. The Community Management Standard tier review checks it is valid.",
-          "level": "docs",
+          "level": "unverified",
           "sources": [
             {
               "url": "https://learn.microsoft.com/en-us/linkedin/marketing/community-management-app-review",
@@ -740,7 +809,7 @@
             }
           ],
           "checked_on": "2026-12-06",
-          "verify": "pending"
+          "verify": "downgraded"
         }
       },
       {
@@ -760,14 +829,14 @@
             }
           ],
           "checked_on": "2026-12-06",
-          "verify": "pending"
+          "verify": "confirmed"
         }
       }
     ],
     "gotchas": [
       {
         "text": "Apps that need member sign-in and Company Pages run two LinkedIn apps, because LinkedIn will not add sign-in to a Community Management app. This is the safe default, not proven necessary: LinkedIn does not say whether Standard tier can join a sign-in app. 2 developer reports (GitHub, 2026).",
-        "level": "community",
+        "level": "unverified",
         "sources": [
           {
             "url": "https://github.com/trypostit/trypost/issues/534",
@@ -779,7 +848,7 @@
           }
         ],
         "checked_on": "2026-12-06",
-        "verify": "pending"
+        "verify": "downgraded"
       },
       {
         "text": "Changing the scopes you request invalidates every earlier token, so editing scopes in the auth config forces users to reconnect.",
@@ -791,7 +860,7 @@
           }
         ],
         "checked_on": "2026-12-06",
-        "verify": "pending"
+        "verify": "confirmed"
       },
       {
         "text": "Users must accept all requested scopes or none. Request only what your tools use.",
@@ -803,7 +872,7 @@
           }
         ],
         "checked_on": "2026-12-06",
-        "verify": "pending"
+        "verify": "confirmed"
       },
       {
         "text": "Composio's page says w_member_social and r_organization_admin cannot be used together.",
@@ -815,7 +884,7 @@
           }
         ],
         "checked_on": "2026-12-06",
-        "verify": "pending"
+        "verify": "confirmed"
       },
       {
         "text": "Composio pages show two callback URLs (v1 and v3). Copy the one your auth config shows.",
@@ -827,7 +896,7 @@
           }
         ],
         "checked_on": "2026-12-06",
-        "verify": "pending"
+        "verify": "confirmed"
       },
       {
         "text": "An app name with any part of the LinkedIn or Microsoft names is rejected.",
@@ -839,7 +908,7 @@
           }
         ],
         "checked_on": "2026-12-06",
-        "verify": "pending"
+        "verify": "confirmed"
       },
       {
         "text": "LinkedIn does not publish standard rate limits. Your app's limits show in the Developer Portal after the first call.",
@@ -851,7 +920,7 @@
           }
         ],
         "checked_on": "2026-12-06",
-        "verify": "pending"
+        "verify": "confirmed"
       }
     ],
     "upcoming": [
@@ -867,7 +936,7 @@
             }
           ],
           "checked_on": "2026-12-06",
-          "verify": "pending"
+          "verify": "confirmed"
         }
       }
     ],
@@ -882,11 +951,11 @@
           },
           {
             "url": "https://learn.microsoft.com/en-us/linkedin/shared/linkedin-api-partner-support-guide",
-            "quote": "and the Reapply flow is enabled, allowing you to submit a new request without creating a new application."
+            "quote": "In all such scenarios, the request is marked as Insufficient Details , and the Reapply flow is enabled, allowing you to submit a new request without creating a new application."
           }
         ],
         "checked_on": "2026-12-06",
-        "verify": "pending"
+        "verify": "confirmed"
       },
       {
         "text": "Without a registered legal organization there is no Company Page access through the API.",
@@ -898,7 +967,7 @@
           }
         ],
         "checked_on": "2026-12-06",
-        "verify": "pending"
+        "verify": "confirmed"
       }
     ],
     "agent_can": [
@@ -912,7 +981,7 @@
           }
         ],
         "checked_on": "2026-12-06",
-        "verify": "pending"
+        "verify": "confirmed"
       },
       {
         "text": "No public API to create LinkedIn apps was found, so an agent needs a browser a human has signed in to the Developer Portal.",

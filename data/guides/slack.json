@@ -53,6 +53,7 @@
       }
     ],
     "field_notes": [],
+    "official_domains": [],
     "run": {
       "model": "",
       "cost_usd": 0,
@@ -62,7 +63,7 @@
   "body": {
     "summary": {
       "text": "Start on Composio's Standard managed app, which Slack has approved: your own Slack app has its history reads capped in other workspaces until it has 10 active installs and passes Marketplace review.",
-      "level": "docs",
+      "level": "unverified",
       "sources": [
         {
           "url": "https://docs.composio.dev/toolkits/slack.md",
@@ -78,11 +79,11 @@
         },
         {
           "url": "https://docs.slack.dev/changelog/2025/05/29/rate-limit-changes-for-non-marketplace-apps",
-          "quote": "targeted rate limit changes to two specific Web API methods"
+          "quote": "We're making targeted rate limit changes to two specific Web API methods: the conversations.history and conversations.replies methods, only for apps distributed outside of the Slack App Marketplace ."
         }
       ],
       "checked_on": "2026-12-06",
-      "verify": "pending"
+      "verify": "downgraded"
     },
     "tracks": [
       {
@@ -119,7 +120,7 @@
           "users.profile:read",
           "users.profile:write"
         ],
-        "difficulty": "heavy_review",
+        "difficulty": "review_for_public_use",
         "cost_to_unlimited": "none",
         "stages": {
           "own_account": {
@@ -134,23 +135,27 @@
                 }
               ],
               "checked_on": "2026-12-06",
-              "verify": "pending"
+              "verify": "confirmed"
             },
             "conditions": []
           },
           "limited": {
             "band": "minutes",
             "time": {
-              "text": "Same day. You turn on public distribution yourself by finishing a checklist, with no review, and any workspace can then install from your link.",
-              "level": "docs",
+              "text": "Same day. You turn on public distribution yourself by finishing a checklist, with no review, and you then get a link other workspaces can install from.",
+              "level": "unverified",
               "sources": [
                 {
                   "url": "https://docs.slack.dev/distribution/",
                   "quote": "Ensure all items in the supplied checklist are completed."
+                },
+                {
+                  "url": "https://docs.slack.dev/distribution/",
+                  "quote": "Once distribution is enabled, you'll get access to an embeddable Add to Slack button, a shareable URL that kicks off the installation process when clicked"
                 }
               ],
               "checked_on": "2026-12-06",
-              "verify": "pending"
+              "verify": "downgraded"
             },
             "conditions": [
               {
@@ -171,19 +176,19 @@
                   }
                 ],
                 "checked_on": "2026-12-06",
-                "verify": "pending"
+                "verify": "confirmed"
               },
               {
                 "text": "Members who install your unlisted app see a notice that it is not listed in the Slack Marketplace. Listing removes it.",
-                "level": "docs",
+                "level": "unverified",
                 "sources": [
                   {
                     "url": "https://docs.composio.dev/toolkits/slack.md",
-                    "quote": "When a member of a Slack workspace tries to install a non-Marketplace app."
+                    "quote": "When do users see \"This app isn't listed in the Slack Marketplace…\"? When a member of a Slack workspace tries to install a non-Marketplace app."
                   }
                 ],
                 "checked_on": "2026-12-06",
-                "verify": "pending"
+                "verify": "downgraded"
               },
               {
                 "text": "Composio's history tool can get only 15 messages per page on a non-Marketplace app.",
@@ -195,7 +200,7 @@
                   }
                 ],
                 "checked_on": "2026-12-06",
-                "verify": "pending"
+                "verify": "confirmed"
               },
               {
                 "text": "Slack's API terms forbid commercial distribution without a separate agreement, which for most apps means the Marketplace. Commercial covers paid apps, freemium apps and free apps tied to a paid product.",
@@ -215,7 +220,7 @@
                   }
                 ],
                 "checked_on": "2026-12-06",
-                "verify": "pending"
+                "verify": "confirmed"
               },
               {
                 "text": "If you plan to list, Slack lets you charge before approval while you build up to the install minimum.",
@@ -227,7 +232,7 @@
                   }
                 ],
                 "checked_on": "2026-12-06",
-                "verify": "pending"
+                "verify": "confirmed"
               }
             ]
           },
@@ -247,7 +252,7 @@
                 }
               ],
               "checked_on": "2026-12-06",
-              "verify": "pending"
+              "verify": "confirmed"
             },
             "conditions": [
               {
@@ -260,7 +265,7 @@
                   }
                 ],
                 "checked_on": "2026-12-06",
-                "verify": "pending"
+                "verify": "confirmed"
               },
               {
                 "text": "Resubmitting during the first pass puts you back at the end of the queue.",
@@ -272,7 +277,7 @@
                   }
                 ],
                 "checked_on": "2026-12-06",
-                "verify": "pending"
+                "verify": "confirmed"
               }
             ]
           }
@@ -296,7 +301,7 @@
               }
             ],
             "checked_on": "2026-12-06",
-            "verify": "pending"
+            "verify": "confirmed"
           },
           {
             "text": "Low-usage submissions (under 10 active workspaces and under 20 monthly active users) are not reviewed and cannot resubmit for 30 days.",
@@ -305,10 +310,18 @@
               {
                 "url": "https://docs.slack.dev/changelog/2026/11/02/slack-marketplace-submission-criteria",
                 "quote": "Apps that don’t meet these thresholds will be unable to resubmit for 30 days, which gives developers time to build usage before trying again."
+              },
+              {
+                "url": "https://docs.slack.dev/changelog/2026/11/02/slack-marketplace-submission-criteria",
+                "quote": "Slack Marketplace submissions that meet the low-usage criteria will not be reviewed."
+              },
+              {
+                "url": "https://docs.slack.dev/changelog/2026/11/02/slack-marketplace-submission-criteria",
+                "quote": "is installed on fewer than 10 active workspaces, and has fewer than 20 monthly active users"
               }
             ],
             "checked_on": "2026-12-06",
-            "verify": "pending"
+            "verify": "confirmed"
           }
         ]
       }
@@ -332,11 +345,11 @@
           }
         ],
         "checked_on": "2026-12-06",
-        "verify": "pending"
+        "verify": "confirmed"
       },
       "move_when": {
         "text": "Move to your own Slack app when you need message triggers under your own name, or scopes neither managed app requests. Moving off the managed app forces every user to reconnect.",
-        "level": "docs",
+        "level": "unverified",
         "sources": [
           {
             "url": "https://docs.composio.dev/toolkits/managed-auth",
@@ -345,14 +358,22 @@
           {
             "url": "https://docs.composio.dev/docs/migration-guide/managed-to-own-app.md",
             "quote": "Existing users must reconnect."
+          },
+          {
+            "url": "https://docs.composio.dev/toolkits/slack.md",
+            "quote": "Use your own Slack app when you want your own branding, specific scopes, or full control over the app"
+          },
+          {
+            "url": "https://docs.composio.dev/toolkits/slack.md",
+            "quote": "Use the Legacy managed app or your own Slack app for those triggers."
           }
         ],
         "checked_on": "2026-12-06",
-        "verify": "pending"
+        "verify": "downgraded"
       },
       "own_vs_managed": {
         "text": "Your own app can be worse than Standard. Until Slack lists it in the Marketplace, installers see a not-listed-in-Marketplace warning and new installs in other workspaces get the slow history limit, while Standard is already approved.",
-        "level": "docs",
+        "level": "unverified",
         "sources": [
           {
             "url": "https://docs.composio.dev/toolkits/slack.md",
@@ -364,11 +385,15 @@
           },
           {
             "url": "https://docs.composio.dev/toolkits/slack.md",
-            "quote": "When a member of a Slack workspace tries to install a non-Marketplace app."
+            "quote": "When do users see \"This app isn't listed in the Slack Marketplace…\"? When a member of a Slack workspace tries to install a non-Marketplace app."
+          },
+          {
+            "url": "https://docs.slack.dev/changelog/2025/05/29/rate-limit-changes-for-non-marketplace-apps",
+            "quote": "New non-Marketplace applications and new installations of existing non-Marketplace applications will be subject to the updated rate limits immediately, as of May 29, 2025."
           }
         ],
         "checked_on": "2026-12-06",
-        "verify": "pending"
+        "verify": "downgraded"
       }
     },
     "cost": [
@@ -382,7 +407,7 @@
           }
         ],
         "checked_on": "2026-12-06",
-        "verify": "pending"
+        "verify": "confirmed"
       },
       {
         "text": "Basic developer sandboxes for testing are free, with no payment method.",
@@ -394,13 +419,13 @@
           }
         ],
         "checked_on": "2026-12-06",
-        "verify": "pending"
+        "verify": "confirmed"
       }
     ],
     "listing": [
       {
-        "text": "The Marketplace listing is also the production gate for commercial use. A new submission needs a demo video.",
-        "level": "docs",
+        "text": "For most apps, the Marketplace listing is also the production gate for commercial use. A new submission needs a demo video.",
+        "level": "unverified",
         "sources": [
           {
             "url": "https://slack.com/terms/api",
@@ -409,10 +434,14 @@
           {
             "url": "https://docs.slack.dev/slack-marketplace/slack-marketplace-review-guide",
             "quote": "A short video demo is required for new submissions and for updates that add functionality or scopes."
+          },
+          {
+            "url": "https://slack.com/terms/api",
+            "quote": "You may not Commercially Distribute an Application that integrates with the Slack APIs unless you are authorised to do so under a separate agreement with Slack or our parent company, Salesforce."
           }
         ],
         "checked_on": "2026-12-06",
-        "verify": "pending"
+        "verify": "downgraded"
       },
       {
         "text": "You must add a collaborator to the app before you submit.",
@@ -424,7 +453,7 @@
           }
         ],
         "checked_on": "2026-12-06",
-        "verify": "pending"
+        "verify": "confirmed"
       },
       {
         "text": "Once listed, any new scope needs another review; until then installs that ask for it fail.",
@@ -436,7 +465,7 @@
           }
         ],
         "checked_on": "2026-12-06",
-        "verify": "pending"
+        "verify": "confirmed"
       },
       {
         "text": "Reviews can take several rounds. One team reports 4 rejection rounds over 4 months (1 report).",
@@ -448,7 +477,7 @@
           }
         ],
         "checked_on": "2026-12-06",
-        "verify": "pending"
+        "verify": "confirmed"
       }
     ],
     "customer_approval": [
@@ -462,7 +491,7 @@
           }
         ],
         "checked_on": "2026-12-06",
-        "verify": "pending"
+        "verify": "confirmed"
       },
       {
         "text": "For a non-Marketplace app in a workspace that requires approved apps, the user must be an owner or ask one to approve.",
@@ -474,7 +503,7 @@
           }
         ],
         "checked_on": "2026-12-06",
-        "verify": "pending"
+        "verify": "confirmed"
       },
       {
         "text": "In Enterprise organizations, app approval can be switched on for every workspace by an org policy.",
@@ -486,7 +515,7 @@
           }
         ],
         "checked_on": "2026-12-06",
-        "verify": "pending"
+        "verify": "confirmed"
       }
     ],
     "steps": [
@@ -504,7 +533,7 @@
             }
           ],
           "checked_on": "2026-12-06",
-          "verify": "pending"
+          "verify": "confirmed"
         }
       },
       {
@@ -513,7 +542,7 @@
         "time": "2 min",
         "claim": {
           "text": "Read the default redirect URI and default scopes from the auth fields on Composio's Slack toolkit page, and list the scopes your tools need. No login or secret is needed.",
-          "level": "docs",
+          "level": "unverified",
           "sources": [
             {
               "url": "https://docs.composio.dev/toolkits/slack",
@@ -522,10 +551,18 @@
             {
               "url": "https://docs.composio.dev/toolkits/slack",
               "quote": "Scopes to request from the user, comma separated"
+            },
+            {
+              "url": "https://docs.composio.dev/toolkits/slack.md",
+              "quote": "enter `https://backend.composio.dev/api/v1/auth-apps/add`"
+            },
+            {
+              "url": "https://docs.composio.dev/toolkits/slack.md",
+              "quote": "The default auth config requests a broad set covering channels, groups, DMs, chat, files, reactions, pins, reminders, search, usergroups, and users."
             }
           ],
           "checked_on": "2026-12-07",
-          "verify": "pending"
+          "verify": "downgraded"
         }
       },
       {
@@ -542,7 +579,7 @@
             }
           ],
           "checked_on": "2026-12-06",
-          "verify": "pending"
+          "verify": "confirmed"
         }
       },
       {
@@ -560,10 +597,14 @@
             {
               "url": "https://docs.composio.dev/toolkits/slack.md",
               "quote": "Every scope the auth config requests must also be added to the Slack app, or users see scope errors."
+            },
+            {
+              "url": "https://docs.composio.dev/toolkits/slack.md",
+              "quote": "On the same page, under **Scopes** → **User Token Scopes**, add the scopes your auth config will request."
             }
           ],
           "checked_on": "2026-12-07",
-          "verify": "pending"
+          "verify": "confirmed"
         }
       },
       {
@@ -585,10 +626,14 @@
             {
               "url": "https://docs.composio.dev/docs/migration-guide/managed-to-own-app.md",
               "quote": "Copy the **Redirect URI** from the form into your provider app's list of authorized redirect URIs."
+            },
+            {
+              "url": "https://docs.composio.dev/toolkits/slack.md",
+              "quote": "Paste the Verification Token if you need Slack triggers"
             }
           ],
           "checked_on": "2026-12-07",
-          "verify": "pending"
+          "verify": "confirmed"
         }
       },
       {
@@ -609,7 +654,7 @@
         "time": "5 min",
         "claim": {
           "text": "Finish the distribution checklist and activate public distribution. One item is your own statement that no hard-coded information is left.",
-          "level": "docs",
+          "level": "unverified",
           "sources": [
             {
               "url": "https://docs.slack.dev/distribution/",
@@ -617,7 +662,7 @@
             }
           ],
           "checked_on": "2026-12-06",
-          "verify": "pending"
+          "verify": "downgraded"
         }
       },
       {
@@ -631,10 +676,14 @@
             {
               "url": "https://slack.com/help/articles/222386767-Manage-app-approval-for-your-workspace",
               "quote": "Apps connect third-party services to Slack, and by default, members can install them without approval from a workspace owner."
+            },
+            {
+              "url": "https://docs.slack.dev/distribution/",
+              "quote": "Workspaces can also enable admin approval requirements so that users can't directly install apps, but can request installation via a guided interface. Administrators can then screen these requests and selectively approve apps for installation."
             }
           ],
           "checked_on": "2026-12-06",
-          "verify": "pending"
+          "verify": "confirmed"
         }
       },
       {
@@ -655,7 +704,7 @@
             }
           ],
           "checked_on": "2026-12-06",
-          "verify": "pending"
+          "verify": "confirmed"
         }
       },
       {
@@ -676,7 +725,7 @@
             }
           ],
           "checked_on": "2026-12-06",
-          "verify": "pending"
+          "verify": "confirmed"
         }
       },
       {
@@ -693,7 +742,7 @@
             }
           ],
           "checked_on": "2026-12-06",
-          "verify": "pending"
+          "verify": "confirmed"
         }
       },
       {
@@ -710,7 +759,7 @@
             }
           ],
           "checked_on": "2026-12-06",
-          "verify": "pending"
+          "verify": "confirmed"
         }
       }
     ],
@@ -728,7 +777,7 @@
             }
           ],
           "checked_on": "2026-12-06",
-          "verify": "pending"
+          "verify": "confirmed"
         }
       },
       {
@@ -736,7 +785,7 @@
         "need": "depends",
         "claim": {
           "text": "Needed for a Marketplace submission only.",
-          "level": "docs",
+          "level": "unverified",
           "sources": [
             {
               "url": "https://docs.slack.dev/slack-marketplace/slack-marketplace-review-guide",
@@ -744,7 +793,7 @@
             }
           ],
           "checked_on": "2026-12-06",
-          "verify": "pending"
+          "verify": "downgraded"
         }
       },
       {
@@ -752,7 +801,7 @@
         "need": "depends",
         "claim": {
           "text": "Needed for a Marketplace submission only.",
-          "level": "docs",
+          "level": "unverified",
           "sources": [
             {
               "url": "https://docs.slack.dev/slack-marketplace/slack-marketplace-review-guide",
@@ -760,7 +809,7 @@
             }
           ],
           "checked_on": "2026-12-06",
-          "verify": "pending"
+          "verify": "downgraded"
         }
       },
       {
@@ -790,10 +839,10 @@
           }
         ],
         "checked_on": "2026-12-06",
-        "verify": "pending"
+        "verify": "confirmed"
       },
       {
-        "text": "Composio's default scopes include user-token history and search scopes, which Slack says it is unlikely to approve without a clear use case. Trim them before you submit.",
+        "text": "Composio's default scopes include user-token history scopes, which Slack says it is unlikely to approve without a clear use case. Trim them before you submit.",
         "level": "docs",
         "sources": [
           {
@@ -802,11 +851,11 @@
           },
           {
             "url": "https://docs.slack.dev/slack-marketplace/slack-marketplace-app-guidelines-and-requirements",
-            "quote": "We are unlikely to approve broad access to workspace message/file data"
+            "quote": "We are unlikely to approve broad access to workspace message/file data (e.g. user token * :history scopes) without a clear use case that requires them"
           }
         ],
         "checked_on": "2026-12-06",
-        "verify": "pending"
+        "verify": "confirmed"
       },
       {
         "text": "Turning public distribution off uninstalls the app from every other workspace.",
@@ -818,7 +867,7 @@
           }
         ],
         "checked_on": "2026-12-06",
-        "verify": "pending"
+        "verify": "confirmed"
       },
       {
         "text": "Token rotation cannot be turned off once on, and tokens then expire every 12 hours.",
@@ -834,7 +883,7 @@
           }
         ],
         "checked_on": "2026-12-06",
-        "verify": "pending"
+        "verify": "confirmed"
       },
       {
         "text": "Apps used outside your organization may not use Slack data to train a large language model.",
@@ -846,7 +895,7 @@
           }
         ],
         "checked_on": "2026-12-06",
-        "verify": "pending"
+        "verify": "confirmed"
       },
       {
         "text": "The commercial-distribution terms do not apply to an app built for a single customer only.",
@@ -858,7 +907,7 @@
           }
         ],
         "checked_on": "2026-12-06",
-        "verify": "pending"
+        "verify": "confirmed"
       },
       {
         "text": "Composio's pages show two redirect URIs (v1 and v3). Copy the one your auth config shows.",
@@ -874,7 +923,7 @@
           }
         ],
         "checked_on": "2026-12-06",
-        "verify": "pending"
+        "verify": "confirmed"
       }
     ],
     "upcoming": [],
@@ -889,7 +938,7 @@
           }
         ],
         "checked_on": "2026-12-06",
-        "verify": "pending"
+        "verify": "confirmed"
       },
       {
         "text": "Slack publishes no appeal process: you fix every piece of feedback and resubmit.",
@@ -901,7 +950,7 @@
           }
         ],
         "checked_on": "2026-12-06",
-        "verify": "pending"
+        "verify": "downgraded"
       },
       {
         "text": "A workspace that requires approved apps blocks a member from connecting until an owner approves.",
@@ -913,7 +962,7 @@
           }
         ],
         "checked_on": "2026-12-06",
-        "verify": "pending"
+        "verify": "confirmed"
       }
     ],
     "agent_can": [
@@ -924,10 +973,14 @@
           {
             "url": "https://docs.slack.dev/reference/methods/apps.manifest.create",
             "quote": "Create an app from an app manifest."
+          },
+          {
+            "url": "https://docs.slack.dev/reference/methods/apps.manifest.create",
+            "quote": "\"credentials\" : { \"client_id\" : \"...\" , \"client_secret\" : \"...\""
           }
         ],
         "checked_on": "2026-12-06",
-        "verify": "pending"
+        "verify": "confirmed"
       },
       {
         "text": "A human must generate the first configuration token in the browser. It lasts 12 hours and can be rotated by API.",
@@ -943,7 +996,7 @@
           }
         ],
         "checked_on": "2026-12-06",
-        "verify": "pending"
+        "verify": "confirmed"
       },
       {
         "text": "The App Manifest API is in beta and can change without notice.",
@@ -955,7 +1008,7 @@
           }
         ],
         "checked_on": "2026-12-06",
-        "verify": "pending"
+        "verify": "confirmed"
       },
       {
         "text": "An agent cannot accept the Marketplace Agreement, win the 10 installs or record the demo video for you.",
