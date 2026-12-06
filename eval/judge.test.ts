@@ -139,6 +139,10 @@ describe('makeJudge', () => {
     expect(seen[0].model).toBe('claude-sonnet-5-5'); // the default since T16 round 3: 0 of 65 flips against 6 for Haiku 5.5
   });
 
+  it('refuses a judge model with no price before any call, so no spend goes uncounted', () => {
+    expect(() => makeJudge(fakeApi([]), log, 'claude-unknown-1')).toThrow('no price for claude-unknown-1');
+  });
+
   it('sends the first vote alone, so the other two read its cached prompt', async () => {
     let open = 0;
     const atStart: number[] = [];

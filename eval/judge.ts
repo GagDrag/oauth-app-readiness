@@ -2,13 +2,12 @@
 import type Anthropic from '@anthropic-ai/sdk';
 import { zodOutputFormat } from '@anthropic-ai/sdk/helpers/zod';
 import * as z from 'zod';
-import { costUsd } from '../agent/config';
+import { costUsd, MODELS, PRICES } from '../agent/config';
 import { claimsOf, type Guide } from '../shared/guide';
 import { type FactVerdict, VERDICTS } from './compare';
 import type { Judge } from './harness';
 
-// The judge model (T16 round 3): two judgings of the same 65 facts flipped 0 times on Claude Sonnet 5.5 and 6 times on Claude Haiku 5.5.
-export const JUDGE_MODEL = 'claude-sonnet-5-5';
+const JUDGE_MODEL = MODELS.judge;
 const VOTES = 3;
 const MIN_VALID = 2; // a fact needs at least two valid votes; with fewer the judge call fails and is retried
 const MIN_QUOTE = 20; // a shorter quote could be any fragment of the guide
@@ -79,6 +78,8 @@ export function tally(votes: FactVerdict[][], text: string) {
 
 /** model: the judge model, JUDGE_MODEL unless given (eval/run.ts --judge-model). */
 export function makeJudge(anthropic: Anthropic, log: (message: string) => void, model: string = JUDGE_MODEL): Judge {
+  // Checked here, before any call: costUsd throws after a paid call for an unpriced model, and that spend would go uncounted.
+  if (!PRICES[model]) throw new Error(`no price for ${model} in agent/config.ts PRICES`);
   return async (guide, facts) => {
     if (facts.length === 0) return { verdicts: [], cost_usd: 0, split_votes: 0, dropped_votes: 0 };
     const text = guideText(guide);
@@ -90,6 +91,7 @@ export function makeJudge(anthropic: Anthropic, log: (message: string) => void, 
         max_tokens: 16000,
         output_config: { effort: 'low', format: zodOutputFormat(verdictSchema(facts.length)) },
         // Sonnet 5.5 rejects disabled thinking; between_tools is its lowest setting, and with no tools it means no thinking.
+        // No fallbacks, unlike the agent's Sonnet calls: a fallback would silently swap the judge model and change the verdicts.
         ...(model === 'claude-sonnet-5-5' ? { thinking: { type: 'between_tools' as const } } : {}),
         system: JUDGE_PROMPT,
         messages: [{ role: 'user', content: [{ type: 'text', text: content, cache_control: { type: 'ephemeral' } }] }],

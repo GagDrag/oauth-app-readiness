@@ -1,7 +1,7 @@
 // Eval harness (spec section 10): runs the live agent on the hand-checked apps and writes eval/results/<date>.json after each app.
 // npx tsx --env-file=.dev.vars eval/run.ts [--apps a,b] [--max-usd 6] [--fake] [--note 'early round']
 // npx tsx --env-file=.dev.vars eval/run.ts --rejudge eval/results/<file>.json [--max-usd 0.3] [--fake] [--out <path>]
-// --judge-model <id> sets the judge model (default JUDGE_MODEL in eval/judge.ts, Claude Sonnet 5.5); --out writes the re-judge elsewhere, e.g. eval/stability/, which the report never reads.
+// --judge-model <id> sets the judge model (default MODELS.judge in agent/config.ts; an unpriced model is refused at startup); --out writes the re-judge elsewhere, e.g. eval/stability/, which the report never reads.
 // --fake uses each hand-checked guide as the generated one and marks every key fact stated: no API calls, no cost.
 // Each generated guide is saved to eval/results/<file>-guides/<slug>.json. --rejudge judges those saved guides against the key facts
 // again, without running the agent, and writes eval/results/<file>-rejudge.json, which names the run it re-judges.
@@ -9,16 +9,17 @@ import Anthropic from '@anthropic-ai/sdk';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { parseArgs } from 'node:util';
 import * as z from 'zod';
+import { MODELS } from '../agent/config';
 import { Guide } from '../shared/guide';
 import { type AppResult, HAND_CHECKED, passTable } from './compare';
 import { type Case, type Judge, type RunOne, rejudgeApps, runApps } from './harness';
 import type { Result } from './history';
-import { JUDGE_MODEL, makeJudge } from './judge';
+import { makeJudge } from './judge';
 
 const Facts = z.array(z.strictObject({ fact: z.string().min(1), why_it_matters: z.string(), source: z.string() })).length(5);
 
 const { values } = parseArgs({
-  options: { apps: { type: 'string' }, 'max-usd': { type: 'string', default: '6' }, fake: { type: 'boolean', default: false }, rejudge: { type: 'string' }, note: { type: 'string' }, 'judge-model': { type: 'string', default: JUDGE_MODEL }, out: { type: 'string' } },
+  options: { apps: { type: 'string' }, 'max-usd': { type: 'string', default: '6' }, fake: { type: 'boolean', default: false }, rejudge: { type: 'string' }, note: { type: 'string' }, 'judge-model': { type: 'string', default: MODELS.judge }, out: { type: 'string' } },
 });
 const slugs = values.apps ? values.apps.split(',').map((s) => s.trim()).filter(Boolean) : HAND_CHECKED;
 const maxUsd = Number(values['max-usd']);

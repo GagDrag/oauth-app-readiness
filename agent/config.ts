@@ -4,6 +4,7 @@ export const MODELS = {
   research: 'claude-sonnet-5-5',
   writer: 'claude-sonnet-5-5',
   verifier: 'claude-haiku-5-5',
+  judge: 'claude-sonnet-5-5', // eval key-fact judge: 0 of 65 flips between two judgings, against 6 on Haiku 5.5 (T16 round 3)
 } as const;
 
 export const TOOLS = {

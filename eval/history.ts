@@ -46,7 +46,7 @@ export function runEntry({ path, result }: ResultFile): RunEntry {
     run_at: result.run_at,
     ...(result.judged_at ? { judged_at: result.judged_at } : {}),
     source: path,
-    note: [result.note, result.rejudge_of && `re-judge of ${result.rejudge_of}${result.judge_model ? ` by ${result.judge_model}` : ''}`].filter(Boolean).join('; '),
+    note: [result.note, result.rejudge_of && `re-judge of ${result.rejudge_of} by ${result.judge_model ?? 'claude-haiku-5-5'}`].filter(Boolean).join('; '),
     checks,
     passed: checks.every((c) => c.pass),
     spent_usd: result.rejudge_of ? (result.rejudge_usd ?? 0) : result.spent_usd,
