@@ -71,6 +71,7 @@ export type Claim = z.infer<typeof Claim>;
 export type Found = { path: string; claim: Claim };
 
 /** Every claim in a guide body, with its JSON pointer (e.g. /body/gotchas/2). */
+// Must count the same claims as INDEX_SQL in worker/index.ts, which builds "N of M" for the index page in SQL.
 export function claimsOf(guide: { body: unknown }): Found[] {
   const walk = (node: unknown, path: string): Found[] => {
     if (Array.isArray(node)) return node.flatMap((v, i) => walk(v, `${path}/${i}`));
