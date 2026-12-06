@@ -1,0 +1,64 @@
+import { describe, expect, it } from 'vitest';
+import { HAND_CHECKED, type AppResult } from './compare';
+import { publishable, type ResultFile, runEntry } from './history';
+
+const apps = (ok = true): AppResult[] =>
+  HAND_CHECKED.map((slug) => ({ slug, ok, error: '', attempts: 1, split_votes: 0, dropped_votes: 0, tested: 0, seconds_to_guide: 30, cost_usd: 0.2, verified: { n: 8, m: 10 }, rows: [], facts: [] }));
+const file = (path: string, over: Partial<ResultFile['result']> = {}): ResultFile => ({
+  path,
+  result: { run_at: '2026-12-06T10:00:00.000Z', fake: false, finished: true, max_usd: 6, spent_usd: 3.1, retries: 0, apps: apps(), ...over },
+});
+
+describe('publishable', () => {
+  it('keeps real, finished, full runs newest first, a re-judge dated by when it was judged', () => {
+    const r1 = file('eval/results/2026-12-06.json', { run_at: '2026-12-06T08:00:00.000Z' });
+    const r2 = file('eval/results/2026-12-06-2.json', { run_at: '2026-12-06T12:00:00.000Z' });
+    const re = file('eval/results/2026-12-06-2-rejudge.json', { run_at: '2026-12-06T12:00:00.000Z', judged_at: '2026-12-07T09:00:00.000Z', rejudge_of: 'eval/results/2026-12-06-2.json' });
+    expect(publishable([r1, re, r2]).kept.map((f) => f.path)).toEqual([re.path, r2.path, r1.path]);
+  });
+
+  it('leaves out fake runs, unfinished runs and runs that do not hold each of the 13 hand-checked apps once, and says why', () => {
+    const twice = apps();
+    twice[12] = { ...twice[0] };
+    const out = publishable([
+      file('a.json', { fake: true }),
+      file('b.json', { finished: false }),
+      file('c.json', { apps: apps().slice(1) }),
+      file('d.json', { apps: twice }),
+    ]);
+    expect(out.kept).toEqual([]);
+    expect(out.skipped).toEqual(['a.json: a --fake run', 'b.json: not finished', ...['c', 'd'].map((x) => `${x}.json: does not hold each of the 13 hand-checked apps once`)]);
+  });
+
+  it('keeps a finished run whose apps failed: it is a FAIL, and it is shown', () => {
+    expect(publishable([file('e.json', { apps: apps(false) })]).kept.map((f) => f.path)).toEqual(['e.json']);
+  });
+
+  it('puts a newer run before a later re-judge of an older run', () => {
+    const r3 = file('run3.json', { run_at: '2026-12-20T08:00:00.000Z' });
+    const r1 = file('run1.json', { run_at: '2026-12-06T08:00:00.000Z' });
+    const re1 = file('run1-rejudge.json', { run_at: '2026-12-06T08:00:00.000Z', judged_at: '2026-12-21T09:00:00.000Z', rejudge_of: 'run1.json' });
+    const re1b = file('run1-rejudge-2.json', { run_at: '2026-12-06T08:00:00.000Z', judged_at: '2026-12-22T09:00:00.000Z', rejudge_of: 'run1.json' });
+    expect(publishable([r1, re1, r3, re1b]).kept.map((f) => f.path)).toEqual(['run3.json', 'run1-rejudge-2.json', 'run1-rejudge.json', 'run1.json']);
+  });
+});
+
+describe('runEntry', () => {
+  it('gives the date, note, pass table, verdict and spend of a run', () => {
+    const e = runEntry(file('eval/results/2026-12-06-2.json', { note: 'early round' }));
+    expect(e).toMatchObject({ run_at: '2026-12-06T10:00:00.000Z', source: 'eval/results/2026-12-06-2.json', note: 'early round', passed: false, spent_usd: 3.1 });
+    expect(e.checks).toHaveLength(9);
+    expect(e.judged_at).toBeUndefined();
+  });
+
+  it('takes the pass table saved in the result file when there is one', () => {
+    const pass = [{ check: 'Difficulty exact', need: 'at least 10 of 13', got: '11 of 13', pass: true }];
+    expect(runEntry(file('p.json', { pass }))).toMatchObject({ checks: pass, passed: true });
+  });
+
+  it('names the run a re-judge is of, and counts only the re-judge spend', () => {
+    const e = runEntry(file('x-rejudge.json', { note: 'early round', judged_at: '2026-12-07T09:00:00.000Z', rejudge_of: 'eval/results/2026-12-06-2.json', rejudge_usd: 0.02 }));
+    expect(e).toMatchObject({ note: 'early round; re-judge of eval/results/2026-12-06-2.json', judged_at: '2026-12-07T09:00:00.000Z', spent_usd: 0.02 });
+    expect(runEntry(file('y.json', { rejudge_of: 'z.json', rejudge_usd: 0.01 })).note).toBe('re-judge of z.json');
+  });
+});
