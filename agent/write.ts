@@ -18,15 +18,34 @@ export type WriteInput = {
 const { parse: _, ...FORMAT } = betaZodOutputFormat(GuideDraft);
 const FAILED = 'The guide could not be written this time. Try again in a few minutes.';
 
+// Units a number may be written against ("5GB" is "5 gb"). Any other letters touching a number make one token that must
+// appear as it is in the sources (3LO, 1024x1024, Q3, 31st, 6mo, v2).
+const GLUED_UNIT = /^(k|m|b|kb|mb|gb|tb|ms|s|h|hr|hrs|d|min|mins)$/;
+// Words after a number that cannot introduce its unit ("50 with no review"); "of", "to", "for" and the like can.
+const NO_UNIT = new Set(['with', 'and', 'but', 'if', 'that', 'which', 'is', 'are', 'was', 'were']);
+
 // Each number with the word after it ("10 business"), lower-case; "1,000" and "1000" are the same number.
+// A year-shaped number written without a comma (2025) matches only another such year, without the word after it.
 const numbers = (s: string) =>
-  [...s.toLowerCase().matchAll(/(\d+(?:[.,]\d+)*)(?:[\s-]+([a-z]+))?/g)].map(([, n, w]) => [String(Number(n.replace(/,/g, ''))), w]);
+  [...s.toLowerCase().matchAll(/(?<![a-z0-9.,])([a-z]*)(\d+(?:[.,]\d+)*)([a-z0-9]*)(?:[\s-]+([a-z]+)(?:[\s-]+([a-z]+))?)?/g)].map(
+    ([, pre, n, post, a1, a2]) => {
+      if (pre || (post && !GLUED_UNIT.test(post))) return [pre + n + post, undefined];
+      if (/^(19|20)\d\d$/.test(n)) return ['year ' + n, undefined];
+      const value = String(Number(n.replace(/,/g, '')));
+      // A unit, glued or spaced, keeps the word after it: "100k users" is not "100k requests"; 5GB and 5 GB are the same.
+      const [unit, next] = post ? [post, a1] : a1 && GLUED_UNIT.test(a1) ? [a1, a2] : [undefined, a1];
+      if (unit) return [value, next && !NO_UNIT.has(next) ? `${unit} ${next}` : unit];
+      return [value, next !== undefined && NO_UNIT.has(next) ? undefined : next];
+    },
+  );
 const withWord = (s: string) => numbers(s).map(([n, w]) => (w ? `${n} ${w}` : n));
 
 /**
  * The writer must not change facts: every number in a draft claim, with the word after it, must appear in the text or
  * cited quotes of the research claims it references ("10 days" fails against "10 business days"). If one does not,
- * the draft text is replaced by those claims' text, unchanged.
+ * the sentences holding such numbers are dropped, as long as the first sentence stays; otherwise the text is the first
+ * referenced claim (the writer's main ref), unchanged.
+ * Either way every number shown is in the referenced claims, and the text stays short.
  */
 export function keepNumbers(draft: GuideDraft, claims: ResearchClaim[], log: Deps['log']): GuideDraft {
   const byId = new Map(claims.map((c) => [c.id, c]));
@@ -35,9 +54,12 @@ export function keepNumbers(draft: GuideDraft, claims: ResearchClaim[], log: Dep
     if (used.length === 0) return dc; // no refs: shown as Unverified anyway
     const sources = used.flatMap((c) => [c.text, ...c.citations.map((x) => x.cited_text)]);
     const known = new Set([...sources.flatMap(withWord), ...sources.flatMap(numbers).map(([n]) => n)]);
-    const missing = withWord(dc.text).filter((n) => !known.has(n));
+    const unknown = (t: string) => withWord(t).filter((n) => !known.has(n));
+    const missing = unknown(dc.text);
     if (missing.length === 0) return dc;
-    const text = used.map((c) => c.text).join(' ');
+    const sentences = dc.text.split(/(?<=[.!?])\s+/);
+    const kept = unknown(sentences[0]).length === 0 ? sentences.filter((s) => unknown(s).length === 0).join(' ').trim() : '';
+    const text = kept || used[0].text;
     log('writer changed a number, kept the research text', {
       refs: dc.refs,
       missing,

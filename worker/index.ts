@@ -1,18 +1,15 @@
-import Anthropic from '@anthropic-ai/sdk';
-import { runGuide, type Deps } from '../agent/run';
-import type { Guide } from '../shared/guide';
-import { normalise } from '../shared/slug';
-import { INDEX_SQL, LOST_RUNS_SQL, RESERVE_GUIDE_SQL, RESERVE_RUN_SQL, SAVE_GUIDE_SQL, reserveBinds } from './index-sql';
+import { SECRET_HEADER, SETTLE_PATH } from '../shared/internal';
+import { normalise, runQuery, type Normalised } from '../shared/slug';
+import { FAIL_GUIDE_SQL, INDEX_SQL, LOST_RUNS_SQL, RELEASE_RUN_SQL, RESERVE_GUIDE_SQL, RESERVE_RUN_SQL, reserveBinds } from './index-sql';
 import { capUsd, decide, RESERVE_USD, type Decision, type DecideInput } from './limits';
-import { runSink } from './run-sink';
-import { sseStream } from './sse';
 import { measure } from './measure';
+import { settle } from './settle';
 import { verifyTurnstile } from './turnstile';
 
 const json = (body: unknown, status = 200) => Response.json(body, { status, headers: { 'cache-control': 'no-store' } });
 
 export default {
-  async fetch(request, env, ctx): Promise<Response> {
+  async fetch(request, env): Promise<Response> {
     const { pathname } = new URL(request.url);
     const get = request.method === 'GET';
 
@@ -20,8 +17,9 @@ export default {
     if (get && pathname === '/api/guides') return listGuides(env);
     const guide = pathname.match(/^\/api\/guides\/([a-z0-9_]+)$/);
     if (get && guide) return getGuide(env, guide[1]);
-    if (request.method === 'POST' && pathname === '/api/generate') return generate(request, env, ctx);
-    if (request.method === 'POST' && pathname === '/api/_measure') return measure(request, env, ctx); // TEMPORARY (T00 spike)
+    if (request.method === 'POST' && pathname === '/api/generate') return generate(request, env);
+    if (request.method === 'POST' && pathname === SETTLE_PATH) return settle(request, env);
+    if (request.method === 'POST' && pathname === '/api/_measure') return measure(request, env, (n, ipHash) => start(env, n, ipHash)); // TEMPORARY (CPU measurement)
     return json({ error: 'Not found.' }, 404);
   },
 } satisfies ExportedHandler<Env>;
@@ -45,11 +43,13 @@ const MESSAGES = {
   running: 'This guide is being written right now. It will open here when it is ready.',
   turnstile: 'The bot check did not pass. Reload the page and try again.',
   not_configured: 'Live generation is not switched on yet. Every guide in the library still works.',
+  unavailable: 'Live generation could not start just now. Try again in a minute. Every guide in the library still works.',
 };
 
 const today = (now: number) => new Date(now).toISOString().slice(0, 10);
-// Both secrets are needed to run safely; without them generation stays off and cached guides still load.
-const configured = (env: Env): env is Env & { TURNSTILE_SECRET: string; IP_SALT: string } => Boolean(env.TURNSTILE_SECRET && env.IP_SALT);
+// Generation needs the bot check, the IP salt and the agent function (ADR 0011); without them it stays off and cached guides still load.
+type Live = Env & { TURNSTILE_SECRET: string; IP_SALT: string; RUN_FN_URL: string; RUN_SECRET: string };
+const configured = (env: Env): env is Live => Boolean(env.TURNSTILE_SECRET && env.IP_SALT && env.RUN_FN_URL && env.RUN_SECRET);
 
 async function sha256(text: string): Promise<string> {
   const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
@@ -67,6 +67,8 @@ async function status(env: Env): Promise<Response> {
   const paused = (await spentToday(env, today(Date.now()))) + RESERVE_USD > capUsd(env.DAILY_SPEND_CAP_USD);
   return json({ ...base, generation: paused ? 'paused' : 'open', reason: paused ? MESSAGES.paused : '' });
 }
+
+type App = Exclude<Normalised, { error: string }>;
 
 const refuse = (error: keyof typeof MESSAGES | 'bad_query', message: string, status: number, extra = {}) => json({ error, message, ...extra }, status);
 
@@ -91,7 +93,7 @@ async function check(env: Env, slug: string, ipHash: string, now: number): Promi
   });
 }
 
-async function generate(request: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
+async function generate(request: Request, env: Env): Promise<Response> {
   const body = await request.json<{ query?: unknown; turnstile?: unknown }>().catch(() => ({ query: undefined, turnstile: undefined }));
   const n = normalise(typeof body.query === 'string' ? body.query : '');
   if ('error' in n) return refuse('bad_query', n.error, 400);
@@ -99,9 +101,13 @@ async function generate(request: Request, env: Env, ctx: ExecutionContext): Prom
   const ip = request.headers.get('CF-Connecting-IP') ?? '';
   const live = configured(env);
   if (live && !(await verifyTurnstile(body.turnstile, env.TURNSTILE_SECRET, ip))) return refuse('turnstile', MESSAGES.turnstile, 403);
+  return start(env, n, live ? await sha256(ip + env.IP_SALT) : '');
+}
 
+/** Checks the limits, reserves the run and hands it to the agent function. The measure route calls it with a fresh ipHash. */
+async function start(env: Env, n: App, ipHash: string): Promise<Response> {
   const now = Date.now();
-  const ipHash = live ? await sha256(ip + env.IP_SALT) : '';
+  const live = configured(env);
   const refusal = (decision: Decision) => {
     if (decision === 'cached') return json({ slug: n.slug, cached: true });
     if (!live) return refuse('not_configured', MESSAGES.not_configured, 503);
@@ -110,7 +116,7 @@ async function generate(request: Request, env: Env, ctx: ExecutionContext): Prom
     if (decision === 'paused') return refuse('paused', MESSAGES.paused, 503);
   };
   const early = refusal(await check(env, n.slug, ipHash, now));
-  if (early) return early;
+  if (early || !live) return early ?? refuse('not_configured', MESSAGES.not_configured, 503);
 
   // Reserve before calling the model. The insert re-checks every limit, so parallel requests cannot pass them together.
   const db = env.guides_db;
@@ -122,36 +128,36 @@ async function generate(request: Request, env: Env, ctx: ExecutionContext): Prom
     db.prepare(RESERVE_GUIDE_SQL).bind(...b.guide),
   ]);
   if (!reserved.meta.changes) return refusal(await check(env, n.slug, ipHash, Date.now())) ?? refuse('paused', MESSAGES.paused, 503);
-
-  const sse = sseStream();
-  const deps: Deps = {
-    anthropic: new Anthropic({ apiKey: env.ANTHROPIC_API_KEY }),
-    fetch: (input, init) => fetch(input, init),
-    now: () => Date.now(),
-    log: (message, data) => console.log(JSON.stringify({ message, data })),
-  };
-  const run = runSink({ save: (guide) => saveGuide(env, guide), send: (event) => sse.send(event) });
-  // The app name, never the raw query: it normalises to the same slug, and nothing else the user typed reaches the model.
-  const done = runGuide(n.app, run.sink, deps)
-    .then(() => finishRun(env, runId, 'done', run.cost()))
-    .catch(async (err) => {
-      console.error(JSON.stringify({ message: 'generate failed', slug: n.slug, error: String(err) }));
-      // runGuide's RunError carries what the failed run spent and whether a retry can help (false after a refusal).
-      const { cost_usd, retryable } = err as { cost_usd?: unknown; retryable?: unknown };
-      const retry = retryable !== false;
-      sse.send({ type: 'error', message: retry ? 'The run failed. Try again in a minute.' : 'This guide could not be written.', retryable: retry }); // dropped if runGuide already sent one
-      await finishRun(env, runId, 'failed', typeof cost_usd === 'number' ? cost_usd : run.cost());
-      await db.prepare("UPDATE guides SET status = 'failed', updated_at = ? WHERE slug = ? AND status = 'running'").bind(new Date().toISOString(), n.slug).run();
-    })
-    .finally(() => sse.close());
-  ctx.waitUntil(done);
-  return new Response(sse.readable, { headers: { 'content-type': 'text/event-stream', 'cache-control': 'no-store' } });
+  return proxy(env, runId, n);
 }
 
-async function saveGuide(env: Env, guide: Guide) {
-  await env.guides_db.prepare(SAVE_GUIDE_SQL).bind(guide.meta.slug, JSON.stringify(guide), guide.meta.badge, new Date().toISOString()).run();
-}
+/**
+ * Starts the run on the agent function and pipes its event stream to the browser as it comes, never parsed, so the Worker
+ * stays under the 10 ms CPU limit. The function saves the result through POST /api/_internal/settle before it sends done.
+ */
+async function proxy(env: Live, runId: string, n: App): Promise<Response> {
+  // Never the raw query: the toolkit slug or the app name normalises to the same slug, and nothing else the user typed reaches the model.
+  const headersDue = new AbortController();
+  const timer = setTimeout(() => headersDue.abort(), 15_000); // cleared once headers arrive, so the stream itself has no limit
+  const res = await fetch(env.RUN_FN_URL, {
+    method: 'POST',
+    headers: { [SECRET_HEADER]: env.RUN_SECRET, 'content-type': 'application/json' },
+    body: JSON.stringify({ run_id: runId, query: runQuery(n) }),
+    redirect: 'manual', // a redirect would forward the secret header to another host; a 3xx counts as a failure
+    signal: headersDue.signal,
+  })
+    .catch(() => null)
+    .finally(() => clearTimeout(timer));
+  if (res?.ok && res.body) return new Response(res.body, { headers: { 'content-type': 'text/event-stream', 'cache-control': 'no-store' } });
 
-async function finishRun(env: Env, id: string, status: 'done' | 'failed', costUsd: number) {
-  await env.guides_db.prepare('UPDATE runs SET status = ?, cost_usd = ?, finished_at = ? WHERE id = ?').bind(status, costUsd, new Date().toISOString(), id).run();
+  console.error(JSON.stringify({ message: 'agent function did not start', slug: n.slug, status: res?.status ?? 'unreachable' }));
+  // Only an answer proves the run did not start. After a network error or the timeout it may be running and spending,
+  // so the lost-run rule fails it after 10 minutes and keeps its 0.60.
+  if (res) {
+    await res.body?.cancel().catch(() => {});
+    const at = new Date().toISOString();
+    const db = env.guides_db;
+    await db.batch([db.prepare(RELEASE_RUN_SQL).bind(at, runId), db.prepare(FAIL_GUIDE_SQL).bind(at, n.slug)]);
+  }
+  return refuse('unavailable', MESSAGES.unavailable, 503);
 }

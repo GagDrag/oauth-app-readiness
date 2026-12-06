@@ -1,7 +1,7 @@
 import { DatabaseSync } from 'node:sqlite';
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { LOST_RUNS_SQL, RESERVE_GUIDE_SQL, RESERVE_RUN_SQL, SAVE_GUIDE_SQL, reserveBinds } from './index-sql';
+import { LOST_RUNS_SQL, RESERVE_GUIDE_SQL, RESERVE_RUN_SQL, reserveBinds } from './index-sql';
 import { IP_RUNS_PER_DAY, RESERVE_USD } from './limits';
 
 // The reserve batch, run against the real migrations in node:sqlite. D1 runs a batch as one transaction, so each reserve is atomic.
@@ -58,18 +58,5 @@ describe('reserving a run', () => {
     reserve(d, { slug: 'linear' });
     const rows = d.prepare('SELECT slug, json, status FROM guides ORDER BY slug').all();
     expect(rows).toEqual([{ slug: 'linear', json: '{}', status: 'ready' }, { slug: 'notion', json: null, status: 'running' }]);
-  });
-});
-
-describe('saving a guide', () => {
-  it('never overwrites a hand-checked guide', () => {
-    const d = db();
-    d.prepare("INSERT INTO guides VALUES ('github', '{\"hand\":1}', 'hand_checked', 'ready', '2026-12-01')").run();
-    d.prepare(SAVE_GUIDE_SQL).run('github', '{"agent":1}', 'agent_generated', '2026-12-06');
-    d.prepare(SAVE_GUIDE_SQL).run('notion', '{"agent":1}', 'agent_generated', '2026-12-06');
-    expect(d.prepare('SELECT slug, json, badge FROM guides ORDER BY slug').all()).toEqual([
-      { slug: 'github', json: '{"hand":1}', badge: 'hand_checked' },
-      { slug: 'notion', json: '{"agent":1}', badge: 'agent_generated' },
-    ]);
   });
 });

@@ -102,7 +102,7 @@ Focus ring on Copy as Markdown at 360 px, and in forced-colors mode at 1280 px:
 
 ## What specs 5 and 6 still need
 
-Both need the live generation switched on (`ANTHROPIC_API_KEY`, `TURNSTILE_SECRET` and `TURNSTILE_SITE_KEY` set on the Worker), and both run only at 1280 x 720.
+Both need the live generation switched on (`TURNSTILE_SECRET`, `TURNSTILE_SITE_KEY`, `RUN_FN_URL` and `RUN_SECRET` set on the Worker, and the agent function deployed with `ANTHROPIC_API_KEY`; ADR 0011), and both run only at 1280 x 720.
 
 **Spec 5, live generation** (about 0.40 USD): `E2E_LIVE=1 npx playwright test e2e/5-live-generation.spec.ts --project desktop-1280`. It uses real Chrome (`channel: 'chrome'`), headed, because Turnstile runs in managed mode. If the bot check asks for a click, a person must click it in the open window; the spec keeps trying to submit for 2 minutes. The default app is Pipedrive, which is on the batch list but has no guide yet; set `E2E_APP` to pick another app with no guide. It checks: first progress within 5 s, the verdict card within 90 s (the target from `docs/measurements/t00.md`), at least one "checking" chip when the guide appears, and when the run is done no "checking" chip and at least one final verify state.
 

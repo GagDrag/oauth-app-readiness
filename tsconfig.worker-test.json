@@ -1,0 +1,9 @@
+{
+  // Worker tests that import the Worker itself: Workers runtime types plus Node types for node:sqlite and vitest.
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": {
+    "lib": ["ES2023"],
+    "types": ["node", "vite/client"]
+  },
+  "include": ["worker/routes.test.ts", "worker-configuration.d.ts", "worker/env.d.ts"]
+}

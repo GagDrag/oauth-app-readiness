@@ -1,17 +1,30 @@
 // Runs runGuide in Node and prints every event with its time.
-// npx tsx --env-file=.dev.vars scripts/run-guide.ts <app> [--out file.json]
+// npx tsx --env-file=.dev.vars scripts/run-guide.ts <app> [--out file.json] [--raw file.jsonl]
+// --raw writes every request's raw stream to file.jsonl (debug; put it outside the repo).
 import Anthropic from '@anthropic-ai/sdk';
 import { writeFileSync } from 'node:fs';
 import { runGuide } from '../agent/run';
 import type { RunEvent } from '../shared/events';
 import { Guide } from '../shared/guide';
+import { recordRaw } from './record';
 
 const args = process.argv.slice(2);
-const outAt = args.indexOf('--out');
-const out = outAt >= 0 ? args[outAt + 1] : undefined;
-const query = args.filter((a, i) => !a.startsWith('--') && i !== outAt + 1).join(' ');
+const USAGE = 'usage: scripts/run-guide.ts <app> [--out file.json] [--raw file.jsonl]';
+const valueOf = (flag: string) => {
+  const at = args.indexOf(flag);
+  if (at < 0) return undefined;
+  const v = args[at + 1];
+  if (!v || v.startsWith('--')) {
+    console.error(`${flag} needs a file path. ${USAGE}`);
+    process.exit(1);
+  }
+  return v;
+};
+const out = valueOf('--out');
+const raw = valueOf('--raw');
+const query = args.filter((a, i) => !a.startsWith('--') && !['--out', '--raw'].includes(args[i - 1])).join(' ');
 if (!query) {
-  console.error('usage: scripts/run-guide.ts <app> [--out file.json]');
+  console.error(USAGE);
   process.exit(1);
 }
 
@@ -26,7 +39,7 @@ const sink = (e: RunEvent) => {
   console.log(`${s.toFixed(1).padStart(6)}s ${e.type.padEnd(11)} ${JSON.stringify(shown).slice(0, 180)}`);
 };
 
-const guide = await runGuide(query, sink, { anthropic: new Anthropic(), fetch, now: Date.now, log: (m, d) => console.error('log:', m, JSON.stringify(d ?? '')) });
+const guide = await runGuide(query, sink, { anthropic: raw ? recordRaw(new Anthropic(), raw) : new Anthropic(), fetch, now: Date.now, log: (m, d) => console.error('log:', m, JSON.stringify(d ?? '')) });
 Guide.parse(guide);
 if (out) writeFileSync(out, JSON.stringify(guide, null, 2) + '\n');
 console.log('\nSummary', JSON.stringify({

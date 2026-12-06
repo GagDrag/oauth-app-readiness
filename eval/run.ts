@@ -1,6 +1,7 @@
 // Eval harness (spec section 10): runs the live agent on the hand-checked apps and writes eval/results/<date>.json after each app.
 // npx tsx --env-file=.dev.vars eval/run.ts [--apps a,b] [--max-usd 6] [--fake] [--note 'early round']
-// npx tsx --env-file=.dev.vars eval/run.ts --rejudge eval/results/<file>.json [--max-usd 0.3] [--fake]
+// npx tsx --env-file=.dev.vars eval/run.ts --rejudge eval/results/<file>.json [--max-usd 0.3] [--fake] [--out <path>]
+// --judge-model <id> sets the judge model (default MODELS.judge in agent/config.ts; an unpriced model is refused at startup); --out writes the re-judge elsewhere, e.g. eval/stability/, which the report never reads.
 // --fake uses each hand-checked guide as the generated one and marks every key fact stated: no API calls, no cost.
 // Each generated guide is saved to eval/results/<file>-guides/<slug>.json. --rejudge judges those saved guides against the key facts
 // again, without running the agent, and writes eval/results/<file>-rejudge.json, which names the run it re-judges.
@@ -8,6 +9,7 @@ import Anthropic from '@anthropic-ai/sdk';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { parseArgs } from 'node:util';
 import * as z from 'zod';
+import { MODELS } from '../agent/config';
 import { Guide } from '../shared/guide';
 import { type AppResult, HAND_CHECKED, passTable } from './compare';
 import { type Case, type Judge, type RunOne, rejudgeApps, runApps } from './harness';
@@ -17,7 +19,7 @@ import { makeJudge } from './judge';
 const Facts = z.array(z.strictObject({ fact: z.string().min(1), why_it_matters: z.string(), source: z.string() })).length(5);
 
 const { values } = parseArgs({
-  options: { apps: { type: 'string' }, 'max-usd': { type: 'string', default: '6' }, fake: { type: 'boolean', default: false }, rejudge: { type: 'string' }, note: { type: 'string' } },
+  options: { apps: { type: 'string' }, 'max-usd': { type: 'string', default: '6' }, fake: { type: 'boolean', default: false }, rejudge: { type: 'string' }, note: { type: 'string' }, 'judge-model': { type: 'string', default: MODELS.judge }, out: { type: 'string' } },
 });
 const slugs = values.apps ? values.apps.split(',').map((s) => s.trim()).filter(Boolean) : HAND_CHECKED;
 const maxUsd = Number(values['max-usd']);
@@ -54,7 +56,7 @@ if (values.fake) {
   const anthropic = new Anthropic();
   const deps = { anthropic, fetch, now: Date.now, log: (m: string, d?: unknown) => console.error(`log: ${m}`, d === undefined ? '' : JSON.stringify(d)) };
   runOne = (query, sink) => runGuide(query, sink, deps);
-  judge = makeJudge(anthropic, (m) => console.error(m));
+  judge = makeJudge(anthropic, (m) => console.error(m), values['judge-model']);
 }
 
 mkdirSync('eval/results', { recursive: true });
@@ -95,13 +97,15 @@ if (values.rejudge) {
       return [a.slug, { guide: Guide.parse(json(`${dir}/${a.slug}.json`)), facts: c.facts, expected: c.expected }] as const;
     }),
   );
-  const file = freeName(`${source.replace(/\.json$/, '')}-rejudge${fake && !src.fake ? '-fake' : ''}`);
+  const file = values.out ?? freeName(`${source.replace(/\.json$/, '')}-rejudge${fake && !src.fake ? '-fake' : ''}`);
+  if (values.out) mkdirSync(values.out.replace(/\/[^/]*$/, ''), { recursive: true });
   const out = await rejudgeApps(src.apps, (slug) => saved.get(slug)!, { maxUsd, judge, log: (m) => console.error(m) });
   write(file, {
     run_at: src.run_at,
     ...((values.note ?? src.note) ? { note: values.note ?? src.note } : {}), // the report adds "re-judge of <run>"
     rejudge_of: src.rejudge_of ?? source,
     judged_at: new Date().toISOString(),
+    judge_model: fake ? 'fake' : values['judge-model'],
     fake,
     finished: !out.stopped,
     max_usd: src.max_usd,
@@ -117,7 +121,7 @@ if (values.rejudge) {
   const runAt = new Date().toISOString();
   const file = freeName(`eval/results/${runAt.slice(0, 10)}${values.fake ? '-fake' : ''}`);
   const save = (apps: AppResult[], spent_usd: number, retries: number, stopped: string, finished: boolean) =>
-    write(file, { run_at: runAt, ...(values.note ? { note: values.note } : {}), fake: values.fake, finished, max_usd: maxUsd, spent_usd, retries, stopped, pass: passTable(apps), apps });
+    write(file, { run_at: runAt, ...(values.note ? { note: values.note } : {}), judge_model: values.fake ? 'fake' : values['judge-model'], fake: values.fake, finished, max_usd: maxUsd, spent_usd, retries, stopped, pass: passTable(apps), apps });
   // Every returned guide is kept next to the result file, for reading disagreements and for --rejudge; a retry overwrites a failed attempt's guide.
   const live = runOne;
   const keep: RunOne = async (slug, sink) => {

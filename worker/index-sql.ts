@@ -35,10 +35,28 @@ INSERT INTO guides (slug, json, badge, status, updated_at) SELECT ?, NULL, 'agen
 WHERE EXISTS (SELECT 1 FROM runs WHERE id = ?)
 ON CONFLICT(slug) DO UPDATE SET status = 'running', updated_at = excluded.updated_at WHERE guides.status != 'ready'`;
 
-export const SAVE_GUIDE_SQL = `
-INSERT INTO guides (slug, json, badge, status, updated_at) VALUES (?, ?, ?, 'ready', ?)
+// The function could not start the run: give the reserve back and free the slug.
+export const RELEASE_RUN_SQL = "UPDATE runs SET status = 'failed', cost_usd = 0, finished_at = ? WHERE id = ? AND status = 'running'";
+export const FAIL_GUIDE_SQL = "UPDATE guides SET status = 'failed', updated_at = ? WHERE slug = ? AND status = 'running'";
+
+// Settling a run (POST /api/_internal/settle). Binds: ?1 run id, ?2 slug, ?3 guide JSON ('' for a failed run), ?4 now, ?5 status, ?6 cost.
+// The guide is checked here, in SQL, so the Worker never parses it: valid JSON, for this slug, made by the agent.
+const RUNNING = "EXISTS (SELECT 1 FROM runs WHERE id = ?1 AND slug = ?2 AND status = 'running')";
+const GUIDE_OK = "CASE WHEN json_valid(?3) THEN json_extract(?3, '$.meta.slug') = ?2 AND json_extract(?3, '$.meta.badge') = 'agent_generated' ELSE 0 END";
+
+// Runs first in the batch, while the run is still running, so a second post for the same run saves nothing.
+export const SETTLE_GUIDE_SQL = `
+INSERT INTO guides (slug, json, badge, status, updated_at) SELECT ?2, ?3, 'agent_generated', 'ready', ?4
+WHERE ?5 = 'done' AND ${RUNNING} AND ${GUIDE_OK}
 ON CONFLICT(slug) DO UPDATE SET json = excluded.json, badge = excluded.badge, status = 'ready', updated_at = excluded.updated_at
 WHERE guides.badge != 'hand_checked'`;
+
+export const SETTLE_FAILED_GUIDE_SQL = `UPDATE guides SET status = 'failed', updated_at = ?4 WHERE ?5 = 'failed' AND slug = ?2 AND status = 'running' AND ${RUNNING}`;
+
+// Changes one row only for a running run of this slug, and for done only with a guide that passed GUIDE_OK.
+export const SETTLE_RUN_SQL = `
+UPDATE runs SET status = ?5, cost_usd = ?6, finished_at = ?4
+WHERE id = ?1 AND slug = ?2 AND status = 'running' AND (?5 = 'failed' OR (?5 = 'done' AND ${GUIDE_OK}))`;
 
 export function reserveBinds(a: { runId: string; slug: string; ipHash: string; cap: number; now: number }) {
   const started = new Date(a.now).toISOString();

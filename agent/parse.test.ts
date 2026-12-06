@@ -104,6 +104,73 @@ describe('LineParser', () => {
     ]);
   });
 
+  it('keeps the claim once when a cited quote of the source follows the finished claim', () => {
+    // Shapes seen in recorded runs: the claim, then a cited block that repeats the source sentence, with or without a pipe.
+    const cite = q('https://dev.example.com/apps', 'Up to 25 accounts before it is listed.');
+    const { out } = run([
+      ['C|limited|Up to 25 accounts before it is listed.', []],
+      ['Up to 25 accounts before it is listed.', [cite]],
+      ['\nC|cost|Plans are a flat monthly fee per app.|', []],
+      ['Connections (maximum) | 5 | 50 | 1000', [q('https://dev.example.com/pricing', 'Connections (maximum) | 5 | 50 | 1000')]],
+      ['\n', []],
+    ]);
+    expect(out.map((o) => (o.type === 'claim' ? [o.row.text, o.row.citations.length] : null))).toEqual([
+      ['Up to 25 accounts before it is listed.', 1],
+      ['Plans are a flat monthly fee per app.', 1],
+    ]);
+  });
+
+  it("keeps a claim's own second cited sentence and both citations", () => {
+    const { out } = run([
+      ['C|limited|', []],
+      ['Up to 25 accounts before it is listed.', [q('https://dev.example.com/a', 'Up to 25 accounts')]],
+      [' Each account must be approved by an admin.', [q('https://dev.example.com/b', 'approved by an admin')]],
+      ['\n', []],
+    ]);
+    expect(out.map((o) => (o.type === 'claim' ? [o.row.text, o.row.citations.length] : null))).toEqual([
+      ['Up to 25 accounts before it is listed. Each account must be approved by an admin.', 2],
+    ]);
+  });
+
+  it.each([
+    ['an unfinished line whose next words appeared earlier', [['C|limited|Unlisted apps can be installed by 10 workspaces. Listed apps by', false], [' 10 workspaces.', true]], 'Unlisted apps can be installed by 10 workspaces. Listed apps by 10 workspaces.'],
+    ['a label and a pipe, then the cited URL', [['C|composio|Default redirect URI:|', false], ['https://backend.example.com/cb', true]], 'Default redirect URI:|https://backend.example.com/cb'],
+    ['a label and a pipe, then the cited fact', [['C|limited|Unlisted apps:|', false], ['up to 10 workspaces before review.', true]], 'Unlisted apps:|up to 10 workspaces before review.'],
+    ['an unfinished line, then a cited block with a spaced pipe', [['C|scopes|The app needs', false], [' read | write scopes.', true]], 'The app needs read | write scopes.'],
+  ] as [string, [string, boolean][], string][])('keeps the cited text after %s', (_, blocks, text) => {
+    const { out } = run([...blocks.map(([t, cited]) => [t, cited ? [q('https://dev.example.com/x')] : []] as [string, { url: string; cited_text: string }[]]), ['\n', []]]);
+    expect(out.map((o) => (o.type === 'claim' ? [o.row.text, o.row.citations.length] : null))).toEqual([[text, 1]]);
+  });
+
+  it('drops a cited quote that follows the claim after a pipe (a fourth field)', () => {
+    const { out } = run([
+      ['C|steps|You install the app from the install link.|', []],
+      ['Generate an install link and send it to the store owner.', [q('https://dev.example.com/c', 'Generate an install link')]],
+      ['\n', []],
+    ]);
+    expect(out.map((o) => (o.type === 'claim' ? [o.row.text, o.row.citations.length] : null))).toEqual([['You install the app from the install link.', 1]]);
+  });
+
+  it('keeps a URL that is the fact itself', () => {
+    const { out } = run([['C|composio|Default redirect URI:|https://backend.example.com/callback\n', []]]);
+    expect(out[0]).toMatchObject({ type: 'claim', row: { text: 'Default redirect URI:|https://backend.example.com/callback' } });
+  });
+
+  it('checks a long list of typed URLs quickly (no backtracking)', () => {
+    const urls = Array.from({ length: 24 }, (_, i) => `https://a${i}.example.com/p,https://b${i}.example.com`).join(',');
+    const t0 = performance.now();
+    run([[`C|cost|Free.|${urls} and more\n`, []]]);
+    expect(performance.now() - t0).toBeLessThan(500); // the backtracking regex took minutes here
+  });
+
+  it('drops a source URL typed as a last field (it is not a citation)', () => {
+    const { out } = run([['C|cost|Registration has a one-time fee.|https://dev.example.com/fees\nC|cost|Free.| https://a.com/x, https://b.com/y\n', []]]);
+    expect(out.map((o) => (o.type === 'claim' ? [o.row.text, o.row.citations] : null))).toEqual([
+      ['Registration has a one-time fee.', []],
+      ['Free.', []],
+    ]);
+  });
+
   it('keeps pipes inside the claim text', () => {
     const { out } = run([['C|steps|Pick scopes a|b in the form.', []]]);
     expect(out[0]).toMatchObject({ row: { text: 'Pick scopes a|b in the form.' } });

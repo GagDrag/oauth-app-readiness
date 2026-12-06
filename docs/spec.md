@@ -111,7 +111,7 @@ Derived in code (`shared/composio.ts`, test-first) from composio-toolkits.json p
 | `no_app` | `managed: false`, auth has DCR_OAUTH and no OAUTH2/OAUTH1 | **No-app toolkit** |
 | `not_in_composio` | no match | Not in Composio |
 
-Guides tell developers to copy the redirect URI their **auth config** shows (ADR 0010), and every Composio box says moving off the **managed app** forces every user to reconnect.
+Guides tell developers to use the default redirect URI from the auth fields on Composio's toolkit page and to confirm the **auth config** form shows the same one (ADR 0010), and every Composio box says moving off the **managed app** forces every user to reconnect.
 
 ## 6. The live agent
 
@@ -149,7 +149,7 @@ guides(slug TEXT PRIMARY KEY, json TEXT, badge TEXT, status TEXT /* running|read
 runs(id TEXT PRIMARY KEY, slug TEXT, day TEXT, ip_hash TEXT, cost_usd REAL, status TEXT, started_at TEXT, finished_at TEXT)
 ```
 
-`ip_hash` = SHA-256 of IP plus the `IP_SALT` secret. Limit logic is a pure function over counts (test-first); SQL stays thin. Secrets: `ANTHROPIC_API_KEY`, `TURNSTILE_SECRET`, `IP_SALT` (`.dev.vars` locally, `wrangler secret put` in production). Vars: `TURNSTILE_SITE_KEY`, `DAILY_SPEND_CAP_USD`. The Anthropic console limit of 50 USD is the backstop (ADR 0007). A closed tab loses the run; a running row older than 10 min counts as failed.
+`ip_hash` = SHA-256 of IP plus the `IP_SALT` secret. Limit logic is a pure function over counts (test-first); SQL stays thin. Worker secrets: `TURNSTILE_SECRET`, `IP_SALT`, `RUN_SECRET`, `RUN_FN_URL` (`.dev.vars` locally, `wrangler secret put` in production). The agent run is a Vercel function with `ANTHROPIC_API_KEY`, `RUN_SECRET` and `WORKER_URL` (ADR 0011). Vars: `TURNSTILE_SITE_KEY`, `DAILY_SPEND_CAP_USD`. The Anthropic console limit of 50 USD is the backstop (ADR 0007). A closed tab loses the run; a running row older than 10 min counts as failed.
 
 ## 8. Pages
 
@@ -181,7 +181,7 @@ UI rules: render all guide text as plain text (never as HTML); link only http(s)
 | band of each of the 3 stages | same band or one apart |
 | cost_to_unlimited | exact |
 | traction_gate, customer_approval | both empty or both non-empty |
-| key facts | 5 facts per app in `eval/facts/<slug>.json`; Claude Haiku 5.5 judges each: stated, partial (a compound fact stated in part; counts as not stated), missing, or contradicted. A fact the judge could not judge after 3 tries is "not judged": it is left out of the score and still counts toward the 65 |
+| key facts | 5 facts per app in `eval/facts/<slug>.json`; Claude Sonnet 5.5 judges each: stated, partial (a compound fact stated in part; counts as not stated), missing, or contradicted. A fact the judge could not judge after 3 tries is "not judged": it is left out of the score and still counts toward the 65 |
 
 **Pass** (all must hold on one full run): 13 of 13 runs finish with a valid guide; 0 `tested` levels; difficulty exact on at least 10 of 13; stage bands agree on at least 33 of 39 (a stage whose hand-checked band is `unknown` is left out of the score and shown as "no expected value"; the bar is then the scored rows minus 6); at least 46 of 65 key facts stated and at most 2 contradicted (three judge votes per fact; a malformed vote is dropped and the majority of the valid votes wins; a fact needs at least 2 valid votes, otherwise the judge call is retried; a 1-to-1 split counts as missing and as a split vote; split and dropped votes are reported); median verified share at least 70%; median cost at most 0.50 USD; median time to guide on screen at most 90 s (the target set from the T00 spike, `docs/measurements/t00.md`). One failed run in the whole eval run may be retried once, and the report says so. If it fails, fix and rerun, at most twice more (spend cap in section 12).
 
