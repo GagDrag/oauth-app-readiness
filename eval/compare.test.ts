@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { Guide } from '../shared/guide';
-import { type AppResult, bandsAgree, compareGuides, type FactVerdict, passTable, runSummary } from './compare';
+import { type AppResult, bandsAgree, compareGuides, coversHandChecked, type FactVerdict, HAND_CHECKED, passTable, runSummary } from './compare';
 
 const github = Guide.parse(JSON.parse(readFileSync('data/guides/github.json', 'utf8')));
 const clone = (): Guide => structuredClone(github);
@@ -71,6 +71,21 @@ describe('compareGuides', () => {
     expect(row(compareGuides(github, got, facts, allStated), 'difficulty').agree).toBe(true);
   });
 
+  it('leaves a band out of the score when the hand-checked guide has no expected value', () => {
+    const exp = clone();
+    exp.body.tracks[0].stages.unlimited.band = 'unknown';
+    const r = row(compareGuides(exp, github, facts, allStated), 'band_unlimited');
+    expect(r).toMatchObject({ expected: 'no expected value', got: github.body.tracks[0].stages.unlimited.band, agree: false, scored: false });
+  });
+
+  it('still scores an unknown band in the generated guide as a disagreement', () => {
+    const got = clone();
+    got.body.tracks[0].stages.unlimited.band = 'unknown';
+    const r = row(compareGuides(github, got, facts, allStated), 'band_unlimited');
+    expect(r.agree).toBe(false);
+    expect(r.scored).toBeUndefined();
+  });
+
   it('counts a fact as agreeing only when stated', () => {
     const v: FactVerdict[] = [...allStated];
     v[1] = { verdict: 'missing', sentence: '' };
@@ -87,15 +102,15 @@ function onThreshold(): AppResult[] {
     const rows = [
       { field: 'difficulty', agree: i < 10 },
       ...['band_own_account', 'band_limited', 'band_unlimited'].map((field, b) => ({ field, agree: i * 3 + b < 33 })),
-    ].map((r) => ({ slug: `app${i}`, expected: '', got: '', ...r }));
+    ].map((r) => ({ slug: HAND_CHECKED[i], expected: '', got: '', ...r }));
     // 65 facts: 46 stated, 2 contradicted, 17 missing.
     const verdicts = Array.from({ length: 5 }, (_, j) => {
       const k = i * 5 + j;
       return { verdict: k < 46 ? 'stated' : k < 48 ? 'contradicted' : 'missing', sentence: '' } as const;
     });
     return {
-      slug: `app${i}`, ok: true, error: '', attempts: 1, tested: 0,
-      seconds_to_guide: i < 7 ? 150 : 400, cost_usd: i < 7 ? 0.5 : 0.9,
+      slug: HAND_CHECKED[i], ok: true, error: '', attempts: 1, tested: 0, split_votes: i === 0 ? 2 : 0,
+      seconds_to_guide: i < 7 ? 90 : 400, cost_usd: i < 7 ? 0.5 : 0.9,
       verified: i < 7 ? { n: 7, m: 10 } : { n: 1, m: 10 },
       rows, facts: verdicts,
     };
@@ -105,7 +120,7 @@ function onThreshold(): AppResult[] {
 describe('runSummary', () => {
   it('gives the counts and medians of a run', () => {
     expect(runSummary(onThreshold())).toEqual({
-      apps: 13, valid: 13, tested: 0, median_verified_share: 0.7, median_cost_usd: 0.5, median_seconds_to_guide: 150,
+      apps: 13, valid: 13, tested: 0, split_votes: 2, median_verified_share: 0.7, median_cost_usd: 0.5, median_seconds_to_guide: 90,
     });
   });
   it('gives null medians when no run finished', () => {
@@ -133,6 +148,23 @@ describe('passTable', () => {
     expect(failing(onThreshold().slice(0, 12))).toContain('Runs that finish with a valid guide');
   });
 
+  it('fails when one app stands in for all 13', () => {
+    const apps = onThreshold().map((a) => ({ ...a, slug: 'github', rows: a.rows.map((r) => ({ ...r, slug: 'github' })) }));
+    expect(failing(apps)).toContain('Runs that finish with a valid guide');
+    expect(coversHandChecked(apps)).toBe(false);
+  });
+
+  it('fails a 14-app run with one app failed', () => {
+    const apps = onThreshold();
+    apps.push({ ...apps[0], ok: false });
+    expect(failing(apps)).toContain('Runs that finish with a valid guide');
+    expect(coversHandChecked(apps)).toBe(false);
+  });
+
+  it('says a full run covers the 13 hand-checked apps', () => {
+    expect(coversHandChecked(onThreshold())).toBe(true);
+  });
+
   it('fails on a single tested level', () => {
     const apps = onThreshold();
     apps[0].tested = 1;
@@ -148,6 +180,17 @@ describe('passTable', () => {
   it('fails at 32 of 39 bands', () => {
     const apps = onThreshold();
     apps[0].rows[1].agree = false;
+    expect(failing(apps)).toEqual(['Stage bands agree']);
+  });
+
+  it('holds unscored bands out and still allows 6 misses', () => {
+    const apps = onThreshold();
+    // app 12, band_unlimited (index 38) disagrees in onThreshold: make it unscored, then 33 of 38 agree.
+    apps[12].rows[3] = { ...apps[12].rows[3], expected: 'no expected value', scored: false };
+    expect(passTable(apps).find((c) => c.check === 'Stage bands agree')).toMatchObject({ need: 'at least 32 of 38', got: '33 of 38', pass: true });
+    apps[0].rows[1].agree = false;
+    expect(failing(apps)).toEqual([]);
+    apps[0].rows[2].agree = false;
     expect(failing(apps)).toEqual(['Stage bands agree']);
   });
 
@@ -177,7 +220,7 @@ describe('passTable', () => {
 
   it('fails when the median time passes the target', () => {
     const apps = onThreshold();
-    apps[6].seconds_to_guide = 151;
+    apps[6].seconds_to_guide = 91;
     expect(failing(apps)).toEqual(['Median time to guide on screen']);
   });
 });

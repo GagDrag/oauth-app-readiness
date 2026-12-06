@@ -11,6 +11,7 @@ export type AppResult = {
   ok: boolean; // finished with a valid guide
   error: string;
   attempts: number;
+  split_votes: number; // facts where the three judge calls split three ways
   tested: number; // claims at level tested in the generated guide
   seconds_to_guide: number;
   cost_usd: number;
@@ -19,9 +20,18 @@ export type AppResult = {
   facts: FactVerdict[];
 };
 
-// Latency target from docs/measurements/t00.md. The spike measured about 47 s but did not change the 150 s target.
-export const TARGET_SECONDS = 150;
-export const APPS = 13;
+// Latency target from docs/measurements/t00.md (90 s, master ruling 2026-12-06).
+export const TARGET_SECONDS = 90;
+export const HAND_CHECKED = ['github', 'notion', 'linear', 'shopify', 'xero', 'slack', 'hubspot', 'zoom', 'jira', 'gmail', 'instagram', 'linkedin', 'twitter'];
+export const APPS = HAND_CHECKED.length;
+// Bands that may disagree; the band criterion is "agree on at least scored minus 6" (39 scored needs 33).
+const BAND_MISSES = 6;
+
+/** True when the run holds each of the 13 hand-checked apps exactly once and every one finished with a valid guide. */
+export function coversHandChecked(apps: { slug: string; ok: boolean }[]): boolean {
+  const ok = apps.filter((a) => a.ok).map((a) => a.slug);
+  return apps.length === APPS && new Set(apps.map((a) => a.slug)).size === APPS && HAND_CHECKED.every((s) => ok.includes(s));
+}
 
 const ORDER = ['minutes', 'hours', 'days', 'weeks', 'months'];
 
@@ -45,6 +55,7 @@ export function compareGuides(expected: Guide, got: Guide, facts: Fact[], verdic
     exact('difficulty', e.difficulty, g.difficulty),
     ...stages.map((s) => {
       const [a, b] = [e.stages[s].band, g.stages[s].band];
+      if (a === 'unknown') return { slug, field: `band_${s}`, expected: 'no expected value', got: b, agree: false, scored: false };
       return { slug, field: `band_${s}`, expected: a, got: b, agree: bandsAgree(a, b) };
     }),
     exact('cost_to_unlimited', e.cost_to_unlimited, g.cost_to_unlimited),
@@ -71,6 +82,7 @@ export function runSummary(apps: AppResult[]) {
     apps: apps.length,
     valid: ok.length,
     tested: apps.reduce((n, a) => n + a.tested, 0),
+    split_votes: apps.reduce((n, a) => n + a.split_votes, 0),
     median_verified_share: med(ok.map((a) => (a.verified.m ? a.verified.n / a.verified.m : 0))),
     median_cost_usd: med(ok.map((a) => a.cost_usd)),
     median_seconds_to_guide: med(ok.map((a) => a.seconds_to_guide)),
@@ -84,18 +96,25 @@ export function passTable(apps: AppResult[]): Check[] {
   const ok = apps.filter((a) => a.ok);
   const rows = ok.flatMap((a) => a.rows);
   const agreeing = (test: (field: string) => boolean) => rows.filter((r) => test(r.field) && r.agree).length;
+  // Rows of failed apps are absent and count as misses; only rows marked scored: false leave the count.
+  const scoredBands = APPS * 3 - rows.filter((r) => r.field.startsWith('band_') && r.scored === false).length;
   const verdicts = ok.flatMap((a) => a.facts.map((f) => f.verdict));
-  const { valid, tested, median_verified_share: share, median_cost_usd: cost, median_seconds_to_guide: seconds } = runSummary(apps);
+  const { tested, median_verified_share: share, median_cost_usd: cost, median_seconds_to_guide: seconds } = runSummary(apps);
   const difficulty = agreeing((f) => f === 'difficulty');
   const bands = agreeing((f) => f.startsWith('band_'));
   const stated = verdicts.filter((v) => v === 'stated').length;
   const contradicted = verdicts.filter((v) => v === 'contradicted').length;
   const pct = (x: number | null) => (x === null ? 'none' : `${Math.round(x * 1000) / 10}%`);
   return [
-    { check: 'Runs that finish with a valid guide', need: `${APPS} of ${APPS}`, got: `${valid} of ${APPS}`, pass: valid === APPS },
+    {
+      check: 'Runs that finish with a valid guide',
+      need: `${APPS} of ${APPS}, each hand-checked app once`,
+      got: `${HAND_CHECKED.filter((s) => ok.some((a) => a.slug === s)).length} of ${APPS}${apps.length === APPS ? '' : `, the run holds ${apps.length} runs`}`,
+      pass: coversHandChecked(apps),
+    },
     { check: 'Tested levels in generated guides', need: '0', got: String(tested), pass: tested === 0 },
     { check: 'Difficulty exact', need: 'at least 10 of 13', got: `${difficulty} of ${APPS}`, pass: difficulty >= 10 },
-    { check: 'Stage bands agree', need: 'at least 33 of 39', got: `${bands} of ${APPS * 3}`, pass: bands >= 33 },
+    { check: 'Stage bands agree', need: `at least ${scoredBands - BAND_MISSES} of ${scoredBands}`, got: `${bands} of ${scoredBands}`, pass: bands >= scoredBands - BAND_MISSES },
     { check: 'Key facts stated', need: 'at least 46 of 65', got: `${stated} of ${APPS * 5}`, pass: stated >= 46 },
     { check: 'Key facts contradicted', need: 'at most 2', got: String(contradicted), pass: contradicted <= 2 },
     { check: 'Median verified share', need: 'at least 70%', got: pct(share), pass: share !== null && share >= 0.7 },

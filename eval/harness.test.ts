@@ -1,7 +1,5 @@
-import Anthropic from '@anthropic-ai/sdk';
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { runGuide } from '../agent/run';
 import { Guide } from '../shared/guide';
 import { type Case, type Judge, type RunOne, runApps } from './harness';
 
@@ -12,8 +10,8 @@ const generated = (cost: number): Guide => {
   return g;
 };
 const facts = [{ fact: 'f', why_it_matters: '', source: 'https://example.com' }];
-const judge: Judge = async (_, f) => ({ verdicts: f.map(() => ({ verdict: 'stated', sentence: 's' })), cost_usd: 0.001 });
-const cases = (n: number): Case[] => Array.from({ length: n }, (_, i) => ({ slug: `app${i}`, expected: github, facts }));
+const judge: Judge = async (_, f) => ({ verdicts: f.map(() => ({ verdict: 'stated', sentence: 's' })), cost_usd: 0.001, split_votes: 0 });
+const cases = (n: number): Case[] => Array.from({ length: n }, () => ({ slug: 'github', expected: github, facts }));
 const quiet = { log: () => {} };
 
 // A clock that moves 10 s on each read.
@@ -37,6 +35,21 @@ describe('runApps', () => {
     expect(out.spent_usd).toBeCloseTo(0.402);
   });
 
+  it('retries only one failed run in the whole eval', async () => {
+    let calls = 0;
+    const runOne: RunOne = async () => {
+      calls++;
+      throw new Error('boom');
+    };
+    const out = await runApps(cases(2), { maxUsd: 6, runOne, judge, now: ticking(), ...quiet });
+    expect(out.apps.map((a) => [a.ok, a.attempts])).toEqual([
+      [false, 2],
+      [false, 1],
+    ]);
+    expect(calls).toBe(3);
+    expect(out.retries).toBe(1);
+  });
+
   it('retries a failed app once', async () => {
     let calls = 0;
     const runOne: RunOne = async () => {
@@ -53,7 +66,8 @@ describe('runApps', () => {
       throw new Error('boom');
     };
     const out = await runApps(cases(1), { maxUsd: 6, runOne, judge, now: ticking(), ...quiet });
-    expect(out.apps[0]).toMatchObject({ ok: false, attempts: 2, error: 'boom', rows: [] });
+    expect(out.apps[0]).toMatchObject({ ok: false, attempts: 2, error: 'boom' });
+    expect(out.apps[0].rows).toEqual([{ slug: 'github', field: 'run', expected: 'valid guide', got: 'boom', agree: false }]);
   });
 
   it('counts a guide that fails the schema as a failed run', async () => {
@@ -70,9 +84,10 @@ describe('runApps', () => {
       return generated(0.4);
     };
     const out = await runApps(cases(5), { maxUsd: 1.25, runOne, judge, now: ticking(), ...quiet });
-    expect(out.apps).toHaveLength(3);
+    // The next run is reserved at 0.60 USD at least (spec section 7), so a third 0.40 run does not start.
+    expect(out.apps).toHaveLength(2);
     expect(out.spent_usd).toBeLessThanOrEqual(1.25);
-    expect(out.stopped).toContain('app3');
+    expect(out.stopped).toContain('Stopped before github');
   });
 
   it('records a case with no data as failed without running it', async () => {
@@ -84,10 +99,64 @@ describe('runApps', () => {
     expect(calls).toBe(0);
   });
 
-  it('drives the runGuide stub in agent/run.ts', async () => {
-    const deps = { anthropic: new Anthropic({ apiKey: 'unused' }), fetch, now: Date.now, log: () => {} };
-    const out = await runApps(cases(1), { maxUsd: 6, runOne: (q, sink) => runGuide(q, sink, deps), judge, now: Date.now, ...quiet });
-    expect(out.apps[0].ok).toBe(true);
-    expect(out.apps[0].rows.length).toBe(8);
-  }, 20_000);
+  it('retries a failing judge without rerunning the agent', async () => {
+    let runs = 0;
+    let judged = 0;
+    const flaky: Judge = async (g, f) => {
+      if (++judged === 1) throw Object.assign(new Error('refusal'), { cost_usd: 0.01 });
+      return judge(g, f);
+    };
+    const out = await runApps(cases(1), { maxUsd: 6, runOne: async () => (runs++, generated(0.2)), judge: flaky, now: ticking(), ...quiet });
+    expect([runs, judged]).toEqual([1, 2]);
+    expect(out.apps[0]).toMatchObject({ ok: true, error: '' });
+    expect(out.spent_usd).toBeCloseTo(0.211);
+  });
+
+  it('keeps a valid guide valid when the judge fails three times', async () => {
+    let runs = 0;
+    const broken: Judge = async () => {
+      throw new Error('max_tokens');
+    };
+    const out = await runApps(cases(1), { maxUsd: 6, runOne: async () => (runs++, generated(0.2)), judge: broken, now: ticking(), ...quiet });
+    expect(runs).toBe(1);
+    expect(out.apps[0]).toMatchObject({ ok: true, error: 'judge failed: max_tokens' });
+    expect(out.apps[0].facts).toEqual([{ verdict: 'missing', sentence: '' }]);
+    expect(out.apps[0].rows.find((r) => r.field === 'judge')).toMatchObject({ got: 'judge failed: max_tokens', agree: false, scored: false });
+  });
+
+  it('fails an attempt that returns a hand-checked guide', async () => {
+    const out = await runApps(cases(1), { maxUsd: 6, runOne: async () => github, judge, now: ticking(), ...quiet });
+    expect(out.apps[0].ok).toBe(false);
+    expect(out.apps[0].error).toContain('agent_generated');
+  });
+
+  it('fails an attempt whose guide is for another app', async () => {
+    const other = generated(0.2);
+    other.meta.slug = 'notion';
+    const out = await runApps(cases(1), { maxUsd: 6, runOne: async () => other, judge, now: ticking(), ...quiet });
+    expect(out.apps[0].error).toContain('notion');
+  });
+
+  it.each(['https://oauth-app-readiness.ojassuniljoshi.workers.dev/g/github', 'https://github.com/GagDrag/oauth-app-readiness/blob/main/data/guides/github.json'])(
+    'fails an attempt that cites our own work: %s',
+    async (url) => {
+      const leaked = generated(0.2);
+      leaked.body.summary = { ...leaked.body.summary, level: 'community', sources: [{ url, quote: '' }], verify: 'pending' };
+      const out = await runApps(cases(1), { maxUsd: 6, runOne: async () => leaked, judge, now: ticking(), ...quiet });
+      expect(out.apps[0].ok).toBe(false);
+      expect(out.apps[0].error).toContain('cites our own');
+    },
+  );
+
+  it('reports every finished app as it goes', async () => {
+    const seen: number[] = [];
+    await runApps(cases(3), { maxUsd: 6, runOne: async () => generated(0.1), judge, now: ticking(), ...quiet, onApp: (apps) => seen.push(apps.length) });
+    expect(seen).toEqual([1, 2, 3]);
+  });
+
+  it('adds up split votes from the judge', async () => {
+    const split: Judge = async (g, f) => ({ ...(await judge(g, f)), split_votes: 1 });
+    const out = await runApps(cases(2), { maxUsd: 6, runOne: async () => generated(0.1), judge: split, now: ticking(), ...quiet });
+    expect(out.apps.map((a) => a.split_votes)).toEqual([1, 1]);
+  });
 });

@@ -8,6 +8,7 @@ export const EvalRow = z.strictObject({
   expected: z.string(),
   got: z.string(),
   agree: z.boolean(),
+  scored: z.boolean().optional(), // false: left out of the pass count, e.g. a band the hand-checked guide marks unknown, or a failed judge
 });
 
 export const HandCheck = z.strictObject({
@@ -30,8 +31,12 @@ export const EvalRun = z.strictObject({
   median_verified_share: z.number().min(0).max(1).nullable(), // null when no run finished
   median_cost_usd: z.number().nullable(),
   median_seconds_to_guide: z.number().nullable(),
-  target_seconds: z.number(), // latency target the median time is held to
-  spent_usd: z.number(), // everything the run spent, judge calls and failed attempts included
+  target_seconds: z.number(), // latency target the median time is held to (docs/measurements/t00.md)
+  spent_usd: z.number(), // agent runs, failed attempts and judge calls that returned usage; an API call that errors before any usage is not counted
+  retries: z.number().int(), // failed runs retried; spec section 10 allows one per eval run
+  split_votes: z.number().int(), // key facts where the three judge calls split three ways (counted as missing)
+  checks: z.array(z.strictObject({ check: z.string(), need: z.string(), got: z.string(), pass: z.boolean() })), // the pass table, one row per criterion
+  passed: z.boolean(), // every check passed
 });
 
 export const Report = z.strictObject({

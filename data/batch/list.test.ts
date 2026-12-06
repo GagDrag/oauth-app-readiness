@@ -1,11 +1,15 @@
 import { describe, expect, it } from 'vitest';
 import toolkits from '../../docs/research/composio-toolkits.json';
 import { composioStatus } from '../../shared/composio';
+import { normalise } from '../../shared/slug';
 import list from './list.json';
 
 // The 13 hand-checked guides and every alias that resolves to one of them (shared/slug.ts).
 const handChecked = ['github', 'notion', 'linear', 'shopify', 'xero', 'slack', 'hubspot', 'zoom', 'jira', 'gmail', 'instagram', 'linkedin', 'twitter'];
 const aliases = ['confluence', 'atlassian', 'google', 'facebook', 'meta', 'x'];
+// Spec section 9 names these categories; the list may add a few more.
+const SPEC_CATEGORIES = ['CRM', 'mail', 'calendar', 'docs', 'chat', 'dev tools', 'finance', 'commerce', 'storage', 'support', 'marketing'];
+const CATEGORIES = [...SPEC_CATEGORIES, 'project management', 'analytics', 'HR', 'social'];
 const count = (s: string, rows = list) => rows.filter((e) => e.composio_status === s).length;
 
 describe('data/batch/list.json', () => {
@@ -34,6 +38,15 @@ describe('data/batch/list.json', () => {
       expect(e.why.length, e.slug).toBeGreaterThan(0);
       expect(e.why.length, e.slug).toBeLessThanOrEqual(80);
     }
+  });
+
+  it('gives every app a known category and covers every category of spec section 9', () => {
+    for (const e of list) expect(CATEGORIES, e.slug).toContain(e.category);
+    for (const c of SPEC_CATEGORIES) expect(list.map((e) => e.category), c).toContain(c);
+  });
+
+  it('names each app so that normalising the name finds its slug', () => {
+    for (const e of list) expect(normalise(e.app), e.app).toMatchObject({ slug: e.slug });
   });
 
   it('covers every status but not_in_composio in the top 20', () => {
