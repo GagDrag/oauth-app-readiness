@@ -1,6 +1,7 @@
 // Spec 2, guide page, on every guide in the library (GET /api/guides): verdict card above the fold, no sideways scroll,
 // chips, safe links, no "checking" on a finished guide. One page load per guide, and one list of every failure at the end.
 import { expect, test, type Page } from '@playwright/test';
+import type { GuideRow } from '../web/home/index';
 
 const LEVELS = ['Tested by us', 'Docs say', 'Community reports', 'Unverified'];
 const VERIFY = ['not checked', 'confirmed', 'downgraded', 'disputed', 'could not re-check'];
@@ -68,4 +69,15 @@ test('every guide in the library', async ({ page, request }, info) => {
   const failed = results.filter((r) => r.problems.length);
   const list = failed.map((r) => `${r.slug}:\n${r.problems.map((p) => '  - ' + p).join('\n')}`).join('\n');
   expect(failed.length, `${failed.length} of ${results.length} guides failed at ${vp.width} x ${vp.height}:\n${list}`).toBe(0);
+});
+
+test('an agent-generated guide shows its badge, verified count and both copy buttons', async ({ page, request }) => {
+  const guide = ((await (await request.get('/api/guides')).json()) as GuideRow[]).find((g) => g.badge === 'agent_generated');
+  test.skip(!guide, 'no agent-generated guide in the library yet');
+  await page.goto('/g/' + guide!.slug);
+  const card = page.locator('section.verdict');
+  await expect(card.locator('.chip.badge')).toHaveText('Agent-generated');
+  await expect(card).toContainText(`${guide!.verified.n} of ${guide!.verified.m} claims confirmed`);
+  await expect(page.getByRole('button', { name: 'Copy as Markdown' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Copy agent brief' })).toBeVisible();
 });
