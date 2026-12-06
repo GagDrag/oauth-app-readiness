@@ -9,7 +9,8 @@
 .report td { white-space: nowrap; }
 .verdict-true, .o-agree { color: var(--docs); font-weight: 600; }
 .verdict-false, .o-disagree { color: #b3261e; font-weight: 600; }
-.verdict-null, .o-partial { color: var(--muted); }
+.o-partial, .o-unscored { color: var(--muted); }
+.fake-run { border: 2px solid #b3261e; border-radius: 0.25rem; padding: 0.5rem 0.75rem; font-weight: 600; color: #b3261e; }
 .checks li { margin-block: 0.375rem; }
 .checks del { color: #b3261e; }
 .checks ins { text-decoration: none; font-weight: 600; }

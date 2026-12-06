@@ -4,13 +4,13 @@ import data from '../../data/report.json';
 import { Report as ReportSchema, type HandCheck } from '../../shared/report';
 import { FIELD_LABEL, labelOf } from '../lib/labels';
 import { hostOf, isHttp } from '../lib/text';
-import { cellOutcome, summarize, type Outcome } from './summary';
+import { cellOutcome, headline, summarize, type Outcome } from './summary';
 import './report.css';
 
 const report = ReportSchema.parse(data);
 const summary = summarize(report);
-const MARK: Record<Outcome, string> = { agree: '✓ agree', partial: '≈ partial', disagree: '✗ disagree' };
-const VERDICT = { true: '✓ Pass', false: '✗ Fail', null: '– No data' } as const;
+const head = headline(report.eval_run);
+const MARK: Record<Outcome, string> = { agree: '✓ agree', partial: '≈ partial', disagree: '✗ disagree', unscored: '– no expected value' };
 
 function Source({ url }: { url: string }) {
   return isHttp(url) ? (
@@ -60,38 +60,47 @@ export default function Report() {
   const cell = (slug: string, field: string) => report.evals.find((r) => r.slug === slug && r.field === field);
   return (
     <article className="report">
+      {head.fake && (
+        <p className="fake-run" role="note">
+          Test data, not a real run.
+        </p>
+      )}
       <h1>Verification report</h1>
       <p className="headline">
-        <strong>{summary.pass === true ? 'Pass' : summary.pass === false ? 'Fail' : 'Not decided yet'}</strong>
-        {summary.pass === null && ': the report data does not yet hold every criterion below.'} Report updated {report.updated_on}.{' '}
-        {report.evals.length === 0 ? 'No eval run is recorded yet.' : `Eval run over ${summary.apps.length} apps.`} Eval run date: No data. Eval run cost: No data.
+        <strong>{head.verdict}</strong>
+        {report.eval_run ? '.' : ': no eval run is recorded yet.'} Report updated {report.updated_on}. Eval run date: {head.date}. Spent: {head.spent}. Retries:{' '}
+        {head.retries}. Split votes: {head.splitVotes}.
       </p>
 
       <section>
         <h2>Pass criteria</h2>
-        <div className="table-wrap" tabIndex={0} role="region" aria-labelledby="criteria-caption">
-          <table>
-            <caption id="criteria-caption">Criteria from the spec, checked against the eval run</caption>
-            <thead>
-              <tr>
-                <th scope="col">Criterion</th>
-                <th scope="col">Needed</th>
-                <th scope="col">Result</th>
-                <th scope="col">Verdict</th>
-              </tr>
-            </thead>
-            <tbody>
-              {summary.criteria.map((c) => (
-                <tr key={c.id}>
-                  <th scope="row">{c.name}</th>
-                  <td>{c.need}</td>
-                  <td>{c.got}</td>
-                  <td className={`verdict-${String(c.pass)}`}>{VERDICT[String(c.pass) as keyof typeof VERDICT]}</td>
+        {!report.eval_run ? (
+          <p className="muted">No data: the criteria are checked when an eval run is recorded.</p>
+        ) : (
+          <div className="table-wrap" tabIndex={0} role="region" aria-labelledby="criteria-caption">
+            <table>
+              <caption id="criteria-caption">Criteria from the spec, checked against the eval run</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Criterion</th>
+                  <th scope="col">Needed</th>
+                  <th scope="col">Result</th>
+                  <th scope="col">Verdict</th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+              </thead>
+              <tbody>
+                {report.eval_run.checks.map((c) => (
+                  <tr key={c.check}>
+                    <th scope="row">{c.check}</th>
+                    <td>{c.need}</td>
+                    <td>{c.got}</td>
+                    <td className={`verdict-${c.pass}`}>{c.pass ? '✓ Pass' : '✗ Fail'}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
       </section>
 
       <section>
@@ -101,7 +110,7 @@ export default function Report() {
         ) : (
           <div className="table-wrap" tabIndex={0} role="region" aria-labelledby="agree-caption">
             <table>
-              <caption id="agree-caption">Track 1 of each guide, field by field: ✓ agree, ≈ partial, ✗ disagree</caption>
+              <caption id="agree-caption">Track 1 of each guide, field by field: ✓ agree, ≈ partial, ✗ disagree, – no expected value (not counted)</caption>
               <thead>
                 <tr>
                   <th scope="col">App</th>
@@ -118,7 +127,11 @@ export default function Report() {
                     <th scope="row">
                       <Link to={`/g/${slug}`}>{slug}</Link>
                     </th>
-                    {summary.fields.map((f) => {
+                    {summary.failed[slug] !== undefined ? (
+                      <td colSpan={summary.fields.length} className="o-disagree">
+                        ✗ Run failed: {summary.failed[slug]}
+                      </td>
+                    ) : summary.fields.map((f) => {
                       const r = cell(slug, f.field);
                       return (
                         <td key={f.field} className={r ? `o-${cellOutcome(r)}` : ''} title={r ? `expected ${r.expected}, got ${r.got}` : undefined}>
