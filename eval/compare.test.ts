@@ -1,0 +1,171 @@
+import { readFileSync } from 'node:fs';
+import { describe, expect, it } from 'vitest';
+import { Guide } from '../shared/guide';
+import { type AppResult, bandsAgree, compareGuides, type FactVerdict, passTable } from './compare';
+
+const github = Guide.parse(JSON.parse(readFileSync('data/guides/github.json', 'utf8')));
+const clone = (): Guide => structuredClone(github);
+const facts = [1, 2, 3, 4, 5].map((i) => ({ fact: `fact ${i}`, why_it_matters: '', source: 'https://example.com' }));
+const allStated = facts.map(() => ({ verdict: 'stated' as const, sentence: 's' }));
+const row = (rows: ReturnType<typeof compareGuides>, field: string) => rows.find((r) => r.field === field)!;
+
+describe('bandsAgree', () => {
+  it('agrees on the same band or one apart', () => {
+    expect(bandsAgree('days', 'days')).toBe(true);
+    expect(bandsAgree('days', 'weeks')).toBe(true);
+    expect(bandsAgree('minutes', 'hours')).toBe(true);
+  });
+  it('disagrees two apart', () => {
+    expect(bandsAgree('days', 'months')).toBe(false);
+    expect(bandsAgree('minutes', 'days')).toBe(false);
+  });
+  it('disagrees whenever either side is unknown', () => {
+    expect(bandsAgree('unknown', 'unknown')).toBe(false);
+    expect(bandsAgree('days', 'unknown')).toBe(false);
+  });
+  it('matches not_applicable only with itself', () => {
+    expect(bandsAgree('not_applicable', 'not_applicable')).toBe(true);
+    expect(bandsAgree('not_applicable', 'minutes')).toBe(false);
+    expect(bandsAgree('minutes', 'not_applicable')).toBe(false);
+  });
+});
+
+describe('compareGuides', () => {
+  it('gives 12 rows that all agree when the guides are the same', () => {
+    const rows = compareGuides(github, github, facts, allStated);
+    expect(rows.map((r) => r.field)).toEqual([
+      'difficulty', 'band_own_account', 'band_limited', 'band_unlimited', 'cost_to_unlimited', 'traction_gate', 'customer_approval',
+      'fact_1', 'fact_2', 'fact_3', 'fact_4', 'fact_5',
+    ]);
+    expect(rows.every((r) => r.agree && r.slug === 'github')).toBe(true);
+  });
+
+  it('wants difficulty exact', () => {
+    const got = clone();
+    got.body.tracks[0].difficulty = github.body.tracks[0].difficulty === 'self_serve' ? 'review_for_public_use' : 'self_serve';
+    expect(row(compareGuides(github, got, facts, allStated), 'difficulty').agree).toBe(false);
+  });
+
+  it('wants cost_to_unlimited exact', () => {
+    const got = clone();
+    got.body.tracks[0].cost_to_unlimited = github.body.tracks[0].cost_to_unlimited === 'paid' ? 'none' : 'paid';
+    expect(row(compareGuides(github, got, facts, allStated), 'cost_to_unlimited').agree).toBe(false);
+  });
+
+  it('compares traction_gate and customer_approval as both empty or both not', () => {
+    const exp = clone();
+    const got = clone();
+    const c = github.body.summary;
+    exp.body.tracks[0].traction_gate = [];
+    got.body.tracks[0].traction_gate = [c];
+    exp.body.customer_approval = [c];
+    got.body.customer_approval = [c, c];
+    const rows = compareGuides(exp, got, facts, allStated);
+    expect(row(rows, 'traction_gate').agree).toBe(false);
+    expect(row(rows, 'customer_approval').agree).toBe(true);
+  });
+
+  it('uses track 1 only', () => {
+    const got = clone();
+    got.body.tracks.push({ ...got.body.tracks[0], difficulty: 'partner_gated' });
+    expect(row(compareGuides(github, got, facts, allStated), 'difficulty').agree).toBe(true);
+  });
+
+  it('counts a fact as agreeing only when stated', () => {
+    const v: FactVerdict[] = [...allStated];
+    v[1] = { verdict: 'missing', sentence: '' };
+    v[2] = { verdict: 'contradicted', sentence: 'the opposite' };
+    const rows = compareGuides(github, github, facts, v);
+    expect([1, 2, 3].map((i) => row(rows, `fact_${i}`).agree)).toEqual([true, false, false]);
+    expect(row(rows, 'fact_3').got).toContain('contradicted');
+  });
+});
+
+// A run that sits exactly on every threshold of spec section 10.
+function onThreshold(): AppResult[] {
+  return Array.from({ length: 13 }, (_, i) => {
+    const rows = [
+      { field: 'difficulty', agree: i < 10 },
+      ...['band_own_account', 'band_limited', 'band_unlimited'].map((field, b) => ({ field, agree: i * 3 + b < 33 })),
+    ].map((r) => ({ slug: `app${i}`, expected: '', got: '', ...r }));
+    // 65 facts: 46 stated, 2 contradicted, 17 missing.
+    const verdicts = Array.from({ length: 5 }, (_, j) => {
+      const k = i * 5 + j;
+      return { verdict: k < 46 ? 'stated' : k < 48 ? 'contradicted' : 'missing', sentence: '' } as const;
+    });
+    return {
+      slug: `app${i}`, ok: true, error: '', attempts: 1, tested: 0,
+      seconds_to_guide: i < 7 ? 150 : 400, cost_usd: i < 7 ? 0.5 : 0.9,
+      verified: i < 7 ? { n: 7, m: 10 } : { n: 1, m: 10 },
+      rows, facts: verdicts,
+    };
+  });
+}
+
+describe('passTable', () => {
+  const failing = (apps: AppResult[]) => passTable(apps).filter((c) => !c.pass).map((c) => c.check);
+
+  it('passes a run exactly on every threshold', () => {
+    const t = passTable(onThreshold());
+    expect(t.filter((c) => !c.pass)).toEqual([]);
+    expect(t).toHaveLength(9);
+  });
+
+  it('fails when one run does not finish with a valid guide', () => {
+    const apps = onThreshold();
+    apps[12] = { ...apps[12], ok: false };
+    expect(failing(apps)).toContain('Runs that finish with a valid guide');
+  });
+
+  it('fails with fewer than 13 apps', () => {
+    expect(failing(onThreshold().slice(0, 12))).toContain('Runs that finish with a valid guide');
+  });
+
+  it('fails on a single tested level', () => {
+    const apps = onThreshold();
+    apps[0].tested = 1;
+    expect(failing(apps)).toEqual(['Tested levels in generated guides']);
+  });
+
+  it('fails at 9 of 13 difficulty', () => {
+    const apps = onThreshold();
+    apps[0].rows[0].agree = false;
+    expect(failing(apps)).toEqual(['Difficulty exact']);
+  });
+
+  it('fails at 32 of 39 bands', () => {
+    const apps = onThreshold();
+    apps[0].rows[1].agree = false;
+    expect(failing(apps)).toEqual(['Stage bands agree']);
+  });
+
+  it('fails at 45 of 65 facts stated', () => {
+    const apps = onThreshold();
+    apps[0].facts[0] = { verdict: 'missing', sentence: '' };
+    expect(failing(apps)).toEqual(['Key facts stated']);
+  });
+
+  it('fails at 3 contradicted', () => {
+    const apps = onThreshold();
+    apps[12].facts[4] = { verdict: 'contradicted', sentence: '' };
+    expect(failing(apps)).toEqual(['Key facts contradicted']);
+  });
+
+  it('fails when the median verified share drops below 70%', () => {
+    const apps = onThreshold();
+    apps[6].verified = { n: 6, m: 10 };
+    expect(failing(apps)).toEqual(['Median verified share']);
+  });
+
+  it('fails when the median cost passes 0.50 USD', () => {
+    const apps = onThreshold();
+    apps[6].cost_usd = 0.51;
+    expect(failing(apps)).toEqual(['Median cost']);
+  });
+
+  it('fails when the median time passes the target', () => {
+    const apps = onThreshold();
+    apps[6].seconds_to_guide = 151;
+    expect(failing(apps)).toEqual(['Median time to guide on screen']);
+  });
+});

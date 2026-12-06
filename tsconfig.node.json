@@ -4,5 +4,12 @@
     "lib": ["ES2023", "DOM"],
     "types": ["node", "vite/client"]
   },
-  "include": ["scripts", "data", "**/*.test.ts", "vite.config.ts", "vitest.config.ts"]
+  "include": [
+    "scripts",
+    "data",
+    "eval",
+    "**/*.test.ts",
+    "vite.config.ts",
+    "vitest.config.ts"
+  ]
 }
