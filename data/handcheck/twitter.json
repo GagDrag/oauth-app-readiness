@@ -1,0 +1,236 @@
+[
+  {
+    "slug": "twitter",
+    "claim": "X free tier (re-check 2)",
+    "outcome": "corrected",
+    "before": "X has no free tier for new signups; the API is pay-per-use from prepaid credits.",
+    "after": "Pay per use, no subscriptions; credits are bought up front. The only free credits come after a first card and first purchase. X's developer guidelines still mention a \"free tier\", shown as a gotcha.",
+    "source": "https://docs.x.com/x-api/getting-started/pricing",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "twitter",
+    "claim": "Legacy Basic and Pro retired (re-check 3)",
+    "outcome": "corrected",
+    "before": "X retired legacy Basic ($200/mo) and Pro ($5,000/mo) after 2026-06-01 and 2026-09-01.",
+    "after": "Legacy Basic was deprecated and its subscribers moved to pay per use after June 1, 2026 (official @XDevelopers post). Pro retirement is unverified: one vendor blog says after September 1, 2026, but X's changelog still named Pro as a self-serve tier on November 30, 2026.",
+    "source": "https://x.com/XDevelopers/status/2057572111020134462",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "twitter",
+    "claim": "Composio redirect URI (re-check 15)",
+    "outcome": "corrected",
+    "before": "Register https://backend.composio.dev/api/v3/toolkits/auth/callback; toolkit pages still show the v1 /api/v1/auth-apps/add, and both work.",
+    "after": "Register the redirect URI your auth config shows. Composio's Twitter page shows the v1 callback; its white-labeling page names v3 and calls v1 a supported legacy callback.",
+    "source": "https://docs.composio.dev/docs/authentication/white-labeling-authentication.md",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "twitter",
+    "claim": "Only pay per use and Enterprise exist (new risky claim 3)",
+    "outcome": "corrected",
+    "before": "X has only pay-per-use and Enterprise; no subscription can be bought.",
+    "after": "New developers start on pay per use. Pro may still exist for legacy subscribers (changelog, November 30, 2026).",
+    "source": "https://docs.x.com/changelog",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "twitter",
+    "claim": "starter-pricing flag (new risky claim 5)",
+    "outcome": "could_not_verify",
+    "before": "X docs pages carry a \"starter-pricing\" feature flag, which may mean a new plan is coming.",
+    "after": "X docs pages carry a \"starter-pricing\" feature flag, which may mean a new plan is coming.",
+    "source": "https://docs.x.com/x-api/getting-started/pricing",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "twitter",
+    "claim": "Difficulty self_serve: no review step",
+    "outcome": "confirmed",
+    "before": "Three steps (sign up, create an app, save credentials) and no review.",
+    "after": "Three steps (sign up, create an app, save credentials) and no review.",
+    "source": "https://docs.x.com/x-api/getting-started/getting-access",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "twitter",
+    "claim": "Own account stage time",
+    "outcome": "confirmed",
+    "before": "X lists three steps and no review; the slow part is billing.",
+    "after": "X lists three steps and no review; the slow part is billing.",
+    "source": "https://docs.x.com/x-api/getting-started/getting-access",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "twitter",
+    "claim": "Condition: prepaid credits, 402 at zero balance",
+    "outcome": "confirmed",
+    "before": "Without credits, calls fail with 402 Payment Required (credits-depleted).",
+    "after": "Without credits, calls fail with 402 Payment Required (credits-depleted).",
+    "source": "https://docs.x.com/x-api/fundamentals/response-codes-and-errors",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "twitter",
+    "claim": "Condition: verified phone to buy credits",
+    "outcome": "confirmed",
+    "before": "A verified phone number is required to purchase credits.",
+    "after": "A verified phone number is required to purchase credits.",
+    "source": "https://docs.x.com/developer-terms/ppu-agreement",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "twitter",
+    "claim": "Condition: OAuth 1.0a off for new apps, OAuth 2.0 with PKCE",
+    "outcome": "confirmed",
+    "before": "OAuth 1.0a is disabled for newly created apps; new apps use OAuth 2.0 with PKCE; retirement on 2027-01-31.",
+    "after": "OAuth 1.0a is disabled for newly created apps; new apps use OAuth 2.0 with PKCE; retirement on 2027-01-31.",
+    "source": "https://docs.x.com/x-api/getting-started/getting-access",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "twitter",
+    "claim": "Condition: 3 million post reads cap",
+    "outcome": "confirmed",
+    "before": "Pay-per-use is capped at 3 million post reads per monthly billing cycle.",
+    "after": "Pay-per-use is capped at 3 million post reads per monthly billing cycle.",
+    "source": "https://docs.x.com/x-api/getting-started/pricing",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "twitter",
+    "claim": "Cost: pay per use, no subscriptions",
+    "outcome": "corrected",
+    "before": "No subscription and no free tier for new signups.",
+    "after": "Pay per use, no subscriptions (master ruling: do not write \"no free tier\").",
+    "source": "https://docs.x.com/x-api/getting-started/pricing",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "twitter",
+    "claim": "Cost: unit prices",
+    "outcome": "confirmed",
+    "before": "Post read $0.005, post create $0.015, post with URL $0.200.",
+    "after": "Post read $0.005, post create $0.015, post with URL $0.200.",
+    "source": "https://docs.x.com/x-api/getting-started/pricing",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "twitter",
+    "claim": "Cost: free credit incentives",
+    "outcome": "confirmed",
+    "before": "$20 after first card and first purchase (since 2026-10-13), plus a match of the first auto-recharge up to $50; expire after 3 months.",
+    "after": "$20 after first card and first purchase (since 2026-10-13), plus a match of the first auto-recharge up to $50; expire after 3 months.",
+    "source": "https://docs.x.com/x-api/getting-started/free-credits",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "twitter",
+    "claim": "Composio today: no managed app",
+    "outcome": "confirmed",
+    "before": "Composio-managed OAuth not available; managed credentials removed in February 2026.",
+    "after": "Composio-managed OAuth not available; managed credentials removed in February 2026.",
+    "source": "https://docs.composio.dev/toolkits/twitter.md",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "twitter",
+    "claim": "Composio move_when: users must reconnect",
+    "outcome": "confirmed",
+    "before": "Existing users must reconnect when you change OAuth app.",
+    "after": "Existing users must reconnect when you change OAuth app.",
+    "source": "https://docs.composio.dev/docs/migration-guide/managed-to-own-app.md",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "twitter",
+    "claim": "Composio own_vs_managed: scopes grant no access",
+    "outcome": "confirmed",
+    "before": "Composio troubleshooting points to X billing; OAuth scopes do not grant API access or usage credits.",
+    "after": "Composio troubleshooting points to X billing; OAuth scopes do not grant API access or usage credits.",
+    "source": "https://docs.composio.dev/toolkits/twitter.md",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "twitter",
+    "claim": "Composio default scopes",
+    "outcome": "corrected",
+    "before": "Composio research did not list the default scopes for Twitter.",
+    "after": "Composio's page names tweet.read, users.read, tweet.write and offline.access and says the default set also includes DMs, likes, lists, bookmarks and media; the full list is not published (not_found).",
+    "source": "https://docs.composio.dev/toolkits/twitter.md",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "twitter",
+    "claim": "Follows, likes and quote-posts removed from self-serve",
+    "outcome": "confirmed",
+    "before": "Following, Likes and Quote-Posts removed from all self-serve tiers (2026-04-20).",
+    "after": "Following, Likes and Quote-Posts removed from all self-serve tiers (2026-04-20).",
+    "source": "https://docs.x.com/changelog",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "twitter",
+    "claim": "Browser automation ban",
+    "outcome": "confirmed",
+    "before": "Non-API automation (scraping, browser automation) results in permanent suspension.",
+    "after": "Non-API automation (scraping, browser automation) results in permanent suspension.",
+    "source": "https://docs.x.com/developer-guidelines",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "twitter",
+    "claim": "Second check: S12 free credit amounts quoted, rollout caveat added",
+    "outcome": "corrected",
+    "before": "[docs] Free credits come only after you pay: $20 after your first card and first credit purchase, plus a match of your first auto-recharge up to $50. They expire after 3 months.",
+    "after": "[docs] Free credits come only after you pay, and X says they are still rolling out: a one-time $20 after your first card completes its first credit purchase, plus a one-time credit matching your first auto-recharge, up to $50. They expire after 3 months.",
+    "source": "https://docs.x.com/x-api/getting-started/free-credits",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "twitter",
+    "claim": "Second check: N2 negative removed from docs claim",
+    "outcome": "corrected",
+    "before": "[docs] Suspension of the app or the owning X account is the main blocker. X tells you to check your email for its notice and gives no appeal form or time.",
+    "after": "[docs] Suspension of the app or the owning X account is the main blocker. X tells you to check your email for its notice.",
+    "source": "https://docs.x.com/fundamentals/developer-apps",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "twitter",
+    "claim": "Second check: N2 negative removed; 3 million quote added",
+    "outcome": "corrected",
+    "before": "[docs] More than 3 million post reads a month, Enterprise-only endpoints or policy exceptions need Enterprise, through a sales form. Price and response time are not public.",
+    "after": "[docs] More than 3 million post reads a month, Enterprise-only endpoints or policy exceptions need Enterprise, through a sales form.",
+    "source": "https://docs.x.com/x-api/getting-started/pricing",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "twitter",
+    "claim": "Second check: N2 negative removed from docs claim",
+    "outcome": "corrected",
+    "before": "[docs] Individuals can buy credits if they are 18 or the age of majority. No business check was found.",
+    "after": "[docs] Individuals can buy credits if they are 18 or the age of majority.",
+    "source": "https://docs.x.com/developer-terms/ppu-agreement",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "twitter",
+    "claim": "Second check: N3 effort estimate removed",
+    "outcome": "corrected",
+    "before": "[docs] X lists three steps and no review: sign up, create an app, save your credentials. Buying credits is the slow part.",
+    "after": "[docs] X lists three steps and no review: sign up, create an app, save your credentials.",
+    "source": "https://docs.x.com/x-api/getting-started/getting-access",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "twitter",
+    "claim": "Second check: Rule 5 step: split auth config from pasting the secret",
+    "outcome": "corrected",
+    "before": "[agent] Create a Twitter auth config in Composio with the Client ID, Client Secret and Bearer Token, and trim the scopes to what your tools need.",
+    "after": "[agent] Create a Twitter auth config in Composio for your own OAuth app and trim the scopes to what your tools need. / [you] Paste the Client ID, Client Secret and Bearer Token into the auth config yourself.",
+    "source": "https://docs.composio.dev/toolkits/twitter.md",
+    "checked_on": "2026-12-06"
+  }
+]

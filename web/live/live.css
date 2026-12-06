@@ -1,0 +1,8 @@
+.live-status { color: var(--muted); }
+.live-done { border: 2px solid var(--ink); border-radius: 0.375rem; padding: 0.5rem 0.75rem; font-weight: 600; }
+.live-actions { border: 2px solid var(--ink); border-radius: 0.375rem; padding: 0.5rem 0.75rem; margin-block: 0.75rem; }
+.live-actions p { margin: 0 0 0.5rem; }
+.live-actions button { font: inherit; padding: 0.25rem 0.75rem; border: 1px solid var(--ink); border-radius: 0.375rem; background: var(--bg); cursor: pointer; }
+.timeline { padding-inline-start: 1.5rem; font-size: 0.9375rem; overflow-wrap: anywhere; }
+.timeline li { margin-block: 0.25rem; }
+.t-read_failed { font-weight: 600; }

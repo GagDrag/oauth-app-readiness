@@ -1,0 +1,27 @@
+[
+  {
+    "fact": "Composio's default Gmail scopes include https://mail.google.com/, a restricted scope, so your own app with them needs Google's restricted-scope verification and a security assessment.",
+    "why_it_matters": "It decides whether your own Gmail app takes weeks or months and whether you pay a lab.",
+    "source": "https://docs.composio.dev/toolkits/gmail.md"
+  },
+  {
+    "fact": "An unverified Google app is limited to 100 new users over the whole life of the project, and the cap cannot be reset.",
+    "why_it_matters": "Using the unverified stage as a soft launch burns a cap you never get back.",
+    "source": "https://support.google.com/cloud/answer/15549945"
+  },
+  {
+    "fact": "Google estimates 6 weeks for restricted-scope verification and 10 business days for sensitive scopes such as gmail.send, and says the estimates are not guaranteed.",
+    "why_it_matters": "Choosing gmail.send only is the fastest route to unlimited users.",
+    "source": "https://support.google.com/cloud/answer/13463817"
+  },
+  {
+    "fact": "Google charges no fee for the security assessment; you pay an authorised lab, and one lab (TAC) lists 4,500 US dollars a year for AL2 and 675 to 855 for AL1.",
+    "why_it_matters": "The restricted track has a yearly lab cost that the gmail.send track avoids.",
+    "source": "https://casa.tacsecurity.com/"
+  },
+  {
+    "fact": "Google makes you verify every domain on your OAuth client and you cannot verify composio.dev, so Composio documents a callback on your own domain that forwards to Composio.",
+    "why_it_matters": "Submitting with Composio's default redirect URI blocks verification.",
+    "source": "https://composio.dev/auth/gmail"
+  }
+]

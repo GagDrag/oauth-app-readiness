@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useParams } from 'react-router';
-import type { Guide } from '../../shared/guide';
+import { Guide } from '../../shared/guide';
 import GuideView from './GuideView';
 
 const COULD_NOT_LOAD = 'Could not load the guide. Check your connection and reload.';
@@ -10,6 +10,11 @@ export default function GuidePage() {
   const [state, setState] = useState<{ guide?: Guide; error?: string }>({});
   useEffect(() => {
     setState({});
+    // Dev only: /g/stress_test shows the stress fixture (4 tracks, long texts) to check the verdict card fits.
+    if (import.meta.env.DEV && slug === 'stress_test') {
+      import('./fixtures/long.json').then((m) => setState({ guide: Guide.parse(m.default) }));
+      return;
+    }
     fetch(`/api/guides/${encodeURIComponent(slug ?? '')}`)
       .then(async (res) => {
         if (res.ok) return setState({ guide: (await res.json()) as Guide });

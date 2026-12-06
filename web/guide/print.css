@@ -1,0 +1,13 @@
+/* Print: no navigation or buttons, every quote shown, every link printed with its URL. */
+@media print {
+  .site-nav, .guide-actions, .track-switch { display: none; }
+  .verdict { break-inside: avoid; }
+  .clamp { display: block; -webkit-line-clamp: none; overflow: visible; }
+  .guide section { break-inside: auto; }
+  .guide h2, .guide h3 { break-after: avoid; }
+  .quote summary { display: none; }
+  .quote::details-content { content-visibility: visible; display: block; }
+  .guide a[href^='http']::after { content: ' (' attr(href) ')'; font-size: 0.8em; overflow-wrap: anywhere; }
+  .guide a[href^='#fn-']::after { content: ' (see field notes)'; font-size: 0.8em; }
+  .sources a[href^='http']::after { content: none; }
+}

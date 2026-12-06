@@ -1,0 +1,27 @@
+[
+  {
+    "fact": "Composio's default LinkedIn scopes (openid, profile, email, w_member_social) are Open Permissions that need no LinkedIn review.",
+    "why_it_matters": "It means personal sign-in and posting work the same day on your own OAuth app.",
+    "source": "https://learn.microsoft.com/en-us/linkedin/shared/authentication/getting-access"
+  },
+  {
+    "fact": "Posting or reading as a Company Page needs the Community Management API, which is only for registered legal organizations and has no published review time.",
+    "why_it_matters": "Individuals cannot get it, and companies must plan for weeks to months of waiting.",
+    "source": "https://learn.microsoft.com/en-us/linkedin/marketing/community-management-app-review"
+  },
+  {
+    "fact": "The Community Management Development tier must be requested from a new app with no other products; after Standard tier approval it can be requested on an existing Advertising API app.",
+    "why_it_matters": "It decides how many LinkedIn apps and client IDs a developer sets up.",
+    "source": "https://learn.microsoft.com/en-us/linkedin/marketing/community-management/community-management-overview"
+  },
+  {
+    "fact": "A rejected Community Management request cannot be re-applied on the same app; you must create a new app, except after an \"Insufficient Details\" outcome.",
+    "why_it_matters": "A rejection resets the whole review, so the first submission must be complete.",
+    "source": "https://learn.microsoft.com/en-us/linkedin/marketing/community-management-app-review"
+  },
+  {
+    "fact": "LinkedIn access tokens last 60 days and self-serve apps get no refresh token, so users must reconnect about every 60 days.",
+    "why_it_matters": "Connections silently stop working after two months unless the app plans for reconnection.",
+    "source": "https://learn.microsoft.com/en-us/linkedin/shared/authentication/authorization-code-flow"
+  }
+]
