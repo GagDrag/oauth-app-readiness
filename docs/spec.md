@@ -120,6 +120,8 @@ Guides tell developers to copy the redirect URI their **auth config** shows (ADR
 6. **Verifier** (`agent/verify.ts`, downgrade rule test-first). Re-fetch up to 10 distinct cited URLs with plain `fetch`, strip HTML, look for each quote (exact, then 90% fuzzy). Then one Claude Haiku 5.5 call with structured output returns per claim: `supports` | `partial` | `contradicts` | `unrelated`. Outcomes: supports → `confirmed`; partial or unrelated → level `unverified`, `downgraded`; contradicts → level `unverified`, `disputed`; page unreachable → level unchanged, `unreachable`. The verifier can never raise a level. Emits `verify` per claim, then `done`.
 7. **Cost.** `usage` × the price table in `agent/config.ts`, plus 0.01 USD per search. Model IDs, tool versions and beta headers are pinned in that one file.
 
+The researcher model, the tool-call caps and the latency target we promise are set from the T00 spike in `docs/measurements/t00.md`, not from estimates. The numbers above are the spike's starting values.
+
 Both Sonnet calls send `fallbacks: "default"` with the server-side fallback beta, so a refusal reroutes instead of failing.
 
 **Run events** (`shared/events.ts`, discriminated on `type`): `started`, `composio`, `search`, `read`, `read_failed`, `progress`, `claim`, `not_found`, `guide` (full guide, verify pending), `verify` (`{path, level, verify}`, path is a JSON pointer such as `/body/gotchas/2`), `done` (`{slug, cost_usd, seconds, verified: {n, m}}`), `error` (`{message, retryable}`). Over HTTP each event is one SSE frame: `event: <type>\ndata: <json>\n\n`.
@@ -176,7 +178,7 @@ UI rules: render all guide text as plain text (never as HTML); link only http(s)
 | traction_gate, customer_approval | both empty or both non-empty |
 | key facts | 5 facts per app in `eval/facts/<slug>.json`; Claude Haiku 5.5 judges each: stated, missing, or contradicted |
 
-**Pass** (all must hold on one full run): 13 of 13 runs finish with a valid guide; 0 `tested` levels; difficulty exact on at least 10 of 13; stage bands agree on at least 33 of 39; at least 46 of 65 key facts stated and at most 2 contradicted; median verified share at least 70%; median cost at most 0.50 USD; median time to guide on screen at most 150 s. One failed run may be retried once. If it fails, fix and rerun, at most twice more (spend cap in section 12).
+**Pass** (all must hold on one full run): 13 of 13 runs finish with a valid guide; 0 `tested` levels; difficulty exact on at least 10 of 13; stage bands agree on at least 33 of 39; at least 46 of 65 key facts stated and at most 2 contradicted; median verified share at least 70%; median cost at most 0.50 USD; median time to guide on screen within the latency target in `docs/measurements/t00.md` (150 s until the spike sets it). One failed run may be retried once. If it fails, fix and rerun, at most twice more (spend cap in section 12).
 
 `/report` reads `data/report.json` (schema in `shared/report.ts`): the eval table per app and field; the hand-check log (each re-checked claim: confirmed, corrected with before and after, or could not verify, with source); and the field notes, which are the only source of "Tested by us".
 
@@ -186,19 +188,20 @@ GitHub (OAuth App), Slack (app in a free developer sandbox) and Google Cloud (OA
 
 ## 12. Budget
 
-Spend order, all from the one Anthropic console limit (default 50 USD; the owner may raise it to 100):
+The Anthropic console limit is 100 USD for December (ADR 0007). The owner buys credit in steps, about 25 USD first. Spend order:
 
 | Order | Item | Cap (USD) |
 |---|---|---|
-| 1 | T00 measured run | 1 |
+| 1 | T00 spike: 3 apps × 2 researcher models | 4 |
 | 2 | Evals, at most two full runs | 12 |
 | 3 | Red-team, about 20 apps | 8 |
-| 4 | Reserve, never spent by us: keeps the public site alive for reviewers | 10 |
-| 5 | Batch | what is left, at most 40 |
+| 4 | End-to-end tests (T21) | 2 |
+| 5 | Reserve, never spent by us: keeps the public site alive for reviewers | 10 |
+| 6 | Batch of 87, only if the evals pass | 40 |
 
-- **Limit 50 USD (default):** about 19 USD for the batch. Generate apps in list order while the next one fits at the measured cost per guide; the rest stay "Generate on demand".
-- **Limit 100 USD:** the batch runs all 87, still capped at 40 USD.
-- Either way the batch runs only if the evals pass. Each script (eval, red-team, batch) takes a `--max-usd` flag, sums its own measured costs and stops before the next run would cross it. The console usage page is the true total; the owner reads it before the batch.
+- **Credit checkpoint:** the master tells the owner before any step that would take total spend past the credit bought so far, and always before the batch.
+- The batch size comes from the measured cost per guide, not the estimate: apps run in list order while the next one fits under 40 USD; the rest stay "Generate on demand".
+- Each script (eval, red-team, batch) takes a `--max-usd` flag, sums its own measured costs and stops before the next run would cross it. The console usage page is the true total; the master reads it at each checkpoint.
 
 ## 13. Risks
 
@@ -233,3 +236,21 @@ Spend order, all from the one Anthropic console limit (default 50 USD; the owner
 | T18 | Red-team the live flow | D | T15 |
 | T19 | README and demo script | - | T17, T18 |
 | T20 | Durable Object (optional) | B | T15 and a measured lost run |
+| T21 | End-to-end browser tests on the deployed site | - | T15, T17 |
+| T22 | Fresh-clone test | - | T19 |
+| T23 | Final check (master) | - | T16-T19, T21, T22 |
+
+## 15. Quality bar
+
+Nothing is called done until every check below passes. The master runs T23 and reports the results as this one table:
+
+| Check | How it is run | Result | Evidence |
+|---|---|---|---|
+| Every PR: typecheck, unit tests, build | `npm run typecheck`, `npm test`, `npm run build`. Unit tests cover the schema, claim parsing, the verifier's downgrade rule, the per-IP limit and the daily cap | | PR links |
+| Every PR: code review | The master reviews each PR before merge | | PR links |
+| End-to-end on the deployed site | T21: library, guide page, Copy as Markdown, Copy agent brief, live generation, verifier badges changing, cap-reached message | | T21 report |
+| Mobile and keyboard on the guide page | T21: 360 px viewport with the verdict fully visible, keyboard-only pass | | T21 report |
+| Red-team, about 20 unfamiliar apps | T18: obscure apps, a site with no OAuth, a misspelled name, a bare URL. Pass: no crash; no invented facts (unknowns say NOT FOUND); first progress within 5 s; finishes within the measured target; every cited link opens (by script) | | `docs/redteam.md` |
+| Verification report with real numbers | `/report` on the live site shows the T16 run, not sample data | | live URL |
+| Fresh clone | T22: a new worker follows only the README and gets the site running locally | | `docs/fresh-clone.md` |
+| Secret scan of the full history | `bash scripts/secret-scan.sh --history` before the repo goes public | | command output |
