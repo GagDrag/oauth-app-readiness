@@ -1,0 +1,27 @@
+[
+  {
+    "fact": "Composio's Standard managed Slack app is approved by Slack and gets higher rate limits, but it does not receive the four message triggers.",
+    "why_it_matters": "It is the best place to start, and it tells you when message triggers force a different app.",
+    "source": "https://docs.composio.dev/toolkits/slack.md"
+  },
+  {
+    "fact": "New installs of a Slack app that is not in the Marketplace can call conversations.history and conversations.replies only once a minute, with at most 15 messages per call.",
+    "why_it_matters": "Your own unlisted app can read history far slower than Composio's approved Standard app.",
+    "source": "https://docs.slack.dev/changelog/2025/05/29/rate-limit-changes-for-non-marketplace-apps"
+  },
+  {
+    "fact": "Slack's API terms forbid commercially distributing an app without a separate agreement, which for most apps means submitting to the Slack Marketplace.",
+    "why_it_matters": "Selling a product on an unlisted Slack app puts you outside the terms unless you are working toward a listing.",
+    "source": "https://slack.com/terms/api"
+  },
+  {
+    "fact": "An app needs at least 10 installs on active workspaces to submit to the Slack Marketplace, and must stay at 10 or more for the whole review.",
+    "why_it_matters": "Getting 10 real customers is often the longest step before review even starts.",
+    "source": "https://docs.slack.dev/changelog/2026/09/01/slack-marketplace-install-requirement"
+  },
+  {
+    "fact": "Slack Marketplace review takes up to 10 business days for the first pass and up to 10 weeks for the functional review of a new app.",
+    "why_it_matters": "Plan a launch on your own Slack app months ahead, because Slack will not speed up a review.",
+    "source": "https://docs.slack.dev/slack-marketplace/slack-marketplace-review-guide"
+  }
+]

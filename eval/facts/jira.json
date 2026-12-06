@@ -1,0 +1,27 @@
+[
+  {
+    "fact": "Turning on Sharing for an Atlassian OAuth 2.0 (3LO) app needs no Atlassian review, and until Sharing is on only the app's owner can use it.",
+    "why_it_matters": "Production access is minutes away, so a developer should not plan for a review queue.",
+    "source": "https://developer.atlassian.com/cloud/jira/platform/oauth-2-3lo-apps/"
+  },
+  {
+    "fact": "An Atlassian app that stores personal data must report it through the Personal Data Reporting API before it can honestly declare Yes and share the app.",
+    "why_it_matters": "This declaration, not a review, is the real gate and can cost days of engineering.",
+    "source": "https://developer.atlassian.com/cloud/jira/platform/user-privacy-developer-guide/"
+  },
+  {
+    "fact": "By default each Atlassian app shares one 65,000-point hourly rate-limit quota across all customer sites, and over the limit every request is denied until the next hourly reset.",
+    "why_it_matters": "On Composio's managed app that pool is shared with other Composio customers, which is the main reason to move to your own app.",
+    "source": "https://developer.atlassian.com/cloud/jira/platform/rate-limiting/"
+  },
+  {
+    "fact": "Composio has a managed app for both Jira and Confluence (separate toolkits), and moving to your own app forces every existing user to reconnect.",
+    "why_it_matters": "You can launch today, but the switch later has a cost in user friction.",
+    "source": "https://docs.composio.dev/docs/migration-guide/managed-to-own-app.md"
+  },
+  {
+    "fact": "Until Atlassian approves the app, users see a warning that it has not been reviewed; approval is optional and Atlassian says it takes 10 to 15 business days.",
+    "why_it_matters": "The warning hurts trust but does not block users, so approval can wait.",
+    "source": "https://developer.atlassian.com/platform/marketplace/app-approval-guidelines/"
+  }
+]
