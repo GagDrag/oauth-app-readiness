@@ -232,5 +232,149 @@
     "after": "[agent] Read the default redirect URI and default scopes from the auth fields on Composio's Zoom toolkit page, and list the scopes your tools need. No login or secret is needed. / [you] Create a Zoom auth config in Composio with the Development client ID and secret. Check that the redirect URI the form shows is the one in Zoom, and remove the default scopes your tools do not need. Corrects a master ruling: the auth config needs client_id and client_secret at creation (auth_config_creation.required), so no agent step can create it.",
     "source": "https://docs.composio.dev/toolkits/zoom",
     "checked_on": "2026-12-07"
+  },
+  {
+    "slug": "zoom",
+    "claim": "/body/summary: The quote gives the cap on outside users but not that Zoom must approve the beta URL, which the next sentence says.",
+    "outcome": "corrected",
+    "before": "Start on Composio's managed Zoom app unless you need webinars: your own Zoom app reaches outside users only through a capped beta URL Zoom must approve, or after Zoom's full review, which checks at submission that you own the redirect domain.",
+    "after": "Start on Composio's managed Zoom app unless you need webinars: your own Zoom app reaches outside users only through a capped beta URL Zoom must approve, or after Zoom's full review, which checks at submission that you own the redirect domain. [replaced quote \"we allow you to share beta apps to a limited number of users outside your Zoom account.\" with \"Because _beta apps_ are intended for testing, we allow you to share beta apps to a limited number of users outside your Zoom account. You must get approval from Zoom to share the authorization URL outside your account.\"]",
+    "source": "https://developers.zoom.us/docs/distribute/sharing-private-and-beta-apps.md",
+    "checked_on": "2026-12-07"
+  },
+  {
+    "slug": "zoom",
+    "claim": "/body/tracks/0/stages/limited/conditions/0: No quote lists the four required items, and one of the five optional items is a pen test summary, not a policy.",
+    "outcome": "corrected",
+    "before": "You must first upload SSDLC documentation, SAST and DAST scan output, your privacy policy, and three of five security policies. Written summaries of scans are refused.",
+    "after": "You must first upload SSDLC documentation, SAST and DAST scan output, your privacy policy, and three of five security documents. Written summaries of scans are refused. [added quote \"Secure Software Development Lifecycle (SSDLC) documentation. - Static Application Security Testing (SAST) scan results. - Dynamic Application Security Testing (DAST) scan results. - Your application's Privacy Policy.\" (https://developers.zoom.us/docs/distribute/sharing-private-and-beta-apps.md)]",
+    "source": "https://developers.zoom.us/docs/distribute/sharing-private-and-beta-apps.md",
+    "checked_on": "2026-12-07"
+  },
+  {
+    "slug": "zoom",
+    "claim": "/body/tracks/0/stages/unlimited/conditions/1: The fragment does not show that every listed URL's domain needs verifying, only that the redirect URL is one of them.",
+    "outcome": "corrected",
+    "before": "To submit, every domain in your app's URLs must be verified as yours, including the OAuth redirect URL.",
+    "after": "To submit, every domain in your app's URLs must be verified as yours, including the OAuth redirect URL. [replaced quote \"Redirect URL for OAuth\" with \"The build flow reads these URL fields, which you've entered as part of the app listing information for your app: - Privacy Policy URL - Terms of Use URL - Redirect URL for OAuth\"; added quote \"Select **Verify** for each domain address.\" (https://developers.zoom.us/docs/distribute/app-submission/verify-domains.md)]",
+    "source": "https://developers.zoom.us/docs/distribute/app-submission/verify-domains.md",
+    "checked_on": "2026-12-07"
+  },
+  {
+    "slug": "zoom",
+    "claim": "/body/tracks/0/stages/unlimited/conditions/2: The OWASP quote covers only the security part; the other two parts are section headings on the same page.",
+    "outcome": "corrected",
+    "before": "The review has three parts: submission and branding checks, a functional and compliance review, and a security review with OWASP Top 10 testing.",
+    "after": "The review has three parts: submission and branding checks, a functional and compliance review, and a security review with OWASP Top 10 testing. [added quote \"Submission completeness and branding review\" (https://developers.zoom.us/docs/distribute/app-review-process.md); added quote \"All apps undergo functionality, usability and compliance review\" (https://developers.zoom.us/docs/distribute/app-review-process.md)]",
+    "source": "https://developers.zoom.us/docs/distribute/app-review-process.md",
+    "checked_on": "2026-12-07"
+  },
+  {
+    "slug": "zoom",
+    "claim": "/body/composio/move_when: No quote gives the consent-screen name as a reason to move or says to finish the provider review before switching.",
+    "outcome": "corrected",
+    "before": "Move to your own OAuth app when you need webinars or your own name on the consent screen, and finish Zoom's review first. Moving off the managed app forces every user to reconnect.",
+    "after": "Move to your own OAuth app when you need webinars or your own name on the consent screen, and finish Zoom's review first. Moving off the managed app forces every user to reconnect. [added quote \"Use your own Zoom OAuth app when you want users to see your app's name on the consent screen and control the credentials yourself.\" (https://docs.composio.dev/toolkits/zoom.md); added quote \"Submit your app before you plan to switch, and keep users on the managed app until the provider approves it.\" (https://docs.composio.dev/docs/migration-guide/managed-to-own-app.md)]",
+    "source": "https://docs.composio.dev/toolkits/zoom.md",
+    "checked_on": "2026-12-07"
+  },
+  {
+    "slug": "zoom",
+    "claim": "/body/composio/own_vs_managed: \"Its one gain is scope control\" is wrong, since Composio names your app's name on the consent screen as a gain, and no quote covers the redirect domain check.",
+    "outcome": "corrected",
+    "before": "Your own app is worse until Zoom approves it: before a beta URL is approved or the review passes, only your own Zoom account can use it, and the review needs a redirect domain you own. Its one gain is scope control; a Composio contributor confirmed on GitHub (1 report) that webinar:write needs your own app.",
+    "after": "Your own app is worse until Zoom approves it: before a beta URL is approved or the review passes, only your own Zoom account can use it, and the review needs a redirect domain you own. It gains scope control and your own name on the consent screen; a Composio contributor confirmed on GitHub (1 report) that webinar:write needs your own app. [added quote \"We perform a one-time verification to make sure that the domains where you receive Zoom callbacks are owned by you.\" (https://developers.zoom.us/docs/distribute/app-submission/verify-domains.md); added quote \"Use your own Zoom OAuth app when you want users to see your app's name on the consent screen and control the credentials yourself.\" (https://docs.composio.dev/toolkits/zoom.md)]",
+    "source": "https://developers.zoom.us/docs/distribute/app-submission/verify-domains.md",
+    "checked_on": "2026-12-07"
+  },
+  {
+    "slug": "zoom",
+    "claim": "/body/cost/0: The quote says free accounts can publish but not the credit card or sanctions form condition.",
+    "outcome": "corrected",
+    "before": "No fee was found to create, test or publish a Zoom app. A free account can publish but must add a credit card or fill in a sanctions form.",
+    "after": "No fee was found to create, test or publish a Zoom app. A free account can publish but must add a credit card or fill in a sanctions form. [added quote \"free account developers must meet one of the following requirements: - Upgrade your account to **Free with Credit Card**.\" (https://developers.zoom.us/docs/distribute/app-submission/common-rejection-issues.md)]",
+    "source": "https://developers.zoom.us/docs/distribute/app-submission/common-rejection-issues.md",
+    "checked_on": "2026-12-07"
+  },
+  {
+    "slug": "zoom",
+    "claim": "/body/customer_approval/1: The quote covers admin-managed apps only; this adds that users add user-managed apps and states the scope point as the names show it, since no cited page calls them user-level.",
+    "outcome": "corrected",
+    "before": "An admin-managed app can only be added by an account admin. The default scopes Composio names are user-level, so users can add the app themselves.",
+    "after": "An admin-managed app can only be added by an account admin. Users can add a user-managed app themselves, and the default scopes Composio names (such as meeting:read:meeting and user:read:user) have no :admin suffix. [added quote \"Individual users can add and manage these apps, which require authentication for each user.\" (https://developers.zoom.us/docs/build-flow/basic-info/app-mgmt.md); added quote \"The default auth config requests granular scopes for meetings, webinars, cloud recordings, archiving, contacts, and users, for example `meeting:read:meeting`, `meeting:write:meeting`, `webinar:read:list_webinars`, `cloud_recording:read:list_recording_files`, and `user:read:user`.\" (https://docs.composio.dev/toolkits/zoom.md)]",
+    "source": "https://developers.zoom.us/docs/build-flow/basic-info/app-mgmt.md",
+    "checked_on": "2026-12-07"
+  },
+  {
+    "slug": "zoom",
+    "claim": "/body/steps/1/claim: The Composio quote says General app but nothing about user-managed.",
+    "outcome": "corrected",
+    "before": "Create a user-managed General app.",
+    "after": "Create a user-managed General app. [added quote \"Individual users can add and manage these apps, which require authentication for each user.\" (https://developers.zoom.us/docs/build-flow/basic-info/app-mgmt.md)]",
+    "source": "https://developers.zoom.us/docs/build-flow/basic-info/app-mgmt.md",
+    "checked_on": "2026-12-07"
+  },
+  {
+    "slug": "zoom",
+    "claim": "/body/steps/3/claim: The white-labeling quote does not name the default redirect URI or Development and Production, and no quote asks for a reason per scope.",
+    "outcome": "corrected",
+    "before": "Add the default redirect URI to both the Development and Production settings, and add the scopes on your list, each with a short reason.",
+    "after": "Add the default redirect URI to both the Development and Production settings, and add the scopes on your list, each with a short reason. [added quote \"add `https://backend.composio.dev/api/v1/auth-apps/add` as the redirect URL.\" (https://docs.composio.dev/toolkits/zoom.md); added quote \"We added separate Development and Production redirect URLs.\" (https://devforum.zoom.us/t/request-for-urgent-review-nsdp-portal-app-submitted-oct-16-2026-still-in-review/147865); added quote \"In the **Scope Description** field, explain how the requested scope is necessary for your app.\" (https://developers.zoom.us/docs/integrations/create.md)]",
+    "source": "https://docs.composio.dev/toolkits/zoom.md",
+    "checked_on": "2026-12-07"
+  },
+  {
+    "slug": "zoom",
+    "claim": "/body/steps/6/claim: The quote covers requesting the URL but not that beta is optional.",
+    "outcome": "corrected",
+    "before": "Optional: upload the security documents and request a beta authorization URL for outside testers.",
+    "after": "Optional: upload the security documents and request a beta authorization URL for outside testers. [added quote \"Beta participation is optional.\" (https://developers.zoom.us/docs/distribute/sharing-private-and-beta-apps.md)]",
+    "source": "https://developers.zoom.us/docs/distribute/sharing-private-and-beta-apps.md",
+    "checked_on": "2026-12-07"
+  },
+  {
+    "slug": "zoom",
+    "claim": "/body/steps/9/claim: The quote is about DNS timing and names none of the three methods.",
+    "outcome": "corrected",
+    "before": "Verify each of your domains with a DNS TXT record, an HTML file or a meta tag.",
+    "after": "Verify each of your domains with a DNS TXT record, an HTML file or a meta tag. [replaced quote \"The time it takes for the changes to take effect on your domain host varies, but generally happens within minutes to a few hours.\" with \"The build flow provides several methods to verify your domain addresses.\"; added quote \"Add a TXT record to your domain with Zoom's domain verification value string.\" (https://developers.zoom.us/docs/distribute/app-submission/verify-domains.md); added quote \"Download an HTML file with Zoom's verification string and upload it to your domain.\" (https://developers.zoom.us/docs/distribute/app-submission/verify-domains.md); added quote \"select the checkbox to confirm you have added the meta tag to your domain website\" (https://developers.zoom.us/docs/distribute/app-submission/verify-domains.md)]",
+    "source": "https://developers.zoom.us/docs/distribute/app-submission/verify-domains.md",
+    "checked_on": "2026-12-07"
+  },
+  {
+    "slug": "zoom",
+    "claim": "/body/steps/10/claim: No cited or nearby Zoom page shows a developer-agreement step at submission, so drop it, and add quotes for the test credentials and Production client ID.",
+    "outcome": "corrected",
+    "before": "Write a test plan, add test credentials, make sure the app authorizes with the Production client ID, accept the developer agreement and submit.",
+    "after": "Write a test plan, add test credentials, make sure the app authorizes with the Production client ID, and submit. [added quote \"If applicable for your use case, provide login credentials for at least one test account\" (https://developers.zoom.us/docs/distribute/app-submission/common-rejection-issues.md); added quote \"Production client ID**: Use this for the initial review submission for new apps.\" (https://developers.zoom.us/docs/distribute/app-submission/common-rejection-issues.md)]",
+    "source": "https://developers.zoom.us/docs/distribute/app-submission/common-rejection-issues.md",
+    "checked_on": "2026-12-07"
+  },
+  {
+    "slug": "zoom",
+    "claim": "/body/requirements/0/claim: The quote says validation is account-based but not which URLs it covers.",
+    "outcome": "corrected",
+    "before": "Needed to submit for review. The check covers the OAuth redirect URL along with the privacy, terms, webhook and home URLs.",
+    "after": "Needed to submit for review. The check covers the OAuth redirect URL along with the privacy, terms, webhook and home URLs. [added quote \"The build flow reads these URL fields, which you've entered as part of the app listing information for your app: - Privacy Policy URL - Terms of Use URL - Redirect URL for OAuth\" (https://developers.zoom.us/docs/distribute/app-submission/verify-domains.md)]",
+    "source": "https://developers.zoom.us/docs/distribute/app-submission/verify-domains.md",
+    "checked_on": "2026-12-07"
+  },
+  {
+    "slug": "zoom",
+    "claim": "/body/gotchas/0: No quote ties backend.composio.dev to Composio's fixed callback or says the forwarder redirects to it.",
+    "outcome": "corrected",
+    "before": "backend.composio.dev belongs to Composio, so you cannot add Zoom's TXT record, file or meta tag there. Use a callback forwarder on your own domain.",
+    "after": "backend.composio.dev belongs to Composio, so you cannot add Zoom's TXT record, file or meta tag there. Use a callback forwarder on your own domain. [added quote \"that endpoint must return a browser redirect to the fixed Composio callback, preserving the original query string\" (https://docs.composio.dev/docs/authentication/white-labeling-authentication.md); added quote \"The browser still visits `backend.composio.dev` after your endpoint.\" (https://docs.composio.dev/docs/authentication/white-labeling-authentication.md)]",
+    "source": "https://docs.composio.dev/docs/authentication/white-labeling-authentication.md",
+    "checked_on": "2026-12-07"
+  },
+  {
+    "slug": "zoom",
+    "claim": "/body/agent_can/0: The quote shows General apps can be created but not the manifest or the marketplace:write:app scope.",
+    "outcome": "corrected",
+    "before": "Zoom's Marketplace API can create a General app from a manifest, given a token with the marketplace:write:app scope.",
+    "after": "Zoom's Marketplace API can create a General app from a manifest, given a token with the marketplace:write:app scope. [added quote \"An app manifest object. It should meet the valid manifest schema. If the app_type equals general, you need to pass this param.\" (https://developers.zoom.us/docs/api/marketplace.md); added quote \"`marketplace:write:app`,`marketplace:write:app:admin`\" (https://developers.zoom.us/docs/api/marketplace.md)]",
+    "source": "https://developers.zoom.us/docs/api/marketplace.md",
+    "checked_on": "2026-12-07"
   }
 ]

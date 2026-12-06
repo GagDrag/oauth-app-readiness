@@ -331,5 +331,239 @@
     "after": "[agent] Read the default redirect URI and default scopes from the auth fields on Composio's Gmail toolkit page, and list the scopes your tools need. No login or secret is needed. / [you] In Composio, create a Gmail auth config with your own client ID and secret. Check that the redirect URI the form shows is the one in the Google client, and keep only the scopes you added in Google. Corrects a master ruling: the auth config needs client_id and client_secret at creation (auth_config_creation.required), so no agent step can create it.",
     "source": "https://docs.composio.dev/toolkits/gmail",
     "checked_on": "2026-12-07"
+  },
+  {
+    "slug": "gmail",
+    "claim": "/body/tracks/0/stages/own_account/conditions/0: The quote stops before the part that says the project can never become External or Internal; the longer quote includes it.",
+    "outcome": "corrected",
+    "before": "Personal mode is a one-time choice: the project can never become External or Internal, so use a separate project for production.",
+    "after": "Personal mode is a one-time choice: the project can never become External or Internal, so use a separate project for production. [replaced quote \"Personal mode is a one-time selection when configuring a new application\" with \"Personal mode is a one-time selection when configuring a new application: once a project is configured with a user type of Personal , it cannot be changed to External or Internal\"]",
+    "source": "https://support.google.com/cloud/answer/15549945",
+    "checked_on": "2026-12-07"
+  },
+  {
+    "slug": "gmail",
+    "claim": "/body/tracks/0/stages/own_account/conditions/2: The page exempts apps asking only for name, email and profile, so \"every\" is wrong in general; the refresh-token part had no quote.",
+    "outcome": "corrected",
+    "before": "In Testing mode every test user authorization, including the refresh token, expires after 7 days, so test users must reconnect weekly.",
+    "after": "In Testing mode a test user's authorization for Gmail scopes, including the refresh token, expires 7 days after consent, so test users must reconnect weekly. Only apps asking just for name, email and profile are exempt. [added quote \"If your OAuth client requests an offline access type and receives a refresh token, that token will also expire.\" (https://support.google.com/cloud/answer/15549945); added quote \"The only exception to this behavior is if your app requests a subset of the following: name, email address, and user profile\" (https://support.google.com/cloud/answer/15549945)]",
+    "source": "https://support.google.com/cloud/answer/15549945",
+    "checked_on": "2026-12-07"
+  },
+  {
+    "slug": "gmail",
+    "claim": "/body/tracks/0/stages/limited/conditions/2: No cited quote says Internal apps need no verification; Google's FAQ does.",
+    "outcome": "corrected",
+    "before": "Internal user type: only members of your own Google Workspace or Cloud Identity organization can connect, with no verification, but their admin may need to allow restricted Gmail scopes.",
+    "after": "Internal user type: only members of your own Google Workspace or Cloud Identity organization can connect, with no verification, but their admin may need to allow restricted Gmail scopes. [added quote \"How can I mark my app as internal-only so it doesn't require verification?\" (https://support.google.com/cloud/answer/13463817)]",
+    "source": "https://support.google.com/cloud/answer/13463817",
+    "checked_on": "2026-12-07"
+  },
+  {
+    "slug": "gmail",
+    "claim": "/body/tracks/1/stages/own_account/conditions/0: The quote stops before the part that says the project can never become External or Internal; the longer quote includes it.",
+    "outcome": "corrected",
+    "before": "Personal mode is a one-time choice: the project can never become External or Internal, so use a separate project for production.",
+    "after": "Personal mode is a one-time choice: the project can never become External or Internal, so use a separate project for production. [replaced quote \"Personal mode is a one-time selection when configuring a new application\" with \"Personal mode is a one-time selection when configuring a new application: once a project is configured with a user type of Personal , it cannot be changed to External or Internal\"]",
+    "source": "https://support.google.com/cloud/answer/15549945",
+    "checked_on": "2026-12-07"
+  },
+  {
+    "slug": "gmail",
+    "claim": "/body/tracks/1/stages/own_account/conditions/2: The page exempts apps asking only for name, email and profile, so \"every\" is wrong in general; the refresh-token part had no quote.",
+    "outcome": "corrected",
+    "before": "In Testing mode every test user authorization, including the refresh token, expires after 7 days, so test users must reconnect weekly.",
+    "after": "In Testing mode a test user's authorization for Gmail scopes, including the refresh token, expires 7 days after consent, so test users must reconnect weekly. Only apps asking just for name, email and profile are exempt. [added quote \"If your OAuth client requests an offline access type and receives a refresh token, that token will also expire.\" (https://support.google.com/cloud/answer/15549945); added quote \"The only exception to this behavior is if your app requests a subset of the following: name, email address, and user profile\" (https://support.google.com/cloud/answer/15549945)]",
+    "source": "https://support.google.com/cloud/answer/15549945",
+    "checked_on": "2026-12-07"
+  },
+  {
+    "slug": "gmail",
+    "claim": "/body/tracks/1/stages/limited/conditions/2: No cited quote says Internal apps need no verification; Google's FAQ does.",
+    "outcome": "corrected",
+    "before": "Internal user type: only members of your own Google Workspace or Cloud Identity organization can connect, with no verification, but their admin may need to allow restricted Gmail scopes.",
+    "after": "Internal user type: only members of your own Google Workspace or Cloud Identity organization can connect, with no verification, but their admin may need to allow restricted Gmail scopes. [added quote \"How can I mark my app as internal-only so it doesn't require verification?\" (https://support.google.com/cloud/answer/13463817)]",
+    "source": "https://support.google.com/cloud/answer/13463817",
+    "checked_on": "2026-12-07"
+  },
+  {
+    "slug": "gmail",
+    "claim": "/body/tracks/1/stages/unlimited/time: No cited quote says sensitive-only apps skip the security assessment; Google's FAQ says so.",
+    "outcome": "corrected",
+    "before": "Google says sensitive-scope verification can take up to 10 days; its FAQ estimates 10 business days, not guaranteed. No security assessment is needed.",
+    "after": "Google says sensitive-scope verification can take up to 10 days; its FAQ estimates 10 business days, not guaranteed. No security assessment is needed. [added quote \"You won’t be required to get a security assessment for projects with no restricted scopes.\" (https://support.google.com/cloud/answer/13463817)]",
+    "source": "https://support.google.com/cloud/answer/13463817",
+    "checked_on": "2026-12-07"
+  },
+  {
+    "slug": "gmail",
+    "claim": "/body/tracks/0/stages/unlimited/conditions/0: Google's quote ties the assessment to third-party server access, but no quote says Composio's servers make the Gmail calls; Composio's token custody page does.",
+    "outcome": "corrected",
+    "before": "A security assessment by a Google-approved lab is required because Composio's servers access the Gmail data.",
+    "after": "A security assessment by a Google-approved lab is required because Composio's servers access the Gmail data. [added quote \"Composio stores provider credentials and uses them to execute requests on your behalf.\" (https://docs.composio.dev/docs/security/token-custody.md)]",
+    "source": "https://docs.composio.dev/docs/security/token-custody.md",
+    "checked_on": "2026-12-07"
+  },
+  {
+    "slug": "gmail",
+    "claim": "/body/requirements/4/claim: Google's quote ties the assessment to third-party server access, but no quote says Composio's servers make the Gmail calls; Composio's token custody page does.",
+    "outcome": "corrected",
+    "before": "A security assessment by a Google-approved lab is required because Composio's servers access the Gmail data.",
+    "after": "A security assessment by a Google-approved lab is required because Composio's servers access the Gmail data. [added quote \"Composio stores provider credentials and uses them to execute requests on your behalf.\" (https://docs.composio.dev/docs/security/token-custody.md)]",
+    "source": "https://docs.composio.dev/docs/security/token-custody.md",
+    "checked_on": "2026-12-07"
+  },
+  {
+    "slug": "gmail",
+    "claim": "/body/composio/own_vs_managed: The quote says restricted-scope verification can include a security assessment, not that one is always needed.",
+    "outcome": "corrected",
+    "before": "Stay on the managed app until its shared quota or scopes hold you back, because your own app with Composio's default scopes needs restricted-scope verification and a security assessment.",
+    "after": "Stay on the managed app until its shared quota or scopes hold you back, because your own public app with Composio's default scopes needs restricted-scope verification, which can include a security assessment.",
+    "source": "https://docs.composio.dev/toolkits/gmail.md",
+    "checked_on": "2026-12-07"
+  },
+  {
+    "slug": "gmail",
+    "claim": "/body/cost/2: The quotes say apps are assigned a level but not by whom or how; the added quote states the basis.",
+    "outcome": "corrected",
+    "before": "Google, not you, sets the assurance level (AL1 or AL2). Once an app is validated at AL2 it stays at AL2 in later years.",
+    "after": "Google's CASA framework assigns the assurance level (AL1 or AL2) from user count, requested scopes and other signals; you do not pick it. Once an app is validated at AL2 it stays at AL2 in later years. [added quote \"CASA utilizes a risk-based, multi-tiered approach to evaluate application risk based on user count, requested scopes, and other application-specific signals.\" (https://support.google.com/cloud/answer/13465431)]",
+    "source": "https://support.google.com/cloud/answer/13465431",
+    "checked_on": "2026-12-07"
+  },
+  {
+    "slug": "gmail",
+    "claim": "/body/steps/0/claim: The auth-field text exists only in the browser HTML's embedded JSON; docs.composio.dev serves Markdown to the verifier, which gives the same redirect URI and default scopes in other words.",
+    "outcome": "corrected",
+    "before": "Read the default redirect URI and default scopes from the auth fields on Composio's Gmail toolkit page, and list the scopes your tools need. No login or secret is needed.",
+    "after": "Read the default redirect URI and default scopes on Composio's Gmail toolkit page, and list the scopes your tools need. No login or secret is needed. [replaced quote \"Add this Redirect URL to your app's OAuth allow list.\" with \"leave Redirect URI set to https://backend.composio.dev/api/v1/auth-apps/add\"; added quote \"The default Gmail auth config requests https://mail.google.com/ (full mailbox access), userinfo.email, userinfo.profile, and People API read scopes\" (https://docs.composio.dev/toolkits/gmail)]",
+    "source": "https://docs.composio.dev/toolkits/gmail",
+    "checked_on": "2026-12-07"
+  },
+  {
+    "slug": "gmail",
+    "claim": "/body/steps/1/claim: No cited quote says gmail.send is not restricted; Google's scope table lists it under sensitive scopes.",
+    "outcome": "corrected",
+    "before": "Pick the track: Composio's default restricted scopes, or only the scopes your tools need. gmail.send alone avoids restricted-scope verification.",
+    "after": "Pick the track: Composio's default restricted scopes, or only the scopes your tools need. gmail.send alone avoids restricted-scope verification. [added quote \"Sensitive scopes Scope code Description https://www.googleapis.com/auth/gmail.addons.current.message.metadata View your email message metadata when the add-on is running. https://www.googleapis.com/auth/gmail.addons.current.message.readonly View your email messages when the add-on is running. https://www.googleapis.com/auth/gmail.send Send email on your behalf.\" (https://developers.google.com/workspace/gmail/api/auth/scopes)]",
+    "source": "https://developers.google.com/workspace/gmail/api/auth/scopes",
+    "checked_on": "2026-12-07"
+  },
+  {
+    "slug": "gmail",
+    "claim": "/body/steps/2/claim: The one quote covers only Personal being permanent; the three audiences and External starting in Testing need these quotes.",
+    "outcome": "corrected",
+    "before": "Pick the audience: Personal (your account only, permanent), Internal (your Workspace organization) or External (Testing, then production).",
+    "after": "Pick the audience: Personal (your account only, permanent), Internal (your Workspace organization) or External (Testing, then production). [added quote \"Projects configured with a user type of Personal limit authorization requests exclusively to the single Google Account that created the application.\" (https://support.google.com/cloud/answer/15549945); added quote \"Internal Projects associated with a Google Cloud Organization can configure Internal users to limit authorization requests to members of the organization.\" (https://support.google.com/cloud/answer/15549945); added quote \"An External app starts in Testing; add every account that will connect under Test users.\" (https://docs.composio.dev/toolkits/gmail.md)]",
+    "source": "https://support.google.com/cloud/answer/15549945",
+    "checked_on": "2026-12-07"
+  },
+  {
+    "slug": "gmail",
+    "claim": "/body/steps/3/claim: The quote covers only the redirect URI match; enabling the API and the Web application client need these quotes from the same page.",
+    "outcome": "corrected",
+    "before": "In Google Cloud, create a project, enable the Gmail API, set branding and scopes, and create a Web application client with the default redirect URI.",
+    "after": "In Google Cloud, create a project, enable the Gmail API, set branding and scopes, and create a Web application client with the default redirect URI. [added quote \"Go to APIs & Services → Library, search for Gmail API, and click Enable.\" (https://docs.composio.dev/toolkits/gmail.md); added quote \"Set Application type to Web application, name the client, and add this URI under Authorized redirect URIs\" (https://docs.composio.dev/toolkits/gmail.md)]",
+    "source": "https://docs.composio.dev/toolkits/gmail.md",
+    "checked_on": "2026-12-07"
+  },
+  {
+    "slug": "gmail",
+    "claim": "/body/steps/7/claim: The quote says only that publishing doesn't verify; letting outside users in and the 100-user cap need these quotes.",
+    "outcome": "corrected",
+    "before": "Publish the External app to production to let outside users connect before verification, within the 100-user cap.",
+    "after": "Publish the External app to production to let outside users connect before verification, within the 100-user cap. [added quote \"To let any Google account connect, publish the app under Audience.\" (https://docs.composio.dev/toolkits/gmail.md); added quote \"Failure to get your app verified for sensitive and/or restricted scopes might result in exhaustion of your project's 100-user cap\" (https://support.google.com/cloud/answer/13463817)]",
+    "source": "https://docs.composio.dev/toolkits/gmail.md",
+    "checked_on": "2026-12-07"
+  },
+  {
+    "slug": "gmail",
+    "claim": "/body/steps/13/claim: The quote says only that an assessment is required; waiting for Google, paying the lab and fixing findings need these quotes.",
+    "outcome": "corrected",
+    "before": "Restricted track only: when Google asks, have an authorised lab run the security assessment, pay the lab and fix its findings.",
+    "after": "Restricted track only: when Google asks, have an authorised lab run the security assessment, pay the lab and fix its findings. [added quote \"the Google Trust and Safety team will contact you when it is time to initiate the security assessment process\" (https://support.google.com/cloud/answer/13465431); added quote \"The cost for such a service is agreed on between the developer and the assessor without any involvement from Google.\" (https://support.google.com/cloud/answer/13463817); added quote \"To receive an LOA, you must have remediated any critical or high findings from the current year’s assessment test\" (https://support.google.com/cloud/answer/13463817)]",
+    "source": "https://support.google.com/cloud/answer/13465431",
+    "checked_on": "2026-12-07"
+  },
+  {
+    "slug": "gmail",
+    "claim": "/body/gotchas/1: The quotes name the two callbacks but not the advice to register exactly the one the auth config shows.",
+    "outcome": "corrected",
+    "before": "Composio's pages show two redirect URIs, /api/v1/auth-apps/add and /api/v3/toolkits/auth/callback. Copy the one your auth config shows and register exactly that in Google.",
+    "after": "Composio's pages show two redirect URIs, /api/v1/auth-apps/add and /api/v3/toolkits/auth/callback. Copy the one your auth config shows and register exactly that in Google. [added quote \"It must exactly match the oauth_redirect_uri field of your Composio auth config.\" (https://docs.composio.dev/toolkits/gmail.md)]",
+    "source": "https://docs.composio.dev/toolkits/gmail.md",
+    "checked_on": "2026-12-07"
+  },
+  {
+    "slug": "gmail",
+    "claim": "/body/gotchas/2: The quote covers what the scope is for but not that review pushes toward narrower scopes; also the scopes page was unreachable in both runs because developers.google.com redirected to a ?hl= locale page.",
+    "outcome": "corrected",
+    "before": "Composio's default scope https://mail.google.com/ is meant only for apps that permanently delete mail. Expect Google's review to ask for narrower scopes.",
+    "after": "Composio's default scope https://mail.google.com/ is meant only for apps that permanently delete mail. Expect Google's review to ask for narrower scopes. [added quote \"Determine that each requested scope is necessary for your app feature's intended actions and uses the least privilege necessary to provide the feature.\" (https://developers.google.com/identity/protocols/oauth2/production-readiness/restricted-scope-verification)]",
+    "source": "https://developers.google.com/identity/protocols/oauth2/production-readiness/restricted-scope-verification",
+    "checked_on": "2026-12-07"
+  },
+  {
+    "slug": "gmail",
+    "claim": "/body/gotchas/9: The source had an empty quote so it was never checked, and the page does describe internal use, so the claim should say that.",
+    "outcome": "corrected",
+    "before": "Google's quota page does not define \"external\" AI agent, so it is unclear whether an agent built on Composio is external.",
+    "after": "Google's quota page does not define \"external\" AI agent; it only describes internal use as a Cloud project used only by the organization's own users. It is unclear whether an agent built on Composio is external. [replaced quote \"\" with \"provided the Cloud project is used exclusively by internal organizational users and doesn't share API or MCP access externally\"]",
+    "source": "https://developers.google.com/workspace/guides/quota-pricing",
+    "checked_on": "2026-12-07"
+  },
+  {
+    "slug": "gmail",
+    "claim": "Track 1 Testing mode condition moved to the limited stage (master ruling after the first eval round)",
+    "outcome": "corrected",
+    "before": "own_account condition: Testing mode allows up to 100 listed test users, who see a warning screen before consent.",
+    "after": "limited condition: Testing mode allows up to 100 listed test users, who see a warning screen before consent.",
+    "source": "https://support.google.com/cloud/answer/15549945",
+    "checked_on": "2026-12-07"
+  },
+  {
+    "slug": "gmail",
+    "claim": "Track 1 Testing mode condition moved to the limited stage (master ruling after the first eval round)",
+    "outcome": "corrected",
+    "before": "own_account condition: In Testing mode a test user's authorization for Gmail scopes, including the refresh token, expires 7 days after consent, so test users must reconnect weekly. Only apps asking just for name, email and profile are exempt.",
+    "after": "limited condition: In Testing mode a test user's authorization for Gmail scopes, including the refresh token, expires 7 days after consent, so test users must reconnect weekly. Only apps asking just for name, email and profile are exempt.",
+    "source": "https://support.google.com/cloud/answer/15549945",
+    "checked_on": "2026-12-07"
+  },
+  {
+    "slug": "gmail",
+    "claim": "Track 2 Testing mode condition moved to the limited stage (master ruling after the first eval round)",
+    "outcome": "corrected",
+    "before": "own_account condition: Testing mode allows up to 100 listed test users, who see a warning screen before consent.",
+    "after": "limited condition: Testing mode allows up to 100 listed test users, who see a warning screen before consent.",
+    "source": "https://support.google.com/cloud/answer/15549945",
+    "checked_on": "2026-12-07"
+  },
+  {
+    "slug": "gmail",
+    "claim": "Track 2 Testing mode condition moved to the limited stage (master ruling after the first eval round)",
+    "outcome": "corrected",
+    "before": "own_account condition: In Testing mode a test user's authorization for Gmail scopes, including the refresh token, expires 7 days after consent, so test users must reconnect weekly. Only apps asking just for name, email and profile are exempt.",
+    "after": "limited condition: In Testing mode a test user's authorization for Gmail scopes, including the refresh token, expires 7 days after consent, so test users must reconnect weekly. Only apps asking just for name, email and profile are exempt.",
+    "source": "https://support.google.com/cloud/answer/15549945",
+    "checked_on": "2026-12-07"
+  },
+  {
+    "slug": "gmail",
+    "claim": "/body/cost/2: earlier correction reverted; with every quote now sent to the model, the original wording is confirmed and was right",
+    "outcome": "corrected",
+    "before": "Google's CASA framework assigns the assurance level (AL1 or AL2) from user count, requested scopes and other signals; you do not pick it. Once an app is validated at AL2 it stays at AL2 in later years.",
+    "after": "Google, not you, sets the assurance level (AL1 or AL2). Once an app is validated at AL2 it stays at AL2 in later years.",
+    "source": "https://support.google.com/cloud/answer/13465431",
+    "checked_on": "2026-12-07"
+  },
+  {
+    "slug": "gmail",
+    "claim": "/body/composio/today: the page says other users of the app, not every Composio customer (independent check)",
+    "outcome": "corrected",
+    "before": "Start on Composio's managed Gmail app today; it shares Google's request quota with every Composio customer.",
+    "after": "You can start on Composio's managed Gmail app today, but it shares Google's request quota with other users of that app, so limits are hit sooner.",
+    "source": "https://docs.composio.dev/toolkits/gmail.md",
+    "checked_on": "2026-12-07"
   }
 ]

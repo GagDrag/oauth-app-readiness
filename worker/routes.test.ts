@@ -220,3 +220,46 @@ describe('POST /api/_internal/settle settles a run once', () => {
     expect(runs()[0]).toMatchObject({ status: 'running', cost_usd: 0.6 });
   });
 });
+
+describe('without TURNSTILE_SECRET (generation not yet proven)', () => {
+  const measure = (app = 'Slack') => call('/api/_measure', { method: 'POST', headers: { authorization: 'Bearer m-token' }, body: JSON.stringify({ app }) });
+  beforeEach(() => {
+    env.TURNSTILE_SECRET = undefined;
+    env.MEASURE_TOKEN = 'm-token';
+  });
+
+  it('keeps the public routes off: generate answers not_configured and status says paused', async () => {
+    const res = await generate();
+    expect(res.status).toBe(503);
+    expect(await res.json()).toMatchObject({ error: 'not_configured' });
+    expect(await (await call('/api/status', { method: 'GET' })).json()).toMatchObject({ generation: 'paused', reason: expect.stringMatching(/not switched on/) });
+    expect(runs()).toEqual([]);
+    expect(calls.filter((c) => c.url === FN_URL)).toEqual([]);
+  });
+
+  it('still lets the measure route start a run through the proxy', async () => {
+    const res = await measure();
+    expect(res.status).toBe(200);
+    expect(await res.text()).toBe(FN_BODY);
+    expect(runs()).toEqual([expect.objectContaining({ slug: 'slack', status: 'running', cost_usd: 0.6 })]);
+    expect(calls.some((c) => c.url.includes('siteverify'))).toBe(false);
+  });
+
+  it('keeps one run per slug and the daily cap for the measure route', async () => {
+    await measure();
+    expect((await measure()).status).toBe(409);
+    env.DAILY_SPEND_CAP_USD = '1';
+    expect((await measure('Notion')).status).toBe(503); // 0.60 reserved plus 0.60 more is over 1
+    expect(runs()).toHaveLength(1);
+  });
+
+  it('answers not_configured to the measure route without the function URL, the secret or the IP salt', async () => {
+    for (const missing of ['RUN_FN_URL', 'RUN_SECRET', 'IP_SALT']) {
+      const kept = env[missing];
+      env[missing] = undefined;
+      expect(await (await measure()).json()).toMatchObject({ error: 'not_configured' });
+      env[missing] = kept;
+    }
+    expect(runs()).toEqual([]);
+  });
+});
