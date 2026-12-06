@@ -1484,6 +1484,69 @@
       "checked_on": "2026-12-07"
     },
     {
+      "slug": "github",
+      "claim": "/body/composio/own_vs_managed: No cited quote says an OAuth App is easy to set up, so that word is dropped and a quote for GitHub App support is added.",
+      "outcome": "corrected",
+      "before": "Your own OAuth App is easy to set up; a GitHub App also works, but you must send users its install link yourself.",
+      "after": "Your own OAuth App works with Composio; a GitHub App also works, but you must send users its install link yourself. [added quote \"Yes. You can bring your own GitHub App by configuring its client ID and client secret in the GitHub auth config.\" (https://docs.composio.dev/toolkits/github.md)]",
+      "source": "https://docs.composio.dev/toolkits/github.md",
+      "checked_on": "2026-12-07"
+    },
+    {
+      "slug": "github",
+      "claim": "/body/listing/0: The cited quote covers only the onboarding expert; the added quote states that a Marketplace listing is a choice.",
+      "outcome": "corrected",
+      "before": "Marketplace listing is optional and separate from connecting users. After you request publication, a GitHub onboarding expert contacts you.",
+      "after": "Marketplace listing is optional and separate from connecting users. After you request publication, a GitHub onboarding expert contacts you. [added quote \"If your GitHub App is public, you can choose to publish it to GitHub Marketplace.\" (https://docs.github.com/en/apps/sharing-github-apps/sharing-your-github-app)]",
+      "source": "https://docs.github.com/en/apps/sharing-github-apps/sharing-your-github-app",
+      "checked_on": "2026-12-07"
+    },
+    {
+      "slug": "github",
+      "claim": "/body/customer_approval/2: The cited quote covers only owners; the repository-admin case is in the next sentence, which no quote states.",
+      "outcome": "corrected",
+      "before": "A GitHub App must be installed on an organization by an owner, or by a repository admin when it asks for no organization permissions.",
+      "after": "A GitHub App must be installed on an organization by an owner, or by a repository admin when it asks for no organization permissions. [added quote \"Repository admins can install GitHub Apps in the organization that owns the repository if the app does not request any organization permissions or the \"Repository administration\" permission.\" (https://docs.github.com/en/apps/using-github-apps/installing-a-github-app-from-a-third-party)]",
+      "source": "https://docs.github.com/en/apps/using-github-apps/installing-a-github-app-from-a-third-party",
+      "checked_on": "2026-12-07"
+    },
+    {
+      "slug": "github",
+      "claim": "/body/steps/1/claim: The auth-field text exists only in the browser HTML's embedded JSON; docs.composio.dev serves Markdown to the verifier, which gives the same redirect URI and default scopes in other words.",
+      "outcome": "corrected",
+      "before": "Read the default redirect URI and default scopes from the auth fields on Composio's GitHub toolkit page, and list the scopes your tools need. No login or secret is needed.",
+      "after": "Read the default redirect URI and default scopes on Composio's GitHub toolkit page, and list the scopes your tools need. No login or secret is needed. [replaced quote \"Add this Redirect URL to your app's OAuth allow list.\" with \"Authorization callback URL: https://backend.composio.dev/api/v1/auth-apps/add. It must exactly match the oauth_redirect_uri field in your Composio auth config.\"; added quote \"The default auth config requests repo, user, gist, notifications, project, workflow, and codespace.\" (https://docs.composio.dev/toolkits/github)]",
+      "source": "https://docs.composio.dev/toolkits/github",
+      "checked_on": "2026-12-07"
+    },
+    {
+      "slug": "github",
+      "claim": "/body/requirements/1/claim: The quote says listings need a privacy policy link but nothing says it is needed only there.",
+      "outcome": "corrected",
+      "before": "Needed only for a Marketplace listing.",
+      "after": "Needed for a Marketplace listing.",
+      "source": "https://docs.github.com/en/apps/github-marketplace/creating-apps-for-github-marketplace/requirements-for-listing-an-app",
+      "checked_on": "2026-12-07"
+    },
+    {
+      "slug": "github",
+      "claim": "/body/blockers/0: The cited quote says members cannot authorize, but the advice to request access so the owner is notified needs this quote from the same page.",
+      "outcome": "corrected",
+      "before": "An organization owner who never approves your OAuth App blocks access to that organization. Ask the member to request access so the owner is notified.",
+      "after": "An organization owner who never approves your OAuth App blocks access to that organization. Ask the member to request access so the owner is notified. [added quote \"Users can request owner approval for OAuth apps they'd like to use, and organization owners receive a notification of pending requests.\" (https://docs.github.com/en/organizations/managing-oauth-access-to-your-organizations-data/about-oauth-app-access-restrictions)]",
+      "source": "https://docs.github.com/en/organizations/managing-oauth-access-to-your-organizations-data/about-oauth-app-access-restrictions",
+      "checked_on": "2026-12-07"
+    },
+    {
+      "slug": "github",
+      "claim": "/body/requirements/1/claim: earlier correction reverted because the original wording was right (a privacy policy is needed only for a Marketplace listing); the diagnostic run on the original guide confirmed it, but the final run downgraded it (log corrected after the independent check)",
+      "outcome": "corrected",
+      "before": "Needed for a Marketplace listing.",
+      "after": "Needed only for a Marketplace listing.",
+      "source": "https://docs.github.com/en/apps/github-marketplace/creating-apps-for-github-marketplace/requirements-for-listing-an-app",
+      "checked_on": "2026-12-07"
+    },
+    {
       "slug": "gmail",
       "claim": "Workspace AI Tools Addendum: AI agent tools must use a Google MCP",
       "outcome": "corrected",
@@ -1817,6 +1880,240 @@
       "checked_on": "2026-12-07"
     },
     {
+      "slug": "gmail",
+      "claim": "/body/tracks/0/stages/own_account/conditions/0: The quote stops before the part that says the project can never become External or Internal; the longer quote includes it.",
+      "outcome": "corrected",
+      "before": "Personal mode is a one-time choice: the project can never become External or Internal, so use a separate project for production.",
+      "after": "Personal mode is a one-time choice: the project can never become External or Internal, so use a separate project for production. [replaced quote \"Personal mode is a one-time selection when configuring a new application\" with \"Personal mode is a one-time selection when configuring a new application: once a project is configured with a user type of Personal , it cannot be changed to External or Internal\"]",
+      "source": "https://support.google.com/cloud/answer/15549945",
+      "checked_on": "2026-12-07"
+    },
+    {
+      "slug": "gmail",
+      "claim": "/body/tracks/0/stages/own_account/conditions/2: The page exempts apps asking only for name, email and profile, so \"every\" is wrong in general; the refresh-token part had no quote.",
+      "outcome": "corrected",
+      "before": "In Testing mode every test user authorization, including the refresh token, expires after 7 days, so test users must reconnect weekly.",
+      "after": "In Testing mode a test user's authorization for Gmail scopes, including the refresh token, expires 7 days after consent, so test users must reconnect weekly. Only apps asking just for name, email and profile are exempt. [added quote \"If your OAuth client requests an offline access type and receives a refresh token, that token will also expire.\" (https://support.google.com/cloud/answer/15549945); added quote \"The only exception to this behavior is if your app requests a subset of the following: name, email address, and user profile\" (https://support.google.com/cloud/answer/15549945)]",
+      "source": "https://support.google.com/cloud/answer/15549945",
+      "checked_on": "2026-12-07"
+    },
+    {
+      "slug": "gmail",
+      "claim": "/body/tracks/0/stages/limited/conditions/2: No cited quote says Internal apps need no verification; Google's FAQ does.",
+      "outcome": "corrected",
+      "before": "Internal user type: only members of your own Google Workspace or Cloud Identity organization can connect, with no verification, but their admin may need to allow restricted Gmail scopes.",
+      "after": "Internal user type: only members of your own Google Workspace or Cloud Identity organization can connect, with no verification, but their admin may need to allow restricted Gmail scopes. [added quote \"How can I mark my app as internal-only so it doesn't require verification?\" (https://support.google.com/cloud/answer/13463817)]",
+      "source": "https://support.google.com/cloud/answer/13463817",
+      "checked_on": "2026-12-07"
+    },
+    {
+      "slug": "gmail",
+      "claim": "/body/tracks/1/stages/own_account/conditions/0: The quote stops before the part that says the project can never become External or Internal; the longer quote includes it.",
+      "outcome": "corrected",
+      "before": "Personal mode is a one-time choice: the project can never become External or Internal, so use a separate project for production.",
+      "after": "Personal mode is a one-time choice: the project can never become External or Internal, so use a separate project for production. [replaced quote \"Personal mode is a one-time selection when configuring a new application\" with \"Personal mode is a one-time selection when configuring a new application: once a project is configured with a user type of Personal , it cannot be changed to External or Internal\"]",
+      "source": "https://support.google.com/cloud/answer/15549945",
+      "checked_on": "2026-12-07"
+    },
+    {
+      "slug": "gmail",
+      "claim": "/body/tracks/1/stages/own_account/conditions/2: The page exempts apps asking only for name, email and profile, so \"every\" is wrong in general; the refresh-token part had no quote.",
+      "outcome": "corrected",
+      "before": "In Testing mode every test user authorization, including the refresh token, expires after 7 days, so test users must reconnect weekly.",
+      "after": "In Testing mode a test user's authorization for Gmail scopes, including the refresh token, expires 7 days after consent, so test users must reconnect weekly. Only apps asking just for name, email and profile are exempt. [added quote \"If your OAuth client requests an offline access type and receives a refresh token, that token will also expire.\" (https://support.google.com/cloud/answer/15549945); added quote \"The only exception to this behavior is if your app requests a subset of the following: name, email address, and user profile\" (https://support.google.com/cloud/answer/15549945)]",
+      "source": "https://support.google.com/cloud/answer/15549945",
+      "checked_on": "2026-12-07"
+    },
+    {
+      "slug": "gmail",
+      "claim": "/body/tracks/1/stages/limited/conditions/2: No cited quote says Internal apps need no verification; Google's FAQ does.",
+      "outcome": "corrected",
+      "before": "Internal user type: only members of your own Google Workspace or Cloud Identity organization can connect, with no verification, but their admin may need to allow restricted Gmail scopes.",
+      "after": "Internal user type: only members of your own Google Workspace or Cloud Identity organization can connect, with no verification, but their admin may need to allow restricted Gmail scopes. [added quote \"How can I mark my app as internal-only so it doesn't require verification?\" (https://support.google.com/cloud/answer/13463817)]",
+      "source": "https://support.google.com/cloud/answer/13463817",
+      "checked_on": "2026-12-07"
+    },
+    {
+      "slug": "gmail",
+      "claim": "/body/tracks/1/stages/unlimited/time: No cited quote says sensitive-only apps skip the security assessment; Google's FAQ says so.",
+      "outcome": "corrected",
+      "before": "Google says sensitive-scope verification can take up to 10 days; its FAQ estimates 10 business days, not guaranteed. No security assessment is needed.",
+      "after": "Google says sensitive-scope verification can take up to 10 days; its FAQ estimates 10 business days, not guaranteed. No security assessment is needed. [added quote \"You won’t be required to get a security assessment for projects with no restricted scopes.\" (https://support.google.com/cloud/answer/13463817)]",
+      "source": "https://support.google.com/cloud/answer/13463817",
+      "checked_on": "2026-12-07"
+    },
+    {
+      "slug": "gmail",
+      "claim": "/body/tracks/0/stages/unlimited/conditions/0: Google's quote ties the assessment to third-party server access, but no quote says Composio's servers make the Gmail calls; Composio's token custody page does.",
+      "outcome": "corrected",
+      "before": "A security assessment by a Google-approved lab is required because Composio's servers access the Gmail data.",
+      "after": "A security assessment by a Google-approved lab is required because Composio's servers access the Gmail data. [added quote \"Composio stores provider credentials and uses them to execute requests on your behalf.\" (https://docs.composio.dev/docs/security/token-custody.md)]",
+      "source": "https://docs.composio.dev/docs/security/token-custody.md",
+      "checked_on": "2026-12-07"
+    },
+    {
+      "slug": "gmail",
+      "claim": "/body/requirements/4/claim: Google's quote ties the assessment to third-party server access, but no quote says Composio's servers make the Gmail calls; Composio's token custody page does.",
+      "outcome": "corrected",
+      "before": "A security assessment by a Google-approved lab is required because Composio's servers access the Gmail data.",
+      "after": "A security assessment by a Google-approved lab is required because Composio's servers access the Gmail data. [added quote \"Composio stores provider credentials and uses them to execute requests on your behalf.\" (https://docs.composio.dev/docs/security/token-custody.md)]",
+      "source": "https://docs.composio.dev/docs/security/token-custody.md",
+      "checked_on": "2026-12-07"
+    },
+    {
+      "slug": "gmail",
+      "claim": "/body/composio/own_vs_managed: The quote says restricted-scope verification can include a security assessment, not that one is always needed.",
+      "outcome": "corrected",
+      "before": "Stay on the managed app until its shared quota or scopes hold you back, because your own app with Composio's default scopes needs restricted-scope verification and a security assessment.",
+      "after": "Stay on the managed app until its shared quota or scopes hold you back, because your own public app with Composio's default scopes needs restricted-scope verification, which can include a security assessment.",
+      "source": "https://docs.composio.dev/toolkits/gmail.md",
+      "checked_on": "2026-12-07"
+    },
+    {
+      "slug": "gmail",
+      "claim": "/body/cost/2: The quotes say apps are assigned a level but not by whom or how; the added quote states the basis.",
+      "outcome": "corrected",
+      "before": "Google, not you, sets the assurance level (AL1 or AL2). Once an app is validated at AL2 it stays at AL2 in later years.",
+      "after": "Google's CASA framework assigns the assurance level (AL1 or AL2) from user count, requested scopes and other signals; you do not pick it. Once an app is validated at AL2 it stays at AL2 in later years. [added quote \"CASA utilizes a risk-based, multi-tiered approach to evaluate application risk based on user count, requested scopes, and other application-specific signals.\" (https://support.google.com/cloud/answer/13465431)]",
+      "source": "https://support.google.com/cloud/answer/13465431",
+      "checked_on": "2026-12-07"
+    },
+    {
+      "slug": "gmail",
+      "claim": "/body/steps/0/claim: The auth-field text exists only in the browser HTML's embedded JSON; docs.composio.dev serves Markdown to the verifier, which gives the same redirect URI and default scopes in other words.",
+      "outcome": "corrected",
+      "before": "Read the default redirect URI and default scopes from the auth fields on Composio's Gmail toolkit page, and list the scopes your tools need. No login or secret is needed.",
+      "after": "Read the default redirect URI and default scopes on Composio's Gmail toolkit page, and list the scopes your tools need. No login or secret is needed. [replaced quote \"Add this Redirect URL to your app's OAuth allow list.\" with \"leave Redirect URI set to https://backend.composio.dev/api/v1/auth-apps/add\"; added quote \"The default Gmail auth config requests https://mail.google.com/ (full mailbox access), userinfo.email, userinfo.profile, and People API read scopes\" (https://docs.composio.dev/toolkits/gmail)]",
+      "source": "https://docs.composio.dev/toolkits/gmail",
+      "checked_on": "2026-12-07"
+    },
+    {
+      "slug": "gmail",
+      "claim": "/body/steps/1/claim: No cited quote says gmail.send is not restricted; Google's scope table lists it under sensitive scopes.",
+      "outcome": "corrected",
+      "before": "Pick the track: Composio's default restricted scopes, or only the scopes your tools need. gmail.send alone avoids restricted-scope verification.",
+      "after": "Pick the track: Composio's default restricted scopes, or only the scopes your tools need. gmail.send alone avoids restricted-scope verification. [added quote \"Sensitive scopes Scope code Description https://www.googleapis.com/auth/gmail.addons.current.message.metadata View your email message metadata when the add-on is running. https://www.googleapis.com/auth/gmail.addons.current.message.readonly View your email messages when the add-on is running. https://www.googleapis.com/auth/gmail.send Send email on your behalf.\" (https://developers.google.com/workspace/gmail/api/auth/scopes)]",
+      "source": "https://developers.google.com/workspace/gmail/api/auth/scopes",
+      "checked_on": "2026-12-07"
+    },
+    {
+      "slug": "gmail",
+      "claim": "/body/steps/2/claim: The one quote covers only Personal being permanent; the three audiences and External starting in Testing need these quotes.",
+      "outcome": "corrected",
+      "before": "Pick the audience: Personal (your account only, permanent), Internal (your Workspace organization) or External (Testing, then production).",
+      "after": "Pick the audience: Personal (your account only, permanent), Internal (your Workspace organization) or External (Testing, then production). [added quote \"Projects configured with a user type of Personal limit authorization requests exclusively to the single Google Account that created the application.\" (https://support.google.com/cloud/answer/15549945); added quote \"Internal Projects associated with a Google Cloud Organization can configure Internal users to limit authorization requests to members of the organization.\" (https://support.google.com/cloud/answer/15549945); added quote \"An External app starts in Testing; add every account that will connect under Test users.\" (https://docs.composio.dev/toolkits/gmail.md)]",
+      "source": "https://support.google.com/cloud/answer/15549945",
+      "checked_on": "2026-12-07"
+    },
+    {
+      "slug": "gmail",
+      "claim": "/body/steps/3/claim: The quote covers only the redirect URI match; enabling the API and the Web application client need these quotes from the same page.",
+      "outcome": "corrected",
+      "before": "In Google Cloud, create a project, enable the Gmail API, set branding and scopes, and create a Web application client with the default redirect URI.",
+      "after": "In Google Cloud, create a project, enable the Gmail API, set branding and scopes, and create a Web application client with the default redirect URI. [added quote \"Go to APIs & Services → Library, search for Gmail API, and click Enable.\" (https://docs.composio.dev/toolkits/gmail.md); added quote \"Set Application type to Web application, name the client, and add this URI under Authorized redirect URIs\" (https://docs.composio.dev/toolkits/gmail.md)]",
+      "source": "https://docs.composio.dev/toolkits/gmail.md",
+      "checked_on": "2026-12-07"
+    },
+    {
+      "slug": "gmail",
+      "claim": "/body/steps/7/claim: The quote says only that publishing doesn't verify; letting outside users in and the 100-user cap need these quotes.",
+      "outcome": "corrected",
+      "before": "Publish the External app to production to let outside users connect before verification, within the 100-user cap.",
+      "after": "Publish the External app to production to let outside users connect before verification, within the 100-user cap. [added quote \"To let any Google account connect, publish the app under Audience.\" (https://docs.composio.dev/toolkits/gmail.md); added quote \"Failure to get your app verified for sensitive and/or restricted scopes might result in exhaustion of your project's 100-user cap\" (https://support.google.com/cloud/answer/13463817)]",
+      "source": "https://docs.composio.dev/toolkits/gmail.md",
+      "checked_on": "2026-12-07"
+    },
+    {
+      "slug": "gmail",
+      "claim": "/body/steps/13/claim: The quote says only that an assessment is required; waiting for Google, paying the lab and fixing findings need these quotes.",
+      "outcome": "corrected",
+      "before": "Restricted track only: when Google asks, have an authorised lab run the security assessment, pay the lab and fix its findings.",
+      "after": "Restricted track only: when Google asks, have an authorised lab run the security assessment, pay the lab and fix its findings. [added quote \"the Google Trust and Safety team will contact you when it is time to initiate the security assessment process\" (https://support.google.com/cloud/answer/13465431); added quote \"The cost for such a service is agreed on between the developer and the assessor without any involvement from Google.\" (https://support.google.com/cloud/answer/13463817); added quote \"To receive an LOA, you must have remediated any critical or high findings from the current year’s assessment test\" (https://support.google.com/cloud/answer/13463817)]",
+      "source": "https://support.google.com/cloud/answer/13465431",
+      "checked_on": "2026-12-07"
+    },
+    {
+      "slug": "gmail",
+      "claim": "/body/gotchas/1: The quotes name the two callbacks but not the advice to register exactly the one the auth config shows.",
+      "outcome": "corrected",
+      "before": "Composio's pages show two redirect URIs, /api/v1/auth-apps/add and /api/v3/toolkits/auth/callback. Copy the one your auth config shows and register exactly that in Google.",
+      "after": "Composio's pages show two redirect URIs, /api/v1/auth-apps/add and /api/v3/toolkits/auth/callback. Copy the one your auth config shows and register exactly that in Google. [added quote \"It must exactly match the oauth_redirect_uri field of your Composio auth config.\" (https://docs.composio.dev/toolkits/gmail.md)]",
+      "source": "https://docs.composio.dev/toolkits/gmail.md",
+      "checked_on": "2026-12-07"
+    },
+    {
+      "slug": "gmail",
+      "claim": "/body/gotchas/2: The quote covers what the scope is for but not that review pushes toward narrower scopes; also the scopes page was unreachable in both runs because developers.google.com redirected to a ?hl= locale page.",
+      "outcome": "corrected",
+      "before": "Composio's default scope https://mail.google.com/ is meant only for apps that permanently delete mail. Expect Google's review to ask for narrower scopes.",
+      "after": "Composio's default scope https://mail.google.com/ is meant only for apps that permanently delete mail. Expect Google's review to ask for narrower scopes. [added quote \"Determine that each requested scope is necessary for your app feature's intended actions and uses the least privilege necessary to provide the feature.\" (https://developers.google.com/identity/protocols/oauth2/production-readiness/restricted-scope-verification)]",
+      "source": "https://developers.google.com/identity/protocols/oauth2/production-readiness/restricted-scope-verification",
+      "checked_on": "2026-12-07"
+    },
+    {
+      "slug": "gmail",
+      "claim": "/body/gotchas/9: The source had an empty quote so it was never checked, and the page does describe internal use, so the claim should say that.",
+      "outcome": "corrected",
+      "before": "Google's quota page does not define \"external\" AI agent, so it is unclear whether an agent built on Composio is external.",
+      "after": "Google's quota page does not define \"external\" AI agent; it only describes internal use as a Cloud project used only by the organization's own users. It is unclear whether an agent built on Composio is external. [replaced quote \"\" with \"provided the Cloud project is used exclusively by internal organizational users and doesn't share API or MCP access externally\"]",
+      "source": "https://developers.google.com/workspace/guides/quota-pricing",
+      "checked_on": "2026-12-07"
+    },
+    {
+      "slug": "gmail",
+      "claim": "Track 1 Testing mode condition moved to the limited stage (master ruling after the first eval round)",
+      "outcome": "corrected",
+      "before": "own_account condition: Testing mode allows up to 100 listed test users, who see a warning screen before consent.",
+      "after": "limited condition: Testing mode allows up to 100 listed test users, who see a warning screen before consent.",
+      "source": "https://support.google.com/cloud/answer/15549945",
+      "checked_on": "2026-12-07"
+    },
+    {
+      "slug": "gmail",
+      "claim": "Track 1 Testing mode condition moved to the limited stage (master ruling after the first eval round)",
+      "outcome": "corrected",
+      "before": "own_account condition: In Testing mode a test user's authorization for Gmail scopes, including the refresh token, expires 7 days after consent, so test users must reconnect weekly. Only apps asking just for name, email and profile are exempt.",
+      "after": "limited condition: In Testing mode a test user's authorization for Gmail scopes, including the refresh token, expires 7 days after consent, so test users must reconnect weekly. Only apps asking just for name, email and profile are exempt.",
+      "source": "https://support.google.com/cloud/answer/15549945",
+      "checked_on": "2026-12-07"
+    },
+    {
+      "slug": "gmail",
+      "claim": "Track 2 Testing mode condition moved to the limited stage (master ruling after the first eval round)",
+      "outcome": "corrected",
+      "before": "own_account condition: Testing mode allows up to 100 listed test users, who see a warning screen before consent.",
+      "after": "limited condition: Testing mode allows up to 100 listed test users, who see a warning screen before consent.",
+      "source": "https://support.google.com/cloud/answer/15549945",
+      "checked_on": "2026-12-07"
+    },
+    {
+      "slug": "gmail",
+      "claim": "Track 2 Testing mode condition moved to the limited stage (master ruling after the first eval round)",
+      "outcome": "corrected",
+      "before": "own_account condition: In Testing mode a test user's authorization for Gmail scopes, including the refresh token, expires 7 days after consent, so test users must reconnect weekly. Only apps asking just for name, email and profile are exempt.",
+      "after": "limited condition: In Testing mode a test user's authorization for Gmail scopes, including the refresh token, expires 7 days after consent, so test users must reconnect weekly. Only apps asking just for name, email and profile are exempt.",
+      "source": "https://support.google.com/cloud/answer/15549945",
+      "checked_on": "2026-12-07"
+    },
+    {
+      "slug": "gmail",
+      "claim": "/body/cost/2: earlier correction reverted; with every quote now sent to the model, the original wording is confirmed and was right",
+      "outcome": "corrected",
+      "before": "Google's CASA framework assigns the assurance level (AL1 or AL2) from user count, requested scopes and other signals; you do not pick it. Once an app is validated at AL2 it stays at AL2 in later years.",
+      "after": "Google, not you, sets the assurance level (AL1 or AL2). Once an app is validated at AL2 it stays at AL2 in later years.",
+      "source": "https://support.google.com/cloud/answer/13465431",
+      "checked_on": "2026-12-07"
+    },
+    {
+      "slug": "gmail",
+      "claim": "/body/composio/today: the page says other users of the app, not every Composio customer (independent check)",
+      "outcome": "corrected",
+      "before": "Start on Composio's managed Gmail app today; it shares Google's request quota with every Composio customer.",
+      "after": "You can start on Composio's managed Gmail app today, but it shares Google's request quota with other users of that app, so limits are hit sooner.",
+      "source": "https://docs.composio.dev/toolkits/gmail.md",
+      "checked_on": "2026-12-07"
+    },
+    {
       "slug": "hubspot",
       "claim": "#13 Legacy public apps can no longer be created",
       "outcome": "confirmed",
@@ -2039,6 +2336,114 @@
       "before": "[agent] Create a Composio auth config that uses your own credentials. / [you] Copy the client ID and secret from the app's Auth tab into the auth config. Secrets stay with you.",
       "after": "[agent] Read the default redirect URI and default scopes from the auth fields on Composio's HubSpot toolkit page, and list the scopes your tools need. No login or secret is needed. / [you] Copy the client ID and secret from the app's Auth tab into a new Composio auth config, and set its scopes and optional scopes to match the app. Check that the redirect URI the form shows is the one in the app. Corrects a master ruling: the auth config needs client_id and client_secret at creation (auth_config_creation.required), so no agent step can create it.",
       "source": "https://docs.composio.dev/toolkits/hubspot",
+      "checked_on": "2026-12-07"
+    },
+    {
+      "slug": "hubspot",
+      "claim": "/body/summary: No cited quote states the self-serve same-day install, the unverified-app warning, or that the 3 installs must be unaffiliated.",
+      "outcome": "corrected",
+      "before": "Up to 25 outside HubSpot accounts can connect the same day behind an unverified-app warning; unlimited installs need a Marketplace listing, which you can submit only after 3 unaffiliated accounts actively use the app.",
+      "after": "Up to 25 outside HubSpot accounts can connect the same day behind an unverified-app warning; unlimited installs need a Marketplace listing, which you can submit only after 3 unaffiliated accounts actively use the app. [added quote \"You can use the sample install URL to install your app in any account.\" (https://developers.hubspot.com/docs/apps/developer-platform/build-apps/manage-apps-in-hubspot); added quote \"a warning banner will appear to alert the user that the app is unverified\" (https://developers.hubspot.com/docs/apps/developer-platform/build-apps/manage-apps-in-hubspot); added quote \"Active installs are the number of unique HubSpot production accounts, unaffiliated with your organization, showing successful app activity within the past 30 days.\" (https://developers.hubspot.com/docs/apps/developer-platform/list-apps/listing-your-app/app-marketplace-listing-requirements)]",
+      "source": "https://developers.hubspot.com/docs/apps/developer-platform/build-apps/manage-apps-in-hubspot",
+      "checked_on": "2026-12-07"
+    },
+    {
+      "slug": "hubspot",
+      "claim": "/body/tracks/0/stages/own_account/conditions/0: The cited page no longer carries the June 23, 2026 sentence; the legacy apps overview now says creation has ended, and nothing cited stated the CLI/projects part.",
+      "outcome": "corrected",
+      "before": "New apps are built with HubSpot's CLI as projects. Legacy public apps can no longer be created.",
+      "after": "New apps are built with HubSpot's CLI as projects. Legacy public apps can no longer be created. [replaced quote \"As of June 23, 2026, legacy public apps can no longer be created.\" with \"Learn how to maintain and install an existing legacy public app in HubSpot.\"; added quote \"Legacy public apps and private apps can no longer be created.\" (https://developers.hubspot.com/docs/apps/legacy-apps/overview); added quote \"HubSpot’s new developer platform, built and managed via projects, provides multiple advantages over legacy private and public apps\" (https://developers.hubspot.com/docs/apps/developer-platform/build-apps/overview); added quote \"Create a new app using the CLI\" (https://developers.hubspot.com/docs/apps/developer-platform/build-apps/create-an-app)]",
+      "source": "https://developers.hubspot.com/docs/apps/legacy-apps/public-apps/overview",
+      "checked_on": "2026-12-07"
+    },
+    {
+      "slug": "hubspot",
+      "claim": "/body/tracks/0/stages/limited/time: The quotes give the AUP gate and the 25 cap but not that any account can install right away after signing.",
+      "outcome": "corrected",
+      "before": "Same day: once you sign the Acceptable Use Policy, any HubSpot account can install the unlisted app, up to 25 accounts.",
+      "after": "Same day: once you sign the Acceptable Use Policy, any HubSpot account can install the unlisted app, up to 25 accounts. [added quote \"You can use the sample install URL to install your app in any account.\" (https://developers.hubspot.com/docs/apps/developer-platform/build-apps/manage-apps-in-hubspot)]",
+      "source": "https://developers.hubspot.com/docs/apps/developer-platform/build-apps/manage-apps-in-hubspot",
+      "checked_on": "2026-12-07"
+    },
+    {
+      "slug": "hubspot",
+      "claim": "/body/composio/move_when: No cited quote covers the consent-screen name or the HubSpot triggers reason.",
+      "outcome": "corrected",
+      "before": "Move to your own OAuth app when you need scopes the managed app lacks, your own name on the consent screen, or HubSpot triggers. Moving off the managed app forces every user to reconnect.",
+      "after": "Move to your own OAuth app when you need scopes the managed app lacks, your own name on the consent screen, or HubSpot triggers. Moving off the managed app forces every user to reconnect. [added quote \"Use your own HubSpot app when you need your own scope set, app name, or consent screen, or when the unverified-app warning blocks your rollout.\" (https://docs.composio.dev/toolkits/hubspot.md); added quote \"For user HubSpot triggers, `app_id` and developer API key are required because each user needs their own HubSpot app for webhook delivery.\" (https://docs.composio.dev/toolkits/hubspot.md)]",
+      "source": "https://docs.composio.dev/toolkits/hubspot.md",
+      "checked_on": "2026-12-07"
+    },
+    {
+      "slug": "hubspot",
+      "claim": "/body/composio/own_vs_managed: The quotes cover the 25 cap and the managed app warning, but not that your own unlisted app gets the same warning or that listing lifts warning and cap.",
+      "outcome": "corrected",
+      "before": "Your own app is no better for users until it is listed: they see the same warning, and you are capped at 25 installs. Once listed, your own app has no warning and no cap.",
+      "after": "Your own app is no better for users until it is listed: they see the same warning, and you are capped at 25 installs. Once listed, your own app has no warning and no cap. [added quote \"If your app has not yet been verified by the HubSpot Ecosystem Quality team, a warning banner will appear to alert the user that the app is unverified\" (https://developers.hubspot.com/docs/apps/developer-platform/build-apps/manage-apps-in-hubspot); added quote \"Once your app is published, you can install your app in an unlimited number of accounts.\" (https://developers.hubspot.com/docs/apps/developer-platform/build-apps/manage-apps-in-hubspot); added quote \"You are not required to verify the domain if your app has been listed on the HubSpot Marketplace, since the app has been fully vetted by the HubSpot Ecosystem Quality team.\" (https://developers.hubspot.com/docs/apps/developer-platform/build-apps/manage-apps-in-hubspot)]",
+      "source": "https://developers.hubspot.com/docs/apps/developer-platform/build-apps/manage-apps-in-hubspot",
+      "checked_on": "2026-12-07"
+    },
+    {
+      "slug": "hubspot",
+      "claim": "/body/cost/1: The claim is true but the quote only says a standard account can be free; it never says that account builds apps and creates free test accounts.",
+      "outcome": "corrected",
+      "before": "A free HubSpot account is enough to build and test the app.",
+      "after": "A free HubSpot account is enough to build and test the app. [added quote \"It also provides a centralized developer overview to manage your apps, developer tooling, test accounts, and more.\" (https://developers.hubspot.com/docs/getting-started/account-types); added quote \"Developer test accounts are free HubSpot accounts with access to a 90-day trial of many enterprise features\" (https://developers.hubspot.com/docs/getting-started/account-types)]",
+      "source": "https://developers.hubspot.com/docs/getting-started/account-types",
+      "checked_on": "2026-12-07"
+    },
+    {
+      "slug": "hubspot",
+      "claim": "/body/cost/2: The quote fragment drops the word Enterprise and that the requirement is on the account installing the app.",
+      "outcome": "corrected",
+      "before": "Sensitive data scopes only work in customer accounts on an Enterprise subscription. That cost falls on the customer.",
+      "after": "Sensitive data scopes only work in customer accounts on an Enterprise subscription. That cost falls on the customer. [replaced quote \"subscription to access Sensitive Data functionality.\" with \"Select the account into which to install the app. The HubSpot account must have an Enterprise subscription to access Sensitive Data functionality.\"]",
+      "source": "https://developers.hubspot.com/docs/api-reference/latest/crm/properties/sensitive-data",
+      "checked_on": "2026-12-07"
+    },
+    {
+      "slug": "hubspot",
+      "claim": "/body/listing/4: The quote is cut before \"active installs\" and nothing cited shows certification comes after listing.",
+      "outcome": "corrected",
+      "before": "Certification is optional and comes later: it needs at least 60 active installs.",
+      "after": "Certification is optional and comes later: it needs at least 60 active installs. [replaced quote \"Your app must have at least 60\" with \"Your app must have at least 60 active , unique installs to qualify for and retain certification.\"; added quote \"Your app must be listed in the HubSpot Marketplace for at least six months.\" (https://developers.hubspot.com/docs/apps/developer-platform/list-apps/apply-for-certification/certification-requirements)]",
+      "source": "https://developers.hubspot.com/docs/apps/developer-platform/list-apps/apply-for-certification/certification-requirements",
+      "checked_on": "2026-12-07"
+    },
+    {
+      "slug": "hubspot",
+      "claim": "/body/steps/4/claim: No cited quote mentions uploading the project or marking scopes required or optional.",
+      "outcome": "corrected",
+      "before": "Add the default redirect URI to the app's redirect URLs (HTTPS only), set the scopes on your list as required or optional, and upload the project.",
+      "after": "Add the default redirect URI to the app's redirect URLs (HTTPS only), set the scopes on your list as required or optional, and upload the project. [added quote \"After you upload your app’s project or deploy a new build to HubSpot, navigate to the distribution settings of your app.\" (https://developers.hubspot.com/docs/apps/developer-platform/build-apps/manage-apps-in-hubspot); added quote \"Enable the scopes your integration needs, marking each as required or optional to match how you'll list it in Composio\" (https://docs.composio.dev/toolkits/hubspot.md)]",
+      "source": "https://developers.hubspot.com/docs/apps/developer-platform/build-apps/manage-apps-in-hubspot",
+      "checked_on": "2026-12-07"
+    },
+    {
+      "slug": "hubspot",
+      "claim": "/body/steps/9/claim: Only the terms/privacy part was quoted, and HubSpot asks for demo videos or guided walkthroughs, not only a video.",
+      "outcome": "corrected",
+      "before": "Prepare the listing: live terms and privacy policy URLs, a public setup guide, a support contact, and a demo video. Then submit.",
+      "after": "Prepare the listing: live terms and privacy policy URLs, a public setup guide, a support contact, and a demo video or walkthrough. Then submit. [added quote \"A link to publicly available setup documentation specific to your HubSpot integration.\" (https://developers.hubspot.com/docs/apps/developer-platform/list-apps/listing-your-app/app-marketplace-listing-requirements); added quote \"You must include at least one support contact method.\" (https://developers.hubspot.com/docs/apps/developer-platform/list-apps/listing-your-app/app-marketplace-listing-requirements); added quote \"Instead, demo videos or guided walkthroughs demonstrating core user flows, configuration, and permission usage should be provided.\" (https://developers.hubspot.com/changelog/app-listing-and-app-certification-requirement-updates-for-may-2026)]",
+      "source": "https://developers.hubspot.com/docs/apps/developer-platform/list-apps/listing-your-app/app-marketplace-listing-requirements",
+      "checked_on": "2026-12-07"
+    },
+    {
+      "slug": "hubspot",
+      "claim": "/body/gotchas/0: The quote that legacy public apps can no longer be created is gone from the cited page; the legacy apps overview and account types page now carry it.",
+      "outcome": "corrected",
+      "before": "Composio's HubSpot setup steps still describe the old developer-account flow, which can no longer create public apps. Follow HubSpot's current project docs instead.",
+      "after": "Composio's HubSpot setup steps still describe the old developer-account flow, which can no longer create public apps. Follow HubSpot's current project docs instead. [replaced quote \"As of June 23, 2026, legacy public apps can no longer be created.\" with \"Learn how to maintain and install an existing legacy public app in HubSpot.\"; added quote \"Legacy public apps and private apps can no longer be created.\" (https://developers.hubspot.com/docs/apps/legacy-apps/overview); added quote \"Developer accounts are a type of legacy account used for creating and managing legacy apps.\" (https://developers.hubspot.com/docs/getting-started/account-types)]",
+      "source": "https://developers.hubspot.com/docs/apps/legacy-apps/public-apps/overview",
+      "checked_on": "2026-12-07"
+    },
+    {
+      "slug": "hubspot",
+      "claim": "/body/gotchas/1: No cited quote shows that both a v1 and a v3 redirect URI exist.",
+      "outcome": "corrected",
+      "before": "Copy the redirect URI your auth config shows. Composio's pages show both a v1 and a v3 value.",
+      "after": "Copy the redirect URI your auth config shows. Composio's pages show both a v1 and a v3 value. [replaced quote \"don't rely on a default that differs from your provider registration.\" with \"Some toolkit defaults use the supported legacy callback `/api/v1/auth-apps/add`; don't rely on a default that differs from your provider registration.\"; added quote \"Register `https://backend.composio.dev/api/v3/toolkits/auth/callback` as the provider's authorized redirect URI.\" (https://docs.composio.dev/docs/authentication/white-labeling-authentication.md)]",
+      "source": "https://docs.composio.dev/docs/authentication/white-labeling-authentication.md",
       "checked_on": "2026-12-07"
     },
     {
@@ -2456,6 +2861,159 @@
       "checked_on": "2026-12-07"
     },
     {
+      "slug": "instagram",
+      "claim": "/body/tracks/0/stages/unlimited/conditions/0: The \"docs' one week\" figure has no quote in this claim.",
+      "outcome": "corrected",
+      "before": "3 vendor blogs (2026) report that Meta's App Review dashboard now estimates about 20 days per round, against the docs' one week. They disagree on timing and wording: one says the dashboard changed on 2 June 2026, one dated 4 August 2026 reports a 20-day wait, and one saw 20 business days on 4 November 2026. We could not see the dashboard.",
+      "after": "3 vendor blogs (2026) report that Meta's App Review dashboard now estimates about 20 days per round, against the docs' one week. They disagree on timing and wording: one says the dashboard changed on 2 June 2026, one dated 4 August 2026 reports a 20-day wait, and one saw 20 business days on 4 November 2026. We could not see the dashboard. [added quote \"It typically takes us less than one week to process your submission\" (https://developers.facebook.com/docs/resp-plat-initiatives/app-review/introduction)]",
+      "source": "https://developers.facebook.com/docs/resp-plat-initiatives/app-review/introduction",
+      "checked_on": "2026-12-07"
+    },
+    {
+      "slug": "instagram",
+      "claim": "/body/tracks/0/stages/unlimited/conditions/2: The quote gives the 30-day window but not that at least one successful call per permission is needed.",
+      "outcome": "corrected",
+      "before": "Each permission in a submission needs its own screencast and at least one successful API call in the 30 days before you submit.",
+      "after": "Each permission in a submission needs its own screencast and at least one successful API call in the 30 days before you submit. [replaced quote \"Calls must be made within 30 days of submitting for App Review\" with \"Make at least 1 successful API call using each permission for which you are requesting advanced access. Calls must be made within 30 days of submitting for App Review\"]",
+      "source": "https://developers.facebook.com/documentation/resp-plat-initiatives/individual-processes/app-review/submission-guide.md",
+      "checked_on": "2026-12-07"
+    },
+    {
+      "slug": "instagram",
+      "claim": "/body/tracks/1/stages/unlimited/conditions/0: No cited quote says the access-levels page covers only apps created with an app type.",
+      "outcome": "corrected",
+      "before": "Meta's access-levels page says Business Verification is required for Advanced Access, but that page covers apps created with an app type, so it may not apply to new use-case apps.",
+      "after": "Meta's access-levels page says Business Verification is required for Advanced Access, but that page covers apps created with an app type, so it may not apply to new use-case apps. [added quote \"This document is only applicable to apps created using an App Type.\" (https://developers.facebook.com/docs/graph-api/overview/access-levels)]",
+      "source": "https://developers.facebook.com/docs/graph-api/overview/access-levels",
+      "checked_on": "2026-12-07"
+    },
+    {
+      "slug": "instagram",
+      "claim": "/body/tracks/1/stages/unlimited/conditions/1: Basic settings marks terms, icon, category and purpose as required for Live but not the privacy policy URL, which the review guide lists as a required App Review setting.",
+      "outcome": "corrected",
+      "before": "Going Live needs a privacy policy URL, terms of service URL, app icon, category and app purpose in Basic settings.",
+      "after": "Going Live needs a terms of service URL, app icon, category and app purpose in Basic settings. App Review also requires a privacy policy URL. [added quote \"The Terms of Service URL links to the Terms of Service for your app that applies to your app users. This field is required to switch your app to Live mode.\" (https://developers.facebook.com/documentation/development/create-an-app/app-dashboard/basic-settings.md); added quote \"The App Icon represents your app in the App Center. This field is required to switch your app to Live mode.\" (https://developers.facebook.com/documentation/development/create-an-app/app-dashboard/basic-settings.md); added quote \"helps users discover new apps based on their search. This field is required to switch your app to Live mode.\" (https://developers.facebook.com/documentation/development/create-an-app/app-dashboard/basic-settings.md); added quote \"how your app will access and use your data or data of others. This field is required to switch your app to Live mode.\" (https://developers.facebook.com/documentation/development/create-an-app/app-dashboard/basic-settings.md); added quote \"The window that appears displays required settings that can be found in the\" (https://developers.facebook.com/documentation/resp-plat-initiatives/individual-processes/app-review/submission-guide.md)]",
+      "source": "https://developers.facebook.com/documentation/development/create-an-app/app-dashboard/basic-settings.md",
+      "checked_on": "2026-12-07"
+    },
+    {
+      "slug": "instagram",
+      "claim": "/body/tracks/2/stages/unlimited/conditions/0: The \"docs' one week\" figure has no quote in this claim.",
+      "outcome": "corrected",
+      "before": "3 vendor blogs (2026) report that Meta's App Review dashboard now estimates about 20 days per round, against the docs' one week. They disagree on timing and wording: one says the dashboard changed on 2 June 2026, one dated 4 August 2026 reports a 20-day wait, and one saw 20 business days on 4 November 2026. We could not see the dashboard.",
+      "after": "3 vendor blogs (2026) report that Meta's App Review dashboard now estimates about 20 days per round, against the docs' one week. They disagree on timing and wording: one says the dashboard changed on 2 June 2026, one dated 4 August 2026 reports a 20-day wait, and one saw 20 business days on 4 November 2026. We could not see the dashboard. [added quote \"It typically takes us less than one week to process your submission\" (https://developers.facebook.com/docs/resp-plat-initiatives/app-review/introduction)]",
+      "source": "https://developers.facebook.com/docs/resp-plat-initiatives/app-review/introduction",
+      "checked_on": "2026-12-07"
+    },
+    {
+      "slug": "instagram",
+      "claim": "/body/composio/move_when: No cited quote covers the missing comment permission or your name on the consent screen.",
+      "outcome": "corrected",
+      "before": "Move to your own Meta app when you need your name on the consent screen or a permission the managed app lacks, such as comment management, but only after a test connection shows Composio's auth config works with a Unified Login app (see blockers). Every user connected through the managed app must reconnect when you move.",
+      "after": "Move to your own Meta app when you need your name on the consent screen or a permission the managed app lacks, such as comment management, but only after a test connection shows Composio's auth config works with a Unified Login app (see blockers). Every user connected through the managed app must reconnect when you move. [added quote \"If a reply-to-comment flow fails because the managed OAuth app does not currently have the required comment permission, use your own Meta OAuth app with that permission configured and approved.\" (https://docs.composio.dev/toolkits/instagram.md); added quote \"Users see your app name when they approve access.\" (https://docs.composio.dev/docs/authentication/custom-app-vs-managed-app.md)]",
+      "source": "https://docs.composio.dev/toolkits/instagram.md",
+      "checked_on": "2026-12-07"
+    },
+    {
+      "slug": "instagram",
+      "claim": "/body/listing/0: The quote covers App Center listing but nothing says users can connect without a listing.",
+      "outcome": "corrected",
+      "before": "No listing is needed to connect users. Live apps can be found through Meta tools and, if eligible, listed in the App Center.",
+      "after": "No listing is needed to connect users. Live apps can be found through Meta tools and, if eligible, listed in the App Center. [added quote \"Apps in Live mode can request permissions from anyone, but only permissions approved through App Review.\" (https://developers.facebook.com/documentation/development/build-and-test/app-modes.md)]",
+      "source": "https://developers.facebook.com/documentation/development/build-and-test/app-modes.md",
+      "checked_on": "2026-12-07"
+    },
+    {
+      "slug": "instagram",
+      "claim": "/body/steps/8/claim: No cited quote says a rejection means resubmitting and waiting again; Meta docs do not say it, a vendor blog does.",
+      "outcome": "corrected",
+      "before": "Meta reviews the submission. A rejection means fixing and submitting again, which starts a new wait.",
+      "after": "Meta reviews the submission. A rejection means fixing and submitting again, which starts a new wait. [added quote \"If we are unable to access your app to test it, your entire submission will be rejected.\" (https://developers.facebook.com/docs/resp-plat-initiatives/app-review/introduction)]",
+      "source": "https://developers.facebook.com/docs/resp-plat-initiatives/app-review/introduction",
+      "checked_on": "2026-12-07"
+    },
+    {
+      "slug": "instagram",
+      "claim": "/body/requirements/2/claim: The quote covers professional accounts in general but not the testing (own account) and every-user cases the claim names.",
+      "outcome": "corrected",
+      "before": "Instagram APIs serve only professional (Business or Creator) accounts, for testing and for every user.",
+      "after": "Instagram APIs serve only professional (Business or Creator) accounts, for testing and for every user. [added quote \"If your app only serves your Instagram professional account or an account you manage, Standard Access is all your app needs.\" (https://developers.facebook.com/documentation/instagram-platform/overview.md); added quote \"You can build an app that serves only an account you own or manage, or an app that serves app users' Instagram professional accounts.\" (https://developers.facebook.com/documentation/instagram-platform/overview.md)]",
+      "source": "https://developers.facebook.com/documentation/instagram-platform/overview.md",
+      "checked_on": "2026-12-07"
+    },
+    {
+      "slug": "instagram",
+      "claim": "/body/requirements/3/claim: Basic settings does not mark the privacy policy URL as required for Live mode; the review guide lists it as a required App Review setting.",
+      "outcome": "corrected",
+      "before": "Both are required to switch the app to Live mode, along with an app icon, category and app purpose.",
+      "after": "The terms of service URL is required to switch the app to Live mode, along with an app icon, category and app purpose. App Review also requires a privacy policy URL. [added quote \"The Terms of Service URL links to the Terms of Service for your app that applies to your app users. This field is required to switch your app to Live mode.\" (https://developers.facebook.com/documentation/development/create-an-app/app-dashboard/basic-settings.md); added quote \"The App Icon represents your app in the App Center. This field is required to switch your app to Live mode.\" (https://developers.facebook.com/documentation/development/create-an-app/app-dashboard/basic-settings.md); added quote \"helps users discover new apps based on their search. This field is required to switch your app to Live mode.\" (https://developers.facebook.com/documentation/development/create-an-app/app-dashboard/basic-settings.md); added quote \"how your app will access and use your data or data of others. This field is required to switch your app to Live mode.\" (https://developers.facebook.com/documentation/development/create-an-app/app-dashboard/basic-settings.md); added quote \"The window that appears displays required settings that can be found in the\" (https://developers.facebook.com/documentation/resp-plat-initiatives/individual-processes/app-review/submission-guide.md)]",
+      "source": "https://developers.facebook.com/documentation/development/create-an-app/app-dashboard/basic-settings.md",
+      "checked_on": "2026-12-07"
+    },
+    {
+      "slug": "instagram",
+      "claim": "/body/gotchas/1: The Instagram default (v1) is visible only in the toolkit page HTML data, which the verifier is served as markdown without it, so no checkable quote states it.",
+      "outcome": "corrected",
+      "before": "Composio's pages show two redirect URIs: the v3 /api/v3/toolkits/auth/callback and the legacy v1 /api/v1/auth-apps/add, which the Instagram auth config uses by default. Copy the one your auth config shows.",
+      "after": "Composio's pages show two redirect URIs: the v3 /api/v3/toolkits/auth/callback and the legacy v1 /api/v1/auth-apps/add, which some toolkit auth configs use by default. Copy the one your auth config shows. [added quote \"Register `https://backend.composio.dev/api/v3/toolkits/auth/callback` as the provider's authorized redirect URI.\" (https://docs.composio.dev/docs/authentication/white-labeling-authentication.md)]",
+      "source": "https://docs.composio.dev/docs/authentication/white-labeling-authentication.md",
+      "checked_on": "2026-12-07"
+    },
+    {
+      "slug": "instagram",
+      "claim": "/body/blockers/0: The Composio toolkit quote with the instagram_business_* defaults is not in the markdown the verifier gets, and nothing cited covered the client ID and secret part.",
+      "outcome": "corrected",
+      "before": "Composio's Instagram auth config defaults to Instagram Login permissions (instagram_business_*) and asks only for a client ID and secret. A new Meta app gets Unified Login, which uses instagram_* permissions and a config_id. Composio does not document this case, so make a test connection before you plan on your own app.",
+      "after": "Composio's Instagram auth config defaults to Instagram Login permissions (instagram_business_*) and asks only for a client ID and secret. A new Meta app gets Unified Login, which uses instagram_* permissions and a config_id. Composio does not document this case, so make a test connection before you plan on your own app. [added quote \"enter your app's client ID, client secret, and scopes.\" (https://docs.composio.dev/docs/migration-guide/managed-to-own-app.md)]",
+      "source": "https://docs.composio.dev/docs/migration-guide/managed-to-own-app.md",
+      "checked_on": "2026-12-07"
+    },
+    {
+      "slug": "instagram",
+      "claim": "Track 3 testers condition moved to the limited stage (master ruling after the first eval round)",
+      "outcome": "corrected",
+      "before": "own_account condition: Testers can grant any permission while the app is in Development mode, so you can test before review.",
+      "after": "limited condition: Testers can grant any permission while the app is in Development mode, so you can test before review.",
+      "source": "https://developers.facebook.com/documentation/development/build-and-test/app-roles.md",
+      "checked_on": "2026-12-07"
+    },
+    {
+      "slug": "instagram",
+      "claim": "Difficulty of track 2, Facebook Login with public_profile and email (master ruling)",
+      "outcome": "corrected",
+      "before": "difficulty: review_for_public_use",
+      "after": "difficulty: self_serve (the docs say these two permissions need no App Review; Business Verification stays an Unverified condition on the unlimited stage)",
+      "source": "https://developers.facebook.com/documentation/facebook-login/guides/permissions/review.md",
+      "checked_on": "2026-12-07"
+    },
+    {
+      "slug": "instagram",
+      "claim": "Blocker: Business Verification for public_profile and email (master ruling)",
+      "outcome": "corrected",
+      "before": "(no blocker)",
+      "after": "Meta's pages disagree on whether these two permissions need Business Verification before people outside your business can grant them. Test it with an outside account before you rely on it.",
+      "source": "https://developers.facebook.com/docs/graph-api/overview/access-levels",
+      "checked_on": "2026-12-07"
+    },
+    {
+      "slug": "instagram",
+      "claim": "/body/gotchas/1: earlier correction reverted; with every quote now sent to the model, the original wording is confirmed and was right",
+      "outcome": "corrected",
+      "before": "Composio's pages show two redirect URIs: the v3 /api/v3/toolkits/auth/callback and the legacy v1 /api/v1/auth-apps/add, which some toolkit auth configs use by default. Copy the one your auth config shows.",
+      "after": "Composio's pages show two redirect URIs: the v3 /api/v3/toolkits/auth/callback and the legacy v1 /api/v1/auth-apps/add, which the Instagram auth config uses by default. Copy the one your auth config shows.",
+      "source": "https://docs.composio.dev/docs/authentication/white-labeling-authentication.md",
+      "checked_on": "2026-12-07"
+    },
+    {
+      "slug": "instagram",
+      "claim": "/body/gotchas/1: restores the earlier correction: no cited quote says the Instagram auth config uses v1 by default (independent check)",
+      "outcome": "corrected",
+      "before": "Composio's pages show two redirect URIs: the v3 /api/v3/toolkits/auth/callback and the legacy v1 /api/v1/auth-apps/add, which the Instagram auth config uses by default. Copy the one your auth config shows.",
+      "after": "Composio's pages show two redirect URIs: the v3 /api/v3/toolkits/auth/callback and the legacy v1 /api/v1/auth-apps/add, which some toolkit auth configs use by default. Copy the one your auth config shows.",
+      "source": "https://docs.composio.dev/docs/authentication/white-labeling-authentication.md",
+      "checked_on": "2026-12-07"
+    },
+    {
       "slug": "jira",
       "claim": "#15 Composio redirect URI",
       "outcome": "corrected",
@@ -2651,6 +3209,87 @@
       "before": "[you] Create a Composio auth config with your own credentials and paste the client ID and secret.",
       "after": "[agent] Read the default redirect URI and default scopes from the auth fields on Composio's Jira toolkit page, and list the scopes your tools need. No login or secret is needed. / [you] Create a Jira auth config in Composio with your own client ID and secret. Check that the redirect URI the form shows is the callback URL you set, and remove any scope you did not add on Permissions. Corrects a master ruling: the auth config needs client_id and client_secret at creation (auth_config_creation.required), so no agent step can create it.",
       "source": "https://docs.composio.dev/toolkits/jira",
+      "checked_on": "2026-12-07"
+    },
+    {
+      "slug": "jira",
+      "claim": "/body/summary: The quotes cover sharing and the warning but not that no review is needed or the personal-data question.",
+      "outcome": "corrected",
+      "before": "Start today on Composio's managed app; your own Atlassian app needs no review to share, only an honest answer on whether you store personal data.",
+      "after": "Start today on Composio's managed app; your own Atlassian app needs no review to share, only an honest answer on whether you store personal data. [added quote \"You can share the app without going through the approval procedure.\" (https://community.developer.atlassian.com/t/sharing-of-oauth-2-0-3lo-app-does-not-show-warning-that-the-app-has-not-yet-been-reviewed-by-atlassian/58967); added quote \"Atlassian asks for a vendor name, privacy policy URL, and a personal data declaration.\" (https://docs.composio.dev/toolkits/jira.md)]",
+      "source": "https://community.developer.atlassian.com/t/sharing-of-oauth-2-0-3lo-app-does-not-show-warning-that-the-app-has-not-yet-been-reviewed-by-atlassian/58967",
+      "checked_on": "2026-12-07"
+    },
+    {
+      "slug": "jira",
+      "claim": "/body/tracks/0/stages/unlimited/time: No cited quote mentions the personal-data question asked when you turn on Sharing.",
+      "outcome": "corrected",
+      "before": "Minutes after you turn on Sharing, if you answer No to the personal-data question: you send users the authorization URL and they can install with a not-reviewed warning. An Atlassian staff member confirms sharing needs no approval.",
+      "after": "Minutes after you turn on Sharing, if you answer No to the personal-data question: you send users the authorization URL and they can install with a not-reviewed warning. An Atlassian staff member confirms sharing needs no approval. [added quote \"Atlassian asks for a vendor name, privacy policy URL, and a personal data declaration.\" (https://docs.composio.dev/toolkits/jira.md)]",
+      "source": "https://docs.composio.dev/toolkits/jira.md",
+      "checked_on": "2026-12-07"
+    },
+    {
+      "slug": "jira",
+      "claim": "/body/tracks/0/stages/unlimited/conditions/0: The warning quote does not tie approval to the Atlassian Marketplace.",
+      "outcome": "corrected",
+      "before": "Until Atlassian approves the app, every user sees a warning that it has not been reviewed by Atlassian. They can still install it. Marketplace approval removes the warning.",
+      "after": "Until Atlassian approves the app, every user sees a warning that it has not been reviewed by Atlassian. They can still install it. Marketplace approval removes the warning. [added quote \"To get your integration reviewed and approved, follow the steps on Listing a third party integration on the Atlassian Marketplace.\" (https://developer.atlassian.com/cloud/jira/platform/oauth-2-3lo-apps/)]",
+      "source": "https://developer.atlassian.com/cloud/jira/platform/oauth-2-3lo-apps/",
+      "checked_on": "2026-12-07"
+    },
+    {
+      "slug": "jira",
+      "claim": "/body/composio/move_when: No cited quote covers your name on the consent screen.",
+      "outcome": "corrected",
+      "before": "Move to your own app when the shared rate limits bite or you want your name on the consent screen. Moving off the managed app forces every user to reconnect.",
+      "after": "Move to your own app when the shared rate limits bite or you want your name on the consent screen. Moving off the managed app forces every user to reconnect. [added quote \"Users see your app name when they approve access.\" (https://docs.composio.dev/docs/authentication/custom-app-vs-managed-app.md)]",
+      "source": "https://docs.composio.dev/docs/authentication/custom-app-vs-managed-app.md",
+      "checked_on": "2026-12-07"
+    },
+    {
+      "slug": "jira",
+      "claim": "/body/composio/own_vs_managed: The pool part is right (the 65,000 pool is per app, and Composio says your own app has its own), but the 30-minute estimate has no source.",
+      "outcome": "corrected",
+      "before": "Your own app is better at scale: it gets its own 65,000-point hourly pool, while the managed app shares one pool across every Composio customer. It costs about 30 minutes plus the Sharing form.",
+      "after": "Your own app is better at scale: it gets its own 65,000-point hourly pool, while the managed app shares one pool across every Composio customer. It costs a one-time app setup plus the Sharing form.",
+      "source": "https://developer.atlassian.com/cloud/jira/platform/rate-limiting/",
+      "checked_on": "2026-12-07"
+    },
+    {
+      "slug": "jira",
+      "claim": "/body/steps/4/claim: The quote covers the failure but not adding the Jira or Confluence API on Permissions.",
+      "outcome": "corrected",
+      "before": "On Permissions, add the Jira API (or Confluence API) and every scope on your list, except offline_access. A missing scope breaks the connection.",
+      "after": "On Permissions, add the Jira API (or Confluence API) and every scope on your list, except offline_access. A missing scope breaks the connection. [added quote \"Click **Add** next to the **Jira API**, then **Configure**, and add every classic or granular scope your auth config will request\" (https://docs.composio.dev/toolkits/jira.md); added quote \"Click **Add** next to the **Confluence API**, then **Configure**, and add every classic or granular scope your auth config will request\" (https://docs.composio.dev/toolkits/confluence.md)]",
+      "source": "https://docs.composio.dev/toolkits/jira.md",
+      "checked_on": "2026-12-07"
+    },
+    {
+      "slug": "jira",
+      "claim": "/body/steps/9/claim: The quote only gives a duration; nothing cited says approval is optional or that partner verification is part of it.",
+      "outcome": "corrected",
+      "before": "Optional: submit the app for Atlassian approval and pass partner verification.",
+      "after": "Optional: submit the app for Atlassian approval and pass partner verification. [added quote \"All partners will be required to complete this process when onboarding new apps to the Marketplace.\" (https://developer.atlassian.com/platform/marketplace/app-approval-security-workflow/); added quote \"You can share the app without going through the approval procedure.\" (https://community.developer.atlassian.com/t/sharing-of-oauth-2-0-3lo-app-does-not-show-warning-that-the-app-has-not-yet-been-reviewed-by-atlassian/58967)]",
+      "source": "https://developer.atlassian.com/platform/marketplace/app-approval-security-workflow/",
+      "checked_on": "2026-12-07"
+    },
+    {
+      "slug": "jira",
+      "claim": "/body/steps/10/claim: The quote gives the approval time but not that approval removes the warning.",
+      "outcome": "corrected",
+      "before": "Wait for Atlassian's approval, which removes the not-reviewed warning.",
+      "after": "Wait for Atlassian's approval, which removes the not-reviewed warning. [added quote \"Users trying to install an unapproved OAuth 2.0 integration are warned that the app has not yet been reviewed by Atlassian.\" (https://developer.atlassian.com/cloud/jira/platform/oauth-2-3lo-apps/)]",
+      "source": "https://developer.atlassian.com/cloud/jira/platform/oauth-2-3lo-apps/",
+      "checked_on": "2026-12-07"
+    },
+    {
+      "slug": "jira",
+      "claim": "/body/requirements/2/claim: Nothing cited says the declaration is part of turning on Sharing.",
+      "outcome": "corrected",
+      "before": "Needed to turn on Sharing. Answering Yes means you have built personal-data reporting.",
+      "after": "Needed to turn on Sharing. Answering Yes means you have built personal-data reporting. [added quote \"Atlassian asks for a vendor name, privacy policy URL, and a personal data declaration.\" (https://docs.composio.dev/toolkits/jira.md)]",
+      "source": "https://docs.composio.dev/toolkits/jira.md",
       "checked_on": "2026-12-07"
     },
     {
@@ -2912,6 +3551,105 @@
       "before": "[you] Create a Linear auth config in Composio with your client ID and secret, and remove the default scopes your tools do not need.",
       "after": "[agent] Read the default redirect URI and default scopes from the auth fields on Composio's Linear toolkit page, and list the scopes your tools need. No login or secret is needed. / [you] Create a Linear auth config in Composio with your client ID and secret. Check that the redirect URI the form shows is the one in the OAuth app, and remove the default scopes your tools do not need. Corrects a master ruling: the auth config needs client_id and client_secret at creation (auth_config_creation.required), so no agent step can create it.",
       "source": "https://docs.composio.dev/toolkits/linear",
+      "checked_on": "2026-12-07"
+    },
+    {
+      "slug": "linear",
+      "claim": "/body/composio/own_vs_managed: \"The easy path\" is a judgment no quote states (Composio also has a managed Linear app); the distribution fact is supported.",
+      "outcome": "corrected",
+      "before": "Your own OAuth app is the easy path on Linear: set its distribution to public and other workspaces can install it.",
+      "after": "Your own OAuth app works for other workspaces on Linear: set its distribution to public and other workspaces can install it.",
+      "source": "https://linear.app/developers/oauth-app-manifests",
+      "checked_on": "2026-12-07"
+    },
+    {
+      "slug": "linear",
+      "claim": "/body/customer_approval/0: No quote gave the date or the owner-on-Enterprise rule; the changelog date and the full sentence on the docs page do.",
+      "outcome": "corrected",
+      "before": "Since 2026-09-03, workspaces on any paid plan can require admin approval before members install third-party apps. It is off until a workspace admin (the owner on Enterprise) turns it on.",
+      "after": "Since 2026-09-03, workspaces on any paid plan can require admin approval before members install third-party apps. It is off until a workspace admin (the owner on Enterprise) turns it on. [replaced quote \"can turn on third-party application approvals from Settings > Administration > Security\" with \"A workspace owner in an Enterprise workspace—or a workspace admin in any other paid workspace—can turn on third-party application approvals from Settings > Administration > Security\"; added quote \"September 3, 2026\" (https://linear.app/changelog/2026-09-03-priority-inbox)]",
+      "source": "https://linear.app/docs/third-party-application-approvals",
+      "checked_on": "2026-12-07"
+    },
+    {
+      "slug": "linear",
+      "claim": "/body/steps/1/claim: docs.composio.dev serves the verifier markdown (Accept text/plain), which lacks the HTML-only auth field labels; the markdown states the redirect URI field and default scopes.",
+      "outcome": "corrected",
+      "before": "Read the default redirect URI and default scopes from the auth fields on Composio's Linear toolkit page, and list the scopes your tools need. No login or secret is needed.",
+      "after": "Read the default redirect URI and default scopes from the auth fields on Composio's Linear toolkit page, and list the scopes your tools need. No login or secret is needed. [added quote \"It must exactly match the `oauth_redirect_uri` field in your Composio auth config.\" (https://docs.composio.dev/toolkits/linear.md); added quote \"The default auth config requests `read`, `write`, `issues:create`, and `comments:create`.\" (https://docs.composio.dev/toolkits/linear.md)]",
+      "source": "https://docs.composio.dev/toolkits/linear.md",
+      "checked_on": "2026-12-07"
+    },
+    {
+      "slug": "linear",
+      "claim": "/body/steps/2/claim: The one quote only says manifests exist; the prefilled link, distribution and redirect URI fields are on the same page.",
+      "outcome": "corrected",
+      "before": "Build a prefilled link or JSON manifest for the OAuth app, with distribution public and the default redirect URI.",
+      "after": "Build a prefilled link or JSON manifest for the OAuth app, with distribution public and the default redirect URI. [added quote \"Use URL parameters when you want to send someone directly to a pre-filled app setup page.\" (https://linear.app/developers/oauth-app-manifests); added quote \"Whether the app should be available only in the current workspace or installable by other workspaces.\" (https://linear.app/developers/oauth-app-manifests); added quote \"A redirect URI registered for the OAuth app.\" (https://linear.app/developers/oauth-app-manifests)]",
+      "source": "https://linear.app/developers/oauth-app-manifests",
+      "checked_on": "2026-12-07"
+    },
+    {
+      "slug": "linear",
+      "claim": "/body/steps/3/claim: The quote never says which page needs admin or that the link opens a prefilled form; the longer sentence and the manifest quote do.",
+      "outcome": "corrected",
+      "before": "As a workspace admin, open the link logged in to Linear, check the form and submit it.",
+      "after": "As a workspace admin, open the link logged in to Linear, check the form and submit it. [replaced quote \"Admin permissions in your workspace are necessary to view this page.\" with \"Create and manage webhooks and OAuth applications in Settings > Administration > API. Admin permissions in your workspace are necessary to view this page.\"; added quote \"Use URL parameters when you want to send someone directly to a pre-filled app setup page.\" (https://linear.app/developers/oauth-app-manifests)]",
+      "source": "https://linear.app/docs/api-and-webhooks",
+      "checked_on": "2026-12-07"
+    },
+    {
+      "slug": "linear",
+      "claim": "/body/requirements/3/claim: No quote said a company is not needed for the app itself; the manifest's developer.name field accepts a person or a company.",
+      "outcome": "corrected",
+      "before": "Not needed for the app itself. The Integration Directory accepts apps from formal companies.",
+      "after": "Not needed for the app itself. The Integration Directory accepts apps from formal companies. [added quote \"The person or company responsible for the application.\" (https://linear.app/developers/oauth-app-manifests)]",
+      "source": "https://linear.app/developers/oauth-app-manifests",
+      "checked_on": "2026-12-07"
+    },
+    {
+      "slug": "linear",
+      "claim": "/body/gotchas/2: The second quote stops before the scope list, so no quote shows admin in it; the page lists admin first, so the disagreement is real.",
+      "outcome": "corrected",
+      "before": "Composio's pages disagree on the default scopes: the toolkit page lists read, write, issues:create and comments:create and makes admin optional, while composio.dev/auth/linear lists admin too. Check the Scopes field of your auth config.",
+      "after": "Composio's pages disagree on the default scopes: the toolkit page lists read, write, issues:create and comments:create and makes admin optional, while composio.dev/auth/linear lists admin too. Check the Scopes field of your auth config. [replaced quote \"By default, Composio will have the following scopes:\" with \"By default, Composio will have the following scopes: admin - Admin Access read - Read Access write - Write Access\"]",
+      "source": "https://composio.dev/auth/linear",
+      "checked_on": "2026-12-07"
+    },
+    {
+      "slug": "linear",
+      "claim": "/body/gotchas/4: \"Higher limits on Business and Enterprise\" is in no quote (the model also saw only the first quote); the plan table on the same page states it, and the numbers are in the other cited quotes.",
+      "outcome": "corrected",
+      "before": "OAuth apps get 5,000 requests and 2,000,000 complexity points per hour per user, with higher limits on Business and Enterprise plans. Linear support can raise them case by case.",
+      "after": "OAuth apps get 5,000 requests and 2,000,000 complexity points per hour per user, with higher limits on Business and Enterprise plans. Linear support can raise them case by case. [added quote \"Business 2x standard limits Enterprise 5x standard limits\" (https://linear.app/developers/rate-limiting)]",
+      "source": "https://linear.app/developers/rate-limiting",
+      "checked_on": "2026-12-07"
+    },
+    {
+      "slug": "linear",
+      "claim": "/body/gotchas/6: No quote names backend.composio.dev; the sentence right after the cited heading does.",
+      "outcome": "corrected",
+      "before": "If you want the redirect URI on your own domain, Composio documents a 302 forwarder. The browser still passes through backend.composio.dev.",
+      "after": "If you want the redirect URI on your own domain, Composio documents a 302 forwarder. The browser still passes through backend.composio.dev. [added quote \"The browser still visits `backend.composio.dev` after your endpoint.\" (https://docs.composio.dev/docs/authentication/white-labeling-authentication.md)]",
+      "source": "https://docs.composio.dev/docs/authentication/white-labeling-authentication.md",
+      "checked_on": "2026-12-07"
+    },
+    {
+      "slug": "linear",
+      "claim": "/body/gotchas/8: The one quote is a single report and says nothing about actor=app; only 2 comments state 503 and the fix comes from a contributor's comment.",
+      "outcome": "corrected",
+      "before": "3 developer reports in one n8n issue: authorizing with the old actor=application value returned HTTP 503 until the URL used actor=app.",
+      "after": "3 developers in one n8n issue hit an error authorizing with the old actor=application value (2 said HTTP 503); a contributor said to use actor=app instead. [added quote \"I can confirm it works fine with Actor = User, but when using Actor = Application, then it fails with the same error 503 reported here.\" (https://github.com/n8n-io/n8n/issues/16250); added quote \"This happens because the OAuth page opens with the wrong actor parameter\" (https://github.com/n8n-io/n8n/issues/16250); added quote \"You can connect your app by taking the URL that opens and replacing the actor value.\" (https://github.com/n8n-io/n8n/issues/16250)]",
+      "source": "https://github.com/n8n-io/n8n/issues/16250",
+      "checked_on": "2026-12-07"
+    },
+    {
+      "slug": "linear",
+      "claim": "/body/blockers/0: The quote said a reason may be given but not that the member sees it or that a denial holds for later installs; the next sentences say both.",
+      "outcome": "corrected",
+      "before": "An admin who denies your app blocks that workspace. The member who asked sees the admin's reason, if one was given.",
+      "after": "An admin who denies your app blocks that workspace. The member who asked sees the admin's reason, if one was given. [replaced quote \"When denying a request, they can include an optional reason.\" with \"When denying a request, they can include an optional reason. This reason will be shared with the member who made the request.\"; added quote \"If the application has already been denied previously, Linear will let the requestor know and share the reason.\" (https://linear.app/docs/third-party-application-approvals)]",
+      "source": "https://linear.app/docs/third-party-application-approvals",
       "checked_on": "2026-12-07"
     },
     {
@@ -3248,6 +3986,123 @@
       "checked_on": "2026-12-07"
     },
     {
+      "slug": "linkedin",
+      "claim": "/body/tracks/0/stages/unlimited/time: The quote says open permissions need no approval but not that the two products are among them; the self-service sentence above the Open Permissions table does.",
+      "outcome": "corrected",
+      "before": "Any LinkedIn member can connect as soon as the two products are on your app. There is no production review.",
+      "after": "Any LinkedIn member can connect as soon as the two products are on your app. There is no production review. [added quote \"The following permissions are available to all developers, and may be added via self-service through the LinkedIn Developer Portal , under the Products tab on your application page.\" (https://learn.microsoft.com/en-us/linkedin/shared/authentication/getting-access)]",
+      "source": "https://learn.microsoft.com/en-us/linkedin/shared/authentication/getting-access",
+      "checked_on": "2026-12-07"
+    },
+    {
+      "slug": "linkedin",
+      "claim": "/body/tracks/1/stages/own_account/time: No quote said access waits on approval, that LinkedIn publishes no time, or gave the 2026-11-04 and 2026-12-01 dates; these quotes do.",
+      "outcome": "corrected",
+      "before": "No call works until LinkedIn approves the Development tier, and LinkedIn publishes no time. 3 developer reports (GitHub, 2026) were still waiting: one submitted on 2026-07-20, one opened on 2026-11-04, one wrote on 2026-12-01 that it was waiting on review.",
+      "after": "No call works until LinkedIn approves the Development tier, and LinkedIn publishes no time. 3 developer reports (GitHub, 2026) were still waiting: one submitted on 2026-07-20, one opened on 2026-11-04, one wrote on 2026-12-01 that it was waiting on review. [added quote \"If your application is reviewed and approved, you'll get Community Management Development tier access.\" (https://learn.microsoft.com/en-us/linkedin/marketing/community-management-app-review); added quote \"LinkedIn publishes no target timeline\" (https://www.getphyllo.com/post/linkedin-api-access-in-2026-partner-program-approval-timeline-alternatives); added quote \"opened on Nov 4, 2026\" (https://github.com/PlaybookMediaLLC/shots/issues/417); added quote \"commented on Dec 1, 2026\" (https://github.com/Derinbay-Labs/halimiz-podcast/issues/54)]",
+      "source": "https://learn.microsoft.com/en-us/linkedin/marketing/community-management-app-review",
+      "checked_on": "2026-12-07"
+    },
+    {
+      "slug": "linkedin",
+      "claim": "/body/tracks/1/stages/own_account/conditions/2: The Reapply quote is cut before \"Insufficient Details\", so no quote ties the exception to that outcome; the full sentence does (the model also saw only the first quote).",
+      "outcome": "corrected",
+      "before": "A rejection burns the app: it cannot re-apply, so you create a new app and start over. The exception is an \"Insufficient Details\" outcome, which gets a Reapply button on the same app.",
+      "after": "A rejection burns the app: it cannot re-apply, so you create a new app and start over. The exception is an \"Insufficient Details\" outcome, which gets a Reapply button on the same app. [replaced quote \"and the Reapply flow is enabled, allowing you to submit a new request without creating a new application.\" with \"In all such scenarios, the request is marked as Insufficient Details , and the Reapply flow is enabled, allowing you to submit a new request without creating a new application.\"]",
+      "source": "https://learn.microsoft.com/en-us/linkedin/shared/linkedin-api-partner-support-guide",
+      "checked_on": "2026-12-07"
+    },
+    {
+      "slug": "linkedin",
+      "claim": "/body/tracks/1/stages/unlimited/time: \"Standard tier needs a second review\" is in no quote; the review page states it (the three time figures are in the other cited quotes the model never saw).",
+      "outcome": "corrected",
+      "before": "Standard tier needs a second review. The reports found do not name a tier: 1 developer was still waiting after 3 months for Community Management approval (Reddit, via a vendor blog); 1 vendor blog says the access request review commonly takes one to four weeks; another says to plan three to four months for LinkedIn partner approval in general.",
+      "after": "Standard tier needs a second review. The reports found do not name a tier: 1 developer was still waiting after 3 months for Community Management approval (Reddit, via a vendor blog); 1 vendor blog says the access request review commonly takes one to four weeks; another says to plan three to four months for LinkedIn partner approval in general. [added quote \"To get access to Standard tier, you'll be required to complete this access request form and submit a screen recording of your app. Your application and access request form will be reviewed for the following\" (https://learn.microsoft.com/en-us/linkedin/marketing/community-management-app-review)]",
+      "source": "https://learn.microsoft.com/en-us/linkedin/marketing/community-management-app-review",
+      "checked_on": "2026-12-07"
+    },
+    {
+      "slug": "linkedin",
+      "claim": "/body/tracks/1/stages/unlimited/conditions/0: No quote states the only-product rule or that it applies to the Development tier request; the same FAQ page does.",
+      "outcome": "corrected",
+      "before": "The \"only product\" rule is for the Development tier request. After Standard tier approval, LinkedIn's FAQ says you can request it on an existing Advertising API app and discard the verification app.",
+      "after": "The \"only product\" rule is for the Development tier request. After Standard tier approval, LinkedIn's FAQ says you can request it on an existing Advertising API app and discard the verification app. [added quote \"Only request Community Management API Development Tier access with new developer applications that don't have access to other API products.\" (https://learn.microsoft.com/en-us/linkedin/marketing/community-management/community-management-overview)]",
+      "source": "https://learn.microsoft.com/en-us/linkedin/marketing/community-management/community-management-overview",
+      "checked_on": "2026-12-07"
+    },
+    {
+      "slug": "linkedin",
+      "claim": "/body/composio/today: The quote never names a Company Page scope; the sentence before it shows the organization scope conflicts with the managed default w_member_social.",
+      "outcome": "corrected",
+      "before": "LinkedIn has a Composio managed app with the default scopes openid, profile, email and w_member_social, so members can connect today. Company Page scopes need your own OAuth app.",
+      "after": "LinkedIn has a Composio managed app with the default scopes openid, profile, email and w_member_social, so members can connect today. Company Page scopes need your own OAuth app. [replaced quote \"If you need conflicting scopes, create your own OAuth app with the required permissions.\" with \"For example, `w_member_social` and `r_organization_admin` cannot be used together. If you need conflicting scopes, create your own OAuth app with the required permissions.\"]",
+      "source": "https://docs.composio.dev/toolkits/linkedin.md",
+      "checked_on": "2026-12-07"
+    },
+    {
+      "slug": "linkedin",
+      "claim": "/body/composio/move_when: The consent-screen name and Company Page reasons are in no cited quote; the same Composio page states both.",
+      "outcome": "corrected",
+      "before": "Move to your own OAuth app when you hit 429 errors on the shared app, want your own name on the consent screen, or need Company Page scopes. Every connected user must reconnect when you move.",
+      "after": "Move to your own OAuth app when you hit 429 errors on the shared app, want your own name on the consent screen, or need Company Page scopes. Every connected user must reconnect when you move. [added quote \"Use your own LinkedIn app for production, to avoid the shared app's rate limits and to show your own app name and logo on the consent screen.\" (https://docs.composio.dev/toolkits/linkedin.md); added quote \"For example, `w_member_social` and `r_organization_admin` cannot be used together. If you need conflicting scopes, create your own OAuth app with the required permissions.\" (https://docs.composio.dev/toolkits/linkedin.md)]",
+      "source": "https://docs.composio.dev/toolkits/linkedin.md",
+      "checked_on": "2026-12-07"
+    },
+    {
+      "slug": "linkedin",
+      "claim": "/body/composio/own_vs_managed: No quote shows that the default scopes are open permissions; the Open Permissions table lists them as self-service.",
+      "outcome": "corrected",
+      "before": "Use your own OAuth app for production: Composio recommends it to avoid the shared app's rate limits and show your own name and logo, and the default scopes need no LinkedIn review.",
+      "after": "Use your own OAuth app for production: Composio recommends it to avoid the shared app's rate limits and show your own name and logo, and the default scopes need no LinkedIn review. [added quote \"The following permissions are available to all developers, and may be added via self-service through the LinkedIn Developer Portal , under the Products tab on your application page.\" (https://learn.microsoft.com/en-us/linkedin/shared/authentication/getting-access); added quote \"Share on LinkedIn w_member_social Member Auth : Post, comment and like posts on behalf of an authenticated member.\" (https://learn.microsoft.com/en-us/linkedin/shared/authentication/getting-access)]",
+      "source": "https://learn.microsoft.com/en-us/linkedin/shared/authentication/getting-access",
+      "checked_on": "2026-12-07"
+    },
+    {
+      "slug": "linkedin",
+      "claim": "/body/steps/1/claim: The app-form fields are in no quote; Composio's steps list name, Page and logo and a vendor walkthrough of the form shows the privacy policy URL field.",
+      "outcome": "corrected",
+      "before": "Create the app (name, Page, privacy policy URL, logo) and add Sign In with LinkedIn using OpenID Connect and Share on LinkedIn. Both are granted without review.",
+      "after": "Create the app (name, Page, privacy policy URL, logo) and add Sign In with LinkedIn using OpenID Connect and Share on LinkedIn. Both are granted without review. [added quote \"Enter the app name, your company's LinkedIn page URL, and the logo users see when they authorize.\" (https://docs.composio.dev/toolkits/linkedin.md); added quote \"The following permissions are available to all developers, and may be added via self-service through the LinkedIn Developer Portal , under the Products tab on your application page.\" (https://learn.microsoft.com/en-us/linkedin/shared/authentication/getting-access)]",
+      "source": "https://docs.composio.dev/toolkits/linkedin.md",
+      "checked_on": "2026-12-07"
+    },
+    {
+      "slug": "linkedin",
+      "claim": "/body/steps/3/claim: docs.composio.dev serves the verifier markdown (Accept text/plain) without the HTML-only auth field labels; the markdown states the redirect URI and default scopes.",
+      "outcome": "corrected",
+      "before": "Read the default redirect URI and default scopes from the auth fields on Composio's LinkedIn toolkit page, and list the scopes your tools need. No login or secret is needed.",
+      "after": "Read the default redirect URI and default scopes from the auth fields on Composio's LinkedIn toolkit page, and list the scopes your tools need. No login or secret is needed. [added quote \"add the authorized redirect URL `https://backend.composio.dev/api/v1/auth-apps/add`\" (https://docs.composio.dev/toolkits/linkedin.md); added quote \"The default auth config requests `openid`, `profile`, `email`, and `w_member_social`.\" (https://docs.composio.dev/toolkits/linkedin.md)]",
+      "source": "https://docs.composio.dev/toolkits/linkedin.md",
+      "checked_on": "2026-12-07"
+    },
+    {
+      "slug": "linkedin",
+      "claim": "/body/steps/4/claim: No quote backs trimming the default scopes; the page says the app must have every requested scope (redirect checks are in the other cited quotes).",
+      "outcome": "corrected",
+      "before": "Register the default redirect URI in the LinkedIn app, then create the LinkedIn auth config with the client ID and secret. Check that the redirect URI the form shows matches the app, and remove the default scopes your tools do not need.",
+      "after": "Register the default redirect URI in the LinkedIn app, then create the LinkedIn auth config with the client ID and secret. Check that the redirect URI the form shows matches the app, and remove the default scopes your tools do not need. [added quote \"Your LinkedIn app must have access to every scope you request.\" (https://docs.composio.dev/toolkits/linkedin.md)]",
+      "source": "https://docs.composio.dev/toolkits/linkedin.md",
+      "checked_on": "2026-12-07"
+    },
+    {
+      "slug": "linkedin",
+      "claim": "/body/steps/8/claim: The form contents (legal name, address, website, privacy policy, business email) are in no quote; the review page lists them.",
+      "outcome": "corrected",
+      "before": "Submit the Development tier form with your legal name, address, website, privacy policy and a business email, then finish the vetting survey within 21 days.",
+      "after": "Submit the Development tier form with your legal name, address, website, privacy policy and a business email, then finish the vetting survey within 21 days. [added quote \"Be prepared to share your business email address and your organization’s legal name, registered address, website, and privacy policy.\" (https://learn.microsoft.com/en-us/linkedin/marketing/community-management-app-review)]",
+      "source": "https://learn.microsoft.com/en-us/linkedin/marketing/community-management-app-review",
+      "checked_on": "2026-12-07"
+    },
+    {
+      "slug": "linkedin",
+      "claim": "/body/blockers/0: The Reapply quote is cut before \"Insufficient Details\", so no quote ties the exception to that outcome; the full sentence does.",
+      "outcome": "corrected",
+      "before": "A rejected Community Management request burns the app. Create a new app and start at the Development tier; only \"Insufficient Details\" gets a Reapply button.",
+      "after": "A rejected Community Management request burns the app. Create a new app and start at the Development tier; only \"Insufficient Details\" gets a Reapply button. [replaced quote \"and the Reapply flow is enabled, allowing you to submit a new request without creating a new application.\" with \"In all such scenarios, the request is marked as Insufficient Details , and the Reapply flow is enabled, allowing you to submit a new request without creating a new application.\"]",
+      "source": "https://learn.microsoft.com/en-us/linkedin/shared/linkedin-api-partner-support-guide",
+      "checked_on": "2026-12-07"
+    },
+    {
       "slug": "notion",
       "claim": "Composio redirect URI (claims-to-recheck row 15)",
       "outcome": "confirmed",
@@ -3533,6 +4388,114 @@
       "before": "[you] In Composio, create a Notion auth config with your own client ID and secret. Leave scopes empty.",
       "after": "[agent] Read the default redirect URI from the auth fields on Composio's Notion toolkit page, and list the capabilities your tools need. No login or secret is needed. / [you] In Composio, create a Notion auth config with your own client ID and secret, and leave scopes empty. Check that the redirect URI the form shows is the one in the connection. Corrects a master ruling: the auth config needs client_id and client_secret at creation (auth_config_creation.required), so no agent step can create it.",
       "source": "https://docs.composio.dev/toolkits/notion",
+      "checked_on": "2026-12-07"
+    },
+    {
+      "slug": "notion",
+      "claim": "/body/tracks/0/stages/unlimited/time: The quotes say no review is needed but not that any workspace can install; the installation-scope sentence does.",
+      "outcome": "corrected",
+      "before": "Any workspace can install the integration through its OAuth link as soon as it exists. No listing or review is needed.",
+      "after": "Any workspace can install the integration through its OAuth link as soon as it exists. No listing or review is needed. [added quote \"For a public integration, choose Any workspace when you create it.\" (https://developers.notion.com/guides/connections-and-tokens/public-integrations/overview)]",
+      "source": "https://developers.notion.com/guides/connections-and-tokens/public-integrations/overview",
+      "checked_on": "2026-12-07"
+    },
+    {
+      "slug": "notion",
+      "claim": "/body/composio/today: No quote says the managed app shows Composio's name; the page says you need your own integration to get your own name on the consent screen and in activity.",
+      "outcome": "corrected",
+      "before": "Notion has a Composio managed app, so you can connect users today without your own integration. Notion shows Composio's name on the consent screen and on actions.",
+      "after": "Notion has a Composio managed app, so you can connect users today without your own integration. Notion shows Composio's name on the consent screen and on actions. [added quote \"Use your own Notion integration when you want your own name and logo on the consent screen and in Notion's activity\" (https://docs.composio.dev/toolkits/notion.md)]",
+      "source": "https://docs.composio.dev/toolkits/notion.md",
+      "checked_on": "2026-12-07"
+    },
+    {
+      "slug": "notion",
+      "claim": "/body/listing/1: The second quote only says scope is fixed, not that Any workspace is required for listing; the listing page says so.",
+      "outcome": "corrected",
+      "before": "A listing needs a Notion security review, and only integrations installable in Any workspace can be listed.",
+      "after": "A listing needs a Notion security review, and only integrations installable in Any workspace can be listed. [added quote \"Only public connections with an installation scope of Any workspace can be listed on the Marketplace.\" (https://developers.notion.com/guides/connections-and-tokens/public-integrations/marketplace-listing)]",
+      "source": "https://developers.notion.com/guides/connections-and-tokens/public-integrations/marketplace-listing",
+      "checked_on": "2026-12-07"
+    },
+    {
+      "slug": "notion",
+      "claim": "/body/listing/2: \"Fix and resubmit\" is in no quote; the same page says it.",
+      "outcome": "corrected",
+      "before": "Rejections cite brand or trademark issues, quality, or unmet baseline criteria. Fix and resubmit. You can't edit a listing while it waits for review.",
+      "after": "Rejections cite brand or trademark issues, quality, or unmet baseline criteria. Fix and resubmit. You can't edit a listing while it waits for review. [added quote \"We encourage developers to review our feedback, make necessary changes, and resubmit.\" (https://developers.notion.com/guides/connections-and-tokens/public-integrations/marketplace-listing)]",
+      "source": "https://developers.notion.com/guides/connections-and-tokens/public-integrations/marketplace-listing",
+      "checked_on": "2026-12-07"
+    },
+    {
+      "slug": "notion",
+      "claim": "/body/customer_approval/2: The only quote is from a 2021 changelog entry; the current docs say each member authorizes for themselves.",
+      "outcome": "corrected",
+      "before": "Outside those restrictions, any admin or member can authorize your integration for themselves.",
+      "after": "Outside those restrictions, any admin or member can authorize your integration for themselves. [added quote \"If multiple members in a workspace want to use the same OAuth integration, each user needs to complete the authorization flow individually.\" (https://developers.notion.com/guides/connections-and-tokens/public-integrations/overview)]",
+      "source": "https://developers.notion.com/guides/connections-and-tokens/public-integrations/overview",
+      "checked_on": "2026-12-07"
+    },
+    {
+      "slug": "notion",
+      "claim": "/body/steps/1/claim: docs.composio.dev serves the verifier markdown (Accept text/plain) without the HTML-only auth field label; the markdown states the redirect URI.",
+      "outcome": "corrected",
+      "before": "Read the default redirect URI from the auth fields on Composio's Notion toolkit page, and list the capabilities your tools need. No login or secret is needed.",
+      "after": "Read the default redirect URI from the auth fields on Composio's Notion toolkit page, and list the capabilities your tools need. No login or secret is needed. [added quote \"add the redirect URI `https://backend.composio.dev/api/v1/auth-apps/add`\" (https://docs.composio.dev/toolkits/notion.md)]",
+      "source": "https://docs.composio.dev/toolkits/notion.md",
+      "checked_on": "2026-12-07"
+    },
+    {
+      "slug": "notion",
+      "claim": "/body/steps/2/claim: The quote only says scope is fixed; the create steps (OAuth, redirect URI, Any workspace) are in the next section of the same page.",
+      "outcome": "corrected",
+      "before": "In the Developer portal, create a connection with OAuth, installable in Any workspace, with the default redirect URI. Install scope is fixed once created.",
+      "after": "In the Developer portal, create a connection with OAuth, installable in Any workspace, with the default redirect URI. Install scope is fixed once created. [added quote \"Under Authentication method , choose OAuth . Add your redirect URIs , set Installable in to Any workspace , and select Create connection .\" (https://developers.notion.com/guides/connections-and-tokens/public-integrations/overview)]",
+      "source": "https://developers.notion.com/guides/connections-and-tokens/public-integrations/overview",
+      "checked_on": "2026-12-07"
+    },
+    {
+      "slug": "notion",
+      "claim": "/body/requirements/3/claim: \"Listing images and logo\" names the fields but not that they are needed only for a listing; this sentence does.",
+      "outcome": "corrected",
+      "before": "Needed only for a Marketplace listing.",
+      "after": "Needed only for a Marketplace listing. [added quote \"Marketplace listing details (such as descriptions, categories, and images) are managed separately through the Listings section.\" (https://developers.notion.com/guides/authorization/overview)]",
+      "source": "https://developers.notion.com/guides/authorization/overview",
+      "checked_on": "2026-12-07"
+    },
+    {
+      "slug": "notion",
+      "claim": "/body/gotchas/1: The changelog quote stops before what is minted and no quote gives the keep-one-connection advice.",
+      "outcome": "corrected",
+      "before": "Each authorization, including a reconnect, returns a new token pair, and a second connection by the same user can invalidate the older refresh token. Keep one connection per user.",
+      "after": "Each authorization, including a reconnect, returns a new token pair, and a second connection by the same user can invalidate the older refresh token. Keep one connection per user. [replaced quote \"New public connections now mint a fresh\" with \"New public connections now mint a fresh access_token and refresh_token for each successful OAuth authorization instead of returning the existing active token.\"; added quote \"To avoid this, keep one active Notion connection per real user for a given Notion app\" (https://docs.composio.dev/toolkits/notion.md)]",
+      "source": "https://developers.notion.com/page/changelog",
+      "checked_on": "2026-12-07"
+    },
+    {
+      "slug": "notion",
+      "claim": "/body/gotchas/5: No quote says the OAuth integration is limited to selected workspaces; the next sentence does.",
+      "outcome": "corrected",
+      "before": "Composio says its OAuth flow needs a public integration. Notion's scoped OAuth integration (selected workspaces only) uses the same flow, but no source shows it working with Composio.",
+      "after": "Composio says its OAuth flow needs a public integration. Notion's scoped OAuth integration (selected workspaces only) uses the same flow, but no source shows it working with Composio. [replaced quote \"OAuth integrations and public integrations use the same OAuth authorization flow.\" with \"OAuth integrations and public integrations use the same OAuth authorization flow. Here, OAuth integrations are limited to selected workspaces, while public integrations are available to any workspace.\"]",
+      "source": "https://developers.notion.com/guides/connections-and-tokens/overview",
+      "checked_on": "2026-12-07"
+    },
+    {
+      "slug": "notion",
+      "claim": "/body/gotchas/7: No quote shows the forwarder is optional or that Notion works with Composio's default redirect URI; the section heading and the Notion setup steps do.",
+      "outcome": "corrected",
+      "before": "Composio documents a callback forwarder on your own domain. Notion does not need it, and it does not hide Composio from the browser.",
+      "after": "Composio documents a callback forwarder on your own domain. Notion does not need it, and it does not hide Composio from the browser. [added quote \"Optional: register your own provider callback endpoint\" (https://docs.composio.dev/docs/authentication/white-labeling-authentication.md); added quote \"add the redirect URI `https://backend.composio.dev/api/v1/auth-apps/add`\" (https://docs.composio.dev/toolkits/notion.md)]",
+      "source": "https://docs.composio.dev/docs/authentication/white-labeling-authentication.md",
+      "checked_on": "2026-12-07"
+    },
+    {
+      "slug": "notion",
+      "claim": "/body/agent_can/0: The quote is cut so it only names API requests; the full sentence names login and Workers too.",
+      "outcome": "corrected",
+      "before": "Notion's CLI covers login, Workers and API calls.",
+      "after": "Notion's CLI covers login, Workers and API calls. [replaced quote \"and make API requests — all from your terminal.\" with \"Use it to authenticate with Notion, deploy and manage Notion Workers , and make API requests — all from your terminal.\"]",
+      "source": "https://developers.notion.com/cli/get-started/overview",
       "checked_on": "2026-12-07"
     },
     {
@@ -3914,6 +4877,195 @@
       "checked_on": "2026-12-07"
     },
     {
+      "slug": "shopify",
+      "claim": "/body/tracks/0/stages/unlimited/time: \"No Shopify approval\" is only in the distribution table, where the custom distribution row reads \"No\" under Approval required.",
+      "outcome": "corrected",
+      "before": "No Shopify approval. Generate an install link and send it to the store owner.",
+      "after": "No Shopify approval. Generate an install link and send it to the store owner. [added quote \"for all options | No | Can't charge merchants through\" (https://shopify.dev/docs/apps/launch/distribution.md)]",
+      "source": "https://shopify.dev/docs/apps/launch/distribution.md",
+      "checked_on": "2026-12-07"
+    },
+    {
+      "slug": "shopify",
+      "claim": "/body/tracks/1/stages/unlimited/time: No cited quote gives the 4 months, the four rejections or the back-of-the-queue effect; the same threads state them.",
+      "outcome": "corrected",
+      "before": "Shopify publishes no review time. Developer reports in 4 forum threads in 2026: 9 to 10 business days per review round, a month or more in total, and 4 months after four rejections. A rejection sends you to the back of the queue.",
+      "after": "Shopify publishes no review time. Developer reports in 4 forum threads in 2026: 9 to 10 business days per review round, a month or more in total, and 4 months after four rejections. A rejection sends you to the back of the queue. [added quote \"There was 1 minor issue and it got moved to the back of the queue\" (https://community.shopify.dev/t/longer-app-store-review-times-what-you-need-to-know/31728); added quote \"We’ve been trying to get our Shopify app (Smartix) through review for four months\" (https://community.shopify.dev/t/app-stuck-in-repeated-review-failures-for-4-months-how-can-we-break-the-cycle/39545); added quote \"we’ve now experienced four rejections\" (https://community.shopify.dev/t/app-stuck-in-repeated-review-failures-for-4-months-how-can-we-break-the-cycle/39545)]",
+      "source": "https://community.shopify.dev/t/longer-app-store-review-times-what-you-need-to-know/31728",
+      "checked_on": "2026-12-07"
+    },
+    {
+      "slug": "shopify",
+      "claim": "/body/tracks/1/stages/unlimited/conditions/1: The quotes cover the approval and the timing but not that names, addresses and orders count as protected customer data.",
+      "outcome": "corrected",
+      "before": "Customer data (names, addresses, orders) needs its own protected customer data approval. Request it before you submit: you cannot apply during review.",
+      "after": "Customer data (names, addresses, orders) needs its own protected customer data approval. Request it before you submit: you cannot apply during review. [added quote \"Data that defines facts about a single customer, including name, addresses, email, and phone number.\" (https://shopify.dev/docs/apps/launch/protected-customer-data.md); added quote \"Orders, draft orders, abandoned checkouts, refunds, transactions, and other data that relate to a single customer.\" (https://shopify.dev/docs/apps/launch/protected-customer-data.md)]",
+      "source": "https://shopify.dev/docs/apps/launch/protected-customer-data.md",
+      "checked_on": "2026-12-07"
+    },
+    {
+      "slug": "shopify",
+      "claim": "/body/composio/own_vs_managed: No cited quote says that reaching many merchants means the App Store.",
+      "outcome": "corrected",
+      "before": "You need your own OAuth app either way; choose custom distribution for one store or the App Store for any merchant.",
+      "after": "You need your own OAuth app either way; choose custom distribution for one store or the App Store for any merchant. [added quote \"If you distribute your app to multiple merchants, you need to publish it through the Shopify App Store.\" (https://shopify.dev/docs/apps/launch/distribution/revenue-share.md)]",
+      "source": "https://shopify.dev/docs/apps/launch/distribution/revenue-share.md",
+      "checked_on": "2026-12-07"
+    },
+    {
+      "slug": "shopify",
+      "claim": "/body/customer_approval/0: The quote covers only the custom install link, not the App Store path for public apps.",
+      "outcome": "corrected",
+      "before": "The store owner installs the app: from your install link for a custom app, or from the App Store for a public app. No other admin approval was found.",
+      "after": "The store owner installs the app: from your install link for a custom app, or from the App Store for a public app. No other admin approval was found. [added quote \"If you distribute your app to multiple merchants, you need to publish it through the Shopify App Store.\" (https://shopify.dev/docs/apps/launch/distribution/revenue-share.md)]",
+      "source": "https://shopify.dev/docs/apps/launch/distribution/revenue-share.md",
+      "checked_on": "2026-12-07"
+    },
+    {
+      "slug": "shopify",
+      "claim": "/body/steps/0/claim: The quote names only --name; the --organization-id flag, the browser login and the Dev Dashboard path come from other lines.",
+      "outcome": "corrected",
+      "before": "Create the app in the Dev Dashboard, or with shopify app init --name --organization-id after a person logs the CLI in once.",
+      "after": "Create the app in the Dev Dashboard, or with shopify app init --name --organization-id after a person logs the CLI in once. [added quote \"In non-interactive environments, provide this flag or both --name and --organization-id.\" (https://shopify.dev/docs/api/shopify-cli/app/app-init.md); added quote \"Disable interactive prompts and browser authentication.\" (https://shopify.dev/docs/api/shopify-cli/app/app-init.md); added quote \"Click **Create App**, enter an app name, and click **Create**.\" (https://docs.composio.dev/toolkits/shopify.md)]",
+      "source": "https://shopify.dev/docs/api/shopify-cli/app/app-init.md",
+      "checked_on": "2026-12-07"
+    },
+    {
+      "slug": "shopify",
+      "claim": "/body/steps/2/claim: The quote covers scopes only, not setting the redirect URI or releasing a version.",
+      "outcome": "corrected",
+      "before": "Set the scopes on your list and the default redirect URI, then release a version.",
+      "after": "Set the scopes on your list and the default redirect URI, then release a version. [added quote \"Set the redirect URL to `https://backend.composio.dev/api/v1/auth-apps/add`.\" (https://docs.composio.dev/toolkits/shopify.md); added quote \"Click **Release**, optionally add a version name and message, and click **Release** again.\" (https://docs.composio.dev/toolkits/shopify.md)]",
+      "source": "https://docs.composio.dev/toolkits/shopify.md",
+      "checked_on": "2026-12-07"
+    },
+    {
+      "slug": "shopify",
+      "claim": "/body/steps/3/claim: The short quote does not say which settings live only in the dashboard, and no quote covers removing unused default scopes.",
+      "outcome": "corrected",
+      "before": "Copy the client ID and secret from the Dev Dashboard into a new Composio auth config. They are only shown in the dashboard. Check that the redirect URI the form shows is the one in the app version, and remove the default scopes your tools do not need.",
+      "after": "Copy the client ID and secret from the Dev Dashboard into a new Composio auth config. They are only shown in the dashboard. Check that the redirect URI the form shows is the one in the app version, and remove the default scopes your tools do not need. [replaced quote \"A few settings live only here\" with \"A few settings live only here, not in your `shopify.app.toml`: your app's client ID and secrets, the icon and contact email that merchants see, an [IP allowlist]\"; added quote \"Select the same scopes on the Shopify app, and remove the ones you don't need from both.\" (https://docs.composio.dev/toolkits/shopify.md)]",
+      "source": "https://shopify.dev/docs/apps/build/dev-dashboard.md",
+      "checked_on": "2026-12-07"
+    },
+    {
+      "slug": "shopify",
+      "claim": "/body/steps/6/claim: The quote lacks \"permanent myshopify\" and the install approval that the claim states.",
+      "outcome": "corrected",
+      "before": "Connect a test store: enter its permanent myshopify subdomain in Composio and approve the install.",
+      "after": "Connect a test store: enter its permanent myshopify subdomain in Composio and approve the install. [replaced quote \"enter the store subdomain\" with \"enter the store subdomain: the permanent `myshopify.com` name, not a custom domain.\"; added quote \"Install the app on the store and grant the permissions.\" (https://docs.composio.dev/toolkits/shopify.md)]",
+      "source": "https://docs.composio.dev/toolkits/shopify.md",
+      "checked_on": "2026-12-07"
+    },
+    {
+      "slug": "shopify",
+      "claim": "/body/steps/9/claim: App Bridge, Shopify billing, compliance webhooks and install from Shopify are each stated on the cited pages but not in the quotes.",
+      "outcome": "corrected",
+      "before": "Build what review checks: an embedded admin UI with App Bridge, Shopify billing if you charge, compliance webhooks and an install that starts on Shopify.",
+      "after": "Build what review checks: an embedded admin UI with App Bridge, Shopify billing if you charge, compliance webhooks and an install that starts on Shopify. [replaced quote \"to provide an embedded admin experience\" with \"integrate with platform tools like [Shopify App Bridge](https://shopify.dev/docs/api/app-bridge) to provide an embedded admin experience\"; added quote \"Apps that are distributed through the Shopify App Store must subscribe to [compliance webhooks]\" (https://shopify.dev/docs/apps/launch/app-store-review/submit-app-for-review.md); added quote \"Apps that use off-platform billing cannot be distributed through the Shopify App store\" (https://shopify.dev/docs/apps/launch/shopify-app-store/app-store-requirements.md); added quote \"Apps must be installed and initiated only on Shopify services.\" (https://shopify.dev/docs/apps/launch/shopify-app-store/app-store-requirements.md)]",
+      "source": "https://shopify.dev/docs/apps/launch/shopify-app-store/app-store-requirements.md",
+      "checked_on": "2026-12-07"
+    },
+    {
+      "slug": "shopify",
+      "claim": "/body/steps/11/claim: The quotes cover only the icon and automated checks; the listing, screencast, test credentials and emergency contact need their own quotes.",
+      "outcome": "corrected",
+      "before": "Prepare the listing, a 1200 x 1200 icon, a demo screencast, test credentials and an emergency contact, then pass the automated checks.",
+      "after": "Prepare the listing, a 1200 x 1200 icon, a demo screencast, test credentials and an emergency contact, then pass the automated checks. [added quote \"Every app submission must specify a primary language and create at least one Shopify App Store listing.\" (https://shopify.dev/docs/apps/launch/app-store-review/submit-app-for-review.md); added quote \"Include a screencast to demonstrate your app’s onboarding and features as described in its listing.\" (https://shopify.dev/docs/apps/launch/shopify-app-store/app-store-requirements.md); added quote \"so we can review your app. Make sure to keep these account credentials up to date.\" (https://shopify.dev/docs/apps/launch/shopify-app-store/app-store-requirements.md); added quote \"You need to provide an email and phone number in case critical technical issues with your app arise\" (https://shopify.dev/docs/apps/launch/app-store-review/submit-app-for-review.md)]",
+      "source": "https://shopify.dev/docs/apps/launch/app-store-review/submit-app-for-review.md",
+      "checked_on": "2026-12-07"
+    },
+    {
+      "slug": "shopify",
+      "claim": "/body/steps/12/claim: Same claim as tracks/1 time: the 4 months, four rejections and back-of-the-queue effect need their own quotes.",
+      "outcome": "corrected",
+      "before": "Shopify publishes no review time. Developer reports in 4 forum threads in 2026: 9 to 10 business days per review round, a month or more in total, and 4 months after four rejections. A rejection sends you to the back of the queue.",
+      "after": "Shopify publishes no review time. Developer reports in 4 forum threads in 2026: 9 to 10 business days per review round, a month or more in total, and 4 months after four rejections. A rejection sends you to the back of the queue. [added quote \"There was 1 minor issue and it got moved to the back of the queue\" (https://community.shopify.dev/t/longer-app-store-review-times-what-you-need-to-know/31728); added quote \"We’ve been trying to get our Shopify app (Smartix) through review for four months\" (https://community.shopify.dev/t/app-stuck-in-repeated-review-failures-for-4-months-how-can-we-break-the-cycle/39545); added quote \"we’ve now experienced four rejections\" (https://community.shopify.dev/t/app-stuck-in-repeated-review-failures-for-4-months-how-can-we-break-the-cycle/39545)]",
+      "source": "https://community.shopify.dev/t/longer-app-store-review-times-what-you-need-to-know/31728",
+      "checked_on": "2026-12-07"
+    },
+    {
+      "slug": "shopify",
+      "claim": "/body/requirements/0/claim: The quote lacks the November 2026 date and that the post is about App Store submissions; the post header states both.",
+      "outcome": "corrected",
+      "before": "Not needed for custom distribution. A Shopify staff post (November 2026) says it \"will soon be required\" for partners submitting new App Store apps.",
+      "after": "Not needed for custom distribution. A Shopify staff post (November 2026) says it \"will soon be required\" for partners submitting new App Store apps. [added quote \"jzaz November 10, 2026, 4:53pm 1 Hi everyone, We’re updating App Store submission requirements\" (https://community.shopify.dev/t/updates-to-app-store-submission-requirements-build-grow-then-expand/39596)]",
+      "source": "https://community.shopify.dev/t/updates-to-app-store-submission-requirements-build-grow-then-expand/39596",
+      "checked_on": "2026-12-07"
+    },
+    {
+      "slug": "shopify",
+      "claim": "/body/gotchas/0: No cited quote says Composio has four Cloud IPs or to add all four.",
+      "outcome": "corrected",
+      "before": "Since November 20, 2026, Shopify delists public apps without an IP allowlist and blocks new installs. Composio publishes its four Cloud outbound IPs. Add all four to your app's allowlist. BYOC or self-hosted Composio uses its own addresses.",
+      "after": "Since November 20, 2026, Shopify delists public apps without an IP allowlist and blocks new installs. Composio publishes its four Cloud outbound IPs. Add all four to your app's allowlist. BYOC or self-hosted Composio uses its own addresses. [added quote \"Add all four. Requests can come from any of them, so a partial list makes connections fail intermittently.\" (https://docs.composio.dev/docs/security/outbound-ips.md)]",
+      "source": "https://docs.composio.dev/docs/security/outbound-ips.md",
+      "checked_on": "2026-12-07"
+    },
+    {
+      "slug": "shopify",
+      "claim": "/body/agent_can/1: The short quote does not list the secret, icon, contact email and IP allowlist that the claim names.",
+      "outcome": "corrected",
+      "before": "The client secret, IP allowlist, icon and contact email live only in the Dev Dashboard, so an agent needs a logged-in browser for them.",
+      "after": "The client secret, IP allowlist, icon and contact email live only in the Dev Dashboard, so an agent needs a logged-in browser for them. [replaced quote \"A few settings live only here\" with \"A few settings live only here, not in your `shopify.app.toml`: your app's client ID and secrets, the icon and contact email that merchants see, an [IP allowlist]\"]",
+      "source": "https://shopify.dev/docs/apps/build/dev-dashboard.md",
+      "checked_on": "2026-12-07"
+    },
+    {
+      "slug": "shopify",
+      "claim": "/body/gotchas/8: The quote names neither the v3 callback nor the legacy v1 callback that the claim cites; the next sentences on the same page do.",
+      "outcome": "corrected",
+      "before": "Register the redirect URI your Composio auth config shows, and make sure it matches oauth_redirect_uri exactly. Composio's docs name /api/v3/toolkits/auth/callback and call /api/v1/auth-apps/add a supported legacy callback. You can also register a callback on your own domain that forwards to Composio's.",
+      "after": "Register the redirect URI your Composio auth config shows, and make sure it matches oauth_redirect_uri exactly. Composio's docs name /api/v3/toolkits/auth/callback and call /api/v1/auth-apps/add a supported legacy callback. You can also register a callback on your own domain that forwards to Composio's. [replaced quote \"don't rely on a default that differs from your provider registration.\" with \"Some toolkit defaults use the supported legacy callback `/api/v1/auth-apps/add`; don't rely on a default that differs from your provider registration.\"; added quote \"Register `https://backend.composio.dev/api/v3/toolkits/auth/callback` as the provider's authorized redirect URI.\" (https://docs.composio.dev/docs/authentication/white-labeling-authentication.md)]",
+      "source": "https://docs.composio.dev/docs/authentication/white-labeling-authentication.md",
+      "checked_on": "2026-12-07"
+    },
+    {
+      "slug": "shopify",
+      "claim": "Difficulty of the App Store track (master ruling after the first eval round)",
+      "outcome": "corrected",
+      "before": "difficulty: heavy_review",
+      "after": "difficulty: review_for_public_use (no security assessment, pen test, audit or business verification in the sources)",
+      "source": "https://community.shopify.dev/t/how-many-days-does-it-take-to-approve-an-shopify-app/32984",
+      "checked_on": "2026-12-07"
+    },
+    {
+      "slug": "shopify",
+      "claim": "Track order (master ruling after the first eval round)",
+      "outcome": "corrected",
+      "before": "track 1: One store: custom distribution; track 2: Any merchant: Shopify App Store (public distribution)",
+      "after": "track 1: Any merchant: Shopify App Store (public distribution); track 2: One store: custom distribution",
+      "source": "https://community.shopify.dev/t/how-many-days-does-it-take-to-approve-an-shopify-app/32984",
+      "checked_on": "2026-12-07"
+    },
+    {
+      "slug": "shopify",
+      "claim": "Step order (master ruling after the first eval round)",
+      "outcome": "corrected",
+      "before": "custom-track install-link step before the App Store steps",
+      "after": "custom-track install-link step after the App Store steps",
+      "source": "https://shopify.dev/docs/apps/launch/distribution/select-distribution-method.md",
+      "checked_on": "2026-12-07"
+    },
+    {
+      "slug": "shopify",
+      "claim": "Summary leads with track 1 (master ruling after the first eval round)",
+      "outcome": "corrected",
+      "before": "You need your own OAuth app: one store connects within an hour with no review, but any merchant needs Shopify App Store review, which has no published time.",
+      "after": "You need your own OAuth app: any merchant needs Shopify App Store review, which has no published time, but one store connects within an hour with no review.",
+      "source": "",
+      "checked_on": "2026-12-07"
+    },
+    {
+      "slug": "shopify",
+      "claim": "/body/cost/2: the threshold is lifetime revenue from January 1, 2025, and large developers pay 15% on everything (independent check)",
+      "outcome": "corrected",
+      "before": "If you charge through Shopify: 0% revenue share on your first 1 million US dollars, 15% above that, plus a 2.9% processing fee.",
+      "after": "If you charge through Shopify: 0% revenue share on your first 1 million US dollars of lifetime app revenue (counted from January 1, 2025), 15% above that, plus a 2.9% processing fee and sales tax. Developers with 20 million US dollars of App Store revenue last year, or 100 million of company revenue, pay 15% on everything. [added quotes: \"Only revenue earned on or after January 1, 2025 counts toward this threshold.\"; \"Developers who earned $20,000,000 USD or more through the Shopify App Store in the prior calendar year, or who have a gross company revenue of $100,000,000 USD or more, pay 15% revenue share on all app revenue.\"]",
+      "source": "https://shopify.dev/docs/apps/launch/distribution/revenue-share.md",
+      "checked_on": "2026-12-07"
+    },
+    {
       "slug": "slack",
       "claim": "Existing unlisted installs and the slow history limit (re-check #4)",
       "outcome": "could_not_verify",
@@ -4127,6 +5279,132 @@
       "before": "[agent] Create a Composio auth config that uses your own OAuth app, and trim the default scopes to what you use. / [you] Paste the client ID and secret (and the verification token for triggers) into the auth config. Secrets stay with you.",
       "after": "[agent] Read the default redirect URI and default scopes from the auth fields on Composio's Slack toolkit page, and list the scopes your tools need. No login or secret is needed. / [you] Create a Composio auth config with your own client ID and secret, plus the verification token if you use triggers. Check that the redirect URI the form shows is the one in the Slack app, and trim the default scopes to the ones you added. Corrects a master ruling: the auth config needs client_id and client_secret at creation (auth_config_creation.required), so no agent step can create it.",
       "source": "https://docs.composio.dev/toolkits/slack",
+      "checked_on": "2026-12-07"
+    },
+    {
+      "slug": "slack",
+      "claim": "/body/summary: No quote says the history cap applies only to apps outside the Marketplace; the full sentence the fourth quote was cut from does (the model also saw only the first quote).",
+      "outcome": "corrected",
+      "before": "Start on Composio's Standard managed app, which Slack has approved: your own Slack app has its history reads capped in other workspaces until it has 10 active installs and passes Marketplace review.",
+      "after": "Start on Composio's Standard managed app, which Slack has approved: your own Slack app has its history reads capped in other workspaces until it has 10 active installs and passes Marketplace review. [replaced quote \"targeted rate limit changes to two specific Web API methods\" with \"We're making targeted rate limit changes to two specific Web API methods: the conversations.history and conversations.replies methods, only for apps distributed outside of the Slack App Marketplace .\"]",
+      "source": "https://docs.slack.dev/changelog/2025/05/29/rate-limit-changes-for-non-marketplace-apps",
+      "checked_on": "2026-12-07"
+    },
+    {
+      "slug": "slack",
+      "claim": "/body/tracks/0/stages/limited/time: The same page says some workspaces allow only Marketplace apps or need admin approval, so \"any workspace can then install\" overstates; the link itself is supported.",
+      "outcome": "corrected",
+      "before": "Same day. You turn on public distribution yourself by finishing a checklist, with no review, and any workspace can then install from your link.",
+      "after": "Same day. You turn on public distribution yourself by finishing a checklist, with no review, and you then get a link other workspaces can install from. [added quote \"Once distribution is enabled, you'll get access to an embeddable Add to Slack button, a shareable URL that kicks off the installation process when clicked\" (https://docs.slack.dev/distribution/)]",
+      "source": "https://docs.slack.dev/distribution/",
+      "checked_on": "2026-12-07"
+    },
+    {
+      "slug": "slack",
+      "claim": "/body/tracks/0/stages/limited/conditions/1: The quote is an answer cut from its question, so it never mentions the not-listed notice; the question line names it.",
+      "outcome": "corrected",
+      "before": "Members who install your unlisted app see a notice that it is not listed in the Slack Marketplace. Listing removes it.",
+      "after": "Members who install your unlisted app see a notice that it is not listed in the Slack Marketplace. Listing removes it. [replaced quote \"When a member of a Slack workspace tries to install a non-Marketplace app.\" with \"When do users see \"This app isn't listed in the Slack Marketplace…\"? When a member of a Slack workspace tries to install a non-Marketplace app.\"]",
+      "source": "https://docs.composio.dev/toolkits/slack.md",
+      "checked_on": "2026-12-07"
+    },
+    {
+      "slug": "slack",
+      "claim": "/body/tracks/0/traction_gate/1: The quote gives only the 30-day wait; \"not reviewed\" and the 10-workspace/20-MAU thresholds are in the sentences above it.",
+      "outcome": "corrected",
+      "before": "Low-usage submissions (under 10 active workspaces and under 20 monthly active users) are not reviewed and cannot resubmit for 30 days.",
+      "after": "Low-usage submissions (under 10 active workspaces and under 20 monthly active users) are not reviewed and cannot resubmit for 30 days. [added quote \"Slack Marketplace submissions that meet the low-usage criteria will not be reviewed.\" (https://docs.slack.dev/changelog/2026/11/02/slack-marketplace-submission-criteria); added quote \"is installed on fewer than 10 active workspaces, and has fewer than 20 monthly active users\" (https://docs.slack.dev/changelog/2026/11/02/slack-marketplace-submission-criteria)]",
+      "source": "https://docs.slack.dev/changelog/2026/11/02/slack-marketplace-submission-criteria",
+      "checked_on": "2026-12-07"
+    },
+    {
+      "slug": "slack",
+      "claim": "/body/composio/move_when: The managed-auth quote is not found: docs.composio.dev serves the verifier markdown that omits the HTML-only Slack section, so the move reasons are unquoted; the Slack toolkit markdown states them.",
+      "outcome": "corrected",
+      "before": "Move to your own Slack app when you need message triggers under your own name, or scopes neither managed app requests. Moving off the managed app forces every user to reconnect.",
+      "after": "Move to your own Slack app when you need message triggers under your own name, or scopes neither managed app requests. Moving off the managed app forces every user to reconnect. [added quote \"Use your own Slack app when you want your own branding, specific scopes, or full control over the app\" (https://docs.composio.dev/toolkits/slack.md); added quote \"Use the Legacy managed app or your own Slack app for those triggers.\" (https://docs.composio.dev/toolkits/slack.md)]",
+      "source": "https://docs.composio.dev/toolkits/slack.md",
+      "checked_on": "2026-12-07"
+    },
+    {
+      "slug": "slack",
+      "claim": "/body/composio/own_vs_managed: No quote ties the slow limit to new installs of non-Marketplace apps or names the not-listed warning; these quotes do.",
+      "outcome": "corrected",
+      "before": "Your own app can be worse than Standard. Until Slack lists it in the Marketplace, installers see a not-listed-in-Marketplace warning and new installs in other workspaces get the slow history limit, while Standard is already approved.",
+      "after": "Your own app can be worse than Standard. Until Slack lists it in the Marketplace, installers see a not-listed-in-Marketplace warning and new installs in other workspaces get the slow history limit, while Standard is already approved. [replaced quote \"When a member of a Slack workspace tries to install a non-Marketplace app.\" with \"When do users see \"This app isn't listed in the Slack Marketplace…\"? When a member of a Slack workspace tries to install a non-Marketplace app.\"; added quote \"New non-Marketplace applications and new installations of existing non-Marketplace applications will be subject to the updated rate limits immediately, as of May 29, 2025.\" (https://docs.slack.dev/changelog/2025/05/29/rate-limit-changes-for-non-marketplace-apps)]",
+      "source": "https://docs.composio.dev/toolkits/slack.md",
+      "checked_on": "2026-12-07"
+    },
+    {
+      "slug": "slack",
+      "claim": "/body/listing/0: The terms say Marketplace submission is the route \"for most Applications\", not all, and the no-commercial-distribution rule was unquoted.",
+      "outcome": "corrected",
+      "before": "The Marketplace listing is also the production gate for commercial use. A new submission needs a demo video.",
+      "after": "For most apps, the Marketplace listing is also the production gate for commercial use. A new submission needs a demo video. [added quote \"You may not Commercially Distribute an Application that integrates with the Slack APIs unless you are authorised to do so under a separate agreement with Slack or our parent company, Salesforce.\" (https://slack.com/terms/api)]",
+      "source": "https://slack.com/terms/api",
+      "checked_on": "2026-12-07"
+    },
+    {
+      "slug": "slack",
+      "claim": "/body/steps/1/claim: docs.composio.dev serves the verifier markdown (Accept text/plain) without the HTML-only auth field labels; the markdown states the redirect URI and default scopes.",
+      "outcome": "corrected",
+      "before": "Read the default redirect URI and default scopes from the auth fields on Composio's Slack toolkit page, and list the scopes your tools need. No login or secret is needed.",
+      "after": "Read the default redirect URI and default scopes from the auth fields on Composio's Slack toolkit page, and list the scopes your tools need. No login or secret is needed. [added quote \"enter `https://backend.composio.dev/api/v1/auth-apps/add`\" (https://docs.composio.dev/toolkits/slack.md); added quote \"The default auth config requests a broad set covering channels, groups, DMs, chat, files, reactions, pins, reminders, search, usergroups, and users.\" (https://docs.composio.dev/toolkits/slack.md)]",
+      "source": "https://docs.composio.dev/toolkits/slack.md",
+      "checked_on": "2026-12-07"
+    },
+    {
+      "slug": "slack",
+      "claim": "/body/steps/3/claim: No quote says the scopes go in as user token scopes; the setup step does.",
+      "outcome": "corrected",
+      "before": "Add the default redirect URI, and add every scope on your list as a user token scope.",
+      "after": "Add the default redirect URI, and add every scope on your list as a user token scope. [added quote \"On the same page, under **Scopes** → **User Token Scopes**, add the scopes your auth config will request.\" (https://docs.composio.dev/toolkits/slack.md)]",
+      "source": "https://docs.composio.dev/toolkits/slack.md",
+      "checked_on": "2026-12-07"
+    },
+    {
+      "slug": "slack",
+      "claim": "/body/steps/4/claim: The verification-token part is in no quote; the same page states it.",
+      "outcome": "corrected",
+      "before": "Create a Composio auth config with your own client ID and secret, plus the verification token if you use triggers. Check that the redirect URI the form shows is the one in the Slack app, and trim the default scopes to the ones you added.",
+      "after": "Create a Composio auth config with your own client ID and secret, plus the verification token if you use triggers. Check that the redirect URI the form shows is the one in the Slack app, and trim the default scopes to the ones you added. [added quote \"Paste the Verification Token if you need Slack triggers\" (https://docs.composio.dev/toolkits/slack.md)]",
+      "source": "https://docs.composio.dev/toolkits/slack.md",
+      "checked_on": "2026-12-07"
+    },
+    {
+      "slug": "slack",
+      "claim": "/body/steps/7/claim: The quote only describes the default (no approval); the distribution page says installs then wait for an admin to approve the request.",
+      "outcome": "corrected",
+      "before": "Workspaces with app approval on wait for an owner to approve your app.",
+      "after": "Workspaces with app approval on wait for an owner to approve your app. [added quote \"Workspaces can also enable admin approval requirements so that users can't directly install apps, but can request installation via a guided interface. Administrators can then screen these requests and selectively approve apps for installation.\" (https://docs.slack.dev/distribution/)]",
+      "source": "https://docs.slack.dev/distribution/",
+      "checked_on": "2026-12-07"
+    },
+    {
+      "slug": "slack",
+      "claim": "/body/gotchas/1: Slack's caveat names user token *:history scopes and a clear use case, not search scopes, and the quote was cut before both.",
+      "outcome": "corrected",
+      "before": "Composio's default scopes include user-token history and search scopes, which Slack says it is unlikely to approve without a clear use case. Trim them before you submit.",
+      "after": "Composio's default scopes include user-token history scopes, which Slack says it is unlikely to approve without a clear use case. Trim them before you submit. [replaced quote \"We are unlikely to approve broad access to workspace message/file data\" with \"We are unlikely to approve broad access to workspace message/file data (e.g. user token * :history scopes) without a clear use case that requires them\"]",
+      "source": "https://docs.slack.dev/slack-marketplace/slack-marketplace-app-guidelines-and-requirements",
+      "checked_on": "2026-12-07"
+    },
+    {
+      "slug": "slack",
+      "claim": "/body/agent_can/0: The quote only says the method creates an app; the sample response shows client_id and client_secret come back.",
+      "outcome": "corrected",
+      "before": "With an app configuration token, an agent can create the app by API and get its client ID and secret back.",
+      "after": "With an app configuration token, an agent can create the app by API and get its client ID and secret back. [added quote \"\"credentials\" : { \"client_id\" : \"...\" , \"client_secret\" : \"...\"\" (https://docs.slack.dev/reference/methods/apps.manifest.create)]",
+      "source": "https://docs.slack.dev/reference/methods/apps.manifest.create",
+      "checked_on": "2026-12-07"
+    },
+    {
+      "slug": "slack",
+      "claim": "Difficulty of track 1 (master ruling after the first eval round)",
+      "outcome": "corrected",
+      "before": "difficulty: heavy_review",
+      "after": "difficulty: review_for_public_use",
+      "source": "https://docs.slack.dev/slack-marketplace/slack-marketplace-review-guide",
       "checked_on": "2026-12-07"
     },
     {
@@ -4387,6 +5665,123 @@
       "outcome": "corrected",
       "before": "[\"The full list of scopes in Composio's default Twitter auth config. The page names tweet.read, users.read, tweet.write and offline.access, and says the default also covers DMs, likes, lists, bookmarks and media.\",\"The Enterprise plan price.\",\"An appeal form or response time for a suspended app.\",\"Whether X's ban on browser automation covers an agent working in the Developer Console itself.\",\"An appeal form or response time for a suspended X app or account.\",\"Enterprise price and sales response time.\",\"A business or identity check for buying X API credits.\"]",
       "after": "[\"The full list of scopes in Composio's default Twitter auth config. The page names tweet.read, users.read, tweet.write and offline.access, and says the default also covers DMs, likes, lists, bookmarks and media.\",\"The Enterprise plan price and the sales response time.\",\"An appeal form or response time for a suspended X app or account.\",\"Whether X's ban on browser automation covers an agent working in the Developer Console itself.\",\"A business or identity check for buying X API credits.\"] Fixes a nit from the second check of PR #6.",
+      "source": "https://docs.x.com/x-api/getting-started/pricing",
+      "checked_on": "2026-12-07"
+    },
+    {
+      "slug": "twitter",
+      "claim": "/body/tracks/0/stages/own_account/conditions/0: The quotes say neither that credits are prepaid nor that a zero balance returns 402; the same pages say both.",
+      "outcome": "corrected",
+      "before": "No call works until you have prepaid credits. With a zero balance every call fails with 402.",
+      "after": "No call works until you have prepaid credits. With a zero balance every call fails with 402. [replaced quote \"Credits are deducted as you make API requests.\" with \"Purchase credits upfront in the Developer Console. Credits are deducted as you make API requests.\"; added quote \"Account credit balance is depleted ( 402 Payment Required\" (https://docs.x.com/x-api/fundamentals/response-codes-and-errors)]",
+      "source": "https://docs.x.com/x-api/getting-started/pricing",
+      "checked_on": "2026-12-07"
+    },
+    {
+      "slug": "twitter",
+      "claim": "/body/composio/own_vs_managed: The only quote says scopes grant no credits, but not that your own app is the only option or that calls are paid from credits you buy.",
+      "outcome": "corrected",
+      "before": "Your own OAuth app is the only option, and it is also what pays: X bills every call to the app owner's credits, and scopes alone grant no access.",
+      "after": "Your own OAuth app is the only option, and it is also what pays: X bills every call to the app owner's credits, and scopes alone grant no access. [added quote \"Composio has no managed OAuth app for Twitter, so you need your own X developer app.\" (https://docs.composio.dev/toolkits/twitter.md); added quote \"Purchase credits upfront in the Developer Console. Credits are deducted as you make API requests.\" (https://docs.x.com/x-api/getting-started/pricing)]",
+      "source": "https://docs.composio.dev/toolkits/twitter.md",
+      "checked_on": "2026-12-07"
+    },
+    {
+      "slug": "twitter",
+      "claim": "/body/listing/0: The Exhibit quote does not show that listing is optional; the getting-started steps (sign up, create an app, save credentials) leave it out.",
+      "outcome": "corrected",
+      "before": "Listing on the Exhibit gallery is optional and separate from connecting users. Grok reviews the listing, and the console asks you to come back in about a minute.",
+      "after": "Listing on the Exhibit gallery is optional and separate from connecting users. Grok reviews the listing, and the console asks you to come back in about a minute. [added quote \"Get started with the X API in three steps: sign up, create an app, and save your credentials.\" (https://docs.x.com/x-api/getting-started/getting-access)]",
+      "source": "https://docs.x.com/x-api/getting-started/getting-access",
+      "checked_on": "2026-12-07"
+    },
+    {
+      "slug": "twitter",
+      "claim": "/body/steps/0/claim: No cited or nearby X page mentions a verified phone, so drop it, and add the quote for describing your use.",
+      "outcome": "corrected",
+      "before": "Sign in to the Developer Console with an X account that has a verified phone, accept the Developer Agreement and describe your use. Accepting is a legal act, so you do it.",
+      "after": "Sign in to the Developer Console with your X account, accept the Developer Agreement and describe your use. Accepting is a legal act, so you do it. [added quote \"Provide basic information about how you’ll use the API.\" (https://docs.x.com/x-api/getting-started/getting-access)]",
+      "source": "https://docs.x.com/x-api/getting-started/getting-access",
+      "checked_on": "2026-12-07"
+    },
+    {
+      "slug": "twitter",
+      "claim": "/body/gotchas/1: The changelog quote covers the removal but not that the like.write and follows.write scopes still exist; X's scope mapping lists both.",
+      "outcome": "corrected",
+      "before": "Some capabilities depend on X's tier, not on scopes. Following, likes and quote-posts were removed from all self-serve tiers in April 2026, even though the follows.write and like.write scopes still exist.",
+      "after": "Some capabilities depend on X's tier, not on scopes. Following, likes and quote-posts were removed from all self-serve tiers in April 2026, even though the follows.write and like.write scopes still exist. [added quote \"Like a Tweet POST /2/users/:id/likes Undo a Like of a Tweet DELETE /2/users/:id/likes/:tweet_id ✅ ✅ Scopes: tweet.read users.read like.write\" (https://docs.x.com/fundamentals/authentication/guides/v2-authentication-mapping); added quote \"Scopes: tweet.read users.read follows.write\" (https://docs.x.com/fundamentals/authentication/guides/v2-authentication-mapping)]",
+      "source": "https://docs.x.com/fundamentals/authentication/guides/v2-authentication-mapping",
+      "checked_on": "2026-12-07"
+    },
+    {
+      "slug": "twitter",
+      "claim": "/body/gotchas/5: No quote names the v1 callback on the Twitter page or the v3 callback and legacy label on the white-labeling page.",
+      "outcome": "corrected",
+      "before": "Register the redirect URI your Composio auth config shows; X needs an exact match, trailing slash included. Composio's Twitter page shows the v1 callback, while its white-labeling page names the v3 one and calls v1 a supported legacy callback.",
+      "after": "Register the redirect URI your Composio auth config shows; X needs an exact match, trailing slash included. Composio's Twitter page shows the v1 callback, while its white-labeling page names the v3 one and calls v1 a supported legacy callback. [replaced quote \"don't rely on a default that differs from your provider registration.\" with \"Some toolkit defaults use the supported legacy callback `/api/v1/auth-apps/add`; don't rely on a default that differs from your provider registration.\"; added quote \"set **Callback URI / Redirect URL** to `https://backend.composio.dev/api/v1/auth-apps/add`.\" (https://docs.composio.dev/toolkits/twitter.md); added quote \"Register `https://backend.composio.dev/api/v3/toolkits/auth/callback` as the provider's authorized redirect URI.\" (https://docs.composio.dev/docs/authentication/white-labeling-authentication.md)]",
+      "source": "https://docs.composio.dev/docs/authentication/white-labeling-authentication.md",
+      "checked_on": "2026-12-07"
+    },
+    {
+      "slug": "twitter",
+      "claim": "/body/gotchas/10: The changelog fragment does not show Pro listed as self-serve, and no quote says new developers start on pay per use.",
+      "outcome": "corrected",
+      "before": "Whether legacy Pro is retired is unverified. One vendor blog says Pro subscribers moved to pay per use after September 1, 2026, but X's changelog still named Pro as a self-serve tier on November 30, 2026. New developers start on pay per use either way.",
+      "after": "Whether legacy Pro is retired is unverified. One vendor blog says Pro subscribers moved to pay per use after September 1, 2026, but X's changelog still named Pro as a self-serve tier on November 30, 2026. New developers start on pay per use either way. [replaced quote \"and Pro), Enterprise, and Partner tiers.\" with \"Both trends.new and news.new are available on self-serve (Pay-Per-Use at $0.005 per delivered event, and Pro), Enterprise, and Partner tiers.\"; added quote \"The X API uses pay-per-usage pricing. No subscriptions—pay only for what you use.\" (https://docs.x.com/x-api/getting-started/pricing)]",
+      "source": "https://docs.x.com/changelog",
+      "checked_on": "2026-12-07"
+    },
+    {
+      "slug": "twitter",
+      "claim": "/body/gotchas/11: The quote gives neither the 403 client-not-enrolled error, the healthy-looking connection, nor the August 2026 date.",
+      "outcome": "corrected",
+      "before": "A connection made through Composio's old shared app showed Active, yet every call failed with 403 client-not-enrolled. 1 developer report, August 2026. Check a real call, not only the connection status.",
+      "after": "A connection made through Composio's old shared app showed Active, yet every call failed with 403 client-not-enrolled. 1 developer report, August 2026. Check a real call, not only the connection status. [replaced quote \"which is not attached to a project with paid X API access\" with \"the failure is only visible at call time - the connection itself reports healthy.\"; added quote \"403 Forbidden {\"reason\":\"client-not-enrolled\"\" (https://github.com/ComposioHQ/composio/issues/4190); added quote \"opened on Aug 21, 2026\" (https://github.com/ComposioHQ/composio/issues/4190)]",
+      "source": "https://github.com/ComposioHQ/composio/issues/4190",
+      "checked_on": "2026-12-07"
+    },
+    {
+      "slug": "twitter",
+      "claim": "/body/upcoming/0/claim: The quote states the cut-off for existing apps but not that OAuth 1.0a retires for all apps or that the move is to OAuth 2.0.",
+      "outcome": "corrected",
+      "before": "OAuth 1.0a retires for all apps. Older apps and tools that still use it must move to OAuth 2.0.",
+      "after": "OAuth 1.0a retires for all apps. Older apps and tools that still use it must move to OAuth 2.0. [replaced quote \"Existing apps with OAuth 1.0a enabled can continue using it until January 31, 2027\" with \"Existing apps with OAuth 1.0a enabled can continue using it until January 31, 2027 — see Migrate from OAuth 1.0a to OAuth 2.0\"; added quote \"OAuth 1.0a is disabled for newly created apps and is scheduled to be retired on January 31, 2027 .\" (https://docs.x.com/x-api/getting-started/getting-access)]",
+      "source": "https://docs.x.com/x-api/getting-started/getting-access",
+      "checked_on": "2026-12-07"
+    },
+    {
+      "slug": "twitter",
+      "claim": "/body/blockers/0: The quote covers app suspension only; the developer guidelines also name account bans.",
+      "outcome": "corrected",
+      "before": "Suspension of the app or the owning X account is the main blocker. X tells you to check your email for its notice.",
+      "after": "Suspension of the app or the owning X account is the main blocker. X tells you to check your email for its notice. [added quote \"Violations can result in app suspension, API access revocation, or permanent account bans.\" (https://docs.x.com/developer-guidelines)]",
+      "source": "https://docs.x.com/developer-guidelines",
+      "checked_on": "2026-12-07"
+    },
+    {
+      "slug": "twitter",
+      "claim": "/body/blockers/2: The cap quote omits the Enterprise upgrade, and no quote shows Enterprise-only endpoints or that self-serve gets no policy exceptions.",
+      "outcome": "corrected",
+      "before": "More than 3 million post reads a month, Enterprise-only endpoints or policy exceptions need Enterprise, through a sales form.",
+      "after": "More than 3 million post reads a month, Enterprise-only endpoints or policy exceptions need Enterprise, through a sales form. [replaced quote \"Pay-per-usage plans are capped at 3 million post reads per monthly billing cycle\" with \"Pay-per-usage plans are capped at 3 million Post reads per monthly billing cycle . If you need higher volume, upgrade to an Enterprise plan\"; added quote \"X does not make policy exceptions for self-serve customers.\" (https://docs.x.com/developer-guidelines); added quote \"Requires an X Enterprise API plan.\" (https://docs.composio.dev/toolkits/twitter.md)]",
+      "source": "https://docs.x.com/x-api/getting-started/pricing",
+      "checked_on": "2026-12-07"
+    },
+    {
+      "slug": "twitter",
+      "claim": "/body/agent_can/2: The error quote leaves out the 402 status code that the claim tells agents to watch for.",
+      "outcome": "corrected",
+      "before": "After setup an agent can track usage through the API and should treat 402 as out of credits.",
+      "after": "After setup an agent can track usage through the API and should treat 402 as out of credits. [replaced quote \"Account credit balance is depleted\" with \"Account credit balance is depleted ( 402 Payment Required\"]",
+      "source": "https://docs.x.com/x-api/fundamentals/response-codes-and-errors",
+      "checked_on": "2026-12-07"
+    },
+    {
+      "slug": "twitter",
+      "claim": "/body/composio/own_vs_managed: the pricing page says credits are bought upfront and deducted per request, not that every call is billed (independent check)",
+      "outcome": "corrected",
+      "before": "Your own OAuth app is the only option, and it is also what pays: X bills every call to the app owner's credits, and scopes alone grant no access.",
+      "after": "Your own X app is the only option: Composio has no managed Twitter app. X charges API use against credits you buy upfront in the Developer Console, and OAuth scopes grant no API access or credits.",
       "source": "https://docs.x.com/x-api/getting-started/pricing",
       "checked_on": "2026-12-07"
     },
@@ -4715,6 +6110,123 @@
       "checked_on": "2026-12-07"
     },
     {
+      "slug": "xero",
+      "claim": "/body/summary: No cited quote states the 5-connection Starter cap or that going past 50 (Plus) needs certification; the pricing table row and the FAQ plan-change line do.",
+      "outcome": "corrected",
+      "before": "You need your own Xero OAuth app from the first connection: up to 5 connections free, 50 for A$35 a month, and past 50 you need certification, which needs 10 active customers first.",
+      "after": "You need your own Xero OAuth app from the first connection: up to 5 connections free, 50 for A$35 a month, and past 50 you need certification, which needs 10 active customers first. [added quote \"Connections (maximum) 5 50 1000 10,000 No limit\" (https://developer.xero.com/pricing); added quote \"Choose buy for Core, apply for Plus (your app will need to pass certification), or request Advanced features once you're on Core.\" (https://developer.xero.com/faq/pricing-and-policy-updates)]",
+      "source": "https://developer.xero.com/pricing",
+      "checked_on": "2026-12-07"
+    },
+    {
+      "slug": "xero",
+      "claim": "/body/tracks/0/stages/limited/conditions/0: Neither quote gives the A$35 Core fee; the pricing fee row does (tax-exclusive is in the second quote, which the model never saw).",
+      "outcome": "corrected",
+      "before": "Core costs A$35 a month (tax exclusive) and starts from the next calendar month.",
+      "after": "Core costs A$35 a month (tax exclusive) and starts from the next calendar month. [added quote \"Monthly Tier Fee No charge $35 AUD $245 AUD $1445 AUD Price on Application\" (https://developer.xero.com/pricing)]",
+      "source": "https://developer.xero.com/pricing",
+      "checked_on": "2026-12-07"
+    },
+    {
+      "slug": "xero",
+      "claim": "/body/tracks/0/stages/unlimited/conditions/0: The fee-row quote has no connection limits and nothing on the Advanced security assessment; the connections row and the Security Assessment row state them.",
+      "outcome": "corrected",
+      "before": "Plus allows up to 1,000 connections for A$245 a month. Advanced allows 10,000 for A$1,445 and needs a security assessment.",
+      "after": "Plus allows up to 1,000 connections for A$245 a month. Advanced allows 10,000 for A$1,445 and needs a security assessment. [added quote \"Connections (maximum) 5 50 1000 10,000 No limit\" (https://developer.xero.com/pricing); added quote \"Security Assessment required (initial and annual) required (initial and annual)\" (https://developer.xero.com/pricing)]",
+      "source": "https://developer.xero.com/pricing",
+      "checked_on": "2026-12-07"
+    },
+    {
+      "slug": "xero",
+      "claim": "/body/cost/3: The quote gives the twice-a-year limit but not that a downgrade needs a support case; the FAQ line states it.",
+      "outcome": "corrected",
+      "before": "Moving down a plan needs a support case, and you can do it at most twice a year.",
+      "after": "Moving down a plan needs a support case, and you can do it at most twice a year. [added quote \"To downgrade to a lower plan, raise a case with API Support.\" (https://developer.xero.com/faq/pricing-and-policy-updates)]",
+      "source": "https://developer.xero.com/faq/pricing-and-policy-updates",
+      "checked_on": "2026-12-07"
+    },
+    {
+      "slug": "xero",
+      "claim": "/body/steps/1/claim: The served page (markdown) no longer has the auth-field description; its Create-the-app step gives the default redirect URI.",
+      "outcome": "corrected",
+      "before": "Read the default redirect URI and default scopes from the auth fields on Composio's Xero toolkit page, and list the scopes your tools need. No login or secret is needed.",
+      "after": "Read the default redirect URI and default scopes from the auth fields on Composio's Xero toolkit page, and list the scopes your tools need. No login or secret is needed. [replaced quote \"Add this Redirect URL to your app's OAuth allow list.\" with \"Set the Redirect URI to https://backend.composio.dev/api/v1/auth-apps/add\"]",
+      "source": "https://docs.composio.dev/toolkits/xero",
+      "checked_on": "2026-12-07"
+    },
+    {
+      "slug": "xero",
+      "claim": "/body/steps/1/claim: The served page (markdown) no longer has the scopes field description; its Scopes section lists the default scopes.",
+      "outcome": "corrected",
+      "before": "Read the default redirect URI and default scopes from the auth fields on Composio's Xero toolkit page, and list the scopes your tools need. No login or secret is needed.",
+      "after": "Read the default redirect URI and default scopes from the auth fields on Composio's Xero toolkit page, and list the scopes your tools need. No login or secret is needed. [replaced quote \"Scopes to request from the user, comma separated\" with \"The default auth config requests openid, profile, email, offline_access\"]",
+      "source": "https://docs.composio.dev/toolkits/xero",
+      "checked_on": "2026-12-07"
+    },
+    {
+      "slug": "xero",
+      "claim": "/body/steps/5/claim: The card quote does not say where Core is bought or that Starter stops at 5 connections; the FAQ Manage plan line and the connections row do.",
+      "outcome": "corrected",
+      "before": "Before your sixth connection, buy Core on the app's Manage plan page with a card on file.",
+      "after": "Before your sixth connection, buy Core on the app's Manage plan page with a card on file. [added quote \"To buy a paid plan later, open the app's Manage plan page in My Apps and choose buy on the plan you want.\" (https://developer.xero.com/faq/pricing-and-policy-updates); added quote \"Connections (maximum) 5 50 1000 10,000 No limit\" (https://developer.xero.com/pricing)]",
+      "source": "https://developer.xero.com/faq/pricing-and-policy-updates",
+      "checked_on": "2026-12-07"
+    },
+    {
+      "slug": "xero",
+      "claim": "/body/requirements/1/claim: The quote covers Starter to Core only; the FAQ line that card is the only billing method covers every paid plan above it.",
+      "outcome": "corrected",
+      "before": "Needed from Core upward.",
+      "after": "Needed from Core upward. [added quote \"The only approved billing method is by credit card.\" (https://developer.xero.com/faq/pricing-and-policy-updates)]",
+      "source": "https://developer.xero.com/faq/pricing-and-policy-updates",
+      "checked_on": "2026-12-07"
+    },
+    {
+      "slug": "xero",
+      "claim": "/body/requirements/4/claim: The quote covers only premium APIs; the pricing row covers Advanced and above, and the 1,000-connection rule is only on the building-and-growing page, which needs JavaScript so that quote fails checkquote though it is on the rendered page.",
+      "outcome": "corrected",
+      "before": "Needed before 1,000 connections, on Advanced and above, and for premium APIs such as Journals.",
+      "after": "Needed before 1,000 connections, on Advanced and above, and for premium APIs such as Journals. [added quote \"Security Assessment required (initial and annual) required (initial and annual)\" (https://developer.xero.com/pricing); added quote \"Until then, your connection numbers will be capped at 999\" (https://developer.xero.com/documentation/xero-app-store/app-partner-guides/building-and-growing-your-app/)]",
+      "source": "https://developer.xero.com/pricing",
+      "checked_on": "2026-12-07"
+    },
+    {
+      "slug": "xero",
+      "claim": "/body/blockers/2: The cap quote gives no numbers; the connections row gives the 50 Core cap, and the 999 cap is only on the building-and-growing page (needs JavaScript, so it fails checkquote though it is on the rendered page).",
+      "outcome": "corrected",
+      "before": "Your 51st connection fails until Plus is approved, and your 1,000th until the security assessment passes.",
+      "after": "Your 51st connection fails until Plus is approved, and your 1,000th until the security assessment passes. [added quote \"Connections (maximum) 5 50 1000 10,000 No limit\" (https://developer.xero.com/pricing); added quote \"Until then, your connection numbers will be capped at 999\" (https://developer.xero.com/documentation/xero-app-store/app-partner-guides/building-and-growing-your-app/)]",
+      "source": "https://developer.xero.com/pricing",
+      "checked_on": "2026-12-07"
+    },
+    {
+      "slug": "xero",
+      "claim": "/body/agent_can/1: The quote covers tracking only; the FAQ line ties disconnecting inactive connections to your pricing (the DELETE call itself is only on JavaScript-rendered Xero docs).",
+      "outcome": "corrected",
+      "before": "An agent can list and remove connections through the connections API, which keeps your paid count down.",
+      "after": "An agent can list and remove connections through the connections API, which keeps your paid count down. [added quote \"so you can forecast your pricing, disconnect inactive connections and optimise your app’s API consumption\" (https://developer.xero.com/faq/pricing-and-policy-updates)]",
+      "source": "https://developer.xero.com/faq/pricing-and-policy-updates",
+      "checked_on": "2026-12-07"
+    },
+    {
+      "slug": "xero",
+      "claim": "/body/agent_can/2: The quote covers the card only; the FAQ line shows plans are bought on a portal page, not through an API.",
+      "outcome": "corrected",
+      "before": "You must add the credit card and apply for plans yourself.",
+      "after": "You must add the credit card and apply for plans yourself. [added quote \"To buy a paid plan later, open the app's Manage plan page in My Apps and choose buy on the plan you want.\" (https://developer.xero.com/faq/pricing-and-policy-updates)]",
+      "source": "https://developer.xero.com/faq/pricing-and-policy-updates",
+      "checked_on": "2026-12-07"
+    },
+    {
+      "slug": "xero",
+      "claim": "Difficulty of track 1 (master ruling after the first eval round)",
+      "outcome": "corrected",
+      "before": "difficulty: review_for_public_use",
+      "after": "difficulty: heavy_review (the path to unlimited use includes a security self-assessment Xero reviews)",
+      "source": "https://developer.xero.com/documentation/xero-app-store/app-partner-guides/building-and-growing-your-app/",
+      "checked_on": "2026-12-07"
+    },
+    {
       "slug": "zoom",
       "claim": "#8 Zoom redirect domain must be verified as yours",
       "outcome": "corrected",
@@ -4946,6 +6458,150 @@
       "before": "[agent] Create a Composio auth config that uses your own credentials. / [you] Paste the Development client ID and secret into the auth config. Secrets stay with you.",
       "after": "[agent] Read the default redirect URI and default scopes from the auth fields on Composio's Zoom toolkit page, and list the scopes your tools need. No login or secret is needed. / [you] Create a Zoom auth config in Composio with the Development client ID and secret. Check that the redirect URI the form shows is the one in Zoom, and remove the default scopes your tools do not need. Corrects a master ruling: the auth config needs client_id and client_secret at creation (auth_config_creation.required), so no agent step can create it.",
       "source": "https://docs.composio.dev/toolkits/zoom",
+      "checked_on": "2026-12-07"
+    },
+    {
+      "slug": "zoom",
+      "claim": "/body/summary: The quote gives the cap on outside users but not that Zoom must approve the beta URL, which the next sentence says.",
+      "outcome": "corrected",
+      "before": "Start on Composio's managed Zoom app unless you need webinars: your own Zoom app reaches outside users only through a capped beta URL Zoom must approve, or after Zoom's full review, which checks at submission that you own the redirect domain.",
+      "after": "Start on Composio's managed Zoom app unless you need webinars: your own Zoom app reaches outside users only through a capped beta URL Zoom must approve, or after Zoom's full review, which checks at submission that you own the redirect domain. [replaced quote \"we allow you to share beta apps to a limited number of users outside your Zoom account.\" with \"Because _beta apps_ are intended for testing, we allow you to share beta apps to a limited number of users outside your Zoom account. You must get approval from Zoom to share the authorization URL outside your account.\"]",
+      "source": "https://developers.zoom.us/docs/distribute/sharing-private-and-beta-apps.md",
+      "checked_on": "2026-12-07"
+    },
+    {
+      "slug": "zoom",
+      "claim": "/body/tracks/0/stages/limited/conditions/0: No quote lists the four required items, and one of the five optional items is a pen test summary, not a policy.",
+      "outcome": "corrected",
+      "before": "You must first upload SSDLC documentation, SAST and DAST scan output, your privacy policy, and three of five security policies. Written summaries of scans are refused.",
+      "after": "You must first upload SSDLC documentation, SAST and DAST scan output, your privacy policy, and three of five security documents. Written summaries of scans are refused. [added quote \"Secure Software Development Lifecycle (SSDLC) documentation. - Static Application Security Testing (SAST) scan results. - Dynamic Application Security Testing (DAST) scan results. - Your application's Privacy Policy.\" (https://developers.zoom.us/docs/distribute/sharing-private-and-beta-apps.md)]",
+      "source": "https://developers.zoom.us/docs/distribute/sharing-private-and-beta-apps.md",
+      "checked_on": "2026-12-07"
+    },
+    {
+      "slug": "zoom",
+      "claim": "/body/tracks/0/stages/unlimited/conditions/1: The fragment does not show that every listed URL's domain needs verifying, only that the redirect URL is one of them.",
+      "outcome": "corrected",
+      "before": "To submit, every domain in your app's URLs must be verified as yours, including the OAuth redirect URL.",
+      "after": "To submit, every domain in your app's URLs must be verified as yours, including the OAuth redirect URL. [replaced quote \"Redirect URL for OAuth\" with \"The build flow reads these URL fields, which you've entered as part of the app listing information for your app: - Privacy Policy URL - Terms of Use URL - Redirect URL for OAuth\"; added quote \"Select **Verify** for each domain address.\" (https://developers.zoom.us/docs/distribute/app-submission/verify-domains.md)]",
+      "source": "https://developers.zoom.us/docs/distribute/app-submission/verify-domains.md",
+      "checked_on": "2026-12-07"
+    },
+    {
+      "slug": "zoom",
+      "claim": "/body/tracks/0/stages/unlimited/conditions/2: The OWASP quote covers only the security part; the other two parts are section headings on the same page.",
+      "outcome": "corrected",
+      "before": "The review has three parts: submission and branding checks, a functional and compliance review, and a security review with OWASP Top 10 testing.",
+      "after": "The review has three parts: submission and branding checks, a functional and compliance review, and a security review with OWASP Top 10 testing. [added quote \"Submission completeness and branding review\" (https://developers.zoom.us/docs/distribute/app-review-process.md); added quote \"All apps undergo functionality, usability and compliance review\" (https://developers.zoom.us/docs/distribute/app-review-process.md)]",
+      "source": "https://developers.zoom.us/docs/distribute/app-review-process.md",
+      "checked_on": "2026-12-07"
+    },
+    {
+      "slug": "zoom",
+      "claim": "/body/composio/move_when: No quote gives the consent-screen name as a reason to move or says to finish the provider review before switching.",
+      "outcome": "corrected",
+      "before": "Move to your own OAuth app when you need webinars or your own name on the consent screen, and finish Zoom's review first. Moving off the managed app forces every user to reconnect.",
+      "after": "Move to your own OAuth app when you need webinars or your own name on the consent screen, and finish Zoom's review first. Moving off the managed app forces every user to reconnect. [added quote \"Use your own Zoom OAuth app when you want users to see your app's name on the consent screen and control the credentials yourself.\" (https://docs.composio.dev/toolkits/zoom.md); added quote \"Submit your app before you plan to switch, and keep users on the managed app until the provider approves it.\" (https://docs.composio.dev/docs/migration-guide/managed-to-own-app.md)]",
+      "source": "https://docs.composio.dev/toolkits/zoom.md",
+      "checked_on": "2026-12-07"
+    },
+    {
+      "slug": "zoom",
+      "claim": "/body/composio/own_vs_managed: \"Its one gain is scope control\" is wrong, since Composio names your app's name on the consent screen as a gain, and no quote covers the redirect domain check.",
+      "outcome": "corrected",
+      "before": "Your own app is worse until Zoom approves it: before a beta URL is approved or the review passes, only your own Zoom account can use it, and the review needs a redirect domain you own. Its one gain is scope control; a Composio contributor confirmed on GitHub (1 report) that webinar:write needs your own app.",
+      "after": "Your own app is worse until Zoom approves it: before a beta URL is approved or the review passes, only your own Zoom account can use it, and the review needs a redirect domain you own. It gains scope control and your own name on the consent screen; a Composio contributor confirmed on GitHub (1 report) that webinar:write needs your own app. [added quote \"We perform a one-time verification to make sure that the domains where you receive Zoom callbacks are owned by you.\" (https://developers.zoom.us/docs/distribute/app-submission/verify-domains.md); added quote \"Use your own Zoom OAuth app when you want users to see your app's name on the consent screen and control the credentials yourself.\" (https://docs.composio.dev/toolkits/zoom.md)]",
+      "source": "https://developers.zoom.us/docs/distribute/app-submission/verify-domains.md",
+      "checked_on": "2026-12-07"
+    },
+    {
+      "slug": "zoom",
+      "claim": "/body/cost/0: The quote says free accounts can publish but not the credit card or sanctions form condition.",
+      "outcome": "corrected",
+      "before": "No fee was found to create, test or publish a Zoom app. A free account can publish but must add a credit card or fill in a sanctions form.",
+      "after": "No fee was found to create, test or publish a Zoom app. A free account can publish but must add a credit card or fill in a sanctions form. [added quote \"free account developers must meet one of the following requirements: - Upgrade your account to **Free with Credit Card**.\" (https://developers.zoom.us/docs/distribute/app-submission/common-rejection-issues.md)]",
+      "source": "https://developers.zoom.us/docs/distribute/app-submission/common-rejection-issues.md",
+      "checked_on": "2026-12-07"
+    },
+    {
+      "slug": "zoom",
+      "claim": "/body/customer_approval/1: The quote covers admin-managed apps only; this adds that users add user-managed apps and states the scope point as the names show it, since no cited page calls them user-level.",
+      "outcome": "corrected",
+      "before": "An admin-managed app can only be added by an account admin. The default scopes Composio names are user-level, so users can add the app themselves.",
+      "after": "An admin-managed app can only be added by an account admin. Users can add a user-managed app themselves, and the default scopes Composio names (such as meeting:read:meeting and user:read:user) have no :admin suffix. [added quote \"Individual users can add and manage these apps, which require authentication for each user.\" (https://developers.zoom.us/docs/build-flow/basic-info/app-mgmt.md); added quote \"The default auth config requests granular scopes for meetings, webinars, cloud recordings, archiving, contacts, and users, for example `meeting:read:meeting`, `meeting:write:meeting`, `webinar:read:list_webinars`, `cloud_recording:read:list_recording_files`, and `user:read:user`.\" (https://docs.composio.dev/toolkits/zoom.md)]",
+      "source": "https://developers.zoom.us/docs/build-flow/basic-info/app-mgmt.md",
+      "checked_on": "2026-12-07"
+    },
+    {
+      "slug": "zoom",
+      "claim": "/body/steps/1/claim: The Composio quote says General app but nothing about user-managed.",
+      "outcome": "corrected",
+      "before": "Create a user-managed General app.",
+      "after": "Create a user-managed General app. [added quote \"Individual users can add and manage these apps, which require authentication for each user.\" (https://developers.zoom.us/docs/build-flow/basic-info/app-mgmt.md)]",
+      "source": "https://developers.zoom.us/docs/build-flow/basic-info/app-mgmt.md",
+      "checked_on": "2026-12-07"
+    },
+    {
+      "slug": "zoom",
+      "claim": "/body/steps/3/claim: The white-labeling quote does not name the default redirect URI or Development and Production, and no quote asks for a reason per scope.",
+      "outcome": "corrected",
+      "before": "Add the default redirect URI to both the Development and Production settings, and add the scopes on your list, each with a short reason.",
+      "after": "Add the default redirect URI to both the Development and Production settings, and add the scopes on your list, each with a short reason. [added quote \"add `https://backend.composio.dev/api/v1/auth-apps/add` as the redirect URL.\" (https://docs.composio.dev/toolkits/zoom.md); added quote \"We added separate Development and Production redirect URLs.\" (https://devforum.zoom.us/t/request-for-urgent-review-nsdp-portal-app-submitted-oct-16-2026-still-in-review/147865); added quote \"In the **Scope Description** field, explain how the requested scope is necessary for your app.\" (https://developers.zoom.us/docs/integrations/create.md)]",
+      "source": "https://docs.composio.dev/toolkits/zoom.md",
+      "checked_on": "2026-12-07"
+    },
+    {
+      "slug": "zoom",
+      "claim": "/body/steps/6/claim: The quote covers requesting the URL but not that beta is optional.",
+      "outcome": "corrected",
+      "before": "Optional: upload the security documents and request a beta authorization URL for outside testers.",
+      "after": "Optional: upload the security documents and request a beta authorization URL for outside testers. [added quote \"Beta participation is optional.\" (https://developers.zoom.us/docs/distribute/sharing-private-and-beta-apps.md)]",
+      "source": "https://developers.zoom.us/docs/distribute/sharing-private-and-beta-apps.md",
+      "checked_on": "2026-12-07"
+    },
+    {
+      "slug": "zoom",
+      "claim": "/body/steps/9/claim: The quote is about DNS timing and names none of the three methods.",
+      "outcome": "corrected",
+      "before": "Verify each of your domains with a DNS TXT record, an HTML file or a meta tag.",
+      "after": "Verify each of your domains with a DNS TXT record, an HTML file or a meta tag. [replaced quote \"The time it takes for the changes to take effect on your domain host varies, but generally happens within minutes to a few hours.\" with \"The build flow provides several methods to verify your domain addresses.\"; added quote \"Add a TXT record to your domain with Zoom's domain verification value string.\" (https://developers.zoom.us/docs/distribute/app-submission/verify-domains.md); added quote \"Download an HTML file with Zoom's verification string and upload it to your domain.\" (https://developers.zoom.us/docs/distribute/app-submission/verify-domains.md); added quote \"select the checkbox to confirm you have added the meta tag to your domain website\" (https://developers.zoom.us/docs/distribute/app-submission/verify-domains.md)]",
+      "source": "https://developers.zoom.us/docs/distribute/app-submission/verify-domains.md",
+      "checked_on": "2026-12-07"
+    },
+    {
+      "slug": "zoom",
+      "claim": "/body/steps/10/claim: No cited or nearby Zoom page shows a developer-agreement step at submission, so drop it, and add quotes for the test credentials and Production client ID.",
+      "outcome": "corrected",
+      "before": "Write a test plan, add test credentials, make sure the app authorizes with the Production client ID, accept the developer agreement and submit.",
+      "after": "Write a test plan, add test credentials, make sure the app authorizes with the Production client ID, and submit. [added quote \"If applicable for your use case, provide login credentials for at least one test account\" (https://developers.zoom.us/docs/distribute/app-submission/common-rejection-issues.md); added quote \"Production client ID**: Use this for the initial review submission for new apps.\" (https://developers.zoom.us/docs/distribute/app-submission/common-rejection-issues.md)]",
+      "source": "https://developers.zoom.us/docs/distribute/app-submission/common-rejection-issues.md",
+      "checked_on": "2026-12-07"
+    },
+    {
+      "slug": "zoom",
+      "claim": "/body/requirements/0/claim: The quote says validation is account-based but not which URLs it covers.",
+      "outcome": "corrected",
+      "before": "Needed to submit for review. The check covers the OAuth redirect URL along with the privacy, terms, webhook and home URLs.",
+      "after": "Needed to submit for review. The check covers the OAuth redirect URL along with the privacy, terms, webhook and home URLs. [added quote \"The build flow reads these URL fields, which you've entered as part of the app listing information for your app: - Privacy Policy URL - Terms of Use URL - Redirect URL for OAuth\" (https://developers.zoom.us/docs/distribute/app-submission/verify-domains.md)]",
+      "source": "https://developers.zoom.us/docs/distribute/app-submission/verify-domains.md",
+      "checked_on": "2026-12-07"
+    },
+    {
+      "slug": "zoom",
+      "claim": "/body/gotchas/0: No quote ties backend.composio.dev to Composio's fixed callback or says the forwarder redirects to it.",
+      "outcome": "corrected",
+      "before": "backend.composio.dev belongs to Composio, so you cannot add Zoom's TXT record, file or meta tag there. Use a callback forwarder on your own domain.",
+      "after": "backend.composio.dev belongs to Composio, so you cannot add Zoom's TXT record, file or meta tag there. Use a callback forwarder on your own domain. [added quote \"that endpoint must return a browser redirect to the fixed Composio callback, preserving the original query string\" (https://docs.composio.dev/docs/authentication/white-labeling-authentication.md); added quote \"The browser still visits `backend.composio.dev` after your endpoint.\" (https://docs.composio.dev/docs/authentication/white-labeling-authentication.md)]",
+      "source": "https://docs.composio.dev/docs/authentication/white-labeling-authentication.md",
+      "checked_on": "2026-12-07"
+    },
+    {
+      "slug": "zoom",
+      "claim": "/body/agent_can/0: The quote shows General apps can be created but not the manifest or the marketplace:write:app scope.",
+      "outcome": "corrected",
+      "before": "Zoom's Marketplace API can create a General app from a manifest, given a token with the marketplace:write:app scope.",
+      "after": "Zoom's Marketplace API can create a General app from a manifest, given a token with the marketplace:write:app scope. [added quote \"An app manifest object. It should meet the valid manifest schema. If the app_type equals general, you need to pass this param.\" (https://developers.zoom.us/docs/api/marketplace.md); added quote \"`marketplace:write:app`,`marketplace:write:app:admin`\" (https://developers.zoom.us/docs/api/marketplace.md)]",
+      "source": "https://developers.zoom.us/docs/api/marketplace.md",
       "checked_on": "2026-12-07"
     }
   ],
