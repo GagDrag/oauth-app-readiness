@@ -1,0 +1,15 @@
+# secrets: never commit
+.dev.vars*
+.env*
+!.env.example
+*.pem
+.claude/settings.local.json
+
+# build + tooling
+node_modules/
+dist/
+.wrangler/
+*.log
+
+# master's private working notes (decisions live in docs/adr/)
+memory.md
