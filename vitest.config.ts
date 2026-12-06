@@ -10,6 +10,7 @@ export default defineConfig({
       'worker/**/*.test.ts',
       'eval/**/*.test.ts',
       'web/**/*.test.ts',
+      'fn/**/*.test.ts',
     ],
   },
 });

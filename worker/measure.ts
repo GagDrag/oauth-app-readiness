@@ -1,27 +1,23 @@
-// TEMPORARY (CPU measurement). Runs the real guide code, one step per request, so wrangler tail shows each step's CPU time.
-// Answers 404 unless the MEASURE_TOKEN secret is set and given as a bearer token. Delete this file, measure-step.ts and the route after the measurement.
-import Anthropic from '@anthropic-ai/sdk';
-import type { Deps } from '../agent/run';
-import { measureStep, readBody } from './measure-step';
+// TEMPORARY (CPU measurement after ADR 0011). Starts a run through the same path as POST /api/generate (limits, reserve, proxy
+// to the agent function), skipping only Turnstile and the per-IP limit, so wrangler tail shows the Worker's CPU for the proxy and
+// settle requests. Answers 404 unless the MEASURE_TOKEN secret is set and given as a bearer token.
+// Delete this file, the route and the secret after the measurement.
+import { readCapped, sameSecret } from '../shared/internal';
+import { normalise, type Normalised } from '../shared/slug';
 
-export async function measure(request: Request, env: Env & { MEASURE_TOKEN?: string }, ctx: ExecutionContext): Promise<Response> {
+type Start = (n: Exclude<Normalised, { error: string }>, ipHash: string) => Promise<Response>;
+
+export async function measure(request: Request, env: { MEASURE_TOKEN?: string }, start: Start): Promise<Response> {
   const token = env.MEASURE_TOKEN;
-  if (!token) return Response.json({ error: 'Not found.' }, { status: 404 });
-  const enc = new TextEncoder();
-  const given = enc.encode(request.headers.get('authorization') ?? '');
-  const want = enc.encode(`Bearer ${token}`);
-  if (given.byteLength !== want.byteLength || !crypto.subtle.timingSafeEqual(given, want)) return Response.json({ error: 'Not found.' }, { status: 404 });
-  const body = await readBody(request);
-  if (body === null) return Response.json({ error: 'Body over 2 MB.' }, { status: 413 });
-  const stream = new TextEncoderStream();
-  const writer = stream.writable.getWriter();
-  const deps: Deps = {
-    anthropic: new Anthropic({ apiKey: env.ANTHROPIC_API_KEY }),
-    fetch: (input, init) => fetch(input, init),
-    now: () => Date.now(),
-    log: (message, data) => console.log(JSON.stringify({ message, data })),
-  };
-  const run = measureStep(body, deps, (line) => writer.write(JSON.stringify(line) + '\n')).finally(() => writer.close());
-  ctx.waitUntil(run);
-  return new Response(stream.readable, { headers: { 'content-type': 'application/x-ndjson' } });
+  if (!token || !sameSecret(request.headers.get('authorization'), `Bearer ${token}`)) return Response.json({ error: 'Not found.' }, { status: 404 });
+  let app: unknown;
+  try {
+    app = (JSON.parse((await readCapped(request, 4096)) ?? '') as { app?: unknown }).app;
+  } catch {
+    app = undefined;
+  }
+  const n = normalise(typeof app === 'string' ? app : '');
+  if ('error' in n) return Response.json({ error: n.error }, { status: 400 });
+  // A fresh IP hash per call, so the per-IP limit never applies. The daily cap, the reserve and the one-run-per-slug rule still do.
+  return start(n, `measure-${crypto.randomUUID()}`);
 }

@@ -149,7 +149,7 @@ guides(slug TEXT PRIMARY KEY, json TEXT, badge TEXT, status TEXT /* running|read
 runs(id TEXT PRIMARY KEY, slug TEXT, day TEXT, ip_hash TEXT, cost_usd REAL, status TEXT, started_at TEXT, finished_at TEXT)
 ```
 
-`ip_hash` = SHA-256 of IP plus the `IP_SALT` secret. Limit logic is a pure function over counts (test-first); SQL stays thin. Secrets: `ANTHROPIC_API_KEY`, `TURNSTILE_SECRET`, `IP_SALT` (`.dev.vars` locally, `wrangler secret put` in production). Vars: `TURNSTILE_SITE_KEY`, `DAILY_SPEND_CAP_USD`. The Anthropic console limit of 50 USD is the backstop (ADR 0007). A closed tab loses the run; a running row older than 10 min counts as failed.
+`ip_hash` = SHA-256 of IP plus the `IP_SALT` secret. Limit logic is a pure function over counts (test-first); SQL stays thin. Worker secrets: `TURNSTILE_SECRET`, `IP_SALT`, `RUN_SECRET`, `RUN_FN_URL` (`.dev.vars` locally, `wrangler secret put` in production). The agent run is a Vercel function with `ANTHROPIC_API_KEY`, `RUN_SECRET` and `WORKER_URL` (ADR 0011). Vars: `TURNSTILE_SITE_KEY`, `DAILY_SPEND_CAP_USD`. The Anthropic console limit of 50 USD is the backstop (ADR 0007). A closed tab loses the run; a running row older than 10 min counts as failed.
 
 ## 8. Pages
 
