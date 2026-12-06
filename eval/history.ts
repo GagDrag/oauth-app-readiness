@@ -17,6 +17,7 @@ export type Result = {
   rejudge_usd?: number;
   retries: number;
   stopped?: string;
+  requested?: string[]; // the slugs the run set out to do (--apps or all 13); absent in files written before T16 run 3
   pass?: Check[]; // the pass table as computed when the file was written
   apps: AppResult[];
 };
@@ -41,9 +42,17 @@ export function publishable(files: ResultFile[]) {
   return { kept: kept.sort(order), skipped };
 }
 
-/** A run the spend cap stopped before every hand-checked app ran: each app it holds is a hand-checked one, once. */
+/**
+ * A run that set out to do all 13 hand-checked apps and was stopped by the spend cap after at least one. A file written before
+ * requested existed counts only when its apps are the first hand-checked apps, in order. A --apps subset run or a 0-app run does not count.
+ */
 const stoppedEarly = (r: Result) =>
-  !!r.stopped && r.apps.length < APPS && new Set(r.apps.map((a) => a.slug)).size === r.apps.length && r.apps.every((a) => HAND_CHECKED.includes(a.slug));
+  !!r.stopped &&
+  r.apps.length >= 1 &&
+  r.apps.length < APPS &&
+  (r.requested ? HAND_CHECKED.every((s) => r.requested!.includes(s)) : true) &&
+  new Set(r.apps.map((a) => a.slug)).size === r.apps.length &&
+  (r.requested ? r.apps.every((a) => HAND_CHECKED.includes(a.slug)) : r.apps.every((a, i) => a.slug === HAND_CHECKED[i]));
 
 /** The eval rows of a run, plus a not-run row for each hand-checked app a stopped run never reached, so /report counts its facts as not judged. */
 export function evalRows(r: Result): EvalRow[] {

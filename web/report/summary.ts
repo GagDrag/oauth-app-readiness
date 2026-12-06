@@ -41,7 +41,7 @@ export function summarize(report: Report) {
     .filter((slug) => slug in failed || judged.some((r) => r.slug === slug))
     .map((slug) =>
       slug in failed
-        ? { slug, ...factCounts([]), not_judged: FACTS_PER_APP, judge: `no guide: ${failed[slug]}` } // a failed or not-run app's facts are not judged, so the columns add up to 65
+        ? { slug, ...factCounts([]), not_judged: FACTS_PER_APP, judge: failed[slug].startsWith('not run') ? failed[slug] : `no guide: ${failed[slug]}` } // a failed or not-run app's facts are not judged, so the columns add up to 65
         : { slug, ...factCounts(judged.filter((r) => r.slug === slug)), judge: report.evals.find((r) => r.slug === slug && r.field === 'judge')?.got ?? '' },
     );
   const sum = (k: keyof ReturnType<typeof factCounts>) => factApps.reduce((n, a) => n + a[k], 0);

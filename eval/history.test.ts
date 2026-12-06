@@ -40,6 +40,19 @@ describe('publishable', () => {
     expect(publishable([older, stopped])).toEqual({ kept: [stopped, older], skipped: [] });
   });
 
+  it('leaves out a stopped --apps subset run and a stopped run with no apps', () => {
+    const subset = file('s.json', { requested: ['github', 'notion', 'linear'], apps: apps().slice(0, 2), stopped: 'Stopped before linear.' });
+    const none = file('n.json', { requested: HAND_CHECKED, apps: [], stopped: 'Stopped before github.' });
+    const why = 'does not hold each of the 13 hand-checked apps once';
+    expect(publishable([subset, none])).toEqual({ kept: [], skipped: [`s.json: ${why}`, `n.json: ${why}`] });
+  });
+
+  it('keeps a stopped run written before requested only when its apps are the first hand-checked apps in order', () => {
+    const prefix = file('p.json', { apps: apps().slice(0, 12), stopped: 'Stopped before twitter.' });
+    const shuffled = file('q.json', { apps: apps().slice(1, 13), stopped: 'Stopped.' });
+    expect(publishable([prefix, shuffled]).kept.map((f) => f.path)).toEqual(['p.json']);
+  });
+
   it('still leaves out a fake run, even one the spend cap stopped', () => {
     const fake = file('f.json', { fake: true, apps: apps().slice(0, 12), stopped: 'Stopped before twitter.' });
     expect(publishable([fake])).toEqual({ kept: [], skipped: ['f.json: a --fake run'] });
