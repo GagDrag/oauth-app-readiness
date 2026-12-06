@@ -120,3 +120,19 @@ curl https://oauth-app-readiness.ojassuniljoshi.workers.dev/api/status   # expec
 ```
 
 It checks that `/api/status` says paused, the home page shows "New guides are paused ... Guides in the library still load." and `/g/github` still loads. Paste the final `/api/status` here to show the cap is back to 10.
+
+## Live checks before public generation counts as on (specs 5, 7 and 6)
+
+Run by the master, in this order, from one machine and one IP, with `TURNSTILE_SECRET` set on the Worker. Spec 5 costs about 0.40 USD; specs 7 and 6 start no run.
+
+```sh
+npm run build && npx wrangler deploy --var IP_RUNS_PER_DAY:1
+E2E_LIVE=1 npx playwright test e2e/5-live-generation.spec.ts --project desktop-1280   # uses this IP's one run today
+E2E_LIVE=1 npx playwright test e2e/7-ip-limit.spec.ts --project desktop-1280          # the next app is refused with the per-IP message
+npx wrangler deploy --var DAILY_SPEND_CAP_USD:0
+E2E_LIVE=1 npx playwright test e2e/6-cap-reached.spec.ts --project desktop-1280
+npm run deploy
+curl https://oauth-app-readiness.ojassuniljoshi.workers.dev/api/status   # expect "generation":"open"
+```
+
+**Spec 7, per-IP limit**: asks for Trello (set `E2E_APP2` and its slug `E2E_SLUG2` to pick another app with no guide). It checks that the app has no guide and generation is open, then that `POST /api/generate` answers 429 `ip_limited`, the page shows "You have started the most new guides we allow per day.", no progress appears, and the app still has no guide. The refusal comes before the reserve, so no run row is written and nothing is spent. Each `wrangler deploy` takes the vars from `wrangler.jsonc` plus its own `--var`, so the cap deploy puts the per-IP limit back to 10, and `npm run deploy` puts both back.

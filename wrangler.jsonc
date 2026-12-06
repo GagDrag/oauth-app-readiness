@@ -14,8 +14,9 @@
     "traces": { "enabled": true }
   },
   "vars": {
-    "TURNSTILE_SITE_KEY": "",
-    "DAILY_SPEND_CAP_USD": "10"
+    "TURNSTILE_SITE_KEY": "0x4AAAAAAGjQ7P09v4PCtU66",
+    "DAILY_SPEND_CAP_USD": "10",
+    "IP_RUNS_PER_DAY": "10"
   },
   "d1_databases": [
     {

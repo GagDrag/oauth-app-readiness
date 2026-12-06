@@ -1,7 +1,7 @@
 import { SECRET_HEADER, SETTLE_PATH } from '../shared/internal';
 import { normalise, runQuery, type Normalised } from '../shared/slug';
 import { FAIL_GUIDE_SQL, INDEX_SQL, LOST_RUNS_SQL, RELEASE_RUN_SQL, RESERVE_GUIDE_SQL, RESERVE_RUN_SQL, reserveBinds } from './index-sql';
-import { capUsd, decide, RESERVE_USD, type Decision, type DecideInput } from './limits';
+import { capUsd, decide, ipRunsPerDay, RESERVE_USD, type Decision, type DecideInput } from './limits';
 import { settle } from './settle';
 import { verifyTurnstile } from './turnstile';
 
@@ -84,6 +84,7 @@ async function check(env: Env, slug: string, ipHash: string, now: number): Promi
     cachedGuide: (guide.results[0] as DecideInput['cachedGuide']) ?? null,
     runningRow: (running.results[0] as DecideInput['runningRow']) ?? null,
     runsTodayForIp: (ipRuns.results[0] as { n: number }).n,
+    ipRunsPerDay: ipRunsPerDay(env.IP_RUNS_PER_DAY),
     spentTodayUsd: (spent.results[0] as { usd: number }).usd,
     capUsd: capUsd(env.DAILY_SPEND_CAP_USD),
     reserveUsd: RESERVE_USD,
@@ -119,7 +120,7 @@ async function start(env: Env, n: App, ipHash: string): Promise<Response> {
   // Reserve before calling the model. The insert re-checks every limit, so parallel requests cannot pass them together.
   const db = env.guides_db;
   const runId = crypto.randomUUID();
-  const b = reserveBinds({ runId, slug: n.slug, ipHash, cap: capUsd(env.DAILY_SPEND_CAP_USD), now });
+  const b = reserveBinds({ runId, slug: n.slug, ipHash, cap: capUsd(env.DAILY_SPEND_CAP_USD), ipLimit: ipRunsPerDay(env.IP_RUNS_PER_DAY), now });
   const [, reserved] = await db.batch([
     db.prepare(LOST_RUNS_SQL).bind(...b.lost),
     db.prepare(RESERVE_RUN_SQL).bind(...b.run),

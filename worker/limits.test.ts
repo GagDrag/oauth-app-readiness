@@ -1,11 +1,11 @@
 import { describe, expect, it } from 'vitest';
-import { capUsd, decide } from './limits';
+import { capUsd, decide, ipRunsPerDay } from './limits';
 
 const now = Date.parse('2026-12-06T12:00:00Z');
 const ago = (ms: number) => new Date(now - ms).toISOString();
 const MIN = 60_000;
 const DAY = 24 * 60 * MIN;
-const base = { cachedGuide: null, runningRow: null, runsTodayForIp: 0, spentTodayUsd: 0, capUsd: 10, reserveUsd: 0.6, now };
+const base = { cachedGuide: null, runningRow: null, runsTodayForIp: 0, ipRunsPerDay: 10, spentTodayUsd: 0, capUsd: 10, reserveUsd: 0.6, now };
 
 describe('decide', () => {
   it('serves a fresh agent-generated guide from the cache', () => {
@@ -30,6 +30,10 @@ describe('decide', () => {
     expect(decide({ ...base, runsTodayForIp: 9 })).toBe('go');
     expect(decide({ ...base, runsTodayForIp: 10 })).toBe('ip_limited');
   });
+  it('limits an IP to 1 a day when the var says 1', () => {
+    expect(decide({ ...base, ipRunsPerDay: 1, runsTodayForIp: 0 })).toBe('go');
+    expect(decide({ ...base, ipRunsPerDay: 1, runsTodayForIp: 1 })).toBe('ip_limited');
+  });
   it('pauses when the reservation would cross the daily cap', () => {
     expect(decide({ ...base, spentTodayUsd: 9.4 })).toBe('go');
     expect(decide({ ...base, spentTodayUsd: 9.5 })).toBe('paused');
@@ -50,5 +54,14 @@ describe('capUsd', () => {
   });
   it('reads the env var', () => {
     expect(capUsd('0.01')).toBe(0.01);
+  });
+});
+
+describe('ipRunsPerDay', () => {
+  it('reads a whole number from 0 to 10', () => {
+    for (const [raw, n] of [['0', 0], ['1', 1], [' 3 ', 3], ['10', 10]] as const) expect(ipRunsPerDay(raw)).toBe(n);
+  });
+  it('falls back to 10 for anything else, so the var can only make the limit stricter', () => {
+    for (const raw of [undefined, '', 'lots', '11', '100', '-1', '1.5', '1e1', 'Infinity', 'NaN', '0x5']) expect(ipRunsPerDay(raw)).toBe(10);
   });
 });
