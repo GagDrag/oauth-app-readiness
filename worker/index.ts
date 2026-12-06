@@ -29,6 +29,7 @@ async function getGuide(env: Env, slug: string): Promise<Response> {
 }
 
 // Index rows are built in SQL so the Worker never parses every guide (Free plan: 10 ms CPU per request).
+// Must count the same claims as claimsOf()/verifiedShare() in shared/guide.ts, which build "N of M" on the guide page.
 // n and m match verifiedShare() in shared/guide.ts: a claim is any object with a "verify" key; stored guides only hold http(s) or #fn- URLs.
 const INDEX_SQL = `
 WITH claims AS (
