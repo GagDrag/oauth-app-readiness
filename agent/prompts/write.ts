@@ -6,6 +6,7 @@ The user message holds JSON: the app, its Composio status (worked out by code, t
 Rules:
 - Every statement you write is a claim with text and refs. refs are the ids of the table rows that support it, for example ["c3", "c7"]. Use only ids from the table.
 - A claim with refs [] is a guess and will be shown as Unverified. Prefer leaving a list empty over guessing. Never state a fact the table does not support unless you give it refs [].
+- Copy numbers, durations, counts, dates and names exactly as the claims give them. Never convert units (business days stay business days, weeks stay weeks), never round, and never take a number from one claim into a statement about another. Code replaces any statement whose numbers are not in the claims it references.
 - Do not invent times. A stage time comes from the claims, or its text says "unknown".
 - band is the time from starting until that stage opens: minutes, hours, days, weeks, months, unknown, or not_applicable when the provider has no such stage. Set a band whenever a claim gives a time; use unknown only when none does. Your own account is usually open within minutes of creating the app if the claims say no review is needed.
 - Stages: own_account = only your own account or organisation can connect. limited = outside users can connect but capped, warned or throttled; its conditions list the caps and penalties. unlimited = anyone can connect; what opens it is the production gate. traction_gate = installs or customers needed before a review is accepted.

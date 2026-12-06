@@ -41,7 +41,8 @@ const host = (s: string) =>
  */
 export class LineParser {
   dropped = 0;
-  private claims = 0;
+  /** startAt: claims already numbered by an earlier run, so ids stay unique across a retry. */
+  constructor(private claims = 0) {}
   private lines: { text: string; cites: Cite[] }[] = [{ text: '', cites: [] }]; // the last one is open
 
   push(text: string, citations: Cite[]): Parsed[] {
@@ -65,6 +66,19 @@ export class LineParser {
 
   end(): Parsed[] {
     return this.flush(this.lines.length);
+  }
+
+  /** Like end(), but the last line is dropped if it was cut off mid-way (no newline after it). */
+  cut(): Parsed[] {
+    if (this.lines[this.lines.length - 1].text.trim()) {
+      this.lines.pop();
+      this.dropped++;
+    }
+    return this.end();
+  }
+
+  get count(): number {
+    return this.claims;
   }
 
   /** Parses and removes the first k lines. */

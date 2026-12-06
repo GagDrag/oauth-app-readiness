@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { RunEvent } from '../shared/events';
 import { Guide } from '../shared/guide';
-import { runGuide } from './run';
+import { RunError, runGuide } from './run';
 
 const recorded = readFileSync(new URL('./fixtures/research-slack.jsonl', import.meta.url), 'utf8');
 
@@ -23,7 +23,7 @@ function writerReply(body: unknown, stop = 'end_turn') {
 const dc = (text: string, refs: string[]) => ({ text, refs });
 const stage = (band: string, refs: string[]) => ({ band, time: dc('as the docs say', refs), conditions: [] });
 const draft = (tracks = 1) => ({
-  summary: dc('Easy to start, slow to list.', ['c1', 'c13']),
+  summary: dc('Easy to start, slow to list.', ['c13', 'c14']),
   tracks: Array.from({ length: tracks }, () => ({
     name: 'Default scopes',
     scopes: ['channels:history'],
@@ -75,24 +75,32 @@ describe('runGuide', () => {
     expect(() => Guide.parse(guide)).not.toThrow();
     expect(guide.meta).toMatchObject({ slug: 'slack', badge: 'agent_generated', checked_on: '2026-12-06', run: { model: 'claude-sonnet-5-5' } });
     expect(guide.body.summary.level).toBe('docs');
-    expect(guide.meta.official_domains).toEqual(['docs.slack.dev', 'api.slack.com', 'slack.com', 'composio.dev']);
+    // c1 cites the Composio page but sits in section summary, so it is not about Composio and stays community
+    expect(guide.body.composio.move_when.level).toBe('community');
+    expect(guide.meta.official_domains).toEqual(['docs.slack.dev', 'api.slack.com', 'slack.com', 'docs.composio.dev']);
     expect(guide.body.gotchas[0]).toMatchObject({ level: 'unverified', verify: 'no_source' });
     const done = s.events.at(-1) as Extract<RunEvent, { type: 'done' }>;
     expect(done.cost_usd).toBeCloseTo(guide.meta.run.cost_usd, 9);
     expect(done.verified.m).toBeGreaterThan(0);
   });
 
-  it('a writer refusal sends one error event, not retryable, and rethrows', async () => {
+  it('a writer refusal sends one error event, not retryable, and rethrows with the cost of both calls', async () => {
     const s = setup([recorded, writerReply('', 'refusal')]);
-    await expect(runGuide('slack', s.sink, s.deps)).rejects.toThrow();
+    const err = await runGuide('slack', s.sink, s.deps).catch((e) => e);
+    expect(err).toBeInstanceOf(RunError);
+    expect(err.retryable).toBe(false);
+    // research (the recorded run, 0.1685) plus the refused writer call (4000 in, 3000 out at 2 / 10 per million)
+    expect(err.cost_usd).toBeCloseTo(0.1685 + 0.038, 3);
     const errors = s.events.filter((e) => e.type === 'error');
-    expect(errors).toEqual([{ type: 'error', message: 'The model declined to write a guide for this app.', retryable: false }]);
+    expect(errors).toEqual([{ type: 'error', message: 'The model declined to write a guide for this provider.', retryable: false }]);
     expect(s.events.some((e) => e.type === 'guide')).toBe(false);
   });
 
   it('a guide that fails Guide validation sends a plain error and logs the Zod message', async () => {
     const s = setup([recorded, writerReply(draft(0))]);
-    await expect(runGuide('slack', s.sink, s.deps)).rejects.toThrow();
+    const err = await runGuide('slack', s.sink, s.deps).catch((e) => e);
+    expect(err).toBeInstanceOf(RunError);
+    expect(err.cost_usd).toBeCloseTo(0.1685 + 0.038, 3);
     const errors = s.events.filter((e) => e.type === 'error');
     expect(errors).toHaveLength(1);
     expect(errors[0]).toMatchObject({ retryable: true });

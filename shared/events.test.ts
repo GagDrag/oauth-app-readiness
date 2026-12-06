@@ -18,6 +18,14 @@ describe('run events fixture', () => {
   });
 });
 
+describe('restart event', () => {
+  it('parses and round-trips over SSE', () => {
+    const e = RunEvent.parse({ type: 'restart', reason: 'Researching again.' });
+    expect(parseSse(toSse(e))).toEqual([e]);
+    expect(RunEvent.safeParse({ type: 'restart' }).success).toBe(false);
+  });
+});
+
 describe('SSE', () => {
   it('toSse then parseSse round-trips every event', () => {
     const events = lines.map((l) => RunEvent.parse(JSON.parse(l)));

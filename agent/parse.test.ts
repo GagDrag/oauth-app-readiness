@@ -109,6 +109,24 @@ describe('LineParser', () => {
     expect(out[0]).toMatchObject({ row: { text: 'Pick scopes a|b in the form.' } });
   });
 
+  it('drops a line cut off mid-way and keeps the finished ones', () => {
+    const p = new LineParser();
+    const out = [...p.push('C|cost|Free to register.\nC|cost|Slack requires a security rev', []), ...p.cut()];
+    expect(out.map((o) => o.type === 'claim' && o.row.text)).toEqual(['Free to register.']);
+    expect(p.dropped).toBe(1);
+  });
+
+  it('keeps a finished last line on cut', () => {
+    const p = new LineParser();
+    expect([...p.push('C|cost|Free.\n', []), ...p.cut()]).toHaveLength(1);
+    expect(p.dropped).toBe(0);
+  });
+
+  it('can continue numbering from an earlier run', () => {
+    const p = new LineParser(5);
+    expect([...p.push('C|cost|A', []), ...p.end()]).toMatchObject([{ row: { id: 'c6' } }]);
+  });
+
   it('numbers ids c1, c2, ... in order and only counts claims', () => {
     const { out } = run([['C|cost|A\nNF|cost|B|https://x.com\nC|cost|C\nC|cost|D\n', []]]);
     expect(out.flatMap((o) => (o.type === 'claim' ? [o.row.id] : []))).toEqual(['c1', 'c2', 'c3']);

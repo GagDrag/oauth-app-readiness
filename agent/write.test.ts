@@ -44,6 +44,50 @@ const validDraft = {
   cost: [], listing: [], customer_approval: [], steps: [], requirements: [], gotchas: [], upcoming: [], blockers: [], agent_can: [],
 };
 
+describe('writeDraft number guard', () => {
+  const claims: WriteInput['claims'] = [
+    { id: 'c1', section: 'listing', level: 'docs', text: 'The preliminary review takes up to 10 business days and the functional review up to 10 weeks.', citations: [{ url: 'https://docs.slack.dev/r', cited_text: 'up to 10 weeks for new submissions' }] },
+    { id: 'c2', section: 'traction_gate', level: 'docs', text: 'Submissions need a minimum number of active installs.', citations: [{ url: 'https://docs.slack.dev/c', cited_text: 'installed on 10 or more active workspaces' }] },
+    { id: 'c3', section: 'limited', level: 'docs', text: 'Marketplace apps get up to 1000 objects per request.', citations: [] },
+    { id: 'c4', section: 'traction_gate', level: 'docs', text: 'The minimum was cut to 5 workspaces in 2025.', citations: [] },
+  ];
+  const withText = (summary: { text: string; refs: string[] }, gotchas: { text: string; refs: string[] }[] = []) => ({ ...validDraft, summary, gotchas });
+
+  async function guard(draft: unknown) {
+    const { deps, logs } = fake([reply(JSON.stringify(draft), 'end_turn')]);
+    const out = await writeDraft({ ...input, claims }, deps);
+    return { draft: out.draft, logs: logs.filter(([m]) => m.includes('number')) };
+  }
+
+  it('replaces a claim whose numbers are not in its sources with the research text, and logs it', async () => {
+    const { draft, logs } = await guard(withText({ text: 'Review takes up to 1 week, then up to 7 weeks.', refs: ['c1'] }));
+    expect(draft.summary).toEqual({ text: claims[0].text, refs: ['c1'] });
+    expect(logs).toHaveLength(1);
+  });
+
+  it('accepts numbers found in the cited quotes, and the same number written with a thousands comma', async () => {
+    const ok = withText({ text: 'You need 10 active workspaces first.', refs: ['c2'] }, [{ text: 'Up to 1,000 objects per request.', refs: ['c3'] }]);
+    const { draft, logs } = await guard(ok);
+    expect(draft).toEqual(ok);
+    expect(logs).toHaveLength(0);
+  });
+
+  it('catches a number taken from the wrong claim', async () => {
+    const { draft } = await guard(withText({ text: 'Install on 5 active workspaces first.', refs: ['c2'] }));
+    expect(draft.summary.text).toBe(claims[1].text);
+  });
+
+  it('joins the texts of several referenced claims', async () => {
+    const { draft } = await guard(withText({ text: 'Needs 3 workspaces and 2 weeks.', refs: ['c2', 'c4'] }));
+    expect(draft.summary.text).toBe(`${claims[1].text} ${claims[3].text}`);
+  });
+
+  it('leaves claims without refs or without numbers alone', async () => {
+    const ok = withText({ text: 'Allow 4 weeks.', refs: [] }, [{ text: 'Review is manual.', refs: ['c1'] }]);
+    expect((await guard(ok)).draft).toEqual(ok);
+  });
+});
+
 describe('writeDraft', () => {
   it('returns the parsed draft and the cost, and sends the claim table as JSON with the structured-output schema', async () => {
     const { deps, calls } = fake([reply(JSON.stringify(validDraft), 'end_turn')]);
@@ -55,11 +99,12 @@ describe('writeDraft', () => {
     expect(JSON.parse(calls[0].messages[0].content).claims[0]).toEqual({ id: 'c1', section: 'cost', level: 'docs', text: 'Free.' });
   });
 
-  it('a refusal is an error that is not retryable', async () => {
+  it('a refusal is an error that is not retryable and carries the cost', async () => {
     const { deps } = fake([reply('', 'refusal')]);
     const err = await writeDraft(input, deps).catch((e) => e);
     expect(err).toBeInstanceOf(RunError);
     expect(err.retryable).toBe(false);
+    expect(err.cost_usd).toBeCloseTo((1000 * 2 + 500 * 10) / 1e6, 9);
   });
 
   it('max_tokens retries once with a higher limit, then fails', async () => {

@@ -17,6 +17,8 @@ export const RunEvent = z.discriminatedUnion('type', [
   z.strictObject({ type: z.literal('read'), url: z.string() }),
   z.strictObject({ type: z.literal('read_failed'), url: z.string(), code: z.string() }),
   z.strictObject({ type: z.literal('progress'), text: z.string() }),
+  // The research is starting again: the live view clears the claims it has shown so far.
+  z.strictObject({ type: z.literal('restart'), reason: z.string() }),
   ClaimRow.extend({ type: z.literal('claim') }),
   z.strictObject({ type: z.literal('not_found'), section: z.string(), what: z.string(), checked: z.array(z.string()) }),
   z.strictObject({ type: z.literal('guide'), guide: Guide }),

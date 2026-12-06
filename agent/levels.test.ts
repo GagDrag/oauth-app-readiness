@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { isOfficial, levelOf, weakest } from './levels';
+import { isOfficial, levelOf, officialDomains, weakest } from './levels';
 
 const cite = (url: string, cited_text = 'a short exact quote') => ({ url, cited_text });
 
@@ -38,6 +38,37 @@ describe('levelOf', () => {
 
   it('treats docs.github.com as official for GitHub', () => {
     expect(levelOf([cite('https://docs.github.com/en/apps/oauth-apps')], ['github.com'])).toBe('docs');
+  });
+
+  it('never treats GitHub user content as official, even with github.com in DOMAINS', () => {
+    for (const url of [
+      'https://gist.github.com/x/abc',
+      'https://github.com/randomuser/slack-tips/blob/main/README.md',
+      'https://github.com/a/b/pull/3',
+      'https://github.com/a/b/wiki/Review',
+      'https://github.com/slackapi',
+      'https://raw.githubusercontent.com/a/b/main/README.md',
+      'https://someone.github.io/slack-guide',
+    ]) {
+      expect(levelOf([cite(url)], ['github.com', 'github.io', 'githubusercontent.com']), url).toBe('community');
+    }
+  });
+
+  it('ignores public suffixes and shared hosting in DOMAINS', () => {
+    const listed = ['co.uk', 'github.io', 'vercel.app', 'netlify.app', 'pages.dev', 'blogspot.com', 'com.au', 'uk', 'reddit.com'];
+    for (const url of ['https://randomblog.co.uk/x', 'https://anyone.github.io/x', 'https://a.vercel.app/x', 'https://b.netlify.app/x', 'https://c.pages.dev/x', 'https://d.blogspot.com/x', 'https://shop.com.au/x']) {
+      expect(levelOf([cite(url)], listed), url).toBe('community');
+    }
+    expect(officialDomains([...listed, 'slack.com', 'Docs.Slack.dev'])).toEqual(['slack.com', 'docs.slack.dev']);
+  });
+
+  it('treats only docs.composio.dev and composio.dev/auth as official, and only for claims about Composio', () => {
+    const docsPage = [cite('https://docs.composio.dev/toolkits/slack.md')];
+    expect(levelOf(docsPage, [], true)).toBe('docs');
+    expect(levelOf([cite('https://composio.dev/auth/slack')], [], true)).toBe('docs');
+    expect(levelOf([cite('https://composio.dev/blog/slack-review-takes-2-days')], ['composio.dev'], true)).toBe('community');
+    expect(levelOf(docsPage, ['docs.composio.dev', 'composio.dev'], false)).toBe('community');
+    expect(officialDomains(['docs.composio.dev', 'dashboard.composio.dev', 'slack.com'])).toEqual(['slack.com']);
   });
 
   it('gives unverified to an uncited claim', () => {

@@ -18,15 +18,22 @@ export type Deps = {
   log: (message: string, data?: unknown) => void;
 };
 
-/** An error whose message is fit to show users. Any other error is shown as a generic failure. */
+export const GENERIC_ERROR = 'Something went wrong while writing this guide. Try again in a few minutes.';
+
+/** An error whose message is fit to show users, with what the run had spent when it failed (for the daily cap). */
 export class RunError extends Error {
   constructor(
     message: string,
     readonly retryable: boolean,
+    readonly cost_usd = 0,
   ) {
     super(message);
   }
 }
+
+/** err as a RunError that also counts `spent`; any other error becomes the generic, retryable one. */
+export const withCost = (err: unknown, spent: number) =>
+  err instanceof RunError ? new RunError(err.message, err.retryable, err.cost_usd + spent) : new RunError(GENERIC_ERROR, true, spent);
 
 /**
  * Researches an app, writes its guide and sends every step to sink (spec section 6).
@@ -35,6 +42,7 @@ export class RunError extends Error {
 export async function runGuide(query: string, sink: Sink, deps: Deps): Promise<Guide> {
   const t0 = deps.now();
   const seconds = () => Math.round((deps.now() - t0) / 100) / 10;
+  let spent = 0; // USD of the calls that finished, so a failed run still reports what it cost
   try {
     const n = normalise(query);
     if ('error' in n) throw new RunError(n.error, false);
@@ -43,8 +51,9 @@ export async function runGuide(query: string, sink: Sink, deps: Deps): Promise<G
     await sink({ type: 'composio', status, toolkit: n.toolkit });
 
     const r = await research({ query, app: n.app, toolkit: n.toolkit, toolkitPageUrl: toolkitPageUrl(n.toolkit) }, sink, deps);
+    spent = r.costUsd;
     const w = await writeDraft({ app: n.app, composio_status: status, claims: r.claims, notFound: r.notFound }, deps);
-    const cost = r.costUsd + w.costUsd;
+    const cost = (spent += w.costUsd);
     const today = new Date(deps.now()).toISOString().slice(0, 10);
     let guide: Guide;
     try {
@@ -61,12 +70,9 @@ export async function runGuide(query: string, sink: Sink, deps: Deps): Promise<G
     await sink({ type: 'done', slug: n.slug, cost_usd: run.cost_usd, seconds: run.seconds, verified: verifiedShare(verified) });
     return verified;
   } catch (err) {
-    deps.log('runGuide failed', { error: err instanceof Error ? err.message : String(err) });
-    await sink({
-      type: 'error',
-      message: err instanceof RunError ? err.message : 'Something went wrong while writing this guide. Try again in a few minutes.',
-      retryable: err instanceof RunError ? err.retryable : true,
-    });
-    throw err;
+    const e = withCost(err, spent);
+    deps.log('runGuide failed', { error: err instanceof Error ? err.message : String(err), cost_usd: e.cost_usd });
+    await sink({ type: 'error', message: e.message, retryable: e.retryable });
+    throw e;
   }
 }

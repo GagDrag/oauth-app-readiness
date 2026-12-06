@@ -21,6 +21,7 @@ C|<section>|<one fact in one plain sentence>
 NF|<section>|<what you could not find>|<url you checked>,<url you checked>
 DOMAINS|<host>,<host>
 
+- Facts about Composio itself (its managed app, default scopes, auth config, redirect URI) go in section composio.
 - <section> is one of: summary, scopes, own_account, limited, unlimited, traction_gate, composio, cost, listing, customer_approval, steps, requirements, gotchas, upcoming, blockers, agent_can.
 - Write each C line straight after the source that supports it, so it carries a citation.
 - Back every C line with a citation of the search result or fetched page it comes from, using your built-in citations. Do not type quotes, URLs or source names into the line: the citation carries them. A C line without a citation will be shown as Unverified.

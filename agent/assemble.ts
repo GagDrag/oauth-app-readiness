@@ -9,6 +9,14 @@ export type RunInfo = { slug: string; app: string; toolkit: string; today: strin
 const isDraftClaim = (v: unknown): v is DraftClaim =>
   !!v && typeof v === 'object' && !Array.isArray(v) && Object.keys(v).sort().join() === 'refs,text';
 
+/** A copy of a draft body with every draft claim replaced by fn(claim). */
+export function mapDraftClaims<T>(node: unknown, fn: (c: DraftClaim) => T): unknown {
+  if (isDraftClaim(node)) return fn(node);
+  if (Array.isArray(node)) return node.map((v) => mapDraftClaims(v, fn));
+  if (node && typeof node === 'object') return Object.fromEntries(Object.entries(node).map(([k, v]) => [k, mapDraftClaims(v, fn)]));
+  return node;
+}
+
 /** Throws a ZodError when the result breaks a guide rule. */
 export function assemble(draft: GuideDraft, claims: ResearchClaim[], notFound: NotFound[], info: RunInfo): Guide {
   const byId = new Map(claims.map((c) => [c.id, c]));
@@ -20,19 +28,12 @@ export function assemble(draft: GuideDraft, claims: ResearchClaim[], notFound: N
       .flatMap((c) => c.citations.map((x) => ({ url: x.url, quote: x.cited_text })))
       .filter((s) => !seen.has(s.url + '\n' + s.quote) && !!seen.add(s.url + '\n' + s.quote));
     return {
-      text: text.trim() || 'Unknown.',
+      text: text.trim() || 'Not found.',
       level: sources.length ? weakest(used.map((c) => c.level)) : 'unverified',
       sources,
       checked_on: info.today,
       verify: sources.length ? 'pending' : 'no_source',
     };
-  };
-
-  const walk = (node: unknown): unknown => {
-    if (isDraftClaim(node)) return toClaim(node);
-    if (Array.isArray(node)) return node.map(walk);
-    if (node && typeof node === 'object') return Object.fromEntries(Object.entries(node).map(([k, v]) => [k, walk(v)]));
-    return node;
   };
 
   const meta: Meta = {
@@ -48,5 +49,5 @@ export function assemble(draft: GuideDraft, claims: ResearchClaim[], notFound: N
     official_domains: info.official_domains,
     run: { model: info.model, cost_usd: info.cost_usd, seconds: info.seconds },
   };
-  return Guide.parse({ meta, body: walk(draft) });
+  return Guide.parse({ meta, body: mapDraftClaims(draft, toClaim) });
 }

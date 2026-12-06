@@ -101,7 +101,7 @@ describe('assemble', () => {
 
   it('fills empty draft text so the guide stays valid', () => {
     const out = assemble(draft({ summary: dc('  ', []) }), claims, [], info);
-    expect(out.body.summary.text).toBe('Unknown.');
+    expect(out.body.summary.text).toBe('Not found.');
   });
 
   it('throws a Zod error when the body breaks a guide rule', () => {

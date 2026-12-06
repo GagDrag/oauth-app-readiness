@@ -180,10 +180,14 @@ describe('research, crafted turns', () => {
     const { calls, result, events } = await run([uncited(), cited()], 'acme', '');
     expect(calls).toHaveLength(2);
     expect(result.claims).toHaveLength(1);
-    expect(result.claims[0]).toMatchObject({ id: 'c1', level: 'community', text: 'Public apps need a review.' });
+    // ids continue after the first run's c1-c5, so the live view never sees two claims with one id
+    expect(result.claims[0]).toMatchObject({ id: 'c6', level: 'community', text: 'Public apps need a review.' });
     expect(result.costUsd).toBeCloseTo(2 * (3550 / 1e6) + 0.01, 8);
     expect(result.usage.output_tokens).toBe(400);
-    expect(events).toContainEqual({ type: 'progress', text: 'The sources did not come through. Researching again.' });
+    const types = events.map((e) => e.type);
+    expect(events).toContainEqual({ type: 'restart', reason: 'The sources did not come through. Researching again.' });
+    expect(types.indexOf('restart')).toBeGreaterThan(types.lastIndexOf('claim', 4));
+    expect(types.indexOf('restart')).toBeLessThan(types.indexOf('search'));
   });
 
   it('fails with a retryable error when the retry has no citations either', async () => {
@@ -192,10 +196,76 @@ describe('research, crafted turns', () => {
     expect(err).toBeInstanceOf(RunError);
     expect(err.retryable).toBe(true);
     expect(err.message).toMatch(/no sources/);
+    expect(err.cost_usd).toBeCloseTo(2 * (3550 / 1e6), 8);
   });
 
-  it('throws on a refusal', async () => {
-    await expect(run([turn([], 'refusal')], 'acme', '')).rejects.toThrow(/declined/);
+  it('a refusal is a RunError that is not retryable and carries its cost', async () => {
+    const { RunError } = await import('./run');
+    const err = await run([turn([], 'refusal')], 'acme', '').catch((e) => e);
+    expect(err).toBeInstanceOf(RunError);
+    expect(err.message).toMatch(/declined/);
+    expect(err.retryable).toBe(false);
+    expect(err.cost_usd).toBeCloseTo(3550 / 1e6, 8);
+  });
+
+  it('drops a claim line cut off by max_tokens', async () => {
+    const { result } = await run([turn([{ type: 'text', text: 'C|cost|Registering is free.\nC|cost|Slack requires a security rev' }], 'max_tokens')], 'acme', '');
+    expect(result.claims.map((c) => c.text)).toEqual(['Registering is free.']);
+    expect(result.dropped).toBe(1);
+  });
+
+  it('keeps only the last DOMAINS line and drops shared hosts and public suffixes from it', async () => {
+    const { result } = await run(
+      [turn([{ type: 'text', text: 'DOMAINS|slack.com\nC|cost|Free.\nDOMAINS|github.io,co.uk,evil.example,docs.composio.dev' }], 'end_turn')],
+      'acme',
+      '',
+    );
+    expect(result.domains).toEqual(['evil.example']);
+  });
+
+  it('lists docs.composio.dev as official for an app in Composio', async () => {
+    const { result } = await run([turn([{ type: 'text', text: 'DOMAINS|slack.com' }], 'end_turn')]);
+    expect(result.domains).toEqual(['slack.com', 'docs.composio.dev']);
+  });
+
+  it('parses a large run quickly (Workers Free has 10 ms of CPU per request)', async () => {
+    const page = 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. '.repeat(450); // about 25 KB
+    const blocks: any[] = [];
+    for (let i = 0; i < 8; i++) {
+      blocks.push({ type: 'server_tool_use', id: `f${i}`, name: 'web_fetch', input: { url: `https://docs.acme.com/p${i}` } });
+      blocks.push({
+        type: 'web_fetch_tool_result',
+        tool_use_id: `f${i}`,
+        content: { type: 'web_fetch_result', url: `https://docs.acme.com/p${i}`, retrieved_at: null, content: { type: 'document', title: null, citations: { enabled: true }, source: { type: 'text', media_type: 'text/plain', data: page + i } } },
+      });
+    }
+    for (let i = 0; i < 300; i++) {
+      blocks.push({ type: 'text', text: `${i ? '\n' : ''}C|gotchas|Fact number ${i}.` });
+      blocks.push({ type: 'text', text: '', citations: [{ type: 'char_location', cited_text: 'consectetur adipiscing elit', document_index: i % 8, document_title: null, start_char_index: 0, end_char_index: 10, file_id: null }] });
+    }
+    const body = turn(blocks, 'end_turn');
+    // Our overhead is measured against a plain SDK replay of the same stream, so a slow machine does not fail the test.
+    const sdkOnly = async () => {
+      const s = BetaMessageStream.fromReadableStream(new ReadableStream({ start: (c) => (c.enqueue(new TextEncoder().encode(body)), c.close()) }));
+      for await (const _ of s);
+      await s.finalMessage();
+    };
+    const time = async (f: () => Promise<unknown>) => {
+      let best = Infinity;
+      for (let i = 0; i < 4; i++) {
+        const t0 = performance.now();
+        await f();
+        best = Math.min(best, performance.now() - t0);
+      }
+      return best;
+    };
+    const sdkMs = await time(sdkOnly);
+    const ourMs = await time(() => run([body], 'acme', ''));
+    const { result } = await run([body], 'acme', '');
+    expect(result.claims).toHaveLength(300);
+    expect(result.claims[7].citations[0].url).toBe('https://docs.acme.com/p7');
+    // Measured: SDK about 30 ms, ours about 15 ms more. The old page-search lookup added about 500 ms.
+    expect(ourMs - sdkMs).toBeLessThan(60);
   });
 
   it('puts the JSON-encoded query and the toolkit page in the user message', async () => {

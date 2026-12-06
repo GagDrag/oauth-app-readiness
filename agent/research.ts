@@ -3,10 +3,10 @@ import type Anthropic from '@anthropic-ai/sdk';
 import type { ClaimRow } from '../shared/events';
 import type { Level } from '../shared/guide';
 import { BETAS, costUsd, MODELS, PRICES, RESEARCH, TOOLS, type Usage } from './config';
-import { levelOf } from './levels';
+import { levelOf, officialDomains } from './levels';
 import { LineParser, type Cite, type Parsed } from './parse';
 import { RESEARCH_PROMPT } from './prompts/research';
-import { RunError, type Deps, type Sink } from './run';
+import { RunError, withCost, type Deps, type Sink } from './run';
 
 export type ResearchInput = { query: string; app: string; toolkit: string; toolkitPageUrl: string };
 export type ResearchClaim = ClaimRow & { level: Level };
@@ -23,9 +23,6 @@ export type ResearchResult = {
 };
 
 type Block = Anthropic.Beta.BetaContentBlock;
-
-// Composio's own docs are official for what Composio does.
-const ALWAYS_OFFICIAL = ['composio.dev'];
 
 export const toolkitPageUrl = (toolkit: string) => (toolkit ? `https://docs.composio.dev/toolkits/${toolkit}.md` : '');
 
@@ -71,12 +68,14 @@ export function researchParams(input: ResearchInput) {
 
 /** Runs the research call; a run whose claim lines carry no citation at all is retried once, and both runs are paid for. */
 export async function research(input: ResearchInput, sink: Sink, deps: Deps): Promise<ResearchResult> {
-  const first = await researchOnce(input, sink, deps);
+  const first = await researchOnce(input, sink, deps, 0);
   if (!first.uncited) return first.result;
-  deps.log('research: no claim line has a citation, retrying once', { claims: first.result.claims.length });
-  await sink({ type: 'progress', text: 'The sources did not come through. Researching again.' });
-  const second = await researchOnce(input, sink, deps);
   const a = first.result;
+  deps.log('research: no claim line has a citation, retrying once', { claims: a.claims.length });
+  await sink({ type: 'restart', reason: 'The sources did not come through. Researching again.' });
+  const second = await researchOnce(input, sink, deps, a.claims.length).catch((err) => {
+    throw withCost(err, a.costUsd);
+  });
   const b = second.result;
   const both = {
     ...b,
@@ -90,16 +89,15 @@ export async function research(input: ResearchInput, sink: Sink, deps: Deps): Pr
     },
   };
   if (second.uncited) {
-    // shortcut: the cost of the failed runs is only logged; attach it to RunError if the Worker must charge it to the daily cap.
     deps.log('research: still no citations after the retry', { cost_usd: both.costUsd });
-    throw new RunError('The research found no sources this time. Try again in a minute.', true);
+    throw new RunError('The research found no sources this time. Try again in a minute.', true, both.costUsd);
   }
   return both;
 }
 
-async function researchOnce(input: ResearchInput, sink: Sink, deps: Deps): Promise<{ result: ResearchResult; uncited: boolean }> {
+async function researchOnce(input: ResearchInput, sink: Sink, deps: Deps, startAt: number): Promise<{ result: ResearchResult; uncited: boolean }> {
   const params = researchParams(input);
-  const parser = new LineParser();
+  const parser = new LineParser(startAt);
   const pages = new Map<string, string>();
   const docs: string[] = []; // URL of each fetched document, in order, for document_index
   const toolInput = new Map<string, string>(); // server_tool_use id -> url or query
@@ -120,17 +118,15 @@ async function researchOnce(input: ResearchInput, sink: Sink, deps: Deps): Promi
         const { type, ...nf } = p;
         notFound.push(nf);
         await sink(p);
-      } else domains.push(...p.hosts.filter((h) => !domains.includes(h)));
+      } else domains.splice(0, domains.length, ...p.hosts); // only the last DOMAINS line counts
     }
   };
 
-  // A fetch citation names a document, not a URL: find the page that holds the quote, else use the index.
+  // A fetch citation names the n-th fetched document of the conversation (checked on the recorded Slack run).
   const citeOf = (c: Anthropic.Beta.BetaTextCitation): Cite | undefined => {
     if (c.type === 'web_search_result_location') return { url: c.url, cited_text: c.cited_text };
-    if (c.type === 'search_result_location') return undefined;
-    const squash = (s: string) => s.replace(/\s+/g, ' ').trim();
-    const quote = squash(c.cited_text);
-    const url = (quote && docs.find((u) => squash(pages.get(u) ?? '').includes(quote))) || docs[c.document_index];
+    if (c.type !== 'char_location' && c.type !== 'page_location' && c.type !== 'content_block_location') return undefined;
+    const url = docs[c.document_index];
     return url ? { url, cited_text: c.cited_text } : undefined;
   };
 
@@ -170,45 +166,53 @@ async function researchOnce(input: ResearchInput, sink: Sink, deps: Deps): Promi
     }
   };
 
-  for (let resume = 0; ; resume++) {
-    const stream = deps.anthropic.beta.messages.stream({ ...params, ...(container ? { container } : {}) });
-    const done: Block[] = [];
-    stream.on('streamEvent', (event, snapshot) => {
-      if (event.type === 'content_block_stop') done.push(snapshot.content[event.index]);
-    });
-    for await (const _ of stream) {
+  let stop: string | null = null;
+  try {
+    for (let resume = 0; ; resume++) {
+      const stream = deps.anthropic.beta.messages.stream({ ...params, ...(container ? { container } : {}) });
+      const done: Block[] = [];
+      stream.on('streamEvent', (event, snapshot) => {
+        if (event.type === 'content_block_stop') done.push(snapshot.content[event.index]);
+      });
+      for await (const _ of stream) {
+        while (done.length) await onBlock(done.shift()!);
+      }
+      const message = await stream.finalMessage();
       while (done.length) await onBlock(done.shift()!);
-    }
-    const message = await stream.finalMessage();
-    while (done.length) await onBlock(done.shift()!);
 
-    const n = message.usage.server_tool_use?.web_search_requests ?? 0;
-    searches += n;
-    // shortcut: a server-side fallback turn is priced at the researcher's rates; price per usage.iterations entry if fallbacks get common.
-    cost += costUsd(PRICES[message.model] ? message.model : MODELS.research, message.usage, n);
-    usage.input_tokens += message.usage.input_tokens;
-    usage.output_tokens += message.usage.output_tokens;
-    usage.cache_read_input_tokens += message.usage.cache_read_input_tokens ?? 0;
-    usage.cache_creation_input_tokens += message.usage.cache_creation_input_tokens ?? 0;
-    container = message.container?.id ?? container;
+      const n = message.usage.server_tool_use?.web_search_requests ?? 0;
+      searches += n;
+      // shortcut: a server-side fallback turn is priced at the researcher's rates; price per usage.iterations entry if fallbacks get common.
+      cost += costUsd(PRICES[message.model] ? message.model : MODELS.research, message.usage, n);
+      usage.input_tokens += message.usage.input_tokens;
+      usage.output_tokens += message.usage.output_tokens;
+      usage.cache_read_input_tokens += message.usage.cache_read_input_tokens ?? 0;
+      usage.cache_creation_input_tokens += message.usage.cache_creation_input_tokens ?? 0;
+      container = message.container?.id ?? container;
 
-    if (message.stop_reason === 'refusal') throw new Error('The research call was declined by the model.');
-    if (message.stop_reason !== 'pause_turn') break;
-    if (resume >= RESEARCH.max_resumes) {
-      deps.log('research: still paused after the last resume, keeping what was found', { resumes: resume });
-      break;
+      stop = message.stop_reason;
+      if (stop === 'refusal') throw new RunError('The model declined to research this provider.', false);
+      if (message.stop_reason !== 'pause_turn') break;
+      if (resume >= RESEARCH.max_resumes) {
+        deps.log('research: still paused after the last resume, keeping what was found', { resumes: resume });
+        break;
+      }
+      params.messages = [...params.messages, { role: 'assistant', content: message.content }];
     }
-    params.messages = [...params.messages, { role: 'assistant', content: message.content }];
+  } catch (err) {
+    throw withCost(err, cost);
   }
-  await emit(parser.end());
+  // A line cut off by max_tokens or a last pause is unfinished: drop it rather than keep half a claim.
+  await emit(stop === 'end_turn' ? parser.end() : parser.cut());
   // No citation on any claim line: seen when the tools ran from code execution (see allowed_callers) and once with direct calls.
   const uncited = rows.length >= 5 && rows.every((r) => r.citations.length === 0);
 
-  const official = [...domains, ...ALWAYS_OFFICIAL];
+  const official = officialDomains(domains);
   const result = {
-    claims: rows.map((r) => ({ ...r, level: levelOf(r.citations, official) })),
+    claims: rows.map((r) => ({ ...r, level: levelOf(r.citations, official, r.section === 'composio') })),
     notFound,
-    domains: official, // every host treated as official, shown in the guide's meta.official_domains
+    // every host treated as official, shown in the guide's meta.official_domains
+    domains: [...official, ...(input.toolkit ? ['docs.composio.dev'] : [])],
     pages,
     usage,
     costUsd: cost,
