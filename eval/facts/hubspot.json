@@ -1,0 +1,27 @@
+[
+  {
+    "fact": "An unlisted HubSpot marketplace-distribution app can be installed in at most 25 accounts until it is listed on the HubSpot Marketplace.",
+    "why_it_matters": "It is the cap you hit before HubSpot's review, and the reason the listing is HubSpot's production gate.",
+    "source": "https://developers.hubspot.com/docs/apps/developer-platform/build-apps/manage-apps-in-hubspot"
+  },
+  {
+    "fact": "Users installing an unlisted HubSpot app see an unverified-app warning and must type \"I accept the risk\" to connect.",
+    "why_it_matters": "The warning applies to every install before listing and is a known blocker for customers.",
+    "source": "https://developers.hubspot.com/docs/apps/developer-platform/build-apps/manage-apps-in-hubspot"
+  },
+  {
+    "fact": "A HubSpot Marketplace listing can only be submitted after at least 3 unaffiliated production accounts have used the app successfully in the past 30 days.",
+    "why_it_matters": "Recruiting these customers is the biggest time driver before unlimited installs.",
+    "source": "https://developers.hubspot.com/docs/apps/developer-platform/list-apps/listing-your-app/app-marketplace-listing-requirements"
+  },
+  {
+    "fact": "Composio's managed HubSpot app is still awaiting HubSpot approval, so users connecting through it also see the unverified-app warning.",
+    "why_it_matters": "Starting on the managed app does not avoid the warning, and moving to your own app later forces every user to reconnect.",
+    "source": "https://docs.composio.dev/toolkits/hubspot.md"
+  },
+  {
+    "fact": "To be listed, a HubSpot app where an AI decides which CRM actions to take must enforce user-level permissions, and an account-level app cannot be converted to user-level later.",
+    "why_it_matters": "An AI-agent product built account-level must be rebuilt as a new app, with new installs, before it can be listed.",
+    "source": "https://developers.hubspot.com/docs/apps/developer-platform/list-apps/listing-your-app/marketplace-restrictions"
+  }
+]

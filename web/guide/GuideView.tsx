@@ -3,6 +3,7 @@
 import type { Claim, Guide } from '../../shared/guide';
 
 const LEVEL_LABEL = { tested: 'Tested by us', docs: 'Docs say', community: 'Community reports', unverified: 'Unverified' } as const;
+const STAGE_LABEL = { own_account: 'Your own account', limited: 'Limited outside use', unlimited: 'Unlimited use' } as const; // GLOSSARY "Stage"
 const isHttp = (url: string) => /^https?:\/\//i.test(url);
 
 function ClaimText({ claim }: { claim: Claim }) {
@@ -11,8 +12,8 @@ function ClaimText({ claim }: { claim: Claim }) {
       <span className={`level level-${claim.level}`}>{LEVEL_LABEL[claim.level]}</span>
       {claim.text}
       {claim.verify === 'pending' && claim.sources.length > 0 && <small> (checking)</small>}
-      {claim.sources.filter((s) => isHttp(s.url)).map((s) => (
-        <small key={s.url}>
+      {claim.sources.filter((s) => isHttp(s.url)).map((s, i) => (
+        <small key={i}>
           {' '}
           <a href={s.url} rel="noopener noreferrer">
             source
@@ -50,8 +51,8 @@ export default function GuideView({ guide }: { guide: Guide }) {
       <p>
         <ClaimText claim={body.summary} />
       </p>
-      {body.tracks.map((t) => (
-        <section key={t.name}>
+      {body.tracks.map((t, i) => (
+        <section key={i}>
           <h2>{t.name}</h2>
           <p>
             Difficulty: {t.difficulty.replaceAll('_', ' ')} · cost to unlimited use: {t.cost_to_unlimited}
@@ -59,7 +60,7 @@ export default function GuideView({ guide }: { guide: Guide }) {
           <ul>
             {(['own_account', 'limited', 'unlimited'] as const).map((k) => (
               <li key={k}>
-                {k.replace('_', ' ')} ({t.stages[k].band.replace('_', ' ')}): <ClaimText claim={t.stages[k].time} />
+                {STAGE_LABEL[k]} ({t.stages[k].band.replace('_', ' ')}): <ClaimText claim={t.stages[k].time} />
                 {t.stages[k].conditions.length > 0 && (
                   <ul>
                     {t.stages[k].conditions.map((c, i) => (
@@ -88,8 +89,8 @@ export default function GuideView({ guide }: { guide: Guide }) {
       <section>
         <h2>Requirements</h2>
         <ul>
-          {body.requirements.map((r) => (
-            <li key={r.item}>
+          {body.requirements.map((r, i) => (
+            <li key={i}>
               {r.item} ({r.need.replace('_', ' ')}): <ClaimText claim={r.claim} />
             </li>
           ))}
@@ -108,8 +109,8 @@ export default function GuideView({ guide }: { guide: Guide }) {
           <ul>
             {meta.not_found.map((n, i) => (
               <li key={i}>
-                {n.what} Checked: {n.checked.filter(isHttp).map((u) => (
-                  <a key={u} href={u} rel="noopener noreferrer">
+                {n.what} Checked: {n.checked.filter(isHttp).map((u, j) => (
+                  <a key={j} href={u} rel="noopener noreferrer">
                     {u}{' '}
                   </a>
                 ))}
