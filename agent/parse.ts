@@ -41,8 +41,8 @@ const host = (s: string) =>
  */
 export class LineParser {
   dropped = 0;
-  /** startAt: claims already numbered by an earlier run, so ids stay unique across a retry. */
-  constructor(private claims = 0) {}
+  /** ids: the counter shared by every parser of one research run (parallel calls, retries), so no two claims get one id. */
+  constructor(private ids = { n: 0 }) {}
   private lines: { text: string; cites: Cite[] }[] = [{ text: '', cites: [] }]; // the last one is open
 
   push(text: string, citations: Cite[]): Parsed[] {
@@ -90,7 +90,7 @@ export class LineParser {
   }
 
   get count(): number {
-    return this.claims;
+    return this.ids.n;
   }
 
   /** Parses and removes the first k lines. */
@@ -121,7 +121,7 @@ export class LineParser {
         while (words.length > 1 && (!words[words.length - 1].trim() || (onlyUrls(words[words.length - 1]) && /[.!?]\s*$/.test(words[words.length - 2])))) words.pop();
         const text = words.join('|').trim();
         if (!sec.trim() || !text) return 'malformed';
-        return { type: 'claim', row: { id: `c${++this.claims}`, section: section(sec), text, citations } };
+        return { type: 'claim', row: { id: `c${++this.ids.n}`, section: section(sec), text, citations } };
       }
       case 'NF': {
         const [sec = '', what = '', urls = ''] = rest;

@@ -3,6 +3,7 @@ import type Anthropic from '@anthropic-ai/sdk';
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import type { RunEvent } from '../shared/events';
+import { SUBJECTS, type Subject } from './prompts/research';
 import { research, toolkitPageUrl } from './research';
 
 const body = (ndjson: string) =>
@@ -13,16 +14,21 @@ const body = (ndjson: string) =>
     },
   });
 
-/** A fake client that replays one recorded turn per stream() call and keeps the params it got. */
-function fakeClient(turns: string[]) {
+/**
+ * A fake client that replays recorded turns per research call and keeps the params it got. Turns given as a list go to the
+ * provider call; the Composio call then gets one empty, unpriced turn.
+ */
+function fakeClient(turns: string[] | Partial<Record<Subject, string[]>>) {
+  const queues: Partial<Record<Subject, string[]>> = Array.isArray(turns) ? { provider: turns, composio: [idle()] } : turns;
   const calls: any[] = [];
   const anthropic = {
     beta: {
       messages: {
-        stream: (params: unknown) => {
-          calls.push(structuredClone(params));
-          const next = turns.shift();
-          if (!next) throw new Error('no more recorded turns');
+        stream: (params: any) => {
+          const subject: Subject = String(params.messages[0].content).includes(SUBJECTS.composio) ? 'composio' : 'provider';
+          calls.push({ subject, ...structuredClone(params) });
+          const next = queues[subject]?.shift();
+          if (!next) throw new Error(`no more recorded turns for ${subject}`);
           return BetaMessageStream.fromReadableStream(body(next));
         },
       },
@@ -31,7 +37,7 @@ function fakeClient(turns: string[]) {
   return { anthropic, calls };
 }
 
-async function run(turns: string[], query = 'slack', toolkit = 'slack') {
+async function run(turns: string[] | Partial<Record<Subject, string[]>>, query = 'slack', toolkit = 'slack') {
   const events: RunEvent[] = [];
   const logs: string[] = [];
   const { anthropic, calls } = fakeClient(turns);
@@ -45,7 +51,8 @@ async function run(turns: string[], query = 'slack', toolkit = 'slack') {
 }
 
 // Builds the raw stream events of one turn from finished blocks, the way the API streams them.
-function turn(blocks: any[], stop: string, searches = 0) {
+function turn(blocks: any[], stop: string, searches = 0, paid = true) {
+  const n = (x: number) => (paid ? x : 0);
   const ev: unknown[] = [
     {
       type: 'message_start',
@@ -70,11 +77,12 @@ function turn(blocks: any[], stop: string, searches = 0) {
   ev.push({
     type: 'message_delta',
     delta: { stop_reason: stop, stop_sequence: null, container: { id: 'container_1', expires_at: '2026-12-06T18:00:00Z' } },
-    usage: { input_tokens: 100, output_tokens: 200, cache_read_input_tokens: 1000, cache_creation_input_tokens: 500, server_tool_use: { web_search_requests: searches, web_fetch_requests: 0 } },
+    usage: { input_tokens: n(100), output_tokens: n(200), cache_read_input_tokens: n(1000), cache_creation_input_tokens: n(500), server_tool_use: { web_search_requests: searches, web_fetch_requests: 0 } },
   });
   ev.push({ type: 'message_stop' });
   return ev.map((e) => JSON.stringify(e)).join('\n') + '\n';
 }
+const idle = () => turn([], 'end_turn', 0, false);
 
 const searchUse = { type: 'server_tool_use', id: 'srv_1', name: 'web_search', input: { query: 'acme oauth review' } };
 const searchResult = { type: 'web_search_tool_result', tool_use_id: 'srv_1', content: [{ type: 'web_search_result', url: 'https://docs.acme.com/oauth', title: 'OAuth', encrypted_content: 'x', page_age: null }] };
@@ -155,19 +163,22 @@ describe('research, crafted turns', () => {
       'acme',
       '',
     );
-    expect(calls).toHaveLength(2);
-    expect(calls[1].container).toBe('container_1');
-    expect(calls[1].messages).toHaveLength(2);
-    expect(calls[1].messages[1].role).toBe('assistant');
-    expect(calls[1].messages[1].content.map((b: any) => b.type)).toEqual(['server_tool_use', 'web_search_tool_result', 'text']);
+    const provider = calls.filter((c) => c.subject === 'provider');
+    expect(provider).toHaveLength(2);
+    expect(provider[1].container).toBe('container_1');
+    expect(provider[1].messages).toHaveLength(2);
+    expect(provider[1].messages[1].role).toBe('assistant');
+    expect(provider[1].messages[1].content.map((b: any) => b.type)).toEqual(['server_tool_use', 'web_search_tool_result', 'text']);
+    // both calls started before the provider call resumed: they run in parallel
+    expect(calls.map((c) => c.subject)).toEqual(['provider', 'composio', 'provider']);
     expect(result.claims.map((c) => c.text)).toEqual(['Registering is free.', 'Second.']);
     expect(events.filter((e) => e.type === 'claim')).toHaveLength(2);
   });
 
   it('stops after 3 resumes and keeps what it found', async () => {
-    const paused = () => turn([{ type: 'text', text: 'C|cost|Still going.\n' }], 'pause_turn');
-    const { calls, result, logs } = await run([paused(), paused(), paused(), paused(), paused()], 'acme', '');
-    expect(calls).toHaveLength(4);
+    const paused = (i: number) => turn([{ type: 'text', text: `C|cost|Still going ${i}.\n` }], 'pause_turn');
+    const { calls, result, logs } = await run([1, 2, 3, 4, 5].map(paused), 'acme', '');
+    expect(calls.filter((c) => c.subject === 'provider')).toHaveLength(4);
     expect(result.claims).toHaveLength(4);
     expect(logs.some((l) => l.includes('still paused'))).toBe(true);
   });
@@ -178,7 +189,7 @@ describe('research, crafted turns', () => {
 
   it('retries once when no claim line has a citation, keeps the second run and pays for both', async () => {
     const { calls, result, events } = await run([uncited(), cited()], 'acme', '');
-    expect(calls).toHaveLength(2);
+    expect(calls.filter((c) => c.subject === 'provider')).toHaveLength(2);
     expect(result.claims).toHaveLength(1);
     // ids continue after the first run's c1-c5, so the live view never sees two claims with one id
     expect(result.claims[0]).toMatchObject({ id: 'c6', level: 'community', text: 'Public apps need a review.' });
@@ -199,13 +210,13 @@ describe('research, crafted turns', () => {
     expect(err.cost_usd).toBeCloseTo(2 * (3550 / 1e6), 8);
   });
 
-  it('a refusal is a RunError that is not retryable and carries its cost', async () => {
+  it('a refusal is a RunError that is not retryable and carries the cost of both calls', async () => {
     const { RunError } = await import('./run');
-    const err = await run([turn([], 'refusal')], 'acme', '').catch((e) => e);
+    const err = await run({ provider: [turn([], 'refusal')], composio: [turn([], 'end_turn')] }, 'acme', '').catch((e) => e);
     expect(err).toBeInstanceOf(RunError);
     expect(err.message).toMatch(/declined/);
     expect(err.retryable).toBe(false);
-    expect(err.cost_usd).toBeCloseTo(3550 / 1e6, 8);
+    expect(err.cost_usd).toBeCloseTo(2 * (3550 / 1e6), 8);
   });
 
   it('drops a claim line cut off by max_tokens', async () => {
@@ -268,11 +279,58 @@ describe('research, crafted turns', () => {
     expect(ourMs - sdkMs).toBeLessThan(60);
   });
 
-  it('puts the JSON-encoded query and the toolkit page in the user message', async () => {
+  it('gives each call the JSON-encoded query and its own questions, and only the Composio call the toolkit page', async () => {
     const { calls } = await run([turn([], 'end_turn')], 'slack', 'slack');
-    const msg = calls[0].messages[0].content as string;
-    expect(msg).toContain(JSON.stringify({ query: 'slack', app: 'slack' }));
-    expect(msg).toContain('https://docs.composio.dev/toolkits/slack.md');
+    const msg = (s: Subject) => calls.find((c) => c.subject === s).messages[0].content as string;
+    for (const s of ['provider', 'composio'] as const) {
+      expect(msg(s)).toContain(JSON.stringify({ query: 'slack', app: 'slack' }));
+      expect(msg(s)).toContain(SUBJECTS[s]);
+    }
+    expect(msg('composio')).toContain('https://docs.composio.dev/toolkits/slack.md');
+    expect(msg('provider')).not.toContain('docs.composio.dev');
+    // one system prompt for both calls, so the second reads the first one's cache
+    expect(calls[0].system).toBe(calls[1].system);
     expect(calls[0].tools.map((t: any) => t.allowed_callers)).toEqual([['direct'], ['direct']]);
+  });
+
+  const line = (text: string, cite?: any) => [{ type: 'text', text }, ...(cite ? [{ type: 'text', text: '', citations: [cite] }] : [])];
+  const docsCite = (url: string, cited_text = 'The page says so.') => ({ type: 'web_search_result_location', url, title: 't', encrypted_index: 'x', cited_text });
+
+  it('merges both calls: ids stay unique, DOMAINS from both count, a claim both wrote is kept once with both citations', async () => {
+    const provider = turn(
+      [...line('C|unlimited|Public apps need a review.', docsCite('https://docs.acme.com/review')), ...line('\nC|cost|Review is free.', docsCite('https://dev.acme.com/fees')), { type: 'text', text: '\nDOMAINS|docs.acme.com' }],
+      'end_turn',
+    );
+    const composio = turn(
+      [...line('C|scopes|Composio asks for read scopes.', docsCite('https://docs.composio.dev/toolkits/acme.md')), ...line('\nC|limited|Public apps need a review', docsCite('https://docs.acme.com/apps')), { type: 'text', text: '\nDOMAINS|dev.acme.com' }],
+      'end_turn',
+    );
+    const { result, events } = await run({ provider: [provider], composio: [composio] }, 'acme', 'acme');
+    const ids = events.flatMap((e) => (e.type === 'claim' ? [e.id] : []));
+    expect(new Set(ids).size).toBe(4);
+    expect(result.claims.map((c) => c.text)).toEqual(['Public apps need a review.', 'Review is free.', 'Composio asks for read scopes.']);
+    expect(result.claims[0].citations.map((c) => c.url)).toEqual(['https://docs.acme.com/review', 'https://docs.acme.com/apps']);
+    // dev.acme.com came only from the Composio call's DOMAINS line and still makes the provider call's fee claim docs-level
+    expect(result.claims[1].level).toBe('docs');
+    expect(result.domains).toEqual(['docs.acme.com', 'dev.acme.com', 'docs.composio.dev']);
+  });
+
+  it('retries only the call that came back uncited, and puts the other call\'s claims back after the restart', async () => {
+    const composio = turn([...line('C|scopes|Composio asks for read scopes.', docsCite('https://docs.composio.dev/toolkits/acme.md')), { type: 'text', text: '\n' }], 'end_turn');
+    const { calls, result, events } = await run({ provider: [uncited(), cited()], composio: [composio] }, 'acme', 'acme');
+    expect(calls.map((c) => c.subject).sort()).toEqual(['composio', 'provider', 'provider']);
+    expect(result.claims.map((c) => c.text).sort()).toEqual(['Composio asks for read scopes.', 'Public apps need a review.']);
+    expect(result.costUsd).toBeCloseTo(3 * (3550 / 1e6) + 0.01, 8);
+    // the live view drops every claim on restart, so the Composio claim must be sent again after it
+    const afterRestart = events.slice(events.findIndex((e) => e.type === 'restart'));
+    expect(afterRestart.filter((e) => e.type === 'claim').map((e: any) => e.text).sort()).toEqual(['Composio asks for read scopes.', 'Public apps need a review.']);
+  });
+
+  it('keeps a call that is still uncited after its retry when the other call has citations', async () => {
+    const composio = turn([...line('C|scopes|Composio asks for read scopes.', docsCite('https://docs.composio.dev/toolkits/acme.md')), { type: 'text', text: '\n' }], 'end_turn');
+    const { result, logs } = await run({ provider: [uncited(), uncited()], composio: [composio] }, 'acme', 'acme');
+    expect(result.claims).toHaveLength(6);
+    expect(result.claims.filter((c) => c.level === 'unverified')).toHaveLength(5);
+    expect(logs.some((l) => l.includes('still no citations'))).toBe(true);
   });
 });
