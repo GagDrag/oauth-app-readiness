@@ -71,7 +71,7 @@ export default function Report() {
         <strong>{head.verdict}</strong>
         {head.note && ` (${head.note})`}
         {report.eval_run ? '.' : ': no eval run is recorded yet.'} Report updated {report.updated_on}. Eval run date: {head.date}. Spent: {head.spent}. Retries:{' '}
-        {head.retries}. Split votes: {head.splitVotes}.
+        {head.retries}. Split votes: {head.splitVotes}. Dropped judge votes: {head.droppedVotes}.
       </p>
 
       <section>
@@ -198,7 +198,11 @@ export default function Report() {
           <h2>Key facts</h2>
           <div className="table-wrap" tabIndex={0} role="region" aria-labelledby="facts-caption">
             <table>
-              <caption id="facts-caption">Key facts per app, judged three times, the majority wins. Only stated counts toward the pass line; partial counts as not stated.</caption>
+              <caption id="facts-caption">
+                Key facts per app. Three judge votes per fact: a malformed vote is dropped and the majority of the valid votes wins, with at least two
+                valid votes; a 1 to 1 split counts as missing. Only stated counts toward the pass line; partial counts as not stated. Not judged: the
+                judge failed after three tries, or the run gave no guide.
+              </caption>
               <thead>
                 <tr>
                   <th scope="col">App</th>

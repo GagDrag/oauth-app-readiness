@@ -9,6 +9,8 @@ import type { Judge } from './harness';
 
 const MODEL = MODELS.verifier; // the pinned Claude Haiku 5.5
 const VOTES = 3;
+const MIN_VALID = 2; // a fact needs at least two valid votes; with fewer the judge call fails and is retried
+const MIN_QUOTE = 20; // a shorter quote could be any fragment of the guide
 
 const Vote = z.strictObject({ verdict: z.enum(VERDICTS), sentence: z.string() });
 
@@ -41,17 +43,19 @@ export function guideText(guide: Guide): string {
 }
 
 /**
- * Majority per fact over the valid votes (one to three). A stated, partial or contradicted vote counts only when its sentence is in the
- * guide text; otherwise it becomes missing (unmatched). No majority (a three-way split, or 1 to 1 of two votes) is missing (split_votes).
+ * Majority per fact over the valid votes (makeJudge needs at least two). A stated, partial or contradicted vote counts only when it quotes
+ * at least 20 characters from one line of the guide text; otherwise it becomes missing (unmatched). No majority (a three-way split, or
+ * 1 to 1 of two votes) is missing (split_votes).
  */
 export function tally(votes: FactVerdict[][], text: string) {
+  const lines = text.split('\n');
   let unmatched = 0;
   let split_votes = 0;
   const checkedVotes = votes.map((vote) =>
     vote.map((v): FactVerdict => {
       if (v.verdict === 'missing') return { verdict: 'missing', sentence: '' };
       const s = v.sentence.trim();
-      if (s && text.includes(s)) return { verdict: v.verdict, sentence: s };
+      if (s.length >= MIN_QUOTE && lines.some((l) => l.includes(s))) return { verdict: v.verdict, sentence: s };
       unmatched++;
       return { verdict: 'missing', sentence: '' };
     }),
@@ -68,7 +72,7 @@ export function tally(votes: FactVerdict[][], text: string) {
 
 export function makeJudge(anthropic: Anthropic, log: (message: string) => void): Judge {
   return async (guide, facts) => {
-    if (facts.length === 0) return { verdicts: [], cost_usd: 0, split_votes: 0 };
+    if (facts.length === 0) return { verdicts: [], cost_usd: 0, split_votes: 0, dropped_votes: 0 };
     const text = guideText(guide);
     const content = `<facts>\n${facts.map((f, i) => `${i + 1}. ${f.fact}`).join('\n')}\n</facts>\n\n<guide>\n${text}\n</guide>`;
     let cost = 0;
@@ -90,10 +94,11 @@ export function makeJudge(anthropic: Anthropic, log: (message: string) => void):
     const settled = await Promise.allSettled(Array.from({ length: VOTES }, vote));
     const valid = settled.flatMap((s) => (s.status === 'fulfilled' ? [s.value] : []));
     const reasons = settled.flatMap((s) => (s.status === 'rejected' ? [s.reason instanceof Error ? s.reason.message : String(s.reason)] : []));
-    if (!valid.length) throw Object.assign(new Error(`all ${VOTES} judge votes were malformed: ${reasons.join('; ')}`), { cost_usd: cost });
+    if (valid.length < MIN_VALID)
+      throw Object.assign(new Error(`only ${valid.length} of ${VOTES} judge votes were valid, ${MIN_VALID} needed: ${reasons.join('; ')}`), { cost_usd: cost, dropped_votes: reasons.length });
     if (reasons.length) log(`${guide.meta.slug}: dropped ${reasons.length} malformed judge vote(s): ${reasons.join('; ')}`);
     const result = tally(valid, text);
     if (result.unmatched) log(`${guide.meta.slug}: ${result.unmatched} judge votes quoted a sentence that is not in the guide; counted as missing`);
-    return { verdicts: result.verdicts, cost_usd: cost, split_votes: result.split_votes };
+    return { verdicts: result.verdicts, cost_usd: cost, split_votes: result.split_votes, dropped_votes: reasons.length };
   };
 }

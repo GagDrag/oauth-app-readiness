@@ -15,6 +15,7 @@ export function cellOutcome(r: EvalRow): Outcome {
   return r.agree ? (r.expected === r.got ? 'agree' : 'partial') : 'disagree';
 }
 
+const FACTS_PER_APP = 5; // spec section 10: 5 key facts per app
 const FACT_COUNTS = ['stated', 'partial', 'missing', 'contradicted', 'not judged'] as const;
 const factCounts = (rows: EvalRow[]) => {
   const n = (got: string) => rows.filter((r) => r.field.startsWith('fact_') && r.got === got).length;
@@ -36,20 +37,24 @@ export function summarize(report: Report) {
   const apps = [...new Set(report.evals.map((r) => r.slug))];
   const failed = Object.fromEntries(runs.map((r) => [r.slug, r.got]));
   const judged = report.evals.filter((r) => r.field.startsWith('fact_') && FACT_COUNTS.includes(r.got as (typeof FACT_COUNTS)[number]));
+  const factApps = apps
+    .filter((slug) => slug in failed || judged.some((r) => r.slug === slug))
+    .map((slug) =>
+      slug in failed
+        ? { slug, ...factCounts([]), not_judged: FACTS_PER_APP, judge: 'no guide' } // a failed run's facts are not judged, so the columns add up to 65
+        : { slug, ...factCounts(judged.filter((r) => r.slug === slug)), judge: report.evals.find((r) => r.slug === slug && r.field === 'judge')?.got ?? '' },
+    );
+  const sum = (k: keyof ReturnType<typeof factCounts>) => factApps.reduce((n, a) => n + a[k], 0);
   const facts = {
-    apps: [...new Set(judged.map((r) => r.slug))].map((slug) => ({
-      slug,
-      ...factCounts(judged.filter((r) => r.slug === slug)),
-      judge: report.evals.find((r) => r.slug === slug && r.field === 'judge')?.got ?? '',
-    })),
-    total: factCounts(judged),
+    apps: factApps,
+    total: { stated: sum('stated'), partial: sum('partial'), missing: sum('missing'), contradicted: sum('contradicted'), not_judged: sum('not_judged') },
   };
   return { fields, apps, failed, facts };
 }
 
 /** The headline facts of the eval run; "No data" for each when the report has no eval run. */
 export function headline(run: EvalRun | undefined) {
-  if (!run) return { verdict: 'Not decided yet', fake: false, note: '', date: NO_DATA, spent: NO_DATA, retries: NO_DATA, splitVotes: NO_DATA };
+  if (!run) return { verdict: 'Not decided yet', fake: false, note: '', date: NO_DATA, spent: NO_DATA, retries: NO_DATA, splitVotes: NO_DATA, droppedVotes: NO_DATA };
   return {
     verdict: run.passed ? 'Pass' : 'Fail',
     fake: run.fake,
@@ -58,6 +63,7 @@ export function headline(run: EvalRun | undefined) {
     spent: `${run.spent_usd.toFixed(2)} USD`,
     retries: String(run.retries),
     splitVotes: String(run.split_votes),
+    droppedVotes: String(run.dropped_votes),
   };
 }
 

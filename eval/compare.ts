@@ -13,7 +13,8 @@ export type AppResult = {
   ok: boolean; // finished with a valid guide
   error: string;
   attempts: number;
-  split_votes: number; // facts where the three judge calls split three ways
+  split_votes: number; // facts whose valid judge votes had no majority (a three-way split, or 1 to 1 of two votes)
+  dropped_votes: number; // judge votes dropped as malformed or failed, over every judge call for this app
   tested: number; // claims at level tested in the generated guide
   seconds_to_guide: number;
   cost_usd: number;
@@ -29,10 +30,15 @@ export const APPS = HAND_CHECKED.length;
 // Bands that may disagree; the band criterion is "agree on at least scored minus 6" (39 scored needs 33).
 const BAND_MISSES = 6;
 
+/** True when the run holds each of the 13 hand-checked apps exactly once, whether or not it finished. */
+export function holdsEachOnce(apps: { slug: string }[]): boolean {
+  const slugs = apps.map((a) => a.slug);
+  return apps.length === APPS && new Set(slugs).size === APPS && HAND_CHECKED.every((s) => slugs.includes(s));
+}
+
 /** True when the run holds each of the 13 hand-checked apps exactly once and every one finished with a valid guide. */
 export function coversHandChecked(apps: { slug: string; ok: boolean }[]): boolean {
-  const ok = apps.filter((a) => a.ok).map((a) => a.slug);
-  return apps.length === APPS && new Set(apps.map((a) => a.slug)).size === APPS && HAND_CHECKED.every((s) => ok.includes(s));
+  return holdsEachOnce(apps) && apps.every((a) => a.ok);
 }
 
 const ORDER = ['minutes', 'hours', 'days', 'weeks', 'months'];
@@ -92,6 +98,7 @@ export function runSummary(apps: AppResult[]) {
     valid: ok.length,
     tested: apps.reduce((n, a) => n + a.tested, 0),
     split_votes: apps.reduce((n, a) => n + a.split_votes, 0),
+    dropped_votes: apps.reduce((n, a) => n + (a.dropped_votes ?? 0), 0), // result files before T16 round 2 lack it
     median_verified_share: med(ok.map((a) => (a.verified.m ? a.verified.n / a.verified.m : 0))),
     median_cost_usd: med(ok.map((a) => a.cost_usd)),
     median_seconds_to_guide: med(ok.map((a) => a.seconds_to_guide)),
@@ -114,8 +121,12 @@ export function passTable(apps: AppResult[]): Check[] {
   const stated = verdicts.filter((v) => v === 'stated').length;
   const contradicted = verdicts.filter((v) => v === 'contradicted').length;
   const partial = verdicts.filter((v) => v === 'partial').length;
-  const notJudged = rows.filter((r) => r.field.startsWith('fact_') && r.got === 'not judged').length;
-  const factsGot = [`${stated} of ${APPS * 5}`, ...(partial ? [`${partial} partial`] : []), ...(notJudged ? [`${notJudged} not judged (judge failed)`] : [])].join(', ');
+  const missing = verdicts.filter((v) => v === 'missing').length;
+  // Facts of an app with no valid guide, or no app at all, are not judged either, so the five parts always add up to 65.
+  const notJudged = Math.max(0, APPS * 5 - stated - partial - missing - contradicted);
+  const judgeFailed = rows.filter((r) => r.field.startsWith('fact_') && r.got === 'not judged').length;
+  const why = [notJudged - judgeFailed && `${notJudged - judgeFailed} no guide`, judgeFailed && `${judgeFailed} judge failed`].filter(Boolean).join(', ');
+  const factsGot = `${stated} of ${APPS * 5} stated; ${partial} partial, ${missing} missing, ${contradicted} contradicted, ${notJudged} not judged${why ? ` (${why})` : ''}`;
   const pct = (x: number | null) => (x === null ? 'none' : `${Math.round(x * 1000) / 10}%`);
   return [
     {

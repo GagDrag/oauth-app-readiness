@@ -18,6 +18,7 @@ const run: EvalRun = {
   spent_usd: 6.125,
   retries: 1,
   split_votes: 2,
+  dropped_votes: 1,
   checks: [
     { check: 'Difficulty exact', need: 'at least 10 of 13', got: '11 of 13', pass: true },
     { check: 'Median cost', need: 'at most 0.50 USD', got: '0.410 USD', pass: true },
@@ -77,8 +78,9 @@ describe('summarize', () => {
     expect(s.facts.apps).toEqual([
       { slug: 'github', ...zero, stated: 1, partial: 1, missing: 1, contradicted: 1, judge: '' },
       { slug: 'slack', ...zero, not_judged: 1, judge: 'judge failed: all 3 judge votes were malformed' },
+      { slug: 'zoom', ...zero, not_judged: 5, judge: 'no guide' },
     ]);
-    expect(s.facts.total).toEqual({ stated: 1, partial: 1, missing: 1, contradicted: 1, not_judged: 1 });
+    expect(s.facts.total).toEqual({ stated: 1, partial: 1, missing: 1, contradicted: 1, not_judged: 6 });
   });
 
   it('lists every app, and the reason for each failed run', () => {
@@ -93,7 +95,7 @@ describe('summarize', () => {
 
 describe('headline', () => {
   it('takes the verdict from eval_run.passed and shows date, money spent, retries and split votes', () => {
-    expect(headline(run)).toEqual({ verdict: 'Pass', fake: false, note: '', date: '2026-12-08', spent: '6.13 USD', retries: '1', splitVotes: '2' });
+    expect(headline(run)).toEqual({ verdict: 'Pass', fake: false, note: '', date: '2026-12-08', spent: '6.13 USD', retries: '1', splitVotes: '2', droppedVotes: '1' });
     expect(headline({ ...run, passed: false }).verdict).toBe('Fail');
   });
 
@@ -106,7 +108,7 @@ describe('headline', () => {
   });
 
   it('says No data for everything when there is no eval run', () => {
-    expect(headline(undefined)).toEqual({ verdict: 'Not decided yet', fake: false, note: '', date: 'No data', spent: 'No data', retries: 'No data', splitVotes: 'No data' });
+    expect(headline(undefined)).toEqual({ verdict: 'Not decided yet', fake: false, note: '', date: 'No data', spent: 'No data', retries: 'No data', splitVotes: 'No data', droppedVotes: 'No data' });
   });
 });
 

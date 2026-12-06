@@ -11,6 +11,7 @@ import * as z from 'zod';
 import { Guide } from '../shared/guide';
 import { type AppResult, HAND_CHECKED, passTable } from './compare';
 import { type Case, type Judge, type RunOne, rejudgeApps, runApps } from './harness';
+import type { Result } from './history';
 import { makeJudge } from './judge';
 
 const Facts = z.array(z.strictObject({ fact: z.string().min(1), why_it_matters: z.string(), source: z.string() })).length(5);
@@ -47,7 +48,7 @@ if (values.fake) {
     await sink({ type: 'guide', guide });
     return guide;
   };
-  judge = async (_, facts) => ({ verdicts: facts.map((f) => ({ verdict: 'stated', sentence: f.fact })), cost_usd: 0, split_votes: 0 });
+  judge = async (_, facts) => ({ verdicts: facts.map((f) => ({ verdict: 'stated', sentence: f.fact })), cost_usd: 0, split_votes: 0, dropped_votes: 0 });
 } else {
   const { runGuide } = await import('../agent/run');
   const anthropic = new Anthropic();
@@ -79,7 +80,6 @@ function print(apps: AppResult[], spentLine: string, file: string) {
 }
 
 if (values.rejudge) {
-  type Result = { run_at: string; note?: string; fake: boolean; finished?: boolean; max_usd: number; spent_usd: number; retries: number; rejudge_of?: string; apps: AppResult[] };
   const source = values.rejudge.replace(/\\/g, '/');
   const src = json(source) as Result;
   if (src.finished === false) {
@@ -92,7 +92,7 @@ if (values.rejudge) {
     src.apps.filter((a) => a.ok).map((a) => {
       const c = load(a.slug);
       if ('error' in c) throw new Error(`${a.slug}: ${c.error}`);
-      return [a.slug, { guide: Guide.parse(json(`${dir}/${a.slug}.json`)), facts: c.facts }] as const;
+      return [a.slug, { guide: Guide.parse(json(`${dir}/${a.slug}.json`)), facts: c.facts, expected: c.expected }] as const;
     }),
   );
   const file = freeName(`${source.replace(/\.json$/, '')}-rejudge${fake && !src.fake ? '-fake' : ''}`);

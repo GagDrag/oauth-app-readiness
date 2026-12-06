@@ -36,7 +36,8 @@ export const EvalRun = z.strictObject({
   target_seconds: z.number(), // latency target the median time is held to (docs/measurements/t00.md)
   spent_usd: z.number(), // agent runs, failed attempts and judge calls that returned usage; an API call that errors before any usage is not counted
   retries: z.number().int(), // failed runs retried; spec section 10 allows one per eval run
-  split_votes: z.number().int(), // key facts where the three judge calls split three ways (counted as missing)
+  split_votes: z.number().int(), // key facts whose valid judge votes had no majority: a three-way split, or 1 to 1 of two votes (counted as missing)
+  dropped_votes: z.number().int(), // judge votes dropped as malformed or failed; a fact needs at least two valid votes
   checks: z.array(Check), // the pass table, one row per criterion
   passed: z.boolean(), // every check passed
   note: z.string().optional(), // shown next to the verdict on /report, e.g. "early round" or "re-judge of <run>"

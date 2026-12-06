@@ -5,17 +5,17 @@ import { readFileSync } from 'node:fs';
 import type { FactVerdict } from './compare';
 import { guideText, makeJudge, tally, verdictSchema, votesOf } from './judge';
 
-const text = 'Apps need review.\nReview takes two weeks.';
+const text = 'Apps need a provider review first.\nReview takes about two weeks to finish.';
 const v = (verdict: FactVerdict['verdict'], sentence = ''): FactVerdict => ({ verdict, sentence });
 
 describe('tally', () => {
   it('takes the majority per fact', () => {
-    const out = tally([[v('stated', 'Apps need review.')], [v('stated', 'Apps need review.')], [v('missing')]], text);
-    expect(out).toEqual({ verdicts: [v('stated', 'Apps need review.')], split_votes: 0, unmatched: 0 });
+    const out = tally([[v('stated', 'Apps need a provider review first.')], [v('stated', 'Apps need a provider review first.')], [v('missing')]], text);
+    expect(out).toEqual({ verdicts: [v('stated', 'Apps need a provider review first.')], split_votes: 0, unmatched: 0 });
   });
 
   it('counts a three-way split as missing', () => {
-    const out = tally([[v('stated', 'Apps need review.')], [v('contradicted', 'Review takes two weeks.')], [v('missing')]], text);
+    const out = tally([[v('stated', 'Apps need a provider review first.')], [v('contradicted', 'Review takes about two weeks to finish.')], [v('missing')]], text);
     expect(out).toEqual({ verdicts: [v('missing')], split_votes: 1, unmatched: 0 });
   });
 
@@ -26,23 +26,26 @@ describe('tally', () => {
   });
 
   it('accepts a matched sentence with stray spaces', () => {
-    const out = tally([[v('contradicted', '  Review takes two weeks. ')], [v('contradicted', 'Review takes two weeks.')], [v('stated', 'Apps need review.')]], text);
+    const out = tally([[v('contradicted', '  Review takes about two weeks to finish. ')], [v('contradicted', 'Review takes about two weeks to finish.')], [v('stated', 'Apps need a provider review first.')]], text);
     expect(out.verdicts[0].verdict).toBe('contradicted');
   });
 
   it('keeps partial as its own verdict, with the same sentence check', () => {
-    expect(tally([[v('partial', 'Apps need review.')], [v('partial', 'Apps need review.')], [v('stated', 'Apps need review.')]], text).verdicts).toEqual([v('partial', 'Apps need review.')]);
+    expect(tally([[v('partial', 'Apps need a provider review first.')], [v('partial', 'Apps need a provider review first.')], [v('stated', 'Apps need a provider review first.')]], text).verdicts).toEqual([v('partial', 'Apps need a provider review first.')]);
     expect(tally([[v('partial', 'Not in the guide.')], [v('partial', 'Not in the guide.')]], text)).toMatchObject({ verdicts: [v('missing')], unmatched: 2 });
   });
 
   it('takes the majority of two valid votes, and counts a 1 to 1 split as missing', () => {
-    const stated = v('stated', 'Apps need review.');
+    const stated = v('stated', 'Apps need a provider review first.');
     expect(tally([[stated], [stated]], text)).toEqual({ verdicts: [stated], split_votes: 0, unmatched: 0 });
     expect(tally([[stated], [v('missing')]], text)).toEqual({ verdicts: [v('missing')], split_votes: 1, unmatched: 0 });
   });
 
-  it('takes a single valid vote as it is', () => {
-    expect(tally([[v('contradicted', 'Review takes two weeks.')]], text).verdicts).toEqual([v('contradicted', 'Review takes two weeks.')]);
+  it('counts a quote under 20 characters, or one that runs across two lines, as missing', () => {
+    expect(tally([[v('stated', 'Apps need a')], [v('stated', 'Apps need a')]], text)).toMatchObject({ verdicts: [v('missing')], unmatched: 2 });
+    const across = 'review first.\nReview takes';
+    expect(text.includes(across)).toBe(true);
+    expect(tally([[v('stated', across)], [v('stated', across)]], text)).toMatchObject({ verdicts: [v('missing')], unmatched: 2 });
   });
 });
 
@@ -94,6 +97,7 @@ describe('makeJudge', () => {
     expect(out.verdicts).toEqual([v('stated', sentence), v('missing')]);
     expect(out.split_votes).toBe(0);
     expect(out.cost_usd).toBeCloseTo(3 * (10_000 * 0.1 + 1_000 * 0.5) / 1e6);
+    expect(out.dropped_votes).toBe(1);
     expect(logs.some((m) => m.includes('dropped 1'))).toBe(true);
   });
 
@@ -102,10 +106,19 @@ describe('makeJudge', () => {
     expect((await judge(guide, facts)).verdicts).toEqual([v('stated', sentence), v('missing')]);
   });
 
-  it('throws, with the spend, when every vote is malformed', async () => {
+  it('throws, with the spend and the dropped votes, when every vote is malformed', async () => {
     const judge = makeJudge(fakeApi([{ fact_1: good.fact_1 }, new Error('overloaded'), null]), log);
     const err = await judge(guide, facts).catch((e) => e);
-    expect(err.message).toContain('all 3 judge votes were malformed');
+    expect(err.message).toContain('only 0 of 3 judge votes were valid');
     expect(err.cost_usd).toBeCloseTo(2 * (10_000 * 0.1 + 1_000 * 0.5) / 1e6);
+    expect(err.dropped_votes).toBe(3);
+  });
+
+  it('throws when only one vote is valid: a fact needs at least two valid votes', async () => {
+    const judge = makeJudge(fakeApi([good, new Error('overloaded'), { fact_1: good.fact_1 }]), log);
+    const err = await judge(guide, facts).catch((e) => e);
+    expect(err).toBeInstanceOf(Error);
+    expect(err.message).toContain('only 1 of 3 judge votes were valid');
+    expect(err.dropped_votes).toBe(2);
   });
 });

@@ -33,7 +33,7 @@ const slugOf = (path: string) => {
   return 'error' in n ? name : n.slug;
 };
 
-const checks = passTable(latest.apps);
+const { checks, passed } = runs[0]; // the same table as the latest history row
 const report = Report.parse({
   updated_on: new Date().toISOString().slice(0, 10),
   evals: latest.apps.flatMap((a) => a.rows),
@@ -47,7 +47,7 @@ const report = Report.parse({
     spent_usd: latest.spent_usd + (latest.rejudge_usd ?? 0), // a re-judge adds its judge calls to the run's own spend
     retries: latest.retries,
     checks,
-    passed: checks.every((c) => c.pass),
+    passed,
     ...(runs[0].note ? { note: runs[0].note } : {}),
   },
   runs,

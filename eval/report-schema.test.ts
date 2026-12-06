@@ -16,6 +16,7 @@ const evalRun = {
   spent_usd: 3.1,
   retries: 1,
   split_votes: 2,
+  dropped_votes: 1,
   checks: [{ check: 'Difficulty exact', need: 'at least 10 of 13', got: '11 of 13', pass: true }],
   passed: true,
 };
