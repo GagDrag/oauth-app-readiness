@@ -18,11 +18,10 @@ export const BETAS = {
   task_budget: 'task-budgets-2026-03-13',
 } as const;
 
-// Per research call; a run makes two in parallel (provider rules, Composio's side), each with this budget.
 export const RESEARCH = {
   effort: 'medium',
   search_max_uses: 5,
-  fetch_max_uses: 6,
+  fetch_max_uses: 8,
   fetch_max_content_tokens: 6000,
   task_budget_tokens: 80_000,
   max_resumes: 3, // pause_turn

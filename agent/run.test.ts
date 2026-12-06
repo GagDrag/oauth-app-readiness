@@ -4,16 +4,9 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { RunEvent } from '../shared/events';
 import { Guide } from '../shared/guide';
-import { SUBJECTS } from './prompts/research';
 import { RunError, runGuide } from './run';
 
 const recorded = readFileSync(new URL('./fixtures/research-slack.jsonl', import.meta.url), 'utf8');
-// The Composio research call answers with nothing, for free: the recorded run covers both subjects.
-const idle = [
-  { type: 'message_start', message: { id: 'm', type: 'message', role: 'assistant', model: 'claude-sonnet-5-5', content: [], container: null, stop_reason: null, stop_sequence: null, usage: { input_tokens: 0, output_tokens: 0 } } },
-  { type: 'message_delta', delta: { stop_reason: 'end_turn', stop_sequence: null }, usage: { input_tokens: 0, output_tokens: 0 } },
-  { type: 'message_stop' },
-].map((e) => JSON.stringify(e)).join('\n') + '\n';
 
 function writerReply(body: unknown, stop = 'end_turn') {
   const ev = [
@@ -51,8 +44,7 @@ function setup(turns: string[]) {
   const anthropic = {
     beta: {
       messages: {
-        stream: (params: { messages: { content: unknown }[] }) => {
-          if (String(params.messages[0].content).includes(SUBJECTS.composio)) return BetaMessageStream.fromReadableStream(new ReadableStream({ start: (c) => (c.enqueue(new TextEncoder().encode(idle)), c.close()) }));
+        stream: () => {
           order.push('api');
           const body = turns.shift()!;
           return BetaMessageStream.fromReadableStream(new ReadableStream({ start: (c) => (c.enqueue(new TextEncoder().encode(body)), c.close()) }));

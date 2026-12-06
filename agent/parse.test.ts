@@ -189,11 +189,9 @@ describe('LineParser', () => {
     expect(p.dropped).toBe(0);
   });
 
-  it('shares one id counter between parsers, so parallel calls and retries never reuse an id', () => {
-    const ids = { n: 5 };
-    const [a, b] = [new LineParser(ids), new LineParser(ids)];
-    const out = [...a.push('C|cost|A', []), ...b.push('C|cost|B', []), ...b.end(), ...a.end()];
-    expect(out.map((o) => (o.type === 'claim' ? o.row.id : ''))).toEqual(['c6', 'c7']);
+  it('can continue numbering from an earlier run', () => {
+    const p = new LineParser(5);
+    expect([...p.push('C|cost|A', []), ...p.end()]).toMatchObject([{ row: { id: 'c6' } }]);
   });
 
   it('numbers ids c1, c2, ... in order and only counts claims', () => {
