@@ -33,6 +33,13 @@ export function applyEvent(state: LiveState, event: RunEvent): LiveState {
     }
     case 'error':
       return { ...state, error: { message: event.message, retryable: event.retryable } };
+    case 'restart':
+      // The run starts over: what the first attempt found no longer counts.
+      return {
+        ...state,
+        guide: undefined,
+        timeline: [...state.timeline.filter((e) => e.type !== 'claim' && e.type !== 'not_found'), { type: 'progress', text: event.reason }],
+      };
     case 'search':
     case 'read':
     case 'read_failed':

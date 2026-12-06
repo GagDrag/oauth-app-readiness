@@ -18,7 +18,7 @@ import {
   VERIFY_LABEL,
 } from '../lib/labels';
 import { toMarkdown } from '../lib/markdown';
-import { hostOf, isFootnote, isHttp } from '../lib/text';
+import { hostOf, isFootnote, isHttp, officialSites } from '../lib/text';
 import './guide.css';
 import './print.css';
 
@@ -126,6 +126,7 @@ export default function GuideView({ guide, live = false }: { guide: Guide; live?
   const track = body.tracks[Math.min(trackIndex, body.tracks.length - 1)];
   const share = verifiedShare(guide);
   const sources = [...new Set(collectUrls(guide))];
+  const official = officialSites(meta.official_domains);
   const article = useRef<HTMLElement>(null);
 
   // Print shows every quote: open all disclosures before the print dialog renders.
@@ -359,6 +360,7 @@ export default function GuideView({ guide, live = false }: { guide: Guide; live?
           </ol>
         </section>
       )}
+      {official && <p className="official">{official}</p>}
     </article>
     </Running.Provider>
   );

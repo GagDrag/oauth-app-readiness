@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import fixture from '../../shared/fixtures/run-events.sample.jsonl?raw';
 import { RunEvent } from '../../shared/events';
+import slack from '../../data/guides/slack.json';
+import { Guide } from '../../shared/guide';
 import { applyEvent, initialState } from './applyEvent';
 
 const events = fixture
@@ -47,5 +49,23 @@ describe('applyEvent over the whole slack fixture', () => {
   it('records an error event', () => {
     const s = applyEvent(initialState, { type: 'error', message: 'The run failed.', retryable: true });
     expect(s.error).toEqual({ message: 'The run failed.', retryable: true });
+  });
+});
+
+describe('applyEvent restart', () => {
+  const guide = Guide.parse(slack);
+  it('drops the claims, not-found entries and guide of the first attempt and shows the reason', () => {
+    let s = applyEvent(initialState, { type: 'started', query: 'slack', slug: 'slack', app: 'Slack' });
+    s = applyEvent(s, { type: 'search', query: 'slack oauth review' });
+    s = applyEvent(s, { type: 'claim', id: 'c1', section: 'gotchas', text: 'Old claim.', citations: [] });
+    s = applyEvent(s, { type: 'not_found', section: 'cost', what: 'Old gap.', checked: [] });
+    s = applyEvent(s, { type: 'guide', guide });
+    s = applyEvent(s, { type: 'restart', reason: 'The first draft failed a check. Starting again.' });
+    expect(s.guide).toBeUndefined();
+    expect(s.app).toBe('Slack');
+    expect(s.timeline).toEqual([
+      { type: 'search', query: 'slack oauth review' },
+      { type: 'progress', text: 'The first draft failed a check. Starting again.' },
+    ]);
   });
 });
