@@ -2,7 +2,6 @@ import { SECRET_HEADER, SETTLE_PATH } from '../shared/internal';
 import { normalise, runQuery, type Normalised } from '../shared/slug';
 import { FAIL_GUIDE_SQL, INDEX_SQL, LOST_RUNS_SQL, RELEASE_RUN_SQL, RESERVE_GUIDE_SQL, RESERVE_RUN_SQL, reserveBinds } from './index-sql';
 import { capUsd, decide, RESERVE_USD, type Decision, type DecideInput } from './limits';
-import { measure } from './measure';
 import { settle } from './settle';
 import { verifyTurnstile } from './turnstile';
 
@@ -19,7 +18,6 @@ export default {
     if (get && guide) return getGuide(env, guide[1]);
     if (request.method === 'POST' && pathname === '/api/generate') return generate(request, env);
     if (request.method === 'POST' && pathname === SETTLE_PATH) return settle(request, env);
-    if (request.method === 'POST' && pathname === '/api/_measure') return measure(request, env, (n, ipHash) => start(env, n, ipHash, canRun(env))); // TEMPORARY (CPU measurement): no Turnstile
     return json({ error: 'Not found.' }, 404);
   },
 } satisfies ExportedHandler<Env>;
@@ -48,9 +46,8 @@ const MESSAGES = {
 
 const today = (now: number) => new Date(now).toISOString().slice(0, 10);
 // Generation needs the bot check, the IP salt and the agent function (ADR 0011); without them it stays off and cached guides still load.
-type Live = Env & { IP_SALT: string; RUN_FN_URL: string; RUN_SECRET: string };
-const canRun = (env: Env): env is Live => Boolean(env.IP_SALT && env.RUN_FN_URL && env.RUN_SECRET); // all the measure route needs
-const configured = (env: Env): env is Live & { TURNSTILE_SECRET: string } => Boolean(env.TURNSTILE_SECRET && canRun(env));
+type Live = Env & { TURNSTILE_SECRET: string; IP_SALT: string; RUN_FN_URL: string; RUN_SECRET: string };
+const configured = (env: Env): env is Live => Boolean(env.TURNSTILE_SECRET && env.IP_SALT && env.RUN_FN_URL && env.RUN_SECRET);
 
 async function sha256(text: string): Promise<string> {
   const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
@@ -102,12 +99,13 @@ async function generate(request: Request, env: Env): Promise<Response> {
   const ip = request.headers.get('CF-Connecting-IP') ?? '';
   const live = configured(env);
   if (live && !(await verifyTurnstile(body.turnstile, env.TURNSTILE_SECRET, ip))) return refuse('turnstile', MESSAGES.turnstile, 403);
-  return start(env, n, live ? await sha256(ip + env.IP_SALT) : '', live);
+  return start(env, n, live ? await sha256(ip + env.IP_SALT) : '');
 }
 
-/** Checks the limits, reserves the run and hands it to the agent function. The measure route calls it with a fresh ipHash. */
-async function start(env: Env, n: App, ipHash: string, live: boolean): Promise<Response> {
+/** Checks the limits, reserves the run and hands it to the agent function. */
+async function start(env: Env, n: App, ipHash: string): Promise<Response> {
   const now = Date.now();
+  const live = configured(env);
   const refusal = (decision: Decision) => {
     if (decision === 'cached') return json({ slug: n.slug, cached: true });
     if (!live) return refuse('not_configured', MESSAGES.not_configured, 503);
@@ -116,7 +114,7 @@ async function start(env: Env, n: App, ipHash: string, live: boolean): Promise<R
     if (decision === 'paused') return refuse('paused', MESSAGES.paused, 503);
   };
   const early = refusal(await check(env, n.slug, ipHash, now));
-  if (early || !live || !canRun(env)) return early ?? refuse('not_configured', MESSAGES.not_configured, 503);
+  if (early || !live) return early ?? refuse('not_configured', MESSAGES.not_configured, 503);
 
   // Reserve before calling the model. The insert re-checks every limit, so parallel requests cannot pass them together.
   const db = env.guides_db;
