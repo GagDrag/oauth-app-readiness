@@ -1,6 +1,8 @@
-// Spec 1, library: the 13 hand-checked guides, the apps not generated yet, and both filters.
+// Spec 1, library: every guide with its badge (the 13 hand-checked ones and any agent-generated ones), the apps not generated yet, and both filters.
 import { expect, test, type Page } from '@playwright/test';
 import list from '../data/batch/list.json' with { type: 'json' };
+import type { GuideRow } from '../web/home/index';
+import { BADGE_LABEL, DIFFICULTY_LABEL } from '../web/lib/labels';
 
 const HAND_CHECKED = ['github', 'notion', 'linear', 'shopify', 'xero', 'slack', 'hubspot', 'zoom', 'jira', 'gmail', 'instagram', 'linkedin', 'twitter'];
 const STATUS = ['Managed app, no known caveat', 'Managed app, with a caveat', 'Own OAuth app needed', 'No-app toolkit', 'Not in Composio'];
@@ -29,26 +31,34 @@ test.beforeEach(async ({ page }) => {
   await expect(page.locator('#library-caption')).toHaveText(/^\d+ of \d+ apps$/);
 });
 
-test('the index lists the 13 hand-checked guides, then the apps not generated yet', async ({ page }) => {
+test('the index lists every guide with its badge, by app name, then the apps not generated yet', async ({ page, request }) => {
+  const guides = (await (await request.get('/api/guides')).json()) as GuideRow[];
   const rows: Row[] = await readRows(page);
-  const guides = rows.filter((r) => r.guide === 'Hand-checked');
-  expect(guides.map((r) => r.href).sort()).toEqual(HAND_CHECKED.map((s) => '/g/' + s).sort());
-  for (const r of guides) {
-    expect(DIFFICULTY).toContain(r.difficulty);
-    expect(r.verified).toMatch(/^\d+ of \d+$/);
-  }
+  const guideRows = rows.slice(0, guides.length);
 
-  // Every list entry without a guide is shown as not generated: no guide link, an on-demand link, no made-up difficulty or share.
-  const waiting = rows.filter((r) => r.guide === 'Generate on demand');
-  const expected = list.filter((e) => !HAND_CHECKED.includes(e.slug));
-  expect(waiting.map((r) => r.app)).toEqual([...expected].sort((a, b) => a.rank - b.rank).map((e) => e.app));
+  // Guides first, sorted by app name, each with its own badge, difficulty and verified share from the API.
+  expect(guideRows.map((r) => r.href)).toEqual([...guides].sort((a, b) => a.app.localeCompare(b.app)).map((g) => '/g/' + g.slug));
+  for (const r of guideRows) {
+    const g = guides.find((x) => '/g/' + x.slug === r.href)!;
+    expect(r.guide, g.slug).toBe(BADGE_LABEL[g.badge]);
+    expect(r.difficulty, g.slug).toBe(DIFFICULTY_LABEL[g.difficulty]);
+    expect(r.verified, g.slug).toBe(`${g.verified.n} of ${g.verified.m}`);
+  }
+  // The 13 hand-checked guides of spec section 9 are all there; agent-generated guides may be any number.
+  expect(guides.filter((g) => g.badge === 'hand_checked').map((g) => g.slug).sort()).toEqual([...HAND_CHECKED].sort());
+
+  // Then every list entry without a guide, in priority order, shown as not generated: no guide link, an on-demand link,
+  // no made-up difficulty or share.
+  const waiting = rows.slice(guides.length);
+  const have = new Set(guides.map((g) => g.slug));
+  expect(waiting.map((r) => r.app)).toEqual([...list].filter((e) => !have.has(e.slug)).sort((a, b) => a.rank - b.rank).map((e) => e.app));
   for (const r of waiting) {
+    expect(r.guide, r.app).toBe('Generate on demand');
     expect(r.href, r.app).toBeNull();
     expect(r.guideHref, r.app).toBe('/new?q=' + encodeURIComponent(r.app));
     expect(r.difficulty, r.app).toBe('Not known yet');
     expect(r.verified, r.app).toBe('');
   }
-  expect(rows.length).toBe(guides.length + waiting.length);
   await expect(page.locator('#library-caption')).toHaveText(`${rows.length} of ${rows.length} apps`);
 });
 
