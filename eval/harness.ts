@@ -2,11 +2,11 @@
 import type { RunEvent } from '../shared/events';
 import { claimsOf, Guide, verifiedShare } from '../shared/guide';
 import type { EvalRow } from '../shared/report';
-import { type AppResult, compareGuides, type Fact, type FactVerdict } from './compare';
+import { type AppResult, compareGuides, type Fact, type FactVerdict, factRows } from './compare';
 
 export type RunOne = (query: string, sink: (event: RunEvent) => void | Promise<void>) => Promise<Guide>;
-/** Judges the key facts. On failure it may throw an error carrying cost_usd, the spend of the calls that did return. */
-export type Judge = (guide: Guide, facts: Fact[]) => Promise<{ verdicts: FactVerdict[]; cost_usd: number; split_votes: number }>;
+/** Judges the key facts. On failure it may throw an error carrying cost_usd (the spend of the calls that did return) and dropped_votes. */
+export type Judge = (guide: Guide, facts: Fact[]) => Promise<{ verdicts: FactVerdict[]; cost_usd: number; split_votes: number; dropped_votes: number }>;
 /** An app to run, or why it cannot be run (no hand-checked guide or no key facts yet). */
 export type Case = { slug: string; expected: Guide; facts: Fact[] } | { slug: string; error: string };
 
@@ -23,14 +23,36 @@ type Out = { apps: AppResult[]; spent_usd: number; stopped: string; retries: num
 // The reservation per run of spec section 7: the least the next run is assumed to cost, and what a run that died without a cost counts as.
 const RESERVE_USD = 0.6;
 const JUDGE_TRIES = 3;
+const REJUDGE_RESERVE_USD = 0.01; // the least one app's judging is assumed to cost before any has been measured
 // Our own site and repo: a generated guide that cites them copied the hand-checked answer.
 const OWN = /^https?:\/\/(oauth-app-readiness\.ojassuniljoshi\.workers\.dev|(www\.)?github\.com\/gagdrag)(\/|$)/i;
 
 const message = (err: unknown) => (err instanceof Error ? err.message : String(err));
 const runRow = (slug: string, got: string): EvalRow => ({ slug, field: 'run', expected: 'valid guide', got, agree: false });
 const failed = (slug: string, error: string, attempts: number): AppResult => ({
-  slug, ok: false, error, attempts, split_votes: 0, tested: 0, seconds_to_guide: 0, cost_usd: 0, verified: { n: 0, m: 0 }, rows: [runRow(slug, error)], facts: [],
+  slug, ok: false, error, attempts, split_votes: 0, dropped_votes: 0, tested: 0, seconds_to_guide: 0, cost_usd: 0, verified: { n: 0, m: 0 }, rows: [runRow(slug, error)], facts: [],
 });
+
+/** The judge, retried on its own up to JUDGE_TRIES times. No verdicts when every try failed; error says why. */
+async function judgeOnce(slug: string, guide: Guide, facts: Fact[], o: Pick<Options, 'judge' | 'log'>) {
+  let spent = 0;
+  let dropped = 0;
+  let error = '';
+  for (let i = 0; i < JUDGE_TRIES; i++) {
+    try {
+      const judged = await o.judge(guide, facts);
+      return { spent: spent + judged.cost_usd, verdicts: judged.verdicts, split_votes: judged.split_votes, dropped_votes: dropped + judged.dropped_votes, error: '' };
+    } catch (err) {
+      error = `judge failed: ${message(err)}`;
+      spent += (err as { cost_usd?: number }).cost_usd ?? 0;
+      dropped += (err as { dropped_votes?: number }).dropped_votes ?? 0;
+      o.log(`${slug} judge call ${i + 1} failed: ${message(err)}`);
+    }
+  }
+  return { spent, verdicts: [], split_votes: 0, dropped_votes: dropped, error };
+}
+const judgeRow = (slug: string, error: string): EvalRow[] =>
+  error ? [{ slug, field: 'judge', expected: 'judge verdicts', got: error, agree: false, scored: false }] : [];
 
 /** The guide as the agent's own work for this app, or an error. */
 export function checked(guide: Guide, slug: string): Guide {
@@ -96,37 +118,72 @@ export async function runApps(cases: Case[], o: Options): Promise<Out> {
       continue;
     }
 
-    // The judge is retried on its own: a judge failure never reruns the agent or makes a valid guide invalid.
-    let judged: Awaited<ReturnType<Judge>> | undefined;
-    let judgeError = '';
-    for (let i = 0; i < JUDGE_TRIES && !judged; i++) {
-      try {
-        judged = await o.judge(got.guide, c.facts);
-        spent += judged.cost_usd;
-      } catch (err) {
-        judgeError = message(err);
-        spent += (err as { cost_usd?: number }).cost_usd ?? 0;
-        o.log(`${c.slug} judge call ${i + 1} failed: ${judgeError}`);
-      }
-    }
-    const error2 = judged ? '' : `judge failed: ${judgeError}`;
-    const verdicts = judged?.verdicts ?? c.facts.map((): FactVerdict => ({ verdict: 'missing', sentence: '' }));
+    // A judge failure never reruns the agent or makes a valid guide invalid.
+    const judged = await judgeOnce(c.slug, got.guide, c.facts, o);
+    spent += judged.spent;
     push({
       slug: c.slug,
       ok: true,
-      error: error2,
+      error: judged.error,
       attempts: attempt,
-      split_votes: judged?.split_votes ?? 0,
+      split_votes: judged.split_votes,
+      dropped_votes: judged.dropped_votes,
       tested: claimsOf(got.guide).filter((f) => f.claim.level === 'tested').length,
       seconds_to_guide: got.seconds,
       cost_usd: got.cost,
       verified: got.verified,
-      rows: [
-        ...compareGuides(c.expected, got.guide, c.facts, verdicts),
-        ...(judged ? [] : [{ slug: c.slug, field: 'judge', expected: 'judge verdicts', got: error2, agree: false, scored: false }]),
-      ],
-      facts: verdicts,
+      rows: [...compareGuides(c.expected, got.guide, c.facts, judged.verdicts), ...judgeRow(c.slug, judged.error)],
+      facts: judged.verdicts,
     });
   }
   return { apps, spent_usd: spent, stopped: '', retries };
+}
+
+/**
+ * Judges the saved guides of a finished run again, without running the agent. Only the fact rows, the judge row, the facts, split votes
+ * and error change; failed runs are kept as they are. Stops before an app when the dearest judging so far (at least a reserve) would
+ * cross maxUsd. Before any judge call it refuses a saved guide that is not this run's: it must pass the same checks as in the run and
+ * give the same non-fact rows.
+ */
+export async function rejudgeApps(
+  apps: AppResult[],
+  load: (slug: string) => { guide: Guide; facts: Fact[]; expected: Guide },
+  o: Pick<Options, 'judge' | 'log' | 'maxUsd'>,
+): Promise<{ apps: AppResult[]; spent_usd: number; stopped: string }> {
+  const saved = new Map(
+    apps.filter((a) => a.ok).map((a) => {
+      const { guide, facts, expected } = load(a.slug);
+      let g: Guide;
+      try {
+        g = checked(guide, a.slug);
+      } catch (err) {
+        throw new Error(`${a.slug}: ${message(err)}`);
+      }
+      // The got side only: the hand-checked guide may have been corrected since the run.
+      const differ = compareGuides(expected, g, facts, [])
+        .filter((r) => !r.field.startsWith('fact_'))
+        .filter((r) => a.rows.find((k) => k.field === r.field)?.got !== r.got)
+        .map((r) => r.field);
+      if (differ.length) throw new Error(`${a.slug}: the saved guide gives other rows than the run (${differ.join(', ')})`);
+      return [a.slug, { guide: g, facts }] as const;
+    }),
+  );
+  const out: AppResult[] = [];
+  let spent = 0;
+  let dearest = REJUDGE_RESERVE_USD;
+  for (const a of apps) {
+    if (!a.ok) {
+      out.push(a);
+      continue;
+    }
+    if (spent + dearest > o.maxUsd)
+      return { apps: out, spent_usd: spent, stopped: `Stopped before ${a.slug}: ${spent.toFixed(3)} USD spent, the next app may cost ${dearest.toFixed(3)}, the cap is ${o.maxUsd}.` };
+    const { guide, facts } = saved.get(a.slug)!;
+    const judged = await judgeOnce(a.slug, guide, facts, o);
+    spent += judged.spent;
+    dearest = Math.max(dearest, judged.spent);
+    const kept = a.rows.filter((r) => !r.field.startsWith('fact_') && r.field !== 'judge');
+    out.push({ ...a, error: judged.error, split_votes: judged.split_votes, dropped_votes: judged.dropped_votes, facts: judged.verdicts, rows: [...kept, ...factRows(a.slug, facts, judged.verdicts), ...judgeRow(a.slug, judged.error)] });
+  }
+  return { apps: out, spent_usd: spent, stopped: '' };
 }
