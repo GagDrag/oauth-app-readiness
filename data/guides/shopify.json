@@ -511,9 +511,30 @@
       {
         "actor": "agent",
         "stage": "own_account",
+        "time": "2 min",
+        "claim": {
+          "text": "Read the default redirect URI and default scopes from the auth fields on Composio's Shopify toolkit page, and list the scopes your tools need. No login or secret is needed.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://docs.composio.dev/toolkits/shopify",
+              "quote": "Add this Redirect URL to your app's OAuth allow list."
+            },
+            {
+              "url": "https://docs.composio.dev/toolkits/shopify",
+              "quote": "Scopes to request from the user, comma separated"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "pending"
+        }
+      },
+      {
+        "actor": "agent",
+        "stage": "own_account",
         "time": "2-5 min",
         "claim": {
-          "text": "Set the scopes and the redirect URI your Composio auth config shows, then release a version.",
+          "text": "Set the scopes on your list and the default redirect URI, then release a version.",
           "level": "docs",
           "sources": [
             {
@@ -521,24 +542,32 @@
               "quote": "Select the same scopes on the Shopify app, and remove the ones you don't need from both."
             }
           ],
-          "checked_on": "2026-12-06",
+          "checked_on": "2026-12-07",
           "verify": "pending"
         }
       },
       {
         "actor": "you",
         "stage": "own_account",
-        "time": "1-3 min",
+        "time": "2-5 min",
         "claim": {
-          "text": "Copy the client ID and secret from the Dev Dashboard into a Composio auth config. They are only shown in the dashboard.",
+          "text": "Copy the client ID and secret from the Dev Dashboard into a new Composio auth config. They are only shown in the dashboard. Check that the redirect URI the form shows is the one in the app version, and remove the default scopes your tools do not need.",
           "level": "docs",
           "sources": [
             {
               "url": "https://shopify.dev/docs/apps/build/dev-dashboard.md",
               "quote": "A few settings live only here"
+            },
+            {
+              "url": "https://docs.composio.dev/toolkits/shopify.md",
+              "quote": "Keep the redirect URI as the value you registered in Shopify."
+            },
+            {
+              "url": "https://docs.composio.dev/docs/migration-guide/managed-to-own-app.md",
+              "quote": "Copy the **Redirect URI** from the form into your provider app's list of authorized redirect URIs."
             }
           ],
-          "checked_on": "2026-12-06",
+          "checked_on": "2026-12-07",
           "verify": "pending"
         }
       },

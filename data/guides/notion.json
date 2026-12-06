@@ -384,9 +384,26 @@
       {
         "actor": "agent",
         "stage": "own_account",
+        "time": "2 min",
+        "claim": {
+          "text": "Read the default redirect URI from the auth fields on Composio's Notion toolkit page, and list the capabilities your tools need. No login or secret is needed.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://docs.composio.dev/toolkits/notion",
+              "quote": "Add this Redirect URL to your app's OAuth allow list."
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "pending"
+        }
+      },
+      {
+        "actor": "agent",
+        "stage": "own_account",
         "time": "5 min",
         "claim": {
-          "text": "In the Developer portal, create a connection with OAuth, installable in Any workspace, with the redirect URI your Composio auth config shows. Install scope is fixed once created.",
+          "text": "In the Developer portal, create a connection with OAuth, installable in Any workspace, with the default redirect URI. Install scope is fixed once created.",
           "level": "docs",
           "sources": [
             {
@@ -394,7 +411,7 @@
               "quote": "Installation scope is set once, at creation time, and can't be changed afterward."
             }
           ],
-          "checked_on": "2026-12-06",
+          "checked_on": "2026-12-07",
           "verify": "pending"
         }
       },
@@ -420,15 +437,19 @@
         "stage": "own_account",
         "time": "2-5 min",
         "claim": {
-          "text": "In Composio, create a Notion auth config with your own client ID and secret. Leave scopes empty.",
+          "text": "In Composio, create a Notion auth config with your own client ID and secret, and leave scopes empty. Check that the redirect URI the form shows is the one in the connection.",
           "level": "docs",
           "sources": [
             {
               "url": "https://docs.composio.dev/toolkits/notion.md",
-              "quote": "Leave scopes empty."
+              "quote": "Paste the **Client ID** and **Client Secret** and click **Create Notion Auth Config**. Leave scopes empty."
+            },
+            {
+              "url": "https://docs.composio.dev/docs/migration-guide/managed-to-own-app.md",
+              "quote": "Copy the **Redirect URI** from the form into your provider app's list of authorized redirect URIs."
             }
           ],
-          "checked_on": "2026-12-06",
+          "checked_on": "2026-12-07",
           "verify": "pending"
         }
       },

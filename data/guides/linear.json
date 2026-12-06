@@ -379,9 +379,30 @@
       {
         "actor": "agent",
         "stage": "own_account",
+        "time": "2 min",
+        "claim": {
+          "text": "Read the default redirect URI and default scopes from the auth fields on Composio's Linear toolkit page, and list the scopes your tools need. No login or secret is needed.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://docs.composio.dev/toolkits/linear",
+              "quote": "Add this Redirect URL to your app's OAuth allow list."
+            },
+            {
+              "url": "https://docs.composio.dev/toolkits/linear",
+              "quote": "Scopes to request from the user, comma separated"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "pending"
+        }
+      },
+      {
+        "actor": "agent",
+        "stage": "own_account",
         "time": "2-5 min",
         "claim": {
-          "text": "Build a prefilled link or JSON manifest for the OAuth app, with distribution public and the redirect URI your Composio auth config shows.",
+          "text": "Build a prefilled link or JSON manifest for the OAuth app, with distribution public and the default redirect URI.",
           "level": "docs",
           "sources": [
             {
@@ -415,15 +436,23 @@
         "stage": "own_account",
         "time": "2-5 min",
         "claim": {
-          "text": "Create a Linear auth config in Composio with your client ID and secret, and remove the default scopes your tools do not need.",
+          "text": "Create a Linear auth config in Composio with your client ID and secret. Check that the redirect URI the form shows is the one in the OAuth app, and remove the default scopes your tools do not need.",
           "level": "docs",
           "sources": [
             {
               "url": "https://docs.composio.dev/toolkits/linear.md",
+              "quote": "Paste the **Client ID** and **Client Secret**, adjust the scopes if needed"
+            },
+            {
+              "url": "https://docs.composio.dev/toolkits/linear.md",
               "quote": "Remove any you don't need from the auth config's **Scopes** field."
+            },
+            {
+              "url": "https://docs.composio.dev/docs/migration-guide/managed-to-own-app.md",
+              "quote": "Copy the **Redirect URI** from the form into your provider app's list of authorized redirect URIs."
             }
           ],
-          "checked_on": "2026-12-06",
+          "checked_on": "2026-12-07",
           "verify": "pending"
         }
       },

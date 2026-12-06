@@ -459,9 +459,30 @@
       {
         "actor": "agent",
         "stage": "own_account",
+        "time": "2 min",
+        "claim": {
+          "text": "Read the default redirect URI and default scopes from the auth fields on Composio's Xero toolkit page, and list the scopes your tools need. No login or secret is needed.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://docs.composio.dev/toolkits/xero",
+              "quote": "Add this Redirect URL to your app's OAuth allow list."
+            },
+            {
+              "url": "https://docs.composio.dev/toolkits/xero",
+              "quote": "Scopes to request from the user, comma separated"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "pending"
+        }
+      },
+      {
+        "actor": "agent",
+        "stage": "own_account",
         "time": "5 min",
         "claim": {
-          "text": "In My Apps, create a web app with the auth code flow and the redirect URI your Composio auth config shows.",
+          "text": "In My Apps, create a web app with the auth code flow and the default redirect URI.",
           "level": "docs",
           "sources": [
             {
@@ -469,24 +490,32 @@
               "quote": "select the Auth code flow for a web app"
             }
           ],
-          "checked_on": "2026-12-06",
+          "checked_on": "2026-12-07",
           "verify": "pending"
         }
       },
       {
         "actor": "you",
         "stage": "own_account",
-        "time": "2 min",
+        "time": "2-5 min",
         "claim": {
-          "text": "Generate a client secret, then create a Xero auth config in Composio with your own credentials. Keep offline_access in the scopes.",
+          "text": "Generate a client secret, then create a Xero auth config in Composio with your own credentials. Check that the redirect URI the form shows is the one in the app, and remove default scopes you do not need but keep offline_access.",
           "level": "docs",
           "sources": [
             {
               "url": "https://docs.composio.dev/toolkits/xero.md",
-              "quote": "Keep offline_access so Composio can refresh tokens without another sign-in"
+              "quote": "Choose **Your Own Credentials** and paste the **Client id** and **Client secret**."
+            },
+            {
+              "url": "https://docs.composio.dev/toolkits/xero.md",
+              "quote": "Keep `offline_access` so Composio can refresh tokens without another sign-in"
+            },
+            {
+              "url": "https://docs.composio.dev/docs/migration-guide/managed-to-own-app.md",
+              "quote": "Copy the **Redirect URI** from the form into your provider app's list of authorized redirect URIs."
             }
           ],
-          "checked_on": "2026-12-06",
+          "checked_on": "2026-12-07",
           "verify": "pending"
         }
       },

@@ -548,6 +548,27 @@
     ],
     "steps": [
       {
+        "actor": "agent",
+        "stage": "own_account",
+        "time": "2 min",
+        "claim": {
+          "text": "Read the default redirect URI and default scopes from the auth fields on Composio's Gmail toolkit page, and list the scopes your tools need. No login or secret is needed.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://docs.composio.dev/toolkits/gmail",
+              "quote": "Add this Redirect URL to your app's OAuth allow list."
+            },
+            {
+              "url": "https://docs.composio.dev/toolkits/gmail",
+              "quote": "Scopes to request from the user, comma separated"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "pending"
+        }
+      },
+      {
         "actor": "you",
         "stage": "own_account",
         "time": "5 min",
@@ -586,7 +607,7 @@
         "stage": "own_account",
         "time": "10-20 min",
         "claim": {
-          "text": "In Google Cloud, create a project, enable the Gmail API, set branding and scopes, and create a Web application client with the redirect URI your Composio auth config shows.",
+          "text": "In Google Cloud, create a project, enable the Gmail API, set branding and scopes, and create a Web application client with the default redirect URI.",
           "level": "docs",
           "sources": [
             {
@@ -594,7 +615,7 @@
               "quote": "It must exactly match the `oauth_redirect_uri` field of your Composio auth config."
             }
           ],
-          "checked_on": "2026-12-06",
+          "checked_on": "2026-12-07",
           "verify": "pending"
         }
       },
@@ -616,36 +637,23 @@
         }
       },
       {
-        "actor": "agent",
+        "actor": "you",
         "stage": "own_account",
         "time": "2-5 min",
         "claim": {
-          "text": "In Composio, create a Gmail auth config for your own OAuth app with the same scopes you added in Google.",
+          "text": "In Composio, create a Gmail auth config with your own client ID and secret. Check that the redirect URI the form shows is the one in the Google client, and keep only the scopes you added in Google.",
           "level": "docs",
           "sources": [
             {
-              "url": "https://composio.dev/auth/gmail",
-              "quote": "Select OAuth 2.0 and Your Own Credentials"
-            }
-          ],
-          "checked_on": "2026-12-06",
-          "verify": "pending"
-        }
-      },
-      {
-        "actor": "you",
-        "stage": "own_account",
-        "time": "1 min",
-        "claim": {
-          "text": "Paste the client ID and secret into the auth config yourself.",
-          "level": "docs",
-          "sources": [
+              "url": "https://docs.composio.dev/toolkits/gmail.md",
+              "quote": "Paste the **Client ID** and **Client secret**, and leave **Redirect URI** set to `https://backend.composio.dev/api/v1/auth-apps/add`."
+            },
             {
-              "url": "https://composio.dev/auth/gmail",
-              "quote": "Select OAuth 2.0 and Your Own Credentials"
+              "url": "https://docs.composio.dev/docs/migration-guide/managed-to-own-app.md",
+              "quote": "Copy the **Redirect URI** from the form into your provider app's list of authorized redirect URIs."
             }
           ],
-          "checked_on": "2026-12-06",
+          "checked_on": "2026-12-07",
           "verify": "pending"
         }
       },

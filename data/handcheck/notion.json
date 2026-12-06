@@ -268,5 +268,23 @@
     "after": "Your own public integration is the better choice here: Composio recommends it for production and Notion needs no review to use it.",
     "source": "https://docs.composio.dev/toolkits/notion.md",
     "checked_on": "2026-12-07"
+  },
+  {
+    "slug": "notion",
+    "claim": "Step \"In the Developer portal, create a connection with OAuth, ins\": redirect URI comes from the toolkit's default",
+    "outcome": "corrected",
+    "before": "In the Developer portal, create a connection with OAuth, installable in Any workspace, with the redirect URI your Composio auth config shows. Install scope is fixed once created.",
+    "after": "In the Developer portal, create a connection with OAuth, installable in Any workspace, with the default redirect URI. Install scope is fixed once created. Part of the correction of a master ruling: the auth config is created only after the provider app exists, so the app takes the default redirect URI.",
+    "source": "https://docs.composio.dev/toolkits/notion",
+    "checked_on": "2026-12-07"
+  },
+  {
+    "slug": "notion",
+    "claim": "Composio auth config step",
+    "outcome": "corrected",
+    "before": "[you] In Composio, create a Notion auth config with your own client ID and secret. Leave scopes empty.",
+    "after": "[agent] Read the default redirect URI from the auth fields on Composio's Notion toolkit page, and list the capabilities your tools need. No login or secret is needed. / [you] In Composio, create a Notion auth config with your own client ID and secret, and leave scopes empty. Check that the redirect URI the form shows is the one in the connection. Corrects a master ruling: the auth config needs client_id and client_secret at creation (auth_config_creation.required), so no agent step can create it.",
+    "source": "https://docs.composio.dev/toolkits/notion",
+    "checked_on": "2026-12-07"
   }
 ]

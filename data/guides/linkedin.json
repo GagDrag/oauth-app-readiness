@@ -499,15 +499,19 @@
         "stage": "own_account",
         "time": "2 min",
         "claim": {
-          "text": "Create the LinkedIn auth config in Composio for your own app and read the redirect URI it shows.",
+          "text": "Read the default redirect URI and default scopes from the auth fields on Composio's LinkedIn toolkit page, and list the scopes your tools need. No login or secret is needed.",
           "level": "docs",
           "sources": [
             {
-              "url": "https://docs.composio.dev/toolkits/linkedin.md",
-              "quote": "It must exactly match the `oauth_redirect_uri` field in your Composio auth config."
+              "url": "https://docs.composio.dev/toolkits/linkedin",
+              "quote": "Add this Redirect URL to your app's OAuth allow list."
+            },
+            {
+              "url": "https://docs.composio.dev/toolkits/linkedin",
+              "quote": "Scopes to request from the user, comma separated"
             }
           ],
-          "checked_on": "2026-12-06",
+          "checked_on": "2026-12-07",
           "verify": "pending"
         }
       },
@@ -516,15 +520,23 @@
         "stage": "own_account",
         "time": "2-5 min",
         "claim": {
-          "text": "Register that redirect URI in the LinkedIn app and paste the client ID and secret into the auth config yourself. The two must match exactly.",
+          "text": "Register the default redirect URI in the LinkedIn app, then create the LinkedIn auth config with the client ID and secret. Check that the redirect URI the form shows matches the app, and remove the default scopes your tools do not need.",
           "level": "docs",
           "sources": [
             {
               "url": "https://docs.composio.dev/toolkits/linkedin.md",
+              "quote": "Paste the **Client ID** and **Client Secret**, then click **Create LinkedIn Auth Config**."
+            },
+            {
+              "url": "https://docs.composio.dev/toolkits/linkedin.md",
               "quote": "It must exactly match the `oauth_redirect_uri` field in your Composio auth config."
+            },
+            {
+              "url": "https://docs.composio.dev/docs/migration-guide/managed-to-own-app.md",
+              "quote": "Copy the **Redirect URI** from the form into your provider app's list of authorized redirect URIs."
             }
           ],
-          "checked_on": "2026-12-06",
+          "checked_on": "2026-12-07",
           "verify": "pending"
         }
       },
