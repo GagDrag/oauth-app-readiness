@@ -1,7 +1,8 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { Guide } from '../shared/guide';
-import { type Case, type Judge, type RunOne, runApps } from './harness';
+import type { AppResult } from './compare';
+import { type Case, type Judge, type RunOne, rejudgeApps, runApps } from './harness';
 
 const github = Guide.parse(JSON.parse(readFileSync('data/guides/github.json', 'utf8')));
 const generated = (cost: number): Guide => {
@@ -120,8 +121,9 @@ describe('runApps', () => {
     const out = await runApps(cases(1), { maxUsd: 6, runOne: async () => (runs++, generated(0.2)), judge: broken, now: ticking(), ...quiet });
     expect(runs).toBe(1);
     expect(out.apps[0]).toMatchObject({ ok: true, error: 'judge failed: max_tokens' });
-    expect(out.apps[0].facts).toEqual([{ verdict: 'missing', sentence: '' }]);
+    expect(out.apps[0].facts).toEqual([]);
     expect(out.apps[0].rows.find((r) => r.field === 'judge')).toMatchObject({ got: 'judge failed: max_tokens', agree: false, scored: false });
+    expect(out.apps[0].rows.find((r) => r.field === 'fact_1')).toMatchObject({ got: 'not judged', agree: false, scored: false });
   });
 
   it('fails an attempt that returns a hand-checked guide', async () => {
@@ -158,5 +160,44 @@ describe('runApps', () => {
     const split: Judge = async (g, f) => ({ ...(await judge(g, f)), split_votes: 1 });
     const out = await runApps(cases(2), { maxUsd: 6, runOne: async () => generated(0.1), judge: split, now: ticking(), ...quiet });
     expect(out.apps.map((a) => a.split_votes)).toEqual([1, 1]);
+  });
+});
+
+describe('rejudgeApps', () => {
+  const run = async () => (await runApps(cases(1), { maxUsd: 6, runOne: async () => generated(0.2), judge: async () => { throw new Error('6 verdicts'); }, now: ticking(), ...quiet })).apps;
+  const saved = () => ({ guide: generated(0.2), facts });
+
+  it('judges the saved guide again and replaces only the fact rows and the judge row', async () => {
+    const before = await run();
+    const out = await rejudgeApps(before, saved, { maxUsd: 1, judge, ...quiet });
+    const [a] = out.apps;
+    expect(a).toMatchObject({ ok: true, error: '', facts: [{ verdict: 'stated', sentence: 's' }], seconds_to_guide: before[0].seconds_to_guide, cost_usd: 0.2 });
+    expect(a.rows.find((r) => r.field === 'judge')).toBeUndefined();
+    expect(a.rows.find((r) => r.field === 'fact_1')).toMatchObject({ got: 'stated', agree: true });
+    expect(a.rows.filter((r) => !r.field.startsWith('fact_'))).toEqual(before[0].rows.filter((r) => !r.field.startsWith('fact_') && r.field !== 'judge'));
+    expect(out.spent_usd).toBeCloseTo(0.001);
+  });
+
+  it('keeps failed runs as they are, without loading or judging them', async () => {
+    const failedApp: AppResult = { slug: 'zoom', ok: false, error: 'boom', attempts: 2, split_votes: 0, tested: 0, seconds_to_guide: 0, cost_usd: 0, verified: { n: 0, m: 0 }, rows: [], facts: [] };
+    let judged = 0;
+    const out = await rejudgeApps([failedApp], () => { throw new Error('no guide'); }, { maxUsd: 1, judge: async (g, f) => (judged++, judge(g, f)), ...quiet });
+    expect(out.apps).toEqual([failedApp]);
+    expect(judged).toBe(0);
+  });
+
+  it('reports a judge that fails again in its own row', async () => {
+    const out = await rejudgeApps(await run(), saved, { maxUsd: 1, judge: async () => { throw Object.assign(new Error('all 3 judge votes were malformed'), { cost_usd: 0.01 }); }, ...quiet });
+    expect(out.apps[0].error).toBe('judge failed: all 3 judge votes were malformed');
+    expect(out.apps[0].rows.filter((r) => r.field === 'judge')).toHaveLength(1);
+    expect(out.spent_usd).toBeCloseTo(0.03);
+  });
+
+  it('stops before the next app would cross the cap', async () => {
+    const two = [...(await run()), ...(await run())];
+    const dear: Judge = async (g, f) => ({ ...(await judge(g, f)), cost_usd: 0.2 });
+    const out = await rejudgeApps(two, saved, { maxUsd: 0.3, judge: dear, ...quiet });
+    expect(out.apps).toHaveLength(1);
+    expect(out.stopped).toContain('Stopped before github');
   });
 });

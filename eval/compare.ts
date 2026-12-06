@@ -3,7 +3,9 @@ import { type Guide } from '../shared/guide';
 import type { EvalRow } from '../shared/report';
 
 export type Fact = { fact: string; why_it_matters: string; source: string };
-export type FactVerdict = { verdict: 'stated' | 'missing' | 'contradicted'; sentence: string };
+// partial: a compound fact the guide states only part of. It counts as not stated in the pass rule.
+export const VERDICTS = ['stated', 'partial', 'missing', 'contradicted'] as const;
+export type FactVerdict = { verdict: (typeof VERDICTS)[number]; sentence: string };
 
 /** One app in an eval run, as stored in eval/results/<date>.json. */
 export type AppResult = {
@@ -17,7 +19,7 @@ export type AppResult = {
   cost_usd: number;
   verified: { n: number; m: number };
   rows: EvalRow[];
-  facts: FactVerdict[];
+  facts: FactVerdict[]; // empty when the judge failed: those facts are "not judged", never counted as missing
 };
 
 // Latency target from docs/measurements/t00.md (90 s, master ruling 2026-12-06).
@@ -61,11 +63,18 @@ export function compareGuides(expected: Guide, got: Guide, facts: Fact[], verdic
     exact('cost_to_unlimited', e.cost_to_unlimited, g.cost_to_unlimited),
     exact('traction_gate', emptiness(e.traction_gate), emptiness(g.traction_gate)),
     exact('customer_approval', emptiness(expected.body.customer_approval), emptiness(got.body.customer_approval)),
-    ...facts.map((f, i) => {
-      const v = verdicts[i] ?? { verdict: 'missing', sentence: '' };
-      return { slug, field: `fact_${i + 1}`, expected: f.fact, got: v.verdict, agree: v.verdict === 'stated' }; // the matched sentence stays in eval/results
-    }),
+    ...factRows(slug, facts, verdicts),
   ];
+}
+
+/** One row per key fact; with no verdict (the judge failed) the fact is "not judged" and left out of the score. */
+export function factRows(slug: string, facts: Fact[], verdicts: FactVerdict[]): EvalRow[] {
+  return facts.map((f, i) => {
+    const field = `fact_${i + 1}`;
+    const v = verdicts[i];
+    if (!v) return { slug, field, expected: f.fact, got: 'not judged', agree: false, scored: false };
+    return { slug, field, expected: f.fact, got: v.verdict, agree: v.verdict === 'stated' }; // the matched sentence stays in eval/results
+  });
 }
 
 const median = (xs: number[]) => {
@@ -104,6 +113,9 @@ export function passTable(apps: AppResult[]): Check[] {
   const bands = agreeing((f) => f.startsWith('band_'));
   const stated = verdicts.filter((v) => v === 'stated').length;
   const contradicted = verdicts.filter((v) => v === 'contradicted').length;
+  const partial = verdicts.filter((v) => v === 'partial').length;
+  const notJudged = rows.filter((r) => r.field.startsWith('fact_') && r.got === 'not judged').length;
+  const factsGot = [`${stated} of ${APPS * 5}`, ...(partial ? [`${partial} partial`] : []), ...(notJudged ? [`${notJudged} not judged (judge failed)`] : [])].join(', ');
   const pct = (x: number | null) => (x === null ? 'none' : `${Math.round(x * 1000) / 10}%`);
   return [
     {
@@ -115,7 +127,7 @@ export function passTable(apps: AppResult[]): Check[] {
     { check: 'Tested levels in generated guides', need: '0', got: String(tested), pass: tested === 0 },
     { check: 'Difficulty exact', need: 'at least 10 of 13', got: `${difficulty} of ${APPS}`, pass: difficulty >= 10 },
     { check: 'Stage bands agree', need: `at least ${scoredBands - BAND_MISSES} of ${scoredBands}`, got: `${bands} of ${scoredBands}`, pass: bands >= scoredBands - BAND_MISSES },
-    { check: 'Key facts stated', need: 'at least 46 of 65', got: `${stated} of ${APPS * 5}`, pass: stated >= 46 },
+    { check: 'Key facts stated', need: 'at least 46 of 65', got: factsGot, pass: stated >= 46 },
     { check: 'Key facts contradicted', need: 'at most 2', got: String(contradicted), pass: contradicted <= 2 },
     { check: 'Median verified share', need: 'at least 70%', got: pct(share), pass: share !== null && share >= 0.7 },
     { check: 'Median cost', need: 'at most 0.50 USD', got: cost === null ? 'none' : `${cost.toFixed(3)} USD`, pass: cost !== null && cost <= 0.5 },

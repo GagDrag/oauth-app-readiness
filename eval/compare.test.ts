@@ -94,6 +94,17 @@ describe('compareGuides', () => {
     expect([1, 2, 3].map((i) => row(rows, `fact_${i}`).agree)).toEqual([true, false, false]);
     expect([1, 2, 3].map((i) => row(rows, `fact_${i}`).got)).toEqual(['stated', 'missing', 'contradicted']);
   });
+
+  it('counts a partial fact as not agreeing', () => {
+    const v: FactVerdict[] = [...allStated];
+    v[0] = { verdict: 'partial', sentence: 's' };
+    expect(row(compareGuides(github, github, facts, v), 'fact_1')).toMatchObject({ got: 'partial', agree: false });
+  });
+
+  it('marks facts the judge never judged as not judged and leaves them out of the score', () => {
+    const rows = compareGuides(github, github, facts, []);
+    expect(rows.filter((r) => r.field.startsWith('fact_')).every((r) => r.got === 'not judged' && !r.agree && r.scored === false)).toBe(true);
+  });
 });
 
 // A run that sits exactly on every threshold of spec section 10.
@@ -198,6 +209,19 @@ describe('passTable', () => {
     const apps = onThreshold();
     apps[0].facts[0] = { verdict: 'missing', sentence: '' };
     expect(failing(apps)).toEqual(['Key facts stated']);
+  });
+
+  it('counts partial facts as not stated, and says so', () => {
+    const apps = onThreshold();
+    apps[0].facts[0] = { verdict: 'partial', sentence: '' };
+    expect(failing(apps)).toEqual(['Key facts stated']);
+    expect(passTable(apps).find((c) => c.check === 'Key facts stated')).toMatchObject({ need: 'at least 46 of 65', got: '45 of 65, 1 partial' });
+  });
+
+  it('shows facts the judge never judged instead of counting them as missing', () => {
+    const apps = onThreshold();
+    apps[12] = { ...apps[12], facts: [], rows: [...apps[12].rows, ...facts.map((f, i) => ({ slug: apps[12].slug, field: `fact_${i + 1}`, expected: f.fact, got: 'not judged', agree: false, scored: false }))] };
+    expect(passTable(apps).find((c) => c.check === 'Key facts stated')).toMatchObject({ got: '46 of 65, 5 not judged (judge failed)', pass: true });
   });
 
   it('fails at 3 contradicted', () => {
