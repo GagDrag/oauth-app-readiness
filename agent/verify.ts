@@ -12,7 +12,8 @@ const PARALLEL_FETCHES = 5; // a Worker opens at most 6 connections at once
 const FETCH_TIMEOUT_MS = 8_000;
 const MAX_PAGE_BYTES = 2 * 1024 * 1024;
 const MAX_PAGE_CHARS = 300_000; // bounds the CPU of the quote check
-const MAX_REDIRECTS = 3;
+const MAX_REDIRECTS = 2;
+const MAX_REQUESTS = 20; // page fetches per run, redirects included: keeps a run far below the 50-subrequest limit
 const EXCERPT_CHARS = 1_500;
 const FUZZY_PASS = 0.9;
 const USER_AGENT = 'oauth-app-readiness-verifier/1.0';
@@ -38,7 +39,8 @@ export function applyVerdict(claim: Claim, outcome: Outcome): Claim {
 // Pages fetched as Markdown carry links and inline markup inside sentences; quotes are stored in the rendered wording.
 const flat = (s: string) =>
   s
-    .replace(/!?\[([^\]]*)\]\([^)]*\)/g, '$1')
+    // Bounded, and the text part stops at the next "[": linear even on a page full of unmatched brackets.
+    .replace(/!?\[([^[\]\n]{0,300})\]\([^()\s]{0,500}\)/g, '$1')
     .replace(/[*`]/g, '')
     .replace(/\s+/g, ' ')
     .trim();
@@ -120,21 +122,46 @@ function fetchable(url: string): boolean {
   }
 }
 
-async function fetchText(url: string, fetch: Deps['fetch']): Promise<string | null> {
+/** Reads at most MAX_PAGE_BYTES of a body, then cancels the rest, whether or not the server sent content-length. */
+async function readCapped(res: Response): Promise<string> {
+  const reader = res.body?.getReader();
+  if (!reader) return '';
+  const decoder = new TextDecoder();
+  let text = '';
+  let bytes = 0;
+  while (bytes < MAX_PAGE_BYTES) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    bytes += value.byteLength;
+    text += decoder.decode(value, { stream: true });
+  }
+  await reader.cancel().catch(() => {});
+  return text.slice(0, MAX_PAGE_BYTES);
+}
+
+async function fetchText(url: string, fetch: Deps['fetch'], budget: { left: number }): Promise<string | null> {
   try {
     const signal = AbortSignal.timeout(FETCH_TIMEOUT_MS); // starts now, when this fetch really starts
     let res: Response | undefined;
     for (let hop = 0; hop <= MAX_REDIRECTS; hop++) {
-      if (!fetchable(url)) return null;
+      if (!fetchable(url) || budget.left <= 0) return null;
+      budget.left--;
       res = await fetch(url, { headers: { 'user-agent': USER_AGENT, accept: 'text/html,text/plain' }, redirect: 'manual', signal });
       const next = res.status >= 300 && res.status < 400 && res.headers.get('location');
       if (!next) break;
+      await res.body?.cancel().catch(() => {}); // free the connection
       url = new URL(next, url).href;
       res = undefined;
     }
-    if (!res?.ok || !/text\/|html|xml/i.test(res.headers.get('content-type') ?? '')) return null;
-    if (Number(res.headers.get('content-length') ?? 0) > MAX_PAGE_BYTES) return null;
-    const text = htmlToText((await res.text()).slice(0, MAX_PAGE_BYTES));
+    if (!res?.ok || !/text\/|html|xml/i.test(res.headers.get('content-type') ?? '')) {
+      await res?.body?.cancel().catch(() => {});
+      return null;
+    }
+    if (Number(res.headers.get('content-length') ?? 0) > MAX_PAGE_BYTES) {
+      await res.body?.cancel().catch(() => {});
+      return null;
+    }
+    const text = htmlToText(await readCapped(res));
     // shortcut: a near-empty page is most likely rendered by JavaScript, so it counts as unreachable; tune if real pages fall below.
     return text.length >= 200 ? text : null;
   } catch {
@@ -196,7 +223,8 @@ export async function verifyGuide(
   const urls = [...cites.keys()].sort((a, b) => cites.get(b)! - cites.get(a)!);
   const read = new Map(urls.filter((u) => pages[u]).map((u) => [u, toPage(pages[u])])); // what the agent saw
   const toFetch = urls.filter((u) => !read.has(u)).slice(0, MAX_FETCHES);
-  const fetched = await pool(toFetch, PARALLEL_FETCHES, (u) => fetchText(u, deps.fetch));
+  const budget = { left: MAX_REQUESTS };
+  const fetched = await pool(toFetch, PARALLEL_FETCHES, (u) => fetchText(u, deps.fetch, budget));
   const refetched = new Map(toFetch.map((u, i) => [u, fetched[i] === null ? null : toPage(fetched[i])]));
 
   const outcome = new Map<number, Outcome>();

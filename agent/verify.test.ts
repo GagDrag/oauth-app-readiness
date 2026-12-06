@@ -65,6 +65,12 @@ describe('findQuote', () => {
     expect(findQuote(md, 'Use Live mode for public_profile.').found).toBe(true);
     expect(findQuote('can only request permissions from role users', 'can only request [permissions](https://x.example/p) from *role* users').found).toBe(true);
   });
+  it('stays linear on a 2 MB page of unmatched brackets', () => {
+    const t0 = performance.now();
+    expect(findQuote('['.repeat(2 * 1024 * 1024), 'can only request permissions').found).toBe(false);
+    expect(findQuote('[a]('.repeat(500_000), 'can only request permissions').found).toBe(false);
+    expect(performance.now() - t0).toBeLessThan(300);
+  });
   it('fails a quote that is not there', () => {
     expect(findQuote(page, 'Pricing starts at ten dollars per seat per month').found).toBe(false);
   });
@@ -233,6 +239,52 @@ describe('verifyGuide', () => {
     const { guide: out } = await verifyGuide(guideWith(['https://a.example/1']), {}, () => {}, deps(anthropic, fetch));
     expect(fetched).toEqual(['https://a.example/1']);
     expect(gotchas(out)).toEqual(['unreachable']);
+  });
+
+  it('stops reading a page without content-length at 2 MB and cancels the rest', async () => {
+    let pulled = 0;
+    let cancelled = false;
+    const chunk = new TextEncoder().encode(PAGE + ' filler'.repeat(150_000)); // about 1 MB
+    const fetch = (async () =>
+      new Response(
+        new ReadableStream({
+          pull: (c) => void (pulled++ < 50 ? c.enqueue(chunk) : c.close()),
+          cancel: () => void (cancelled = true),
+        }),
+        { headers: { 'content-type': 'text/html' } },
+      )) as typeof globalThis.fetch;
+    const { guide: out } = await verifyGuide(guideWith(['https://a.example/1']), {}, () => {}, deps(fakeAnthropic(judge('supports')).anthropic, fetch));
+    expect(pulled).toBeLessThanOrEqual(4);
+    expect(cancelled).toBe(true);
+    expect(gotchas(out)).toEqual(['confirmed']);
+  });
+
+  it('follows at most 2 redirects per URL, each checked by the same host rules', async () => {
+    const fetched: string[] = [];
+    const fetch = (async (url: string) => {
+      fetched.push(url);
+      const hop = Number(url.split('/hop')[1] ?? 0);
+      return url.includes('/hop') && hop >= 2 && url.startsWith('https://ok.')
+        ? html(PAGE)
+        : new Response(null, { status: 301, headers: { location: url.replace(/\/hop\d+$/, '') + `/hop${hop + 1}` } });
+    }) as typeof globalThis.fetch;
+    const { anthropic } = fakeAnthropic(judge('supports'));
+    const { guide: out } = await verifyGuide(guideWith(['https://ok.example/p', 'https://far.example/p']), {}, () => {}, deps(anthropic, fetch));
+    expect(fetched.filter((u) => u.startsWith('https://ok.'))).toEqual(['https://ok.example/p', 'https://ok.example/p/hop1', 'https://ok.example/p/hop2']);
+    expect(fetched.filter((u) => u.startsWith('https://far.'))).toHaveLength(3); // the third redirect is not followed
+    expect(gotchas(out)).toEqual(['confirmed', 'unreachable']);
+  });
+
+  it('makes at most 20 page fetches per run, redirects included', async () => {
+    let calls = 0;
+    const urls = Array.from({ length: 10 }, (_, i) => `https://a${i}.example/p`); // each needs 3 fetches (2 redirects): 30 in all
+    const fetch3 = (async (url: string) => {
+      calls++;
+      const n = (url.match(/\/r/g) ?? []).length;
+      return n >= 2 ? html(PAGE) : new Response(null, { status: 302, headers: { location: url + '/r' } });
+    }) as typeof globalThis.fetch;
+    await verifyGuide(guideWith(urls), {}, () => {}, deps(fakeAnthropic(judge('supports')).anthropic, fetch3));
+    expect(calls).toBe(20);
   });
 
   it('keeps at most 5 page fetches in flight', async () => {

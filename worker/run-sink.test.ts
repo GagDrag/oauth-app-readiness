@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { RunEvent } from '../shared/events';
-import { verifiedShare, type Guide } from '../shared/guide';
+import type { Guide } from '../shared/guide';
 import { normalise } from '../shared/slug';
 import { runSink } from './run-sink';
 
@@ -14,13 +14,14 @@ describe('runSink', () => {
   it('saves the guide with its verify states before done goes out', async () => {
     const log: string[] = [];
     let saved: Guide | undefined;
+    let savedAtDone: Guide | undefined;
     const s = runSink({
       save: async (g) => {
         saved = structuredClone(g);
         log.push('save');
       },
       send: (e) => {
-        if (e.type === 'done') expect(saved && verifiedShare(saved)).toEqual(verifiedShare(saved!)); // saved already
+        if (e.type === 'done') savedAtDone = structuredClone(saved); // what GET /api/guides/:slug returns when the client sees done
         log.push(e.type === 'done' ? `done after ${log.filter((x) => x === 'save').length} saves` : e.type);
       },
     });
@@ -29,7 +30,7 @@ describe('runSink', () => {
     const verifies = events.filter((e) => e.type === 'verify');
     expect(verifies.length).toBeGreaterThan(0);
     for (const v of verifies) {
-      const claim = v.path.split('/').slice(1).reduce((node: any, k) => node[k], saved);
+      const claim = v.path.split('/').slice(1).reduce((node: any, k) => node[k], savedAtDone);
       expect({ level: claim.level, verify: claim.verify }).toEqual({ level: v.level, verify: v.verify });
     }
     expect(s.cost()).toBe((events.at(-1) as Extract<RunEvent, { type: 'done' }>).cost_usd);
