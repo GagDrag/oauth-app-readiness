@@ -74,6 +74,10 @@ _Avoid_: Approval, launch, go-live
 One of three levels of who may connect to your OAuth app: your own account, limited outside use (capped, warned or throttled), unlimited use.
 _Avoid_: Phase, tier (tier is for scopes), environment
 
+**Track**:
+One path through a provider for a given scope tier or app type, with its own difficulty and stages (Gmail send-only against Gmail restricted; GitHub OAuth App against GitHub App).
+_Avoid_: Variant, option, tier
+
 **Traction gate**:
 A minimum number of real installs or customers a provider demands before it will even accept a review submission.
 _Avoid_: Install requirement, prerequisite (alone)
