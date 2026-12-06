@@ -4960,7 +4960,7 @@
     "median_cost_usd": 0.18955899999999998,
     "median_seconds_to_guide": 38.007,
     "target_seconds": 90,
-    "spent_usd": 3.2714703,
+    "spent_usd": 3.3017604,
     "retries": 1,
     "split_votes": 0,
     "dropped_votes": 0,
@@ -5024,6 +5024,70 @@
     "note": "early round; re-judge of eval/results/2026-12-06-2.json by claude-sonnet-5-5"
   },
   "runs": [
+    {
+      "run_at": "2026-12-06T20:21:56.867Z",
+      "judged_at": "2026-12-06T22:30:26.733Z",
+      "source": "eval/results/2026-12-06-2-rejudge-4.json",
+      "note": "early round; re-judge of eval/results/2026-12-06-2.json by claude-sonnet-5-5",
+      "checks": [
+        {
+          "check": "Runs that finish with a valid guide",
+          "need": "13 of 13, each hand-checked app once",
+          "got": "13 of 13",
+          "pass": true
+        },
+        {
+          "check": "Tested levels in generated guides",
+          "need": "0",
+          "got": "0",
+          "pass": true
+        },
+        {
+          "check": "Difficulty exact",
+          "need": "at least 10 of 13",
+          "got": "11 of 13",
+          "pass": true
+        },
+        {
+          "check": "Stage bands agree",
+          "need": "at least 32 of 38",
+          "got": "30 of 38",
+          "pass": false
+        },
+        {
+          "check": "Key facts stated",
+          "need": "at least 46 of 65",
+          "got": "24 of 65 stated; 23 partial, 18 missing, 0 contradicted, 0 not judged",
+          "pass": false
+        },
+        {
+          "check": "Key facts contradicted",
+          "need": "at most 2",
+          "got": "0",
+          "pass": true
+        },
+        {
+          "check": "Median verified share",
+          "need": "at least 70%",
+          "got": "70.8%",
+          "pass": true
+        },
+        {
+          "check": "Median cost",
+          "need": "at most 0.50 USD",
+          "got": "0.190 USD",
+          "pass": true
+        },
+        {
+          "check": "Median time to guide on screen",
+          "need": "at most 90 s",
+          "got": "38.0 s",
+          "pass": true
+        }
+      ],
+      "passed": false,
+      "spent_usd": 0.19933870000000004
+    },
     {
       "run_at": "2026-12-06T20:21:56.867Z",
       "judged_at": "2026-12-06T21:52:20.472Z",

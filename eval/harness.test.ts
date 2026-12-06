@@ -11,7 +11,7 @@ const generated = (cost: number): Guide => {
   return g;
 };
 const facts = [{ fact: 'f', why_it_matters: '', source: 'https://example.com' }];
-const judge: Judge = async (_, f) => ({ verdicts: f.map(() => ({ verdict: 'stated', sentence: 's' })), cost_usd: 0.001, split_votes: 0, dropped_votes: 0 });
+const judge: Judge = async (_, f) => ({ verdicts: f.map(() => ({ verdict: 'stated', quotes: ['s'] })), cost_usd: 0.001, split_votes: 0, dropped_votes: 0 });
 const cases = (n: number): Case[] => Array.from({ length: n }, () => ({ slug: 'github', expected: github, facts }));
 const quiet = { log: () => {} };
 
@@ -181,7 +181,7 @@ describe('rejudgeApps', () => {
     const before = await run();
     const out = await rejudgeApps(before, saved, { maxUsd: 1, judge, ...quiet });
     const [a] = out.apps;
-    expect(a).toMatchObject({ ok: true, error: '', facts: [{ verdict: 'stated', sentence: 's' }], seconds_to_guide: before[0].seconds_to_guide, cost_usd: 0.2 });
+    expect(a).toMatchObject({ ok: true, error: '', facts: [{ verdict: 'stated', quotes: ['s'] }], seconds_to_guide: before[0].seconds_to_guide, cost_usd: 0.2 });
     expect(a.rows.find((r) => r.field === 'judge')).toBeUndefined();
     expect(a.rows.find((r) => r.field === 'fact_1')).toMatchObject({ got: 'stated', agree: true });
     expect(a.rows.filter((r) => !r.field.startsWith('fact_'))).toEqual(before[0].rows.filter((r) => !r.field.startsWith('fact_') && r.field !== 'judge'));

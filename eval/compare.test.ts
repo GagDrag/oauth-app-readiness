@@ -6,7 +6,7 @@ import { type AppResult, bandsAgree, compareGuides, coversHandChecked, type Fact
 const github = Guide.parse(JSON.parse(readFileSync('data/guides/github.json', 'utf8')));
 const clone = (): Guide => structuredClone(github);
 const facts = [1, 2, 3, 4, 5].map((i) => ({ fact: `fact ${i}`, why_it_matters: '', source: 'https://example.com' }));
-const allStated = facts.map(() => ({ verdict: 'stated' as const, sentence: 's' }));
+const allStated = facts.map(() => ({ verdict: 'stated' as const, quotes: ['s'] }));
 const row = (rows: ReturnType<typeof compareGuides>, field: string) => rows.find((r) => r.field === field)!;
 
 describe('bandsAgree', () => {
@@ -88,8 +88,8 @@ describe('compareGuides', () => {
 
   it('counts a fact as agreeing only when stated', () => {
     const v: FactVerdict[] = [...allStated];
-    v[1] = { verdict: 'missing', sentence: '' };
-    v[2] = { verdict: 'contradicted', sentence: 'the opposite' };
+    v[1] = { verdict: 'missing', quotes: [] };
+    v[2] = { verdict: 'contradicted', quotes: ['the opposite'] };
     const rows = compareGuides(github, github, facts, v);
     expect([1, 2, 3].map((i) => row(rows, `fact_${i}`).agree)).toEqual([true, false, false]);
     expect([1, 2, 3].map((i) => row(rows, `fact_${i}`).got)).toEqual(['stated', 'missing', 'contradicted']);
@@ -97,7 +97,7 @@ describe('compareGuides', () => {
 
   it('counts a partial fact as not agreeing', () => {
     const v: FactVerdict[] = [...allStated];
-    v[0] = { verdict: 'partial', sentence: 's' };
+    v[0] = { verdict: 'partial', quotes: ['s'] };
     expect(row(compareGuides(github, github, facts, v), 'fact_1')).toMatchObject({ got: 'partial', agree: false });
   });
 
@@ -117,7 +117,7 @@ function onThreshold(): AppResult[] {
     // 65 facts: 46 stated, 2 contradicted, 17 missing.
     const verdicts = Array.from({ length: 5 }, (_, j) => {
       const k = i * 5 + j;
-      return { verdict: k < 46 ? 'stated' : k < 48 ? 'contradicted' : 'missing', sentence: '' } as const;
+      return { verdict: k < 46 ? 'stated' : k < 48 ? 'contradicted' : 'missing', quotes: [] as string[] } as const;
     });
     return {
       slug: HAND_CHECKED[i], ok: true, error: '', attempts: 1, tested: 0, split_votes: i === 0 ? 2 : 0, dropped_votes: i === 1 ? 1 : 0,
@@ -207,13 +207,13 @@ describe('passTable', () => {
 
   it('fails at 45 of 65 facts stated', () => {
     const apps = onThreshold();
-    apps[0].facts[0] = { verdict: 'missing', sentence: '' };
+    apps[0].facts[0] = { verdict: 'missing', quotes: [] };
     expect(failing(apps)).toEqual(['Key facts stated']);
   });
 
   it('counts partial facts as not stated, and says so', () => {
     const apps = onThreshold();
-    apps[0].facts[0] = { verdict: 'partial', sentence: '' };
+    apps[0].facts[0] = { verdict: 'partial', quotes: [] };
     expect(failing(apps)).toEqual(['Key facts stated']);
     expect(passTable(apps).find((c) => c.check === 'Key facts stated')).toMatchObject({ need: 'at least 46 of 65', got: '45 of 65 stated; 1 partial, 17 missing, 2 contradicted, 0 not judged' });
   });
@@ -232,7 +232,7 @@ describe('passTable', () => {
 
   it('fails at 3 contradicted', () => {
     const apps = onThreshold();
-    apps[12].facts[4] = { verdict: 'contradicted', sentence: '' };
+    apps[12].facts[4] = { verdict: 'contradicted', quotes: [] };
     expect(failing(apps)).toEqual(['Key facts contradicted']);
   });
 

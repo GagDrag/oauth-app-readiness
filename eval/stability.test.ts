@@ -4,7 +4,7 @@ import { flips } from './stability';
 
 const app = (slug: string, verdicts: FactVerdict['verdict'][], ok = true): AppResult => ({
   slug, ok, error: '', attempts: 1, split_votes: 0, dropped_votes: 0, tested: 0, seconds_to_guide: 1, cost_usd: 0, verified: { n: 0, m: 0 }, rows: [],
-  facts: verdicts.map((verdict) => ({ verdict, sentence: '' })),
+  facts: verdicts.map((verdict) => ({ verdict, quotes: [] })),
 });
 
 describe('flips', () => {

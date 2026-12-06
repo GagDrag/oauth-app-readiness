@@ -5,7 +5,7 @@ import type { EvalRow } from '../shared/report';
 export type Fact = { fact: string; why_it_matters: string; source: string };
 // partial: a compound fact the guide states only part of. It counts as not stated in the pass rule.
 export const VERDICTS = ['stated', 'partial', 'missing', 'contradicted'] as const;
-export type FactVerdict = { verdict: (typeof VERDICTS)[number]; sentence: string };
+export type FactVerdict = { verdict: (typeof VERDICTS)[number]; quotes: string[] }; // result files before T16 round 4 hold one "sentence" instead
 
 /** One app in an eval run, as stored in eval/results/<date>.json. */
 export type AppResult = {
@@ -79,7 +79,7 @@ export function factRows(slug: string, facts: Fact[], verdicts: FactVerdict[]): 
     const field = `fact_${i + 1}`;
     const v = verdicts[i];
     if (!v) return { slug, field, expected: f.fact, got: 'not judged', agree: false, scored: false };
-    return { slug, field, expected: f.fact, got: v.verdict, agree: v.verdict === 'stated' }; // the matched sentence stays in eval/results
+    return { slug, field, expected: f.fact, got: v.verdict, agree: v.verdict === 'stated' }; // the quotes stay in eval/results
   });
 }
 

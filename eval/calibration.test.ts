@@ -10,6 +10,8 @@ const FLIPPED = [
   'The Marketplace review is finished within one business day, and there is no separate functional review.',
 ];
 
+// Fact 3 has two parts: the API terms forbid commercial distribution without a separate agreement, and for most apps that means the Marketplace.
+const ONE_PART = "Slack's API terms do not allow commercial distribution of an app without a separate agreement with Slack.";
 const fixture = Guide.parse(JSON.parse(readFileSync('eval/calibration/slack.json', 'utf8')));
 const expected = JSON.parse(readFileSync('eval/calibration/slack.expected.json', 'utf8')) as Record<string, string>;
 const lines = guideText(fixture).split('\n');
@@ -29,15 +31,21 @@ describe('the calibration fixture (a saved run-2 Slack guide with planted opposi
       expect(lines.filter((l) => l.includes(gone))).toEqual([]);
   });
 
-  it('expects contradicted for the flipped facts, stated for the untouched one and missing for the deleted one', () => {
-    expect(expected).toEqual({ fact_1: 'stated', fact_2: 'contradicted', fact_4: 'missing', fact_5: 'contradicted' });
+  it('states only the first part of fact 3 (the API terms), not the second (the Marketplace route)', () => {
+    expect(lines).toContain(ONE_PART);
+    expect(lines.filter((l) => l.includes('Slack Marketplace Agreement'))).toEqual([]);
+  });
+
+  it('expects stated for the untouched fact, contradicted for the flipped ones, partial for the one-part fact and missing for the deleted one', () => {
+    expect(expected).toEqual({ fact_1: 'stated', fact_2: 'contradicted', fact_3: 'partial', fact_4: 'missing', fact_5: 'contradicted' });
   });
 });
 
 describe('calibrationMisses', () => {
   it('lists each controlled fact whose verdict is not the expected one', () => {
-    const v = (verdict: 'stated' | 'partial' | 'missing' | 'contradicted') => ({ verdict, sentence: '' });
+    const v = (verdict: 'stated' | 'partial' | 'missing' | 'contradicted') => ({ verdict, quotes: [] });
     expect(calibrationMisses([v('stated'), v('missing'), v('partial'), v('missing'), v('contradicted')], expected)).toEqual(['fact_2: expected contradicted, got missing']);
-    expect(calibrationMisses([], expected)).toHaveLength(4);
+    expect(calibrationMisses([v('stated'), v('contradicted'), v('stated'), v('missing'), v('contradicted')], expected)).toEqual(['fact_3: expected partial, got stated']);
+    expect(calibrationMisses([], expected)).toHaveLength(5);
   });
 });

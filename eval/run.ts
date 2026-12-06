@@ -50,7 +50,7 @@ if (values.fake) {
     await sink({ type: 'guide', guide });
     return guide;
   };
-  judge = async (_, facts) => ({ verdicts: facts.map((f) => ({ verdict: 'stated', sentence: f.fact })), cost_usd: 0, split_votes: 0, dropped_votes: 0 });
+  judge = async (_, facts) => ({ verdicts: facts.map((f) => ({ verdict: 'stated', quotes: [f.fact] })), cost_usd: 0, split_votes: 0, dropped_votes: 0 });
 } else {
   const { runGuide } = await import('../agent/run');
   const anthropic = new Anthropic();
