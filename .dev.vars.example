@@ -1,3 +1,7 @@
 # Copy to .dev.vars (gitignored) and fill in. Never commit real values.
 ANTHROPIC_API_KEY=
 COMPOSIO_API_KEY=
+TURNSTILE_SECRET=
+TURNSTILE_SITE_KEY=
+IP_SALT=
+DAILY_SPEND_CAP_USD=
