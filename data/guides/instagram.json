@@ -324,15 +324,15 @@
           "unlimited": {
             "band": "unknown",
             "time": {
-              "text": "No App Review for public_profile and email. Whether Business Verification is also needed is unverified (see gotchas).",
-              "level": "unverified",
+              "text": "No App Review is needed for public_profile and email alone.",
+              "level": "docs",
               "sources": [
                 {
                   "url": "https://developers.facebook.com/documentation/facebook-login/guides/permissions/review.md",
                   "quote": "If your app asks for more than than `public_profile` and `email`, it will require review by Facebook before your app can be used by people other than the app's developers."
                 }
               ],
-              "checked_on": "2026-12-06",
+              "checked_on": "2026-12-07",
               "verify": "pending"
             },
             "conditions": [
@@ -531,19 +531,15 @@
     ],
     "composio": {
       "today": {
-        "text": "Instagram has a Composio managed app, so you can connect professional accounts today without your own Meta app. Comment replies can fail because the managed app may lack Meta's comment permission.",
+        "text": "Instagram has a Composio managed app, so you can connect professional accounts today without your own Meta app.",
         "level": "docs",
         "sources": [
           {
             "url": "https://docs.composio.dev/toolkits/instagram.md",
             "quote": "Composio-managed OAuth available?** Yes"
-          },
-          {
-            "url": "https://docs.composio.dev/toolkits/instagram.md",
-            "quote": "If a reply-to-comment flow fails because the managed OAuth app does not currently have the required comment permission"
           }
         ],
-        "checked_on": "2026-12-06",
+        "checked_on": "2026-12-07",
         "verify": "pending"
       },
       "move_when": {
@@ -691,17 +687,21 @@
       {
         "actor": "agent",
         "stage": "own_account",
-        "time": "2-5 min",
+        "time": "2 min",
         "claim": {
-          "text": "Create the Instagram auth config in Composio for your own Meta app and read the redirect URI it shows.",
+          "text": "Read the default redirect URI and default scopes from the auth fields on Composio's Instagram toolkit page, and list the scopes your tools need. No login or secret is needed.",
           "level": "docs",
           "sources": [
             {
-              "url": "https://docs.composio.dev/docs/migration-guide/managed-to-own-app.md",
-              "quote": "The two values must match exactly."
+              "url": "https://docs.composio.dev/toolkits/instagram",
+              "quote": "Add this Redirect URL to your app's OAuth allow list."
+            },
+            {
+              "url": "https://docs.composio.dev/toolkits/instagram",
+              "quote": "Scopes to request from the user, comma separated"
             }
           ],
-          "checked_on": "2026-12-06",
+          "checked_on": "2026-12-07",
           "verify": "pending"
         }
       },
@@ -710,15 +710,19 @@
         "stage": "own_account",
         "time": "2-5 min",
         "claim": {
-          "text": "Paste the app's client ID and secret into the auth config yourself, and the redirect URI into the Meta app. The two must match exactly.",
+          "text": "Register the default redirect URI in the Meta app, then create the Instagram auth config with the app's client ID and secret. Check that the redirect URI the form shows matches the Meta app, and remove the default permissions your tools do not need.",
           "level": "docs",
           "sources": [
             {
               "url": "https://docs.composio.dev/docs/migration-guide/managed-to-own-app.md",
-              "quote": "The two values must match exactly."
+              "quote": "enter your app's client ID, client secret, and scopes."
+            },
+            {
+              "url": "https://docs.composio.dev/docs/migration-guide/managed-to-own-app.md",
+              "quote": "Copy the **Redirect URI** from the form into your provider app's list of authorized redirect URIs."
             }
           ],
-          "checked_on": "2026-12-06",
+          "checked_on": "2026-12-07",
           "verify": "pending"
         }
       },
@@ -1057,6 +1061,22 @@
           }
         ],
         "checked_on": "2026-12-06",
+        "verify": "pending"
+      },
+      {
+        "text": "Comment replies can fail on the managed app because it may lack Meta's comment permission. Your own Meta app with that permission approved is the fix Composio names.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/instagram.md",
+            "quote": "If a reply-to-comment flow fails because the managed OAuth app does not currently have the required comment permission"
+          },
+          {
+            "url": "https://docs.composio.dev/toolkits/instagram.md",
+            "quote": "an owned Meta app is the current unblock path for production usage."
+          }
+        ],
+        "checked_on": "2026-12-07",
         "verify": "pending"
       }
     ],

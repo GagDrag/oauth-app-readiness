@@ -345,9 +345,30 @@
       {
         "actor": "agent",
         "stage": "own_account",
+        "time": "2 min",
+        "claim": {
+          "text": "Read the default redirect URI and default scopes from the auth fields on Composio's GitHub toolkit page, and list the scopes your tools need. No login or secret is needed.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://docs.composio.dev/toolkits/github",
+              "quote": "Add this Redirect URL to your app's OAuth allow list."
+            },
+            {
+              "url": "https://docs.composio.dev/toolkits/github",
+              "quote": "Scopes to request from the user, comma separated"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "pending"
+        }
+      },
+      {
+        "actor": "agent",
+        "stage": "own_account",
         "time": "2-5 min",
         "claim": {
-          "text": "In Developer settings, create a new OAuth App with a name, homepage URL and the callback URL your Composio auth config shows. You can add up to 10 callback URLs.",
+          "text": "In Developer settings, create a new OAuth App with a name, homepage URL and the default redirect URI as the callback URL. You can add up to 10 callback URLs.",
           "level": "docs",
           "sources": [
             {
@@ -355,7 +376,7 @@
               "quote": "You can enter up to 10 callback URLs."
             }
           ],
-          "checked_on": "2026-12-06",
+          "checked_on": "2026-12-07",
           "verify": "pending"
         }
       },
@@ -398,15 +419,23 @@
         "stage": "own_account",
         "time": "2-5 min",
         "claim": {
-          "text": "In Composio, create a GitHub auth config with your own client ID and secret, and remove the default scopes your tools do not need.",
+          "text": "In Composio, create a GitHub auth config with your own client ID and secret. Check that the redirect URI the form shows is the callback URL in the GitHub app, and remove the default scopes your tools do not need.",
           "level": "docs",
           "sources": [
             {
               "url": "https://docs.composio.dev/toolkits/github.md",
+              "quote": "Paste the **Client ID** and **Client Secret**, then create the auth config."
+            },
+            {
+              "url": "https://docs.composio.dev/toolkits/github.md",
               "quote": "Remove any your tools don't need."
+            },
+            {
+              "url": "https://docs.composio.dev/docs/migration-guide/managed-to-own-app.md",
+              "quote": "Copy the **Redirect URI** from the form into your provider app's list of authorized redirect URIs."
             }
           ],
-          "checked_on": "2026-12-06",
+          "checked_on": "2026-12-07",
           "verify": "pending"
         }
       },

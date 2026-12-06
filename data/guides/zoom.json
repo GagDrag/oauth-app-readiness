@@ -453,9 +453,30 @@
       {
         "actor": "agent",
         "stage": "own_account",
+        "time": "2 min",
+        "claim": {
+          "text": "Read the default redirect URI and default scopes from the auth fields on Composio's Zoom toolkit page, and list the scopes your tools need. No login or secret is needed.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://docs.composio.dev/toolkits/zoom",
+              "quote": "Add this Redirect URL to your app's OAuth allow list."
+            },
+            {
+              "url": "https://docs.composio.dev/toolkits/zoom",
+              "quote": "Scopes to request from the user, comma separated"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "pending"
+        }
+      },
+      {
+        "actor": "agent",
+        "stage": "own_account",
         "time": "10-20 min",
         "claim": {
-          "text": "Copy the redirect URI your auth config shows into both the Development and Production settings, and add only the scopes your tools need, each with a short reason.",
+          "text": "Add the default redirect URI to both the Development and Production settings, and add the scopes on your list, each with a short reason.",
           "level": "docs",
           "sources": [
             {
@@ -467,37 +488,29 @@
               "quote": "If the Zoom Security Review team determines the requested scope is not necessary for your app, they may reject the scope request."
             }
           ],
-          "checked_on": "2026-12-06",
-          "verify": "pending"
-        }
-      },
-      {
-        "actor": "agent",
-        "stage": "own_account",
-        "time": "10 min",
-        "claim": {
-          "text": "Create a Composio auth config that uses your own credentials.",
-          "level": "docs",
-          "sources": [
-            {
-              "url": "https://developers.zoom.us/docs/build-flow/local-test.md",
-              "quote": "On the Local Test page you can add and preview your app on your local system and share it with internal testers."
-            }
-          ],
-          "checked_on": "2026-12-06",
+          "checked_on": "2026-12-07",
           "verify": "pending"
         }
       },
       {
         "actor": "you",
         "stage": "own_account",
-        "time": "1-2 min",
+        "time": "2-5 min",
         "claim": {
-          "text": "Paste the Development client ID and secret into the auth config. Secrets stay with you.",
-          "level": "unverified",
-          "sources": [],
-          "checked_on": "2026-12-06",
-          "verify": "no_source"
+          "text": "Create a Zoom auth config in Composio with the Development client ID and secret. Check that the redirect URI the form shows is the one in Zoom, and remove the default scopes your tools do not need.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://docs.composio.dev/toolkits/zoom.md",
+              "quote": "Paste the **Client ID** and **Client Secret**, then click **Create Zoom Auth Config**."
+            },
+            {
+              "url": "https://docs.composio.dev/docs/migration-guide/managed-to-own-app.md",
+              "quote": "Copy the **Redirect URI** from the form into your provider app's list of authorized redirect URIs."
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "pending"
         }
       },
       {

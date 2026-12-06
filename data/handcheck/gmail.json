@@ -313,5 +313,23 @@
     "after": "[you] In Google Cloud, create a project, enable the Gmail API, set branding and scopes, and create a Web application client with the redirect URI your Composio auth config shows.",
     "source": "https://docs.composio.dev/toolkits/gmail.md",
     "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "gmail",
+    "claim": "Step \"In Google Cloud, create a project, enable the Gmail API, set\": redirect URI comes from the toolkit's default",
+    "outcome": "corrected",
+    "before": "In Google Cloud, create a project, enable the Gmail API, set branding and scopes, and create a Web application client with the redirect URI your Composio auth config shows.",
+    "after": "In Google Cloud, create a project, enable the Gmail API, set branding and scopes, and create a Web application client with the default redirect URI. Part of the correction of a master ruling: the auth config is created only after the provider app exists, so the app takes the default redirect URI.",
+    "source": "https://docs.composio.dev/toolkits/gmail",
+    "checked_on": "2026-12-07"
+  },
+  {
+    "slug": "gmail",
+    "claim": "Composio auth config step",
+    "outcome": "corrected",
+    "before": "[agent] In Composio, create a Gmail auth config for your own OAuth app with the same scopes you added in Google. / [you] Paste the client ID and secret into the auth config yourself.",
+    "after": "[agent] Read the default redirect URI and default scopes from the auth fields on Composio's Gmail toolkit page, and list the scopes your tools need. No login or secret is needed. / [you] In Composio, create a Gmail auth config with your own client ID and secret. Check that the redirect URI the form shows is the one in the Google client, and keep only the scopes you added in Google. Corrects a master ruling: the auth config needs client_id and client_secret at creation (auth_config_creation.required), so no agent step can create it.",
+    "source": "https://docs.composio.dev/toolkits/gmail",
+    "checked_on": "2026-12-07"
   }
 ]

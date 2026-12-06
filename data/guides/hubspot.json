@@ -504,6 +504,27 @@
       {
         "actor": "agent",
         "stage": "own_account",
+        "time": "2 min",
+        "claim": {
+          "text": "Read the default redirect URI and default scopes from the auth fields on Composio's HubSpot toolkit page, and list the scopes your tools need. No login or secret is needed.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://docs.composio.dev/toolkits/hubspot",
+              "quote": "Add this Redirect URL to your app's OAuth allow list."
+            },
+            {
+              "url": "https://docs.composio.dev/toolkits/hubspot",
+              "quote": "Scopes to request from the user, comma separated"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "pending"
+        }
+      },
+      {
+        "actor": "agent",
+        "stage": "own_account",
         "time": "10-20 min",
         "claim": {
           "text": "Create a project with marketplace distribution and OAuth. If an AI in your product picks CRM actions and you plan to list, make the app user-level now: an account-level app cannot be switched later.",
@@ -523,7 +544,7 @@
         "stage": "own_account",
         "time": "5-15 min",
         "claim": {
-          "text": "Add the redirect URI your auth config shows to the app's redirect URLs (HTTPS only), set the same required and optional scopes as Composio, and upload the project.",
+          "text": "Add the default redirect URI to the app's redirect URLs (HTTPS only), set the scopes on your list as required or optional, and upload the project.",
           "level": "docs",
           "sources": [
             {
@@ -539,32 +560,29 @@
               "quote": "The scope category must match between Composio and your HubSpot developer app."
             }
           ],
-          "checked_on": "2026-12-06",
+          "checked_on": "2026-12-07",
           "verify": "pending"
-        }
-      },
-      {
-        "actor": "agent",
-        "stage": "own_account",
-        "time": "5 min",
-        "claim": {
-          "text": "Create a Composio auth config that uses your own credentials.",
-          "level": "unverified",
-          "sources": [],
-          "checked_on": "2026-12-06",
-          "verify": "no_source"
         }
       },
       {
         "actor": "you",
         "stage": "own_account",
-        "time": "1-2 min",
+        "time": "2-5 min",
         "claim": {
-          "text": "Copy the client ID and secret from the app's Auth tab into the auth config. Secrets stay with you.",
-          "level": "unverified",
-          "sources": [],
-          "checked_on": "2026-12-06",
-          "verify": "no_source"
+          "text": "Copy the client ID and secret from the app's Auth tab into a new Composio auth config, and set its scopes and optional scopes to match the app. Check that the redirect URI the form shows is the one in the app.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://docs.composio.dev/toolkits/hubspot.md",
+              "quote": "Paste the **Client ID** and **Client Secret**. Set `scopes` and `optional_scopes` to match the required and optional scopes in your HubSpot app"
+            },
+            {
+              "url": "https://docs.composio.dev/docs/migration-guide/managed-to-own-app.md",
+              "quote": "Copy the **Redirect URI** from the form into your provider app's list of authorized redirect URIs."
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "pending"
         }
       },
       {
