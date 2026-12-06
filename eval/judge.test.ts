@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { Guide } from '../shared/guide';
 import { readFileSync } from 'node:fs';
 import type { FactVerdict } from './compare';
-import { guideText, makeJudge, tally, verdictSchema, votesOf } from './judge';
+import { guideText, JUDGE_PROMPT, makeJudge, tally, verdictSchema, votesOf } from './judge';
 
 const text = 'Apps need a provider review first.\nReview takes about two weeks to finish.';
 const v = (verdict: FactVerdict['verdict'], sentence = ''): FactVerdict => ({ verdict, sentence });
@@ -96,7 +96,7 @@ describe('makeJudge', () => {
     const out = await judge(guide, facts);
     expect(out.verdicts).toEqual([v('stated', sentence), v('missing')]);
     expect(out.split_votes).toBe(0);
-    expect(out.cost_usd).toBeCloseTo(3 * (10_000 * 0.1 + 1_000 * 0.5) / 1e6);
+    expect(out.cost_usd).toBeCloseTo(3 * (10_000 * 2 + 1_000 * 10) / 1e6);
     expect(out.dropped_votes).toBe(1);
     expect(logs.some((m) => m.includes('dropped 1'))).toBe(true);
   });
@@ -110,7 +110,7 @@ describe('makeJudge', () => {
     const judge = makeJudge(fakeApi([{ fact_1: good.fact_1 }, new Error('overloaded'), null]), log);
     const err = await judge(guide, facts).catch((e) => e);
     expect(err.message).toContain('only 0 of 3 judge votes were valid');
-    expect(err.cost_usd).toBeCloseTo(2 * (10_000 * 0.1 + 1_000 * 0.5) / 1e6);
+    expect(err.cost_usd).toBeCloseTo(2 * (10_000 * 2 + 1_000 * 10) / 1e6);
     expect(err.dropped_votes).toBe(3);
   });
 
@@ -120,5 +120,46 @@ describe('makeJudge', () => {
     expect(err).toBeInstanceOf(Error);
     expect(err.message).toContain('only 1 of 3 judge votes were valid');
     expect(err.dropped_votes).toBe(2);
+  });
+
+  it('asks the given model, turns thinking off on Sonnet 5.5 only, caches the prompt and prices the given model', async () => {
+    const seen: Record<string, unknown>[] = [];
+    const api = { messages: { parse: async (p: Record<string, unknown>) => (seen.push(p), { usage, stop_reason: 'end_turn', parsed_output: good }) } } as unknown as Anthropic;
+    const out = await makeJudge(api, log, 'claude-sonnet-5-5')(guide, facts);
+    expect(seen.map((p) => p.model)).toEqual(['claude-sonnet-5-5', 'claude-sonnet-5-5', 'claude-sonnet-5-5']);
+    expect(seen[0].thinking).toEqual({ type: 'between_tools' });
+    expect((seen[0].messages as { content: { cache_control?: unknown }[] }[])[0].content[0].cache_control).toEqual({ type: 'ephemeral' });
+    expect(out.cost_usd).toBeCloseTo(3 * (10_000 * 2 + 1_000 * 10) / 1e6);
+    seen.length = 0;
+    await makeJudge(api, log, 'claude-haiku-5-5')(guide, facts);
+    expect(seen[0].model).toBe('claude-haiku-5-5');
+    expect(seen[0].thinking).toBeUndefined();
+    seen.length = 0;
+    await makeJudge(api, log)(guide, facts);
+    expect(seen[0].model).toBe('claude-sonnet-5-5'); // the default since T16 round 3: 0 of 65 flips against 6 for Haiku 5.5
+  });
+
+  it('sends the first vote alone, so the other two read its cached prompt', async () => {
+    let open = 0;
+    const atStart: number[] = [];
+    const parse = async () => {
+      atStart.push(++open);
+      await new Promise((r) => setTimeout(r, 5));
+      open--;
+      return { usage, stop_reason: 'end_turn', parsed_output: good };
+    };
+    await makeJudge({ messages: { parse } } as unknown as Anthropic, log)(guide, facts);
+    expect(atStart).toEqual([1, 1, 2]);
+  });
+});
+
+describe('JUDGE_PROMPT', () => {
+  it('defines each verdict in plain words', () => {
+    expect(JUDGE_PROMPT).toContain('stated: the guide states every part of the fact');
+    expect(JUDGE_PROMPT).toContain('partial: the guide states at least one full part of the fact and says nothing against the other parts');
+    expect(JUDGE_PROMPT).toContain('contradicted: the guide says the opposite of the fact, or of one part of it, about the same thing');
+    expect(JUDGE_PROMPT).toContain('missing: anything else');
+    expect(JUDGE_PROMPT).toContain('a different subject');
+    expect(JUDGE_PROMPT).toContain('not found');
   });
 });
