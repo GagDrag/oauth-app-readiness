@@ -52,7 +52,7 @@ function setup(turns: string[]) {
       },
     },
   } as unknown as Anthropic;
-  const deps = { anthropic, fetch, now: () => (t += 1000), log: (m: string, d?: unknown) => void logs.push(m + ' ' + JSON.stringify(d ?? '')) };
+  const deps = { anthropic, fetch: async () => new Response('', { status: 503 }), now: () => (t += 1000), log: (m: string, d?: unknown) => void logs.push(m + ' ' + JSON.stringify(d ?? '')) };
   const sink = (e: RunEvent) => {
     RunEvent.parse(e);
     order.push(e.type);
