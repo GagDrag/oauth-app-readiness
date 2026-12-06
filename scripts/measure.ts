@@ -1,50 +1,56 @@
-// T00 spike client. Runs the research call from Node, or through the deployed route with --via.
-// Usage:
-//   tsx --env-file=.dev.vars scripts/measure.ts research <slug> <app> <model> <out.json>
-//   tsx --env-file=.dev.vars scripts/measure.ts writer <research.json> <out.json>
-//   MEASURE_TOKEN=... tsx scripts/measure.ts via <worker-url> <slug> <app> <model> <out.json>
-import Anthropic from '@anthropic-ai/sdk';
-import { readFileSync, writeFileSync } from 'node:fs';
-import { researchCall, shares, writerCall, type ResearchResult } from './measure-call';
+// TEMPORARY (CPU measurement) client for POST /api/_measure on a deployed Worker.
+// Runs research, write, verify and full, each as its own request, so wrangler tail shows each step's CPU time.
+// Usage: MEASURE_TOKEN=... npx tsx scripts/measure.ts <worker-url> <app> <out-dir>
+import { mkdirSync, writeFileSync } from 'node:fs';
+import { join } from 'node:path';
 
-const [mode, ...args] = process.argv.slice(2);
-const log = (p: { t: number; kind: string; text: string }) => console.log(`${p.t.toFixed(1)}s ${p.kind} ${p.text}`);
-
-if (mode === 'research') {
-  const [slug, app, model, out] = args;
-  const r = await researchCall(new Anthropic(), model, app, slug, log);
-  writeFileSync(out, JSON.stringify(r, null, 2));
-  console.log(JSON.stringify({ ...summary(r) }));
-} else if (mode === 'writer') {
-  const [input, out] = args;
-  const r = JSON.parse(readFileSync(input, 'utf8')) as ResearchResult;
-  const w = await writerCall(new Anthropic(), 'claude-sonnet-5-5', r.app, r.claims);
-  writeFileSync(out, JSON.stringify(w, null, 2));
-  console.log(JSON.stringify({ seconds: w.seconds, stop_reason: w.stop_reason, valid: w.valid, usage: w.usage, cost_usd: w.cost_usd }));
-} else if (mode === 'via') {
-  const [base, slug, app, model, out] = args;
-  const start = Date.now();
-  const res = await fetch(`${base}/api/_measure`, {
-    method: 'POST',
-    headers: { authorization: `Bearer ${process.env.MEASURE_TOKEN}`, 'content-type': 'application/json' },
-    body: JSON.stringify({ slug, app, model }),
-  });
-  if (!res.ok || !res.body) throw new Error(`HTTP ${res.status}`);
-  let text = '', first: number | null = null;
-  for await (const chunk of res.body.pipeThrough(new TextDecoderStream())) {
-    first ??= (Date.now() - start) / 1000;
-    text += chunk;
-  }
-  const lines = text.trim().split('\n');
-  const r = JSON.parse(lines.at(-1)!) as ResearchResult;
-  writeFileSync(out, JSON.stringify(r, null, 2));
-  console.log(JSON.stringify({ client_seconds: (Date.now() - start) / 1000, client_first_byte: first, ...summary(r) }));
-} else {
-  console.error('modes: research | writer | via');
+const [base, app, outDir] = process.argv.slice(2);
+const token = process.env.MEASURE_TOKEN;
+if (!base || !app || !outDir || !token) {
+  console.error('Usage: MEASURE_TOKEN=... npx tsx scripts/measure.ts <worker-url> <app> <out-dir>');
   process.exit(1);
 }
+mkdirSync(outDir, { recursive: true });
 
-function summary(r: ResearchResult) {
-  const { progress, claims, content, ...rest } = r;
-  return { ...rest, ...shares(r), not_found: r.not_found.length };
+type Last = { error?: string; cost_usd?: number; research?: { pages: Record<string, string> }; guide?: unknown };
+
+/** One request: saves the raw NDJSON, prints status, time to first byte, total time, bytes and cost, returns the last line. */
+async function step(name: string, body: unknown): Promise<Last | undefined> {
+  const start = performance.now();
+  const res = await fetch(new URL('/api/_measure', base), {
+    method: 'POST',
+    headers: { authorization: `Bearer ${token}`, 'content-type': 'application/json' },
+    body: JSON.stringify(body),
+  });
+  let firstByte: number | undefined;
+  const chunks: Uint8Array[] = [];
+  for await (const chunk of res.body ?? []) {
+    firstByte ??= (performance.now() - start) / 1000;
+    chunks.push(chunk);
+  }
+  const text = Buffer.concat(chunks).toString('utf8');
+  writeFileSync(join(outDir, `${name}.ndjson`), text);
+  let last: Last | undefined;
+  try {
+    last = JSON.parse(text.trim().split('\n').at(-1) ?? '');
+  } catch {
+    last = undefined;
+  }
+  console.log(
+    JSON.stringify({
+      step: name,
+      status: res.status,
+      first_byte_s: firstByte === undefined ? null : Number(firstByte.toFixed(2)),
+      total_s: Number(((performance.now() - start) / 1000).toFixed(2)),
+      bytes: Buffer.byteLength(text),
+      cost_usd: last?.cost_usd ?? null,
+      error: res.ok ? (last?.error ?? null) : text.slice(0, 200),
+    }),
+  );
+  return res.ok && last && !last.error ? last : undefined;
 }
+
+const r = await step('research', { mode: 'research', app });
+const w = r && (await step('write', { mode: 'write', app, research: r.research }));
+if (w) await step('verify', { mode: 'verify', guide: w.guide, pages: r.research?.pages ?? {} });
+await step('full', { mode: 'full', app });
