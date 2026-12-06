@@ -1,0 +1,1568 @@
+{
+  "run_at": "2026-12-06T23:23:18.407Z",
+  "judge_model": "claude-sonnet-5-5",
+  "fake": false,
+  "finished": true,
+  "max_usd": 4,
+  "spent_usd": 3.6110589000000006,
+  "retries": 1,
+  "stopped": "Stopped before twitter: 3.61 USD spent, the next run may cost 0.60, the cap is 4.",
+  "pass": [
+    {
+      "check": "Runs that finish with a valid guide",
+      "need": "13 of 13, each hand-checked app once",
+      "got": "11 of 13, the run holds 12 runs",
+      "pass": false
+    },
+    {
+      "check": "Tested levels in generated guides",
+      "need": "0",
+      "got": "0",
+      "pass": true
+    },
+    {
+      "check": "Difficulty exact",
+      "need": "at least 10 of 13",
+      "got": "11 of 13",
+      "pass": true
+    },
+    {
+      "check": "Stage bands agree",
+      "need": "at least 32 of 38",
+      "got": "28 of 38",
+      "pass": false
+    },
+    {
+      "check": "Key facts stated",
+      "need": "at least 46 of 65",
+      "got": "27 of 65 stated; 14 partial, 12 missing, 2 contradicted, 10 not judged (10 no guide)",
+      "pass": false
+    },
+    {
+      "check": "Key facts contradicted",
+      "need": "at most 2",
+      "got": "2",
+      "pass": true
+    },
+    {
+      "check": "Median verified share",
+      "need": "at least 70%",
+      "got": "63.2%",
+      "pass": false
+    },
+    {
+      "check": "Median cost",
+      "need": "at most 0.50 USD",
+      "got": "0.197 USD",
+      "pass": true
+    },
+    {
+      "check": "Median time to guide on screen",
+      "need": "at most 90 s",
+      "got": "39.4 s",
+      "pass": true
+    }
+  ],
+  "apps": [
+    {
+      "slug": "github",
+      "ok": true,
+      "error": "",
+      "attempts": 1,
+      "split_votes": 0,
+      "dropped_votes": 0,
+      "tested": 0,
+      "seconds_to_guide": 27.994,
+      "cost_usd": 0.1328273,
+      "verified": {
+        "n": 20,
+        "m": 25
+      },
+      "rows": [
+        {
+          "slug": "github",
+          "field": "difficulty",
+          "expected": "self_serve",
+          "got": "self_serve",
+          "agree": true
+        },
+        {
+          "slug": "github",
+          "field": "band_own_account",
+          "expected": "minutes",
+          "got": "minutes",
+          "agree": true
+        },
+        {
+          "slug": "github",
+          "field": "band_limited",
+          "expected": "not_applicable",
+          "got": "not_applicable",
+          "agree": true
+        },
+        {
+          "slug": "github",
+          "field": "band_unlimited",
+          "expected": "minutes",
+          "got": "minutes",
+          "agree": true
+        },
+        {
+          "slug": "github",
+          "field": "cost_to_unlimited",
+          "expected": "none",
+          "got": "none",
+          "agree": true
+        },
+        {
+          "slug": "github",
+          "field": "traction_gate",
+          "expected": "empty",
+          "got": "empty",
+          "agree": true
+        },
+        {
+          "slug": "github",
+          "field": "customer_approval",
+          "expected": "non-empty",
+          "got": "non-empty",
+          "agree": true
+        },
+        {
+          "slug": "github",
+          "field": "fact_1",
+          "expected": "Composio has a managed app for GitHub, so users can connect today, but moving to your own OAuth app later forces every existing user to reconnect.",
+          "got": "stated",
+          "agree": true
+        },
+        {
+          "slug": "github",
+          "field": "fact_2",
+          "expected": "GitHub has no app review for plain use; the gate is each customer organization, whose owner must approve an OAuth App when OAuth app access restrictions are on.",
+          "got": "stated",
+          "agree": true
+        },
+        {
+          "slug": "github",
+          "field": "fact_3",
+          "expected": "Composio's default GitHub auth config requests the repo, user, gist, notifications, project, workflow and codespace scopes, and Composio says to remove the ones your tools don't need.",
+          "got": "stated",
+          "agree": true
+        },
+        {
+          "slug": "github",
+          "field": "fact_4",
+          "expected": "For a GitHub App, Composio does not hand users the install link, and the app reaches an organization only after it is installed on that organization.",
+          "got": "partial",
+          "agree": false
+        },
+        {
+          "slug": "github",
+          "field": "fact_5",
+          "expected": "From January 5, 2027, newly registered GitHub Apps and OAuth apps support only expiring user access tokens.",
+          "got": "missing",
+          "agree": false
+        }
+      ],
+      "facts": [
+        {
+          "verdict": "stated",
+          "quotes": [
+            "Use the managed GitHub OAuth app. Composio has one, so you can connect without registering your own.",
+            "Moving off the managed app forces every user to reconnect."
+          ]
+        },
+        {
+          "verdict": "stated",
+          "quotes": [
+            "Based on the pages read, a GitHub OAuth app is registered by self-service and the pages show no provider review step. The practical gate is each customer organization's owner approving the app.",
+            "Organizations with OAuth app access restrictions need an owner to approve the app before it reaches private resources."
+          ]
+        },
+        {
+          "verdict": "stated",
+          "quotes": [
+            "Track \"GitHub OAuth app (Composio default scopes)\": scopes repo, user, gist, notifications, project, workflow, codespace; difficulty self_serve; cost to unlimited none; own account minutes, limited not_applicable, unlimited minutes.",
+            "Move to your own app when you need your own app name and consent screen, or control over scopes. Composio's docs say to remove default scopes your tools don't need."
+          ]
+        },
+        {
+          "verdict": "partial",
+          "quotes": [
+            "If you use your own GitHub App on Composio, the user still has to install it, and Composio does not yet supply the installation link automatically."
+          ]
+        },
+        {
+          "verdict": "missing",
+          "quotes": []
+        }
+      ]
+    },
+    {
+      "slug": "notion",
+      "ok": true,
+      "error": "",
+      "attempts": 1,
+      "split_votes": 0,
+      "dropped_votes": 0,
+      "tested": 0,
+      "seconds_to_guide": 20.335,
+      "cost_usd": 0.1217896,
+      "verified": {
+        "n": 12,
+        "m": 19
+      },
+      "rows": [
+        {
+          "slug": "notion",
+          "field": "difficulty",
+          "expected": "self_serve",
+          "got": "self_serve",
+          "agree": true
+        },
+        {
+          "slug": "notion",
+          "field": "band_own_account",
+          "expected": "minutes",
+          "got": "minutes",
+          "agree": true
+        },
+        {
+          "slug": "notion",
+          "field": "band_limited",
+          "expected": "not_applicable",
+          "got": "not_applicable",
+          "agree": true
+        },
+        {
+          "slug": "notion",
+          "field": "band_unlimited",
+          "expected": "minutes",
+          "got": "minutes",
+          "agree": true
+        },
+        {
+          "slug": "notion",
+          "field": "cost_to_unlimited",
+          "expected": "none",
+          "got": "none",
+          "agree": true
+        },
+        {
+          "slug": "notion",
+          "field": "traction_gate",
+          "expected": "empty",
+          "got": "empty",
+          "agree": true
+        },
+        {
+          "slug": "notion",
+          "field": "customer_approval",
+          "expected": "non-empty",
+          "got": "non-empty",
+          "agree": true
+        },
+        {
+          "slug": "notion",
+          "field": "fact_1",
+          "expected": "A public Notion integration installable in Any workspace can be used by any workspace through OAuth right away, with no Notion review unless you list it on the Marketplace.",
+          "got": "stated",
+          "agree": true
+        },
+        {
+          "slug": "notion",
+          "field": "fact_2",
+          "expected": "Composio has a managed Notion app, but its docs strongly recommend your own Notion integration for production so your users' tokens are isolated to your product.",
+          "got": "stated",
+          "agree": true
+        },
+        {
+          "slug": "notion",
+          "field": "fact_3",
+          "expected": "Composio's OAuth flow needs the Notion integration set to Public, and Notion uses capabilities instead of OAuth scopes, so the auth config's scopes stay empty.",
+          "got": "stated",
+          "agree": true
+        },
+        {
+          "slug": "notion",
+          "field": "fact_4",
+          "expected": "Marketplace listing is optional, needs a Notion security review, and Notion says to expect a reply within 5 to 10 business days.",
+          "got": "partial",
+          "agree": false
+        },
+        {
+          "slug": "notion",
+          "field": "fact_5",
+          "expected": "On Enterprise plans, the customer's workspace owners can restrict which connections members may install or block providers.",
+          "got": "missing",
+          "agree": false
+        }
+      ],
+      "facts": [
+        {
+          "verdict": "stated",
+          "quotes": [
+            "Notion has no review gate before outside users can connect.",
+            "No limited stage: a public integration needs no review and users in any workspace can authorize it",
+            "Marketplace review is not required."
+          ]
+        },
+        {
+          "verdict": "stated",
+          "quotes": [
+            "Composio offers managed OAuth for Notion, so you can use it today with no setup of your own.",
+            "Composio strongly recommends your own Notion app for production, so your users' tokens are isolated to your product."
+          ]
+        },
+        {
+          "verdict": "stated",
+          "quotes": [
+            "Set the integration type to Public, because Composio's OAuth flow requires a public integration.",
+            "Leave scopes empty when creating the custom auth config on Composio.",
+            "Notion uses capabilities instead of OAuth scopes."
+          ]
+        },
+        {
+          "verdict": "partial",
+          "quotes": [
+            "Public connections must pass a Notion security review before they are listed on the Marketplace. Listing is optional."
+          ]
+        },
+        {
+          "verdict": "missing",
+          "quotes": []
+        }
+      ]
+    },
+    {
+      "slug": "linear",
+      "ok": true,
+      "error": "",
+      "attempts": 2,
+      "split_votes": 0,
+      "dropped_votes": 0,
+      "tested": 0,
+      "seconds_to_guide": 54.086,
+      "cost_usd": 0.25264810000000004,
+      "verified": {
+        "n": 18,
+        "m": 29
+      },
+      "rows": [
+        {
+          "slug": "linear",
+          "field": "difficulty",
+          "expected": "self_serve",
+          "got": "self_serve",
+          "agree": true
+        },
+        {
+          "slug": "linear",
+          "field": "band_own_account",
+          "expected": "minutes",
+          "got": "minutes",
+          "agree": true
+        },
+        {
+          "slug": "linear",
+          "field": "band_limited",
+          "expected": "not_applicable",
+          "got": "not_applicable",
+          "agree": true
+        },
+        {
+          "slug": "linear",
+          "field": "band_unlimited",
+          "expected": "minutes",
+          "got": "minutes",
+          "agree": true
+        },
+        {
+          "slug": "linear",
+          "field": "cost_to_unlimited",
+          "expected": "none",
+          "got": "none",
+          "agree": true
+        },
+        {
+          "slug": "linear",
+          "field": "traction_gate",
+          "expected": "empty",
+          "got": "empty",
+          "agree": true
+        },
+        {
+          "slug": "linear",
+          "field": "customer_approval",
+          "expected": "non-empty",
+          "got": "non-empty",
+          "agree": true
+        },
+        {
+          "slug": "linear",
+          "field": "fact_1",
+          "expected": "Linear has a Composio managed app, so developers can connect Linear users today without registering their own OAuth app.",
+          "got": "stated",
+          "agree": true
+        },
+        {
+          "slug": "linear",
+          "field": "fact_2",
+          "expected": "Linear has no app review: setting an OAuth app's distribution to public lets other workspaces install it within minutes.",
+          "got": "stated",
+          "agree": true
+        },
+        {
+          "slug": "linear",
+          "field": "fact_3",
+          "expected": "Since September 2026, workspaces on paid Linear plans can turn on third-party app approvals, and then an admin must approve an app before members can install it.",
+          "got": "missing",
+          "agree": false
+        },
+        {
+          "slug": "linear",
+          "field": "fact_4",
+          "expected": "Moving from Composio's managed app to your own Linear OAuth app forces every existing user to reconnect.",
+          "got": "stated",
+          "agree": true
+        },
+        {
+          "slug": "linear",
+          "field": "fact_5",
+          "expected": "Installing a Linear app as the app actor (actor=app) needs a workspace admin, and that install cannot request the admin scope.",
+          "got": "stated",
+          "agree": true
+        }
+      ],
+      "facts": [
+        {
+          "verdict": "stated",
+          "quotes": [
+            "Composio-managed OAuth is available for Linear. Use it today; the default auth config requests read, write, issues:create and comments:create."
+          ]
+        },
+        {
+          "verdict": "stated",
+          "quotes": [
+            "Linear has no documented review before outside workspaces can install your OAuth app. You create the app, set distribution to public, and it is publicly installable.",
+            "No review: setting distribution to public makes the app publicly installable"
+          ]
+        },
+        {
+          "verdict": "missing",
+          "quotes": []
+        },
+        {
+          "verdict": "stated",
+          "quotes": [
+            "Your own app is not harder to approve than the managed one, since no review is documented. Moving off the managed app forces every user to reconnect."
+          ]
+        },
+        {
+          "verdict": "stated",
+          "quotes": [
+            "actor=app installs need admin permissions in the workspace",
+            "Integrations using actor=app cannot also request the admin scope"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "shopify",
+      "ok": true,
+      "error": "",
+      "attempts": 1,
+      "split_votes": 0,
+      "dropped_votes": 0,
+      "tested": 0,
+      "seconds_to_guide": 45.599,
+      "cost_usd": 0.23175289999999998,
+      "verified": {
+        "n": 21,
+        "m": 36
+      },
+      "rows": [
+        {
+          "slug": "shopify",
+          "field": "difficulty",
+          "expected": "review_for_public_use",
+          "got": "review_for_public_use",
+          "agree": true
+        },
+        {
+          "slug": "shopify",
+          "field": "band_own_account",
+          "expected": "minutes",
+          "got": "minutes",
+          "agree": true
+        },
+        {
+          "slug": "shopify",
+          "field": "band_limited",
+          "expected": "not_applicable",
+          "got": "unknown",
+          "agree": false
+        },
+        {
+          "slug": "shopify",
+          "field": "band_unlimited",
+          "expected": "weeks",
+          "got": "weeks",
+          "agree": true
+        },
+        {
+          "slug": "shopify",
+          "field": "cost_to_unlimited",
+          "expected": "paid",
+          "got": "paid",
+          "agree": true
+        },
+        {
+          "slug": "shopify",
+          "field": "traction_gate",
+          "expected": "non-empty",
+          "got": "non-empty",
+          "agree": true
+        },
+        {
+          "slug": "shopify",
+          "field": "customer_approval",
+          "expected": "non-empty",
+          "got": "non-empty",
+          "agree": true
+        },
+        {
+          "slug": "shopify",
+          "field": "fact_1",
+          "expected": "Composio has no managed app for Shopify, so you must register your own OAuth app in the Shopify Dev Dashboard before the first connection.",
+          "got": "stated",
+          "agree": true
+        },
+        {
+          "slug": "shopify",
+          "field": "fact_2",
+          "expected": "Custom distribution needs no Shopify approval but only covers one store or the stores of one Plus organization.",
+          "got": "stated",
+          "agree": true
+        },
+        {
+          "slug": "shopify",
+          "field": "fact_3",
+          "expected": "Reaching any merchant requires a public app that passes Shopify App Store review, and Shopify publishes no review time.",
+          "got": "stated",
+          "agree": true
+        },
+        {
+          "slug": "shopify",
+          "field": "fact_4",
+          "expected": "Public apps, and custom apps installed on stores outside your organization, need an IP allowlist, so you must add Composio's four Cloud outbound IPs.",
+          "got": "partial",
+          "agree": false
+        },
+        {
+          "slug": "shopify",
+          "field": "fact_5",
+          "expected": "App Store rule 2.3.1 forbids asking merchants to type their shop domain, which Composio's connect step does.",
+          "got": "missing",
+          "agree": false
+        }
+      ],
+      "facts": [
+        {
+          "verdict": "stated",
+          "quotes": [
+            "Shopify has no Composio-managed OAuth, so you need your own app.",
+            "Composio-managed OAuth is not available for Shopify, so create your own app in the Shopify Dev Dashboard and add its Client ID and Secret to a Composio auth config."
+          ]
+        },
+        {
+          "verdict": "stated",
+          "quotes": [
+            "Custom distribution opens in minutes with no review but fits one merchant or one Plus organization.",
+            "Custom distribution can be installed on a single store, on multiple stores in the same Plus organization, or on development stores"
+          ]
+        },
+        {
+          "verdict": "stated",
+          "quotes": [
+            "Public distribution needs App Store review, and Shopify publishes no review time.",
+            "Use custom distribution for one merchant now; create a new app with public distribution when you need many unrelated stores, since the distribution method can't be changed later."
+          ]
+        },
+        {
+          "verdict": "partial",
+          "quotes": [
+            "A custom app needs an IP allowlist before you can install it on a store outside your organization."
+          ]
+        },
+        {
+          "verdict": "missing",
+          "quotes": []
+        }
+      ]
+    },
+    {
+      "slug": "xero",
+      "ok": true,
+      "error": "",
+      "attempts": 1,
+      "split_votes": 0,
+      "dropped_votes": 0,
+      "tested": 0,
+      "seconds_to_guide": 47.487,
+      "cost_usd": 0.230012,
+      "verified": {
+        "n": 10,
+        "m": 32
+      },
+      "rows": [
+        {
+          "slug": "xero",
+          "field": "difficulty",
+          "expected": "heavy_review",
+          "got": "heavy_review",
+          "agree": true
+        },
+        {
+          "slug": "xero",
+          "field": "band_own_account",
+          "expected": "minutes",
+          "got": "minutes",
+          "agree": true
+        },
+        {
+          "slug": "xero",
+          "field": "band_limited",
+          "expected": "minutes",
+          "got": "minutes",
+          "agree": true
+        },
+        {
+          "slug": "xero",
+          "field": "band_unlimited",
+          "expected": "no expected value",
+          "got": "unknown",
+          "agree": false,
+          "scored": false
+        },
+        {
+          "slug": "xero",
+          "field": "cost_to_unlimited",
+          "expected": "paid",
+          "got": "unknown",
+          "agree": false
+        },
+        {
+          "slug": "xero",
+          "field": "traction_gate",
+          "expected": "non-empty",
+          "got": "non-empty",
+          "agree": true
+        },
+        {
+          "slug": "xero",
+          "field": "customer_approval",
+          "expected": "non-empty",
+          "got": "non-empty",
+          "agree": true
+        },
+        {
+          "slug": "xero",
+          "field": "fact_1",
+          "expected": "Composio has no managed OAuth app for Xero, so you must register your own Xero web app (auth code flow) before the first connection.",
+          "got": "partial",
+          "agree": false
+        },
+        {
+          "slug": "xero",
+          "field": "fact_2",
+          "expected": "An uncertified Xero app is capped at 5 connections on the free Starter plan and 50 on Core, which costs A$35 a month.",
+          "got": "stated",
+          "agree": true
+        },
+        {
+          "slug": "xero",
+          "field": "fact_3",
+          "expected": "Going past 50 connections needs the Plus plan (A$245 a month) and certification, which requires ten active customer connections first.",
+          "got": "partial",
+          "agree": false
+        },
+        {
+          "slug": "xero",
+          "field": "fact_4",
+          "expected": "Each customer Xero organisation can connect at most five uncertified apps.",
+          "got": "contradicted",
+          "agree": false
+        },
+        {
+          "slug": "xero",
+          "field": "fact_5",
+          "expected": "Xero's developer terms ban using API data to train or fine-tune AI models.",
+          "got": "missing",
+          "agree": false
+        }
+      ],
+      "facts": [
+        {
+          "verdict": "partial",
+          "quotes": [
+            "Create your own app in the Xero Developer Portal with the Auth code flow, then copy the Client ID and generate a Client Secret for the Composio auth config.",
+            "Moving off the managed app forces every user to reconnect."
+          ]
+        },
+        {
+          "verdict": "stated",
+          "quotes": [
+            "No review: Starter allows up to 5 connections for an uncertified app, and Core (50 connections) needs a card on file",
+            "A third-party source lists Core at A$35 a month, Plus at A$245 and Advanced at A$1,445."
+          ]
+        },
+        {
+          "verdict": "partial",
+          "quotes": [
+            "A third-party source lists Core at A$35 a month, Plus at A$245 and Advanced at A$1,445.",
+            "App Certification is required from the Plus tier (1000 connections) upward."
+          ]
+        },
+        {
+          "verdict": "contradicted",
+          "quotes": [
+            "Sources conflict on how many uncertified apps an organisation can connect: one third-party guide says two, another third-party site says five."
+          ]
+        },
+        {
+          "verdict": "missing",
+          "quotes": []
+        }
+      ]
+    },
+    {
+      "slug": "slack",
+      "ok": true,
+      "error": "",
+      "attempts": 1,
+      "split_votes": 0,
+      "dropped_votes": 0,
+      "tested": 0,
+      "seconds_to_guide": 35.374,
+      "cost_usd": 0.1794819,
+      "verified": {
+        "n": 19,
+        "m": 36
+      },
+      "rows": [
+        {
+          "slug": "slack",
+          "field": "difficulty",
+          "expected": "review_for_public_use",
+          "got": "review_for_public_use",
+          "agree": true
+        },
+        {
+          "slug": "slack",
+          "field": "band_own_account",
+          "expected": "minutes",
+          "got": "minutes",
+          "agree": true
+        },
+        {
+          "slug": "slack",
+          "field": "band_limited",
+          "expected": "minutes",
+          "got": "minutes",
+          "agree": true
+        },
+        {
+          "slug": "slack",
+          "field": "band_unlimited",
+          "expected": "months",
+          "got": "weeks",
+          "agree": true
+        },
+        {
+          "slug": "slack",
+          "field": "cost_to_unlimited",
+          "expected": "none",
+          "got": "unknown",
+          "agree": false
+        },
+        {
+          "slug": "slack",
+          "field": "traction_gate",
+          "expected": "non-empty",
+          "got": "non-empty",
+          "agree": true
+        },
+        {
+          "slug": "slack",
+          "field": "customer_approval",
+          "expected": "non-empty",
+          "got": "non-empty",
+          "agree": true
+        },
+        {
+          "slug": "slack",
+          "field": "fact_1",
+          "expected": "Composio's Standard managed Slack app is approved by Slack and gets higher rate limits, but it does not receive the four message triggers.",
+          "got": "stated",
+          "agree": true
+        },
+        {
+          "slug": "slack",
+          "field": "fact_2",
+          "expected": "New installs of a Slack app that is not in the Marketplace can call conversations.history and conversations.replies only once a minute, with at most 15 messages per call.",
+          "got": "stated",
+          "agree": true
+        },
+        {
+          "slug": "slack",
+          "field": "fact_3",
+          "expected": "Slack's API terms forbid commercially distributing an app without a separate agreement, which for most apps means submitting to the Slack Marketplace.",
+          "got": "missing",
+          "agree": false
+        },
+        {
+          "slug": "slack",
+          "field": "fact_4",
+          "expected": "An app needs at least 10 installs on active workspaces to submit to the Slack Marketplace, and must stay at 10 or more for the whole review.",
+          "got": "stated",
+          "agree": true
+        },
+        {
+          "slug": "slack",
+          "field": "fact_5",
+          "expected": "Slack Marketplace review takes up to 10 business days for the first pass and up to 10 weeks for the functional review of a new app.",
+          "got": "stated",
+          "agree": true
+        }
+      ],
+      "facts": [
+        {
+          "verdict": "stated",
+          "quotes": [
+            "Use Composio-managed OAuth with no setup. Composio has two managed Slack apps: Standard is approved by Slack with higher rate limits but doesn't receive the four message triggers, and Legacy isn't approved, has lower rate limits and receives every trigger."
+          ]
+        },
+        {
+          "verdict": "stated",
+          "quotes": [
+            "Non-Marketplace commercially distributed apps have conversations.history and conversations.replies cut from Tier 3 to Tier 1. New apps and new installs have been subject to this since May 29, 2025.",
+            "Non-Marketplace commercially distributed apps get 1 request per minute on conversations.history unless approved for the Marketplace.",
+            "A third-party source says the limit parameter is capped at 15 objects per request for these apps."
+          ]
+        },
+        {
+          "verdict": "missing",
+          "quotes": []
+        },
+        {
+          "verdict": "stated",
+          "quotes": [
+            "Slack's changelog says that as of July 2026, Marketplace submissions need at least 10 installations on active workspaces.",
+            "The app must stay at 10 or more installed workspaces for the whole review."
+          ]
+        },
+        {
+          "verdict": "stated",
+          "quotes": [
+            "A third-party guide says preliminary review takes up to 10 business days and functional review up to 10 weeks"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "hubspot",
+      "ok": true,
+      "error": "",
+      "attempts": 1,
+      "split_votes": 0,
+      "dropped_votes": 0,
+      "tested": 0,
+      "seconds_to_guide": 59.484,
+      "cost_usd": 0.29316600000000004,
+      "verified": {
+        "n": 30,
+        "m": 40
+      },
+      "rows": [
+        {
+          "slug": "hubspot",
+          "field": "difficulty",
+          "expected": "review_for_public_use",
+          "got": "review_for_public_use",
+          "agree": true
+        },
+        {
+          "slug": "hubspot",
+          "field": "band_own_account",
+          "expected": "hours",
+          "got": "minutes",
+          "agree": true
+        },
+        {
+          "slug": "hubspot",
+          "field": "band_limited",
+          "expected": "hours",
+          "got": "minutes",
+          "agree": true
+        },
+        {
+          "slug": "hubspot",
+          "field": "band_unlimited",
+          "expected": "months",
+          "got": "months",
+          "agree": true
+        },
+        {
+          "slug": "hubspot",
+          "field": "cost_to_unlimited",
+          "expected": "none",
+          "got": "unknown",
+          "agree": false
+        },
+        {
+          "slug": "hubspot",
+          "field": "traction_gate",
+          "expected": "non-empty",
+          "got": "non-empty",
+          "agree": true
+        },
+        {
+          "slug": "hubspot",
+          "field": "customer_approval",
+          "expected": "non-empty",
+          "got": "non-empty",
+          "agree": true
+        },
+        {
+          "slug": "hubspot",
+          "field": "fact_1",
+          "expected": "An unlisted HubSpot marketplace-distribution app can be installed in at most 25 accounts until it is listed on the HubSpot Marketplace.",
+          "got": "stated",
+          "agree": true
+        },
+        {
+          "slug": "hubspot",
+          "field": "fact_2",
+          "expected": "Users installing an unlisted HubSpot app see an unverified-app warning and must type \"I accept the risk\" to connect.",
+          "got": "partial",
+          "agree": false
+        },
+        {
+          "slug": "hubspot",
+          "field": "fact_3",
+          "expected": "A HubSpot Marketplace listing can only be submitted after at least 3 unaffiliated production accounts have used the app successfully in the past 30 days.",
+          "got": "stated",
+          "agree": true
+        },
+        {
+          "slug": "hubspot",
+          "field": "fact_4",
+          "expected": "Composio's managed HubSpot app is still awaiting HubSpot approval, so users connecting through it also see the unverified-app warning.",
+          "got": "stated",
+          "agree": true
+        },
+        {
+          "slug": "hubspot",
+          "field": "fact_5",
+          "expected": "To be listed, a HubSpot app where an AI decides which CRM actions to take must enforce user-level permissions, and an account-level app cannot be converted to user-level later.",
+          "got": "missing",
+          "agree": false
+        }
+      ],
+      "facts": [
+        {
+          "verdict": "stated",
+          "quotes": [
+            "Without a listing, a HubSpot marketplace-distribution OAuth app can be installed in up to 25 accounts, not counting developer test accounts. A listed app can be installed in unlimited accounts."
+          ]
+        },
+        {
+          "verdict": "partial",
+          "quotes": [
+            "The app shows as unverified until HubSpot reviews it; this does not block installs",
+            "Use the Composio managed app for now. It still awaits HubSpot approval, so users must accept a \"Connecting an unverified app\" warning."
+          ]
+        },
+        {
+          "verdict": "stated",
+          "quotes": [
+            "At least three active, unique installs are needed before a listing can be submitted",
+            "An active install is a unique production account unaffiliated with your organization that showed successful app activity in the past 30 days"
+          ]
+        },
+        {
+          "verdict": "stated",
+          "quotes": [
+            "Use the Composio managed app for now. It still awaits HubSpot approval, so users must accept a \"Connecting an unverified app\" warning."
+          ]
+        },
+        {
+          "verdict": "missing",
+          "quotes": []
+        }
+      ]
+    },
+    {
+      "slug": "zoom",
+      "ok": true,
+      "error": "",
+      "attempts": 1,
+      "split_votes": 0,
+      "dropped_votes": 0,
+      "tested": 0,
+      "seconds_to_guide": 59.655,
+      "cost_usd": 0.2925738,
+      "verified": {
+        "n": 22,
+        "m": 28
+      },
+      "rows": [
+        {
+          "slug": "zoom",
+          "field": "difficulty",
+          "expected": "heavy_review",
+          "got": "heavy_review",
+          "agree": true
+        },
+        {
+          "slug": "zoom",
+          "field": "band_own_account",
+          "expected": "minutes",
+          "got": "minutes",
+          "agree": true
+        },
+        {
+          "slug": "zoom",
+          "field": "band_limited",
+          "expected": "days",
+          "got": "not_applicable",
+          "agree": false
+        },
+        {
+          "slug": "zoom",
+          "field": "band_unlimited",
+          "expected": "weeks",
+          "got": "unknown",
+          "agree": false
+        },
+        {
+          "slug": "zoom",
+          "field": "cost_to_unlimited",
+          "expected": "none",
+          "got": "unknown",
+          "agree": false
+        },
+        {
+          "slug": "zoom",
+          "field": "traction_gate",
+          "expected": "empty",
+          "got": "empty",
+          "agree": true
+        },
+        {
+          "slug": "zoom",
+          "field": "customer_approval",
+          "expected": "non-empty",
+          "got": "empty",
+          "agree": false
+        },
+        {
+          "slug": "zoom",
+          "field": "fact_1",
+          "expected": "Composio has a managed Zoom app, so users can connect Zoom today without your own OAuth app or any Zoom review.",
+          "got": "stated",
+          "agree": true
+        },
+        {
+          "slug": "zoom",
+          "field": "fact_2",
+          "expected": "The managed Zoom app cannot request webinar:write, so creating webinars needs your own Zoom OAuth app.",
+          "got": "missing",
+          "agree": false
+        },
+        {
+          "slug": "zoom",
+          "field": "fact_3",
+          "expected": "Outside users can use your own Zoom app only through a beta authorization URL Zoom approves (capped installs) or after Zoom's Marketplace review, which includes a security review with OWASP Top 10 testing; unlisted apps get the same review.",
+          "got": "partial",
+          "agree": false
+        },
+        {
+          "slug": "zoom",
+          "field": "fact_4",
+          "expected": "At submission Zoom checks that you own every domain in your app's URLs, including the OAuth redirect URL, so the Composio callback on backend.composio.dev cannot pass and you need a callback forwarder on your own domain.",
+          "got": "partial",
+          "agree": false
+        },
+        {
+          "slug": "zoom",
+          "field": "fact_5",
+          "expected": "A Zoom-approved beta authorization URL allows at most 10 installs for an account-level app or 100 for a user-level app, for about 90 days, and needs SSDLC, SAST and DAST evidence first.",
+          "got": "contradicted",
+          "agree": false
+        }
+      ],
+      "facts": [
+        {
+          "verdict": "stated",
+          "quotes": [
+            "Composio offers a managed Zoom OAuth app and also supports your own credentials, so you can use the managed app today."
+          ]
+        },
+        {
+          "verdict": "missing",
+          "quotes": []
+        },
+        {
+          "verdict": "partial",
+          "quotes": [
+            "Outside users can connect to your own Zoom app only after Zoom's Marketplace review of a public or unlisted app.",
+            "The review includes a security review.",
+            "Security testing runs against the OWASP Top 10 risks."
+          ]
+        },
+        {
+          "verdict": "partial",
+          "quotes": [
+            "Zoom checks that you own the domain where you receive callbacks, so a forwarder on your own domain that sends the callback on to Composio is needed."
+          ]
+        },
+        {
+          "verdict": "contradicted",
+          "quotes": [
+            "The sources read show no capped limited stage"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "jira",
+      "ok": true,
+      "error": "",
+      "attempts": 1,
+      "split_votes": 0,
+      "dropped_votes": 0,
+      "tested": 0,
+      "seconds_to_guide": 23.905,
+      "cost_usd": 0.13231179999999998,
+      "verified": {
+        "n": 14,
+        "m": 27
+      },
+      "rows": [
+        {
+          "slug": "jira",
+          "field": "difficulty",
+          "expected": "self_serve",
+          "got": "self_serve",
+          "agree": true
+        },
+        {
+          "slug": "jira",
+          "field": "band_own_account",
+          "expected": "minutes",
+          "got": "minutes",
+          "agree": true
+        },
+        {
+          "slug": "jira",
+          "field": "band_limited",
+          "expected": "not_applicable",
+          "got": "not_applicable",
+          "agree": true
+        },
+        {
+          "slug": "jira",
+          "field": "band_unlimited",
+          "expected": "minutes",
+          "got": "minutes",
+          "agree": true
+        },
+        {
+          "slug": "jira",
+          "field": "cost_to_unlimited",
+          "expected": "none",
+          "got": "unknown",
+          "agree": false
+        },
+        {
+          "slug": "jira",
+          "field": "traction_gate",
+          "expected": "empty",
+          "got": "empty",
+          "agree": true
+        },
+        {
+          "slug": "jira",
+          "field": "customer_approval",
+          "expected": "non-empty",
+          "got": "non-empty",
+          "agree": true
+        },
+        {
+          "slug": "jira",
+          "field": "fact_1",
+          "expected": "Turning on Sharing for an Atlassian OAuth 2.0 (3LO) app needs no Atlassian review, and until Sharing is on only the app's owner can use it.",
+          "got": "stated",
+          "agree": true
+        },
+        {
+          "slug": "jira",
+          "field": "fact_2",
+          "expected": "An Atlassian app that stores personal data must report it through the Personal Data Reporting API before it can honestly declare Yes and share the app.",
+          "got": "missing",
+          "agree": false
+        },
+        {
+          "slug": "jira",
+          "field": "fact_3",
+          "expected": "By default each Atlassian app shares one 65,000-point hourly rate-limit quota across all customer sites, and over the limit every request is denied until the next hourly reset.",
+          "got": "missing",
+          "agree": false
+        },
+        {
+          "slug": "jira",
+          "field": "fact_4",
+          "expected": "Composio has a managed app for both Jira and Confluence (separate toolkits), and moving to your own app forces every existing user to reconnect.",
+          "got": "partial",
+          "agree": false
+        },
+        {
+          "slug": "jira",
+          "field": "fact_5",
+          "expected": "Until Atlassian approves the app, users see a warning that it has not been reviewed; approval is optional and Atlassian says it takes 10 to 15 business days.",
+          "got": "missing",
+          "agree": false
+        }
+      ],
+      "facts": [
+        {
+          "verdict": "stated",
+          "quotes": [
+            "No review: turn on sharing in the Distribution section of the developer console",
+            "A new app works only for its creator, even on the same site."
+          ]
+        },
+        {
+          "verdict": "missing",
+          "quotes": []
+        },
+        {
+          "verdict": "missing",
+          "quotes": []
+        },
+        {
+          "verdict": "partial",
+          "quotes": [
+            "Composio-managed OAuth is available for Jira, so use it today and move to your own app only if you need your app name on the consent screen or control over scopes.",
+            "Your own app shows your app name and gives you scope control, which the managed app does not. Moving off the managed app forces every user to reconnect."
+          ]
+        },
+        {
+          "verdict": "missing",
+          "quotes": []
+        }
+      ]
+    },
+    {
+      "slug": "gmail",
+      "ok": true,
+      "error": "",
+      "attempts": 1,
+      "split_votes": 0,
+      "dropped_votes": 0,
+      "tested": 0,
+      "seconds_to_guide": 39.377,
+      "cost_usd": 0.19676180000000001,
+      "verified": {
+        "n": 27,
+        "m": 37
+      },
+      "rows": [
+        {
+          "slug": "gmail",
+          "field": "difficulty",
+          "expected": "heavy_review",
+          "got": "heavy_review",
+          "agree": true
+        },
+        {
+          "slug": "gmail",
+          "field": "band_own_account",
+          "expected": "minutes",
+          "got": "minutes",
+          "agree": true
+        },
+        {
+          "slug": "gmail",
+          "field": "band_limited",
+          "expected": "minutes",
+          "got": "minutes",
+          "agree": true
+        },
+        {
+          "slug": "gmail",
+          "field": "band_unlimited",
+          "expected": "months",
+          "got": "weeks",
+          "agree": true
+        },
+        {
+          "slug": "gmail",
+          "field": "cost_to_unlimited",
+          "expected": "paid",
+          "got": "unknown",
+          "agree": false
+        },
+        {
+          "slug": "gmail",
+          "field": "traction_gate",
+          "expected": "empty",
+          "got": "non-empty",
+          "agree": false
+        },
+        {
+          "slug": "gmail",
+          "field": "customer_approval",
+          "expected": "non-empty",
+          "got": "non-empty",
+          "agree": true
+        },
+        {
+          "slug": "gmail",
+          "field": "fact_1",
+          "expected": "Composio's default Gmail scopes include https://mail.google.com/, a restricted scope, so your own app with them needs Google's restricted-scope verification and a security assessment.",
+          "got": "stated",
+          "agree": true
+        },
+        {
+          "slug": "gmail",
+          "field": "fact_2",
+          "expected": "An unverified Google app is limited to 100 new users over the whole life of the project, and the cap cannot be reset.",
+          "got": "stated",
+          "agree": true
+        },
+        {
+          "slug": "gmail",
+          "field": "fact_3",
+          "expected": "Google estimates 6 weeks for restricted-scope verification and 10 business days for sensitive scopes such as gmail.send, and says the estimates are not guaranteed.",
+          "got": "partial",
+          "agree": false
+        },
+        {
+          "slug": "gmail",
+          "field": "fact_4",
+          "expected": "Google charges no fee for the security assessment; you pay an authorised lab, and one lab (TAC) lists 4,500 US dollars a year for AL2 and 675 to 855 for AL1.",
+          "got": "partial",
+          "agree": false
+        },
+        {
+          "slug": "gmail",
+          "field": "fact_5",
+          "expected": "Google makes you verify every domain on your OAuth client and you cannot verify composio.dev, so Composio documents a callback on your own domain that forwards to Composio.",
+          "got": "missing",
+          "agree": false
+        }
+      ],
+      "facts": [
+        {
+          "verdict": "stated",
+          "quotes": [
+            "Gmail's default Composio scopes are in Google's restricted tier, so a public own app needs restricted-scope verification plus a security assessment.",
+            "Track \"Public multi-user app with default Composio scopes (restricted)\": scopes https://mail.google.com/, userinfo.email, userinfo.profile, contacts.readonly, contacts.other.readonly, user.emails.read; difficulty heavy_review; cost to unlimited unknown; own account minutes, limited minutes, unlimited weeks."
+          ]
+        },
+        {
+          "verdict": "stated",
+          "quotes": [
+            "The cap applies over the whole lifetime of the project and cannot be reset or changed.",
+            "Unverified apps that access restricted or sensitive scopes have a 100 new-user cap."
+          ]
+        },
+        {
+          "verdict": "partial",
+          "quotes": [
+            "Restricted scope verification plus a security assessment is estimated at 6 weeks",
+            "Google says these estimates are not guaranteed and vary with developer responsiveness."
+          ]
+        },
+        {
+          "verdict": "partial",
+          "quotes": [
+            "Google says it charges developers no fee for the security assessment.",
+            "If you are in scope for the free Tier 2 assessment but choose to use an authorized assessor, you pay that assessor directly."
+          ]
+        },
+        {
+          "verdict": "missing",
+          "quotes": []
+        }
+      ]
+    },
+    {
+      "slug": "instagram",
+      "ok": true,
+      "error": "",
+      "attempts": 1,
+      "split_votes": 0,
+      "dropped_votes": 0,
+      "tested": 0,
+      "seconds_to_guide": 28.301,
+      "cost_usd": 0.15462599999999999,
+      "verified": {
+        "n": 20,
+        "m": 30
+      },
+      "rows": [
+        {
+          "slug": "instagram",
+          "field": "difficulty",
+          "expected": "heavy_review",
+          "got": "heavy_review",
+          "agree": true
+        },
+        {
+          "slug": "instagram",
+          "field": "band_own_account",
+          "expected": "hours",
+          "got": "minutes",
+          "agree": true
+        },
+        {
+          "slug": "instagram",
+          "field": "band_limited",
+          "expected": "hours",
+          "got": "not_applicable",
+          "agree": false
+        },
+        {
+          "slug": "instagram",
+          "field": "band_unlimited",
+          "expected": "weeks",
+          "got": "weeks",
+          "agree": true
+        },
+        {
+          "slug": "instagram",
+          "field": "cost_to_unlimited",
+          "expected": "none",
+          "got": "unknown",
+          "agree": false
+        },
+        {
+          "slug": "instagram",
+          "field": "traction_gate",
+          "expected": "empty",
+          "got": "non-empty",
+          "agree": false
+        },
+        {
+          "slug": "instagram",
+          "field": "customer_approval",
+          "expected": "non-empty",
+          "got": "empty",
+          "agree": false
+        },
+        {
+          "slug": "instagram",
+          "field": "fact_1",
+          "expected": "A newly created Meta app can't set up the Instagram API with Instagram Login; it must use Unified Login, which needs the app to be owned by a business portfolio.",
+          "got": "partial",
+          "agree": false
+        },
+        {
+          "slug": "instagram",
+          "field": "fact_2",
+          "expected": "Only Instagram professional accounts (Business or Creator) can connect; personal accounts can't.",
+          "got": "stated",
+          "agree": true
+        },
+        {
+          "slug": "instagram",
+          "field": "fact_3",
+          "expected": "Before App Review, only people with a role on the Meta app can connect; everyone else needs Advanced Access to each permission through App Review and the app in Live mode.",
+          "got": "partial",
+          "agree": false
+        },
+        {
+          "slug": "instagram",
+          "field": "fact_4",
+          "expected": "Advanced Access requires the app to be connected to a business that has completed Business Verification.",
+          "got": "stated",
+          "agree": true
+        },
+        {
+          "slug": "instagram",
+          "field": "fact_5",
+          "expected": "Meta's docs say an App Review decision usually comes in under a week, often 2-3 days, per submission, while 3 vendor blogs (2026) report Meta's dashboard now estimates about 20 days.",
+          "got": "partial",
+          "agree": false
+        }
+      ],
+      "facts": [
+        {
+          "verdict": "partial",
+          "quotes": [
+            "Create a Business type Meta app in the App Dashboard and add the Instagram product.",
+            "The Meta app must be a Business type app to add the Instagram product."
+          ]
+        },
+        {
+          "verdict": "stated",
+          "quotes": [
+            "Track \"Instagram Business and Creator accounts via a Meta Business app\": scopes instagram_business_basic, instagram_business_content_publish, instagram_business_manage_comments, instagram_business_manage_insights, instagram_business_manage_messages; difficulty heavy_review; cost to unlimited unknown; own account minutes, limited not_applicable, unlimited weeks.",
+            "Composio's Instagram toolkit supports only Business and Creator accounts, not personal accounts."
+          ]
+        },
+        {
+          "verdict": "partial",
+          "quotes": [
+            "A third-party guide describes no separate capped stage for outside users; Standard Access works only for people with a role on the app.",
+            "A third-party guide says reaching accounts you don't own needs Advanced Access, which takes Meta App Review and Business Verification.",
+            "Meta says App Review must be completed before an app can access live data."
+          ]
+        },
+        {
+          "verdict": "stated",
+          "quotes": [
+            "The app must be connected to a business that has completed Business Verification before it can be published.",
+            "A third-party guide says reaching accounts you don't own needs Advanced Access, which takes Meta App Review and Business Verification."
+          ]
+        },
+        {
+          "verdict": "partial",
+          "quotes": [
+            "A third-party guide says review takes 2 to 4 weeks.",
+            "A third-party guide says Advanced Access via App Review takes 2 to 4 weeks."
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "linkedin",
+      "ok": false,
+      "error": "The research found no sources this time. Try again in a minute.",
+      "attempts": 1,
+      "split_votes": 0,
+      "dropped_votes": 0,
+      "tested": 0,
+      "seconds_to_guide": 0,
+      "cost_usd": 0,
+      "verified": {
+        "n": 0,
+        "m": 0
+      },
+      "rows": [
+        {
+          "slug": "linkedin",
+          "field": "run",
+          "expected": "valid guide",
+          "got": "The research found no sources this time. Try again in a minute.",
+          "agree": false
+        }
+      ],
+      "facts": []
+    }
+  ]
+}

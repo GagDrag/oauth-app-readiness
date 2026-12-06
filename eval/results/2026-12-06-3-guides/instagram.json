@@ -1,0 +1,619 @@
+{
+  "meta": {
+    "schema_version": 1,
+    "slug": "instagram",
+    "app": "Instagram",
+    "toolkit": "instagram",
+    "composio_status": "managed",
+    "badge": "agent_generated",
+    "checked_on": "2026-12-06",
+    "not_found": [
+      {
+        "section": "scopes",
+        "what": "The exact default scopes Composio requests for Instagram, and their tier. The toolkit page text I read did not list them.",
+        "checked": [
+          "https://docs.composio.dev/toolkits/instagram.md"
+        ]
+      },
+      {
+        "section": "unlimited",
+        "what": "Meta's official review timeline and App Review fees. I only read third-party figures.",
+        "checked": [
+          "https://developers.secure.facebook.com/documentation/instagram-platform/create-an-instagram-app"
+        ]
+      },
+      {
+        "section": "listing",
+        "what": "Whether marketplace listing is required. I found no mention of one.",
+        "checked": [
+          "https://developers.secure.facebook.com/documentation/instagram-platform/create-an-instagram-app"
+        ]
+      },
+      {
+        "section": "customer_approval",
+        "what": "Customer-side admin approval. Users appear to grant permission themselves at OAuth, but I found no official statement.",
+        "checked": [
+          "https://developers.secure.facebook.com/documentation/instagram-platform/create-an-instagram-app"
+        ]
+      },
+      {
+        "section": "upcoming",
+        "what": "Dated upcoming changes.",
+        "checked": [
+          "https://developers.secure.facebook.com/documentation/instagram-platform/create-an-instagram-app"
+        ]
+      }
+    ],
+    "field_notes": [],
+    "official_domains": [
+      "developers.facebook.com",
+      "developers.secure.facebook.com",
+      "docs.composio.dev"
+    ],
+    "run": {
+      "model": "claude-sonnet-5-5",
+      "cost_usd": 0.15462599999999999,
+      "seconds": 36.8
+    }
+  },
+  "body": {
+    "summary": {
+      "text": "A third-party guide says reaching accounts you don't own needs Advanced Access, which takes Meta App Review and Business Verification. A third-party guide says review takes 2 to 4 weeks.",
+      "level": "community",
+      "sources": [
+        {
+          "url": "https://electricblaze.com/developer/instagram-feed/app-review.html",
+          "quote": "# Instagram App Review: when a feed needs Advanced Access\n\n**Status, checked 2026-09-18:** every app starts at Standard Access, which covers accounts ..."
+        },
+        {
+          "url": "https://www.getphyllo.com/post/instagram-api-permissions-scopes",
+          "quote": "- Standard Access works only for people with a role on your app; customers need Advanced Access, granted via App Review in 2 to 4 weeks.\n"
+        },
+        {
+          "url": "https://onlysocial.io/instagram-app-review/",
+          "quote": "Business verification should take a few days.\n\n"
+        }
+      ],
+      "checked_on": "2026-12-06",
+      "verify": "confirmed"
+    },
+    "tracks": [
+      {
+        "name": "Instagram Business and Creator accounts via a Meta Business app",
+        "scopes": [
+          "instagram_business_basic",
+          "instagram_business_content_publish",
+          "instagram_business_manage_comments",
+          "instagram_business_manage_insights",
+          "instagram_business_manage_messages"
+        ],
+        "difficulty": "heavy_review",
+        "cost_to_unlimited": "unknown",
+        "stages": {
+          "own_account": {
+            "band": "minutes",
+            "time": {
+              "text": "No review: a third-party guide says every Meta app starts at Standard Access, which needs no App Review.",
+              "level": "community",
+              "sources": [
+                {
+                  "url": "https://electricblaze.com/developer/instagram-feed/app-review.html",
+                  "quote": "# Instagram App Review: when a feed needs Advanced Access\n\n**Status, checked 2026-09-18:** every app starts at Standard Access, which covers accounts ..."
+                }
+              ],
+              "checked_on": "2026-12-06",
+              "verify": "unreachable"
+            },
+            "conditions": [
+              {
+                "text": "Covers accounts you own or manage, plus people with a role on the app.",
+                "level": "community",
+                "sources": [
+                  {
+                    "url": "https://electricblaze.com/developer/instagram-feed/app-review.html",
+                    "quote": "# Instagram App Review: when a feed needs Advanced Access\n\n**Status, checked 2026-09-18:** every app starts at Standard Access, which covers accounts ..."
+                  }
+                ],
+                "checked_on": "2026-12-06",
+                "verify": "unreachable"
+              },
+              {
+                "text": "Test accounts are added under App Roles or the Instagram API setup, and must be public.",
+                "level": "unverified",
+                "sources": [
+                  {
+                    "url": "https://developers.secure.facebook.com/documentation/instagram-platform/create-an-instagram-app",
+                    "quote": "This account must be public. Multiple accounts can be added for multiple testers.\n"
+                  },
+                  {
+                    "url": "https://developers.secure.facebook.com/documentation/instagram-platform/create-an-instagram-app",
+                    "quote": "You can add or remove accounts at any time by clicking **App Roles &gt; Roles** or **Instagram &gt; API Setup with Instagram login** in the left-side menu.\n\n"
+                  }
+                ],
+                "checked_on": "2026-12-06",
+                "verify": "downgraded"
+              }
+            ]
+          },
+          "limited": {
+            "band": "not_applicable",
+            "time": {
+              "text": "A third-party guide describes no separate capped stage for outside users; Standard Access works only for people with a role on the app.",
+              "level": "unverified",
+              "sources": [
+                {
+                  "url": "https://www.getphyllo.com/post/instagram-api-permissions-scopes",
+                  "quote": "Standard Access works only for people with a role on your app, meaning you and your testers. "
+                }
+              ],
+              "checked_on": "2026-12-06",
+              "verify": "downgraded"
+            },
+            "conditions": []
+          },
+          "unlimited": {
+            "band": "weeks",
+            "time": {
+              "text": "A third-party guide says Advanced Access via App Review takes 2 to 4 weeks.",
+              "level": "community",
+              "sources": [
+                {
+                  "url": "https://www.getphyllo.com/post/instagram-api-permissions-scopes",
+                  "quote": "- Standard Access works only for people with a role on your app; customers need Advanced Access, granted via App Review in 2 to 4 weeks.\n"
+                },
+                {
+                  "url": "https://onlysocial.io/instagram-app-review/",
+                  "quote": "Business verification should take a few days.\n\n"
+                }
+              ],
+              "checked_on": "2026-12-06",
+              "verify": "confirmed"
+            },
+            "conditions": [
+              {
+                "text": "The app must be connected to a business that has completed Business Verification before it can be published.",
+                "level": "docs",
+                "sources": [
+                  {
+                    "url": "https://developers.secure.facebook.com/documentation/instagram-platform/create-an-instagram-app",
+                    "quote": "* Remove any old or unused apps – Archived apps count towards the app limit; if you no longer require these apps, we suggest removing them\n* Remove yourself as an administrator or developer from an app\n\n## Step 2: Connect a business\n\nYou&#039;re required to connect your app to a business that has completed Business Verification before you can publish your app. "
+                  }
+                ],
+                "checked_on": "2026-12-06",
+                "verify": "confirmed"
+              },
+              {
+                "text": "A third-party guide says Business Verification should take a few days.",
+                "level": "community",
+                "sources": [
+                  {
+                    "url": "https://www.getphyllo.com/post/instagram-api-permissions-scopes",
+                    "quote": "- Standard Access works only for people with a role on your app; customers need Advanced Access, granted via App Review in 2 to 4 weeks.\n"
+                  },
+                  {
+                    "url": "https://onlysocial.io/instagram-app-review/",
+                    "quote": "Business verification should take a few days.\n\n"
+                  }
+                ],
+                "checked_on": "2026-12-06",
+                "verify": "confirmed"
+              },
+              {
+                "text": "Meta says App Review must be completed before an app can access live data.",
+                "level": "docs",
+                "sources": [
+                  {
+                    "url": "https://developers.secure.facebook.com/documentation/instagram-platform/create-an-instagram-app",
+                    "quote": "Complete App Review\n\nInstagram requires successful completion of the App Review process before your app can access live data. "
+                  }
+                ],
+                "checked_on": "2026-12-06",
+                "verify": "confirmed"
+              }
+            ]
+          }
+        },
+        "traction_gate": [
+          {
+            "text": "A third-party guide quoting Meta says at least 1 successful call is needed before Advanced Access can be requested for certain permissions. It describes no install or customer-count threshold.",
+            "level": "community",
+            "sources": [
+              {
+                "url": "https://www.tryadeli.com/blog/instagram-api-permissions",
+                "quote": "Meta's App Review page says you need at least 1 successful call before you can request Advanced Access for certain permissions."
+              }
+            ],
+            "checked_on": "2026-12-06",
+            "verify": "confirmed"
+          }
+        ]
+      }
+    ],
+    "composio": {
+      "today": {
+        "text": "Composio-managed OAuth is available for Instagram, so you can start on it today.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/instagram.md",
+            "quote": "- **Category:** social media accounts\n- **Auth:** OAUTH2\n- **Composio-managed OAuth available?** Yes\n- **Tools:** 40\n- **Triggers:** 0\n- **Slug:** `INSTAGRAM`\n- **Version:** 20261125_00\n\n## Frequently Asked Questions\n\n### Instagram requires a Business or Creator account\n\nInstagram toolkit support is for Instagram Business/Creator account flows. "
+          }
+        ],
+        "checked_on": "2026-12-06",
+        "verify": "disputed"
+      },
+      "move_when": {
+        "text": "Move to your own Meta app when you need comment replies, because the managed app lacks the required comment permission. The toolkit page calls an owned Meta app the current unblock path for production.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/instagram.md",
+            "quote": "Instagram comment tools can require Meta's comment-management permission, such as `instagram_manage_comments` for Facebook Login or `instagram_business_manage_comments` for Instagram Business Login. "
+          },
+          {
+            "url": "https://docs.composio.dev/toolkits/instagram.md",
+            "quote": "If a reply-to-comment flow fails because the managed OAuth app does not currently have the required comment permission, use your own Meta OAuth app with that permission configured and approved. "
+          },
+          {
+            "url": "https://docs.composio.dev/toolkits/instagram.md",
+            "quote": "Composio is working on managed-app approval for the missing permission, but an owned Meta app is the current unblock path for production usage.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-06",
+        "verify": "confirmed"
+      },
+      "own_vs_managed": {
+        "text": "Your own app is better today for comment replies, since Composio is still working on managed-app approval for the missing permission. Moving off the managed app forces every user to reconnect.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/instagram.md",
+            "quote": "Instagram comment tools can require Meta's comment-management permission, such as `instagram_manage_comments` for Facebook Login or `instagram_business_manage_comments` for Instagram Business Login. "
+          },
+          {
+            "url": "https://docs.composio.dev/toolkits/instagram.md",
+            "quote": "If a reply-to-comment flow fails because the managed OAuth app does not currently have the required comment permission, use your own Meta OAuth app with that permission configured and approved. "
+          },
+          {
+            "url": "https://docs.composio.dev/toolkits/instagram.md",
+            "quote": "Composio is working on managed-app approval for the missing permission, but an owned Meta app is the current unblock path for production usage.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-06",
+        "verify": "downgraded"
+      }
+    },
+    "cost": [
+      {
+        "text": "A third-party source says the Instagram Graph API is free for any Business or Creator account. The real costs are App Review time and business verification.",
+        "level": "community",
+        "sources": [
+          {
+            "url": "https://www.blotato.com/blog/instagram-api-pricing",
+            "quote": "The official Instagram Graph API is free for any Business or Creator account.\n\nThe costs are App Review time and business verification, and the rate l..."
+          }
+        ],
+        "checked_on": "2026-12-06",
+        "verify": "unreachable"
+      }
+    ],
+    "listing": [],
+    "customer_approval": [],
+    "steps": [
+      {
+        "actor": "you",
+        "stage": "own_account",
+        "time": "minutes",
+        "claim": {
+          "text": "Create a Business type Meta app in the App Dashboard and add the Instagram product.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://developers.secure.facebook.com/documentation/instagram-platform/create-an-instagram-app",
+              "quote": "## Step 4: Select your app type &#123;#step-4--select-your-app-type&#125;\n\nYour app must be a business type app to be able to add the Instagram product.\n\n"
+            },
+            {
+              "url": "https://developers.secure.facebook.com/documentation/instagram-platform/create-an-instagram-app",
+              "quote": "* If you just came from the registration flow, click the **Create First App** button\n* If you are on the App Dashboard, click **Create App** in the upper-right\n* If you are on the dashboard for an existing app and want to create a new app, select the dropdown menu in the upper-left, and click the **Create New App** button\n\n[Launch the Meta App Dashboard](https://developers.facebook.com/apps)\n\n**Note:** If you are unable to create an app, you might have reach the app limit. "
+            },
+            {
+              "url": "https://developers.secure.facebook.com/documentation/instagram-platform/create-an-instagram-app",
+              "quote": "Add your **Redirect URL** in the popup and click **Save**\n1. "
+            },
+            {
+              "url": "https://developers.secure.facebook.com/documentation/instagram-platform/create-an-instagram-app",
+              "quote": "**\n\n- Click\n**Go to App Review.\n"
+            }
+          ],
+          "checked_on": "2026-12-06",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "own_account",
+        "time": "minutes",
+        "claim": {
+          "text": "Use the default redirect URI from the auth fields on Composio's toolkit page, and confirm the auth config form shows the same one.",
+          "level": "unverified",
+          "sources": [],
+          "checked_on": "2026-12-06",
+          "verify": "no_source"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "own_account",
+        "time": "minutes",
+        "claim": {
+          "text": "Add test accounts under App Roles or the Instagram API setup. They must be public.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://developers.secure.facebook.com/documentation/instagram-platform/create-an-instagram-app",
+              "quote": "This account must be public. Multiple accounts can be added for multiple testers.\n"
+            },
+            {
+              "url": "https://developers.secure.facebook.com/documentation/instagram-platform/create-an-instagram-app",
+              "quote": "You can add or remove accounts at any time by clicking **App Roles &gt; Roles** or **Instagram &gt; API Setup with Instagram login** in the left-side menu.\n\n"
+            }
+          ],
+          "checked_on": "2026-12-06",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "unlimited",
+        "time": "unknown",
+        "claim": {
+          "text": "Add a Deauthorize callback URL and a Data deletion request URL in the business login settings.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://developers.secure.facebook.com/documentation/instagram-platform/create-an-instagram-app",
+              "quote": "Add your **Deauthorize callback URL**\n3. Add your **Data deletion request URL**  \n4. "
+            }
+          ],
+          "checked_on": "2026-12-06",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "unlimited",
+        "time": "a few days (third-party figure)",
+        "claim": {
+          "text": "Complete Business Verification for the connected business.",
+          "level": "unverified",
+          "sources": [
+            {
+              "url": "https://developers.secure.facebook.com/documentation/instagram-platform/create-an-instagram-app",
+              "quote": "* Remove any old or unused apps – Archived apps count towards the app limit; if you no longer require these apps, we suggest removing them\n* Remove yourself as an administrator or developer from an app\n\n## Step 2: Connect a business\n\nYou&#039;re required to connect your app to a business that has completed Business Verification before you can publish your app. "
+            },
+            {
+              "url": "https://www.getphyllo.com/post/instagram-api-permissions-scopes",
+              "quote": "- Standard Access works only for people with a role on your app; customers need Advanced Access, granted via App Review in 2 to 4 weeks.\n"
+            },
+            {
+              "url": "https://onlysocial.io/instagram-app-review/",
+              "quote": "Business verification should take a few days.\n\n"
+            }
+          ],
+          "checked_on": "2026-12-06",
+          "verify": "downgraded"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "unlimited",
+        "time": "unknown",
+        "claim": {
+          "text": "Submit App Review with use-case details and screen recordings for each permission.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://developers.secure.facebook.com/documentation/instagram-platform/create-an-instagram-app",
+              "quote": "**\nA pop-up appears with a list of the  \n**Requirements\n**\nfor App Review:\n\n- Confirm that your app can be loaded and tested externally.\n\n- Provide clear use case details and describe step-by-step how a person uses your app.\n\n"
+            },
+            {
+              "url": "https://developers.secure.facebook.com/documentation/instagram-platform/create-an-instagram-app",
+              "quote": "You will need to upload screen recordings that demonstrate how your app will use each permission.\n\n"
+            },
+            {
+              "url": "https://developers.secure.facebook.com/documentation/instagram-platform/create-an-instagram-app",
+              "quote": "* If you just came from the registration flow, click the **Create First App** button\n* If you are on the App Dashboard, click **Create App** in the upper-right\n* If you are on the dashboard for an existing app and want to create a new app, select the dropdown menu in the upper-left, and click the **Create New App** button\n\n[Launch the Meta App Dashboard](https://developers.facebook.com/apps)\n\n**Note:** If you are unable to create an app, you might have reach the app limit. "
+            },
+            {
+              "url": "https://developers.secure.facebook.com/documentation/instagram-platform/create-an-instagram-app",
+              "quote": "Add your **Redirect URL** in the popup and click **Save**\n1. "
+            },
+            {
+              "url": "https://developers.secure.facebook.com/documentation/instagram-platform/create-an-instagram-app",
+              "quote": "**\n\n- Click\n**Go to App Review.\n"
+            }
+          ],
+          "checked_on": "2026-12-06",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "actor": "wait",
+        "stage": "unlimited",
+        "time": "2 to 4 weeks (third-party figure)",
+        "claim": {
+          "text": "A third-party guide says Advanced Access via App Review takes 2 to 4 weeks.",
+          "level": "community",
+          "sources": [
+            {
+              "url": "https://www.getphyllo.com/post/instagram-api-permissions-scopes",
+              "quote": "- Standard Access works only for people with a role on your app; customers need Advanced Access, granted via App Review in 2 to 4 weeks.\n"
+            },
+            {
+              "url": "https://onlysocial.io/instagram-app-review/",
+              "quote": "Business verification should take a few days.\n\n"
+            }
+          ],
+          "checked_on": "2026-12-06",
+          "verify": "confirmed"
+        }
+      }
+    ],
+    "requirements": [
+      {
+        "item": "Business Verification",
+        "need": "required",
+        "claim": {
+          "text": "The app must be connected to a business that has completed Business Verification before it can be published.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://developers.secure.facebook.com/documentation/instagram-platform/create-an-instagram-app",
+              "quote": "* Remove any old or unused apps – Archived apps count towards the app limit; if you no longer require these apps, we suggest removing them\n* Remove yourself as an administrator or developer from an app\n\n## Step 2: Connect a business\n\nYou&#039;re required to connect your app to a business that has completed Business Verification before you can publish your app. "
+            }
+          ],
+          "checked_on": "2026-12-06",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "item": "Screen recordings and use-case details",
+        "need": "required",
+        "claim": {
+          "text": "App Review needs use-case details with step-by-step usage and screen recordings showing how each permission is used. The app must load and be testable externally.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://developers.secure.facebook.com/documentation/instagram-platform/create-an-instagram-app",
+              "quote": "**\nA pop-up appears with a list of the  \n**Requirements\n**\nfor App Review:\n\n- Confirm that your app can be loaded and tested externally.\n\n- Provide clear use case details and describe step-by-step how a person uses your app.\n\n"
+            },
+            {
+              "url": "https://developers.secure.facebook.com/documentation/instagram-platform/create-an-instagram-app",
+              "quote": "You will need to upload screen recordings that demonstrate how your app will use each permission.\n\n"
+            }
+          ],
+          "checked_on": "2026-12-06",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "item": "Deauthorize and data deletion URLs",
+        "need": "required",
+        "claim": {
+          "text": "Meta's setup guide has you add a Deauthorize callback URL and a Data deletion request URL.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://developers.secure.facebook.com/documentation/instagram-platform/create-an-instagram-app",
+              "quote": "Add your **Deauthorize callback URL**\n3. Add your **Data deletion request URL**  \n4. "
+            }
+          ],
+          "checked_on": "2026-12-06",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "item": "Business type Meta app",
+        "need": "required",
+        "claim": {
+          "text": "The Meta app must be a Business type app to add the Instagram product.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://developers.secure.facebook.com/documentation/instagram-platform/create-an-instagram-app",
+              "quote": "## Step 4: Select your app type &#123;#step-4--select-your-app-type&#125;\n\nYour app must be a business type app to be able to add the Instagram product.\n\n"
+            }
+          ],
+          "checked_on": "2026-12-06",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "item": "Webhook subscriptions",
+        "need": "depends",
+        "claim": {
+          "text": "Webhook subscriptions need the Meta app to be Live with a callback configured, plus Advanced Access and business verification.",
+          "level": "community",
+          "sources": [
+            {
+              "url": "https://docs.composio.dev/toolkits/instagram.md",
+              "quote": "The Meta app must be Live, have its callback configured, and meet Advanced Access and business verification prerequisites before this action is used.\n\n"
+            }
+          ],
+          "checked_on": "2026-12-06",
+          "verify": "confirmed"
+        }
+      }
+    ],
+    "gotchas": [
+      {
+        "text": "Composio's Instagram toolkit supports only Business and Creator accounts, not personal accounts.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/instagram.md",
+            "quote": "Only supports Instagram Business and Creator accounts, not Instagram Personal accounts.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-06",
+        "verify": "confirmed"
+      },
+      {
+        "text": "A third-party source says short scope names such as business_basic were deprecated on 27 January 2025 and no longer work.",
+        "level": "community",
+        "sources": [
+          {
+            "url": "https://www.getphyllo.com/post/instagram-api-permissions-scopes",
+            "quote": "# Instagram API Permission Scopes Explained, Scope by Scope\n\n- Short scope values such as business\\_basic were deprecated on 27 January 2025 and no lo..."
+          }
+        ],
+        "checked_on": "2026-12-06",
+        "verify": "unreachable"
+      },
+      {
+        "text": "First-contact DMs cannot be started through the API. A manual first message must be sent before a conversation ID exists.",
+        "level": "community",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/instagram.md",
+            "quote": "The thread must already exist; first-contact DMs cannot be initiated via the API — a manual first message must be sent before a conversation_id is available.This is typically a base64-encoded string obtained from the list_conversations or list_all_conversations actions. "
+          }
+        ],
+        "checked_on": "2026-12-06",
+        "verify": "confirmed"
+      },
+      {
+        "text": "Meta limits a person to a developer or admin role on at most 15 apps that aren't connected to a verified business.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://developers.secure.facebook.com/documentation/instagram-platform/create-an-instagram-app",
+            "quote": "You are permitted to have a **developer or administrator role on a maximum of 15 apps** that are not already connected to a Meta Verified Business Account. "
+          }
+        ],
+        "checked_on": "2026-12-06",
+        "verify": "confirmed"
+      }
+    ],
+    "upcoming": [],
+    "blockers": [
+      {
+        "text": "Business Verification and App Review are required before the public can connect.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://developers.secure.facebook.com/documentation/instagram-platform/create-an-instagram-app",
+            "quote": "* Remove any old or unused apps – Archived apps count towards the app limit; if you no longer require these apps, we suggest removing them\n* Remove yourself as an administrator or developer from an app\n\n## Step 2: Connect a business\n\nYou&#039;re required to connect your app to a business that has completed Business Verification before you can publish your app. "
+          },
+          {
+            "url": "https://developers.secure.facebook.com/documentation/instagram-platform/create-an-instagram-app",
+            "quote": "Complete App Review\n\nInstagram requires successful completion of the App Review process before your app can access live data. "
+          }
+        ],
+        "checked_on": "2026-12-06",
+        "verify": "downgraded"
+      }
+    ],
+    "agent_can": []
+  }
+}

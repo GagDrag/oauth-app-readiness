@@ -121,7 +121,7 @@ if (values.rejudge) {
   const runAt = new Date().toISOString();
   const file = freeName(`eval/results/${runAt.slice(0, 10)}${values.fake ? '-fake' : ''}`);
   const save = (apps: AppResult[], spent_usd: number, retries: number, stopped: string, finished: boolean) =>
-    write(file, { run_at: runAt, ...(values.note ? { note: values.note } : {}), judge_model: values.fake ? 'fake' : values['judge-model'], fake: values.fake, finished, max_usd: maxUsd, spent_usd, retries, stopped, pass: passTable(apps), apps });
+    write(file, { run_at: runAt, requested: slugs, ...(values.note ? { note: values.note } : {}), judge_model: values.fake ? 'fake' : values['judge-model'], fake: values.fake, finished, max_usd: maxUsd, spent_usd, retries, stopped, pass: passTable(apps), apps });
   // Every returned guide is kept next to the result file, for reading disagreements and for --rejudge; a retry overwrites a failed attempt's guide.
   const live = runOne;
   const keep: RunOne = async (slug, sink) => {

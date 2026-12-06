@@ -1,11 +1,11 @@
 // Builds data/report.json from every eval result in eval/results, the hand-check logs and the field notes (spec section 10).
 // npx tsx scripts/build-report.ts
 // The report keeps every real, finished run of the 13 hand-checked apps, newest first (FAILs included); the newest is shown in full.
-// Fake runs and unfinished or partial runs are left out, and the script says which.
+// Fake runs and unfinished or partial runs are left out, and the script says which; a real run the spend cap stopped early is kept as a FAIL.
 import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { parseArgs } from 'node:util';
 import { passTable, runSummary, TARGET_SECONDS } from '../eval/compare';
-import { publishable, type Result, runEntry } from '../eval/history';
+import { evalRows, publishable, type Result, runEntry } from '../eval/history';
 import { FieldNote } from '../shared/guide';
 import { Report } from '../shared/report';
 import { normalise } from '../shared/slug';
@@ -36,7 +36,7 @@ const slugOf = (path: string) => {
 const { checks, passed } = runs[0]; // the same table as the latest history row
 const report = Report.parse({
   updated_on: new Date().toISOString().slice(0, 10),
-  evals: latest.apps.flatMap((a) => a.rows),
+  evals: evalRows(latest),
   hand_checks: files('data/handcheck').flatMap(json),
   field_notes: files('data/field-notes').flatMap((p) => (json(p) as unknown[]).map((note) => ({ ...FieldNote.parse(note), slug: slugOf(p) }))),
   eval_run: {
