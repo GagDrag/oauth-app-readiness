@@ -1,0 +1,915 @@
+{
+  "meta": {
+    "schema_version": 1,
+    "slug": "zoom",
+    "app": "Zoom",
+    "toolkit": "zoom",
+    "composio_status": "managed_caveat",
+    "badge": "agent_generated",
+    "checked_on": "2026-12-06",
+    "not_found": [
+      {
+        "section": "cost",
+        "what": "Any fee for Zoom app review or Marketplace publishing",
+        "checked": [
+          "https://developers.zoom.us/docs/distribute/app-review-process/",
+          "https://developers.zoom.us/docs/distribute/app-submission/submit-apps-review.md"
+        ]
+      },
+      {
+        "section": "traction_gate",
+        "what": "Any minimum installs or customers needed before review is accepted",
+        "checked": [
+          "https://developers.zoom.us/docs/distribute/app-review-process/"
+        ]
+      },
+      {
+        "section": "unlimited",
+        "what": "An official Zoom statement of review duration, and the list of scopes that trigger extra security assessment",
+        "checked": [
+          "https://developers.zoom.us/docs/distribute/app-review-process/",
+          "https://developers.zoom.us/docs/distribute/security-requirements/"
+        ]
+      },
+      {
+        "section": "requirements",
+        "what": "Business verification or video demo requirement for review",
+        "checked": [
+          "https://developers.zoom.us/docs/distribute/app-review-process/",
+          "https://developers.zoom.us/docs/distribute/app-submission/submit-apps-review.md"
+        ]
+      },
+      {
+        "section": "limited",
+        "what": "Official docs on user caps or warning screens for unpublished apps and how long the beta install URL takes",
+        "checked": [
+          "https://developers.zoom.us/docs/distribute/app-review-process/"
+        ]
+      }
+    ],
+    "field_notes": [],
+    "official_domains": [
+      "developers.zoom.us",
+      "marketplace.zoom.us",
+      "support.zoom.us",
+      "support.zoom.com",
+      "zoom.us",
+      "docs.composio.dev"
+    ],
+    "run": {
+      "model": "claude-sonnet-5-5",
+      "cost_usd": 0.2096365,
+      "seconds": 60.9
+    }
+  },
+  "body": {
+    "summary": {
+      "text": "Your own Zoom account works right away with a General app and no review. Outside users need Zoom App Marketplace review, even for Unlisted apps. Review time is reported from up to 72 hours to about 7 weeks, with no official figure. Composio's managed Zoom OAuth works today.",
+      "level": "unverified",
+      "sources": [
+        {
+          "url": "https://docs.composio.dev/toolkits/zoom.md",
+          "quote": "On the app's **Basic Information** tab, under **App Credentials**, copy the **Client ID** and **Client Secret**. "
+        },
+        {
+          "url": "https://devforum.zoom.us/t/should-we-go-through-app-submission-if-we-dont-want-to-make-our-zoom-app-public/99471",
+          "quote": "Both authorizing external users to call the REST API and joining another account’s meeting with an SDK, require Zoom App Marketplace review."
+        },
+        {
+          "url": "https://devforum.zoom.us/t/should-we-go-through-app-submission-if-we-dont-want-to-make-our-zoom-app-public/99471",
+          "quote": "With this option, **only external accounts that receive an invitation or have the direct link can access and authorize the app**.\n\n"
+        },
+        {
+          "url": "https://sassmaker.com/launchdesk/marketplace.zoom.us",
+          "quote": "# Zoom App Marketplace\n## Requirements\n- Only applicable if the product is a genuine Zoom integration/app built in the Zoom developer platform — not a..."
+        },
+        {
+          "url": "https://devforum.zoom.us/t/questions-for-publication-requirements-for-unlisted-app/110198",
+          "quote": "The review process typically takes up to 72 hours, but completing your submission thoroughly can expedite this. "
+        },
+        {
+          "url": "https://devforum.zoom.us/t/zoom-app-review-question/140365/7",
+          "quote": "{\"name\":\"Zoom App Review Question\",\"mainEntity\":{\"name\":\"Zoom App Review Question\",\"suggestedAnswer\":[{\"text\":\"Hi <a class=\\\"mention\\\" href=\\\"/u/lucas..."
+        },
+        {
+          "url": "https://docs.composio.dev/toolkits/zoom.md",
+          "quote": "---\ncanonical_url: \"https://docs.composio.dev/toolkits/zoom\"\nmarkdown_url: \"https://docs.composio.dev/toolkits/zoom.md\"\nproduct: \"platform\"\nversion: null\nlast_updated: null\n---\n\n# Zoom\n\nZoom is a video conferencing and online meeting platform featuring breakout rooms, screen sharing, and integrations with various enterprise tools\n\n- **Category:** video conferencing\n- **Auth:** OAUTH2\n- **Composio-managed OAuth available?** Yes\n- **Tools:** 111\n- **Triggers:** 11\n- **Slug:** `ZOOM`\n- **Version:** 20261120_00\n\n## Frequently Asked Questions\n\n### How do I set up custom OAuth credentials for Zoom?\n\nUse your own Zoom OAuth app when you want users to see your app's name on the consent screen and control the credentials yourself.\n\n"
+        }
+      ],
+      "checked_on": "2026-12-06",
+      "verify": "downgraded"
+    },
+    "tracks": [
+      {
+        "name": "General app with Composio default granular scopes",
+        "scopes": [
+          "meeting:read:meeting",
+          "meeting:write:meeting",
+          "webinar:read:list_webinars",
+          "cloud_recording:read:list_recording_files",
+          "user:read:user"
+        ],
+        "difficulty": "review_for_public_use",
+        "cost_to_unlimited": "unknown",
+        "stages": {
+          "own_account": {
+            "band": "minutes",
+            "time": {
+              "text": "Creating the General app and copying the Client ID and Secret is immediate and needs no review.",
+              "level": "unverified",
+              "sources": [
+                {
+                  "url": "https://docs.composio.dev/toolkits/zoom.md",
+                  "quote": "On the app's **Basic Information** tab, under **App Credentials**, copy the **Client ID** and **Client Secret**. "
+                }
+              ],
+              "checked_on": "2026-12-06",
+              "verify": "downgraded"
+            },
+            "conditions": [
+              {
+                "text": "Development environment can only be tested on your own Zoom account with your own Zoom users.",
+                "level": "docs",
+                "sources": [
+                  {
+                    "url": "https://devforum.zoom.us/t/you-cannot-authorize-this-app-cannot-be-installed-outside-of-developer-account/21810",
+                    "quote": "Here’s our guide to publishing an app:\n\nHey @jungmo.kang,\n\nYou can only test the development environment on your own Zoom account with your own Zoom u..."
+                  }
+                ],
+                "checked_on": "2026-12-06",
+                "verify": "unreachable"
+              },
+              {
+                "text": "Zoom enables no scopes by default, so add every scope your tools need.",
+                "level": "docs",
+                "sources": [
+                  {
+                    "url": "https://docs.composio.dev/toolkits/zoom.md",
+                    "quote": "Zoom enables no scopes by default, so add every scope your tools need (see below).\n\n"
+                  }
+                ],
+                "checked_on": "2026-12-06",
+                "verify": "confirmed"
+              }
+            ]
+          },
+          "limited": {
+            "band": "unknown",
+            "time": {
+              "text": "unknown. A shareable beta install URL can be requested in Production, but how long it takes was not found.",
+              "level": "docs",
+              "sources": [
+                {
+                  "url": "https://devforum.zoom.us/t/you-cannot-authorize-this-app-cannot-be-installed-outside-of-developer-account/21810",
+                  "quote": "With the Production environment, you can request a shareable beta install url be granted which can allow you to test your app on external Zoom account..."
+                }
+              ],
+              "checked_on": "2026-12-06",
+              "verify": "confirmed"
+            },
+            "conditions": [
+              {
+                "text": "Beta apps do not require review.",
+                "level": "docs",
+                "sources": [
+                  {
+                    "url": "https://developers.zoom.us/docs/distribute/app-review-process/",
+                    "quote": "The of the review process are:\n\nPrivate and beta apps do not require review.\n\n"
+                  }
+                ],
+                "checked_on": "2026-12-06",
+                "verify": "unreachable"
+              },
+              {
+                "text": "Official docs on user caps or warning screens for unpublished apps were not found.",
+                "level": "unverified",
+                "sources": [],
+                "checked_on": "2026-12-06",
+                "verify": "no_source"
+              }
+            ]
+          },
+          "unlimited": {
+            "band": "unknown",
+            "time": {
+              "text": "Reports range from up to 72 hours to about 7 weeks, and a third-party guide for Meeting SDK apps says 4-6 weeks. No official figure was found.",
+              "level": "unverified",
+              "sources": [
+                {
+                  "url": "https://devforum.zoom.us/t/questions-for-publication-requirements-for-unlisted-app/110198",
+                  "quote": "The review process typically takes up to 72 hours, but completing your submission thoroughly can expedite this. "
+                },
+                {
+                  "url": "https://devforum.zoom.us/t/zoom-app-review-question/140365/7",
+                  "quote": "{\"name\":\"Zoom App Review Question\",\"mainEntity\":{\"name\":\"Zoom App Review Question\",\"suggestedAnswer\":[{\"text\":\"Hi <a class=\\\"mention\\\" href=\\\"/u/lucas..."
+                },
+                {
+                  "url": "https://www.recall.ai/blog/zoom-sdk-credentials",
+                  "quote": "Submit the app for Zoom's review process\n\nWait for approval (typically takes 4-6 weeks)\n\nPublish the app (you can publish it as \"Unlisted\" if it's for..."
+                }
+              ],
+              "checked_on": "2026-12-06",
+              "verify": "downgraded"
+            },
+            "conditions": [
+              {
+                "text": "Installing on accounts outside your own requires publishing on the Zoom App Marketplace, which means passing review.",
+                "level": "docs",
+                "sources": [
+                  {
+                    "url": "https://devforum.zoom.us/t/you-cannot-authorize-this-app-cannot-be-installed-outside-of-developer-account/21810",
+                    "quote": "Hi @adarshsoni500, yes, to install an app on an account outside of your own, the app must be published on the Zoom App Marketplace. "
+                  },
+                  {
+                    "url": "https://devforum.zoom.us/t/should-we-go-through-app-submission-if-we-dont-want-to-make-our-zoom-app-public/99471",
+                    "quote": "Both authorizing external users to call the REST API and joining another account’s meeting with an SDK, require Zoom App Marketplace review."
+                  }
+                ],
+                "checked_on": "2026-12-06",
+                "verify": "confirmed"
+              },
+              {
+                "text": "Review starts with a submission completeness check on metadata, technical design documentation and security information.",
+                "level": "docs",
+                "sources": [
+                  {
+                    "url": "https://developers.zoom.us/docs/distribute/app-review-process/",
+                    "quote": "## Submission completeness and branding review#\n### Submission completeness#\nSubmission completeness is the most basic review. We verify that your app..."
+                  }
+                ],
+                "checked_on": "2026-12-06",
+                "verify": "confirmed"
+              },
+              {
+                "text": "Review also covers branding, a security review of the technical design, and a scope check that the app only requests the minimum scopes it needs.",
+                "level": "unverified",
+                "sources": [
+                  {
+                    "url": "https://developers.zoom.us/docs/distribute/app-review-process.md",
+                    "quote": "We review your app to ensure it adheres to [Zoom's branding guidelines](/docs/distribute/app-review-guidelines/#intellectual-property), such as distin..."
+                  },
+                  {
+                    "url": "https://developers.zoom.us/docs/distribute/app-review-process.md",
+                    "quote": "- **Technical design review**: As part of the app submission process, all developers must complete the [Technical Design](/docs/distribute/security-re..."
+                  },
+                  {
+                    "url": "https://developers.zoom.us/docs/distribute/app-review-process.md",
+                    "quote": "- **OAuth scope evaluation**: The Marketplace Security Review Team verifies that the app only requests the minimum necessary OAuth scopes required for..."
+                  }
+                ],
+                "checked_on": "2026-12-06",
+                "verify": "downgraded"
+              },
+              {
+                "text": "Unlisted apps still need review and complete metadata.",
+                "level": "unverified",
+                "sources": [
+                  {
+                    "url": "https://devforum.zoom.us/t/should-we-go-through-app-submission-if-we-dont-want-to-make-our-zoom-app-public/99471",
+                    "quote": "With this option, **only external accounts that receive an invitation or have the direct link can access and authorize the app**.\n\n"
+                  },
+                  {
+                    "url": "https://sassmaker.com/launchdesk/marketplace.zoom.us",
+                    "quote": "# Zoom App Marketplace\n## Requirements\n- Only applicable if the product is a genuine Zoom integration/app built in the Zoom developer platform — not a..."
+                  },
+                  {
+                    "url": "https://devforum.zoom.us/t/questions-for-publication-requirements-for-unlisted-app/110198",
+                    "quote": "Yes, even for unlisted apps, you must meet the same security and privacy requirements as public apps. "
+                  },
+                  {
+                    "url": "https://devforum.zoom.us/t/publishing-a-multi-tenant-oauth-general-app-with-no-user-interface/143609",
+                    "quote": "- We read Zoom Rooms and Zoom Phone device information via APIs\n\nUnlisted apps aren’t searchable on the Marketplace but still allow external customers..."
+                  }
+                ],
+                "checked_on": "2026-12-06",
+                "verify": "downgraded"
+              }
+            ]
+          }
+        },
+        "traction_gate": []
+      },
+      {
+        "name": "Private app (own Zoom account only)",
+        "scopes": [],
+        "difficulty": "self_serve",
+        "cost_to_unlimited": "unknown",
+        "stages": {
+          "own_account": {
+            "band": "minutes",
+            "time": {
+              "text": "A Private app bypasses review and metadata requirements.",
+              "level": "docs",
+              "sources": [
+                {
+                  "url": "https://devforum.zoom.us/t/publishing-a-multi-tenant-oauth-general-app-with-no-user-interface/143609",
+                  "quote": "If the app is strictly for internal use within your own account, a **Private App** bypasses review and metadata requirements entirely, but cannot be u..."
+                }
+              ],
+              "checked_on": "2026-12-06",
+              "verify": "confirmed"
+            },
+            "conditions": [
+              {
+                "text": "It cannot be used by users outside your Zoom account.",
+                "level": "docs",
+                "sources": [
+                  {
+                    "url": "https://devforum.zoom.us/t/publishing-a-multi-tenant-oauth-general-app-with-no-user-interface/143609",
+                    "quote": "If the app is strictly for internal use within your own account, a **Private App** bypasses review and metadata requirements entirely, but cannot be u..."
+                  }
+                ],
+                "checked_on": "2026-12-06",
+                "verify": "confirmed"
+              }
+            ]
+          },
+          "limited": {
+            "band": "not_applicable",
+            "time": {
+              "text": "not applicable for Private apps",
+              "level": "unverified",
+              "sources": [
+                {
+                  "url": "https://devforum.zoom.us/t/publishing-a-multi-tenant-oauth-general-app-with-no-user-interface/143609",
+                  "quote": "If the app is strictly for internal use within your own account, a **Private App** bypasses review and metadata requirements entirely, but cannot be u..."
+                }
+              ],
+              "checked_on": "2026-12-06",
+              "verify": "downgraded"
+            },
+            "conditions": []
+          },
+          "unlimited": {
+            "band": "not_applicable",
+            "time": {
+              "text": "Private apps cannot serve outside users.",
+              "level": "docs",
+              "sources": [
+                {
+                  "url": "https://devforum.zoom.us/t/publishing-a-multi-tenant-oauth-general-app-with-no-user-interface/143609",
+                  "quote": "If the app is strictly for internal use within your own account, a **Private App** bypasses review and metadata requirements entirely, but cannot be u..."
+                }
+              ],
+              "checked_on": "2026-12-06",
+              "verify": "confirmed"
+            },
+            "conditions": []
+          }
+        },
+        "traction_gate": []
+      }
+    ],
+    "composio": {
+      "today": {
+        "text": "Use the Composio-managed Zoom OAuth today. A custom app is optional. Create your own only to show your app name on the consent screen and control the credentials.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/zoom.md",
+            "quote": "---\ncanonical_url: \"https://docs.composio.dev/toolkits/zoom\"\nmarkdown_url: \"https://docs.composio.dev/toolkits/zoom.md\"\nproduct: \"platform\"\nversion: null\nlast_updated: null\n---\n\n# Zoom\n\nZoom is a video conferencing and online meeting platform featuring breakout rooms, screen sharing, and integrations with various enterprise tools\n\n- **Category:** video conferencing\n- **Auth:** OAUTH2\n- **Composio-managed OAuth available?** Yes\n- **Tools:** 111\n- **Triggers:** 11\n- **Slug:** `ZOOM`\n- **Version:** 20261120_00\n\n## Frequently Asked Questions\n\n### How do I set up custom OAuth credentials for Zoom?\n\nUse your own Zoom OAuth app when you want users to see your app's name on the consent screen and control the credentials yourself.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-06",
+        "verify": "confirmed"
+      },
+      "move_when": {
+        "text": "Move to your own app when you want your own app name on the consent screen and control of credentials, and you can wait for Zoom Marketplace review for outside users.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/zoom.md",
+            "quote": "---\ncanonical_url: \"https://docs.composio.dev/toolkits/zoom\"\nmarkdown_url: \"https://docs.composio.dev/toolkits/zoom.md\"\nproduct: \"platform\"\nversion: null\nlast_updated: null\n---\n\n# Zoom\n\nZoom is a video conferencing and online meeting platform featuring breakout rooms, screen sharing, and integrations with various enterprise tools\n\n- **Category:** video conferencing\n- **Auth:** OAUTH2\n- **Composio-managed OAuth available?** Yes\n- **Tools:** 111\n- **Triggers:** 11\n- **Slug:** `ZOOM`\n- **Version:** 20261120_00\n\n## Frequently Asked Questions\n\n### How do I set up custom OAuth credentials for Zoom?\n\nUse your own Zoom OAuth app when you want users to see your app's name on the consent screen and control the credentials yourself.\n\n"
+          },
+          {
+            "url": "https://devforum.zoom.us/t/should-we-go-through-app-submission-if-we-dont-want-to-make-our-zoom-app-public/99471",
+            "quote": "Both authorizing external users to call the REST API and joining another account’s meeting with an SDK, require Zoom App Marketplace review."
+          }
+        ],
+        "checked_on": "2026-12-06",
+        "verify": "downgraded"
+      },
+      "own_vs_managed": {
+        "text": "Your own app gives your branding and credential control, but outside users need Zoom review that the managed app does not. Moving off the managed app forces every user to reconnect.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/zoom.md",
+            "quote": "---\ncanonical_url: \"https://docs.composio.dev/toolkits/zoom\"\nmarkdown_url: \"https://docs.composio.dev/toolkits/zoom.md\"\nproduct: \"platform\"\nversion: null\nlast_updated: null\n---\n\n# Zoom\n\nZoom is a video conferencing and online meeting platform featuring breakout rooms, screen sharing, and integrations with various enterprise tools\n\n- **Category:** video conferencing\n- **Auth:** OAUTH2\n- **Composio-managed OAuth available?** Yes\n- **Tools:** 111\n- **Triggers:** 11\n- **Slug:** `ZOOM`\n- **Version:** 20261120_00\n\n## Frequently Asked Questions\n\n### How do I set up custom OAuth credentials for Zoom?\n\nUse your own Zoom OAuth app when you want users to see your app's name on the consent screen and control the credentials yourself.\n\n"
+          },
+          {
+            "url": "https://devforum.zoom.us/t/should-we-go-through-app-submission-if-we-dont-want-to-make-our-zoom-app-public/99471",
+            "quote": "Both authorizing external users to call the REST API and joining another account’s meeting with an SDK, require Zoom App Marketplace review."
+          }
+        ],
+        "checked_on": "2026-12-06",
+        "verify": "downgraded"
+      }
+    },
+    "cost": [
+      {
+        "text": "No fee for app review or publishing appeared in the pages read. This is unverified.",
+        "level": "unverified",
+        "sources": [],
+        "checked_on": "2026-12-06",
+        "verify": "no_source"
+      }
+    ],
+    "listing": [
+      {
+        "text": "A public Marketplace listing is not required for outside users. Unlisted apps can be authorized through a direct link after review.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://devforum.zoom.us/t/should-we-go-through-app-submission-if-we-dont-want-to-make-our-zoom-app-public/99471",
+            "quote": "Edit: Another publication option we offer is **Unlisted**. With this option, only external accounts that receive an invitation or have the direct link..."
+          }
+        ],
+        "checked_on": "2026-12-06",
+        "verify": "downgraded"
+      },
+      {
+        "text": "Published apps need Terms of Use, Privacy Policy, self-serve documentation and a Support URL, per a third-party playbook.",
+        "level": "community",
+        "sources": [
+          {
+            "url": "https://sassmaker.com/launchdesk/marketplace.zoom.us",
+            "quote": "# Zoom App Marketplace\n## Requirements\n- Only applicable if the product is a genuine Zoom integration/app built in the Zoom developer platform — not a..."
+          }
+        ],
+        "checked_on": "2026-12-06",
+        "verify": "unreachable"
+      }
+    ],
+    "customer_approval": [
+      {
+        "text": "A customer's Zoom account may require a Marketplace admin to pre-approve your app before an end user can authorize it. Users can request approval.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://developers.zoom.us/docs/integrations/end-user-auth.md",
+            "quote": "## Pre-approval request flow for users A Zoom account may require an app be pre-approved by a Marketplace admin before the end user may authorize it. ..."
+          }
+        ],
+        "checked_on": "2026-12-06",
+        "verify": "pending"
+      },
+      {
+        "text": "Account-level apps with admin scopes must be authorized by a user with matching permissions. User-level apps can be added by any user.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://developers.zoom.us/docs/integrations/end-user-auth.md",
+            "quote": "**User-level apps** may be added by any individual user on an account.\n\n**Account-level apps** (apps with admin) scopes must be authorized by a user w..."
+          }
+        ],
+        "checked_on": "2026-12-06",
+        "verify": "pending"
+      },
+      {
+        "text": "Admins can require approval separately for development, published and unlisted apps.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://support.zoom.com/hc/en/article?id=zm_kb&amp=&sysparm_article=KB0089123",
+            "quote": "Under **Development apps**, click the **Require development apps to be approved by Marketplace admin** toggle to enable or disable it.\n\n"
+          },
+          {
+            "url": "https://support.zoom.us/hc/en-us/articles/360032447812-Managing-the-Zoom-App-Marketplace",
+            "quote": "| Publicly listed and unlisted apps | Admin approval settings are configured separately for apps publicly listed on the Marketplace and unlisted apps...."
+          }
+        ],
+        "checked_on": "2026-12-06",
+        "verify": "pending"
+      }
+    ],
+    "steps": [
+      {
+        "actor": "you",
+        "stage": "own_account",
+        "time": "minutes",
+        "claim": {
+          "text": "Create a General app in the Zoom App Marketplace and copy the Client ID and Secret.",
+          "level": "community",
+          "sources": [
+            {
+              "url": "https://docs.composio.dev/toolkits/zoom.md",
+              "quote": "Go to the [Zoom App Marketplace](https://marketplace.zoom.us/develop/create) and create a **General** app. Composio connects users through the OAuth authorization flow, which a General app supports.\n\n   "
+            },
+            {
+              "url": "https://docs.composio.dev/toolkits/zoom.md",
+              "quote": "On the app's **Basic Information** tab, under **App Credentials**, copy the **Client ID** and **Client Secret**. "
+            },
+            {
+              "url": "https://docs.composio.dev/toolkits/zoom.md",
+              "quote": "Go to the [Zoom App Marketplace](https://marketplace.zoom.us/develop/create) and create a **General** app. "
+            }
+          ],
+          "checked_on": "2026-12-06",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "own_account",
+        "time": "minutes",
+        "claim": {
+          "text": "Add the redirect URL by copying the redirect URI your Composio auth config shows. It must match exactly.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://docs.composio.dev/toolkits/zoom.md",
+              "quote": "In the **OAuth Information** section below the credentials, add `https://backend.composio.dev/api/v1/auth-apps/add` as the redirect URL. It must exactly match the `oauth_redirect_uri` field in your Composio auth config.\n"
+            }
+          ],
+          "checked_on": "2026-12-06",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "own_account",
+        "time": "minutes",
+        "claim": {
+          "text": "Add every scope your tools need, since Zoom enables none by default. Remove scopes you do not need.",
+          "level": "unverified",
+          "sources": [
+            {
+              "url": "https://docs.composio.dev/toolkits/zoom.md",
+              "quote": "Zoom enables no scopes by default, so add every scope your tools need (see below).\n\n"
+            },
+            {
+              "url": "https://docs.composio.dev/toolkits/zoom.md",
+              "quote": "Add the same scopes to your Zoom app, or remove the ones you don't need from the auth config's **Scopes** field on **Manage Auth Config**.\n\n"
+            }
+          ],
+          "checked_on": "2026-12-06",
+          "verify": "downgraded"
+        }
+      },
+      {
+        "actor": "agent",
+        "stage": "own_account",
+        "time": "minutes",
+        "claim": {
+          "text": "Create the Composio auth config with your own credentials and start the connection. Composio documents the dashboard route.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://docs.composio.dev/toolkits/zoom.md",
+              "quote": "In the Composio dashboard, go to **Auth Configs**, click **Create Auth Config**, and select **Zoom**.\n"
+            },
+            {
+              "url": "https://docs.composio.dev/toolkits/zoom.md",
+              "quote": "Set the authentication type to **OAuth2** and choose **Use your own developer authentication**.\n"
+            },
+            {
+              "url": "https://docs.composio.dev/toolkits/zoom.md",
+              "quote": "Paste the **Client ID** and **Client Secret**, then click **Create Zoom Auth Config**.\n"
+            }
+          ],
+          "checked_on": "2026-12-06",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "limited",
+        "time": "unknown",
+        "claim": {
+          "text": "Optionally request a shareable beta install URL in Production to test on external accounts.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://devforum.zoom.us/t/you-cannot-authorize-this-app-cannot-be-installed-outside-of-developer-account/21810",
+              "quote": "With the Production environment, you can request a shareable beta install url be granted which can allow you to test your app on external Zoom account..."
+            }
+          ],
+          "checked_on": "2026-12-06",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "unlimited",
+        "time": "unknown",
+        "claim": {
+          "text": "Complete domain validation, the OAuth allow list and metadata, then submit for Marketplace review.",
+          "level": "unverified",
+          "sources": [
+            {
+              "url": "https://developers.zoom.us/docs/distribute/app-submission/submit-apps-review.md",
+              "quote": "--- ## Domain validation We perform a one-time verification to make sure that the domain where you receive Zoom callbacks is owned by you. "
+            },
+            {
+              "url": "https://developers.zoom.us/docs/distribute/security-requirements/",
+              "quote": "This is a required step to secure your app and protect against unwanted tampering. "
+            },
+            {
+              "url": "https://developers.zoom.us/docs/distribute/security-requirements/",
+              "quote": "Before submitting your app, ensure that you are following the guidelines regarding your URLs:\n\n- Use HTTPS for all URLs.\n- Use fully-qualified domain ..."
+            },
+            {
+              "url": "https://devforum.zoom.us/t/questions-for-publication-requirements-for-unlisted-app/110198",
+              "quote": "Yes, even for unlisted apps, you must meet the same security and privacy requirements as public apps. "
+            },
+            {
+              "url": "https://devforum.zoom.us/t/publishing-a-multi-tenant-oauth-general-app-with-no-user-interface/143609",
+              "quote": "- We read Zoom Rooms and Zoom Phone device information via APIs\n\nUnlisted apps aren’t searchable on the Marketplace but still allow external customers..."
+            },
+            {
+              "url": "https://docs.composio.dev/toolkits/zoom.md",
+              "quote": "Go to the [Zoom App Marketplace](https://marketplace.zoom.us/develop/create) and create a **General** app. "
+            }
+          ],
+          "checked_on": "2026-12-06",
+          "verify": "downgraded"
+        }
+      },
+      {
+        "actor": "wait",
+        "stage": "unlimited",
+        "time": "unknown",
+        "claim": {
+          "text": "Wait for review. Reports range from up to 72 hours to about 7 weeks.",
+          "level": "unverified",
+          "sources": [
+            {
+              "url": "https://devforum.zoom.us/t/questions-for-publication-requirements-for-unlisted-app/110198",
+              "quote": "The review process typically takes up to 72 hours, but completing your submission thoroughly can expedite this. "
+            },
+            {
+              "url": "https://devforum.zoom.us/t/zoom-app-review-question/140365/7",
+              "quote": "{\"name\":\"Zoom App Review Question\",\"mainEntity\":{\"name\":\"Zoom App Review Question\",\"suggestedAnswer\":[{\"text\":\"Hi <a class=\\\"mention\\\" href=\\\"/u/lucas..."
+            }
+          ],
+          "checked_on": "2026-12-06",
+          "verify": "downgraded"
+        }
+      }
+    ],
+    "requirements": [
+      {
+        "item": "Domain validation",
+        "need": "required",
+        "claim": {
+          "text": "Zoom does a one-time domain validation of the domains in your URL fields. Manual approval is available through Zoom support.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://developers.zoom.us/docs/distribute/app-submission/submit-apps-review.md",
+              "quote": "--- ## Domain validation We perform a one-time verification to make sure that the domain where you receive Zoom callbacks is owned by you. "
+            },
+            {
+              "url": "https://developers.zoom.us/docs/distribute/app-submission/submit-apps-review.md",
+              "quote": "The build flow reads these URL fields, which you've entered as part of the app listing information for your app: - Privacy Policy URL - Terms of Use U..."
+            },
+            {
+              "url": "https://developers.zoom.us/docs/distribute/app-submission/submit-apps-review.md",
+              "quote": "- **Request manual approval from Zoom support**."
+            }
+          ],
+          "checked_on": "2026-12-06",
+          "verify": "pending"
+        }
+      },
+      {
+        "item": "OAuth allow list",
+        "need": "required",
+        "claim": {
+          "text": "Required, with HTTPS and fully-qualified domain names. Avoid localhost and unproven ngrok domains.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://developers.zoom.us/docs/distribute/security-requirements/",
+              "quote": "This is a required step to secure your app and protect against unwanted tampering. "
+            },
+            {
+              "url": "https://developers.zoom.us/docs/distribute/security-requirements/",
+              "quote": "Before submitting your app, ensure that you are following the guidelines regarding your URLs:\n\n- Use HTTPS for all URLs.\n- Use fully-qualified domain ..."
+            }
+          ],
+          "checked_on": "2026-12-06",
+          "verify": "pending"
+        }
+      },
+      {
+        "item": "Terms of Use, Privacy Policy, docs, Support URL",
+        "need": "required",
+        "claim": {
+          "text": "A third-party playbook says missing ones block submission.",
+          "level": "community",
+          "sources": [
+            {
+              "url": "https://sassmaker.com/launchdesk/marketplace.zoom.us",
+              "quote": "# Zoom App Marketplace\n## Requirements\n- Only applicable if the product is a genuine Zoom integration/app built in the Zoom developer platform — not a..."
+            }
+          ],
+          "checked_on": "2026-12-06",
+          "verify": "unreachable"
+        }
+      },
+      {
+        "item": "Account Owner or Admin privileges",
+        "need": "required",
+        "claim": {
+          "text": "The submitting user needs them, per a third-party guide.",
+          "level": "community",
+          "sources": [
+            {
+              "url": "https://www.mobileappdaily.com/knowledge-hub/zoom-app-marketplace",
+              "quote": "Yes, you absolutely need Account Owner or Admin privileges to manage submissions."
+            }
+          ],
+          "checked_on": "2026-12-06",
+          "verify": "unreachable"
+        }
+      },
+      {
+        "item": "Minimal scopes",
+        "need": "required",
+        "claim": {
+          "text": "Zoom reviews all requested scopes. Over-requesting is called a top red flag in one third-party guide, so broad default scope sets are a risk.",
+          "level": "unverified",
+          "sources": [
+            {
+              "url": "https://developers.zoom.us/docs/distribute/app-review-process.md",
+              "quote": "We review your app to ensure it adheres to [Zoom's branding guidelines](/docs/distribute/app-review-guidelines/#intellectual-property), such as distin..."
+            },
+            {
+              "url": "https://developers.zoom.us/docs/distribute/app-review-process.md",
+              "quote": "- **Technical design review**: As part of the app submission process, all developers must complete the [Technical Design](/docs/distribute/security-re..."
+            },
+            {
+              "url": "https://developers.zoom.us/docs/distribute/app-review-process.md",
+              "quote": "- **OAuth scope evaluation**: The Marketplace Security Review Team verifies that the app only requests the minimum necessary OAuth scopes required for..."
+            },
+            {
+              "url": "https://www.mobileappdaily.com/knowledge-hub/zoom-app-marketplace",
+              "quote": "- **Overreaching OAuth Scopes:** As mentioned, asking for too much data access is the number one red flag. "
+            }
+          ],
+          "checked_on": "2026-12-06",
+          "verify": "downgraded"
+        }
+      },
+      {
+        "item": "Business verification or video demo",
+        "need": "depends",
+        "claim": {
+          "text": "No requirement was found for either.",
+          "level": "unverified",
+          "sources": [],
+          "checked_on": "2026-12-06",
+          "verify": "no_source"
+        }
+      }
+    ],
+    "gotchas": [
+      {
+        "text": "Several Composio tools need a licensed (paid) Zoom host account, for example adding a meeting registrant.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/zoom.md",
+            "quote": "**Prerequisites:** - The meeting host must have a **licensed (paid) Zoom account** - this will NOT work with free/basic accounts - The meeting must have registration enabled (approval_type = 0 for automatic or 1 for manual approval) - Maximum of 4,999 registrants per meeting **Required fields:** meeting_id, first_name, last_name, email **Optional fields:** address, city, state, zip, country, phone, comments, industry, job_title, org, language, auto_approve **Common errors:** - \"Only available for paid users\" - The meeting host needs a licensed Zoom account - \"Registration has not been enabled\" - Enable registration via update_a_meeting with approval_type = 0 or 1 - \"Meeting not found\" - Invalid meeting ID or meeting has ended\n\n#### Input Parameters\n\n| Parameter | Type | Required | Description |\n|-----------|------|----------|-------------|\n| `org` | string | No | The registrant's organization. "
+          }
+        ],
+        "checked_on": "2026-12-06",
+        "verify": "confirmed"
+      },
+      {
+        "text": "Composio's default scopes are broad, and Zoom checks every scope in review. Trim them before submitting.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/zoom.md",
+            "quote": "### Scopes\n\nThe default auth config requests granular scopes for meetings, webinars, cloud recordings, archiving, contacts, and users, for example `meeting:read:meeting`, `meeting:write:meeting`, `webinar:read:list_webinars`, `cloud_recording:read:list_recording_files`, and `user:read:user`. "
+          },
+          {
+            "url": "https://developers.zoom.us/docs/distribute/app-review-process.md",
+            "quote": "We review your app to ensure it adheres to [Zoom's branding guidelines](/docs/distribute/app-review-guidelines/#intellectual-property), such as distin..."
+          },
+          {
+            "url": "https://developers.zoom.us/docs/distribute/app-review-process.md",
+            "quote": "- **Technical design review**: As part of the app submission process, all developers must complete the [Technical Design](/docs/distribute/security-re..."
+          },
+          {
+            "url": "https://developers.zoom.us/docs/distribute/app-review-process.md",
+            "quote": "- **OAuth scope evaluation**: The Marketplace Security Review Team verifies that the app only requests the minimum necessary OAuth scopes required for..."
+          },
+          {
+            "url": "https://www.mobileappdaily.com/knowledge-hub/zoom-app-marketplace",
+            "quote": "- **Overreaching OAuth Scopes:** As mentioned, asking for too much data access is the number one red flag. "
+          }
+        ],
+        "checked_on": "2026-12-06",
+        "verify": "downgraded"
+      },
+      {
+        "text": "Unlisted does not skip review.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://devforum.zoom.us/t/should-we-go-through-app-submission-if-we-dont-want-to-make-our-zoom-app-public/99471",
+            "quote": "With this option, **only external accounts that receive an invitation or have the direct link can access and authorize the app**.\n\n"
+          },
+          {
+            "url": "https://sassmaker.com/launchdesk/marketplace.zoom.us",
+            "quote": "# Zoom App Marketplace\n## Requirements\n- Only applicable if the product is a genuine Zoom integration/app built in the Zoom developer platform — not a..."
+          },
+          {
+            "url": "https://devforum.zoom.us/t/questions-for-publication-requirements-for-unlisted-app/110198",
+            "quote": "Yes, even for unlisted apps, you must meet the same security and privacy requirements as public apps. "
+          },
+          {
+            "url": "https://devforum.zoom.us/t/publishing-a-multi-tenant-oauth-general-app-with-no-user-interface/143609",
+            "quote": "- We read Zoom Rooms and Zoom Phone device information via APIs\n\nUnlisted apps aren’t searchable on the Marketplace but still allow external customers..."
+          }
+        ],
+        "checked_on": "2026-12-06",
+        "verify": "downgraded"
+      }
+    ],
+    "upcoming": [
+      {
+        "date": "2026-02-23",
+        "claim": {
+          "text": "One third-party source says OBF tokens are required to join meetings outside the developer account from this date. Another gives March 2, 2026. These dates have passed and apply to meeting-joining SDK/bot apps, not REST OAuth.",
+          "level": "community",
+          "sources": [
+            {
+              "url": "https://www.recall.ai/blog/zoom-sdk-credentials",
+              "quote": "### Zoom SDK credentials vs. other Zoom authentication methods\n\n| OBF tokens | Authenticating bots on behalf of specific users | Starting February 23,..."
+            },
+            {
+              "url": "https://www.mobileappdaily.com/knowledge-hub/zoom-app-marketplace",
+              "quote": "From March 2, 2026, apps joining meetings outside their own account must be authorized using On Behalf Of tokens, ZAK tokens, or RTMS.\n\n"
+            }
+          ],
+          "checked_on": "2026-12-06",
+          "verify": "unreachable"
+        }
+      }
+    ],
+    "blockers": [
+      {
+        "text": "Outside users cannot use your own app until it passes Zoom App Marketplace review.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://devforum.zoom.us/t/you-cannot-authorize-this-app-cannot-be-installed-outside-of-developer-account/21810",
+            "quote": "Hi @adarshsoni500, yes, to install an app on an account outside of your own, the app must be published on the Zoom App Marketplace. "
+          },
+          {
+            "url": "https://devforum.zoom.us/t/should-we-go-through-app-submission-if-we-dont-want-to-make-our-zoom-app-public/99471",
+            "quote": "Both authorizing external users to call the REST API and joining another account’s meeting with an SDK, require Zoom App Marketplace review."
+          }
+        ],
+        "checked_on": "2026-12-06",
+        "verify": "confirmed"
+      },
+      {
+        "text": "No official Zoom review duration was found.",
+        "level": "unverified",
+        "sources": [],
+        "checked_on": "2026-12-06",
+        "verify": "no_source"
+      }
+    ],
+    "agent_can": [
+      {
+        "text": "Once credentials exist, an agent can create the Composio auth config and start the connection.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/zoom.md",
+            "quote": "In the Composio dashboard, go to **Auth Configs**, click **Create Auth Config**, and select **Zoom**.\n"
+          },
+          {
+            "url": "https://docs.composio.dev/toolkits/zoom.md",
+            "quote": "Set the authentication type to **OAuth2** and choose **Use your own developer authentication**.\n"
+          },
+          {
+            "url": "https://docs.composio.dev/toolkits/zoom.md",
+            "quote": "Paste the **Client ID** and **Client Secret**, then click **Create Zoom Auth Config**.\n"
+          }
+        ],
+        "checked_on": "2026-12-06",
+        "verify": "downgraded"
+      },
+      {
+        "text": "Registering the app, adding scopes, domain validation and submitting for review are done in the Zoom web console by a human. No Zoom API or CLI was found.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/zoom.md",
+            "quote": "Go to the [Zoom App Marketplace](https://marketplace.zoom.us/develop/create) and create a **General** app. "
+          }
+        ],
+        "checked_on": "2026-12-06",
+        "verify": "downgraded"
+      }
+    ]
+  }
+}

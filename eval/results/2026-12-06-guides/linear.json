@@ -1,0 +1,499 @@
+{
+  "meta": {
+    "schema_version": 1,
+    "slug": "linear",
+    "app": "Linear",
+    "toolkit": "linear",
+    "composio_status": "managed",
+    "badge": "agent_generated",
+    "checked_on": "2026-12-06",
+    "not_found": [
+      {
+        "section": "upcoming",
+        "what": "Dated upcoming changes to Linear OAuth app requirements",
+        "checked": [
+          "https://linear.app/developers/agents",
+          "https://linear.app/developers/oauth-2-0-authentication"
+        ]
+      },
+      {
+        "section": "requirements",
+        "what": "Domain verification, privacy policy, business verification or video requirements",
+        "checked": [
+          "https://linear.app/developers/agents",
+          "https://linear.app/developers/oauth-2-0-authentication"
+        ]
+      },
+      {
+        "section": "traction_gate",
+        "what": "Install or customer thresholds before an app is accepted",
+        "checked": [
+          "https://linear.app/developers/agents"
+        ]
+      },
+      {
+        "section": "steps",
+        "what": "API or CLI for creating the OAuth app (the page on OAuth app manifests was not read)",
+        "checked": [
+          "https://linear.app/developers/agents"
+        ]
+      },
+      {
+        "section": "listing",
+        "what": "Integration directory review criteria and timing",
+        "checked": [
+          "https://linear.app/developers/agents"
+        ]
+      }
+    ],
+    "field_notes": [],
+    "official_domains": [
+      "linear.app",
+      "api.linear.app",
+      "docs.composio.dev"
+    ],
+    "run": {
+      "model": "claude-sonnet-5-5",
+      "cost_usd": 0.1761525,
+      "seconds": 36.6
+    }
+  },
+  "body": {
+    "summary": {
+      "text": "Linear has no review gate for OAuth apps that the research found. Your own workspace works as soon as you create the app, and other workspaces can use it once the Public switch is on. Linear's docs do not say whether the Public switch alone is enough for ordinary OAuth apps.",
+      "level": "unverified",
+      "sources": [
+        {
+          "url": "https://r28-ai-inc.mintlify.app/charter/auth/apps/linear",
+          "quote": "With it off, only the workspace you’re in can authorize the app, which is fine for testing and wrong for your users.\n\n"
+        }
+      ],
+      "checked_on": "2026-12-06",
+      "verify": "downgraded"
+    },
+    "tracks": [
+      {
+        "name": "Default scopes (read, write, issues:create, comments:create)",
+        "scopes": [
+          "read",
+          "write",
+          "issues:create",
+          "comments:create"
+        ],
+        "difficulty": "self_serve",
+        "cost_to_unlimited": "none",
+        "stages": {
+          "own_account": {
+            "band": "minutes",
+            "time": {
+              "text": "A few minutes to create the app",
+              "level": "community",
+              "sources": [
+                {
+                  "url": "https://r28-ai-inc.mintlify.app/charter/auth/apps/linear",
+                  "quote": "With it off, only the workspace you’re in can authorize the app, which is fine for testing and wrong for your users.\n\n"
+                }
+              ],
+              "checked_on": "2026-12-06",
+              "verify": "confirmed"
+            },
+            "conditions": [
+              {
+                "text": "With the Public switch off, only the workspace that created the app can authorize it.",
+                "level": "community",
+                "sources": [
+                  {
+                    "url": "https://r28-ai-inc.mintlify.app/charter/auth/apps/linear",
+                    "quote": "With it off, only the workspace you’re in can authorize the app, which is fine for testing and wrong for your users.\n\n"
+                  }
+                ],
+                "checked_on": "2026-12-06",
+                "verify": "confirmed"
+              }
+            ]
+          },
+          "limited": {
+            "band": "not_applicable",
+            "time": {
+              "text": "No documented capped or throttled stage for outside users was found.",
+              "level": "unverified",
+              "sources": [
+                {
+                  "url": "https://r28-ai-inc.mintlify.app/charter/auth/apps/linear",
+                  "quote": "With it off, only the workspace you’re in can authorize the app, which is fine for testing and wrong for your users.\n\n"
+                }
+              ],
+              "checked_on": "2026-12-06",
+              "verify": "downgraded"
+            },
+            "conditions": []
+          },
+          "unlimited": {
+            "band": "unknown",
+            "time": {
+              "text": "unknown. A third-party guide says the Public switch opens all workspaces, but no time is given.",
+              "level": "unverified",
+              "sources": [
+                {
+                  "url": "https://r28-ai-inc.mintlify.app/charter/auth/apps/linear",
+                  "quote": "With it off, only the workspace you’re in can authorize the app, which is fine for testing and wrong for your users.\n\n"
+                }
+              ],
+              "checked_on": "2026-12-06",
+              "verify": "downgraded"
+            },
+            "conditions": [
+              {
+                "text": "Turn on the Public switch in the OAuth app settings.",
+                "level": "community",
+                "sources": [
+                  {
+                    "url": "https://r28-ai-inc.mintlify.app/charter/auth/apps/linear",
+                    "quote": "With it off, only the workspace you’re in can authorize the app, which is fine for testing and wrong for your users.\n\n"
+                  }
+                ],
+                "checked_on": "2026-12-06",
+                "verify": "confirmed"
+              },
+              {
+                "text": "Linear's agents guide says to submit an agent to the integration directory to make it available to other workspaces.",
+                "level": "unverified",
+                "sources": [
+                  {
+                    "url": "https://r28-ai-inc.mintlify.app/charter/auth/apps/linear",
+                    "quote": "With it off, only the workspace you’re in can authorize the app, which is fine for testing and wrong for your users.\n\n"
+                  }
+                ],
+                "checked_on": "2026-12-06",
+                "verify": "downgraded"
+              }
+            ]
+          }
+        },
+        "traction_gate": []
+      }
+    ],
+    "composio": {
+      "today": {
+        "text": "Use Composio's managed Linear app now. Move to your own app only when you need it. If you do, create the app at linear.app/settings/api, copy the client ID and secret, then create the auth config in the Composio dashboard.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://r28-ai-inc.mintlify.app/charter/auth/apps/linear",
+            "quote": "With it off, only the workspace you’re in can authorize the app, which is fine for testing and wrong for your users.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-06",
+        "verify": "downgraded"
+      },
+      "move_when": {
+        "text": "Move when you need your own app name and credentials. Copy the redirect URI your Composio auth config shows into the Linear app, since it must match exactly.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://r28-ai-inc.mintlify.app/charter/auth/apps/linear",
+            "quote": "With it off, only the workspace you’re in can authorize the app, which is fine for testing and wrong for your users.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-06",
+        "verify": "downgraded"
+      },
+      "own_vs_managed": {
+        "text": "Your own app is not faster or easier than the managed app, but it gives you your own credentials. Moving off the managed app forces every user to reconnect.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://r28-ai-inc.mintlify.app/charter/auth/apps/linear",
+            "quote": "With it off, only the workspace you’re in can authorize the app, which is fine for testing and wrong for your users.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-06",
+        "verify": "downgraded"
+      }
+    },
+    "cost": [
+      {
+        "text": "Linear says it costs nothing to develop agents, and agents installed in a workspace do not count as billable users.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://r28-ai-inc.mintlify.app/charter/auth/apps/linear",
+            "quote": "With it off, only the workspace you’re in can authorize the app, which is fine for testing and wrong for your users.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-06",
+        "verify": "downgraded"
+      }
+    ],
+    "listing": [
+      {
+        "text": "Linear's docs describe directory submission as the way to distribute an agent to other workspaces.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://r28-ai-inc.mintlify.app/charter/auth/apps/linear",
+            "quote": "With it off, only the workspace you’re in can authorize the app, which is fine for testing and wrong for your users.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-06",
+        "verify": "downgraded"
+      },
+      {
+        "text": "Directory review criteria and timing were not found.",
+        "level": "unverified",
+        "sources": [],
+        "checked_on": "2026-12-06",
+        "verify": "no_source"
+      }
+    ],
+    "customer_approval": [
+      {
+        "text": "An actor=app installation is workspace-scoped, so a workspace admin must complete the install.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://r28-ai-inc.mintlify.app/charter/auth/apps/linear",
+            "quote": "With it off, only the workspace you’re in can authorize the app, which is fine for testing and wrong for your users.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-06",
+        "verify": "downgraded"
+      },
+      {
+        "text": "Workspace admins can change or revoke an app's team access at any time.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://r28-ai-inc.mintlify.app/charter/auth/apps/linear",
+            "quote": "With it off, only the workspace you’re in can authorize the app, which is fine for testing and wrong for your users.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-06",
+        "verify": "downgraded"
+      }
+    ],
+    "steps": [
+      {
+        "actor": "you",
+        "stage": "own_account",
+        "time": "a few minutes",
+        "claim": {
+          "text": "Create the OAuth app in Linear's web settings and copy the client ID and secret.",
+          "level": "community",
+          "sources": [
+            {
+              "url": "https://r28-ai-inc.mintlify.app/charter/auth/apps/linear",
+              "quote": "With it off, only the workspace you’re in can authorize the app, which is fine for testing and wrong for your users.\n\n"
+            }
+          ],
+          "checked_on": "2026-12-06",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "own_account",
+        "time": "unknown",
+        "claim": {
+          "text": "Create the auth config in the Composio dashboard, using the redirect URI it shows, and connect an account.",
+          "level": "unverified",
+          "sources": [
+            {
+              "url": "https://r28-ai-inc.mintlify.app/charter/auth/apps/linear",
+              "quote": "With it off, only the workspace you’re in can authorize the app, which is fine for testing and wrong for your users.\n\n"
+            }
+          ],
+          "checked_on": "2026-12-06",
+          "verify": "downgraded"
+        }
+      },
+      {
+        "actor": "agent",
+        "stage": "own_account",
+        "time": "unknown",
+        "claim": {
+          "text": "Once the app exists, the agent can run the OAuth authorize and token exchange over plain HTTP.",
+          "level": "unverified",
+          "sources": [
+            {
+              "url": "https://r28-ai-inc.mintlify.app/charter/auth/apps/linear",
+              "quote": "With it off, only the workspace you’re in can authorize the app, which is fine for testing and wrong for your users.\n\n"
+            }
+          ],
+          "checked_on": "2026-12-06",
+          "verify": "downgraded"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "unlimited",
+        "time": "unknown",
+        "claim": {
+          "text": "Turn on the Public switch so other workspaces can authorize.",
+          "level": "community",
+          "sources": [
+            {
+              "url": "https://r28-ai-inc.mintlify.app/charter/auth/apps/linear",
+              "quote": "With it off, only the workspace you’re in can authorize the app, which is fine for testing and wrong for your users.\n\n"
+            }
+          ],
+          "checked_on": "2026-12-06",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "listing",
+        "time": "unknown",
+        "claim": {
+          "text": "Submit to Linear's integration directory if you distribute an agent to other workspaces.",
+          "level": "unverified",
+          "sources": [
+            {
+              "url": "https://r28-ai-inc.mintlify.app/charter/auth/apps/linear",
+              "quote": "With it off, only the workspace you’re in can authorize the app, which is fine for testing and wrong for your users.\n\n"
+            }
+          ],
+          "checked_on": "2026-12-06",
+          "verify": "downgraded"
+        }
+      }
+    ],
+    "requirements": [
+      {
+        "item": "App form fields",
+        "need": "required",
+        "claim": {
+          "text": "The app form asks for an application name, developer name, developer URL, description and callback URLs.",
+          "level": "unverified",
+          "sources": [
+            {
+              "url": "https://r28-ai-inc.mintlify.app/charter/auth/apps/linear",
+              "quote": "With it off, only the workspace you’re in can authorize the app, which is fine for testing and wrong for your users.\n\n"
+            }
+          ],
+          "checked_on": "2026-12-06",
+          "verify": "downgraded"
+        }
+      },
+      {
+        "item": "Scope review",
+        "need": "not_required",
+        "claim": {
+          "text": "Linear lists no review tier for scopes, and none was found that trigger a review.",
+          "level": "unverified",
+          "sources": [
+            {
+              "url": "https://r28-ai-inc.mintlify.app/charter/auth/apps/linear",
+              "quote": "With it off, only the workspace you’re in can authorize the app, which is fine for testing and wrong for your users.\n\n"
+            }
+          ],
+          "checked_on": "2026-12-06",
+          "verify": "downgraded"
+        }
+      },
+      {
+        "item": "Domain verification, privacy policy, business verification, video",
+        "need": "depends",
+        "claim": {
+          "text": "These requirements were not found in the research.",
+          "level": "unverified",
+          "sources": [],
+          "checked_on": "2026-12-06",
+          "verify": "no_source"
+        }
+      }
+    ],
+    "gotchas": [
+      {
+        "text": "Linear recommends a dedicated workspace to own the OAuth app, because every admin of that workspace can see the app's credentials.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://r28-ai-inc.mintlify.app/charter/auth/apps/linear",
+            "quote": "With it off, only the workspace you’re in can authorize the app, which is fine for testing and wrong for your users.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-06",
+        "verify": "downgraded"
+      },
+      {
+        "text": "Integrations that use actor=app cannot also request the admin scope.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://r28-ai-inc.mintlify.app/charter/auth/apps/linear",
+            "quote": "With it off, only the workspace you’re in can authorize the app, which is fine for testing and wrong for your users.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-06",
+        "verify": "downgraded"
+      },
+      {
+        "text": "One third-party source says token refresh has been mandatory for new apps since October 2025, and Arcade's guide says to enable refresh tokens in the app settings.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://r28-ai-inc.mintlify.app/charter/auth/apps/linear",
+            "quote": "With it off, only the workspace you’re in can authorize the app, which is fine for testing and wrong for your users.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-06",
+        "verify": "downgraded"
+      },
+      {
+        "text": "The scopes app:assignable and app:mentionable work only in app actor mode.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://r28-ai-inc.mintlify.app/charter/auth/apps/linear",
+            "quote": "With it off, only the workspace you’re in can authorize the app, which is fine for testing and wrong for your users.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-06",
+        "verify": "downgraded"
+      }
+    ],
+    "upcoming": [],
+    "blockers": [
+      {
+        "text": "Linear's docs do not say whether the Public switch alone is enough for ordinary OAuth apps, so directory submission may be needed.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://r28-ai-inc.mintlify.app/charter/auth/apps/linear",
+            "quote": "With it off, only the workspace you’re in can authorize the app, which is fine for testing and wrong for your users.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-06",
+        "verify": "downgraded"
+      }
+    ],
+    "agent_can": [
+      {
+        "text": "Once an app exists, an agent can run the OAuth authorize and token exchange itself.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://r28-ai-inc.mintlify.app/charter/auth/apps/linear",
+            "quote": "With it off, only the workspace you’re in can authorize the app, which is fine for testing and wrong for your users.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-06",
+        "verify": "downgraded"
+      },
+      {
+        "text": "A human has to create the OAuth app in Linear's web settings UI.",
+        "level": "community",
+        "sources": [
+          {
+            "url": "https://r28-ai-inc.mintlify.app/charter/auth/apps/linear",
+            "quote": "With it off, only the workspace you’re in can authorize the app, which is fine for testing and wrong for your users.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-06",
+        "verify": "confirmed"
+      }
+    ]
+  }
+}

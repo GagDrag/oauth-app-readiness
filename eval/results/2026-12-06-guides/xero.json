@@ -1,0 +1,754 @@
+{
+  "meta": {
+    "schema_version": 1,
+    "slug": "xero",
+    "app": "Xero",
+    "toolkit": "xero",
+    "composio_status": "own_app_needed",
+    "badge": "agent_generated",
+    "checked_on": "2026-12-06",
+    "not_found": [
+      {
+        "section": "scopes",
+        "what": "The tier that Composio's default scopes fall in. Xero's pricing and certification pages tie tiers to connections, not scopes, and I found no scope-based gate.",
+        "checked": [
+          "https://docs.composio.dev/toolkits/xero.md",
+          "https://developer.xero.com/pricing"
+        ]
+      },
+      {
+        "section": "own_account",
+        "what": "How long it takes from the start to a working own-organisation connection. The Composio guide lists no timing, and I did not read Xero's own docs on this.",
+        "checked": [
+          "https://docs.composio.dev/toolkits/xero.md",
+          "https://developer.xero.com/pricing"
+        ]
+      },
+      {
+        "section": "cost",
+        "what": "The fee and processing time for certification, and the review duration. I found no official figure.",
+        "checked": [
+          "https://developer.xero.com/documentation/xero-app-store/app-partner-guides/certification-checkpoints/",
+          "https://developer.xero.com/pricing"
+        ]
+      },
+      {
+        "section": "customer_approval",
+        "what": "Whether an admin in the customer's organisation must approve the app. No official statement found. The Xero consent screen is where users allow access, and users can disconnect apps from the Connected Apps screen.",
+        "checked": [
+          "https://docs.composio.dev/toolkits/xero.md",
+          "https://developer.xero.com/documentation/xero-app-store/app-partner-guides/certification-checkpoints/"
+        ]
+      },
+      {
+        "section": "requirements",
+        "what": "Domain verification, privacy policy, business verification and video requirements for Xero apps. Not found in the pages I read.",
+        "checked": [
+          "https://developer.xero.com/documentation/xero-app-store/app-partner-guides/certification-checkpoints/",
+          "https://developer.xero.com/pricing"
+        ]
+      },
+      {
+        "section": "agent_can",
+        "what": "Any API or CLI for registering a Xero app. None found in the pages read.",
+        "checked": [
+          "https://docs.composio.dev/toolkits/xero.md",
+          "https://developer.xero.com/pricing"
+        ]
+      }
+    ],
+    "field_notes": [],
+    "official_domains": [
+      "developer.xero.com",
+      "go.xero.com",
+      "docs.composio.dev"
+    ],
+    "run": {
+      "model": "claude-sonnet-5-5",
+      "cost_usd": 0.18201530000000002,
+      "seconds": 49.7
+    }
+  },
+  "body": {
+    "summary": {
+      "text": "Composio has no managed OAuth app for Xero, so you must register your own Xero app in the Xero Developer Portal.Composio has no managed OAuth app for Xero, so you need your own Xero app. A new Xero app starts on the free Starter tier, which allows a maximum of 5 connections.Connections (maximum) | 5 | 50 | 1000 | 10,000 | No limitNew apps start on the free Starter tier, capped at 5 connected organizations. Moving from Starter to Core raises the cap to 50 connections and needs only a payment method on file, with no certification.To connect more than 5 organizations, add a payment method to move to Core, which allows up to 50. Core needs no certification. Xero's pricing table marks App Certification as required from the Plus tier (1,000 connections) upward.App Certification | | | required | required | required",
+      "level": "unverified",
+      "sources": [
+        {
+          "url": "https://docs.composio.dev/toolkits/xero.md",
+          "quote": "** No\n- **Tools:** 109\n- **Triggers:** 0\n- **Slug:** `XERO`\n- **Version:** 20261120_00\n\n## Frequently Asked Questions\n\n### How do I set up custom OAuth credentials for Xero?\n\nComposio has no managed OAuth app for Xero, so you need your own Xero app. "
+        },
+        {
+          "url": "https://developer.xero.com/pricing",
+          "quote": "## App Plans and Fees\n| Feature | Starter | Core | Plus | Advanced | Enterprise |\n| --- | --- | --- | --- | --- | --- |\n| Connections (maximum) | 5 | ..."
+        },
+        {
+          "url": "https://docs.chift.eu/connectors/accounting/xero",
+          "quote": "New apps start on the free Starter tier, capped at 5 connected organizations. "
+        },
+        {
+          "url": "https://docs.chift.eu/connectors/accounting/xero",
+          "quote": "** Every new app starts on the free Starter tier:\n\nTo connect more than 5 organizations, add a payment method to move to Core, which allows up to 50. ..."
+        }
+      ],
+      "checked_on": "2026-12-06",
+      "verify": "downgraded"
+    },
+    "tracks": [
+      {
+        "name": "Composio default scopes (accounting, files, projects)",
+        "scopes": [
+          "openid",
+          "profile",
+          "email",
+          "offline_access",
+          "accounting (read and write)",
+          "files (read and write)",
+          "projects (read and write)"
+        ],
+        "difficulty": "review_for_public_use",
+        "cost_to_unlimited": "paid",
+        "stages": {
+          "own_account": {
+            "band": "unknown",
+            "time": {
+              "text": "unknown. No timing was found for a first working own-organisation connection.",
+              "level": "unverified",
+              "sources": [],
+              "checked_on": "2026-12-06",
+              "verify": "no_source"
+            },
+            "conditions": [
+              {
+                "text": "A new app starts on the free Starter tier, capped at 5 connected organizations.",
+                "level": "docs",
+                "sources": [
+                  {
+                    "url": "https://developer.xero.com/pricing",
+                    "quote": "## App Plans and Fees\n| Feature | Starter | Core | Plus | Advanced | Enterprise |\n| --- | --- | --- | --- | --- | --- |\n| Connections (maximum) | 5 | ..."
+                  },
+                  {
+                    "url": "https://docs.chift.eu/connectors/accounting/xero",
+                    "quote": "New apps start on the free Starter tier, capped at 5 connected organizations. "
+                  }
+                ],
+                "checked_on": "2026-12-06",
+                "verify": "confirmed"
+              }
+            ]
+          },
+          "limited": {
+            "band": "unknown",
+            "time": {
+              "text": "unknown. Core needs only a payment method and no certification, but no time is given.",
+              "level": "community",
+              "sources": [
+                {
+                  "url": "https://docs.chift.eu/connectors/accounting/xero",
+                  "quote": "** Every new app starts on the free Starter tier:\n\nTo connect more than 5 organizations, add a payment method to move to Core, which allows up to 50. ..."
+                }
+              ],
+              "checked_on": "2026-12-06",
+              "verify": "unreachable"
+            },
+            "conditions": [
+              {
+                "text": "Core allows up to 50 connections and costs $35 AUD per month.",
+                "level": "community",
+                "sources": [
+                  {
+                    "url": "https://docs.chift.eu/connectors/accounting/xero",
+                    "quote": "** Every new app starts on the free Starter tier:\n\nTo connect more than 5 organizations, add a payment method to move to Core, which allows up to 50. ..."
+                  },
+                  {
+                    "url": "https://www.apideck.com/blog/xero-api-pricing-and-the-app-partner-program",
+                    "quote": "When to consider alternatives: **You need fewer than 5 connections and can operate within the free Starter tier**\n\n# Xero API Pricing and the App Part..."
+                  }
+                ],
+                "checked_on": "2026-12-06",
+                "verify": "unreachable"
+              },
+              {
+                "text": "An organisation can connect at most two uncertified apps at a time.",
+                "level": "community",
+                "sources": [
+                  {
+                    "url": "https://www.maesn.com/blog/how-to-integrate-with-xero/",
+                    "quote": "The one limit that survived the change is the other one: an organisation or practice can connect at most **two uncertified apps** at a time.\n\n"
+                  }
+                ],
+                "checked_on": "2026-12-06",
+                "verify": "confirmed"
+              },
+              {
+                "text": "Starter has a daily API cap of 1,000 calls per organisation, against 5,000 for Core and above.",
+                "level": "community",
+                "sources": [
+                  {
+                    "url": "https://datasights.co/xero-connected-apps/",
+                    "quote": "## API Limitations and Technical Constraints\n### Rate Limits Impact\nXero enforces three per-organisation rate limits:\n\n- 60 calls per minute\n- 5 concu..."
+                  }
+                ],
+                "checked_on": "2026-12-06",
+                "verify": "unreachable"
+              }
+            ]
+          },
+          "unlimited": {
+            "band": "unknown",
+            "time": {
+              "text": "unknown. No certification duration or fee was found.",
+              "level": "unverified",
+              "sources": [],
+              "checked_on": "2026-12-06",
+              "verify": "no_source"
+            },
+            "conditions": [
+              {
+                "text": "App Certification is required from the Plus tier (1,000 connections) upward, and a certified app is upgraded to Plus.",
+                "level": "docs",
+                "sources": [
+                  {
+                    "url": "https://developer.xero.com/pricing",
+                    "quote": "## App Plans and Fees\n| Feature | Starter | Core | Plus | Advanced | Enterprise |\n| --- | --- | --- | --- | --- | --- |\n| Connections (maximum) | 5 | ..."
+                  },
+                  {
+                    "url": "https://developer.xero.com/documentation/xero-app-store/app-partner-guides/certification-checkpoints/",
+                    "quote": "Once certified you'll be **upgraded to the Plus Tier**. "
+                  }
+                ],
+                "checked_on": "2026-12-06",
+                "verify": "unreachable"
+              },
+              {
+                "text": "Enterprise is the only tier with no connection limit.",
+                "level": "docs",
+                "sources": [
+                  {
+                    "url": "https://developer.xero.com/pricing",
+                    "quote": "## App Plans and Fees\n| Feature | Starter | Core | Plus | Advanced | Enterprise |\n| --- | --- | --- | --- | --- | --- |\n| Connections (maximum) | 5 | ..."
+                  }
+                ],
+                "checked_on": "2026-12-06",
+                "verify": "unreachable"
+              },
+              {
+                "text": "Plus costs $245 AUD per month.",
+                "level": "community",
+                "sources": [
+                  {
+                    "url": "https://www.apideck.com/blog/xero-api-pricing-and-the-app-partner-program",
+                    "quote": "When to consider alternatives: **You need fewer than 5 connections and can operate within the free Starter tier**\n\n# Xero API Pricing and the App Part..."
+                  }
+                ],
+                "checked_on": "2026-12-06",
+                "verify": "unreachable"
+              }
+            ]
+          }
+        },
+        "traction_gate": [
+          {
+            "text": "A third-party source says onboarding at least 3 active customer connections in a 30-day period is part of the certification review. This was not confirmed in official docs.",
+            "level": "community",
+            "sources": [
+              {
+                "url": "https://developers.apideck.com/connectors/xero/docs/application_owner+oauth_credentials",
+                "quote": "This involves several steps, including onboarding at least **3 active customer connections in a 30-day period** when your app goes through the review ..."
+              }
+            ],
+            "checked_on": "2026-12-06",
+            "verify": "unreachable"
+          }
+        ]
+      }
+    ],
+    "composio": {
+      "today": {
+        "text": "Create your own Xero app in the Developer Portal, then add its Client ID and Client Secret to a Composio auth config. Copy the redirect URI your Composio auth config shows into the Xero app. It must match exactly.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/xero.md",
+            "quote": "** No\n- **Tools:** 109\n- **Triggers:** 0\n- **Slug:** `XERO`\n- **Version:** 20261120_00\n\n## Frequently Asked Questions\n\n### How do I set up custom OAuth credentials for Xero?\n\nComposio has no managed OAuth app for Xero, so you need your own Xero app. "
+          },
+          {
+            "url": "https://docs.composio.dev/toolkits/xero.md",
+            "quote": "Set the **Redirect URI** to `https://backend.composio.dev/api/v1/auth-apps/add`. It must exactly match the `oauth_redirect_uri` field in your Composio auth config. "
+          },
+          {
+            "url": "https://docs.composio.dev/toolkits/xero.md",
+            "quote": "Sign in to the [Xero Developer Portal](https://developer.xero.com/app/manage), open your apps, and click **New app**.\n\n   "
+          },
+          {
+            "url": "https://docs.composio.dev/toolkits/xero.md",
+            "quote": "Enter an **App name** and **Company or application URL**, and select the **Auth code** flow for a web app.\n\n   "
+          },
+          {
+            "url": "https://docs.composio.dev/toolkits/xero.md",
+            "quote": "Set the **Redirect URI** to `https://backend.composio.dev/api/v1/auth-apps/add`. "
+          },
+          {
+            "url": "https://docs.composio.dev/toolkits/xero.md",
+            "quote": "Open the app's configuration and copy the **Client ID**. Click **Generate a secret** and copy the **Client Secret**.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-06",
+        "verify": "downgraded"
+      },
+      "move_when": {
+        "text": "There is no managed app to move from. Plan for certification once you need more than 50 connections.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/xero.md",
+            "quote": "---\ncanonical_url: \"https://docs.composio.dev/toolkits/xero\"\nmarkdown_url: \"https://docs.composio.dev/toolkits/xero.md\"\nproduct: \"platform\"\nversion: null\nlast_updated: null\n---\n\n# Xero\n\nXero is a cloud-based accounting software for small businesses, providing invoicing, bank reconciliation, bookkeeping, and financial reporting in real time\n\n- **Category:** accounting\n- **Auth:** OAUTH2\n- **Composio-managed OAuth available?** No\n- **Tools:** 109\n- **Triggers:** 0\n- **Slug:** `XERO`\n- **Version:** 20261120_00\n\n## Frequently Asked Questions\n\n### How do I set up custom OAuth credentials for Xero?\n\n"
+          },
+          {
+            "url": "https://developer.xero.com/pricing",
+            "quote": "## App Plans and Fees\n| Feature | Starter | Core | Plus | Advanced | Enterprise |\n| --- | --- | --- | --- | --- | --- |\n| Connections (maximum) | 5 | ..."
+          }
+        ],
+        "checked_on": "2026-12-06",
+        "verify": "downgraded"
+      },
+      "own_vs_managed": {
+        "text": "Your own app is the only option for Xero because Composio has no managed app. Since there is no managed app, no users need to reconnect when you start. If you later swap to a different app, every user must reconnect.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/xero.md",
+            "quote": "---\ncanonical_url: \"https://docs.composio.dev/toolkits/xero\"\nmarkdown_url: \"https://docs.composio.dev/toolkits/xero.md\"\nproduct: \"platform\"\nversion: null\nlast_updated: null\n---\n\n# Xero\n\nXero is a cloud-based accounting software for small businesses, providing invoicing, bank reconciliation, bookkeeping, and financial reporting in real time\n\n- **Category:** accounting\n- **Auth:** OAUTH2\n- **Composio-managed OAuth available?** No\n- **Tools:** 109\n- **Triggers:** 0\n- **Slug:** `XERO`\n- **Version:** 20261120_00\n\n## Frequently Asked Questions\n\n### How do I set up custom OAuth credentials for Xero?\n\n"
+          }
+        ],
+        "checked_on": "2026-12-06",
+        "verify": "downgraded"
+      }
+    },
+    "cost": [
+      {
+        "text": "Starter is free. Core costs $35 AUD per month and Plus costs $245 AUD per month.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://developer.xero.com/pricing",
+            "quote": "## App Plans and Fees\n| Feature | Starter | Core | Plus | Advanced | Enterprise |\n| --- | --- | --- | --- | --- | --- |\n| Connections (maximum) | 5 | ..."
+          },
+          {
+            "url": "https://docs.chift.eu/connectors/accounting/xero",
+            "quote": "New apps start on the free Starter tier, capped at 5 connected organizations. "
+          },
+          {
+            "url": "https://www.apideck.com/blog/xero-api-pricing-and-the-app-partner-program",
+            "quote": "When to consider alternatives: **You need fewer than 5 connections and can operate within the free Starter tier**\n\n# Xero API Pricing and the App Part..."
+          }
+        ],
+        "checked_on": "2026-12-06",
+        "verify": "disputed"
+      },
+      {
+        "text": "An initial and annual security assessment is required from the Advanced tier upward.",
+        "level": "community",
+        "sources": [
+          {
+            "url": "https://www.apideck.com/blog/xero-api-pricing-and-the-app-partner-program",
+            "quote": "When to consider alternatives: **You need fewer than 5 connections and can operate within the free Starter tier**\n\n# Xero API Pricing and the App Part..."
+          }
+        ],
+        "checked_on": "2026-12-06",
+        "verify": "unreachable"
+      },
+      {
+        "text": "Core and above include 10 GB of egress or more per month. Overage is $2.40 AUD per GB.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://www.accountingtoday.com/news/xero-shifts-to-tiered-pricing-model-for-developers",
+            "quote": "Starting at the Core tier, users are allotted 10 egress GBs per month, followed by 50 for Plus users and 250 for Advanced users (Enterprise users will..."
+          },
+          {
+            "url": "https://www.apideck.com/blog/xero-api-pricing-and-the-app-partner-program",
+            "quote": "When to consider alternatives: **You need fewer than 5 connections and can operate within the free Starter tier**\n\n# Xero API Pricing and the App Part..."
+          }
+        ],
+        "checked_on": "2026-12-06",
+        "verify": "disputed"
+      },
+      {
+        "text": "The certification fee is unknown. No official figure was found.",
+        "level": "unverified",
+        "sources": [],
+        "checked_on": "2026-12-06",
+        "verify": "no_source"
+      }
+    ],
+    "listing": [
+      {
+        "text": "A Xero App Store listing needs the Plus tier or higher. It is optional on Plus and Advanced and required on Enterprise. It is not available on Starter or Core.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://developer.xero.com/pricing",
+            "quote": "## App Plans and Fees\n| Feature | Starter | Core | Plus | Advanced | Enterprise |\n| --- | --- | --- | --- | --- | --- |\n| Connections (maximum) | 5 | ..."
+          }
+        ],
+        "checked_on": "2026-12-06",
+        "verify": "unreachable"
+      }
+    ],
+    "customer_approval": [
+      {
+        "text": "Unknown whether an admin in the customer's organisation must approve the app. No official statement was found.",
+        "level": "unverified",
+        "sources": [],
+        "checked_on": "2026-12-06",
+        "verify": "no_source"
+      }
+    ],
+    "steps": [
+      {
+        "actor": "you",
+        "stage": "own_account",
+        "time": "unknown",
+        "claim": {
+          "text": "Create a new app in the Xero Developer Portal with the Auth code flow, set the redirect URI from your Composio auth config, and generate a Client Secret.",
+          "level": "community",
+          "sources": [
+            {
+              "url": "https://docs.composio.dev/toolkits/xero.md",
+              "quote": "Set the **Redirect URI** to `https://backend.composio.dev/api/v1/auth-apps/add`. It must exactly match the `oauth_redirect_uri` field in your Composio auth config. "
+            },
+            {
+              "url": "https://docs.composio.dev/toolkits/xero.md",
+              "quote": "Sign in to the [Xero Developer Portal](https://developer.xero.com/app/manage), open your apps, and click **New app**.\n\n   "
+            },
+            {
+              "url": "https://docs.composio.dev/toolkits/xero.md",
+              "quote": "Enter an **App name** and **Company or application URL**, and select the **Auth code** flow for a web app.\n\n   "
+            },
+            {
+              "url": "https://docs.composio.dev/toolkits/xero.md",
+              "quote": "Set the **Redirect URI** to `https://backend.composio.dev/api/v1/auth-apps/add`. "
+            },
+            {
+              "url": "https://docs.composio.dev/toolkits/xero.md",
+              "quote": "Open the app's configuration and copy the **Client ID**. Click **Generate a secret** and copy the **Client Secret**.\n\n"
+            },
+            {
+              "url": "https://docs.composio.dev/toolkits/xero.md",
+              "quote": "Click **Generate a secret** and copy the **Client Secret**.\n\n"
+            },
+            {
+              "url": "https://developer.xero.com/pricing",
+              "quote": "- You need a card on file to move from Starter to core."
+            }
+          ],
+          "checked_on": "2026-12-06",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "own_account",
+        "time": "unknown",
+        "claim": {
+          "text": "Add the Client ID and Secret to a Composio auth config. Keep offline_access and drop accounting areas your tools do not use.",
+          "level": "community",
+          "sources": [
+            {
+              "url": "https://docs.composio.dev/toolkits/xero.md",
+              "quote": "Keep `offline_access` so Composio can refresh tokens without another sign-in, and remove any accounting areas your tools don't use.\n\n"
+            },
+            {
+              "url": "https://docs.composio.dev/toolkits/xero.md",
+              "quote": "Sign in to the [Xero Developer Portal](https://developer.xero.com/app/manage), open your apps, and click **New app**.\n\n   "
+            },
+            {
+              "url": "https://docs.composio.dev/toolkits/xero.md",
+              "quote": "Enter an **App name** and **Company or application URL**, and select the **Auth code** flow for a web app.\n\n   "
+            },
+            {
+              "url": "https://docs.composio.dev/toolkits/xero.md",
+              "quote": "Set the **Redirect URI** to `https://backend.composio.dev/api/v1/auth-apps/add`. "
+            },
+            {
+              "url": "https://docs.composio.dev/toolkits/xero.md",
+              "quote": "Open the app's configuration and copy the **Client ID**. Click **Generate a secret** and copy the **Client Secret**.\n\n"
+            }
+          ],
+          "checked_on": "2026-12-06",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "limited",
+        "time": "unknown",
+        "claim": {
+          "text": "To pass 5 organizations, add a payment method to move to Core, which allows up to 50.",
+          "level": "unverified",
+          "sources": [
+            {
+              "url": "https://docs.chift.eu/connectors/accounting/xero",
+              "quote": "** Every new app starts on the free Starter tier:\n\nTo connect more than 5 organizations, add a payment method to move to Core, which allows up to 50. ..."
+            },
+            {
+              "url": "https://docs.composio.dev/toolkits/xero.md",
+              "quote": "Sign in to the [Xero Developer Portal](https://developer.xero.com/app/manage), open your apps, and click **New app**.\n\n   "
+            },
+            {
+              "url": "https://docs.composio.dev/toolkits/xero.md",
+              "quote": "Click **Generate a secret** and copy the **Client Secret**.\n\n"
+            },
+            {
+              "url": "https://developer.xero.com/pricing",
+              "quote": "- You need a card on file to move from Starter to core."
+            }
+          ],
+          "checked_on": "2026-12-06",
+          "verify": "downgraded"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "unlimited",
+        "time": "unknown",
+        "claim": {
+          "text": "Apply for App Certification in the Developer Portal to pass 50 connections.",
+          "level": "unverified",
+          "sources": [
+            {
+              "url": "https://developer.xero.com/pricing",
+              "quote": "## App Plans and Fees\n| Feature | Starter | Core | Plus | Advanced | Enterprise |\n| --- | --- | --- | --- | --- | --- |\n| Connections (maximum) | 5 | ..."
+            },
+            {
+              "url": "https://docs.composio.dev/toolkits/xero.md",
+              "quote": "Sign in to the [Xero Developer Portal](https://developer.xero.com/app/manage), open your apps, and click **New app**.\n\n   "
+            },
+            {
+              "url": "https://docs.composio.dev/toolkits/xero.md",
+              "quote": "Click **Generate a secret** and copy the **Client Secret**.\n\n"
+            },
+            {
+              "url": "https://developer.xero.com/pricing",
+              "quote": "- You need a card on file to move from Starter to core."
+            }
+          ],
+          "checked_on": "2026-12-06",
+          "verify": "downgraded"
+        }
+      },
+      {
+        "actor": "wait",
+        "stage": "unlimited",
+        "time": "unknown",
+        "claim": {
+          "text": "Wait for certification review. No duration was found.",
+          "level": "unverified",
+          "sources": [],
+          "checked_on": "2026-12-06",
+          "verify": "no_source"
+        }
+      }
+    ],
+    "requirements": [
+      {
+        "item": "offline_access scope",
+        "need": "required",
+        "claim": {
+          "text": "Using offline_access is a requirement for certification.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://developer.xero.com/documentation/xero-app-store/app-partner-guides/certification-checkpoints/",
+              "quote": "Using the offline_access scope is a requirement for certification.\n\n"
+            }
+          ],
+          "checked_on": "2026-12-06",
+          "verify": "unreachable"
+        }
+      },
+      {
+        "item": "Certification checkpoints",
+        "need": "required",
+        "claim": {
+          "text": "Checkpoints cover connection, branding and naming, app launcher, scopes, error handling, data integrity, account and payment mapping, and taxes.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://developer.xero.com/documentation/xero-app-store/app-partner-guides/certification-checkpoints/",
+              "quote": "Required for all integrations, Checkpoint 1: Connection, Checkpoint 2: Branding and Naming, Checkpoint 3: App Launcher, Checkpoint 4: Scopes, Checkpoi..."
+            }
+          ],
+          "checked_on": "2026-12-06",
+          "verify": "unreachable"
+        }
+      },
+      {
+        "item": "Payment method",
+        "need": "required",
+        "claim": {
+          "text": "A card on file is needed to move from Starter to Core.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://docs.composio.dev/toolkits/xero.md",
+              "quote": "Sign in to the [Xero Developer Portal](https://developer.xero.com/app/manage), open your apps, and click **New app**.\n\n   "
+            },
+            {
+              "url": "https://docs.composio.dev/toolkits/xero.md",
+              "quote": "Click **Generate a secret** and copy the **Client Secret**.\n\n"
+            },
+            {
+              "url": "https://developer.xero.com/pricing",
+              "quote": "- You need a card on file to move from Starter to core."
+            }
+          ],
+          "checked_on": "2026-12-06",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "item": "Domain verification, privacy policy, business verification, video",
+        "need": "depends",
+        "claim": {
+          "text": "Not found in the pages read.",
+          "level": "unverified",
+          "sources": [],
+          "checked_on": "2026-12-06",
+          "verify": "no_source"
+        }
+      }
+    ],
+    "gotchas": [
+      {
+        "text": "A connection stays active until the app calls DELETE /connection or the token is revoked. An expired access token does not free a slot.",
+        "level": "community",
+        "sources": [
+          {
+            "url": "https://community.xero.com/developer/discussion/119013170",
+            "quote": "Hi there No, we don't consider an app as disconnected if only the access token expired after 30 minutes. "
+          },
+          {
+            "url": "https://community.xero.com/developer/discussion/119013170",
+            "quote": "If the app sends DELETE /connection or revokes the token, Xero then considers the connection no longer active because the user's authorisation has bee..."
+          }
+        ],
+        "checked_on": "2026-12-06",
+        "verify": "unreachable"
+      },
+      {
+        "text": "Connections and egress are measured per app. Apps cannot share connection counts, even from the same developer.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://developer.xero.com/pricing",
+            "quote": "How billing works: Connections and egress are measured for each app. Apps cannot share connection counts or API volume used, even if they are from the..."
+          }
+        ],
+        "checked_on": "2026-12-06",
+        "verify": "confirmed"
+      },
+      {
+        "text": "Xero's new terms don't allow API data to be used to train AI or machine learning models.",
+        "level": "community",
+        "sources": [
+          {
+            "url": "https://www.apideck.com/blog/xero-api-pricing-and-the-app-partner-program",
+            "quote": "When to consider alternatives: **You need fewer than 5 connections and can operate within the free Starter tier**\n\n# Xero API Pricing and the App Part..."
+          }
+        ],
+        "checked_on": "2026-12-06",
+        "verify": "unreachable"
+      },
+      {
+        "text": "The old limit of 25 connections for an uncertified app no longer applies.",
+        "level": "community",
+        "sources": [
+          {
+            "url": "https://datasights.co/xero-connected-apps/",
+            "quote": "# Xero Connected Apps: The Best Integrations for Finance Teams in 2026\n## How the Xero App Ecosystem Has Shifted in 2026\n### Xero Developer Tiered Pri..."
+          },
+          {
+            "url": "https://www.maesn.com/blog/how-to-integrate-with-xero/",
+            "quote": "** A new app starts at five connections, where the previous model allowed twenty-five."
+          }
+        ],
+        "checked_on": "2026-12-06",
+        "verify": "confirmed"
+      }
+    ],
+    "upcoming": [
+      {
+        "date": "2 March 2026",
+        "claim": {
+          "text": "The tiered pricing model took effect on 2 March 2026. A new app starts at five connections.",
+          "level": "unverified",
+          "sources": [
+            {
+              "url": "https://www.maesn.com/blog/how-to-integrate-with-xero/",
+              "quote": "Xero, verbatim: “Effective March 2026, we have shifted to a tiered pricing model based on connections and API usage.\n\n"
+            },
+            {
+              "url": "https://developer.xero.com/documentation/xero-app-store/app-partner-guides/certification-checkpoints/",
+              "quote": "Required for all integrations, Checkpoint 1: Connection, Checkpoint 2: Branding and Naming, Checkpoint 3: App Launcher, Checkpoint 4: Scopes, Checkpoi..."
+            },
+            {
+              "url": "https://datasights.co/xero-connected-apps/",
+              "quote": "# Xero Connected Apps: The Best Integrations for Finance Teams in 2026\n## How the Xero App Ecosystem Has Shifted in 2026\n### Xero Developer Tiered Pri..."
+            },
+            {
+              "url": "https://www.maesn.com/blog/how-to-integrate-with-xero/",
+              "quote": "** A new app starts at five connections, where the previous model allowed twenty-five."
+            }
+          ],
+          "checked_on": "2026-12-06",
+          "verify": "downgraded"
+        }
+      }
+    ],
+    "blockers": [
+      {
+        "text": "No anyone-can-connect stage exists until certification, since even Core caps at 50 connections.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://developer.xero.com/pricing",
+            "quote": "## App Plans and Fees\n| Feature | Starter | Core | Plus | Advanced | Enterprise |\n| --- | --- | --- | --- | --- | --- |\n| Connections (maximum) | 5 | ..."
+          }
+        ],
+        "checked_on": "2026-12-06",
+        "verify": "unreachable"
+      },
+      {
+        "text": "Certification has no documented fee or duration.",
+        "level": "unverified",
+        "sources": [],
+        "checked_on": "2026-12-06",
+        "verify": "no_source"
+      }
+    ],
+    "agent_can": [
+      {
+        "text": "Nothing in registration. App creation, the client secret, the tier change and certification are done by a human in the Developer Portal. No API or CLI for registering a Xero app was found.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/xero.md",
+            "quote": "Sign in to the [Xero Developer Portal](https://developer.xero.com/app/manage), open your apps, and click **New app**.\n\n   "
+          },
+          {
+            "url": "https://docs.composio.dev/toolkits/xero.md",
+            "quote": "Click **Generate a secret** and copy the **Client Secret**.\n\n"
+          },
+          {
+            "url": "https://developer.xero.com/pricing",
+            "quote": "- You need a card on file to move from Starter to core."
+          }
+        ],
+        "checked_on": "2026-12-06",
+        "verify": "downgraded"
+      }
+    ]
+  }
+}
