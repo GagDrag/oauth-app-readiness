@@ -84,7 +84,7 @@ const judge = (verdict: string, usage = { input_tokens: 10_000, output_tokens: 1
   return { stop_reason: 'end_turn', usage, parsed_output: { verdicts: items.map(({ id }) => ({ id, verdict, reason: 'r' })) } };
 };
 const fakeAnthropic = (parse: Parse) => {
-  const calls: { id: string; excerpt: string }[][] = [];
+  const calls: { id: string; claim: string; sources: { quote: string; excerpt: string }[] }[][] = [];
   const anthropic = {
     messages: {
       parse: async (params: { messages: { content: string }[] }) => {
@@ -152,10 +152,10 @@ describe('verifyGuide', () => {
     const { anthropic, calls } = fakeAnthropic(judge('supports'));
     const { guide: out, cost_usd } = await verifyGuide(g, pages, () => {}, deps(anthropic, noFetch));
     expect(gotchas(out)).toEqual(['confirmed', 'downgraded']); // quote missing from the page the agent read: downgraded in code
-    expect(calls).toHaveLength(1);
+    expect(calls).toHaveLength(3); // three votes
     expect(calls[0]).toHaveLength(1); // only the found quote went to the model
-    expect(calls[0][0].excerpt).toContain(QUOTE);
-    expect(cost_usd).toBeCloseTo(0.0015, 6); // 10k in at 0.10 plus 1k out at 0.50 per million
+    expect(calls[0][0].sources[0].excerpt).toContain(QUOTE);
+    expect(cost_usd).toBeCloseTo(3 * 0.0015, 6); // per call: 10k in at 0.10 plus 1k out at 0.50 per million
   });
 
   it('marks a re-fetched page without the quote unreachable, without asking the model', async () => {
@@ -217,7 +217,7 @@ describe('verifyGuide', () => {
     const { guide: out, cost_usd } = await verifyGuide(g, { 'https://a.example/1': PAGE }, (e) => void events.push(e), deps(anthropic, noFetch));
     expect(gotchas(out)).toEqual(['pending']);
     expect(events.filter((e) => e.type === 'verify')).toHaveLength(claimsOf(out).length);
-    expect(cost_usd).toBeCloseTo(0.001, 6);
+    expect(cost_usd).toBeCloseTo(3 * 0.001, 6);
   });
 
   it('a failed verifier call does not throw either', async () => {
@@ -327,5 +327,98 @@ describe('verifyGuide', () => {
     const { guide: out } = await verifyGuide(g, pages, () => {}, deps(fakeAnthropic(judge('supports')).anthropic, noFetch));
     expect(performance.now() - t0).toBeLessThan(1_000);
     expect(new Set(gotchas(out))).toEqual(new Set(['downgraded']));
+  });
+
+  // --- every found quote, three votes, Accept-Language, page cut -----------------------------------
+
+  /** A model that answers call n with verdicts[n] for every item, or throws when that entry is 'fail'. */
+  const votes = (...verdicts: string[]) => {
+    let n = 0;
+    let inFlight = 0;
+    const seen = { most: 0 };
+    const { anthropic, calls } = fakeAnthropic(() => {
+      throw new Error('unused');
+    });
+    (anthropic as unknown as { messages: { parse: unknown } }).messages.parse = async (params: { messages: { content: string }[] }) => {
+      calls.push(JSON.parse(params.messages[0].content));
+      const v = verdicts[n++];
+      seen.most = Math.max(seen.most, ++inFlight);
+      await new Promise((r) => setTimeout(r, 5));
+      inFlight--;
+      if (v === 'fail') throw new Error('overloaded');
+      return judge(v)(params);
+    };
+    return { anthropic, calls, seen };
+  };
+  const one = (pages = { 'https://a.example/1': PAGE }) => [guideWith(['https://a.example/1']), pages] as const;
+
+  it('sends every found quote of a claim with its excerpt, and leaves out quotes not on their page', async () => {
+    const QUOTE2 = 'Review takes about ten business days for most apps';
+    const page2 = '<p>' + 'Other filler words. '.repeat(30) + QUOTE2 + '. ' + 'Closing filler. '.repeat(30) + '</p>';
+    const g = guideWith(['https://a.example/1']);
+    g.body.gotchas[0].sources.push({ url: 'https://a.example/2', quote: QUOTE2 }, { url: 'https://a.example/3', quote: 'A sentence that is on no page at all, anywhere' });
+    const pages = { 'https://a.example/1': PAGE, 'https://a.example/2': page2, 'https://a.example/3': PAGE };
+    const { anthropic, calls } = votes('supports', 'supports', 'supports');
+    const { guide: out } = await verifyGuide(g, pages, () => {}, deps(anthropic, noFetch));
+    expect(calls[0][0].sources.map((s) => s.quote)).toEqual([QUOTE, QUOTE2]);
+    expect(calls[0][0].sources[1].excerpt).toContain(QUOTE2);
+    expect(gotchas(out)).toEqual(['confirmed']);
+  });
+
+  it('asks three times at once, fetches each page once, and the majority wins', async () => {
+    const fetched: string[] = [];
+    const fetch = (async (url: string) => (fetched.push(url), html(PAGE))) as typeof globalThis.fetch;
+    const { anthropic, calls, seen } = votes('supports', 'partial', 'supports');
+    const { guide: out, split } = await verifyGuide(guideWith(['https://a.example/1']), {}, () => {}, deps(anthropic, fetch));
+    expect(fetched).toEqual(['https://a.example/1']);
+    expect(calls).toHaveLength(3);
+    expect(seen.most).toBe(3);
+    expect(gotchas(out)).toEqual(['confirmed']);
+    expect(split).toBe(0);
+  });
+
+  it('partial and unrelated are the same vote (both downgrade)', async () => {
+    const [g, pages] = one();
+    const { guide: out, split } = await verifyGuide(g, pages, () => {}, deps(votes('supports', 'partial', 'unrelated').anthropic, noFetch));
+    expect(gotchas(out)).toEqual(['downgraded']);
+    expect(split).toBe(0);
+  });
+
+  it('on a split the cautious verdict wins, never confirmed, and the claim is counted', async () => {
+    const [g, pages] = one();
+    const three = await verifyGuide(g, pages, () => {}, deps(votes('supports', 'partial', 'contradicts').anthropic, noFetch));
+    expect(gotchas(three.guide)).toEqual(['downgraded']);
+    expect(three.split).toBe(1);
+    const two = await verifyGuide(g, pages, () => {}, deps(votes('supports', 'fail', 'contradicts').anthropic, noFetch));
+    expect(gotchas(two.guide)).toEqual(['downgraded']);
+    expect(two.split).toBe(1);
+  });
+
+  it('two agreeing votes decide when one call fails; a single vote decides nothing', async () => {
+    const [g, pages] = one();
+    const two = await verifyGuide(g, pages, () => {}, deps(votes('supports', 'fail', 'supports').anthropic, noFetch));
+    expect(gotchas(two.guide)).toEqual(['confirmed']);
+    const single = await verifyGuide(g, pages, () => {}, deps(votes('fail', 'supports', 'fail').anthropic, noFetch));
+    expect(gotchas(single.guide)).toEqual(['pending']);
+    expect(single.split).toBe(0);
+  });
+
+  it('asks for English pages on every fetch, redirects included', async () => {
+    const langs: (string | undefined)[] = [];
+    const fetch = (async (url: string, init?: RequestInit) => {
+      langs.push((init?.headers as Record<string, string>)['accept-language']);
+      return url.endsWith('/r') ? html(PAGE) : new Response(null, { status: 302, headers: { location: url + '/r' } });
+    }) as typeof globalThis.fetch;
+    await verifyGuide(guideWith(['https://a.example/1']), {}, () => {}, deps(fakeAnthropic(judge('supports')).anthropic, fetch));
+    expect(langs).toEqual(['en', 'en']);
+  });
+
+  it('cuts pages at 300,000 characters by default; the limits argument can raise the cut', async () => {
+    const [g] = one();
+    const pages = { 'https://a.example/1': 'Filler text about other things. '.repeat(10_000) + QUOTE + '.' }; // quote at about 320,000
+    const cut = await verifyGuide(g, pages, () => {}, deps(fakeAnthropic(judge('supports')).anthropic, noFetch));
+    expect(gotchas(cut.guide)).toEqual(['downgraded']);
+    const raised = await verifyGuide(g, pages, () => {}, deps(fakeAnthropic(judge('supports')).anthropic, noFetch), { pageChars: 400_000 });
+    expect(gotchas(raised.guide)).toEqual(['confirmed']);
   });
 });
