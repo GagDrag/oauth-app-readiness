@@ -556,5 +556,14 @@
     "after": "You need your own OAuth app: any merchant needs Shopify App Store review, which has no published time, but one store connects within an hour with no review.",
     "source": "",
     "checked_on": "2026-12-07"
+  },
+  {
+    "slug": "shopify",
+    "claim": "/body/cost/2: the threshold is lifetime revenue from January 1, 2025, and large developers pay 15% on everything (independent check)",
+    "outcome": "corrected",
+    "before": "If you charge through Shopify: 0% revenue share on your first 1 million US dollars, 15% above that, plus a 2.9% processing fee.",
+    "after": "If you charge through Shopify: 0% revenue share on your first 1 million US dollars of lifetime app revenue (counted from January 1, 2025), 15% above that, plus a 2.9% processing fee and sales tax. Developers with 20 million US dollars of App Store revenue last year, or 100 million of company revenue, pay 15% on everything. [added quotes: \"Only revenue earned on or after January 1, 2025 counts toward this threshold.\"; \"Developers who earned $20,000,000 USD or more through the Shopify App Store in the prior calendar year, or who have a gross company revenue of $100,000,000 USD or more, pay 15% revenue share on all app revenue.\"]",
+    "source": "https://shopify.dev/docs/apps/launch/distribution/revenue-share.md",
+    "checked_on": "2026-12-07"
   }
 ]

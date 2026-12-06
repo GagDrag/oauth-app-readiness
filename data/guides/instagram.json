@@ -115,7 +115,7 @@
               },
               {
                 "text": "Test with your own professional account invited as an Instagram Tester. Meta's test users aren't supported.",
-                "level": "unverified",
+                "level": "docs",
                 "sources": [
                   {
                     "url": "https://developers.facebook.com/documentation/instagram-platform/instagram-api-with-unified-login/get-started.md",
@@ -123,7 +123,7 @@
                   }
                 ],
                 "checked_on": "2026-12-06",
-                "verify": "downgraded"
+                "verify": "confirmed"
               }
             ]
           },
@@ -906,7 +906,7 @@
         "need": "required",
         "claim": {
           "text": "Instagram APIs serve only professional (Business or Creator) accounts, for testing and for every user.",
-          "level": "unverified",
+          "level": "docs",
           "sources": [
             {
               "url": "https://developers.facebook.com/documentation/instagram-platform/overview.md",
@@ -922,7 +922,7 @@
             }
           ],
           "checked_on": "2026-12-06",
-          "verify": "downgraded"
+          "verify": "confirmed"
         }
       },
       {
@@ -1004,7 +1004,7 @@
         "verify": "downgraded"
       },
       {
-        "text": "Composio's pages show two redirect URIs: the v3 /api/v3/toolkits/auth/callback and the legacy v1 /api/v1/auth-apps/add, which the Instagram auth config uses by default. Copy the one your auth config shows.",
+        "text": "Composio's pages show two redirect URIs: the v3 /api/v3/toolkits/auth/callback and the legacy v1 /api/v1/auth-apps/add, which some toolkit auth configs use by default. Copy the one your auth config shows.",
         "level": "docs",
         "sources": [
           {
@@ -1061,7 +1061,7 @@
           }
         ],
         "checked_on": "2026-12-06",
-        "verify": "confirmed"
+        "verify": "downgraded"
       },
       {
         "text": "Facebook Login long-lived tokens last about 60 days and Meta warns this can change.",

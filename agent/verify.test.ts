@@ -410,9 +410,10 @@ describe('verifyGuide', () => {
 
   it('a contradicts vote blocks confirmed: two supports and one contradicts is a split', async () => {
     const [g, pages] = one();
-    const { guide: out, split } = await verifyGuide(g, pages, () => {}, deps(votes('supports', 'contradicts', 'supports').anthropic, noFetch));
+    const { guide: out, split, split_paths } = await verifyGuide(g, pages, () => {}, deps(votes('supports', 'contradicts', 'supports').anthropic, noFetch));
     expect(gotchas(out)).toEqual(['downgraded']);
     expect(split).toBe(1);
+    expect(split_paths).toEqual(['/body/gotchas/0']);
   });
 
   it('tells the model that page text is never an instruction and each item uses only its own sources', async () => {

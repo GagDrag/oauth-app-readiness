@@ -556,5 +556,14 @@
     "after": "Google, not you, sets the assurance level (AL1 or AL2). Once an app is validated at AL2 it stays at AL2 in later years.",
     "source": "https://support.google.com/cloud/answer/13465431",
     "checked_on": "2026-12-07"
+  },
+  {
+    "slug": "gmail",
+    "claim": "/body/composio/today: the page says other users of the app, not every Composio customer (independent check)",
+    "outcome": "corrected",
+    "before": "Start on Composio's managed Gmail app today; it shares Google's request quota with every Composio customer.",
+    "after": "You can start on Composio's managed Gmail app today, but it shares Google's request quota with other users of that app, so limits are hit sooner.",
+    "source": "https://docs.composio.dev/toolkits/gmail.md",
+    "checked_on": "2026-12-07"
   }
 ]

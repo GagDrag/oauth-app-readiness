@@ -556,5 +556,14 @@
     "after": "Composio's pages show two redirect URIs: the v3 /api/v3/toolkits/auth/callback and the legacy v1 /api/v1/auth-apps/add, which the Instagram auth config uses by default. Copy the one your auth config shows.",
     "source": "https://docs.composio.dev/docs/authentication/white-labeling-authentication.md",
     "checked_on": "2026-12-07"
+  },
+  {
+    "slug": "instagram",
+    "claim": "/body/gotchas/1: restores the earlier correction: no cited quote says the Instagram auth config uses v1 by default (independent check)",
+    "outcome": "corrected",
+    "before": "Composio's pages show two redirect URIs: the v3 /api/v3/toolkits/auth/callback and the legacy v1 /api/v1/auth-apps/add, which the Instagram auth config uses by default. Copy the one your auth config shows.",
+    "after": "Composio's pages show two redirect URIs: the v3 /api/v3/toolkits/auth/callback and the legacy v1 /api/v1/auth-apps/add, which some toolkit auth configs use by default. Copy the one your auth config shows.",
+    "source": "https://docs.composio.dev/docs/authentication/white-labeling-authentication.md",
+    "checked_on": "2026-12-07"
   }
 ]

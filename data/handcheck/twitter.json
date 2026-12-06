@@ -367,5 +367,14 @@
     "after": "After setup an agent can track usage through the API and should treat 402 as out of credits. [replaced quote \"Account credit balance is depleted\" with \"Account credit balance is depleted ( 402 Payment Required\"]",
     "source": "https://docs.x.com/x-api/fundamentals/response-codes-and-errors",
     "checked_on": "2026-12-07"
+  },
+  {
+    "slug": "twitter",
+    "claim": "/body/composio/own_vs_managed: the pricing page says credits are bought upfront and deducted per request, not that every call is billed (independent check)",
+    "outcome": "corrected",
+    "before": "Your own OAuth app is the only option, and it is also what pays: X bills every call to the app owner's credits, and scopes alone grant no access.",
+    "after": "Your own X app is the only option: Composio has no managed Twitter app. X charges API use against credits you buy upfront in the Developer Console, and OAuth scopes grant no API access or credits.",
+    "source": "https://docs.x.com/x-api/getting-started/pricing",
+    "checked_on": "2026-12-07"
   }
 ]

@@ -130,7 +130,7 @@
               },
               {
                 "text": "In Testing mode a test user's authorization for Gmail scopes, including the refresh token, expires 7 days after consent, so test users must reconnect weekly. Only apps asking just for name, email and profile are exempt.",
-                "level": "docs",
+                "level": "unverified",
                 "sources": [
                   {
                     "url": "https://support.google.com/cloud/answer/15549945",
@@ -146,7 +146,7 @@
                   }
                 ],
                 "checked_on": "2026-12-06",
-                "verify": "confirmed"
+                "verify": "downgraded"
               },
               {
                 "text": "Until verified, users see the unverified app screen before consent, and only 100 new users can connect.",
@@ -178,7 +178,7 @@
               },
               {
                 "text": "Internal user type: only members of your own Google Workspace or Cloud Identity organization can connect, with no verification, but their admin may need to allow restricted Gmail scopes.",
-                "level": "docs",
+                "level": "unverified",
                 "sources": [
                   {
                     "url": "https://support.google.com/cloud/answer/15549945",
@@ -194,7 +194,7 @@
                   }
                 ],
                 "checked_on": "2026-12-06",
-                "verify": "confirmed"
+                "verify": "downgraded"
               }
             ]
           },
@@ -340,7 +340,7 @@
               },
               {
                 "text": "In Testing mode a test user's authorization for Gmail scopes, including the refresh token, expires 7 days after consent, so test users must reconnect weekly. Only apps asking just for name, email and profile are exempt.",
-                "level": "docs",
+                "level": "unverified",
                 "sources": [
                   {
                     "url": "https://support.google.com/cloud/answer/15549945",
@@ -356,7 +356,7 @@
                   }
                 ],
                 "checked_on": "2026-12-06",
-                "verify": "confirmed"
+                "verify": "downgraded"
               },
               {
                 "text": "Until verified, users see the unverified app screen before consent, and only 100 new users can connect.",
@@ -388,7 +388,7 @@
               },
               {
                 "text": "Internal user type: only members of your own Google Workspace or Cloud Identity organization can connect, with no verification, but their admin may need to allow restricted Gmail scopes.",
-                "level": "docs",
+                "level": "unverified",
                 "sources": [
                   {
                     "url": "https://support.google.com/cloud/answer/15549945",
@@ -404,7 +404,7 @@
                   }
                 ],
                 "checked_on": "2026-12-06",
-                "verify": "confirmed"
+                "verify": "downgraded"
               }
             ]
           },
@@ -412,7 +412,7 @@
             "band": "weeks",
             "time": {
               "text": "Google says sensitive-scope verification can take up to 10 days; its FAQ estimates 10 business days, not guaranteed. No security assessment is needed.",
-              "level": "unverified",
+              "level": "docs",
               "sources": [
                 {
                   "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/sensitive-scope-verification",
@@ -432,7 +432,7 @@
                 }
               ],
               "checked_on": "2026-12-06",
-              "verify": "downgraded"
+              "verify": "confirmed"
             },
             "conditions": []
           }
@@ -442,8 +442,8 @@
     ],
     "composio": {
       "today": {
-        "text": "Start on Composio's managed Gmail app today; it shares Google's request quota with every Composio customer.",
-        "level": "unverified",
+        "text": "You can start on Composio's managed Gmail app today, but it shares Google's request quota with other users of that app, so limits are hit sooner.",
+        "level": "docs",
         "sources": [
           {
             "url": "https://docs.composio.dev/toolkits/gmail.md",
@@ -455,7 +455,7 @@
           }
         ],
         "checked_on": "2026-12-06",
-        "verify": "disputed"
+        "verify": "confirmed"
       },
       "move_when": {
         "text": "Move to your own OAuth app when you need a dedicated quota, your own name on Google's consent screen, or scopes the managed app does not cover. Every user connected through the managed app must reconnect when you move.",
@@ -854,7 +854,7 @@
         "time": "weeks",
         "claim": {
           "text": "Restricted track only: when Google asks, have an authorised lab run the security assessment, pay the lab and fix its findings.",
-          "level": "docs",
+          "level": "unverified",
           "sources": [
             {
               "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/restricted-scope-verification",
@@ -874,7 +874,7 @@
             }
           ],
           "checked_on": "2026-12-06",
-          "verify": "confirmed"
+          "verify": "downgraded"
         }
       }
     ],
@@ -932,7 +932,7 @@
         "need": "required",
         "claim": {
           "text": "Needed for sensitive and restricted scopes.",
-          "level": "unverified",
+          "level": "docs",
           "sources": [
             {
               "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/sensitive-scope-verification",
@@ -940,7 +940,7 @@
             }
           ],
           "checked_on": "2026-12-06",
-          "verify": "downgraded"
+          "verify": "confirmed"
         }
       },
       {
@@ -1078,7 +1078,7 @@
           }
         ],
         "checked_on": "2026-12-06",
-        "verify": "downgraded"
+        "verify": "confirmed"
       },
       {
         "text": "The same Addendum bars storing Google Technical Information for more than 30 days. That term excludes user data.",
@@ -1118,7 +1118,7 @@
           }
         ],
         "checked_on": "2026-12-06",
-        "verify": "downgraded"
+        "verify": "confirmed"
       },
       {
         "text": "Adding a scope such as gmail.settings.basic on the managed app can bring up Google's \"app is blocked\" or unverified-app screen.",

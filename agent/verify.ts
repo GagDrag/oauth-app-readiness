@@ -239,7 +239,7 @@ Return one verdict per item, with the item's id and a reason of one short senten
  * Never throws for a bad model answer. Sends one verify event per claim of the guide. cost_usd is the verifier's own model cost.
  * Every found quote of a claim goes to the model with its excerpt. The model is asked VOTES times in parallel: the majority
  * wins (partial and unrelated count as the same vote, both downgrade); with no majority the claim is split and downgraded,
- * never confirmed; with fewer than two votes it stays pending. split counts the split claims.
+ * never confirmed; with fewer than two votes it stays pending. split counts the split claims; split_paths names them.
  * Quotes whose excerpts overlap on one page share one excerpt. Items stop at MAX_PROMPT_CHARS; later claims stay pending.
  * limits: see Limits; anything left out keeps its default.
  */
@@ -249,7 +249,7 @@ export async function verifyGuide(
   sink: Sink,
   deps: Deps,
   limits: Partial<Limits> = {},
-): Promise<{ guide: Guide; cost_usd: number; split: number }> {
+): Promise<{ guide: Guide; cost_usd: number; split: number; split_paths: string[] }> {
   const { fetches = MAX_FETCHES, requests = MAX_REQUESTS, pageChars = MAX_PAGE_CHARS } = limits;
   const out = structuredClone(guide);
   const todo = claimsOf(out).filter(({ claim }) => applyVerdict(claim, 'unreachable') !== claim);
@@ -318,9 +318,10 @@ export async function verifyGuide(
   };
   if (items.length) await Promise.all(Array.from({ length: VOTES }, ask));
   let split = 0;
+  const split_paths: string[] = [];
   for (const [i, votes] of ballots) {
     const o = tally(votes);
-    if (o === 'split') split++;
+    if (o === 'split') split++, split_paths.push(todo[i].path);
     if (o) outcome.set(i, o === 'split' ? 'partial' : o);
   }
 
@@ -336,5 +337,5 @@ export async function verifyGuide(
     claims: todo.length, judged: items.length, fetched: toFetch.length, unreadable_pages: fetched.filter((t) => t === null).length,
     split, confirmed: count('confirmed'), downgraded: count('downgraded'), disputed: count('disputed'), unreachable: count('unreachable'), pending: count('pending'), cost_usd,
   });
-  return { guide: out, cost_usd, split };
+  return { guide: out, cost_usd, split, split_paths };
 }

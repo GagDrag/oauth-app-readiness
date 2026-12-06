@@ -179,7 +179,7 @@
     "composio": {
       "today": {
         "text": "There is no managed app. Composio removed its managed Twitter credentials in February 2026, so you need your own OAuth app from the first connection.",
-        "level": "unverified",
+        "level": "docs",
         "sources": [
           {
             "url": "https://docs.composio.dev/toolkits/twitter.md",
@@ -187,7 +187,7 @@
           }
         ],
         "checked_on": "2026-12-06",
-        "verify": "downgraded"
+        "verify": "confirmed"
       },
       "move_when": {
         "text": "You start on your own OAuth app, so there is nothing to move from. If you later switch to a different OAuth app, every connected user must reconnect, because tokens belong to the client ID that issued them.",
@@ -206,7 +206,7 @@
         "verify": "confirmed"
       },
       "own_vs_managed": {
-        "text": "Your own OAuth app is the only option, and it is also what pays: X bills every call to the app owner's credits, and scopes alone grant no access.",
+        "text": "Your own X app is the only option: Composio has no managed Twitter app. X charges API use against credits you buy upfront in the Developer Console, and OAuth scopes grant no API access or credits.",
         "level": "unverified",
         "sources": [
           {
@@ -223,7 +223,7 @@
           }
         ],
         "checked_on": "2026-12-06",
-        "verify": "disputed"
+        "verify": "downgraded"
       }
     },
     "cost": [
@@ -334,7 +334,7 @@
         "time": "5-10 min",
         "claim": {
           "text": "Sign in to the Developer Console with your X account, accept the Developer Agreement and describe your use. Accepting is a legal act, so you do it.",
-          "level": "docs",
+          "level": "unverified",
           "sources": [
             {
               "url": "https://docs.x.com/x-api/getting-started/getting-access",
@@ -346,7 +346,7 @@
             }
           ],
           "checked_on": "2026-12-06",
-          "verify": "confirmed"
+          "verify": "downgraded"
         }
       },
       {
@@ -752,7 +752,7 @@
         "date": "2027-01-31",
         "claim": {
           "text": "OAuth 1.0a retires for all apps. Older apps and tools that still use it must move to OAuth 2.0.",
-          "level": "docs",
+          "level": "unverified",
           "sources": [
             {
               "url": "https://docs.x.com/x-api/getting-started/getting-access",
@@ -764,7 +764,7 @@
             }
           ],
           "checked_on": "2026-12-06",
-          "verify": "confirmed"
+          "verify": "downgraded"
         }
       }
     ],

@@ -17,7 +17,7 @@ const before = new Map(claimsOf(guide).map(({ path, claim }) => [path, claim.lev
 const outcomes: Record<string, number> = {};
 const changes: string[] = [];
 const t0 = Date.now();
-const { guide: checked, cost_usd, split } = await verifyGuide(
+const { guide: checked, cost_usd, split, split_paths } = await verifyGuide(
   guide,
   {},
   (e) => {
@@ -32,4 +32,5 @@ Guide.parse(checked);
 
 console.log(JSON.stringify({ file, outcomes, split, cost_usd: Number(cost_usd.toFixed(4)), seconds: (Date.now() - t0) / 1000 }, null, 2));
 console.log(changes.join('\n'));
+if (split_paths.length) console.log('split (votes disagreed, downgraded):\n' + split_paths.join('\n'));
 if (flags.includes('--write')) writeFileSync(file, JSON.stringify(checked, null, 2) + '\n');

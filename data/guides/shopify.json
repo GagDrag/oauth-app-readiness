@@ -306,7 +306,7 @@
             "band": "minutes",
             "time": {
               "text": "No Shopify approval. Generate an install link and send it to the store owner.",
-              "level": "unverified",
+              "level": "docs",
               "sources": [
                 {
                   "url": "https://shopify.dev/docs/apps/launch/distribution/select-distribution-method.md",
@@ -318,7 +318,7 @@
                 }
               ],
               "checked_on": "2026-12-06",
-              "verify": "downgraded"
+              "verify": "confirmed"
             },
             "conditions": [
               {
@@ -435,7 +435,7 @@
         "verify": "confirmed"
       },
       {
-        "text": "If you charge through Shopify: 0% revenue share on your first 1 million US dollars, 15% above that, plus a 2.9% processing fee.",
+        "text": "If you charge through Shopify: 0% revenue share on your first 1 million US dollars of lifetime app revenue (counted from January 1, 2025), 15% above that, plus a 2.9% processing fee and sales tax. Developers with 20 million US dollars of App Store revenue last year, or 100 million of company revenue, pay 15% on everything.",
         "level": "unverified",
         "sources": [
           {
@@ -445,10 +445,18 @@
           {
             "url": "https://shopify.dev/docs/apps/launch/distribution/revenue-share.md",
             "quote": "All billing is subject to a 2.9% processing fee and applicable sales tax."
+          },
+          {
+            "url": "https://shopify.dev/docs/apps/launch/distribution/revenue-share.md",
+            "quote": "Only revenue earned on or after January 1, 2025 counts toward this threshold."
+          },
+          {
+            "url": "https://shopify.dev/docs/apps/launch/distribution/revenue-share.md",
+            "quote": "Developers who earned $20,000,000 USD or more through the Shopify App Store in the prior calendar year, or who have a gross company revenue of $100,000,000 USD or more, pay 15% revenue share on all app revenue."
           }
         ],
         "checked_on": "2026-12-06",
-        "verify": "disputed"
+        "verify": "downgraded"
       },
       {
         "text": "Custom apps can't use Shopify's app billing, so you bill the merchant yourself.",
@@ -605,7 +613,7 @@
         "time": "2-5 min",
         "claim": {
           "text": "Copy the client ID and secret from the Dev Dashboard into a new Composio auth config. They are only shown in the dashboard. Check that the redirect URI the form shows is the one in the app version, and remove the default scopes your tools do not need.",
-          "level": "unverified",
+          "level": "docs",
           "sources": [
             {
               "url": "https://shopify.dev/docs/apps/build/dev-dashboard.md",
@@ -625,7 +633,7 @@
             }
           ],
           "checked_on": "2026-12-07",
-          "verify": "downgraded"
+          "verify": "confirmed"
         }
       },
       {
@@ -1063,7 +1071,7 @@
       },
       {
         "text": "App Store review wants only the scopes your app needs, and Composio's defaults are broad. Trim them before you submit.",
-        "level": "docs",
+        "level": "unverified",
         "sources": [
           {
             "url": "https://shopify.dev/docs/apps/launch/shopify-app-store/app-store-requirements.md",
@@ -1071,7 +1079,7 @@
           }
         ],
         "checked_on": "2026-12-06",
-        "verify": "confirmed"
+        "verify": "downgraded"
       },
       {
         "text": "The redirect URI must match the one on your app exactly.",
