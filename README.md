@@ -1,5 +1,9 @@
 # OAuth app readiness
 
+## Where the agent runs
+
+Cloudflare Workers Free allows 10 ms of CPU per request. With the agent inside the Worker, I measured 70 to 305 ms per request. Now the Worker only checks, reserves and pipes the stream, and the agent runs in one free Vercel function: I measured 2 to 4 ms per Worker request over two real runs. See [ADR 0011](docs/adr/0011-agent-run-on-vercel.md) and [docs/measurements/cpu.md](docs/measurements/cpu.md).
+
 ## Dev
 
 The site and its API run as one Cloudflare Worker. The agent run is a separate Node function (ADR 0011). Locally, copy `.dev.vars.example` to `.dev.vars`, fill it in, and start both in two terminals:

@@ -17,13 +17,21 @@ An earlier research-only run was 93 ms.
 
 ## After: the Worker checks, reserves and proxies; a Vercel function runs the agent
 
-To fill in: deploy both sides, open `wrangler tail`, then run `MEASURE_TOKEN=... npx tsx scripts/measure.ts <worker-url> <app> <out-file>` once per app. Each run makes two Worker requests: the proxy request, which lasts the whole run, and the settle request the function sends at the end.
+Measured on 2026-12-06 on the deployed Worker (Workers Free) with `wrangler tail`, `cpuTime` per request; every outcome ok. Two real runs through the Vercel function, started with the temporary measure route (removed since). Each run makes two Worker requests: the proxy request, which lasts the whole run, and the settle request the function sends at the end.
 
-| Request | Slack CPU ms | Gmail CPU ms |
-|---|---|---|
-| POST /api/_measure (limits, reserve, proxy for the whole stream) | | |
-| POST /api/_internal/settle (saves the guide, settles the run) | | |
-| POST /api/generate from the site (adds Turnstile and the IP hash) | | |
+| Run | App | Worker request | CPU ms | Wall ms |
+|---|---|---|---|---|
+| 1 | Asana | POST /api/_measure (the proxy path) | 4 | 750 |
+| 1 | Asana | POST /api/_internal/settle | 3 | 264 |
+| 2 | Discord | POST /api/_measure (the proxy path) | 2 | 627 |
+| 2 | Discord | POST /api/_internal/settle | 2 | 469 |
+
+Run 1: 39.7 s to done, 0.164 USD, 17 of 26 claims verified. Run 2: 30.5 s, 0.182 USD, 4 of 18 verified. First byte to the browser in 0.8 to 0.9 s.
+
+## Conclusion
+
+Before, the agent cost the Worker 70 to 305 ms of CPU per request against a 10 ms limit.
+After, each Worker request costs 2 to 4 ms; this is two runs, not a load test.
 
 ## Decision
 
@@ -31,4 +39,4 @@ To fill in: deploy both sides, open `wrangler tail`, then run `MEASURE_TOKEN=...
 2. Workers Paid was refused, and one request per step still left every step over the limit.
 3. So the agent run moves to one Vercel function on the free Hobby plan; everything else stays on Cloudflare.
 4. The Worker no longer parses the run: it pipes the stream through, and D1 checks the guide the function posts back.
-5. If a row above comes out over 10 ms, look at what that Worker request still does before moving anything else.
+5. If a Worker request ever goes over 10 ms, look at what that request still does before moving anything else.
