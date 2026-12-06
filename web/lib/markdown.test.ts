@@ -3,42 +3,47 @@ import github from '../../data/guides/github.json';
 import long from '../guide/fixtures/long.json';
 import { claimsOf, Guide } from '../../shared/guide';
 import { toMarkdown } from './markdown';
+import { claim, testGuide, withBody } from './test-guide';
 
-const guide = Guide.parse(github);
-const md = toMarkdown(guide);
+const md = toMarkdown(testGuide);
 
-describe('toMarkdown on the GitHub guide', () => {
+describe('toMarkdown', () => {
   it('opens with the app and the verdict', () => {
-    expect(md.startsWith('# GitHub')).toBe(true);
+    expect(md.startsWith('# Testapp')).toBe(true);
     expect(md).toContain('Difficulty: Self-serve');
     expect(md).toContain('No fee to reach unlimited use');
   });
 
   it('gives all three stages with their bands and times', () => {
-    expect(md).toContain('Your own account (Minutes): About 5 to 20 minutes');
-    expect(md).toContain('Limited outside use (No such stage): No limited stage');
-    expect(md).toContain('Unlimited use (Minutes): Any GitHub user can authorize the app');
+    expect(md).toContain('Your own account (Minutes): About 5 minutes.');
+    expect(md).toContain('Limited outside use (No such stage): No limited stage.');
+    expect(md).toContain('Unlimited use (Days): A few days of review.');
   });
+});
+
+// Every claim and URL of a real guide, whatever its content is today.
+describe('toMarkdown on the GitHub guide', () => {
+  const guide = Guide.parse(github);
+  const out = toMarkdown(guide);
 
   it('holds every claim text with its level label', () => {
-    for (const { claim } of claimsOf(guide)) {
-      const label = { tested: 'Tested by us', docs: 'Docs say', community: 'Community reports', unverified: 'Unverified' }[claim.level];
-      expect(md).toContain(`${claim.text} (${label}`);
+    for (const { claim: c } of claimsOf(guide)) {
+      const label = { tested: 'Tested by us', docs: 'Docs say', community: 'Community reports', unverified: 'Unverified' }[c.level];
+      expect(out).toContain(`${c.text} (${label}`);
     }
   });
 
   it('holds every source URL and every checked URL of a not-found entry', () => {
-    for (const { claim } of claimsOf(guide)) for (const s of claim.sources) expect(md).toContain(s.url);
-    for (const nf of guide.meta.not_found) for (const url of nf.checked) expect(md).toContain(url);
+    for (const { claim: c } of claimsOf(guide)) for (const s of c.sources) expect(out).toContain(s.url);
+    for (const nf of guide.meta.not_found) for (const url of nf.checked) expect(out).toContain(url);
   });
 });
 
 describe('guide text cannot change the Markdown structure', () => {
   it('puts a multi-line claim on one line, so it cannot open a heading', () => {
-    const gotchas = [{ ...guide.body.gotchas[0], text: 'First line.\n# Fake heading\n\nMore.' }];
-    const out = toMarkdown(Guide.parse({ ...github, body: { ...github.body, gotchas } }));
+    const out = toMarkdown(withBody({ gotchas: [claim('First line.\n# Fake heading\n\nMore.')] }));
     expect(out).toContain('- First line. # Fake heading More. (');
-    expect(out.split('\n').filter((l) => l.startsWith('# '))).toEqual(['# GitHub']);
+    expect(out.split('\n').filter((l) => l.startsWith('# '))).toEqual(['# Testapp']);
   });
 });
 
