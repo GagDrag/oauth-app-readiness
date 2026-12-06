@@ -48,18 +48,17 @@ export async function runGuide(query: string, sink: Sink, deps: Deps): Promise<G
     const today = new Date(deps.now()).toISOString().slice(0, 10);
     let guide: Guide;
     try {
-      guide = assemble(w.draft, r.claims, r.notFound, { ...n, today, model: MODELS.research, cost_usd: cost, seconds: seconds() });
+      guide = assemble(w.draft, r.claims, r.notFound, { ...n, today, model: MODELS.research, cost_usd: cost, seconds: seconds(), official_domains: r.domains });
     } catch (err) {
       deps.log('assembled guide failed validation', { error: err instanceof Error ? err.message : String(err) });
       throw new RunError('The guide could not be written this time. Try again in a few minutes.', true);
     }
-    // shortcut: the official-domain list has no field in the guide schema yet, so it goes to the live view and the log.
-    deps.log('official domains', { slug: n.slug, domains: r.domains });
-    if (r.domains.length) await sink({ type: 'progress', text: `Treated as official: ${r.domains.join(', ')}` });
     await sink({ type: 'guide', guide });
 
-    const verified = await verifyGuide(guide, Object.fromEntries(r.pages), sink, deps);
-    await sink({ type: 'done', slug: n.slug, cost_usd: cost, seconds: seconds(), verified: verifiedShare(verified) });
+    const v = await verifyGuide(guide, Object.fromEntries(r.pages), sink, deps);
+    const run = { ...v.guide.meta.run, cost_usd: cost + v.cost_usd, seconds: seconds() };
+    const verified: Guide = { ...v.guide, meta: { ...v.guide.meta, run } };
+    await sink({ type: 'done', slug: n.slug, cost_usd: run.cost_usd, seconds: run.seconds, verified: verifiedShare(verified) });
     return verified;
   } catch (err) {
     deps.log('runGuide failed', { error: err instanceof Error ? err.message : String(err) });

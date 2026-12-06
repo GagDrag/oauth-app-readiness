@@ -100,7 +100,7 @@ export class LineParser {
         return { type: 'not_found', section: section(sec), what: what.trim(), checked };
       }
       case 'DOMAINS': {
-        const hosts = rest.join(',').split(',').map(host).filter((h) => h.includes('.'));
+        const hosts = rest.join(',').split(',').map(host).filter((h) => /^[a-z0-9-]+(\.[a-z0-9-]+)+$/.test(h));
         return hosts.length ? { type: 'domains', hosts } : 'malformed';
       }
       default:

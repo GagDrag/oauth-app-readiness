@@ -172,9 +172,26 @@ describe('research, crafted turns', () => {
     expect(logs.some((l) => l.includes('still paused'))).toBe(true);
   });
 
-  it('fails loudly when no claim line has a citation', async () => {
-    const uncited = Array.from({ length: 5 }, (_, i) => `C|gotchas|Fact ${i}.`).join('\n');
-    await expect(run([turn([{ type: 'text', text: uncited }], 'end_turn')], 'acme', '')).rejects.toThrow(/none has a citation/);
+  const uncited = () => turn([{ type: 'text', text: Array.from({ length: 5 }, (_, i) => `C|gotchas|Fact ${i}.`).join('\n') }], 'end_turn');
+  const cited = () =>
+    turn([searchUse, searchResult, { type: 'text', text: 'C|unlimited|Public apps need a review.' }, { type: 'text', text: '', citations: [searchCite] }], 'end_turn', 1);
+
+  it('retries once when no claim line has a citation, keeps the second run and pays for both', async () => {
+    const { calls, result, events } = await run([uncited(), cited()], 'acme', '');
+    expect(calls).toHaveLength(2);
+    expect(result.claims).toHaveLength(1);
+    expect(result.claims[0]).toMatchObject({ id: 'c1', level: 'community', text: 'Public apps need a review.' });
+    expect(result.costUsd).toBeCloseTo(2 * (3550 / 1e6) + 0.01, 8);
+    expect(result.usage.output_tokens).toBe(400);
+    expect(events).toContainEqual({ type: 'progress', text: 'The sources did not come through. Researching again.' });
+  });
+
+  it('fails with a retryable error when the retry has no citations either', async () => {
+    const { RunError } = await import('./run');
+    const err = await run([uncited(), uncited()], 'acme', '').catch((e) => e);
+    expect(err).toBeInstanceOf(RunError);
+    expect(err.retryable).toBe(true);
+    expect(err.message).toMatch(/no sources/);
   });
 
   it('throws on a refusal', async () => {

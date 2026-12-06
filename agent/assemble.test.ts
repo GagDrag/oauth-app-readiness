@@ -38,7 +38,7 @@ function draft(over: Partial<GuideDraft> = {}): GuideDraft {
   } as GuideDraft;
 }
 
-const info = { slug: 'slack', app: 'Slack', toolkit: 'slack', today: '2026-12-06', model: 'claude-sonnet-5-5', cost_usd: 0.2, seconds: 47 };
+const info = { slug: 'slack', app: 'Slack', toolkit: 'slack', today: '2026-12-06', model: 'claude-sonnet-5-5', cost_usd: 0.2, seconds: 47, official_domains: ['docs.slack.dev', 'composio.dev'] };
 const notFound = [{ section: 'cost', what: 'Listing fee', checked: ['https://docs.slack.dev/b'] }];
 
 describe('assemble', () => {
@@ -79,6 +79,7 @@ describe('assemble', () => {
       checked_on: '2026-12-06',
       not_found: notFound,
       field_notes: [],
+      official_domains: ['docs.slack.dev', 'composio.dev'],
       run: { model: 'claude-sonnet-5-5', cost_usd: 0.2, seconds: 47 },
     });
   });

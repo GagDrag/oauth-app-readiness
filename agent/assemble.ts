@@ -4,7 +4,7 @@ import { Guide, type Claim, type DraftClaim, type GuideDraft, type Meta } from '
 import { weakest } from './levels';
 import type { NotFound, ResearchClaim } from './research';
 
-export type RunInfo = { slug: string; app: string; toolkit: string; today: string; model: string; cost_usd: number; seconds: number };
+export type RunInfo = { slug: string; app: string; toolkit: string; today: string; model: string; cost_usd: number; seconds: number; official_domains: string[] };
 
 const isDraftClaim = (v: unknown): v is DraftClaim =>
   !!v && typeof v === 'object' && !Array.isArray(v) && Object.keys(v).sort().join() === 'refs,text';
@@ -45,6 +45,7 @@ export function assemble(draft: GuideDraft, claims: ResearchClaim[], notFound: N
     checked_on: info.today,
     not_found: notFound,
     field_notes: [],
+    official_domains: info.official_domains,
     run: { model: info.model, cost_usd: info.cost_usd, seconds: info.seconds },
   };
   return Guide.parse({ meta, body: walk(draft) });

@@ -6,7 +6,7 @@ import { BETAS, costUsd, MODELS, PRICES, RESEARCH, TOOLS, type Usage } from './c
 import { levelOf } from './levels';
 import { LineParser, type Cite, type Parsed } from './parse';
 import { RESEARCH_PROMPT } from './prompts/research';
-import type { Deps, Sink } from './run';
+import { RunError, type Deps, type Sink } from './run';
 
 export type ResearchInput = { query: string; app: string; toolkit: string; toolkitPageUrl: string };
 export type ResearchClaim = ClaimRow & { level: Level };
@@ -69,7 +69,35 @@ export function researchParams(input: ResearchInput) {
   };
 }
 
+/** Runs the research call; a run whose claim lines carry no citation at all is retried once, and both runs are paid for. */
 export async function research(input: ResearchInput, sink: Sink, deps: Deps): Promise<ResearchResult> {
+  const first = await researchOnce(input, sink, deps);
+  if (!first.uncited) return first.result;
+  deps.log('research: no claim line has a citation, retrying once', { claims: first.result.claims.length });
+  await sink({ type: 'progress', text: 'The sources did not come through. Researching again.' });
+  const second = await researchOnce(input, sink, deps);
+  const a = first.result;
+  const b = second.result;
+  const both = {
+    ...b,
+    costUsd: a.costUsd + b.costUsd,
+    searches: a.searches + b.searches,
+    usage: {
+      input_tokens: a.usage.input_tokens + b.usage.input_tokens,
+      output_tokens: a.usage.output_tokens + b.usage.output_tokens,
+      cache_read_input_tokens: (a.usage.cache_read_input_tokens ?? 0) + (b.usage.cache_read_input_tokens ?? 0),
+      cache_creation_input_tokens: (a.usage.cache_creation_input_tokens ?? 0) + (b.usage.cache_creation_input_tokens ?? 0),
+    },
+  };
+  if (second.uncited) {
+    // shortcut: the cost of the failed runs is only logged; attach it to RunError if the Worker must charge it to the daily cap.
+    deps.log('research: still no citations after the retry', { cost_usd: both.costUsd });
+    throw new RunError('The research found no sources this time. Try again in a minute.', true);
+  }
+  return both;
+}
+
+async function researchOnce(input: ResearchInput, sink: Sink, deps: Deps): Promise<{ result: ResearchResult; uncited: boolean }> {
   const params = researchParams(input);
   const parser = new LineParser();
   const pages = new Map<string, string>();
@@ -173,20 +201,19 @@ export async function research(input: ResearchInput, sink: Sink, deps: Deps): Pr
     params.messages = [...params.messages, { role: 'assistant', content: message.content }];
   }
   await emit(parser.end());
-  // Fails loudly: claim lines with no citation at all means the tools ran from code execution again (see allowed_callers).
-  if (rows.length >= 5 && rows.every((r) => r.citations.length === 0)) {
-    throw new Error(`research returned ${rows.length} claim lines and none has a citation`);
-  }
+  // No citation on any claim line: seen when the tools ran from code execution (see allowed_callers) and once with direct calls.
+  const uncited = rows.length >= 5 && rows.every((r) => r.citations.length === 0);
 
   const official = [...domains, ...ALWAYS_OFFICIAL];
-  return {
+  const result = {
     claims: rows.map((r) => ({ ...r, level: levelOf(r.citations, official) })),
     notFound,
-    domains,
+    domains: official, // every host treated as official, shown in the guide's meta.official_domains
     pages,
     usage,
     costUsd: cost,
     searches,
     dropped: parser.dropped,
   };
+  return { result, uncited };
 }

@@ -75,6 +75,7 @@ describe('runGuide', () => {
     expect(() => Guide.parse(guide)).not.toThrow();
     expect(guide.meta).toMatchObject({ slug: 'slack', badge: 'agent_generated', checked_on: '2026-12-06', run: { model: 'claude-sonnet-5-5' } });
     expect(guide.body.summary.level).toBe('docs');
+    expect(guide.meta.official_domains).toEqual(['docs.slack.dev', 'api.slack.com', 'slack.com', 'composio.dev']);
     expect(guide.body.gotchas[0]).toMatchObject({ level: 'unverified', verify: 'no_source' });
     const done = s.events.at(-1) as Extract<RunEvent, { type: 'done' }>;
     expect(done.cost_usd).toBeCloseTo(guide.meta.run.cost_usd, 9);

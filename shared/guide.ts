@@ -61,6 +61,8 @@ export const Meta = z.strictObject({
   checked_on: Day,
   not_found: z.array(z.strictObject({ section: z.string(), what: z.string(), checked: z.array(z.string()) })),
   field_notes: z.array(FieldNote),
+  // Hosts the agent treated as official for docs-level claims; absent in older guide files.
+  official_domains: z.array(z.string().regex(/^[a-z0-9-]+(\.[a-z0-9-]+)+$/)).default([]),
   run: z.strictObject({ model: z.string(), cost_usd: z.number(), seconds: z.number() }), // zeros for hand-checked guides
 });
 
