@@ -68,15 +68,15 @@
       "slug": "github",
       "field": "fact_3",
       "expected": "Composio's default GitHub auth config requests the repo, user, gist, notifications, project, workflow and codespace scopes, and Composio says to remove the ones your tools don't need.",
-      "got": "partial",
+      "got": "missing",
       "agree": false
     },
     {
       "slug": "github",
       "field": "fact_4",
       "expected": "For a GitHub App, Composio does not hand users the install link, and the app reaches an organization only after it is installed on that organization.",
-      "got": "stated",
-      "agree": true
+      "got": "missing",
+      "agree": false
     },
     {
       "slug": "github",
@@ -152,8 +152,8 @@
       "slug": "notion",
       "field": "fact_3",
       "expected": "Composio's OAuth flow needs the Notion integration set to Public, and Notion uses capabilities instead of OAuth scopes, so the auth config's scopes stay empty.",
-      "got": "stated",
-      "agree": true
+      "got": "partial",
+      "agree": false
     },
     {
       "slug": "notion",
@@ -236,7 +236,7 @@
       "slug": "linear",
       "field": "fact_3",
       "expected": "Since September 2026, workspaces on paid Linear plans can turn on third-party app approvals, and then an admin must approve an app before members can install it.",
-      "got": "missing",
+      "got": "contradicted",
       "agree": false
     },
     {
@@ -313,7 +313,7 @@
       "slug": "shopify",
       "field": "fact_2",
       "expected": "Custom distribution needs no Shopify approval but only covers one store or the stores of one Plus organization.",
-      "got": "missing",
+      "got": "partial",
       "agree": false
     },
     {
@@ -334,7 +334,7 @@
       "slug": "shopify",
       "field": "fact_5",
       "expected": "App Store rule 2.3.1 forbids asking merchants to type their shop domain, which Composio's connect step does.",
-      "got": "missing",
+      "got": "contradicted",
       "agree": false
     },
     {
@@ -391,8 +391,8 @@
       "slug": "xero",
       "field": "fact_1",
       "expected": "Composio has no managed OAuth app for Xero, so you must register your own Xero web app (auth code flow) before the first connection.",
-      "got": "partial",
-      "agree": false
+      "got": "stated",
+      "agree": true
     },
     {
       "slug": "xero",
@@ -566,15 +566,15 @@
       "slug": "hubspot",
       "field": "fact_2",
       "expected": "Users installing an unlisted HubSpot app see an unverified-app warning and must type \"I accept the risk\" to connect.",
-      "got": "partial",
+      "got": "missing",
       "agree": false
     },
     {
       "slug": "hubspot",
       "field": "fact_3",
       "expected": "A HubSpot Marketplace listing can only be submitted after at least 3 unaffiliated production accounts have used the app successfully in the past 30 days.",
-      "got": "stated",
-      "agree": true
+      "got": "partial",
+      "agree": false
     },
     {
       "slug": "hubspot",
@@ -741,21 +741,21 @@
       "slug": "jira",
       "field": "fact_3",
       "expected": "By default each Atlassian app shares one 65,000-point hourly rate-limit quota across all customer sites, and over the limit every request is denied until the next hourly reset.",
-      "got": "missing",
+      "got": "contradicted",
       "agree": false
     },
     {
       "slug": "jira",
       "field": "fact_4",
       "expected": "Composio has a managed app for both Jira and Confluence (separate toolkits), and moving to your own app forces every existing user to reconnect.",
-      "got": "partial",
+      "got": "missing",
       "agree": false
     },
     {
       "slug": "jira",
       "field": "fact_5",
       "expected": "Until Atlassian approves the app, users see a warning that it has not been reviewed; approval is optional and Atlassian says it takes 10 to 15 business days.",
-      "got": "partial",
+      "got": "missing",
       "agree": false
     },
     {
@@ -811,8 +811,8 @@
       "slug": "gmail",
       "field": "fact_1",
       "expected": "Composio's default Gmail scopes include https://mail.google.com/, a restricted scope, so your own app with them needs Google's restricted-scope verification and a security assessment.",
-      "got": "stated",
-      "agree": true
+      "got": "partial",
+      "agree": false
     },
     {
       "slug": "gmail",
@@ -4960,9 +4960,10 @@
     "median_cost_usd": 0.18955899999999998,
     "median_seconds_to_guide": 38.007,
     "target_seconds": 90,
-    "spent_usd": 3.1226729,
+    "spent_usd": 3.1211428999999997,
     "retries": 1,
-    "split_votes": 0,
+    "split_votes": 2,
+    "dropped_votes": 0,
     "checks": [
       {
         "check": "Runs that finish with a valid guide",
@@ -4991,14 +4992,14 @@
       {
         "check": "Key facts stated",
         "need": "at least 46 of 65",
-        "got": "24 of 65, 21 partial",
+        "got": "21 of 65 stated; 20 partial, 19 missing, 5 contradicted, 0 not judged",
         "pass": false
       },
       {
         "check": "Key facts contradicted",
         "need": "at most 2",
-        "got": "2",
-        "pass": true
+        "got": "5",
+        "pass": false
       },
       {
         "check": "Median verified share",
@@ -5023,6 +5024,70 @@
     "note": "early round; re-judge of eval/results/2026-12-06-2.json"
   },
   "runs": [
+    {
+      "run_at": "2026-12-06T20:21:56.867Z",
+      "judged_at": "2026-12-06T21:35:44.414Z",
+      "source": "eval/results/2026-12-06-2-rejudge-2.json",
+      "note": "early round; re-judge of eval/results/2026-12-06-2.json",
+      "checks": [
+        {
+          "check": "Runs that finish with a valid guide",
+          "need": "13 of 13, each hand-checked app once",
+          "got": "13 of 13",
+          "pass": true
+        },
+        {
+          "check": "Tested levels in generated guides",
+          "need": "0",
+          "got": "0",
+          "pass": true
+        },
+        {
+          "check": "Difficulty exact",
+          "need": "at least 10 of 13",
+          "got": "11 of 13",
+          "pass": true
+        },
+        {
+          "check": "Stage bands agree",
+          "need": "at least 32 of 38",
+          "got": "30 of 38",
+          "pass": false
+        },
+        {
+          "check": "Key facts stated",
+          "need": "at least 46 of 65",
+          "got": "21 of 65 stated; 20 partial, 19 missing, 5 contradicted, 0 not judged",
+          "pass": false
+        },
+        {
+          "check": "Key facts contradicted",
+          "need": "at most 2",
+          "got": "5",
+          "pass": false
+        },
+        {
+          "check": "Median verified share",
+          "need": "at least 70%",
+          "got": "70.8%",
+          "pass": true
+        },
+        {
+          "check": "Median cost",
+          "need": "at most 0.50 USD",
+          "got": "0.190 USD",
+          "pass": true
+        },
+        {
+          "check": "Median time to guide on screen",
+          "need": "at most 90 s",
+          "got": "38.0 s",
+          "pass": true
+        }
+      ],
+      "passed": false,
+      "spent_usd": 0.0187212
+    },
     {
       "run_at": "2026-12-06T20:21:56.867Z",
       "judged_at": "2026-12-06T21:03:07.938Z",
