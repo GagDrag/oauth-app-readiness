@@ -18,26 +18,28 @@ export type WriteInput = {
 const { parse: _, ...FORMAT } = betaZodOutputFormat(GuideDraft);
 const FAILED = 'The guide could not be written this time. Try again in a few minutes.';
 
-// Units a number may be written against ("5GB" is "5 gb"). Other letters touching a number make an identifier (3LO, 1024x1024, v2).
+// Units a number may be written against ("5GB" is "5 gb"). Any other letters touching a number make one token that must
+// appear as it is in the sources (3LO, 1024x1024, Q3, 31st, 6mo, v2).
 const GLUED_UNIT = /^(k|m|b|kb|mb|gb|tb|ms|s|h|hr|hrs|d|min|mins)$/;
-// A function word after a number says nothing about its unit ("50 with no review").
-const FUNCTION_WORDS = new Set(['a', 'an', 'the', 'and', 'or', 'but', 'with', 'of', 'to', 'for', 'in', 'on', 'at', 'by', 'from', 'as', 'is', 'are', 'was', 'were', 'if', 'than', 'that', 'which', 'it', 'its']);
+// Words after a number that cannot introduce its unit ("50 with no review"); "of", "to", "for" and the like can.
+const NO_UNIT = new Set(['with', 'and', 'or', 'but', 'if', 'than', 'that', 'which', 'is', 'are', 'was', 'were']);
 
 // Each number with the word after it ("10 business"), lower-case; "1,000" and "1000" are the same number.
-// A year written without a comma (2025) is compared alone: the word after a year is not its unit.
+// A year-shaped number written without a comma (2025) matches only another such year, without the word after it.
 const numbers = (s: string) =>
-  [...s.toLowerCase().matchAll(/(?<![a-z0-9.,])(\d+(?:[.,]\d+)*)([a-z]*)(?:[\s-]+([a-z]+))?/g)].flatMap(([, n, glued, after]) => {
-    if (glued && !GLUED_UNIT.test(glued)) return [];
-    const w = glued || after;
-    const bare = /^(19|20)\d\d$/.test(n) || (w !== undefined && FUNCTION_WORDS.has(w));
-    return [[String(Number(n.replace(/,/g, ''))), bare ? undefined : w]];
+  [...s.toLowerCase().matchAll(/(?<![a-z0-9.,])([a-z]*)(\d+(?:[.,]\d+)*)([a-z0-9]*)(?:[\s-]+([a-z]+))?/g)].map(([, pre, n, post, after]) => {
+    if (pre || (post && !GLUED_UNIT.test(post))) return [pre + n + post, undefined];
+    if (/^(19|20)\d\d$/.test(n)) return ['year ' + n, undefined];
+    const w = post || after;
+    return [String(Number(n.replace(/,/g, ''))), w !== undefined && NO_UNIT.has(w) ? undefined : w];
   });
 const withWord = (s: string) => numbers(s).map(([n, w]) => (w ? `${n} ${w}` : n));
 
 /**
  * The writer must not change facts: every number in a draft claim, with the word after it, must appear in the text or
  * cited quotes of the research claims it references ("10 days" fails against "10 business days"). If one does not,
- * the sentences holding such numbers are dropped; if none is left, the text is the shortest referenced claim, unchanged.
+ * the sentences holding such numbers are dropped, as long as the first sentence stays; otherwise the text is the first
+ * referenced claim (the writer's main ref), unchanged.
  * Either way every number shown is in the referenced claims, and the text stays short.
  */
 export function keepNumbers(draft: GuideDraft, claims: ResearchClaim[], log: Deps['log']): GuideDraft {
@@ -50,8 +52,9 @@ export function keepNumbers(draft: GuideDraft, claims: ResearchClaim[], log: Dep
     const unknown = (t: string) => withWord(t).filter((n) => !known.has(n));
     const missing = unknown(dc.text);
     if (missing.length === 0) return dc;
-    const kept = dc.text.split(/(?<=[.!?])\s+/).filter((s) => unknown(s).length === 0).join(' ').trim();
-    const text = kept || used.map((c) => c.text).reduce((a, b) => (b.length < a.length ? b : a));
+    const sentences = dc.text.split(/(?<=[.!?])\s+/);
+    const kept = unknown(sentences[0]).length === 0 ? sentences.filter((s) => unknown(s).length === 0).join(' ').trim() : '';
+    const text = kept || used[0].text;
     log('writer changed a number, kept the research text', {
       refs: dc.refs,
       missing,

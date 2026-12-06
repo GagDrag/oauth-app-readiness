@@ -9,12 +9,22 @@ import { Guide } from '../shared/guide';
 import { recordRaw } from './record';
 
 const args = process.argv.slice(2);
-const outAt = args.indexOf('--out');
-const out = outAt >= 0 ? args[outAt + 1] : undefined;
-const rawAt = args.indexOf('--raw');
-const query = args.filter((a, i) => !a.startsWith('--') && i !== outAt + 1 && (rawAt < 0 || i !== rawAt + 1)).join(' ');
+const USAGE = 'usage: scripts/run-guide.ts <app> [--out file.json] [--raw file.jsonl]';
+const valueOf = (flag: string) => {
+  const at = args.indexOf(flag);
+  if (at < 0) return undefined;
+  const v = args[at + 1];
+  if (!v || v.startsWith('--')) {
+    console.error(`${flag} needs a file path. ${USAGE}`);
+    process.exit(1);
+  }
+  return v;
+};
+const out = valueOf('--out');
+const raw = valueOf('--raw');
+const query = args.filter((a, i) => !a.startsWith('--') && !['--out', '--raw'].includes(args[i - 1])).join(' ');
 if (!query) {
-  console.error('usage: scripts/run-guide.ts <app> [--out file.json]');
+  console.error(USAGE);
   process.exit(1);
 }
 
@@ -29,7 +39,7 @@ const sink = (e: RunEvent) => {
   console.log(`${s.toFixed(1).padStart(6)}s ${e.type.padEnd(11)} ${JSON.stringify(shown).slice(0, 180)}`);
 };
 
-const guide = await runGuide(query, sink, { anthropic: rawAt >= 0 ? recordRaw(new Anthropic(), args[rawAt + 1]) : new Anthropic(), fetch, now: Date.now, log: (m, d) => console.error('log:', m, JSON.stringify(d ?? '')) });
+const guide = await runGuide(query, sink, { anthropic: raw ? recordRaw(new Anthropic(), raw) : new Anthropic(), fetch, now: Date.now, log: (m, d) => console.error('log:', m, JSON.stringify(d ?? '')) });
 Guide.parse(guide);
 if (out) writeFileSync(out, JSON.stringify(guide, null, 2) + '\n');
 console.log('\nSummary', JSON.stringify({

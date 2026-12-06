@@ -111,7 +111,7 @@ Derived in code (`shared/composio.ts`, test-first) from composio-toolkits.json p
 | `no_app` | `managed: false`, auth has DCR_OAUTH and no OAUTH2/OAUTH1 | **No-app toolkit** |
 | `not_in_composio` | no match | Not in Composio |
 
-Guides tell developers to copy the redirect URI their **auth config** shows (ADR 0010), and every Composio box says moving off the **managed app** forces every user to reconnect.
+Guides tell developers to use the default redirect URI from the auth fields on Composio's toolkit page and to confirm the **auth config** form shows the same one (ADR 0010), and every Composio box says moving off the **managed app** forces every user to reconnect.
 
 ## 6. The live agent
 

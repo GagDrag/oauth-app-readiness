@@ -52,6 +52,9 @@ describe('writeDraft number guard', () => {
     { id: 'c4', section: 'traction_gate', level: 'docs', text: 'The minimum was cut to 5 workspaces in 2025.', citations: [] },
     { id: 'c5', section: 'steps', level: 'docs', text: 'Apps use OAuth 2.0 (3LO) and need an app icon of 1024x1024 pixels.', citations: [] },
     { id: 'c6', section: 'limited', level: 'docs', text: 'An unlisted app can be installed in up to 50 accounts, and each plan includes 5 GB of egress.', citations: [] },
+    { id: 'c7', section: 'limited', level: 'docs', text: 'Before review, up to 25 workspaces can install the app. Review takes 10 business days.', citations: [] },
+    { id: 'c8', section: 'upcoming', level: 'docs', text: 'The old API stops working on March 15, 2026 and the legacy endpoint was retired in Q1 2026.', citations: [] },
+    { id: 'c9', section: 'limited', level: 'docs', text: 'Up to 2,000 users can connect, and tokens expire after 60 days.', citations: [] },
   ];
   const withText = (summary: { text: string; refs: string[] }, gotchas: { text: string; refs: string[] }[] = []) => ({ ...validDraft, summary, gotchas });
 
@@ -98,9 +101,26 @@ describe('writeDraft number guard', () => {
     expect(draft.summary.text).toBe('Review takes up to 10 weeks.');
   });
 
-  it('falls back to the shortest referenced claim, not all of them joined, when no sentence survives', async () => {
+  it('falls back to the first referenced claim, not all of them joined, when no sentence survives', async () => {
     const { draft } = await guard(withText({ text: 'Needs 3 workspaces and 2 weeks.', refs: ['c2', 'c4'] }));
-    expect(draft.summary.text).toBe(claims[3].text);
+    expect(draft.summary.text).toBe(claims[1].text);
+  });
+
+  it('falls back to the first referenced claim when the first sentence fails, so a sentence never loses its context', async () => {
+    const { draft } = await guard(withText({ text: 'Most apps are approved in 3 days. Apps with restricted scopes are not.', refs: ['c1'] }));
+    expect(draft.summary.text).toBe(claims[0].text);
+  });
+
+  it.each([
+    ['a function word that can introduce a unit (10 of against 10 business days)', 'Up to 10 of your customers can install it before review.', 'c7'],
+    ['an ordinal (31st against 15)', 'The old API stops working on March 31st, 2026.', 'c8'],
+    ['a quarter (Q3 against Q1)', 'The legacy endpoint was retired in Q3 2026.', 'c8'],
+    ['a year-shaped count (2000 requests against 2,000 users)', 'Up to 2000 requests per day.', 'c9'],
+    ['a unit outside the list (6mo against 60 days)', 'Tokens expire after 6mo.', 'c9'],
+  ])('fires on %s', async (_, text, ref) => {
+    const { draft, logs } = await guard(withText({ text, refs: [ref] }));
+    expect(draft.summary.text).toBe(claims.find((c) => c.id === ref)!.text);
+    expect(logs).toHaveLength(1);
   });
 
   it('does not fire on identifiers (3LO, 1024x1024), a function word after a number, or a year before a word', async () => {

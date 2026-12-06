@@ -120,6 +120,39 @@ describe('LineParser', () => {
     ]);
   });
 
+  it("keeps a claim's own second cited sentence and both citations", () => {
+    const { out } = run([
+      ['C|limited|', []],
+      ['Up to 25 accounts before it is listed.', [q('https://dev.example.com/a', 'Up to 25 accounts')]],
+      [' Each account must be approved by an admin.', [q('https://dev.example.com/b', 'approved by an admin')]],
+      ['\n', []],
+    ]);
+    expect(out.map((o) => (o.type === 'claim' ? [o.row.text, o.row.citations.length] : null))).toEqual([
+      ['Up to 25 accounts before it is listed. Each account must be approved by an admin.', 2],
+    ]);
+  });
+
+  it('drops a cited quote that follows the claim after a pipe (a fourth field)', () => {
+    const { out } = run([
+      ['C|steps|You install the app from the install link.|', []],
+      ['Generate an install link and send it to the store owner.', [q('https://dev.example.com/c', 'Generate an install link')]],
+      ['\n', []],
+    ]);
+    expect(out.map((o) => (o.type === 'claim' ? [o.row.text, o.row.citations.length] : null))).toEqual([['You install the app from the install link.', 1]]);
+  });
+
+  it('keeps a URL that is the fact itself', () => {
+    const { out } = run([['C|composio|Default redirect URI:|https://backend.example.com/callback\n', []]]);
+    expect(out[0]).toMatchObject({ type: 'claim', row: { text: 'Default redirect URI:|https://backend.example.com/callback' } });
+  });
+
+  it('checks a long list of typed URLs quickly (no backtracking)', () => {
+    const urls = Array.from({ length: 24 }, (_, i) => `https://a${i}.example.com/p,https://b${i}.example.com`).join(',');
+    const t0 = performance.now();
+    run([[`C|cost|Free.|${urls} and more\n`, []]]);
+    expect(performance.now() - t0).toBeLessThan(500); // the backtracking regex took minutes here
+  });
+
   it('drops a source URL typed as a last field (it is not a citation)', () => {
     const { out } = run([['C|cost|Registration has a one-time fee.|https://dev.example.com/fees\nC|cost|Free.| https://a.com/x, https://b.com/y\n', []]]);
     expect(out.map((o) => (o.type === 'claim' ? [o.row.text, o.row.citations] : null))).toEqual([

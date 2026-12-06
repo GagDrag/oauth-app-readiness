@@ -52,9 +52,14 @@ export class LineParser {
       for (let i = 1; i < text.split('\n').length; i++) this.lines.push({ text: '', cites: [] });
       return out;
     }
-    // A cited block after a finished claim ("...listed." or "...listed.|") repeats the source: keep only its citation.
+    // A cited block that only repeats the open claim, is a table row, or follows the claim after a pipe (a fourth
+    // field) is the model quoting its source: keep its citation, not its text. A claim's own next sentence is kept.
     const open = this.lines[this.lines.length - 1];
-    if (citations.length && !text.includes('\n') && /^\s*(?:[-*]\s+)?C\|[^|]*\|.*[.!?|]\s*$/i.test(open.text)) {
+    const squash = (s: string) => s.replace(/\s+/g, ' ').trim();
+    const claimed = /^\s*(?:[-*]\s+)?C\|[^|]*\|.*\S/i.test(open.text);
+    const quote =
+      squash(open.text).includes(squash(text)) || text.includes(' | ') || /^\s*(?:[-*]\s+)?C\|[^|]*\|.*\S.*\|\s*$/i.test(open.text);
+    if (citations.length && text.trim() && !text.includes('\n') && claimed && quote) {
       open.text = open.text.replace(/\|\s*$/, '');
       open.cites.push(...citations);
       return out;
@@ -110,8 +115,10 @@ export class LineParser {
     switch (tag.trim().toUpperCase()) {
       case 'C': {
         const [sec = '', ...words] = rest;
-        // A last field that is empty or only URLs is a source typed as text, not part of the fact (and not a citation).
-        while (words.length > 1 && /^\s*(https?:\/\/\S+?[\s,]*)*$/i.test(words[words.length - 1])) words.pop();
+        // A last field that is empty, or only URLs after a finished sentence, is a source typed as text (not a citation).
+        // A URL after "Default redirect URI:" is the fact itself and stays. Split, not a regex: model text must not backtrack.
+        const onlyUrls = (f: string) => f.split(/[\s,]+/).filter(Boolean).every(isHttp);
+        while (words.length > 1 && (!words[words.length - 1].trim() || (onlyUrls(words[words.length - 1]) && /[.!?]\s*$/.test(words[words.length - 2])))) words.pop();
         const text = words.join('|').trim();
         if (!sec.trim() || !text) return 'malformed';
         return { type: 'claim', row: { id: `c${++this.claims}`, section: section(sec), text, citations } };

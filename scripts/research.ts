@@ -12,11 +12,17 @@ import { normalise } from '../shared/slug';
 import { recordRaw } from './record';
 
 const args = process.argv.slice(2);
+const USAGE = 'usage: scripts/research.ts <app> [--record | --replay | --raw file.jsonl]';
 const rawAt = args.indexOf('--raw');
-const query = args.filter((a, i) => !a.startsWith('--') && (rawAt < 0 || i !== rawAt + 1)).join(' ');
+const rawPath = rawAt >= 0 ? args[rawAt + 1] : undefined;
+if (rawAt >= 0 && (!rawPath || rawPath.startsWith('--'))) {
+  console.error(`--raw needs a file path. ${USAGE}`);
+  process.exit(1);
+}
+const query = args.filter((a, i) => !a.startsWith('--') && args[i - 1] !== '--raw').join(' ');
 const n = normalise(query);
 if (!query || 'error' in n) {
-  console.error('error' in n ? n.error : 'usage: scripts/research.ts <app> [--record]');
+  console.error('error' in n ? n.error : USAGE);
   process.exit(1);
 }
 
@@ -39,8 +45,8 @@ const anthropic = args.includes('--replay')
         },
       },
     } as unknown as Anthropic)
-  : rawAt >= 0
-  ? recordRaw(client, args[rawAt + 1])
+  : rawPath
+  ? recordRaw(client, rawPath)
   : client;
 
 const counts: Record<string, number> = {};

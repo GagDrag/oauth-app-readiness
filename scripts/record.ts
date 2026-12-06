@@ -1,5 +1,6 @@
 // Debug option for scripts: every streamed request of the client appends its raw stream events to a JSONL file,
-// after one {"request": n, ...} line, so an uncited research run can be read afterwards. Write it outside the repo.
+// after one {"request": n, ...} line, so an uncited research run can be read afterwards. Write it outside the repo;
+// .gitignore holds raw-*.jsonl in case one lands inside.
 import type Anthropic from '@anthropic-ai/sdk';
 import { appendFileSync, writeFileSync } from 'node:fs';
 
