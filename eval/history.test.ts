@@ -58,7 +58,8 @@ describe('runEntry', () => {
 
   it('names the run a re-judge is of, and counts only the re-judge spend', () => {
     const e = runEntry(file('x-rejudge.json', { note: 'early round', judged_at: '2026-12-07T09:00:00.000Z', rejudge_of: 'eval/results/2026-12-06-2.json', rejudge_usd: 0.02 }));
-    expect(e).toMatchObject({ note: 'early round; re-judge of eval/results/2026-12-06-2.json', judged_at: '2026-12-07T09:00:00.000Z', spent_usd: 0.02 });
-    expect(runEntry(file('y.json', { rejudge_of: 'z.json', rejudge_usd: 0.01 })).note).toBe('re-judge of z.json');
+    expect(e).toMatchObject({ note: 'early round; re-judge of eval/results/2026-12-06-2.json by claude-haiku-5-5', judged_at: '2026-12-07T09:00:00.000Z', spent_usd: 0.02 });
+    expect(runEntry(file('y.json', { rejudge_of: 'z.json', rejudge_usd: 0.01 })).note).toBe('re-judge of z.json by claude-haiku-5-5'); // no judge_model: written before Sonnet
+    expect(runEntry(file('w.json', { rejudge_of: 'z.json', judge_model: 'claude-sonnet-5-5' })).note).toBe('re-judge of z.json by claude-sonnet-5-5');
   });
 });
