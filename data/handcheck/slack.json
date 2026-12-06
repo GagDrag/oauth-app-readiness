@@ -160,5 +160,32 @@
     "after": "Users see \"This app isn't listed in the Slack Marketplace\" when they install a non-Marketplace app (shown only for the Legacy managed app in the Composio box).",
     "source": "https://docs.composio.dev/toolkits/slack.md",
     "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "slack",
+    "claim": "Second check: Composio box own_vs_managed: install warning",
+    "outcome": "corrected",
+    "before": "Your own app can be worse than Standard. Until Slack lists it in the Marketplace, new installs in other workspaces get the slow history limit, while Standard is already approved.",
+    "after": "Your own app can be worse than Standard. Until Slack lists it in the Marketplace, installers see a not-listed-in-Marketplace warning and new installs in other workspaces get the slow history limit, while Standard is already approved.",
+    "source": "https://docs.composio.dev/toolkits/slack.md",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "slack",
+    "claim": "Second check: Blocker: no appeal",
+    "outcome": "corrected",
+    "before": "There is no appeal: you fix every piece of feedback and resubmit. [docs]",
+    "after": "Slack publishes no appeal process: you fix every piece of feedback and resubmit. [unverified]",
+    "source": "https://docs.slack.dev/slack-marketplace/slack-marketplace-review-guide",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "slack",
+    "claim": "Second check: Summary: what is rate-limited",
+    "outcome": "corrected",
+    "before": "Start on Composio's Standard managed app, which Slack has approved: your own Slack app stays rate-limited in other workspaces until it has 10 active installs and passes Marketplace review.",
+    "after": "Start on Composio's Standard managed app, which Slack has approved: your own Slack app has its history reads capped in other workspaces until it has 10 active installs and passes Marketplace review.",
+    "source": "https://docs.slack.dev/changelog/2025/05/29/rate-limit-changes-for-non-marketplace-apps",
+    "checked_on": "2026-12-06"
   }
 ]

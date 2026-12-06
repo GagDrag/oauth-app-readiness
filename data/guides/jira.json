@@ -75,10 +75,23 @@
   "body": {
     "summary": {
       "text": "Start today on Composio's managed app; your own Atlassian app needs no review to share, only an honest answer on whether you store personal data.",
-      "level": "unverified",
-      "sources": [],
+      "level": "docs",
+      "sources": [
+        {
+          "url": "https://developer.atlassian.com/cloud/jira/platform/oauth-2-3lo-apps/",
+          "quote": "Enable sharing using the toggle switch in the Enable sharing section."
+        },
+        {
+          "url": "https://developer.atlassian.com/cloud/jira/platform/oauth-2-3lo-apps/",
+          "quote": "Copy the Authorization URL(s) and distribute to your users."
+        },
+        {
+          "url": "https://developer.atlassian.com/cloud/jira/platform/oauth-2-3lo-apps/",
+          "quote": "Users trying to install an unapproved OAuth 2.0 integration are warned that the app has not yet been reviewed by Atlassian."
+        }
+      ],
       "checked_on": "2026-12-06",
-      "verify": "no_source"
+      "verify": "pending"
     },
     "tracks": [
       {
@@ -140,9 +153,21 @@
           "unlimited": {
             "band": "minutes",
             "time": {
-              "text": "Minutes after you turn on Sharing, if you answer No to the personal-data question. An Atlassian staff member says sharing needs no approval (1 report).",
-              "level": "community",
+              "text": "Minutes after you turn on Sharing, if you answer No to the personal-data question: you send users the authorization URL and they can install with a not-reviewed warning. An Atlassian staff member confirms sharing needs no approval.",
+              "level": "docs",
               "sources": [
+                {
+                  "url": "https://developer.atlassian.com/cloud/jira/platform/oauth-2-3lo-apps/",
+                  "quote": "Enable sharing using the toggle switch in the Enable sharing section."
+                },
+                {
+                  "url": "https://developer.atlassian.com/cloud/jira/platform/oauth-2-3lo-apps/",
+                  "quote": "Copy the Authorization URL(s) and distribute to your users."
+                },
+                {
+                  "url": "https://developer.atlassian.com/cloud/jira/platform/oauth-2-3lo-apps/",
+                  "quote": "Users trying to install an unapproved OAuth 2.0 integration are warned that the app has not yet been reviewed by Atlassian."
+                },
                 {
                   "url": "https://community.developer.atlassian.com/t/sharing-of-oauth-2-0-3lo-app-does-not-show-warning-that-the-app-has-not-yet-been-reviewed-by-atlassian/58967",
                   "quote": "You can share the app without going through the approval procedure."
@@ -165,7 +190,7 @@
                 "verify": "pending"
               },
               {
-                "text": "If your app stores personal data, you must report it through the Personal Data Reporting API, which can take days of engineering before you can honestly answer Yes.",
+                "text": "If your app stores personal data, you must report it through the Personal Data Reporting API before you can honestly answer Yes.",
                 "level": "docs",
                 "sources": [
                   {

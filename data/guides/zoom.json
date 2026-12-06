@@ -53,9 +53,13 @@
   },
   "body": {
     "summary": {
-      "text": "Start on Composio's managed Zoom app unless you need to create webinars, because your own Zoom app needs Zoom's full review and a redirect domain you own before anyone outside your Zoom account can connect.",
+      "text": "Start on Composio's managed Zoom app unless you need webinars: your own Zoom app reaches outside users only through a capped beta URL Zoom must approve, or after Zoom's full review, which checks at submission that you own the redirect domain.",
       "level": "docs",
       "sources": [
+        {
+          "url": "https://developers.zoom.us/docs/distribute/sharing-private-and-beta-apps.md",
+          "quote": "we allow you to share beta apps to a limited number of users outside your Zoom account."
+        },
         {
           "url": "https://developers.zoom.us/docs/distribute/app-review-process.md",
           "quote": "Public and unlisted apps undergo a dedicated review process."
@@ -201,7 +205,7 @@
           "unlimited": {
             "band": "weeks",
             "time": {
-              "text": "Expect weeks. Zoom staff wrote on Nov 20, 2026 that all reviews are significantly delayed, and 6 independent devforum threads from Oct to Dec 2026 report waits of 2 weeks to about a month. One app was approved 8 days after submission.",
+              "text": "Expect weeks. Zoom staff wrote on Nov 20, 2026 that all reviews are significantly delayed, and 5 devforum threads from Oct to Dec 2026 report waits of about a week to about a month.",
               "level": "community",
               "sources": [
                 {
@@ -309,7 +313,7 @@
         "verify": "pending"
       },
       "own_vs_managed": {
-        "text": "Your own app is worse until Zoom approves it: only your own Zoom account can use it before review, and the review needs a redirect domain you own. Its one gain is scope control; a Composio contributor confirmed on GitHub (1 report) that webinar:write needs your own app.",
+        "text": "Your own app is worse until Zoom approves it: before a beta URL is approved or the review passes, only your own Zoom account can use it, and the review needs a redirect domain you own. Its one gain is scope control; a Composio contributor confirmed on GitHub (1 report) that webinar:write needs your own app.",
         "level": "community",
         "sources": [
           {
@@ -319,6 +323,10 @@
           {
             "url": "https://developers.zoom.us/docs/integrations/create.md",
             "quote": "we allow beta app access only to members of the developer's Zoom account."
+          },
+          {
+            "url": "https://developers.zoom.us/docs/distribute/sharing-private-and-beta-apps.md",
+            "quote": "we allow you to share beta apps to a limited number of users outside your Zoom account."
           }
         ],
         "checked_on": "2026-12-06",
@@ -468,7 +476,7 @@
         "stage": "own_account",
         "time": "10 min",
         "claim": {
-          "text": "Create a Composio auth config with the Development client ID and secret, then add the app to your own account from Local Test and connect.",
+          "text": "Create a Composio auth config with the Development client ID and secret.",
           "level": "docs",
           "sources": [
             {
@@ -478,6 +486,18 @@
           ],
           "checked_on": "2026-12-06",
           "verify": "pending"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "own_account",
+        "time": "1-2 min",
+        "claim": {
+          "text": "Add the app to your own account from Local Test, connect through Composio and approve the consent screen yourself.",
+          "level": "unverified",
+          "sources": [],
+          "checked_on": "2026-12-06",
+          "verify": "no_source"
         }
       },
       {
@@ -600,7 +620,7 @@
         }
       },
       {
-        "actor": "agent",
+        "actor": "you",
         "stage": "listing",
         "time": "minutes",
         "claim": {

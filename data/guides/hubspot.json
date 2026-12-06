@@ -86,7 +86,7 @@
     },
     "tracks": [
       {
-        "name": "Own OAuth app with marketplace distribution (scopes: Composio's default auth config)",
+        "name": "Own OAuth app with marketplace distribution (Composio's default: a broad CRM scope set, plus the 4 optional scopes listed)",
         "scopes": [
           "transactional-email",
           "automation",
@@ -99,7 +99,7 @@
           "own_account": {
             "band": "hours",
             "time": {
-              "text": "About 1 to 3 hours: sign up, set up the HubSpot CLI, create and upload a project, then paste the client ID and secret into Composio. HubSpot has no wait here.",
+              "text": "About 1 to 3 hours by our estimate: sign up, set up the HubSpot CLI, create and upload a project, then paste the client ID and secret into Composio. HubSpot has no wait here. No source gives a time.",
               "level": "unverified",
               "sources": [],
               "checked_on": "2026-12-06",
@@ -145,7 +145,7 @@
                 "sources": [
                   {
                     "url": "https://developers.hubspot.com/docs/apps/developer-platform/build-apps/manage-apps-in-hubspot",
-                    "quote": "double-check all details of the app to confirm that the unverified app matches what you expect."
+                    "quote": "Then type I accept the risk, and click Connect to authorize the app."
                   }
                 ],
                 "checked_on": "2026-12-06",
@@ -557,23 +557,6 @@
       },
       {
         "actor": "you",
-        "stage": "limited",
-        "time": "5 min",
-        "claim": {
-          "text": "On the Distribution tab, sign the Acceptable Use Policy. Without it, only developer test accounts can install.",
-          "level": "docs",
-          "sources": [
-            {
-              "url": "https://developers.hubspot.com/docs/apps/developer-platform/build-apps/manage-apps-in-hubspot",
-              "quote": "Until the AUP is signed, you won't be able to install your app in accounts other than developer test accounts."
-            }
-          ],
-          "checked_on": "2026-12-06",
-          "verify": "pending"
-        }
-      },
-      {
-        "actor": "you",
         "stage": "own_account",
         "time": "2 min",
         "claim": {
@@ -591,7 +574,24 @@
       },
       {
         "actor": "you",
-        "stage": "listing",
+        "stage": "limited",
+        "time": "5 min",
+        "claim": {
+          "text": "On the Distribution tab, sign the Acceptable Use Policy. Without it, only developer test accounts can install.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://developers.hubspot.com/docs/apps/developer-platform/build-apps/manage-apps-in-hubspot",
+              "quote": "Until the AUP is signed, you won't be able to install your app in accounts other than developer test accounts."
+            }
+          ],
+          "checked_on": "2026-12-06",
+          "verify": "pending"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "unlimited",
         "time": "weeks",
         "claim": {
           "text": "Get 3 unaffiliated customers actively using the app.",
@@ -608,7 +608,7 @@
       },
       {
         "actor": "you",
-        "stage": "listing",
+        "stage": "unlimited",
         "time": "1-3 days",
         "claim": {
           "text": "Prepare the listing: live terms and privacy policy URLs, a public setup guide, a support contact, and a demo video. Then submit.",
@@ -836,8 +836,8 @@
       {
         "date": "2027-03",
         "claim": {
-          "text": "Platform version 2025.2 was released on Sept 2, 2025, and versions become unsupported 18 months after GA, so expect 2025.2 to go unsupported around March 2027 (our arithmetic). Uploads on an unsupported version fail, so start on the newest version.",
-          "level": "docs",
+          "text": "Our arithmetic, not a HubSpot date: 2025.2 was released Sept 2, 2025 and versions go unsupported 18 months after GA, so expect 2025.2 to go unsupported around March 2027. Uploads on an unsupported version fail, so start on the newest version.",
+          "level": "unverified",
           "sources": [
             {
               "url": "https://developers.hubspot.com/docs/developer-tooling/platform/versioning",

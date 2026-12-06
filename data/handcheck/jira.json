@@ -142,5 +142,32 @@
     "after": "Optional: ask Atlassian to approve the app to remove the warning.",
     "source": "https://developer.atlassian.com/cloud/jira/platform/oauth-2-3lo-apps/",
     "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "jira",
+    "claim": "Second check: Personal-data condition: invented engineering time",
+    "outcome": "corrected",
+    "before": "If your app stores personal data, you must report it through the Personal Data Reporting API, which can take days of engineering before you can honestly answer Yes.",
+    "after": "If your app stores personal data, you must report it through the Personal Data Reporting API before you can honestly answer Yes.",
+    "source": "https://developer.atlassian.com/cloud/jira/platform/user-privacy-developer-guide/",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "jira",
+    "claim": "Second check: Summary level",
+    "outcome": "corrected",
+    "before": "Start today on Composio's managed app; your own Atlassian app needs no review to share, only an honest answer on whether you store personal data. [unverified]",
+    "after": "Start today on Composio's managed app; your own Atlassian app needs no review to share, only an honest answer on whether you store personal data. [docs]",
+    "source": "https://developer.atlassian.com/cloud/jira/platform/oauth-2-3lo-apps/",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "jira",
+    "claim": "Second check: Unlimited stage time level",
+    "outcome": "corrected",
+    "before": "Minutes after you turn on Sharing, if you answer No to the personal-data question. An Atlassian staff member says sharing needs no approval (1 report). [community]",
+    "after": "Minutes after you turn on Sharing, if you answer No to the personal-data question: you send users the authorization URL and they can install with a not-reviewed warning. An Atlassian staff member confirms sharing needs no approval. [docs]",
+    "source": "https://developer.atlassian.com/cloud/jira/platform/oauth-2-3lo-apps/",
+    "checked_on": "2026-12-06"
   }
 ]

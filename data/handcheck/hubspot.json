@@ -151,5 +151,50 @@
     "after": "2 community reports (Aug and Oct to Nov 2026) of the text box not accepting typing; installing from the Marketplace listing worked around it in one.",
     "source": "https://community.hubspot.com/t/can-t-type-i-accept-the-risk-when-connecting-brevo-with-hubspot-unverified-app-screen/162733",
     "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "hubspot",
+    "claim": "Second check: Upcoming: computed end-of-support date",
+    "outcome": "corrected",
+    "before": "Platform version 2025.2 was released on Sept 2, 2025, and versions become unsupported 18 months after GA, so expect 2025.2 to go unsupported around March 2027 (our arithmetic). Uploads on an unsupported version fail, so start on the newest version. [docs]",
+    "after": "Our arithmetic, not a HubSpot date: 2025.2 was released Sept 2, 2025 and versions go unsupported 18 months after GA, so expect 2025.2 to go unsupported around March 2027. Uploads on an unsupported version fail, so start on the newest version. [unverified]",
+    "source": "https://developers.hubspot.com/docs/developer-tooling/platform/versioning",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "hubspot",
+    "claim": "Second check: Track 1 scopes: listed scopes are only the optional ones",
+    "outcome": "corrected",
+    "before": "Own OAuth app with marketplace distribution (scopes: Composio's default auth config)",
+    "after": "Own OAuth app with marketplace distribution (Composio's default: a broad CRM scope set, plus the 4 optional scopes listed)",
+    "source": "https://docs.composio.dev/toolkits/hubspot.md",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "hubspot",
+    "claim": "Second check: Step stages and order",
+    "outcome": "corrected",
+    "before": "own_account,own_account,own_account,own_account,own_account,limited,own_account,listing,listing,unlimited",
+    "after": "own_account,own_account,own_account,own_account,own_account,own_account,limited,unlimited,unlimited,unlimited",
+    "source": "https://developers.hubspot.com/docs/apps/developer-platform/build-apps/manage-apps-in-hubspot",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "hubspot",
+    "claim": "Second check: Own-account time is our estimate",
+    "outcome": "corrected",
+    "before": "About 1 to 3 hours: sign up, set up the HubSpot CLI, create and upload a project, then paste the client ID and secret into Composio. HubSpot has no wait here.",
+    "after": "About 1 to 3 hours by our estimate: sign up, set up the HubSpot CLI, create and upload a project, then paste the client ID and secret into Composio. HubSpot has no wait here. No source gives a time.",
+    "source": "https://developers.hubspot.com/docs/apps/developer-platform/build-apps/manage-apps-in-hubspot",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "hubspot",
+    "claim": "Second check: Limited condition quote now includes \"I accept the risk\"",
+    "outcome": "corrected",
+    "before": "Quote: double-check all details of the app to confirm that the unverified app matches what you expect.",
+    "after": "Quote: Then type I accept the risk, and click Connect to authorize the app.",
+    "source": "https://developers.hubspot.com/docs/apps/developer-platform/build-apps/manage-apps-in-hubspot",
+    "checked_on": "2026-12-06"
   }
 ]

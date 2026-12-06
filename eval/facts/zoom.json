@@ -10,8 +10,8 @@
     "source": "https://github.com/ComposioHQ/composio/issues/4253"
   },
   {
-    "fact": "Before anyone outside your own Zoom account can use your own Zoom app, it must pass Zoom's Marketplace review, including a security review with OWASP Top 10 testing, and unlisted apps get the same review.",
-    "why_it_matters": "Unlisted is not a shortcut, so plan for weeks of review before launch.",
+    "fact": "Outside users can use your own Zoom app only through a beta authorization URL Zoom approves (capped installs) or after Zoom's Marketplace review, which includes a security review with OWASP Top 10 testing; unlisted apps get the same review.",
+    "why_it_matters": "The beta URL lets a few outside users test, but launch still waits on weeks of review.",
     "source": "https://developers.zoom.us/docs/distribute/app-review-process.md"
   },
   {

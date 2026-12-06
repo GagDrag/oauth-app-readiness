@@ -142,5 +142,59 @@
     "after": "Your own app is worse until Zoom approves it: only your own Zoom account can use it before review, and the review needs a redirect domain you own. Its one gain is scope control; a Composio contributor confirmed on GitHub (1 report) that webinar:write needs your own app.",
     "source": "https://github.com/ComposioHQ/composio/issues/4253",
     "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "zoom",
+    "claim": "Second check: Summary: who can use your own app before review",
+    "outcome": "corrected",
+    "before": "Start on Composio's managed Zoom app unless you need to create webinars, because your own Zoom app needs Zoom's full review and a redirect domain you own before anyone outside your Zoom account can connect.",
+    "after": "Start on Composio's managed Zoom app unless you need webinars: your own Zoom app reaches outside users only through a capped beta URL Zoom must approve, or after Zoom's full review, which checks at submission that you own the redirect domain.",
+    "source": "https://developers.zoom.us/docs/distribute/sharing-private-and-beta-apps.md",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "zoom",
+    "claim": "Second check: Composio box own_vs_managed: use before review",
+    "outcome": "corrected",
+    "before": "Your own app is worse until Zoom approves it: only your own Zoom account can use it before review, and the review needs a redirect domain you own. Its one gain is scope control; a Composio contributor confirmed on GitHub (1 report) that webinar:write needs your own app.",
+    "after": "Your own app is worse until Zoom approves it: before a beta URL is approved or the review passes, only your own Zoom account can use it, and the review needs a redirect domain you own. Its one gain is scope control; a Composio contributor confirmed on GitHub (1 report) that webinar:write needs your own app.",
+    "source": "https://developers.zoom.us/docs/distribute/sharing-private-and-beta-apps.md",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "zoom",
+    "claim": "Second check: Step actor: connect and consent",
+    "outcome": "corrected",
+    "before": "agent: Create a Composio auth config with the Development client ID and secret, then add the app to your own account from Local Test and connect.",
+    "after": "agent: Create a Composio auth config with the Development client ID and secret. / you: Add the app to your own account from Local Test, connect through Composio and approve the consent screen yourself.",
+    "source": "https://developers.zoom.us/docs/integrations/create.md",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "zoom",
+    "claim": "Second check: Step actor: choose listed or unlisted",
+    "outcome": "corrected",
+    "before": "agent: Choose listed or unlisted.",
+    "after": "you: Choose listed or unlisted.",
+    "source": "https://developers.zoom.us/docs/distribute/app-review-process.md",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "zoom",
+    "claim": "Second check: Unlimited stage time: thread count and shortest wait",
+    "outcome": "corrected",
+    "before": "Expect weeks. Zoom staff wrote on Nov 20, 2026 that all reviews are significantly delayed, and 6 independent devforum threads from Oct to Dec 2026 report waits of 2 weeks to about a month. One app was approved 8 days after submission.",
+    "after": "Expect weeks. Zoom staff wrote on Nov 20, 2026 that all reviews are significantly delayed, and 5 devforum threads from Oct to Dec 2026 report waits of about a week to about a month.",
+    "source": "https://devforum.zoom.us/t/app-marketplace-review-delay-wisprdraft-pending-approval-for-over-a-week/147808",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "zoom",
+    "claim": "Second check: Eval fact: who can use your own app before review",
+    "outcome": "corrected",
+    "before": "Before anyone outside your own Zoom account can use your own Zoom app, it must pass Zoom's Marketplace review, including a security review with OWASP Top 10 testing, and unlisted apps get the same review.",
+    "after": "Outside users can use your own Zoom app only through a beta authorization URL Zoom approves (capped installs) or after Zoom's Marketplace review, which includes a security review with OWASP Top 10 testing; unlisted apps get the same review.",
+    "source": "https://developers.zoom.us/docs/distribute/sharing-private-and-beta-apps.md",
+    "checked_on": "2026-12-06"
   }
 ]
