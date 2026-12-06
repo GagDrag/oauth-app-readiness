@@ -50,6 +50,12 @@ describe('writeDraft number guard', () => {
     { id: 'c2', section: 'traction_gate', level: 'docs', text: 'Submissions need a minimum number of active installs.', citations: [{ url: 'https://docs.slack.dev/c', cited_text: 'installed on 10 or more active workspaces' }] },
     { id: 'c3', section: 'limited', level: 'docs', text: 'Marketplace apps get up to 1000 objects per request.', citations: [] },
     { id: 'c4', section: 'traction_gate', level: 'docs', text: 'The minimum was cut to 5 workspaces in 2025.', citations: [] },
+    { id: 'c5', section: 'steps', level: 'docs', text: 'Apps use OAuth 2.0 (3LO) and need an app icon of 1024x1024 pixels.', citations: [] },
+    { id: 'c6', section: 'limited', level: 'docs', text: 'An unlisted app can be installed in up to 50 accounts, and each plan includes 5 GB of egress.', citations: [] },
+    { id: 'c7', section: 'limited', level: 'docs', text: 'Before review, up to 25 workspaces can install the app. Review takes 10 business days.', citations: [] },
+    { id: 'c8', section: 'upcoming', level: 'docs', text: 'The old API stops working on March 15, 2026 and the legacy endpoint was retired in Q1 2026.', citations: [] },
+    { id: 'c9', section: 'limited', level: 'docs', text: 'Up to 2,000 users can connect, and tokens expire after 60 days.', citations: [] },
+    { id: 'c10', section: 'cost', level: 'docs', text: 'The free plan allows 100k requests per month.', citations: [] },
   ];
   const withText = (summary: { text: string; refs: string[] }, gotchas: { text: string; refs: string[] }[] = []) => ({ ...validDraft, summary, gotchas });
 
@@ -91,9 +97,56 @@ describe('writeDraft number guard', () => {
     expect(draft.summary.text).toBe(claims[1].text);
   });
 
-  it('joins the texts of several referenced claims', async () => {
+  it('keeps the sentences whose numbers are supported and drops the others, so the text stays short', async () => {
+    const { draft } = await guard(withText({ text: 'Review takes up to 10 weeks. You need 7 active workspaces.', refs: ['c1', 'c2'] }));
+    expect(draft.summary.text).toBe('Review takes up to 10 weeks.');
+  });
+
+  it('falls back to the first referenced claim, not all of them joined, when no sentence survives', async () => {
     const { draft } = await guard(withText({ text: 'Needs 3 workspaces and 2 weeks.', refs: ['c2', 'c4'] }));
-    expect(draft.summary.text).toBe(`${claims[1].text} ${claims[3].text}`);
+    expect(draft.summary.text).toBe(claims[1].text);
+  });
+
+  it('falls back to the first referenced claim when the first sentence fails, so a sentence never loses its context', async () => {
+    const { draft } = await guard(withText({ text: 'Most apps are approved in 3 days. Apps with restricted scopes are not.', refs: ['c1'] }));
+    expect(draft.summary.text).toBe(claims[0].text);
+  });
+
+  it.each([
+    ['a function word that can introduce a unit (10 of against 10 business days)', 'Up to 10 of your customers can install it before review.', 'c7'],
+    ['an ordinal (31st against 15)', 'The old API stops working on March 31st, 2026.', 'c8'],
+    ['a quarter (Q3 against Q1)', 'The legacy endpoint was retired in Q3 2026.', 'c8'],
+    ['a year-shaped count (2000 requests against 2,000 users)', 'Up to 2000 requests per day.', 'c9'],
+    ['a unit outside the list (6mo against 60 days)', 'Tokens expire after 6mo.', 'c9'],
+    ['"or" before a unit (10 or more weeks against 10 business days)', 'Review takes 10 or more weeks.', 'c7'],
+    ['"or" before a count (25 or fewer users against 25 workspaces)', 'Up to 25 or fewer users can install it before review.', 'c7'],
+    ['the word after a glued unit (100k users against 100k requests)', 'The free plan allows 100k users.', 'c10'],
+  ])('fires on %s', async (_, text, ref) => {
+    const { draft, logs } = await guard(withText({ text, refs: [ref] }));
+    expect(draft.summary.text).toBe(claims.find((c) => c.id === ref)!.text);
+    expect(logs).toHaveLength(1);
+  });
+
+  it('does not fire on identifiers (3LO, 1024x1024), a function word after a number, or a year before a word', async () => {
+    const ok = withText({ text: 'In 2025 Acme cut the minimum to 5 workspaces.', refs: ['c4'] }, [
+      { text: 'Use 3LO apps with a 1024x1024 icon.', refs: ['c5'] },
+      { text: 'Up to 50 with no listing.', refs: ['c6'] },
+    ]);
+    const { draft, logs } = await guard(ok);
+    expect(draft).toEqual(ok);
+    expect(logs).toHaveLength(0);
+  });
+
+  it('accepts a glued unit with the same word after it (100k requests)', async () => {
+    const ok = withText({ text: 'The free plan allows 100k requests per month.', refs: ['c10'] });
+    expect((await guard(ok)).draft).toEqual(ok);
+  });
+
+  it('still checks a unit written against the number (50GB against 5 GB)', async () => {
+    const ok = withText({ text: 'Each plan includes 5GB of egress.', refs: ['c6'] });
+    expect((await guard(ok)).draft).toEqual(ok);
+    const { draft } = await guard(withText({ text: 'Each plan includes 50GB of egress.', refs: ['c6'] }));
+    expect(draft.summary.text).toBe(claims[5].text);
   });
 
   it('leaves claims without refs or without numbers alone', async () => {
