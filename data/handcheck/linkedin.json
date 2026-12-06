@@ -214,5 +214,113 @@
     "after": "No fee found for API access on the open products or Community Management.",
     "source": "https://learn.microsoft.com/en-us/linkedin/marketing/increasing-access",
     "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "linkedin",
+    "claim": "Second check: S10 reports attributed to what they cover; no tier named",
+    "outcome": "corrected",
+    "before": "[community] Standard tier needs a second review with a screencast. LinkedIn publishes no time. Reports range widely: 1 developer still waiting after 3 months (Reddit, via a vendor blog); 2 vendor blogs say one to four weeks and three to four months.",
+    "after": "[community] Standard tier needs a second review. The reports found do not name a tier: 1 developer was still waiting after 3 months for Community Management approval (Reddit, via a vendor blog); 1 vendor blog says the access request review commonly takes one to four weeks; another says to plan three to four months for LinkedIn partner approval in general.",
+    "source": "https://envoapi.com/blog/linkedin-api-key",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "linkedin",
+    "claim": "Second check: S11 wait reports now quote the waits",
+    "outcome": "corrected",
+    "before": "[community] No call works until LinkedIn approves the Development tier, and LinkedIn publishes no time. 3 developer reports (GitHub, 2026) were still waiting with no answer, since 2026-07-20, 2026-11-04 and 2026-12-01.",
+    "after": "[community] No call works until LinkedIn approves the Development tier, and LinkedIn publishes no time. 3 developer reports (GitHub, 2026) were still waiting: one submitted on 2026-07-20, one opened on 2026-11-04, one wrote on 2026-12-01 that it was waiting on review.",
+    "source": "https://github.com/msmalley/smalley-website/issues/31",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "linkedin",
+    "claim": "Second check: S11 Community Management bands",
+    "outcome": "corrected",
+    "before": "own_account weeks, limited weeks, unlimited months",
+    "after": "all three unknown: LinkedIn publishes no time and one report has been open 4.5 months",
+    "source": "https://github.com/msmalley/smalley-website/issues/31",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "linkedin",
+    "claim": "Second check: N1 429 quote",
+    "outcome": "corrected",
+    "before": "[docs] Move to your own OAuth app when you hit 429 errors on the shared app, want your own name on the consent screen, or need Company Page scopes. Every connected user must reconnect when you move.",
+    "after": "[docs] Move to your own OAuth app when you hit 429 errors on the shared app, want your own name on the consent screen, or need Company Page scopes. Every connected user must reconnect when you move. (text unchanged; a quote that states this was added)",
+    "source": "https://docs.composio.dev/toolkits/linkedin.md",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "linkedin",
+    "claim": "Second check: Rule 6 Composio box: one decision sentence, no-review quote added",
+    "outcome": "corrected",
+    "before": "[docs] Your own app is better here. The default scopes need no review, so you get your own rate limits and your own name and logo for minutes of setup.",
+    "after": "[docs] Use your own OAuth app for production: Composio recommends it to avoid the shared app's rate limits and show your own name and logo, and the default scopes need no LinkedIn review.",
+    "source": "https://docs.composio.dev/toolkits/linkedin.md",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "linkedin",
+    "claim": "Second check: N2 negative split out of docs claim",
+    "outcome": "corrected",
+    "before": "[docs] No public API creates LinkedIn apps. The Provisioning API needs a parent app set up by LinkedIn Partner Engineering, so an agent needs a logged-in browser for the portal.",
+    "after": "[docs] The Provisioning API, which creates apps, needs a parent app set up by LinkedIn Partner Engineering.",
+    "source": "https://learn.microsoft.com/en-us/linkedin/shared/authentication/provisioning-api",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "linkedin",
+    "claim": "Second check: N2 negative removed from docs claim",
+    "outcome": "corrected",
+    "before": "[docs] Composio's page says w_member_social and r_organization_admin cannot be used together. LinkedIn's own docs do not say this.",
+    "after": "[docs] Composio's page says w_member_social and r_organization_admin cannot be used together.",
+    "source": "https://docs.composio.dev/toolkits/linkedin.md",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "linkedin",
+    "claim": "Second check: N3 effort estimate removed",
+    "outcome": "corrected",
+    "before": "[docs] Minutes. Both products are Open Permissions: you add them to your app yourself, with no review.",
+    "after": "[docs] Both products are Open Permissions: you add them to your app yourself, with no review.",
+    "source": "https://learn.microsoft.com/en-us/linkedin/shared/authentication/getting-access",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "linkedin",
+    "claim": "Second check: N4 tense and date match the quote",
+    "outcome": "corrected",
+    "before": "[docs] Marketing API version 202601, used by Community Management, is sunset.",
+    "after": "[docs] Marketing API version 202601, used by Community Management, will be sunset on January 15, 2027.",
+    "source": "https://learn.microsoft.com/en-us/linkedin/marketing/community-management-app-review",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "linkedin",
+    "claim": "Second check: S1 step: creating the second app needs the signed-in Developer Portal",
+    "outcome": "corrected",
+    "before": "[agent] For Company Pages: create a second, new app with no other products for the Community Management request.",
+    "after": "[you] For Company Pages: create a second, new app with no other products for the Community Management request.",
+    "source": "https://learn.microsoft.com/en-us/linkedin/marketing/community-management/community-management-overview",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "linkedin",
+    "claim": "Second check: S1 and rule 5 step: split auth config from pasting the secret",
+    "outcome": "corrected",
+    "before": "[agent] Register the redirect URI your Composio auth config shows, then create the auth config with your client ID and secret. The two must match exactly.",
+    "after": "[agent] Create the LinkedIn auth config in Composio for your own app and read the redirect URI it shows. / [you] Register that redirect URI in the LinkedIn app and paste the client ID and secret into the auth config yourself. The two must match exactly.",
+    "source": "https://docs.composio.dev/toolkits/linkedin.md",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "linkedin",
+    "claim": "Second check: S1 step: creating the app needs the signed-in Developer Portal and a Page",
+    "outcome": "corrected",
+    "before": "[agent] Create the app (name, Page, privacy policy URL, logo) and add Sign In with LinkedIn using OpenID Connect and Share on LinkedIn. Both are granted without review.",
+    "after": "[you] Create the app (name, Page, privacy policy URL, logo) and add Sign In with LinkedIn using OpenID Connect and Share on LinkedIn. Both are granted without review.",
+    "source": "https://learn.microsoft.com/en-us/linkedin/shared/authentication/getting-access",
+    "checked_on": "2026-12-06"
   }
 ]

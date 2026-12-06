@@ -81,7 +81,7 @@
             },
             "conditions": [
               {
-                "text": "A new Meta app can't set up Instagram Login, the setup these permissions belong to. It gets Unified Login, which needs the app to be owned by a business portfolio.",
+                "text": "A new Meta app can't set up Instagram Login, which is where the instagram_business_* permissions Composio requests belong. It gets Unified Login, which needs the app to be owned by a business portfolio.",
                 "level": "docs",
                 "sources": [
                   {
@@ -91,6 +91,10 @@
                   {
                     "url": "https://developers.facebook.com/documentation/instagram-platform/instagram-api-with-unified-login/get-started.md",
                     "quote": "The app must be owned by a business portfolio."
+                  },
+                  {
+                    "url": "https://developers.facebook.com/documentation/instagram-platform/instagram-api-with-instagram-login/migration-guide.md",
+                    "quote": "apps that use the Instagram API with Instagram Login (graph.instagram.com and instagram_business_* permissions)"
                   }
                 ],
                 "checked_on": "2026-12-06",
@@ -158,7 +162,7 @@
           "unlimited": {
             "band": "weeks",
             "time": {
-              "text": "Meta's docs say a review decision usually comes in under a week, often 2-3 days, per submission, plus Business Verification, for which Meta gives no time.",
+              "text": "Meta's docs say a review decision usually comes in under a week, often 2-3 days, per submission.",
               "level": "docs",
               "sources": [
                 {
@@ -175,7 +179,7 @@
             },
             "conditions": [
               {
-                "text": "3 vendor blogs (2026) report that Meta's App Review dashboard now estimates about 20 days per round, against the docs' one week. They disagree on when it changed (June, August or November 2026) and on days or business days. We could not see the dashboard.",
+                "text": "3 vendor blogs (2026) report that Meta's App Review dashboard now estimates about 20 days per round, against the docs' one week. They disagree on timing and wording: one says the dashboard changed on 2 June 2026, one dated 4 August 2026 reports a 20-day wait, and one saw 20 business days on 4 November 2026. We could not see the dashboard.",
                 "level": "community",
                 "sources": [
                   {
@@ -189,6 +193,14 @@
                   {
                     "url": "https://bundle.social/blog/meta-app-review-20-days",
                     "quote": "Meta is now explicitly telling developers to expect a 20-day wait for most submissions."
+                  },
+                  {
+                    "url": "https://www.saurabhdhar.com/blog/meta-app-review-20-days-2026-what-changed",
+                    "quote": "Meta App Official Dashboard updated 2nd June 2026"
+                  },
+                  {
+                    "url": "https://bundle.social/blog/meta-app-review-20-days",
+                    "quote": "August 4, 2026"
                   }
                 ],
                 "checked_on": "2026-12-06",
@@ -275,12 +287,16 @@
           "limited": {
             "band": "minutes",
             "time": {
-              "text": "In Development mode only people with a role on the app can log in.",
+              "text": "In Development mode the app can only request permissions from people with a role on the app.",
               "level": "docs",
               "sources": [
                 {
-                  "url": "https://developers.facebook.com/docs/graph-api/overview/access-levels",
-                  "quote": "Permissions with Standard Access, however, can only be requested from app users who have a role on the requesting app"
+                  "url": "https://developers.facebook.com/documentation/development/build-and-test/app-modes.md",
+                  "quote": "Apps in Development mode can only request permissions from role users"
+                },
+                {
+                  "url": "https://developers.facebook.com/documentation/development/build-and-test/app-modes.md",
+                  "quote": "Any data generated while an app is in Development mode, such as test posts, can only be seen by role users."
                 }
               ],
               "checked_on": "2026-12-06",
@@ -308,8 +324,8 @@
           "unlimited": {
             "band": "unknown",
             "time": {
-              "text": "No App Review for public_profile and email. You switch them to Advanced Access and go Live; the wait is Business Verification, for which Meta gives no time.",
-              "level": "docs",
+              "text": "No App Review for public_profile and email. Whether Business Verification is also needed is unverified (see gotchas).",
+              "level": "unverified",
               "sources": [
                 {
                   "url": "https://developers.facebook.com/documentation/facebook-login/guides/permissions/review.md",
@@ -321,8 +337,8 @@
             },
             "conditions": [
               {
-                "text": "Meta's access-levels page says Business Verification is required for Advanced Access.",
-                "level": "docs",
+                "text": "Meta's access-levels page says Business Verification is required for Advanced Access, but that page covers apps created with an app type, so it may not apply to new use-case apps.",
+                "level": "unverified",
                 "sources": [
                   {
                     "url": "https://developers.facebook.com/docs/graph-api/overview/access-levels",
@@ -398,12 +414,16 @@
           "limited": {
             "band": "minutes",
             "time": {
-              "text": "In Development mode only people with a role on the app can log in.",
+              "text": "In Development mode the app can only request permissions from people with a role on the app.",
               "level": "docs",
               "sources": [
                 {
-                  "url": "https://developers.facebook.com/docs/graph-api/overview/access-levels",
-                  "quote": "Permissions with Standard Access, however, can only be requested from app users who have a role on the requesting app"
+                  "url": "https://developers.facebook.com/documentation/development/build-and-test/app-modes.md",
+                  "quote": "Apps in Development mode can only request permissions from role users"
+                },
+                {
+                  "url": "https://developers.facebook.com/documentation/development/build-and-test/app-modes.md",
+                  "quote": "Any data generated while an app is in Development mode, such as test posts, can only be seen by role users."
                 }
               ],
               "checked_on": "2026-12-06",
@@ -431,7 +451,7 @@
           "unlimited": {
             "band": "weeks",
             "time": {
-              "text": "Meta's docs say a review decision usually comes in under a week, often 2-3 days, per submission, plus Business Verification.",
+              "text": "Meta's docs say a review decision usually comes in under a week, often 2-3 days, per submission.",
               "level": "docs",
               "sources": [
                 {
@@ -448,7 +468,7 @@
             },
             "conditions": [
               {
-                "text": "3 vendor blogs (2026) report that Meta's App Review dashboard now estimates about 20 days per round, against the docs' one week. They disagree on when it changed (June, August or November 2026) and on days or business days. We could not see the dashboard.",
+                "text": "3 vendor blogs (2026) report that Meta's App Review dashboard now estimates about 20 days per round, against the docs' one week. They disagree on timing and wording: one says the dashboard changed on 2 June 2026, one dated 4 August 2026 reports a 20-day wait, and one saw 20 business days on 4 November 2026. We could not see the dashboard.",
                 "level": "community",
                 "sources": [
                   {
@@ -462,6 +482,14 @@
                   {
                     "url": "https://bundle.social/blog/meta-app-review-20-days",
                     "quote": "Meta is now explicitly telling developers to expect a 20-day wait for most submissions."
+                  },
+                  {
+                    "url": "https://www.saurabhdhar.com/blog/meta-app-review-20-days-2026-what-changed",
+                    "quote": "Meta App Official Dashboard updated 2nd June 2026"
+                  },
+                  {
+                    "url": "https://bundle.social/blog/meta-app-review-20-days",
+                    "quote": "August 4, 2026"
                   }
                 ],
                 "checked_on": "2026-12-06",
@@ -519,7 +547,7 @@
         "verify": "pending"
       },
       "move_when": {
-        "text": "Move to your own Meta app when you need your name on the consent screen or a permission the managed app lacks, such as comment management. Every user connected through the managed app must reconnect when you move.",
+        "text": "Move to your own Meta app when you need your name on the consent screen or a permission the managed app lacks, such as comment management, but only after a test connection shows Composio's auth config works with a Unified Login app (see blockers). Every user connected through the managed app must reconnect when you move.",
         "level": "docs",
         "sources": [
           {
@@ -535,7 +563,7 @@
         "verify": "pending"
       },
       "own_vs_managed": {
-        "text": "Your own app is harder here: it needs a business portfolio, Business Verification and App Review per permission, and a new Meta app can't set up the Instagram Login permissions Composio requests by default.",
+        "text": "Stay on the managed app: a new Meta app of your own can't set up the Instagram Login permissions Composio requests by default.",
         "level": "docs",
         "sources": [
           {
@@ -545,6 +573,10 @@
           {
             "url": "https://docs.composio.dev/toolkits/instagram",
             "quote": "instagram_business_basic,instagram_business_manage_messages,instagram_business_manage_comments,instagram_business_content_publish,instagram_business_manage_insights"
+          },
+          {
+            "url": "https://developers.facebook.com/documentation/instagram-platform/instagram-api-with-instagram-login/migration-guide.md",
+            "quote": "apps that use the Instagram API with Instagram Login (graph.instagram.com and instagram_business_* permissions)"
           }
         ],
         "checked_on": "2026-12-06",
@@ -640,7 +672,7 @@
         }
       },
       {
-        "actor": "agent",
+        "actor": "you",
         "stage": "own_account",
         "time": "5-15 min",
         "claim": {
@@ -661,7 +693,24 @@
         "stage": "own_account",
         "time": "2-5 min",
         "claim": {
-          "text": "Create an auth config in Composio with your app's client ID and secret, then copy the redirect URI it shows into the Meta app. The two must match exactly.",
+          "text": "Create the Instagram auth config in Composio for your own Meta app and read the redirect URI it shows.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://docs.composio.dev/docs/migration-guide/managed-to-own-app.md",
+              "quote": "The two values must match exactly."
+            }
+          ],
+          "checked_on": "2026-12-06",
+          "verify": "pending"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "own_account",
+        "time": "2-5 min",
+        "claim": {
+          "text": "Paste the app's client ID and secret into the auth config yourself, and the redirect URI into the Meta app. The two must match exactly.",
           "level": "docs",
           "sources": [
             {
@@ -746,7 +795,7 @@
         }
       },
       {
-        "actor": "agent",
+        "actor": "you",
         "stage": "unlimited",
         "time": "minutes",
         "claim": {
@@ -972,6 +1021,10 @@
         "sources": [
           {
             "url": "https://developers.facebook.com/documentation/development/maintaining-data-access.md",
+            "quote": "No app users have logged into the app in the last 90 days"
+          },
+          {
+            "url": "https://developers.facebook.com/documentation/development/maintaining-data-access.md",
             "quote": "Once an app has been deemed inactive, all access tokens associated with the app will be invalidated"
           }
         ],
@@ -985,6 +1038,10 @@
           {
             "url": "https://developers.facebook.com/documentation/resp-plat-initiatives/individual-processes/app-review.md",
             "quote": "Submissions in progress at one time | 3 | 3"
+          },
+          {
+            "url": "https://developers.facebook.com/documentation/resp-plat-initiatives/individual-processes/app-review.md",
+            "quote": "Submissions in any rolling 30-day period | 15 | 30"
           }
         ],
         "checked_on": "2026-12-06",
@@ -1020,6 +1077,14 @@
           {
             "url": "https://developers.facebook.com/documentation/instagram-platform/instagram-api-with-unified-login/get-started.md",
             "quote": "The ID of the configuration you selected in Step 1."
+          },
+          {
+            "url": "https://developers.facebook.com/documentation/instagram-platform/instagram-api-with-instagram-login/migration-guide.md",
+            "quote": "apps that use the Instagram API with Instagram Login (graph.instagram.com and instagram_business_* permissions)"
+          },
+          {
+            "url": "https://developers.facebook.com/documentation/instagram-platform/instagram-api-with-unified-login/permissions.md",
+            "quote": "These are the instagram_* permissions"
           }
         ],
         "checked_on": "2026-12-06",

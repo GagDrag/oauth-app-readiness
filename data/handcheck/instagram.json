@@ -223,5 +223,167 @@
     "after": "A BYO app created today would be Unified Login or Facebook Login, not Instagram Login.",
     "source": "https://developers.facebook.com/documentation/instagram-platform/instagram-api-with-instagram-login/migration-guide.md",
     "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "instagram",
+    "claim": "Second check: B1 Facebook Login public_profile/email unlimited time",
+    "outcome": "corrected",
+    "before": "[docs] No App Review for public_profile and email. You switch them to Advanced Access and go Live; the wait is Business Verification, for which Meta gives no time.",
+    "after": "[unverified] No App Review for public_profile and email. Whether Business Verification is also needed is unverified (see gotchas).",
+    "source": "https://developers.facebook.com/documentation/facebook-login/guides/permissions/review.md",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "instagram",
+    "claim": "Second check: B1 Business Verification condition on public_profile/email",
+    "outcome": "corrected",
+    "before": "[docs] Meta's access-levels page says Business Verification is required for Advanced Access.",
+    "after": "[unverified] Meta's access-levels page says Business Verification is required for Advanced Access, but that page covers apps created with an app type, so it may not apply to new use-case apps.",
+    "source": "https://developers.facebook.com/docs/graph-api/overview/access-levels",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "instagram",
+    "claim": "Second check: B1 Development mode limit, track 2",
+    "outcome": "corrected",
+    "before": "[docs] In Development mode only people with a role on the app can log in.",
+    "after": "[docs] In Development mode the app can only request permissions from people with a role on the app.",
+    "source": "https://developers.facebook.com/documentation/development/build-and-test/app-modes.md",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "instagram",
+    "claim": "Second check: B1 Development mode limit, track 3",
+    "outcome": "corrected",
+    "before": "[docs] In Development mode only people with a role on the app can log in.",
+    "after": "[docs] In Development mode the app can only request permissions from people with a role on the app.",
+    "source": "https://developers.facebook.com/documentation/development/build-and-test/app-modes.md",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "instagram",
+    "claim": "Second check: S8 Instagram Login permissions tied to instagram_business_*",
+    "outcome": "corrected",
+    "before": "[docs] A new Meta app can't set up Instagram Login, the setup these permissions belong to. It gets Unified Login, which needs the app to be owned by a business portfolio.",
+    "after": "[docs] A new Meta app can't set up Instagram Login, which is where the instagram_business_* permissions Composio requests belong. It gets Unified Login, which needs the app to be owned by a business portfolio.",
+    "source": "https://developers.facebook.com/documentation/instagram-platform/instagram-api-with-instagram-login/migration-guide.md",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "instagram",
+    "claim": "Second check: S8 Unified Login uses instagram_* permissions (quotes added)",
+    "outcome": "corrected",
+    "before": "[unverified] Composio's Instagram auth config defaults to Instagram Login permissions (instagram_business_*) and asks only for a client ID and secret. A new Meta app gets Unified Login, which uses instagram_* permissions and a config_id. Composio does not document this case, so make a test connection before you plan on your own app.",
+    "after": "[unverified] Composio's Instagram auth config defaults to Instagram Login permissions (instagram_business_*) and asks only for a client ID and secret. A new Meta app gets Unified Login, which uses instagram_* permissions and a config_id. Composio does not document this case, so make a test connection before you plan on your own app. (text unchanged; a quote that states this was added)",
+    "source": "https://docs.composio.dev/toolkits/instagram",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "instagram",
+    "claim": "Second check: S8 and rule 6 Composio box: one decision sentence",
+    "outcome": "corrected",
+    "before": "[docs] Your own app is harder here: it needs a business portfolio, Business Verification and App Review per permission, and a new Meta app can't set up the Instagram Login permissions Composio requests by default.",
+    "after": "[docs] Stay on the managed app: a new Meta app of your own can't set up the Instagram Login permissions Composio requests by default.",
+    "source": "https://developers.facebook.com/documentation/instagram-platform/instagram-api-with-instagram-login/migration-guide.md",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "instagram",
+    "claim": "Second check: S7 move_when now agrees with the blockers",
+    "outcome": "corrected",
+    "before": "[docs] Move to your own Meta app when you need your name on the consent screen or a permission the managed app lacks, such as comment management. Every user connected through the managed app must reconnect when you move.",
+    "after": "[docs] Move to your own Meta app when you need your name on the consent screen or a permission the managed app lacks, such as comment management, but only after a test connection shows Composio's auth config works with a Unified Login app (see blockers). Every user connected through the managed app must reconnect when you move.",
+    "source": "https://docs.composio.dev/toolkits/instagram.md",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "instagram",
+    "claim": "Second check: S9 negative removed from docs claim",
+    "outcome": "corrected",
+    "before": "[docs] Meta's docs say a review decision usually comes in under a week, often 2-3 days, per submission, plus Business Verification, for which Meta gives no time.",
+    "after": "[docs] Meta's docs say a review decision usually comes in under a week, often 2-3 days, per submission.",
+    "source": "https://developers.facebook.com/docs/resp-plat-initiatives/app-review/introduction",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "instagram",
+    "claim": "Second check: S9 Business Verification clause had no quote",
+    "outcome": "corrected",
+    "before": "[docs] Meta's docs say a review decision usually comes in under a week, often 2-3 days, per submission, plus Business Verification.",
+    "after": "[docs] Meta's docs say a review decision usually comes in under a week, often 2-3 days, per submission.",
+    "source": "https://developers.facebook.com/docs/resp-plat-initiatives/app-review/introduction",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "instagram",
+    "claim": "Second check: N1 submission limits quote",
+    "outcome": "corrected",
+    "before": "[docs] You can have at most 3 App Review submissions in progress and 15 per rolling 30 days per developer (30 per business portfolio).",
+    "after": "[docs] You can have at most 3 App Review submissions in progress and 15 per rolling 30 days per developer (30 per business portfolio). (text unchanged; a quote that states this was added)",
+    "source": "https://developers.facebook.com/documentation/resp-plat-initiatives/individual-processes/app-review.md",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "instagram",
+    "claim": "Second check: N1 90-day inactivity quote",
+    "outcome": "corrected",
+    "before": "[docs] An app with no logins, API calls or webhooks for 90 days is marked inactive and all its tokens are invalidated.",
+    "after": "[docs] An app with no logins, API calls or webhooks for 90 days is marked inactive and all its tokens are invalidated. (text unchanged; a quote that states this was added)",
+    "source": "https://developers.facebook.com/documentation/development/maintaining-data-access.md",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "instagram",
+    "claim": "Second check: N1 vendor blog dates attributed, track 1",
+    "outcome": "corrected",
+    "before": "[community] 3 vendor blogs (2026) report that Meta's App Review dashboard now estimates about 20 days per round, against the docs' one week. They disagree on when it changed (June, August or November 2026) and on days or business days. We could not see the dashboard.",
+    "after": "[community] 3 vendor blogs (2026) report that Meta's App Review dashboard now estimates about 20 days per round, against the docs' one week. They disagree on timing and wording: one says the dashboard changed on 2 June 2026, one dated 4 August 2026 reports a 20-day wait, and one saw 20 business days on 4 November 2026. We could not see the dashboard.",
+    "source": "https://www.saurabhdhar.com/blog/meta-app-review-20-days-2026-what-changed",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "instagram",
+    "claim": "Second check: N1 vendor blog dates attributed, track 3",
+    "outcome": "corrected",
+    "before": "[community] 3 vendor blogs (2026) report that Meta's App Review dashboard now estimates about 20 days per round, against the docs' one week. They disagree on when it changed (June, August or November 2026) and on days or business days. We could not see the dashboard.",
+    "after": "[community] 3 vendor blogs (2026) report that Meta's App Review dashboard now estimates about 20 days per round, against the docs' one week. They disagree on timing and wording: one says the dashboard changed on 2 June 2026, one dated 4 August 2026 reports a 20-day wait, and one saw 20 business days on 4 November 2026. We could not see the dashboard.",
+    "source": "https://www.saurabhdhar.com/blog/meta-app-review-20-days-2026-what-changed",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "instagram",
+    "claim": "Second check: S1 step: switch to Live mode needs the signed-in Meta dashboard",
+    "outcome": "corrected",
+    "before": "[agent] Switch the app to Live mode only after App Review. Going Live early can make the app unusable even for role users.",
+    "after": "[you] Switch the app to Live mode only after App Review. Going Live early can make the app unusable even for role users.",
+    "source": "https://developers.facebook.com/documentation/resp-plat-initiatives/individual-processes/app-review/submission-guide.md",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "instagram",
+    "claim": "Second check: S1 and rule 5 step: split Composio config from pasting the secret",
+    "outcome": "corrected",
+    "before": "[agent] Create an auth config in Composio with your app's client ID and secret, then copy the redirect URI it shows into the Meta app. The two must match exactly.",
+    "after": "[agent] Create the Instagram auth config in Composio for your own Meta app and read the redirect URI it shows. / [you] Paste the app's client ID and secret into the auth config yourself, and the redirect URI into the Meta app. The two must match exactly.",
+    "source": "https://docs.composio.dev/docs/migration-guide/managed-to-own-app.md",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "instagram",
+    "claim": "Second check: S1 step: creating the Meta app needs the signed-in Meta dashboard",
+    "outcome": "corrected",
+    "before": "[agent] Create the app with the use case you need (Instagram, or Facebook Login). Choose carefully: a use case cannot be removed later.",
+    "after": "[you] Create the app with the use case you need (Instagram, or Facebook Login). Choose carefully: a use case cannot be removed later.",
+    "source": "https://developers.facebook.com/documentation/development/create-an-app.md",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "instagram",
+    "claim": "Second check: N5 eval fact 5 on review time",
+    "outcome": "corrected",
+    "before": "Meta's docs say an App Review decision usually comes in under a week, often 2-3 days, per submission.",
+    "after": "Meta's docs say an App Review decision usually comes in under a week, often 2-3 days, per submission, while 3 vendor blogs (2026) report Meta's dashboard now estimates about 20 days.",
+    "source": "https://developers.facebook.com/docs/resp-plat-initiatives/app-review/introduction",
+    "checked_on": "2026-12-06"
   }
 ]

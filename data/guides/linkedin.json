@@ -51,6 +51,14 @@
         "checked": [
           "https://docs.composio.dev/toolkits/linkedin.md"
         ]
+      },
+      {
+        "section": "gotchas",
+        "what": "A LinkedIn page that says w_member_social and r_organization_admin cannot be used together.",
+        "checked": [
+          "https://learn.microsoft.com/en-us/linkedin/shared/authentication/getting-access",
+          "https://docs.composio.dev/toolkits/linkedin.md"
+        ]
       }
     ],
     "field_notes": [],
@@ -83,7 +91,7 @@
           "own_account": {
             "band": "minutes",
             "time": {
-              "text": "Minutes. Both products are Open Permissions: you add them to your app yourself, with no review.",
+              "text": "Both products are Open Permissions: you add them to your app yourself, with no review.",
               "level": "docs",
               "sources": [
                 {
@@ -192,22 +200,26 @@
         "cost_to_unlimited": "none",
         "stages": {
           "own_account": {
-            "band": "weeks",
+            "band": "unknown",
             "time": {
-              "text": "No call works until LinkedIn approves the Development tier, and LinkedIn publishes no time. 3 developer reports (GitHub, 2026) were still waiting with no answer, since 2026-07-20, 2026-11-04 and 2026-12-01.",
+              "text": "No call works until LinkedIn approves the Development tier, and LinkedIn publishes no time. 3 developer reports (GitHub, 2026) were still waiting: one submitted on 2026-07-20, one opened on 2026-11-04, one wrote on 2026-12-01 that it was waiting on review.",
               "level": "community",
               "sources": [
                 {
                   "url": "https://github.com/msmalley/smalley-website/issues/31",
-                  "quote": "3. Awaiting LinkedIn approval (email from Microsoft Vetting Services)"
+                  "quote": "requested Community Management API access (submitted 2026-07-20)"
+                },
+                {
+                  "url": "https://github.com/msmalley/smalley-website/issues/31",
+                  "quote": "Awaiting LinkedIn approval"
                 },
                 {
                   "url": "https://github.com/PlaybookMediaLLC/shots/issues/417",
-                  "quote": "LinkedIn requires that API to be the only product on its app, so Shots uses a separate app for Pages."
+                  "quote": "LinkedIn is reviewing access"
                 },
                 {
                   "url": "https://github.com/Derinbay-Labs/halimiz-podcast/issues/54",
-                  "quote": "Approval has no published lead time; plan for several weeks, so apply early."
+                  "quote": "waiting on LinkedIn's review"
                 }
               ],
               "checked_on": "2026-12-06",
@@ -261,7 +273,7 @@
             ]
           },
           "limited": {
-            "band": "weeks",
+            "band": "unknown",
             "time": {
               "text": "The Development tier opens on approval. It is for building and testing, with call limits.",
               "level": "docs",
@@ -306,14 +318,14 @@
             ]
           },
           "unlimited": {
-            "band": "months",
+            "band": "unknown",
             "time": {
-              "text": "Standard tier needs a second review with a screencast. LinkedIn publishes no time. Reports range widely: 1 developer still waiting after 3 months (Reddit, via a vendor blog); 2 vendor blogs say one to four weeks and three to four months.",
+              "text": "Standard tier needs a second review. The reports found do not name a tier: 1 developer was still waiting after 3 months for Community Management approval (Reddit, via a vendor blog); 1 vendor blog says the access request review commonly takes one to four weeks; another says to plan three to four months for LinkedIn partner approval in general.",
               "level": "community",
               "sources": [
                 {
                   "url": "https://envoapi.com/blog/linkedin-api-key",
-                  "quote": "It’s been 3 months now."
+                  "quote": "struggling to get the API approved for LinkedIn community management. It's been 3 months now"
                 },
                 {
                   "url": "https://singhamandeep.com/linkedin-community-management-api-access/",
@@ -389,6 +401,10 @@
         "sources": [
           {
             "url": "https://docs.composio.dev/toolkits/linkedin.md",
+            "quote": "Why am I getting 429 rate limit errors on LinkedIn?"
+          },
+          {
+            "url": "https://docs.composio.dev/toolkits/linkedin.md",
             "quote": "The default OAuth app is shared across users and has strict rate limits."
           },
           {
@@ -400,12 +416,16 @@
         "verify": "pending"
       },
       "own_vs_managed": {
-        "text": "Your own app is better here. The default scopes need no review, so you get your own rate limits and your own name and logo for minutes of setup.",
+        "text": "Use your own OAuth app for production: Composio recommends it to avoid the shared app's rate limits and show your own name and logo, and the default scopes need no LinkedIn review.",
         "level": "docs",
         "sources": [
           {
             "url": "https://docs.composio.dev/toolkits/linkedin.md",
             "quote": "Use your own LinkedIn app for production, to avoid the shared app's rate limits and to show your own app name and logo on the consent screen."
+          },
+          {
+            "url": "https://learn.microsoft.com/en-us/linkedin/shared/authentication/getting-access",
+            "quote": "Open Permissions are the only permissions that are available to all developers without special approval."
           }
         ],
         "checked_on": "2026-12-06",
@@ -446,7 +466,7 @@
         }
       },
       {
-        "actor": "agent",
+        "actor": "you",
         "stage": "own_account",
         "time": "5 min",
         "claim": {
@@ -477,9 +497,26 @@
       {
         "actor": "agent",
         "stage": "own_account",
+        "time": "2 min",
+        "claim": {
+          "text": "Create the LinkedIn auth config in Composio for your own app and read the redirect URI it shows.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://docs.composio.dev/toolkits/linkedin.md",
+              "quote": "It must exactly match the `oauth_redirect_uri` field in your Composio auth config."
+            }
+          ],
+          "checked_on": "2026-12-06",
+          "verify": "pending"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "own_account",
         "time": "2-5 min",
         "claim": {
-          "text": "Register the redirect URI your Composio auth config shows, then create the auth config with your client ID and secret. The two must match exactly.",
+          "text": "Register that redirect URI in the LinkedIn app and paste the client ID and secret into the auth config yourself. The two must match exactly.",
           "level": "docs",
           "sources": [
             {
@@ -504,7 +541,7 @@
         }
       },
       {
-        "actor": "agent",
+        "actor": "you",
         "stage": "own_account",
         "time": "5 min",
         "claim": {
@@ -757,7 +794,7 @@
         "verify": "pending"
       },
       {
-        "text": "Composio's page says w_member_social and r_organization_admin cannot be used together. LinkedIn's own docs do not say this.",
+        "text": "Composio's page says w_member_social and r_organization_admin cannot be used together.",
         "level": "docs",
         "sources": [
           {
@@ -809,7 +846,7 @@
       {
         "date": "2027-01-15",
         "claim": {
-          "text": "Marketing API version 202601, used by Community Management, is sunset.",
+          "text": "Marketing API version 202601, used by Community Management, will be sunset on January 15, 2027.",
           "level": "docs",
           "sources": [
             {
@@ -854,7 +891,7 @@
     ],
     "agent_can": [
       {
-        "text": "No public API creates LinkedIn apps. The Provisioning API needs a parent app set up by LinkedIn Partner Engineering, so an agent needs a logged-in browser for the portal.",
+        "text": "The Provisioning API, which creates apps, needs a parent app set up by LinkedIn Partner Engineering.",
         "level": "docs",
         "sources": [
           {
@@ -864,6 +901,13 @@
         ],
         "checked_on": "2026-12-06",
         "verify": "pending"
+      },
+      {
+        "text": "No public API to create LinkedIn apps was found, so an agent needs a browser a human has signed in to the Developer Portal.",
+        "level": "unverified",
+        "sources": [],
+        "checked_on": "2026-12-06",
+        "verify": "no_source"
       },
       {
         "text": "A human must log in, accept the legal terms and, for Community Management, approve the Page verification, verify the business email and record the screencast.",

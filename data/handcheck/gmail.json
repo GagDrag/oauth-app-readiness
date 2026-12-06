@@ -178,5 +178,140 @@
     "after": "Docs: Google makes you verify every domain on the OAuth client and you cannot verify composio.dev; Composio documents a 302 callback forwarder on your own domain. Shown as a step and a gotcha.",
     "source": "https://composio.dev/auth/gmail",
     "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "gmail",
+    "claim": "Second check: S2 CASA price quotes now hold the prices",
+    "outcome": "corrected",
+    "before": "[community] One authorised lab (TAC) lists 4,500 US dollars a year for AL2, and 675 to 855 for AL1. This is one lab's own price page (1 source, checked 2026-12-06); other labs charge differently.",
+    "after": "[community] One authorised lab (TAC) lists 4,500 US dollars a year for AL2, and 675 to 855 for AL1. This is one lab's own price page; other labs' prices were not checked.",
+    "source": "https://casa.tacsecurity.com/",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "gmail",
+    "claim": "Second check: S3 negative split out of docs claim",
+    "outcome": "corrected",
+    "before": "[docs] No API creates a general OAuth client: the only one, the IAP OAuth Admin API, was shut down on March 19, 2026. An agent needs a signed-in browser for the console.",
+    "after": "[docs] Google shut down the IAP OAuth Admin API on March 19, 2026, so it can no longer create OAuth clients.",
+    "source": "https://docs.cloud.google.com/iap/docs/programmatic-oauth-clients",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "gmail",
+    "claim": "Second check: S4 internal agentic use: MCP only, not the quota line",
+    "outcome": "corrected",
+    "before": "[docs] Google's quota page says that from February 1, 2027, external AI agents calling Workspace REST APIs directly are limited to Standard Tier quotas. The page does not define \"external\"; internal agentic use is exempt.",
+    "after": "[docs] Google's quota page says that from February 1, 2027, external AI agents calling Workspace REST APIs directly are limited to Standard Tier quotas. It also says internal agentic use need not use MCP.",
+    "source": "https://developers.google.com/workspace/guides/quota-pricing",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "gmail",
+    "claim": "Second check: S5 rejection quote now supports the claim",
+    "outcome": "corrected",
+    "before": "[docs] If Google rejects the app, users lose access to the unapproved scopes until you fix and resubmit.",
+    "after": "[docs] If Google rejects the app for sensitive or restricted scopes, users lose access to those unapproved scopes.",
+    "source": "https://support.google.com/cloud/answer/13463817",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "gmail",
+    "claim": "Second check: S6 Composio today: full quote, one decision sentence",
+    "outcome": "corrected",
+    "before": "[docs] Gmail has a Composio managed app, so you can connect users today. Its Google request quota is shared with every Composio customer, and adding a scope such as gmail.settings.basic can hit Google's app-blocked screen on it.",
+    "after": "[docs] Start on Composio's managed Gmail app today; it shares Google's request quota with every Composio customer.",
+    "source": "https://docs.composio.dev/toolkits/gmail.md",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "gmail",
+    "claim": "Second check: Rule 6 Composio box: one decision sentence",
+    "outcome": "corrected",
+    "before": "[docs] Your own app is harder here: with Composio's default scopes you must pass restricted-scope verification and the security assessment yourself, on a domain you own. It is better once the shared quota or the managed app's scopes hold you back.",
+    "after": "[docs] Stay on the managed app until its shared quota or scopes hold you back, because your own app with Composio's default scopes needs restricted-scope verification and a security assessment.",
+    "source": "https://docs.composio.dev/toolkits/gmail.md",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "gmail",
+    "claim": "Second check: N1 brand verification days quote",
+    "outcome": "corrected",
+    "before": "[community] Google estimates 2-3 business days for brand verification and 6 weeks for restricted-scope verification, and says these estimates are not guaranteed. 3 developer reports (2026) took longer: about 2 to 3 months, or 6+ weeks with no answer after one resubmission.",
+    "after": "[community] Google estimates 2-3 business days for brand verification and 6 weeks for restricted-scope verification, and says these estimates are not guaranteed. 3 developer reports (2026) took longer: about 2 to 3 months, or 6+ weeks with no answer after one resubmission. (text unchanged; a quote that states this was added)",
+    "source": "https://support.google.com/cloud/answer/13463817",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "gmail",
+    "claim": "Second check: N1 Addendum date quote",
+    "outcome": "corrected",
+    "before": "[docs] Google's Workspace AI Tools Addendum (last modified November 24, 2026) says a tool that obtains Workspace user data must use a Google MCP where it is or is driven by an AI agent.",
+    "after": "[docs] Google's Workspace AI Tools Addendum (last modified November 24, 2026) says a tool that obtains Workspace user data must use a Google MCP where it is or is driven by an AI agent. (text unchanged; a quote that states this was added)",
+    "source": "https://workspace.google.com/terms/ai-tools/",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "gmail",
+    "claim": "Second check: N3 effort estimate removed from docs claim, track 1",
+    "outcome": "corrected",
+    "before": "[docs] Minutes, with no Google wait. Personal mode (only the Google account that created the app) needs no verification and has no user cap.",
+    "after": "[docs] Personal mode (only the Google account that created the app) needs no verification and has no user cap.",
+    "source": "https://support.google.com/cloud/answer/15549945",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "gmail",
+    "claim": "Second check: N3 effort estimate removed, limited, track 1",
+    "outcome": "corrected",
+    "before": "[docs] Minutes: you can publish the app to production before verification. Publishing does not verify it.",
+    "after": "[docs] You can publish the app to production before verification. Publishing does not verify it.",
+    "source": "https://docs.composio.dev/toolkits/gmail.md",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "gmail",
+    "claim": "Second check: N3 effort estimate removed from docs claim, track 2",
+    "outcome": "corrected",
+    "before": "[docs] Minutes, with no Google wait. Personal mode (only the Google account that created the app) needs no verification and has no user cap.",
+    "after": "[docs] Personal mode (only the Google account that created the app) needs no verification and has no user cap.",
+    "source": "https://support.google.com/cloud/answer/15549945",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "gmail",
+    "claim": "Second check: N3 effort estimate removed, limited, track 2",
+    "outcome": "corrected",
+    "before": "[docs] Minutes: you can publish the app to production before verification. Publishing does not verify it.",
+    "after": "[docs] You can publish the app to production before verification. Publishing does not verify it.",
+    "source": "https://docs.composio.dev/toolkits/gmail.md",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "gmail",
+    "claim": "Second check: S1 step: publishing to production needs the signed-in Google console",
+    "outcome": "corrected",
+    "before": "[agent] Publish the External app to production to let outside users connect before verification, within the 100-user cap.",
+    "after": "[you] Publish the External app to production to let outside users connect before verification, within the 100-user cap.",
+    "source": "https://docs.composio.dev/toolkits/gmail.md",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "gmail",
+    "claim": "Second check: Rule 5 step: split auth config from pasting the secret",
+    "outcome": "corrected",
+    "before": "[agent] In Composio, create a Gmail auth config with your own client ID and secret and the same scopes you added in Google.",
+    "after": "[agent] In Composio, create a Gmail auth config for your own OAuth app with the same scopes you added in Google. / [you] Paste the client ID and secret into the auth config yourself.",
+    "source": "https://composio.dev/auth/gmail",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "gmail",
+    "claim": "Second check: S1 step: Google Cloud console work needs a signed-in Google account",
+    "outcome": "corrected",
+    "before": "[agent] In Google Cloud, create a project, enable the Gmail API, set branding and scopes, and create a Web application client with the redirect URI your Composio auth config shows.",
+    "after": "[you] In Google Cloud, create a project, enable the Gmail API, set branding and scopes, and create a Web application client with the redirect URI your Composio auth config shows.",
+    "source": "https://docs.composio.dev/toolkits/gmail.md",
+    "checked_on": "2026-12-06"
   }
 ]

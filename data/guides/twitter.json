@@ -37,6 +37,29 @@
         "checked": [
           "https://docs.x.com/developer-guidelines"
         ]
+      },
+      {
+        "section": "blockers",
+        "what": "An appeal form or response time for a suspended X app or account.",
+        "checked": [
+          "https://docs.x.com/fundamentals/developer-apps"
+        ]
+      },
+      {
+        "section": "blockers",
+        "what": "Enterprise price and sales response time.",
+        "checked": [
+          "https://docs.x.com/developer-guidelines",
+          "https://docs.x.com/x-api/getting-started/pricing"
+        ]
+      },
+      {
+        "section": "requirements",
+        "what": "A business or identity check for buying X API credits.",
+        "checked": [
+          "https://docs.x.com/developer-terms/ppu-agreement",
+          "https://docs.x.com/x-api/getting-started/pricing"
+        ]
       }
     ],
     "field_notes": [],
@@ -69,7 +92,7 @@
           "own_account": {
             "band": "minutes",
             "time": {
-              "text": "X lists three steps and no review: sign up, create an app, save your credentials. Buying credits is the slow part.",
+              "text": "X lists three steps and no review: sign up, create an app, save your credentials.",
               "level": "docs",
               "sources": [
                 {
@@ -246,12 +269,20 @@
         "verify": "pending"
       },
       {
-        "text": "Free credits come only after you pay: $20 after your first card and first credit purchase, plus a match of your first auto-recharge up to $50. They expire after 3 months.",
+        "text": "Free credits come only after you pay, and X says they are still rolling out: a one-time $20 after your first card completes its first credit purchase, plus a one-time credit matching your first auto-recharge, up to $50. They expire after 3 months.",
         "level": "docs",
         "sources": [
           {
             "url": "https://docs.x.com/x-api/getting-started/free-credits",
-            "quote": "Adding a card on its own no longer qualifies (updated October 13, 2026)."
+            "quote": "a one-time $20 in free credits after an account with its first eligible card completes its first purchase of API credits"
+          },
+          {
+            "url": "https://docs.x.com/x-api/getting-started/free-credits",
+            "quote": "a one-time free credit matching the first automatic recharge, up to $50"
+          },
+          {
+            "url": "https://docs.x.com/x-api/getting-started/free-credits",
+            "quote": "These incentives are currently rolling out"
           },
           {
             "url": "https://docs.x.com/x-api/getting-started/free-credits",
@@ -365,9 +396,26 @@
       {
         "actor": "agent",
         "stage": "own_account",
-        "time": "2-5 min",
+        "time": "2 min",
         "claim": {
-          "text": "Create a Twitter auth config in Composio with the Client ID, Client Secret and Bearer Token, and trim the scopes to what your tools need.",
+          "text": "Create a Twitter auth config in Composio for your own OAuth app and trim the scopes to what your tools need.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://docs.composio.dev/toolkits/twitter.md",
+              "quote": "All three values must come from the same X app."
+            }
+          ],
+          "checked_on": "2026-12-06",
+          "verify": "pending"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "own_account",
+        "time": "1-2 min",
+        "claim": {
+          "text": "Paste the Client ID, Client Secret and Bearer Token into the auth config yourself.",
           "level": "docs",
           "sources": [
             {
@@ -434,7 +482,7 @@
         "item": "Business verification",
         "need": "not_required",
         "claim": {
-          "text": "Individuals can buy credits if they are 18 or the age of majority. No business check was found.",
+          "text": "Individuals can buy credits if they are 18 or the age of majority.",
           "level": "docs",
           "sources": [
             {
@@ -675,7 +723,7 @@
     ],
     "blockers": [
       {
-        "text": "Suspension of the app or the owning X account is the main blocker. X tells you to check your email for its notice and gives no appeal form or time.",
+        "text": "Suspension of the app or the owning X account is the main blocker. X tells you to check your email for its notice.",
         "level": "docs",
         "sources": [
           {
@@ -699,9 +747,13 @@
         "verify": "pending"
       },
       {
-        "text": "More than 3 million post reads a month, Enterprise-only endpoints or policy exceptions need Enterprise, through a sales form. Price and response time are not public.",
+        "text": "More than 3 million post reads a month, Enterprise-only endpoints or policy exceptions need Enterprise, through a sales form.",
         "level": "docs",
         "sources": [
+          {
+            "url": "https://docs.x.com/x-api/getting-started/pricing",
+            "quote": "Pay-per-usage plans are capped at 3 million post reads per monthly billing cycle"
+          },
           {
             "url": "https://docs.x.com/developer-guidelines",
             "quote": "If you're interested in becoming an Enterprise customer and want to discuss exceptions for your use case, submit the"

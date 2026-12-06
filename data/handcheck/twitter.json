@@ -178,5 +178,59 @@
     "after": "Non-API automation (scraping, browser automation) results in permanent suspension.",
     "source": "https://docs.x.com/developer-guidelines",
     "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "twitter",
+    "claim": "Second check: S12 free credit amounts quoted, rollout caveat added",
+    "outcome": "corrected",
+    "before": "[docs] Free credits come only after you pay: $20 after your first card and first credit purchase, plus a match of your first auto-recharge up to $50. They expire after 3 months.",
+    "after": "[docs] Free credits come only after you pay, and X says they are still rolling out: a one-time $20 after your first card completes its first credit purchase, plus a one-time credit matching your first auto-recharge, up to $50. They expire after 3 months.",
+    "source": "https://docs.x.com/x-api/getting-started/free-credits",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "twitter",
+    "claim": "Second check: N2 negative removed from docs claim",
+    "outcome": "corrected",
+    "before": "[docs] Suspension of the app or the owning X account is the main blocker. X tells you to check your email for its notice and gives no appeal form or time.",
+    "after": "[docs] Suspension of the app or the owning X account is the main blocker. X tells you to check your email for its notice.",
+    "source": "https://docs.x.com/fundamentals/developer-apps",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "twitter",
+    "claim": "Second check: N2 negative removed; 3 million quote added",
+    "outcome": "corrected",
+    "before": "[docs] More than 3 million post reads a month, Enterprise-only endpoints or policy exceptions need Enterprise, through a sales form. Price and response time are not public.",
+    "after": "[docs] More than 3 million post reads a month, Enterprise-only endpoints or policy exceptions need Enterprise, through a sales form.",
+    "source": "https://docs.x.com/x-api/getting-started/pricing",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "twitter",
+    "claim": "Second check: N2 negative removed from docs claim",
+    "outcome": "corrected",
+    "before": "[docs] Individuals can buy credits if they are 18 or the age of majority. No business check was found.",
+    "after": "[docs] Individuals can buy credits if they are 18 or the age of majority.",
+    "source": "https://docs.x.com/developer-terms/ppu-agreement",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "twitter",
+    "claim": "Second check: N3 effort estimate removed",
+    "outcome": "corrected",
+    "before": "[docs] X lists three steps and no review: sign up, create an app, save your credentials. Buying credits is the slow part.",
+    "after": "[docs] X lists three steps and no review: sign up, create an app, save your credentials.",
+    "source": "https://docs.x.com/x-api/getting-started/getting-access",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "twitter",
+    "claim": "Second check: Rule 5 step: split auth config from pasting the secret",
+    "outcome": "corrected",
+    "before": "[agent] Create a Twitter auth config in Composio with the Client ID, Client Secret and Bearer Token, and trim the scopes to what your tools need.",
+    "after": "[agent] Create a Twitter auth config in Composio for your own OAuth app and trim the scopes to what your tools need. / [you] Paste the Client ID, Client Secret and Bearer Token into the auth config yourself.",
+    "source": "https://docs.composio.dev/toolkits/twitter.md",
+    "checked_on": "2026-12-06"
   }
 ]
