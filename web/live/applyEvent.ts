@@ -33,8 +33,17 @@ export function applyEvent(state: LiveState, event: RunEvent): LiveState {
     }
     case 'error':
       return { ...state, error: { message: event.message, retryable: event.retryable } };
-    default:
+    case 'search':
+    case 'read':
+    case 'read_failed':
+    case 'progress':
+    case 'claim':
+    case 'not_found':
       return { ...state, timeline: [...state.timeline, event] };
+    default: {
+      const unknown: never = event; // a new event type must be handled above
+      return unknown;
+    }
   }
 }
 

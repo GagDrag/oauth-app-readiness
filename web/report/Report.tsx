@@ -2,19 +2,20 @@
 import { Link } from 'react-router';
 import data from '../../data/report.json';
 import { Report as ReportSchema, type HandCheck } from '../../shared/report';
+import { FIELD_LABEL, labelOf } from '../lib/labels';
+import { hostOf, isHttp } from '../lib/text';
 import { cellOutcome, summarize, type Outcome } from './summary';
 import './report.css';
 
 const report = ReportSchema.parse(data);
 const summary = summarize(report);
-const isHttp = (url: string) => /^https?:\/\/\S+$/i.test(url);
 const MARK: Record<Outcome, string> = { agree: '✓ agree', partial: '≈ partial', disagree: '✗ disagree' };
 const VERDICT = { true: '✓ Pass', false: '✗ Fail', null: '– No data' } as const;
 
 function Source({ url }: { url: string }) {
   return isHttp(url) ? (
     <a href={url} rel="noopener noreferrer">
-      {new URL(url).hostname.replace(/^www\./, '')}
+      {hostOf(url)}
     </a>
   ) : (
     <>{url}</>
@@ -63,7 +64,7 @@ export default function Report() {
       <p className="headline">
         <strong>{summary.pass === true ? 'Pass' : summary.pass === false ? 'Fail' : 'Not decided yet'}</strong>
         {summary.pass === null && ': the report data does not yet hold every criterion below.'} Report updated {report.updated_on}.{' '}
-        {report.evals.length === 0 ? 'No eval run is recorded yet.' : `Eval run over ${summary.apps.length} apps.`}
+        {report.evals.length === 0 ? 'No eval run is recorded yet.' : `Eval run over ${summary.apps.length} apps.`} Eval run date: No data. Eval run cost: No data.
       </p>
 
       <section>
@@ -106,7 +107,7 @@ export default function Report() {
                   <th scope="col">App</th>
                   {summary.fields.map((f) => (
                     <th scope="col" key={f.field}>
-                      {f.field.replaceAll('_', ' ')}
+                      {labelOf(FIELD_LABEL, f.field)}
                     </th>
                   ))}
                 </tr>
@@ -130,7 +131,7 @@ export default function Report() {
               </tbody>
               <tfoot>
                 <tr>
-                  <th scope="row">Agree</th>
+                  <th scope="row">Exact match</th>
                   {summary.fields.map((f) => (
                     <td key={f.field}>
                       {f.agree} of {f.agree + f.partial + f.disagree}

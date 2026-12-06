@@ -6,7 +6,7 @@ type Step = Guide['body']['steps'][number];
 
 export const LEVEL_LABEL: Record<Level, string> = { tested: 'Tested by us', docs: 'Docs say', community: 'Community reports', unverified: 'Unverified' };
 export const VERIFY_LABEL: Record<Verify, string> = {
-  pending: 'checking',
+  pending: 'not checked', // GuideView shows "checking" instead while a run is live
   confirmed: 'confirmed',
   downgraded: 'downgraded',
   disputed: 'disputed',
@@ -47,6 +47,38 @@ export const STAGE_LABEL: Record<Step['stage'], string> = {
   listing: 'Listing',
 };
 export const ACTOR_LABEL: Record<Step['actor'], string> = { agent: 'Agent can do', you: 'You must do', wait: 'Wait' };
+export const NEED_LABEL: Record<Guide['body']['requirements'][number]['need'], string> = { required: 'required', not_required: 'not required', depends: 'depends' };
+/** Section names the research call uses for claims and not-found entries (spec section 6). */
+export const SECTION_LABEL: Record<string, string> = {
+  ...STAGE_LABEL,
+  summary: 'Summary',
+  composio: 'Composio',
+  cost: 'Cost',
+  steps: 'Steps',
+  requirements: 'Requirements',
+  customer_approval: 'Customer-side approval',
+  traction_gate: 'Traction gate',
+  gotchas: 'Gotchas',
+  upcoming: 'Upcoming changes',
+  blockers: 'Blockers',
+  agent_can: 'What an agent can do',
+};
+/** Eval fields of data/report.json (shared/report.ts). */
+export const FIELD_LABEL: Record<string, string> = {
+  difficulty: 'Difficulty',
+  band_own_account: 'Band: your own account',
+  band_limited: 'Band: limited outside use',
+  band_unlimited: 'Band: unlimited use',
+  cost_to_unlimited: 'Cost to unlimited use',
+  traction_gate: 'Traction gate',
+  customer_approval: 'Customer-side approval',
+  fact_1: 'Key fact 1',
+  fact_2: 'Key fact 2',
+  fact_3: 'Key fact 3',
+  fact_4: 'Key fact 4',
+  fact_5: 'Key fact 5',
+};
+export const labelOf = (labels: Record<string, string>, key: string) => labels[key] ?? key.replaceAll('_', ' ');
 export const BADGE_LABEL: Record<Guide['meta']['badge'], string> = { hand_checked: 'Hand-checked', agent_generated: 'Agent-generated' };
 export const STAGES = ['own_account', 'limited', 'unlimited'] as const;
 export const RECONNECT = 'Moving to your own OAuth app makes every connected user reconnect.';

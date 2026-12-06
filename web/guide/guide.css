@@ -43,12 +43,12 @@
 
 .guide h2 { font-size: 1.25rem; margin-block: 1.75rem 0.5rem; border-bottom: 1px solid var(--line); padding-bottom: 0.25rem; }
 .guide h3 { font-size: 1.0625rem; margin-block: 1rem 0.375rem; }
-.claims { padding-inline-start: 1.25rem; }
+.claims { padding-inline-start: 1.25rem; overflow-wrap: anywhere; }
 .claims li { margin-block: 0.5rem; }
 .claim-meta { white-space: normal; }
 .source { margin-inline-end: 0.5rem; font-size: 0.875rem; }
 .time { color: var(--muted); font-size: 0.875rem; }
-.quote summary { cursor: pointer; font-size: 0.875rem; color: var(--muted); width: fit-content; }
+.quote summary { min-block-size: 24px; cursor: pointer; font-size: 0.875rem; color: var(--muted); width: fit-content; }
 .quote blockquote { margin: 0.25rem 0 0.5rem; padding-inline-start: 0.75rem; border-inline-start: 3px solid var(--line); color: var(--muted); }
 .sources { font-size: 0.875rem; overflow-wrap: anywhere; }
 

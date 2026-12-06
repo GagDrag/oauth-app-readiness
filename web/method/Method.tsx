@@ -34,16 +34,16 @@ export default function Method() {
 
       <h2>The verifier</h2>
       <p>
-        After a guide is written, a second pass fetches each cited page again and checks that the page supports the claim. A claim the page does not support drops
+        After a guide is written, a second pass re-fetches up to 10 cited pages and checks that the page supports the claim. A claim the page does not support drops
         to Unverified and is marked downgraded, or disputed when the page says the opposite. The verifier can lower a level and cannot raise one, so a claim never
-        looks better supported than its source. On a new guide you may see claims marked "checking" change a few seconds after the guide appears. The verified share,
+        looks better supported than its source. On a new guide you may see claims marked "checking" change after the guide appears; a claim the verifier did not reach reads "not checked". The verified share,
         shown as "N of M", counts the claims the verifier confirmed.
       </p>
 
       <h2>Limits on this site</h2>
       <p>
         Anyone can generate a guide without an account, and every run pays for model calls. So a bot check guards the form, each IP address can start 10 new guides a
-        day, a guide is reused for 30 days, and generation stops for the day once spending reaches 10 US dollars. Guides that already exist always load.
+        day, a guide is reused for 30 days, and generation stops for the day once spending reaches a daily spending cap. Guides that already exist always load.
       </p>
 
       <h2>Who built this</h2>

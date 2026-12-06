@@ -2,23 +2,28 @@
 // then the guide through GuideView, then the verifier's results. Event text is rendered as plain text.
 import { useEffect, useReducer, useRef, useState } from 'react';
 import { Link, useLocation, useNavigate, useSearchParams } from 'react-router';
-import { parseSse, type RunEvent } from '../../shared/events';
+import type { RunEvent } from '../../shared/events';
+import { verifiedShare, type Guide } from '../../shared/guide';
 import GuideView from '../guide/GuideView';
-import { STAGE_LABEL, STATUS_LABEL } from '../lib/labels';
+import { labelOf, SECTION_LABEL, STATUS_LABEL } from '../lib/labels';
+import { isHttp } from '../lib/text';
 import { applyEvent, initialState, type TimelineEvent } from './applyEvent';
+import { startRun } from './run';
 import Turnstile from './Turnstile';
 import './live.css';
 
 const MESSAGES: Record<number, string> = {
-  400: 'That is not an app name or URL we can look up. Use up to 100 letters, numbers, spaces, dots or dashes.',
-  403: 'The bot check did not pass. Complete it again below.',
+  400: 'Type an app name or its URL, up to 100 characters.',
+  403: 'The bot check did not pass. Select Try again to do it again.',
   409: 'Someone is generating this guide now. This page opens it as soon as it is ready.',
   429: 'You have started the most new guides we allow per day. Guides in the library still load.',
   503: 'New guides are paused for today because the daily spending cap is reached. Guides in the library still load.',
 };
 const OTHER = 'Something went wrong on our side. Try again in a minute.';
-const isHttp = (url: string) => /^https?:\/\/\S+$/i.test(url);
-const section = (s: string) => (s in STAGE_LABEL ? STAGE_LABEL[s as keyof typeof STAGE_LABEL] : s.replaceAll('_', ' '));
+const NOT_FINISHED = 'That run did not finish. Try again.';
+const BUSY_POLL_MS = 5000;
+const BUSY_LIMIT_MS = 10 * 60 * 1000;
+const section = (s: string) => labelOf(SECTION_LABEL, s);
 
 function Step({ e }: { e: TimelineEvent }) {
   switch (e.type) {
@@ -51,15 +56,17 @@ export default function Live() {
   const [notice, setNotice] = useState<{ message: string; retry: boolean } | null>(null);
   const [busySlug, setBusySlug] = useState('');
   const [attempt, setAttempt] = useState(0);
+  const [saved, setSaved] = useState<Guide | null>(null);
   const started = useRef('');
 
   useEffect(() => {
     // Forget the router state so a reload does not resend a spent token.
     if (location.state) navigate(location.pathname + location.search, { replace: true, state: null });
     fetch('/api/status')
-      .then((r) => r.json() as Promise<{ turnstile_site_key?: string }>)
+      .then((r) => (r.ok ? (r.json() as Promise<{ turnstile_site_key?: string }>) : Promise.reject(new Error(String(r.status)))))
       .then((s) => setSiteKey(s.turnstile_site_key ?? ''))
-      .catch(() => setSiteKey(''));
+      // Without the status there is no bot check, and a run would be refused with 403.
+      .catch(() => setNotice({ message: 'The bot check did not load. Reload the page to try again.', retry: false }));
   }, []);
 
   useEffect(() => {
@@ -72,50 +79,52 @@ export default function Live() {
     run(query, token).finally(() => setPhase('ended'));
   }, [query, siteKey, token, attempt]);
 
-  // 409: poll the guide route every 5 s and open the guide when it is ready.
+  // 409: poll the guide route every 5 s and open the guide when it is ready; give up after 10 minutes.
   useEffect(() => {
     if (!busySlug) return;
+    const until = Date.now() + BUSY_LIMIT_MS;
     const id = setInterval(async () => {
+      if (Date.now() > until) {
+        clearInterval(id);
+        setBusySlug('');
+        return setNotice({ message: NOT_FINISHED, retry: true });
+      }
       const res = await fetch(`/api/guides/${encodeURIComponent(busySlug)}`).catch(() => null);
       if (res?.ok) navigate(`/g/${busySlug}`, { replace: true });
-    }, 5000);
+    }, BUSY_POLL_MS);
     return () => clearInterval(id);
   }, [busySlug, navigate]);
 
+  // On done, show the saved guide: claims the verifier did not reach then read "not checked", not "checking".
+  const doneSlug = state.done?.slug;
+  useEffect(() => {
+    if (!doneSlug) return;
+    fetch(`/api/guides/${encodeURIComponent(doneSlug)}`)
+      .then((r) => (r.ok ? (r.json() as Promise<Guide>) : null))
+      .then((g) => g && setSaved(g))
+      .catch(() => {}); // keep the streamed guide; it shows "not checked" once the run is done
+  }, [doneSlug]);
+
   async function run(q: string, turnstile: string) {
     setNotice(null);
+    setSaved(null);
     dispatch(null);
-    let res: Response;
-    try {
-      res = await fetch('/api/generate', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ query: q, turnstile }) });
-    } catch {
-      return setNotice({ message: 'Could not reach the site. Check your connection and try again.', retry: true });
-    }
-    const json = !(res.headers.get('content-type') ?? '').includes('text/event-stream');
-    if (res.ok && json) {
-      const { slug } = (await res.json()) as { slug: string };
-      return navigate(`/g/${slug}`, { replace: true });
-    }
-    if (res.status === 409) {
-      const { slug } = (await res.json().catch(() => ({}))) as { slug?: string };
-      setBusySlug(slug ?? '');
-      return setNotice({ message: MESSAGES[409], retry: false });
-    }
-    if (!res.ok || !res.body) return setNotice({ message: MESSAGES[res.status] ?? OTHER, retry: res.status === 403 || res.status >= 500 && res.status !== 503 });
-    const reader = res.body.pipeThrough(new TextDecoderStream()).getReader();
-    let buffer = '';
-    try {
-      for (;;) {
-        const { value, done } = await reader.read();
-        if (done) break;
-        buffer += value;
-        const cut = buffer.lastIndexOf('\n\n');
-        if (cut < 0) continue;
-        parseSse(buffer.slice(0, cut + 2)).forEach(dispatch);
-        buffer = buffer.slice(cut + 2);
-      }
-    } catch {
-      setNotice({ message: 'The connection dropped before the run finished. Try again.', retry: true });
+    const outcome = await startRun(fetch, q, turnstile, dispatch);
+    switch (outcome.kind) {
+      case 'cached':
+        return navigate(`/g/${outcome.slug}`, { replace: true });
+      case 'busy':
+        if (!outcome.slug) return setNotice({ message: NOT_FINISHED, retry: true });
+        setBusySlug(outcome.slug);
+        return setNotice({ message: MESSAGES[409], retry: false });
+      case 'refused':
+        return setNotice({ message: MESSAGES[outcome.status] ?? OTHER, retry: outcome.status === 403 || (outcome.status >= 500 && outcome.status !== 503) });
+      case 'offline':
+        return setNotice({ message: 'Could not reach the site. Check your connection and try again.', retry: true });
+      case 'stopped':
+        return setNotice({ message: 'The run stopped before it finished. Try again.', retry: true });
+      case 'finished':
+        return;
     }
   }
 
@@ -134,8 +143,10 @@ export default function Live() {
   }
 
   const app = state.app ?? query;
-  const announce = state.done
-    ? `Done. ${state.done.verified.n} of ${state.done.verified.m} claims confirmed.`
+  const guide = saved ?? state.guide;
+  const share = guide ? verifiedShare(guide) : null;
+  const announce = state.done && share
+    ? `Done. ${share.n} of ${share.m} claims confirmed.`
     : state.guide
       ? 'The guide is written. Checking its sources now.'
       : state.composio
@@ -174,12 +185,11 @@ export default function Live() {
       {phase === 'running' && !state.app && <p>Starting…</p>}
       {state.done && (
         <p className="live-done">
-          Done in {Math.round(state.done.seconds)} s for {state.done.cost_usd.toFixed(2)} USD. {state.done.verified.n} of {state.done.verified.m} claims
-          confirmed. Permalink: <Link to={`/g/${state.done.slug}`}>/g/{state.done.slug}</Link>
+          Done in {Math.round(state.done.seconds)} s for {state.done.cost_usd.toFixed(2)} USD.{share && ` ${share.n} of ${share.m} claims confirmed.`} Permalink: <Link to={`/g/${state.done.slug}`}>/g/{state.done.slug}</Link>
         </p>
       )}
       {state.guide && !state.done && <p className="live-status">The guide is written. Checking its sources: claims marked “checking” update as each one is checked.</p>}
-      {state.guide && <GuideView guide={state.guide} />}
+      {guide && <GuideView guide={guide} live={!state.done && !failed} />}
       {state.timeline.length > 0 && (
         <section aria-labelledby="timeline-heading">
           <h2 id="timeline-heading">What the agent did</h2>

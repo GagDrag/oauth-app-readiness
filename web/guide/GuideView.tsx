@@ -1,6 +1,6 @@
 // The guide page body (spec section 8): the verdict card on top, then every section with its evidence.
 // All guide text is rendered as React text (never HTML); only http(s) and #fn- URLs become links.
-import { useEffect, useRef, useState } from 'react';
+import { createContext, useContext, useEffect, useRef, useState } from 'react';
 import { verifiedShare, type Claim, type Guide } from '../../shared/guide';
 import { toAgentBrief } from '../lib/brief';
 import {
@@ -10,6 +10,7 @@ import {
   COST_LABEL,
   DIFFICULTY_LABEL,
   LEVEL_LABEL,
+  NEED_LABEL,
   RECONNECT,
   STAGE_LABEL,
   STAGES,
@@ -17,24 +18,35 @@ import {
   VERIFY_LABEL,
 } from '../lib/labels';
 import { toMarkdown } from '../lib/markdown';
+import { hostOf, isFootnote, isHttp } from '../lib/text';
 import './guide.css';
 import './print.css';
 
-const isHttp = (url: string) => /^https?:\/\/\S+$/i.test(url);
-const isFootnote = (url: string) => /^#fn-[\w-]+$/.test(url);
-const linkText = (url: string) => (isFootnote(url) ? `field note ${url.slice(4)}` : new URL(url).hostname.replace(/^www\./, ''));
+const linkText = (url: string) => (isFootnote(url) ? `field note ${url.slice(4)}` : hostOf(url));
 const NBSP = String.fromCharCode(160);
+/** True while a run is live: a claim still pending is being checked, not left unchecked. */
+const Running = createContext(false);
+
+/** The level chip, and the verify chip when there is one. `unlessConfirmed` hides a confirmed chip (the verdict card). */
+function Chips({ claim, unlessConfirmed = false }: { claim: Claim; unlessConfirmed?: boolean }) {
+  const running = useContext(Running);
+  const verify = claim.verify === 'pending' && running ? 'checking' : VERIFY_LABEL[claim.verify];
+  return (
+    <>
+      <span className={`chip level level-${claim.level}`}>{LEVEL_LABEL[claim.level]}</span>
+      {verify && !(unlessConfirmed && claim.verify === 'confirmed') && <span className={`chip verify verify-${claim.verify}`}>{verify}</span>}
+    </>
+  );
+}
 
 function ClaimView({ claim }: { claim: Claim }) {
   const links = claim.sources.filter((s) => isHttp(s.url) || isFootnote(s.url));
   const quotes = claim.sources.filter((s) => s.quote.trim());
-  const verify = VERIFY_LABEL[claim.verify];
   return (
     <>
       {claim.text}{' '}
       <span className="claim-meta">
-        <span className={`chip level level-${claim.level}`}>{LEVEL_LABEL[claim.level]}</span>
-        {verify && <span className={`chip verify verify-${claim.verify}`}>{verify}</span>}
+        <Chips claim={claim} />
         {links.map((s, i) => (
           <a key={i} className="source" href={s.url} rel="noopener noreferrer">
             {linkText(s.url)}
@@ -108,7 +120,7 @@ function Actions({ guide }: { guide: Guide }) {
   );
 }
 
-export default function GuideView({ guide }: { guide: Guide }) {
+export default function GuideView({ guide, live = false }: { guide: Guide; live?: boolean }) {
   const { meta, body } = guide;
   const [trackIndex, setTrackIndex] = useState(0);
   const track = body.tracks[Math.min(trackIndex, body.tracks.length - 1)];
@@ -124,6 +136,7 @@ export default function GuideView({ guide }: { guide: Guide }) {
   }, []);
 
   return (
+    <Running.Provider value={live}>
     <article className="guide" ref={article}>
       <section className="verdict" aria-labelledby="verdict-heading">
         <div className="verdict-main">
@@ -138,7 +151,9 @@ export default function GuideView({ guide }: { guide: Guide }) {
           <h2 id="verdict-heading" className="visually-hidden">
             Verdict
           </h2>
-          <p className="summary clamp">{body.summary.text}</p>
+          <p className="summary clamp">
+            <Chips claim={body.summary} unlessConfirmed /> {body.summary.text}
+          </p>
           {body.tracks.length > 1 && (
             <label className="track-switch">
               Track{' '}
@@ -170,10 +185,12 @@ export default function GuideView({ guide }: { guide: Guide }) {
           </p>
           <dl>
             <dt>Today</dt>
-            <dd className="clamp">{body.composio.today.text}</dd>
+            <dd className="clamp">
+              <Chips claim={body.composio.today} unlessConfirmed /> {body.composio.today.text}
+            </dd>
             <dt>Move when</dt>
             <dd className="clamp">{body.composio.move_when.text}</dd>
-            <dt>Own app</dt>
+            <dt>Own OAuth app</dt>
             <dd className="clamp">{body.composio.own_vs_managed.text}</dd>
           </dl>
           <p className="reconnect">{RECONNECT}</p>
@@ -233,7 +250,7 @@ export default function GuideView({ guide }: { guide: Guide }) {
             <strong>Move when:</strong> <ClaimView claim={body.composio.move_when} />
           </li>
           <li>
-            <strong>Own app or managed app:</strong> <ClaimView claim={body.composio.own_vs_managed} />
+            <strong>Own OAuth app or managed app:</strong> <ClaimView claim={body.composio.own_vs_managed} />
           </li>
         </ul>
         <p>{RECONNECT}</p>
@@ -271,7 +288,7 @@ export default function GuideView({ guide }: { guide: Guide }) {
             {body.requirements.map((r, i) => (
               <li key={i}>
                 <strong>
-                  {r.item} ({r.need.replace('_', ' ')}):
+                  {r.item} ({NEED_LABEL[r.need]}):
                 </strong>{' '}
                 <ClaimView claim={r.claim} />
               </li>
@@ -343,6 +360,7 @@ export default function GuideView({ guide }: { guide: Guide }) {
         </section>
       )}
     </article>
+    </Running.Provider>
   );
 }
 

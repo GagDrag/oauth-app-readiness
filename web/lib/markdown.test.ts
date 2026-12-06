@@ -33,6 +33,15 @@ describe('toMarkdown on the GitHub guide', () => {
   });
 });
 
+describe('guide text cannot change the Markdown structure', () => {
+  it('puts a multi-line claim on one line, so it cannot open a heading', () => {
+    const gotchas = [{ ...guide.body.gotchas[0], text: 'First line.\n# Fake heading\n\nMore.' }];
+    const out = toMarkdown(Guide.parse({ ...github, body: { ...github.body, gotchas } }));
+    expect(out).toContain('- First line. # Fake heading More. (');
+    expect(out.split('\n').filter((l) => l.startsWith('# '))).toEqual(['# GitHub']);
+  });
+});
+
 describe('the stress fixture', () => {
   it('is a valid guide with 4 tracks', () => {
     expect(Guide.parse(long).body.tracks).toHaveLength(4);

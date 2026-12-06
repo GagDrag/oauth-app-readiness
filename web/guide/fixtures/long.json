@@ -1182,6 +1182,18 @@
         "sources": [],
         "checked_on": "2026-12-06",
         "verify": "no_source"
+      },
+      {
+        "text": "Unbrokenxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxend",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://very-long-subdomain-name-for-the-stress-test.very-long-subdomain-name-for-the-stress-test.very-long-subdomain-name-for-the-stress-test.developer-documentation.example.com/a/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "quote": "Once you use a refresh token, that refresh token and the old user access token will no longer work."
+          }
+        ],
+        "checked_on": "2026-12-06",
+        "verify": "pending"
       }
     ],
     "upcoming": [

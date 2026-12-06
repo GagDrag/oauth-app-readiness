@@ -14,6 +14,7 @@ type Filter = Parameters<typeof filterIndex>[1];
 export default function Home() {
   const navigate = useNavigate();
   const [site, setSite] = useState<SiteStatus | null>(null);
+  const [statusFailed, setStatusFailed] = useState(false);
   const [rows, setRows] = useState<IndexRow[] | null>(null);
   const [loadError, setLoadError] = useState('');
   const [query, setQuery] = useState('');
@@ -23,9 +24,10 @@ export default function Home() {
 
   useEffect(() => {
     fetch('/api/status')
-      .then((r) => r.json() as Promise<SiteStatus>)
+      .then((r) => (r.ok ? (r.json() as Promise<SiteStatus>) : Promise.reject(new Error(String(r.status)))))
       .then(setSite)
-      .catch(() => setSite({ generation: 'open', reason: '', turnstile_site_key: '' }));
+      // Without the status there is no bot check, so a new guide would be refused. Library guides still load.
+      .catch(() => setStatusFailed(true));
     fetch('/api/guides')
       .then((r) => (r.ok ? (r.json() as Promise<GuideRow[]>) : Promise.reject(new Error(String(r.status)))))
       .then((guides) => setRows(mergeIndex(guides, list as ListEntry[])))
@@ -39,6 +41,8 @@ export default function Home() {
     e.preventDefault();
     const q = query.trim();
     if (!q) return setHint('Type an app name or URL.');
+    if (statusFailed) return setHint('The bot check did not load, so new guides cannot start. Reload the page to try again.');
+    if (!site) return setHint('Wait a moment for the page to finish loading, then try again.');
     if (site?.turnstile_site_key && !token) return setHint('Wait a moment for the bot check below to finish, then try again.');
     navigate(`/new?q=${encodeURIComponent(q)}`, { state: { turnstile: token } });
   };

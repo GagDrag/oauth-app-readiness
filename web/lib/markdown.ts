@@ -1,30 +1,32 @@
 // Copy as Markdown: the whole guide as plain Markdown, every claim with its evidence level and source URLs.
+// Every guide string is put on one line first, so guide text cannot open a heading or a list of its own.
 import { verifiedShare, type Claim, type Guide } from '../../shared/guide';
-import { ACTOR_LABEL, BADGE_LABEL, BAND_LABEL, COST_LABEL, DIFFICULTY_LABEL, LEVEL_LABEL, RECONNECT, STAGE_LABEL, STAGES, STATUS_LABEL, VERIFY_LABEL } from './labels';
+import { ACTOR_LABEL, BADGE_LABEL, BAND_LABEL, COST_LABEL, DIFFICULTY_LABEL, LEVEL_LABEL, NEED_LABEL, RECONNECT, STAGE_LABEL, STAGES, STATUS_LABEL, VERIFY_LABEL } from './labels';
+import { oneLine } from './text';
 
 const claim = (c: Claim) => {
   const verify = VERIFY_LABEL[c.verify];
   const sources = c.sources.length ? ` Sources: ${c.sources.map((s) => s.url).join(', ')}` : '';
-  return `${c.text} (${LEVEL_LABEL[c.level]}${verify ? `, ${verify}` : ''})${sources}`;
+  return oneLine(`${c.text} (${LEVEL_LABEL[c.level]}${verify ? `, ${verify}` : ''})${sources}`);
 };
-const list = (title: string, items: string[]) => (items.length ? [`## ${title}`, '', ...items.map((i) => `- ${i}`), ''] : []);
+const list = (title: string, items: string[]) => (items.length ? [`## ${title}`, '', ...items.map((i) => `- ${oneLine(i)}`), ''] : []);
 
 export function toMarkdown(guide: Guide): string {
   const { meta, body } = guide;
   const share = verifiedShare(guide);
   const stageOrder = ['own_account', 'limited', 'unlimited', 'listing'] as const;
   return [
-    `# ${meta.app}`,
+    `# ${oneLine(meta.app)}`,
     '',
     `${BADGE_LABEL[meta.badge]} guide · ${share.n} of ${share.m} claims confirmed · checked ${meta.checked_on}`,
     '',
     claim(body.summary),
     '',
     ...body.tracks.flatMap((t) => [
-      `## ${t.name}`,
+      `## ${oneLine(t.name)}`,
       '',
       `Difficulty: ${DIFFICULTY_LABEL[t.difficulty]}. ${COST_LABEL[t.cost_to_unlimited]}.`,
-      t.scopes.length ? `Scopes: ${t.scopes.join(', ')}` : '',
+      t.scopes.length ? oneLine(`Scopes: ${t.scopes.join(', ')}`) : '',
       '',
       ...STAGES.flatMap((k) => [
         `- ${STAGE_LABEL[k]} (${BAND_LABEL[t.stages[k].band]}): ${claim(t.stages[k].time)}`,
@@ -39,7 +41,7 @@ export function toMarkdown(guide: Guide): string {
     '',
     `- Today: ${claim(body.composio.today)}`,
     `- Move when: ${claim(body.composio.move_when)}`,
-    `- Own app or managed app: ${claim(body.composio.own_vs_managed)}`,
+    `- Own OAuth app or managed app: ${claim(body.composio.own_vs_managed)}`,
     '',
     RECONNECT,
     '',
@@ -47,7 +49,7 @@ export function toMarkdown(guide: Guide): string {
     ...stageOrder.flatMap((k) =>
       list(`Steps: ${STAGE_LABEL[k]}`, body.steps.filter((s) => s.stage === k).map((s) => `${ACTOR_LABEL[s.actor]}, ${s.time}: ${claim(s.claim)}`)),
     ),
-    ...list('Requirements', body.requirements.map((r) => `${r.item} (${r.need.replace('_', ' ')}): ${claim(r.claim)}`)),
+    ...list('Requirements', body.requirements.map((r) => `${r.item} (${NEED_LABEL[r.need]}): ${claim(r.claim)}`)),
     ...list('Customer-side approval', body.customer_approval.map(claim)),
     ...list('Gotchas', body.gotchas.map(claim)),
     ...list('Upcoming changes', body.upcoming.map((u) => `${u.date}: ${claim(u.claim)}`)),
