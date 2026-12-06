@@ -1,0 +1,245 @@
+[
+  {
+    "slug": "linear",
+    "claim": "Admin approval for third-party apps on paid plans since 2026-09-03",
+    "outcome": "corrected",
+    "before": "Linear workspaces on paid plans can require admin approval for third-party apps, since 2026-09-03.",
+    "after": "Since 2026-09-03, workspaces on any paid plan can require admin approval before members install third-party apps. It is off until a workspace admin (the owner on Enterprise) turns it on.",
+    "source": "https://linear.app/docs/third-party-application-approvals",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "linear",
+    "claim": "Approval start date in the changelog",
+    "outcome": "confirmed",
+    "before": "Third-party app approvals launched on paid plans on September 3, 2026.",
+    "after": "Third-party app approvals launched on paid plans on September 3, 2026.",
+    "source": "https://linear.app/changelog/2026-09-03-priority-inbox",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "linear",
+    "claim": "Redirect URI to register (row 15)",
+    "outcome": "corrected",
+    "before": "The redirect URI to register is https://backend.composio.dev/api/v3/toolkits/auth/callback; the toolkit pages still show the v1 /api/v1/auth-apps/add, and both work.",
+    "after": "Register the redirect URI your Composio auth config shows, and make sure it matches oauth_redirect_uri exactly. Composio's docs name /api/v3/toolkits/auth/callback and call /api/v1/auth-apps/add a supported legacy callback.",
+    "source": "https://docs.composio.dev/docs/authentication/white-labeling-authentication.md",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "linear",
+    "claim": "Linear toolkit page redirect URI",
+    "outcome": "confirmed",
+    "before": "The Linear toolkit page tells you to register https://backend.composio.dev/api/v1/auth-apps/add.",
+    "after": "The Linear toolkit page tells you to register https://backend.composio.dev/api/v1/auth-apps/add.",
+    "source": "https://docs.composio.dev/toolkits/linear.md",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "linear",
+    "claim": "Custom domain for the provider callback",
+    "outcome": "corrected",
+    "before": "Custom domain: none in Composio Cloud.",
+    "after": "Composio documents a 302 forwarder on your own domain for the provider callback; the browser still passes through backend.composio.dev.",
+    "source": "https://docs.composio.dev/docs/authentication/white-labeling-authentication.md",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "linear",
+    "claim": "Linear has a Composio managed app",
+    "outcome": "confirmed",
+    "before": "Linear is listed under Composio-managed OAuth available; Linear MCP is bring-your-own.",
+    "after": "Linear is listed under Composio-managed OAuth available; Linear MCP is bring-your-own.",
+    "source": "https://docs.composio.dev/toolkits/managed-auth.md",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "linear",
+    "claim": "Composio box: today",
+    "outcome": "confirmed",
+    "before": "Composio-managed OAuth available? Yes",
+    "after": "Composio-managed OAuth available? Yes",
+    "source": "https://docs.composio.dev/toolkits/linear.md",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "linear",
+    "claim": "Composio box: moving forces reconnect",
+    "outcome": "confirmed",
+    "before": "Switching to your own app means every existing user reconnects.",
+    "after": "Switching to your own app means every existing user reconnects.",
+    "source": "https://docs.composio.dev/docs/migration-guide/managed-to-own-app.md",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "linear",
+    "claim": "Composio default scopes, toolkit page",
+    "outcome": "confirmed",
+    "before": "Toolkit page default scopes: read, write, issues:create, comments:create; admin optional.",
+    "after": "Toolkit page default scopes: read, write, issues:create, comments:create; admin optional.",
+    "source": "https://docs.composio.dev/toolkits/linear.md",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "linear",
+    "claim": "Composio default scopes, setup guide",
+    "outcome": "confirmed",
+    "before": "composio.dev/auth/linear lists admin among the default scopes, so the two Composio pages disagree.",
+    "after": "composio.dev/auth/linear lists admin among the default scopes, so the two Composio pages disagree.",
+    "source": "https://composio.dev/auth/linear",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "linear",
+    "claim": "Difficulty self-serve, no review for public use",
+    "outcome": "corrected",
+    "before": "Any workspace admin can create an OAuth app and set it public; no review is described for use. Only the Integration Directory listing is curated.",
+    "after": "No review is described for public distribution, but Linear's agents page says to submit an agent to the directory to make it available to other workspaces. The guide shows both statements.",
+    "source": "https://linear.app/developers/agents",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "linear",
+    "claim": "Unlimited stage: public distribution",
+    "outcome": "confirmed",
+    "before": "A public app is installable by other workspaces; a private app works only in the creating workspace.",
+    "after": "A public app is installable by other workspaces; a private app works only in the creating workspace.",
+    "source": "https://linear.app/developers/oauth-app-manifests",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "linear",
+    "claim": "Who can create OAuth apps",
+    "outcome": "confirmed",
+    "before": "Admin permissions in your workspace are necessary to view this page (Settings > Administration > API).",
+    "after": "Admin permissions in your workspace are necessary to view this page (Settings > Administration > API).",
+    "source": "https://linear.app/docs/api-and-webhooks",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "linear",
+    "claim": "App actor install needs an admin",
+    "outcome": "confirmed",
+    "before": "actor=app: admin permissions are required to complete the installation; it cannot request the admin scope.",
+    "after": "actor=app: admin permissions are required to complete the installation; it cannot request the admin scope.",
+    "source": "https://linear.app/developers/agents",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "linear",
+    "claim": "Cost",
+    "outcome": "confirmed",
+    "before": "It does not cost anything to develop agents in Linear, and installed agents are not billable users.",
+    "after": "It does not cost anything to develop agents in Linear, and installed agents are not billable users.",
+    "source": "https://linear.app/developers/agents",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "linear",
+    "claim": "Directory acceptance rules",
+    "outcome": "confirmed",
+    "before": "The directory takes apps built by formal companies; scripts, low-effort/vibe coded and hobbyist apps are generally not accepted.",
+    "after": "The directory takes apps built by formal companies; scripts, low-effort/vibe coded and hobbyist apps are generally not accepted.",
+    "source": "https://linear.app/developers/integration-directory",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "linear",
+    "claim": "Token lifetimes",
+    "outcome": "confirmed",
+    "before": "Authorization-code access tokens last 24 hours; each refresh token expires 30 days after issuance; API calls do not extend either.",
+    "after": "Authorization-code access tokens last 24 hours; each refresh token expires 30 days after issuance; API calls do not extend either.",
+    "source": "https://linear.app/developers/oauth-2-0-authentication",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "linear",
+    "claim": "Rate limits for OAuth apps",
+    "outcome": "corrected",
+    "before": "Rate limits (OAuth app): 5,000 requests/hour and 2,000,000 complexity points/hour per user or app user.",
+    "after": "OAuth apps get 5,000 requests and 2,000,000 complexity points per hour per user, with higher limits on Business and Enterprise plans. Linear support can raise them case by case.",
+    "source": "https://linear.app/developers/rate-limiting",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "linear",
+    "claim": "OAuth token requests rate limited",
+    "outcome": "confirmed",
+    "before": "OAuth token requests are now rate limited (429 temporarily_unavailable with Retry-After).",
+    "after": "OAuth token requests are now rate limited (429 temporarily_unavailable with Retry-After).",
+    "source": "https://linear.app/changelog",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "linear",
+    "claim": "PKCE app actor needs client secret",
+    "outcome": "confirmed",
+    "before": "One project reports Linear now rejects PKCE app-actor exchanges without client_secret (community, 1 report).",
+    "after": "One project reports Linear now rejects PKCE app-actor exchanges without client_secret (community, 1 report).",
+    "source": "https://github.com/lightdash/lightdash/pull/32387",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "linear",
+    "claim": "actor=application returns 503",
+    "outcome": "confirmed",
+    "before": "n8n users got HTTP 503 with actor=application until they switched to actor=app (community, 1 thread).",
+    "after": "n8n users got HTTP 503 with actor=application until they switched to actor=app (community, 1 thread).",
+    "source": "https://github.com/n8n-io/n8n/issues/16250",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "linear",
+    "claim": "API-created OAuth apps are private",
+    "outcome": "confirmed",
+    "before": "GraphQL oauthApplicationCreate is [ALPHA] and creates apps private to the current workspace.",
+    "after": "GraphQL oauthApplicationCreate is [ALPHA] and creates apps private to the current workspace.",
+    "source": "https://raw.githubusercontent.com/linear/linear/master/packages/sdk/src/schema.graphql",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "linear",
+    "claim": "Step: create the OAuth app (actor)",
+    "outcome": "corrected",
+    "before": "agent: Create the OAuth app with distribution public and the redirect URI your Composio auth config shows. A prefilled link or JSON manifest can fill the form.",
+    "after": "agent: Build a prefilled link or JSON manifest for the OAuth app, with distribution public and the redirect URI your Composio auth config shows. / you: As a workspace admin, open the link logged in to Linear, check the form and submit it.",
+    "source": "https://linear.app/developers/oauth-app-manifests",
+    "checked_on": "2026-12-07"
+  },
+  {
+    "slug": "linear",
+    "claim": "Rate limits: quote now states the numbers",
+    "outcome": "corrected",
+    "before": "OAuth apps get 5,000 requests and 2,000,000 complexity points per hour per user, with higher limits on Business and Enterprise plans. Linear support can raise them case by case. (quotes: Requests authenticated using an API key or an OAuth app receive rate limits based on the workspace’s plan. | If you temporarily require higher limits, you can request them by contacting Linear support)",
+    "after": "OAuth apps get 5,000 requests and 2,000,000 complexity points per hour per user, with higher limits on Business and Enterprise plans. Linear support can raise them case by case. (added quotes: OAuth App 5,000 User (or App User) 1 hour | OAuth app 2,000,000 User (or App User) 1 hour)",
+    "source": "https://linear.app/developers/rate-limiting",
+    "checked_on": "2026-12-07"
+  },
+  {
+    "slug": "linear",
+    "claim": "Token request rate limit: quote now states the trigger",
+    "outcome": "corrected",
+    "before": "Token requests are rate limited: an invalid client secret or a burst from one IP gets HTTP 429 with Retry-After. (quotes: OAuth token requests are now rate limited.)",
+    "after": "Token requests are rate limited: an invalid client secret or a burst from one IP gets HTTP 429 with Retry-After. (added quotes: Repeated requests with an invalid client secret or very high request rates from one IP receive 429 temporarily_unavailable with a Retry-After header)",
+    "source": "https://linear.app/changelog",
+    "checked_on": "2026-12-07"
+  },
+  {
+    "slug": "linear",
+    "claim": "Step actor: the step pastes the client secret into Composio",
+    "outcome": "corrected",
+    "before": "agent: Create a Linear auth config in Composio with your client ID and secret, and remove the default scopes your tools do not need.",
+    "after": "you: Create a Linear auth config in Composio with your client ID and secret, and remove the default scopes your tools do not need.",
+    "source": "https://docs.composio.dev/toolkits/linear.md",
+    "checked_on": "2026-12-07"
+  },
+  {
+    "slug": "linear",
+    "claim": "Composio box: one decision sentence; redirect advice moved to gotchas",
+    "outcome": "corrected",
+    "before": "Your own OAuth app is easy on Linear: no review, just set distribution to public. Register the redirect URI your Composio auth config shows, and make sure it matches oauth_redirect_uri exactly. Composio's docs name /api/v3/toolkits/auth/callback and call /api/v1/auth-apps/add a supported legacy callback.",
+    "after": "Your own OAuth app is the easy path on Linear: set its distribution to public and other workspaces can install it.",
+    "source": "https://linear.app/developers/oauth-app-manifests",
+    "checked_on": "2026-12-07"
+  }
+]

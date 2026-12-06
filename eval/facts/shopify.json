@@ -1,0 +1,27 @@
+[
+  {
+    "fact": "Composio has no managed app for Shopify, so you must register your own OAuth app in the Shopify Dev Dashboard before the first connection.",
+    "why_it_matters": "There is no shared app to start on, so the setup work comes before any user can connect.",
+    "source": "https://docs.composio.dev/toolkits/shopify.md"
+  },
+  {
+    "fact": "Custom distribution needs no Shopify approval but only covers one store or the stores of one Plus organization.",
+    "why_it_matters": "It is the fast path for a single client, and it cannot serve many merchants.",
+    "source": "https://shopify.dev/docs/apps/launch/distribution.md"
+  },
+  {
+    "fact": "Reaching any merchant requires a public app that passes Shopify App Store review, and Shopify publishes no review time.",
+    "why_it_matters": "Developers report waits of weeks to months, so a launch date cannot rest on it.",
+    "source": "https://shopify.dev/docs/apps/launch/app-store-review/review-process.md"
+  },
+  {
+    "fact": "Public apps, and custom apps installed on stores outside your organization, need an IP allowlist, so you must add Composio's four Cloud outbound IPs.",
+    "why_it_matters": "Without the allowlist a public app is delisted and blocked from new installs, and a custom app cannot be installed outside your organization.",
+    "source": "https://docs.composio.dev/docs/security/outbound-ips.md"
+  },
+  {
+    "fact": "App Store rule 2.3.1 forbids asking merchants to type their shop domain, which Composio's connect step does.",
+    "why_it_matters": "An App Store app has to start the install on Shopify, so the default Composio connect flow fits custom apps only.",
+    "source": "https://shopify.dev/docs/apps/launch/shopify-app-store/app-store-requirements.md"
+  }
+]
