@@ -1,32 +1,30 @@
-// Builds data/report.json from one eval result, the hand-check logs and the field notes (spec section 10).
-// npx tsx scripts/build-report.ts eval/results/<file>.json [--fake] [--partial]
-// Refuses a --fake run unless --fake is passed, and a run that is not the 13 hand-checked apps once each unless --partial is passed.
+// Builds data/report.json from every eval result in eval/results, the hand-check logs and the field notes (spec section 10).
+// npx tsx scripts/build-report.ts
+// The report keeps every real, finished run of the 13 hand-checked apps, newest first (FAILs included); the newest is shown in full.
+// Fake runs and unfinished or partial runs are left out, and the script says which.
 import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { parseArgs } from 'node:util';
-import { type AppResult, coversHandChecked, passTable, runSummary, TARGET_SECONDS } from '../eval/compare';
+import { passTable, runSummary, TARGET_SECONDS } from '../eval/compare';
+import { publishable, type Result, runEntry } from '../eval/history';
 import { FieldNote } from '../shared/guide';
 import { Report } from '../shared/report';
 import { normalise } from '../shared/slug';
 
-type Result = { run_at: string; fake: boolean; finished?: boolean; spent_usd: number; retries: number; apps: AppResult[] };
-
-const { values, positionals } = parseArgs({
-  allowPositionals: true,
-  options: { fake: { type: 'boolean', default: false }, partial: { type: 'boolean', default: false } },
-});
+const { positionals } = parseArgs({ allowPositionals: true, options: {} });
 const stop = (message: string) => {
   console.error(message);
   process.exit(1);
 };
-if (positionals.length !== 1) stop('Usage: npx tsx scripts/build-report.ts eval/results/<file>.json [--fake] [--partial]');
+if (positionals.length) stop('Usage: npx tsx scripts/build-report.ts (it reads every result file in eval/results)');
 
 const json = (path: string) => JSON.parse(readFileSync(path, 'utf8'));
 const files = (dir: string) => (existsSync(dir) ? readdirSync(dir).filter((f) => f.endsWith('.json')).map((f) => `${dir}/${f}`) : []);
 
-const result = json(positionals[0]) as Result;
-if (result.fake && !values.fake) stop(`${positionals[0]} is a --fake run. Pass --fake to build a report from it anyway; never commit that report.`);
-if (!values.partial && (result.finished === false || !coversHandChecked(result.apps)))
-  stop(`${positionals[0]} is not a finished run of the 13 hand-checked apps, each once with a valid guide. Pass --partial to build from it anyway.`);
+const { kept, skipped } = publishable(files('eval/results').map((path) => ({ path, result: json(path) as Result })));
+for (const s of skipped) console.error(`Left out ${s}`);
+if (!kept.length) stop('No real, finished run of the 13 hand-checked apps in eval/results.');
+const runs = kept.map(runEntry);
+const latest = kept[0].result;
 
 // Field note files are named by provider (github, slack, google); the slug is the guide they belong to.
 const slugOf = (path: string) => {
@@ -35,25 +33,27 @@ const slugOf = (path: string) => {
   return 'error' in n ? name : n.slug;
 };
 
-const checks = passTable(result.apps);
+const { checks, passed } = runs[0]; // the same table as the latest history row
 const report = Report.parse({
   updated_on: new Date().toISOString().slice(0, 10),
-  evals: result.apps.flatMap((a) => a.rows),
+  evals: latest.apps.flatMap((a) => a.rows),
   hand_checks: files('data/handcheck').flatMap(json),
   field_notes: files('data/field-notes').flatMap((p) => (json(p) as unknown[]).map((note) => ({ ...FieldNote.parse(note), slug: slugOf(p) }))),
   eval_run: {
-    run_at: result.run_at,
-    fake: result.fake,
-    ...runSummary(result.apps),
+    run_at: latest.run_at,
+    fake: latest.fake,
+    ...runSummary(latest.apps),
     target_seconds: TARGET_SECONDS,
-    spent_usd: result.spent_usd,
-    retries: result.retries,
+    spent_usd: latest.spent_usd + (latest.rejudge_usd ?? 0), // a re-judge adds its judge calls to the run's own spend
+    retries: latest.retries,
     checks,
-    passed: checks.every((c) => c.pass),
+    passed,
+    ...(runs[0].note ? { note: runs[0].note } : {}),
   },
+  runs,
 });
 writeFileSync('data/report.json', JSON.stringify(report, null, 2) + '\n');
 console.log(
-  `Wrote data/report.json from the run of ${result.run_at}${result.fake ? ' (a --fake run: not real eval numbers)' : ''}: ` +
+  `Wrote data/report.json from ${kept[0].path} (${runs.length} runs in the history): ` +
     `${report.evals.length} eval rows, ${report.hand_checks.length} hand checks, ${report.field_notes.length} field notes, ${report.eval_run!.passed ? 'passed' : 'not passed'}.`,
 );
