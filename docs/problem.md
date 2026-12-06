@@ -17,6 +17,18 @@ Three things make this painful.
 - Moving to **your own OAuth app** means: register at the provider, paste Composio's redirect URI exactly, create an **auth config** with your client ID, secret and scopes, pass its `ac_...` ID in the session.
 - The catch that sets the deadline: tokens belong to a client ID, so **every existing user must reconnect** when you switch, and their triggers must be recreated. Composio's own advice is to submit for provider review early and keep users on the managed app until approval.
 
+## Corrections after research (2026-12-06)
+
+The summary above was written before the research. Five research workers checked it against sources and found these errors and gaps. Details are in docs/research/.
+
+1. **A managed app is not always an approved app.** HubSpot's managed app was awaiting approval and Composio's legacy Slack app is unapproved. "Managed" is a status with shades, not a yes or no.
+2. **548 "bring your own" overstates the work.** 321 of those toolkits use dynamic client registration, where nobody registers an OAuth app. About 203 really need your own.
+3. **There are three finish lines, not two.** Between "my account works" and "anyone can connect" sits capped or warned outside use.
+4. **For self-serve providers the gate is the customer's admin, not the provider.** GitHub organisations and Linear workspaces can block third-party apps by default.
+5. **Your own app is not always an upgrade.** On Slack an unlisted own app reads history under much tighter limits than Composio's approved app.
+6. **The redirect URI is not one fixed value.** Composio's pages show both a v1 and a v3 callback. The safe instruction is: copy the one your auth config shows. Google and Zoom also want a redirect domain you own.
+7. **Composio's 99 provider guides cover the click path only**: no approval time, cost, rejection reasons, or agent and human split. Our guide starts where theirs stops.
+
 ## What the developer actually needs to know
 
 1. Can I start today, and with what limits?

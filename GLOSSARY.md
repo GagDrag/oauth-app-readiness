@@ -37,7 +37,7 @@ Composio's package for one provider: its tools, triggers and supported auth meth
 _Avoid_: App, integration
 
 **Managed app**:
-An OAuth app that Composio registered and keeps approved at a provider, shared by all Composio customers who do not bring their own.
+An OAuth app that Composio registered at a provider and shares across all Composio customers who do not bring their own. It is usually, but not always, through the provider's review.
 _Avoid_: Default app, Composio app, managed auth (that is the feature, not the thing)
 
 **Own OAuth app**:
@@ -69,6 +69,22 @@ _Avoid_: Hello world, sandbox run
 **Production gate**:
 Whatever the provider requires before users outside your own account or organisation can connect to your OAuth app. Listing is not part of it unless the provider makes it so.
 _Avoid_: Approval, launch, go-live
+
+**Stage**:
+One of three levels of who may connect to your OAuth app: your own account, limited outside use (capped, warned or throttled), unlimited use.
+_Avoid_: Phase, tier (tier is for scopes), environment
+
+**Traction gate**:
+A minimum number of real installs or customers a provider demands before it will even accept a review submission.
+_Avoid_: Install requirement, prerequisite (alone)
+
+**Customer-side approval**:
+A permission an admin in the end user's own organisation must grant before that user can connect, whatever the provider has approved.
+_Avoid_: Org approval, admin consent (unless quoting the provider)
+
+**No-app toolkit**:
+A toolkit that authenticates by dynamic client registration, so no one registers an OAuth app for it.
+_Avoid_: DCR (in user-facing text), bring-your-own (it is listed there but needs no app)
 
 **Step actor**:
 Who performs a step in a guide: Agent can do, You must do, or Wait.
