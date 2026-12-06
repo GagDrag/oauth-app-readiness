@@ -1,0 +1,947 @@
+{
+  "meta": {
+    "schema_version": 1,
+    "slug": "slack",
+    "app": "Slack",
+    "toolkit": "slack",
+    "composio_status": "managed_caveat",
+    "badge": "agent_generated",
+    "checked_on": "2026-12-06",
+    "not_found": [
+      {
+        "section": "scopes",
+        "what": "The exact default scope list and the Slack tier those scopes fall in were not listed on the toolkit page text I read.",
+        "checked": [
+          "https://docs.composio.dev/toolkits/slack.md"
+        ]
+      },
+      {
+        "section": "unlimited",
+        "what": "Slack's official stated duration for the functional review and the list of scopes that trigger extra review were not found.",
+        "checked": [
+          "https://api.slack.com/slack-marketplace/using",
+          "https://docs.slack.dev/changelog/2026/09/01/slack-marketplace-install-requirement/"
+        ]
+      },
+      {
+        "section": "requirements",
+        "what": "Official requirements for privacy policy, domain verification, business verification and video were not found on the pages I read.",
+        "checked": [
+          "https://api.slack.com/slack-marketplace/using",
+          "https://docs.slack.dev/changelog/2026/09/01/slack-marketplace-install-requirement/"
+        ]
+      },
+      {
+        "section": "agent_can",
+        "what": "Whether app creation or credential retrieval can be done through a Slack API or CLI was not checked in the sources I read.",
+        "checked": [
+          "https://docs.composio.dev/toolkits/slack.md",
+          "https://api.slack.com/slack-marketplace/using"
+        ]
+      }
+    ],
+    "field_notes": [],
+    "official_domains": [
+      "api.slack.com",
+      "docs.slack.dev",
+      "slack.com",
+      "docs.composio.dev"
+    ],
+    "run": {
+      "model": "claude-sonnet-5-5",
+      "cost_usd": 0.1542633,
+      "seconds": 51.5
+    }
+  },
+  "body": {
+    "summary": {
+      "text": "Your own Slack app works in your workspace within minutes with no review. Other workspaces can install it after you activate public distribution, but it is throttled to 1 request per minute on conversations.history and conversations.replies. Removing the throttle needs Marketplace approval, which needs at least 10 installations and a review that took about 10 days to first feedback and up to 10 weeks for the functional review in one third-party test.",
+      "level": "unverified",
+      "sources": [
+        {
+          "url": "https://docs.composio.dev/toolkits/slack.md",
+          "quote": "Go to [Slack API: Your Apps](https://api.slack.com/apps) and click **Create New App** → **From scratch**.\n\n   "
+        },
+        {
+          "url": "https://docs.composio.dev/toolkits/slack.md",
+          "quote": "Enter an **App Name**, select your workspace, and click **Create App**.\n\n   "
+        },
+        {
+          "url": "https://www.conferbot.com/blog/slack-conversations-history-rate-limit",
+          "quote": "** You clicked \"Activate Public Distribution\", so other workspaces can install the app through OAuth, but it is not listed in the Marketplace.\n\n"
+        },
+        {
+          "url": "https://api-ceilings.github.io/theceiling/slack.html",
+          "quote": "## The 2025 change — one method, three different limits\n**Since 29 May 2025, conversations.history and conversations.replies are limited to 1 request ..."
+        },
+        {
+          "url": "https://docs.slack.dev/changelog/2026/09/01/slack-marketplace-install-requirement/",
+          "quote": "As of July 2026, we require that apps submitting to the Slack Marketplace have at **least 10 installations on active workspaces**, up from the tempora..."
+        },
+        {
+          "url": "https://slack.green/en/blog/slack-marketplace-requirements",
+          "quote": "So a new app needs about 10 days for the first feedback and up to **10 weeks** for the functional review. "
+        }
+      ],
+      "checked_on": "2026-12-06",
+      "verify": "downgraded"
+    },
+    "tracks": [
+      {
+        "name": "Default Composio scopes (user-token Slack app)",
+        "scopes": [
+          "channels",
+          "groups",
+          "DMs",
+          "chat",
+          "files",
+          "reactions",
+          "pins",
+          "reminders",
+          "search",
+          "usergroups",
+          "users"
+        ],
+        "difficulty": "review_for_public_use",
+        "cost_to_unlimited": "none",
+        "stages": {
+          "own_account": {
+            "band": "minutes",
+            "time": {
+              "text": "Create the app and install it in your workspace right away, with no review.",
+              "level": "unverified",
+              "sources": [
+                {
+                  "url": "https://docs.composio.dev/toolkits/slack.md",
+                  "quote": "Go to [Slack API: Your Apps](https://api.slack.com/apps) and click **Create New App** → **From scratch**.\n\n   "
+                },
+                {
+                  "url": "https://docs.composio.dev/toolkits/slack.md",
+                  "quote": "Enter an **App Name**, select your workspace, and click **Create App**.\n\n   "
+                }
+              ],
+              "checked_on": "2026-12-06",
+              "verify": "downgraded"
+            },
+            "conditions": [
+              {
+                "text": "Internal customer-built apps keep their existing rate limits.",
+                "level": "community",
+                "sources": [
+                  {
+                    "url": "https://www.conferbot.com/blog/slack-conversations-history-rate-limit",
+                    "quote": "| 3 June 2025 | Clarification: \"Any internal customer-built apps will maintain their existing rate limits and will not be subject to the new posted li..."
+                  },
+                  {
+                    "url": "https://doany.io/en/posts/slack-search-read/",
+                    "quote": "> Workspace Owners can set a permission to “Only allow apps from the Slack Marketplace” … **This will not prevent members from creating and installing..."
+                  }
+                ],
+                "checked_on": "2026-12-06",
+                "verify": "confirmed"
+              }
+            ]
+          },
+          "limited": {
+            "band": "unknown",
+            "time": {
+              "text": "unknown. Other workspaces can install once public distribution is activated, but no time is given.",
+              "level": "unverified",
+              "sources": [
+                {
+                  "url": "https://www.conferbot.com/blog/slack-conversations-history-rate-limit",
+                  "quote": "** You clicked \"Activate Public Distribution\", so other workspaces can install the app through OAuth, but it is not listed in the Marketplace.\n\n"
+                }
+              ],
+              "checked_on": "2026-12-06",
+              "verify": "downgraded"
+            },
+            "conditions": [
+              {
+                "text": "Activating public distribution has four checks, and the button stays grey until all four pass.",
+                "level": "community",
+                "sources": [
+                  {
+                    "url": "https://slack.green/en/blog/slack-marketplace-requirements",
+                    "quote": "Four checks gate distribution, one HTTP redirect URL is enough to fail the HTTPS check, and the Marketplace asks for 10 active workspaces before you c..."
+                  },
+                  {
+                    "url": "https://slack.green/en/blog/slack-marketplace-requirements",
+                    "quote": "Public distribution has four checks, and the button stays grey until all four pass.\n\n"
+                  }
+                ],
+                "checked_on": "2026-12-06",
+                "verify": "confirmed"
+              },
+              {
+                "text": "Limited to 1 request per minute and 15 objects per call on conversations.history and conversations.replies.",
+                "level": "community",
+                "sources": [
+                  {
+                    "url": "https://api-ceilings.github.io/theceiling/slack.html",
+                    "quote": "## The 2025 change — one method, three different limits\n**Since 29 May 2025, conversations.history and conversations.replies are limited to 1 request ..."
+                  }
+                ],
+                "checked_on": "2026-12-06",
+                "verify": "confirmed"
+              },
+              {
+                "text": "Users see a warning that the app is not approved by Slack.",
+                "level": "community",
+                "sources": [
+                  {
+                    "url": "https://docs.composio.dev/toolkits/slack.md",
+                    "quote": "When a member of a Slack workspace tries to install a non-Marketplace app. "
+                  },
+                  {
+                    "url": "https://docs.composio.dev/toolkits/slack.md",
+                    "quote": "### Slack Marketplace warnings during OAuth\n\nSlack may show a Marketplace warning when the OAuth app is not listed or approved in Slack Marketplace. "
+                  }
+                ],
+                "checked_on": "2026-12-06",
+                "verify": "confirmed"
+              },
+              {
+                "text": "Members of workspaces that block non-Marketplace apps cannot install it.",
+                "level": "unverified",
+                "sources": [
+                  {
+                    "url": "https://docs.composio.dev/toolkits/slack.md",
+                    "quote": "When a member of a Slack workspace tries to install a non-Marketplace app. "
+                  },
+                  {
+                    "url": "https://docs.composio.dev/toolkits/slack.md",
+                    "quote": "### Slack Marketplace warnings during OAuth\n\nSlack may show a Marketplace warning when the OAuth app is not listed or approved in Slack Marketplace. "
+                  }
+                ],
+                "checked_on": "2026-12-06",
+                "verify": "downgraded"
+              }
+            ]
+          },
+          "unlimited": {
+            "band": "months",
+            "time": {
+              "text": "One third-party test reported about 10 days for first feedback and up to 10 weeks for the functional review. Slack says preliminary feedback generally takes up to 1 week.",
+              "level": "unverified",
+              "sources": [
+                {
+                  "url": "https://api.slack.com/slack-marketplace/using",
+                  "quote": "## Submitting your app for review\n**The preliminary review** This makes sure that the listing information and associated pages meet our guidelines, an..."
+                },
+                {
+                  "url": "https://api.slack.com/slack-marketplace/using",
+                  "quote": "**The functional review** Once you've satisfied the requirements for the preliminary review, the submission will be moved to the functional part of th..."
+                },
+                {
+                  "url": "https://slack.green/en/blog/slack-marketplace-requirements",
+                  "quote": "So a new app needs about 10 days for the first feedback and up to **10 weeks** for the functional review. "
+                }
+              ],
+              "checked_on": "2026-12-06",
+              "verify": "downgraded"
+            },
+            "conditions": [
+              {
+                "text": "Marketplace approval is the gate. Marketplace-approved apps keep Tier 3 limits of 50+ requests per minute and up to 1,000 objects per request.",
+                "level": "community",
+                "sources": [
+                  {
+                    "url": "https://api-ceilings.github.io/theceiling/slack.html",
+                    "quote": "** Marketplace-approved apps and internal customer-built apps keep Tier 3 — 50+ per minute, up to 1,000 objects. "
+                  },
+                  {
+                    "url": "https://docs.slack.dev/changelog/2025/05/29/rate-limit-changes-for-non-marketplace-apps/",
+                    "quote": "**Commercial Distribution**: The updated terms confirm that the Slack Marketplace is the only appropriate channel for commercially distributing apps b..."
+                  }
+                ],
+                "checked_on": "2026-12-06",
+                "verify": "confirmed"
+              },
+              {
+                "text": "Public distribution must be activated before you can submit for review.",
+                "level": "docs",
+                "sources": [
+                  {
+                    "url": "https://api.slack.com/slack-marketplace/using",
+                    "quote": "This is a pre-requisite for submitting your app for Slack Marketplace review—you and your app won't make it far without doing this!\n\n"
+                  }
+                ],
+                "checked_on": "2026-12-06",
+                "verify": "unreachable"
+              }
+            ]
+          }
+        },
+        "traction_gate": [
+          {
+            "text": "As of July 2026, apps submitting to the Slack Marketplace need at least 10 installations on active workspaces.",
+            "level": "docs",
+            "sources": [
+              {
+                "url": "https://docs.slack.dev/changelog/2026/09/01/slack-marketplace-install-requirement/",
+                "quote": "As of July 2026, we require that apps submitting to the Slack Marketplace have at **least 10 installations on active workspaces**, up from the tempora..."
+              }
+            ],
+            "checked_on": "2026-12-06",
+            "verify": "confirmed"
+          },
+          {
+            "text": "The app must stay at 10 or more installed workspaces for the entire duration of the review.",
+            "level": "docs",
+            "sources": [
+              {
+                "url": "https://docs.slack.dev/changelog/2026/09/01/slack-marketplace-install-requirement/",
+                "quote": "Your app needs to stay at 10 or more installed workspaces throughout the *entire duration of the review*.\n\n"
+              }
+            ],
+            "checked_on": "2026-12-06",
+            "verify": "confirmed"
+          }
+        ]
+      }
+    ],
+    "composio": {
+      "today": {
+        "text": "Use the Composio-managed Slack app for no-setup auth. Pick Standard to avoid the Marketplace warning and get higher rate limits, but it gets no message triggers. Legacy receives every trigger but is not approved and has lower limits.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/slack.md",
+            "quote": "Composio-managed auth works without any setup: create a Slack auth config, choose **Composio Managed**, and connect. "
+          },
+          {
+            "url": "https://docs.composio.dev/toolkits/slack.md",
+            "quote": "Under **Credentials**, choose **Your Own Credentials** and paste the Client ID and Client Secret. "
+          },
+          {
+            "url": "https://docs.composio.dev/toolkits/slack.md",
+            "quote": "Slack has two managed apps. Slack has approved Standard and gives it higher rate limits, but it does not receive the four message triggers. Legacy is not approved by Slack and gets lower rate limits, but it receives every Slack trigger. "
+          },
+          {
+            "url": "https://docs.composio.dev/toolkits/slack.md",
+            "quote": "The Standard app does not receive `SLACK_CHANNEL_MESSAGE_RECEIVED`, `SLACK_DIRECT_MESSAGE_RECEIVED`, `SLACK_RECEIVE_BOT_MESSAGE`, or `SLACK_RECEIVE_MESSAGE`. "
+          },
+          {
+            "url": "https://docs.composio.dev/toolkits/slack.md",
+            "quote": "Use Standard unless you need message triggers. "
+          }
+        ],
+        "checked_on": "2026-12-06",
+        "verify": "downgraded"
+      },
+      "move_when": {
+        "text": "Move to your own Slack app when you need the message triggers together with an approved-style setup you control, or need your own branding and credentials. Until Marketplace approval, expect the 1 request per minute throttle for outside workspaces.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/slack.md",
+            "quote": "Slack has two managed apps. Slack has approved Standard and gives it higher rate limits, but it does not receive the four message triggers. Legacy is not approved by Slack and gets lower rate limits, but it receives every Slack trigger. "
+          },
+          {
+            "url": "https://api-ceilings.github.io/theceiling/slack.html",
+            "quote": "## The 2025 change — one method, three different limits\n**Since 29 May 2025, conversations.history and conversations.replies are limited to 1 request ..."
+          }
+        ],
+        "checked_on": "2026-12-06",
+        "verify": "downgraded"
+      },
+      "own_vs_managed": {
+        "text": "Your own app is worse at first for outside users: it is throttled and shows a not-approved warning until Marketplace approval, while the Standard managed app is approved by Slack with higher limits. Moving off the managed app forces every user to reconnect.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/slack.md",
+            "quote": "Slack has two managed apps. Slack has approved Standard and gives it higher rate limits, but it does not receive the four message triggers. Legacy is not approved by Slack and gets lower rate limits, but it receives every Slack trigger. "
+          },
+          {
+            "url": "https://api-ceilings.github.io/theceiling/slack.html",
+            "quote": "## The 2025 change — one method, three different limits\n**Since 29 May 2025, conversations.history and conversations.replies are limited to 1 request ..."
+          },
+          {
+            "url": "https://docs.composio.dev/toolkits/slack.md",
+            "quote": "When a member of a Slack workspace tries to install a non-Marketplace app. "
+          },
+          {
+            "url": "https://docs.composio.dev/toolkits/slack.md",
+            "quote": "### Slack Marketplace warnings during OAuth\n\nSlack may show a Marketplace warning when the OAuth app is not listed or approved in Slack Marketplace. "
+          }
+        ],
+        "checked_on": "2026-12-06",
+        "verify": "downgraded"
+      }
+    },
+    "cost": [
+      {
+        "text": "Slack does not charge for Marketplace inclusion.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.slack.dev/changelog/2025/05/29/rate-limit-changes-for-non-marketplace-apps/",
+            "quote": "Slack does not charge for Marketplace inclusion, so it is open to developers who meet Marketplace guidelines and submit for review.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-06",
+        "verify": "confirmed"
+      }
+    ],
+    "listing": [
+      {
+        "text": "Marketplace listing is not required for other workspaces to install, but it removes the rate-limit throttle.",
+        "level": "community",
+        "sources": [
+          {
+            "url": "https://slack.green/en/blog/slack-marketplace-requirements",
+            "quote": "You only need the Marketplace review if you want a listing that people can find."
+          },
+          {
+            "url": "https://dev.to/helen_mireille_47b02db70c/slack-just-throttled-your-openclaw-agent-you-probably-havent-noticed-yet-d4",
+            "quote": "Get on the Marketplace\nMarketplace apps aren't subject to the new rate limits. "
+          }
+        ],
+        "checked_on": "2026-12-06",
+        "verify": "confirmed"
+      },
+      {
+        "text": "A published Marketplace app must have a collaborator added and must be resubmitted after substantial changes to its features, purpose or functionality.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://api.slack.com/slack-marketplace/using",
+            "quote": "## Maintaining your published app\n\n**You must add a collaborator to your app."
+          },
+          {
+            "url": "https://api.slack.com/slack-marketplace/using",
+            "quote": "**You must resubmit your app for review when you make substantial changes or updates to the features, purpose or functionality of your app."
+          }
+        ],
+        "checked_on": "2026-12-06",
+        "verify": "unreachable"
+      },
+      {
+        "text": "The preliminary review checks listing information and that Slack can install and test the app. A functional review follows.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://api.slack.com/slack-marketplace/using",
+            "quote": "## Submitting your app for review\n**The preliminary review** This makes sure that the listing information and associated pages meet our guidelines, an..."
+          },
+          {
+            "url": "https://api.slack.com/slack-marketplace/using",
+            "quote": "**The functional review** Once you've satisfied the requirements for the preliminary review, the submission will be moved to the functional part of th..."
+          }
+        ],
+        "checked_on": "2026-12-06",
+        "verify": "unreachable"
+      }
+    ],
+    "customer_approval": [
+      {
+        "text": "If \"Require approved apps\" is enabled, installing triggers a request that needs admin or owner approval.",
+        "level": "community",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/slack.md",
+            "quote": "Because **Require approved apps** is enabled in the workspace's **App Management Settings**. Slack is asking for admin/owner approval before completing the install.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-06",
+        "verify": "confirmed"
+      },
+      {
+        "text": "If \"Require apps from Slack Marketplace\" is enabled, members cannot install a non-Marketplace app. The fix is to disable that setting or use the workspace's own OAuth app.",
+        "level": "community",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/slack.md",
+            "quote": "When a member of a Slack workspace tries to install a non-Marketplace app. "
+          },
+          {
+            "url": "https://docs.composio.dev/toolkits/slack.md",
+            "quote": "Otherwise, disable **Require apps from Slack Marketplace** in the workspace's app management settings:\n\n`Settings → Apps & Workflows → App Management Settings`\n\n### Why am I being asked to submit a request during auth?\n\n"
+          },
+          {
+            "url": "https://docs.composio.dev/toolkits/slack.md",
+            "quote": "- Use the workspace's own OAuth app, which is recommended and safest. "
+          }
+        ],
+        "checked_on": "2026-12-06",
+        "verify": "confirmed"
+      },
+      {
+        "text": "Installing non-Marketplace apps directly can require being a workspace owner.",
+        "level": "community",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/slack.md",
+            "quote": "For example, when installing non-Marketplace apps, you'll need to be an owner to install directly and complete the connection. As a member, you'd need to either request approval, or ask the owner to disable **Require approved apps**.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-06",
+        "verify": "confirmed"
+      }
+    ],
+    "steps": [
+      {
+        "actor": "you",
+        "stage": "own_account",
+        "time": "minutes",
+        "claim": {
+          "text": "Create the app at api.slack.com/apps, add user token scopes, and copy the Client ID and Client Secret.",
+          "level": "community",
+          "sources": [
+            {
+              "url": "https://docs.composio.dev/toolkits/slack.md",
+              "quote": "Go to [Slack API: Your Apps](https://api.slack.com/apps) and click **Create New App** → **From scratch**.\n\n   "
+            },
+            {
+              "url": "https://docs.composio.dev/toolkits/slack.md",
+              "quote": "Enter an **App Name**, select your workspace, and click **Create App**.\n\n   "
+            },
+            {
+              "url": "https://docs.composio.dev/toolkits/slack.md",
+              "quote": "Under **Redirect URLs**, click **Add New Redirect URL**, enter `https://backend.composio.dev/api/v1/auth-apps/add`, click **Add**, then **Save URLs**. "
+            },
+            {
+              "url": "https://docs.composio.dev/toolkits/slack.md",
+              "quote": "On the same page, under **Scopes** → **User Token Scopes**, add the scopes your auth config will request. "
+            },
+            {
+              "url": "https://docs.composio.dev/toolkits/slack.md",
+              "quote": "Open **Basic Information** and scroll to **App Credentials**. "
+            }
+          ],
+          "checked_on": "2026-12-06",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "own_account",
+        "time": "unknown",
+        "claim": {
+          "text": "In the auth config, copy the redirect URI your Composio auth config shows, add it to the Slack app, and make sure it matches exactly.",
+          "level": "community",
+          "sources": [
+            {
+              "url": "https://docs.composio.dev/toolkits/slack.md",
+              "quote": "Under **Redirect URLs**, click **Add New Redirect URL**, enter `https://backend.composio.dev/api/v1/auth-apps/add`, click **Add**, then **Save URLs**. It must exactly match the auth config's `oauth_redirect_uri` field.\n\n   "
+            },
+            {
+              "url": "https://docs.composio.dev/toolkits/slack.md",
+              "quote": "Go to [Slack API: Your Apps](https://api.slack.com/apps) and click **Create New App** → **From scratch**.\n\n   "
+            },
+            {
+              "url": "https://docs.composio.dev/toolkits/slack.md",
+              "quote": "Under **Redirect URLs**, click **Add New Redirect URL**, enter `https://backend.composio.dev/api/v1/auth-apps/add`, click **Add**, then **Save URLs**. "
+            },
+            {
+              "url": "https://docs.composio.dev/toolkits/slack.md",
+              "quote": "On the same page, under **Scopes** → **User Token Scopes**, add the scopes your auth config will request. "
+            },
+            {
+              "url": "https://docs.composio.dev/toolkits/slack.md",
+              "quote": "Open **Basic Information** and scroll to **App Credentials**. "
+            }
+          ],
+          "checked_on": "2026-12-06",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "own_account",
+        "time": "unknown",
+        "claim": {
+          "text": "Create the Composio auth config with Your Own Credentials, choose scopes, connect, and confirm the account shows Active.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://docs.composio.dev/toolkits/slack.md",
+              "quote": "In the [Composio dashboard](https://dashboard.composio.dev/~/project/auth-configs?utm_source=docs&utm_medium=content&utm_campaign=toolkits-slack), go to **Auth Configs** → **Create** and select **Slack**.\n\n   "
+            },
+            {
+              "url": "https://docs.composio.dev/toolkits/slack.md",
+              "quote": "Under **Credentials**, choose **Your Own Credentials** and paste the Client ID and Client Secret. "
+            },
+            {
+              "url": "https://docs.composio.dev/toolkits/slack.md",
+              "quote": "Paste the **Verification Token** if you need Slack triggers, choose the scopes, and click **Create Auth Config**.\n\n   "
+            },
+            {
+              "url": "https://docs.composio.dev/toolkits/slack.md",
+              "quote": "Click **Connect Account**, select your workspace on the Slack page, review the permissions, and click **Allow**. Confirm the account shows **Active** on the auth config's **Accounts** tab.\n\n   "
+            }
+          ],
+          "checked_on": "2026-12-06",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "limited",
+        "time": "unknown",
+        "claim": {
+          "text": "Activate public distribution. Use HTTPS redirect URLs and no hard-coded tokens so all four checks pass.",
+          "level": "unverified",
+          "sources": [
+            {
+              "url": "https://slack.green/en/blog/slack-marketplace-requirements",
+              "quote": "Four checks gate distribution, one HTTP redirect URL is enough to fail the HTTPS check, and the Marketplace asks for 10 active workspaces before you c..."
+            },
+            {
+              "url": "https://slack.green/en/blog/slack-marketplace-requirements",
+              "quote": "Public distribution has four checks, and the button stays grey until all four pass.\n\n"
+            },
+            {
+              "url": "https://slack.green/en/blog/slack-marketplace-requirements",
+              "quote": "To list a Slack app you need public distribution (HTTPS redirect URLs, no hard-coded tokens) and 10 active workspaces.\n\n"
+            },
+            {
+              "url": "https://slack.green/en/blog/slack-marketplace-requirements",
+              "quote": "After that, the listing form marks 11 fields as required, and the review takes up to 10 days for the first pass and 10 weeks for the functional review..."
+            }
+          ],
+          "checked_on": "2026-12-06",
+          "verify": "downgraded"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "limited",
+        "time": "unknown",
+        "claim": {
+          "text": "Get at least 10 installations on active workspaces and keep them through the review.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://docs.slack.dev/changelog/2026/09/01/slack-marketplace-install-requirement/",
+              "quote": "As of July 2026, we require that apps submitting to the Slack Marketplace have at **least 10 installations on active workspaces**, up from the tempora..."
+            },
+            {
+              "url": "https://docs.slack.dev/changelog/2026/09/01/slack-marketplace-install-requirement/",
+              "quote": "Your app needs to stay at 10 or more installed workspaces throughout the *entire duration of the review*.\n\n"
+            }
+          ],
+          "checked_on": "2026-12-06",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "listing",
+        "time": "unknown",
+        "claim": {
+          "text": "Submit the app for Marketplace review and fill the required listing fields.",
+          "level": "unverified",
+          "sources": [
+            {
+              "url": "https://api.slack.com/slack-marketplace/using",
+              "quote": "This is a pre-requisite for submitting your app for Slack Marketplace review—you and your app won't make it far without doing this!\n\n"
+            },
+            {
+              "url": "https://slack.green/en/blog/slack-marketplace-requirements",
+              "quote": "To list a Slack app you need public distribution (HTTPS redirect URLs, no hard-coded tokens) and 10 active workspaces.\n\n"
+            },
+            {
+              "url": "https://slack.green/en/blog/slack-marketplace-requirements",
+              "quote": "After that, the listing form marks 11 fields as required, and the review takes up to 10 days for the first pass and 10 weeks for the functional review..."
+            }
+          ],
+          "checked_on": "2026-12-06",
+          "verify": "downgraded"
+        }
+      },
+      {
+        "actor": "wait",
+        "stage": "unlimited",
+        "time": "about 10 days to first feedback, up to 10 weeks for functional review (one third-party test)",
+        "claim": {
+          "text": "Wait for preliminary and functional review.",
+          "level": "unverified",
+          "sources": [
+            {
+              "url": "https://api.slack.com/slack-marketplace/using",
+              "quote": "## Submitting your app for review\n**The preliminary review** This makes sure that the listing information and associated pages meet our guidelines, an..."
+            },
+            {
+              "url": "https://api.slack.com/slack-marketplace/using",
+              "quote": "**The functional review** Once you've satisfied the requirements for the preliminary review, the submission will be moved to the functional part of th..."
+            },
+            {
+              "url": "https://slack.green/en/blog/slack-marketplace-requirements",
+              "quote": "So a new app needs about 10 days for the first feedback and up to **10 weeks** for the functional review. "
+            }
+          ],
+          "checked_on": "2026-12-06",
+          "verify": "downgraded"
+        }
+      }
+    ],
+    "requirements": [
+      {
+        "item": "HTTPS redirect URLs",
+        "need": "required",
+        "claim": {
+          "text": "Public distribution needs HTTPS redirect URLs.",
+          "level": "community",
+          "sources": [
+            {
+              "url": "https://slack.green/en/blog/slack-marketplace-requirements",
+              "quote": "To list a Slack app you need public distribution (HTTPS redirect URLs, no hard-coded tokens) and 10 active workspaces.\n\n"
+            },
+            {
+              "url": "https://slack.green/en/blog/slack-marketplace-requirements",
+              "quote": "After that, the listing form marks 11 fields as required, and the review takes up to 10 days for the first pass and 10 weeks for the functional review..."
+            }
+          ],
+          "checked_on": "2026-12-06",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "item": "No hard-coded tokens",
+        "need": "required",
+        "claim": {
+          "text": "Public distribution needs no hard-coded tokens.",
+          "level": "unverified",
+          "sources": [
+            {
+              "url": "https://slack.green/en/blog/slack-marketplace-requirements",
+              "quote": "To list a Slack app you need public distribution (HTTPS redirect URLs, no hard-coded tokens) and 10 active workspaces.\n\n"
+            },
+            {
+              "url": "https://slack.green/en/blog/slack-marketplace-requirements",
+              "quote": "After that, the listing form marks 11 fields as required, and the review takes up to 10 days for the first pass and 10 weeks for the functional review..."
+            }
+          ],
+          "checked_on": "2026-12-06",
+          "verify": "downgraded"
+        }
+      },
+      {
+        "item": "Marketplace listing form fields",
+        "need": "required",
+        "claim": {
+          "text": "The listing form marks 11 fields as required.",
+          "level": "community",
+          "sources": [
+            {
+              "url": "https://slack.green/en/blog/slack-marketplace-requirements",
+              "quote": "To list a Slack app you need public distribution (HTTPS redirect URLs, no hard-coded tokens) and 10 active workspaces.\n\n"
+            },
+            {
+              "url": "https://slack.green/en/blog/slack-marketplace-requirements",
+              "quote": "After that, the listing form marks 11 fields as required, and the review takes up to 10 days for the first pass and 10 weeks for the functional review..."
+            }
+          ],
+          "checked_on": "2026-12-06",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "item": "Marketplace collaborator",
+        "need": "required",
+        "claim": {
+          "text": "A published Marketplace app must have a collaborator added.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://api.slack.com/slack-marketplace/using",
+              "quote": "## Maintaining your published app\n\n**You must add a collaborator to your app."
+            },
+            {
+              "url": "https://api.slack.com/slack-marketplace/using",
+              "quote": "**You must resubmit your app for review when you make substantial changes or updates to the features, purpose or functionality of your app."
+            }
+          ],
+          "checked_on": "2026-12-06",
+          "verify": "unreachable"
+        }
+      },
+      {
+        "item": "Verification Token for triggers",
+        "need": "depends",
+        "claim": {
+          "text": "Triggers with your own app need a Verification Token pasted into the auth config.",
+          "level": "community",
+          "sources": [
+            {
+              "url": "https://docs.composio.dev/toolkits/slack.md",
+              "quote": "Copy the **Client ID**, **Client Secret**, and, if you'll use Slack triggers, the **Verification Token**.\n\n   "
+            },
+            {
+              "url": "https://docs.composio.dev/toolkits/slack.md",
+              "quote": "Paste the **Verification Token** if you need Slack triggers, choose the scopes, and click **Create Auth Config**.\n\n   "
+            }
+          ],
+          "checked_on": "2026-12-06",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "item": "Privacy policy, domain verification, business verification, video",
+        "need": "depends",
+        "claim": {
+          "text": "Official requirements for these were not found.",
+          "level": "unverified",
+          "sources": [],
+          "checked_on": "2026-12-06",
+          "verify": "no_source"
+        }
+      }
+    ],
+    "gotchas": [
+      {
+        "text": "Every scope the auth config requests must also be added to the Slack app, or users see scope errors.",
+        "level": "community",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/slack.md",
+            "quote": "Every scope the auth config requests must also be added to the Slack app, or users see scope errors. "
+          }
+        ],
+        "checked_on": "2026-12-06",
+        "verify": "confirmed"
+      },
+      {
+        "text": "Some default scopes such as search:read exist only as user scopes and must be added under User Token Scopes.",
+        "level": "community",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/slack.md",
+            "quote": "On the same page, under **Scopes** → **User Token Scopes**, add the scopes your auth config will request. The Slack toolkit acts as the connecting user, and some default scopes, such as `search:read`, exist only as user scopes. "
+          }
+        ],
+        "checked_on": "2026-12-06",
+        "verify": "confirmed"
+      },
+      {
+        "text": "The Composio-managed Standard app does not receive SLACK_CHANNEL_MESSAGE_RECEIVED, SLACK_DIRECT_MESSAGE_RECEIVED, SLACK_RECEIVE_BOT_MESSAGE and SLACK_RECEIVE_MESSAGE.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/slack.md",
+            "quote": "The Standard app does not receive `SLACK_CHANNEL_MESSAGE_RECEIVED`, `SLACK_DIRECT_MESSAGE_RECEIVED`, `SLACK_RECEIVE_BOT_MESSAGE`, or `SLACK_RECEIVE_MESSAGE`. "
+          },
+          {
+            "url": "https://docs.composio.dev/toolkits/slack.md",
+            "quote": "Use Standard unless you need message triggers. "
+          }
+        ],
+        "checked_on": "2026-12-06",
+        "verify": "confirmed"
+      },
+      {
+        "text": "One HTTP redirect URL is enough to fail the HTTPS check.",
+        "level": "community",
+        "sources": [
+          {
+            "url": "https://slack.green/en/blog/slack-marketplace-requirements",
+            "quote": "Four checks gate distribution, one HTTP redirect URL is enough to fail the HTTPS check, and the Marketplace asks for 10 active workspaces before you c..."
+          },
+          {
+            "url": "https://slack.green/en/blog/slack-marketplace-requirements",
+            "quote": "Public distribution has four checks, and the button stays grey until all four pass.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-06",
+        "verify": "confirmed"
+      },
+      {
+        "text": "A workspace admin can remove the app under Settings & administration → Manage apps, which revokes its tokens right away.",
+        "level": "community",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/slack.md",
+            "quote": "- In Slack, a workspace admin can remove the app under **Settings & administration** → **Manage apps**, which revokes its tokens right away.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-06",
+        "verify": "confirmed"
+      }
+    ],
+    "upcoming": [
+      {
+        "date": "29 May 2025",
+        "claim": {
+          "text": "New installs of non-Marketplace apps were throttled from this date.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://api.slack.com/changelog/2025-05-terms-rate-limit-update-and-faq",
+              "quote": "*\n\nNew non-Marketplace commercially distributed applications and new installations of existing non-Marketplace applications will be subject to the upd..."
+            }
+          ],
+          "checked_on": "2026-12-06",
+          "verify": "unreachable"
+        }
+      },
+      {
+        "date": "March 3, 2026",
+        "claim": {
+          "text": "Existing installs of non-Marketplace apps were moved to the same limits.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://api.slack.com/changelog/2025-05-terms-rate-limit-update-and-faq",
+              "quote": "*\n\nNew non-Marketplace commercially distributed applications and new installations of existing non-Marketplace applications will be subject to the upd..."
+            }
+          ],
+          "checked_on": "2026-12-06",
+          "verify": "unreachable"
+        }
+      },
+      {
+        "date": "July 2026",
+        "claim": {
+          "text": "The Marketplace minimum is 10 installations, described as up from a temporary lower threshold.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://docs.slack.dev/changelog/2026/09/01/slack-marketplace-install-requirement/",
+              "quote": "As of July 2026, we require that apps submitting to the Slack Marketplace have at **least 10 installations on active workspaces**, up from the tempora..."
+            }
+          ],
+          "checked_on": "2026-12-06",
+          "verify": "confirmed"
+        }
+      }
+    ],
+    "blockers": [
+      {
+        "text": "Reading channel history at scale with an unlisted distributed app is impractical at 1 request per minute. Backfilling a busy channel takes hours.",
+        "level": "community",
+        "sources": [
+          {
+            "url": "https://www.activepieces.com/blog/slack-api-guide-access-rate-limits-errors-2026",
+            "quote": "Read channel history from an app distributed outside the Marketplace and you can fetch at most one batch a minute. Backfilling a busy channel takes ho..."
+          },
+          {
+            "url": "https://api-ceilings.github.io/theceiling/slack.html",
+            "quote": "## The 2025 change — one method, three different limits\n**Since 29 May 2025, conversations.history and conversations.replies are limited to 1 request ..."
+          }
+        ],
+        "checked_on": "2026-12-06",
+        "verify": "confirmed"
+      },
+      {
+        "text": "As of July 2026, apps submitting to the Slack Marketplace need at least 10 installations on active workspaces. The app must stay at 10 or more installed workspaces for the entire duration of the review.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.slack.dev/changelog/2026/09/01/slack-marketplace-install-requirement/",
+            "quote": "As of July 2026, we require that apps submitting to the Slack Marketplace have at **least 10 installations on active workspaces**, up from the tempora..."
+          },
+          {
+            "url": "https://docs.slack.dev/changelog/2026/09/01/slack-marketplace-install-requirement/",
+            "quote": "Your app needs to stay at 10 or more installed workspaces throughout the *entire duration of the review*.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-06",
+        "verify": "confirmed"
+      }
+    ],
+    "agent_can": []
+  }
+}

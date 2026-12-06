@@ -1,0 +1,528 @@
+{
+  "meta": {
+    "schema_version": 1,
+    "slug": "notion",
+    "app": "Notion",
+    "toolkit": "notion",
+    "composio_status": "managed",
+    "badge": "agent_generated",
+    "checked_on": "2026-12-06",
+    "not_found": [
+      {
+        "section": "gotchas",
+        "what": "Security review duration, cost, and which capabilities trigger it were not stated on the pages I read",
+        "checked": [
+          "https://developers.notion.com/guides/connections-and-tokens/public-integrations/marketplace-listing",
+          "https://developers.notion.com/docs/getting-started"
+        ]
+      },
+      {
+        "section": "traction_gate",
+        "what": "Any install or customer count required before review",
+        "checked": [
+          "https://developers.notion.com/guides/connections-and-tokens/public-integrations/marketplace-listing"
+        ]
+      },
+      {
+        "section": "requirements",
+        "what": "Domain verification, privacy policy, business verification, or video requirements",
+        "checked": [
+          "https://developers.notion.com/guides/connections-and-tokens/public-integrations/marketplace-listing"
+        ]
+      },
+      {
+        "section": "customer_approval",
+        "what": "Whether a workspace admin must approve a public connection before members can install it",
+        "checked": [
+          "https://developers.notion.com/docs/getting-started"
+        ]
+      },
+      {
+        "section": "upcoming",
+        "what": "Dated upcoming changes",
+        "checked": [
+          "https://developers.notion.com/docs/getting-started"
+        ]
+      }
+    ],
+    "field_notes": [],
+    "official_domains": [
+      "developers.notion.com",
+      "notion.so",
+      "notion.com",
+      "api.notion.com",
+      "docs.composio.dev"
+    ],
+    "run": {
+      "model": "claude-sonnet-5-5",
+      "cost_usd": 0.1395891,
+      "seconds": 36.4
+    }
+  },
+  "body": {
+    "summary": {
+      "text": "Notion public connections use OAuth and need no Marketplace submission or review to start authorization. Only a Marketplace listing has a review.",
+      "level": "docs",
+      "sources": [
+        {
+          "url": "https://developers.notion.com/guides/get-started/authorization",
+          "quote": "You can start authorization as soon as you configure the integration’s client credentials and redirect URI; **Marketplace submission or review is not ..."
+        },
+        {
+          "url": "https://developers.notion.com/docs/getting-started",
+          "quote": "Public connections must undergo a Notion security review before being listed on the Marketplace. You can create and use a public connection without li..."
+        }
+      ],
+      "checked_on": "2026-12-06",
+      "verify": "confirmed"
+    },
+    "tracks": [
+      {
+        "name": "Public connection (OAuth, no listing)",
+        "scopes": [
+          "Read content",
+          "Update content",
+          "Insert content",
+          "Read user information"
+        ],
+        "difficulty": "self_serve",
+        "cost_to_unlimited": "none",
+        "stages": {
+          "own_account": {
+            "band": "minutes",
+            "time": {
+              "text": "You create an internal integration yourself, no review is documented.",
+              "level": "unverified",
+              "sources": [
+                {
+                  "url": "https://docs.composio.dev/toolkits/notion.md",
+                  "quote": "Use an internal integration secret when you connect your own workspace, don't need multi-user OAuth, and want to skip the redirect flow. API keys only work with internal integrations; public integrations must use OAuth.\n\n"
+                }
+              ],
+              "checked_on": "2026-12-06",
+              "verify": "downgraded"
+            },
+            "conditions": [
+              {
+                "text": "Internal integrations use an integration secret for your own workspace.",
+                "level": "community",
+                "sources": [
+                  {
+                    "url": "https://docs.composio.dev/toolkits/notion.md",
+                    "quote": "Use an internal integration secret when you connect your own workspace, don't need multi-user OAuth, and want to skip the redirect flow. API keys only work with internal integrations; public integrations must use OAuth.\n\n"
+                  }
+                ],
+                "checked_on": "2026-12-06",
+                "verify": "confirmed"
+              }
+            ]
+          },
+          "limited": {
+            "band": "not_applicable",
+            "time": {
+              "text": "No capped or throttled stage is documented.",
+              "level": "unverified",
+              "sources": [],
+              "checked_on": "2026-12-06",
+              "verify": "no_source"
+            },
+            "conditions": []
+          },
+          "unlimited": {
+            "band": "minutes",
+            "time": {
+              "text": "Public connections work without a listing and independently of Marketplace listings.",
+              "level": "docs",
+              "sources": [
+                {
+                  "url": "https://developers.notion.com/guides/connections-and-tokens/public-integrations/marketplace-listing",
+                  "quote": "Public connections work independently of Marketplace listings. Listing on the Marketplace is optional and helps your connection reach a wider audience, but your connection can be used via its OAuth flow without being listed.\n\n"
+                }
+              ],
+              "checked_on": "2026-12-06",
+              "verify": "confirmed"
+            },
+            "conditions": [
+              {
+                "text": "You can start authorization once client credentials and a redirect URI are configured.",
+                "level": "docs",
+                "sources": [
+                  {
+                    "url": "https://developers.notion.com/guides/get-started/authorization",
+                    "quote": "You can start authorization as soon as you configure the integration’s client credentials and redirect URI; **Marketplace submission or review is not ..."
+                  }
+                ],
+                "checked_on": "2026-12-06",
+                "verify": "confirmed"
+              }
+            ]
+          }
+        },
+        "traction_gate": []
+      }
+    ],
+    "composio": {
+      "today": {
+        "text": "Use the Composio managed OAuth app for Notion today.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/notion.md",
+            "quote": "---\ncanonical_url: \"https://docs.composio.dev/toolkits/notion\"\nmarkdown_url: \"https://docs.composio.dev/toolkits/notion.md\"\nproduct: \"platform\"\nversion: null\nlast_updated: null\n---\n\n# Notion\n\nNotion centralizes notes, docs, wikis, and tasks in a unified workspace, letting teams build custom workflows for collaboration and knowledge management\n\n- **Category:** notes\n- **Auth:** OAUTH2, API_KEY\n- **Composio-managed OAuth available?** Yes\n- **Tools:** 62\n- **Triggers:** 8\n- **Slug:** `NOTION`\n- **Version:** 20261123_00\n\n## Frequently Asked Questions\n\n### How do I set up custom OAuth credentials for Notion?\n\n"
+          }
+        ],
+        "checked_on": "2026-12-06",
+        "verify": "downgraded"
+      },
+      "move_when": {
+        "text": "Move to your own app for production, since Composio recommends it to isolate your users' tokens to your product. If you do, set the integration type to Public.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/notion.md",
+            "quote": "For production Notion integrations, we strongly recommend using your own Notion app so your users' tokens are isolated to your product. "
+          },
+          {
+            "url": "https://docs.composio.dev/toolkits/notion.md",
+            "quote": "Set the integration type to **Public**. Composio's OAuth flow requires a public integration.\n"
+          }
+        ],
+        "checked_on": "2026-12-06",
+        "verify": "confirmed"
+      },
+      "own_vs_managed": {
+        "text": "Your own app is better for production because it isolates your users' tokens to your product. Moving off the managed app forces every user to reconnect.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/notion.md",
+            "quote": "For production Notion integrations, we strongly recommend using your own Notion app so your users' tokens are isolated to your product. "
+          }
+        ],
+        "checked_on": "2026-12-06",
+        "verify": "downgraded"
+      }
+    },
+    "cost": [],
+    "listing": [
+      {
+        "text": "Marketplace listing is optional and not needed to use the OAuth flow.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://developers.notion.com/guides/connections-and-tokens/public-integrations/marketplace-listing",
+            "quote": "Listing on the Marketplace is optional and helps your connection reach a wider audience, but your connection can be used via its OAuth flow without being listed.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-06",
+        "verify": "confirmed"
+      },
+      {
+        "text": "Only public connections with an installation scope of Any workspace can be listed.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://developers.notion.com/guides/connections-and-tokens/public-integrations/marketplace-listing",
+            "quote": "This guide covers how to:\n\n* Start a new Marketplace listing\n* Submit your listing for review\n* Understand the review process and timeline\n* Know who can manage and delete a listing\n\n> [!NOTE]\n>\n> Only public connections with an installation scope of **Any workspace** can be listed on the Marketplace. "
+          }
+        ],
+        "checked_on": "2026-12-06",
+        "verify": "confirmed"
+      },
+      {
+        "text": "Installation scope is set at creation and can't be changed afterward.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://developers.notion.com/guides/connections-and-tokens/public-integrations/marketplace-listing",
+            "quote": "Installation scope is set when the connection is created and can't be changed afterward — see [Installation scope](https://developers.notion.com/guides/connections-and-tokens/public-integrations/overview#installation-scope).\n\n"
+          }
+        ],
+        "checked_on": "2026-12-06",
+        "verify": "confirmed"
+      },
+      {
+        "text": "After submission, expect to hear back within 5-10 business days by email.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://developers.notion.com/guides/connections-and-tokens/public-integrations/marketplace-listing",
+            "quote": ">\n> After submission, expect to hear back from our team within 5-10 business days via email. "
+          }
+        ],
+        "checked_on": "2026-12-06",
+        "verify": "confirmed"
+      },
+      {
+        "text": "Public connections must undergo a Notion security review before being listed on the Marketplace.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://developers.notion.com/docs/getting-started",
+            "quote": "Public connections must undergo a Notion security review before being listed on the Marketplace. You can create and use a public connection without li..."
+          }
+        ],
+        "checked_on": "2026-12-06",
+        "verify": "unreachable"
+      },
+      {
+        "text": "Connections are rejected for reasons from brand or trademark issues to quality concerns or unmet baseline criteria.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://developers.notion.com/guides/connections-and-tokens/public-integrations/marketplace-listing",
+            "quote": ">\n> Connections are rejected for various reasons, from brand/trademark issues to quality concerns to situations where the baseline connection criteria isn't met. "
+          }
+        ],
+        "checked_on": "2026-12-06",
+        "verify": "confirmed"
+      }
+    ],
+    "customer_approval": [
+      {
+        "text": "Users choose pages during authorization with the OAuth page picker.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://developers.notion.com/docs/getting-started",
+            "quote": "- **Public connections** use the OAuth page picker, where users select which pages to grant access to during the authorization flow.\n"
+          }
+        ],
+        "checked_on": "2026-12-06",
+        "verify": "unreachable"
+      },
+      {
+        "text": "Users can later manage the integration's page access under Settings & Members, then Connections.",
+        "level": "community",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/notion.md",
+            "quote": "Open Notion, go to Settings & Members, then Connections. Select the integration (Composio or your custom integration), click \"Select pages\" or \"Manage access\", and add or remove pages as needed.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-06",
+        "verify": "confirmed"
+      }
+    ],
+    "steps": [
+      {
+        "actor": "you",
+        "stage": "unlimited",
+        "time": "minutes",
+        "claim": {
+          "text": "Create the integration in the Notion integrations UI and set the type to Public.",
+          "level": "community",
+          "sources": [
+            {
+              "url": "https://docs.composio.dev/toolkits/notion.md",
+              "quote": "Go to [Notion integrations](https://www.notion.so/profile/integrations) and click **New integration**.\n"
+            },
+            {
+              "url": "https://docs.composio.dev/toolkits/notion.md",
+              "quote": "Set the integration type to **Public**. Composio's OAuth flow requires a public integration.\n"
+            }
+          ],
+          "checked_on": "2026-12-06",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "unlimited",
+        "time": "minutes",
+        "claim": {
+          "text": "Set the redirect URI and capabilities in the console, then copy the Client ID and Client Secret. Use the redirect URI your Composio auth config shows.",
+          "level": "community",
+          "sources": [
+            {
+              "url": "https://docs.composio.dev/toolkits/notion.md",
+              "quote": "Save, then copy the **Client ID** and **Client Secret**.\n\n   "
+            }
+          ],
+          "checked_on": "2026-12-06",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "actor": "agent",
+        "stage": "unlimited",
+        "time": "minutes",
+        "claim": {
+          "text": "An agent could do the Composio-side steps by API.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://docs.composio.dev/toolkits/notion.md",
+              "quote": "### Create the endpoint\n\n#### Python\n\n```python\nfrom composio import Composio\n\ncomposio = Composio()\nendpoint = composio.webhooks.endpoints.create(\n    toolkit_slug=\"notion\",\n    client_id=\"YOUR_NOTION_OAUTH_CLIENT_ID\",\n)\nprint(endpoint.root.id, endpoint.root.webhook_url)\n```\n\n#### TypeScript\n\n```typescript\nimport { Composio } from '@composio/core';\n\nconst composio = new Composio();\nconst endpoint = await composio.webhooks.endpoints.create({\n  toolkitSlug: 'notion',\n  clientId: 'YOUR_NOTION_OAUTH_CLIENT_ID',\n});\nconsole.log(endpoint.id, endpoint.webhookUrl);\n```\n\n#### API\n\n```bash\ncurl -X POST https://backend.composio.dev/api/v3.1/webhook_endpoints \\\n  -H \"x-api-key: $COMPOSIO_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"toolkit_slug\": \"notion\", \"client_id\": \"YOUR_NOTION_OAUTH_CLIENT_ID\"}'\n```\n\n### Complete Notion verification\n\nSave the returned `id` and `webhook_url`. "
+            }
+          ],
+          "checked_on": "2026-12-06",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "unlimited",
+        "time": "minutes",
+        "claim": {
+          "text": "Leave scopes empty in the Composio auth config.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://docs.composio.dev/toolkits/notion.md",
+              "quote": "Leave scopes empty.\n"
+            }
+          ],
+          "checked_on": "2026-12-06",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "actor": "wait",
+        "stage": "listing",
+        "time": "5-10 business days",
+        "claim": {
+          "text": "Optional: after submitting for Marketplace listing, expect a reply within 5-10 business days.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://developers.notion.com/guides/connections-and-tokens/public-integrations/marketplace-listing",
+              "quote": ">\n> After submission, expect to hear back from our team within 5-10 business days via email. "
+            }
+          ],
+          "checked_on": "2026-12-06",
+          "verify": "confirmed"
+        }
+      }
+    ],
+    "requirements": [
+      {
+        "item": "Marketplace submission or review to start OAuth",
+        "need": "not_required",
+        "claim": {
+          "text": "Authorization can start with client credentials and a redirect URI, with no Marketplace submission or review.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://developers.notion.com/guides/get-started/authorization",
+              "quote": "You can start authorization as soon as you configure the integration’s client credentials and redirect URI; **Marketplace submission or review is not ..."
+            }
+          ],
+          "checked_on": "2026-12-06",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "item": "Security review",
+        "need": "depends",
+        "claim": {
+          "text": "A security review is documented only for Marketplace listing.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://developers.notion.com/docs/getting-started",
+              "quote": "Public connections must undergo a Notion security review before being listed on the Marketplace. You can create and use a public connection without li..."
+            }
+          ],
+          "checked_on": "2026-12-06",
+          "verify": "unreachable"
+        }
+      },
+      {
+        "item": "Connection owner and Marketplace profile owner or admin",
+        "need": "depends",
+        "claim": {
+          "text": "To publish, you must be a connection owner and an owner or admin of your Marketplace profile.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://developers.notion.com/guides/connections-and-tokens/public-integrations/marketplace-listing",
+              "quote": "## Who can manage a listing\n\nTo publish a connection, you need to be one of its [connection owners](https://developers.notion.com/guides/connections-and-tokens/share-a-connection.md) and an owner or admin of your Marketplace profile. "
+            }
+          ],
+          "checked_on": "2026-12-06",
+          "verify": "confirmed"
+        }
+      }
+    ],
+    "gotchas": [
+      {
+        "text": "Notion has no OAuth scopes. Access is controlled by granting integrations access to specific pages and databases.",
+        "level": "community",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/notion.md",
+            "quote": "Notion controls access by granting integrations access to specific pages and databases, not through scopes. You don't need to pass scopes when creating an auth config.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-06",
+        "verify": "confirmed"
+      },
+      {
+        "text": "One doc page says the Authorization URL field populates after review is submitted, while a newer guide says review is not required. The pages conflict and the older one is dated.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://developers.notion.com/docs/authorization",
+            "quote": "**The Authorization URL field populates after a public connection is submitted for review**\n\n# Authorization\n## What is authorization?\n"
+          }
+        ],
+        "checked_on": "2026-12-06",
+        "verify": "unreachable"
+      },
+      {
+        "text": "Reconnecting the same user to the same Notion app can issue a new token pair and invalidate the older refresh_token.",
+        "level": "community",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/notion.md",
+            "quote": "If the same user connects to the same Notion app again, whether it is Composio-managed or custom, Notion can issue a new token pair and invalidate the older `refresh_token`. "
+          }
+        ],
+        "checked_on": "2026-12-06",
+        "verify": "confirmed"
+      },
+      {
+        "text": "With your own OAuth app, Notion sends a verification token to the ingress endpoint and you paste it back into Notion to finalize webhooks.",
+        "level": "community",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/notion.md",
+            "quote": "If you bring your own Notion OAuth app, the verification flow runs in reverse from Slack's: Notion sends a verification token to the ingress endpoint, and you paste that token back into Notion to finalize.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-06",
+        "verify": "confirmed"
+      }
+    ],
+    "upcoming": [],
+    "blockers": [
+      {
+        "text": "Notion has no public API to create an integration or mint its token, so a human must create it. This is a community source.",
+        "level": "community",
+        "sources": [
+          {
+            "url": "https://apievangelist.com/2026/08/23/notion-still-makes-you-click-new-integration/",
+            "quote": "* Provider:   Notion (https://developers.notion.com)\n\n*   Notion has NO public API to create an integration or mint its token — you\n\n*   - Internal in..."
+          }
+        ],
+        "checked_on": "2026-12-06",
+        "verify": "unreachable"
+      }
+    ],
+    "agent_can": [
+      {
+        "text": "The webhook endpoint can be created with a POST to the v3.1 webhook_endpoints API.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/notion.md",
+            "quote": "### Create the endpoint\n\n#### Python\n\n```python\nfrom composio import Composio\n\ncomposio = Composio()\nendpoint = composio.webhooks.endpoints.create(\n    toolkit_slug=\"notion\",\n    client_id=\"YOUR_NOTION_OAUTH_CLIENT_ID\",\n)\nprint(endpoint.root.id, endpoint.root.webhook_url)\n```\n\n#### TypeScript\n\n```typescript\nimport { Composio } from '@composio/core';\n\nconst composio = new Composio();\nconst endpoint = await composio.webhooks.endpoints.create({\n  toolkitSlug: 'notion',\n  clientId: 'YOUR_NOTION_OAUTH_CLIENT_ID',\n});\nconsole.log(endpoint.id, endpoint.webhookUrl);\n```\n\n#### API\n\n```bash\ncurl -X POST https://backend.composio.dev/api/v3.1/webhook_endpoints \\\n  -H \"x-api-key: $COMPOSIO_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"toolkit_slug\": \"notion\", \"client_id\": \"YOUR_NOTION_OAUTH_CLIENT_ID\"}'\n```\n\n### Complete Notion verification\n\nSave the returned `id` and `webhook_url`. "
+          }
+        ],
+        "checked_on": "2026-12-06",
+        "verify": "confirmed"
+      }
+    ]
+  }
+}
