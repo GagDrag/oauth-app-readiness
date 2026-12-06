@@ -132,6 +132,16 @@ describe('LineParser', () => {
     ]);
   });
 
+  it.each([
+    ['an unfinished line whose next words appeared earlier', [['C|limited|Unlisted apps can be installed by 10 workspaces. Listed apps by', false], [' 10 workspaces.', true]], 'Unlisted apps can be installed by 10 workspaces. Listed apps by 10 workspaces.'],
+    ['a label and a pipe, then the cited URL', [['C|composio|Default redirect URI:|', false], ['https://backend.example.com/cb', true]], 'Default redirect URI:|https://backend.example.com/cb'],
+    ['a label and a pipe, then the cited fact', [['C|limited|Unlisted apps:|', false], ['up to 10 workspaces before review.', true]], 'Unlisted apps:|up to 10 workspaces before review.'],
+    ['an unfinished line, then a cited block with a spaced pipe', [['C|scopes|The app needs', false], [' read | write scopes.', true]], 'The app needs read | write scopes.'],
+  ] as [string, [string, boolean][], string][])('keeps the cited text after %s', (_, blocks, text) => {
+    const { out } = run([...blocks.map(([t, cited]) => [t, cited ? [q('https://dev.example.com/x')] : []] as [string, { url: string; cited_text: string }[]]), ['\n', []]]);
+    expect(out.map((o) => (o.type === 'claim' ? [o.row.text, o.row.citations.length] : null))).toEqual([[text, 1]]);
+  });
+
   it('drops a cited quote that follows the claim after a pipe (a fourth field)', () => {
     const { out } = run([
       ['C|steps|You install the app from the install link.|', []],

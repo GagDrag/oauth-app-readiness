@@ -56,10 +56,10 @@ export class LineParser {
     // field) is the model quoting its source: keep its citation, not its text. A claim's own next sentence is kept.
     const open = this.lines[this.lines.length - 1];
     const squash = (s: string) => s.replace(/\s+/g, ' ').trim();
-    const claimed = /^\s*(?:[-*]\s+)?C\|[^|]*\|.*\S/i.test(open.text);
-    const quote =
-      squash(open.text).includes(squash(text)) || text.includes(' | ') || /^\s*(?:[-*]\s+)?C\|[^|]*\|.*\S.*\|\s*$/i.test(open.text);
-    if (citations.length && text.trim() && !text.includes('\n') && claimed && quote) {
+    // Only after a finished sentence ("...listed." or "...listed.|"): before that the block is the claim's own text.
+    const finished = /^\s*(?:[-*]\s+)?C\|[^|]*\|.*\S/i.test(open.text) && /[.!?]\s*\|?\s*$/.test(open.text);
+    const quote = () => /\|\s*$/.test(open.text) || text.includes(' | ') || squash(open.text).includes(squash(text));
+    if (citations.length && text.trim() && !text.includes('\n') && finished && quote()) {
       open.text = open.text.replace(/\|\s*$/, '');
       open.cites.push(...citations);
       return out;
