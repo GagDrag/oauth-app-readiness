@@ -153,7 +153,7 @@
             },
             "conditions": [
               {
-                "text": "Until Atlassian approves the app, users see a warning that it has not been reviewed. They can still install it.",
+                "text": "Until Atlassian approves the app, every user sees a warning that it has not been reviewed by Atlassian. They can still install it. Marketplace approval removes the warning.",
                 "level": "docs",
                 "sources": [
                   {
@@ -267,9 +267,13 @@
         "verify": "pending"
       },
       {
-        "text": "Optional: ask Atlassian to approve the app to remove the warning. You can submit for approval without a listing.",
+        "text": "Optional: Marketplace approval removes the \"not reviewed by Atlassian\" warning, which Atlassian shows only for unapproved apps. You can submit for approval without a listing.",
         "level": "docs",
         "sources": [
+          {
+            "url": "https://developer.atlassian.com/cloud/jira/platform/oauth-2-3lo-apps/",
+            "quote": "Users trying to install an unapproved OAuth 2.0 integration are warned that the app has not yet been reviewed by Atlassian."
+          },
           {
             "url": "https://developer.atlassian.com/cloud/jira/platform/oauth-2-3lo-apps/",
             "quote": "you don't need an informative Atlassian Marketplace listing to submit your integration for approval."

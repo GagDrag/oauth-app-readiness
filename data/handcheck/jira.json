@@ -133,5 +133,14 @@
     "after": "Org admins can choose Block user apps, and users can then no longer install 3LO apps themselves (community, Atlassian announcement).",
     "source": "https://community.atlassian.com/forums/App-Central-articles/Introducing-a-new-control-for-end-user-OAuth-2-0-3LO-app/ba-p/1966912",
     "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "jira",
+    "claim": "Listing: Marketplace approval removes the not-reviewed warning",
+    "outcome": "confirmed",
+    "before": "Optional: ask Atlassian to approve the app to remove the warning.",
+    "after": "Optional: ask Atlassian to approve the app to remove the warning.",
+    "source": "https://developer.atlassian.com/cloud/jira/platform/oauth-2-3lo-apps/",
+    "checked_on": "2026-12-06"
   }
 ]

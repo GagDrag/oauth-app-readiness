@@ -170,6 +170,30 @@
                 "verify": "pending"
               },
               {
+                "text": "Members who install your unlisted app see a notice that it is not listed in the Slack Marketplace. Listing removes it.",
+                "level": "docs",
+                "sources": [
+                  {
+                    "url": "https://docs.composio.dev/toolkits/slack.md",
+                    "quote": "When a member of a Slack workspace tries to install a non-Marketplace app."
+                  }
+                ],
+                "checked_on": "2026-12-06",
+                "verify": "pending"
+              },
+              {
+                "text": "Composio's history tool can get only 15 messages per page on a non-Marketplace app.",
+                "level": "docs",
+                "sources": [
+                  {
+                    "url": "https://docs.composio.dev/toolkits/slack.md",
+                    "quote": "Slack may return fewer than requested, especially for non-Marketplace apps where Slack can cap each page at 15 messages."
+                  }
+                ],
+                "checked_on": "2026-12-06",
+                "verify": "pending"
+              },
+              {
                 "text": "Slack's API terms forbid commercial distribution without a separate agreement, which for most apps means the Marketplace. Commercial covers paid apps, freemium apps and free apps tied to a paid product.",
                 "level": "docs",
                 "sources": [
@@ -742,18 +766,6 @@
           {
             "url": "https://docs.slack.dev/slack-marketplace/slack-marketplace-app-guidelines-and-requirements",
             "quote": "We are unlikely to approve broad access to workspace message/file data"
-          }
-        ],
-        "checked_on": "2026-12-06",
-        "verify": "pending"
-      },
-      {
-        "text": "Composio's history tool can get only 15 messages per page on a non-Marketplace app.",
-        "level": "docs",
-        "sources": [
-          {
-            "url": "https://docs.composio.dev/toolkits/slack.md",
-            "quote": "Slack may return fewer than requested, especially for non-Marketplace apps where Slack can cap each page at 15 messages."
           }
         ],
         "checked_on": "2026-12-06",

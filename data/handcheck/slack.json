@@ -151,5 +151,14 @@
     "after": "Your own unlisted Slack app gets the slow history limit for new installs in other workspaces, which is worse than Composio's Slack-approved Standard app.",
     "source": "https://docs.slack.dev/changelog/2025/05/29/rate-limit-changes-for-non-marketplace-apps",
     "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "slack",
+    "claim": "Limited stage condition: not-listed notice on install",
+    "outcome": "confirmed",
+    "before": "Users see \"This app isn't listed in the Slack Marketplace\" when they install a non-Marketplace app (shown only for the Legacy managed app in the Composio box).",
+    "after": "Users see \"This app isn't listed in the Slack Marketplace\" when they install a non-Marketplace app (shown only for the Legacy managed app in the Composio box).",
+    "source": "https://docs.composio.dev/toolkits/slack.md",
+    "checked_on": "2026-12-06"
   }
 ]
