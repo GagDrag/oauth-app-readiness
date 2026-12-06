@@ -52,7 +52,7 @@ export function compareGuides(expected: Guide, got: Guide, facts: Fact[], verdic
     exact('customer_approval', emptiness(expected.body.customer_approval), emptiness(got.body.customer_approval)),
     ...facts.map((f, i) => {
       const v = verdicts[i] ?? { verdict: 'missing', sentence: '' };
-      return { slug, field: `fact_${i + 1}`, expected: f.fact, got: v.sentence ? `${v.verdict}: ${v.sentence}` : v.verdict, agree: v.verdict === 'stated' };
+      return { slug, field: `fact_${i + 1}`, expected: f.fact, got: v.verdict, agree: v.verdict === 'stated' }; // the matched sentence stays in eval/results
     }),
   ];
 }
@@ -60,8 +60,22 @@ export function compareGuides(expected: Guide, got: Guide, facts: Fact[], verdic
 const median = (xs: number[]) => {
   const s = [...xs].sort((a, b) => a - b);
   const m = Math.floor(s.length / 2);
-  return s.length === 0 ? NaN : s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2;
+  return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2;
 };
+
+/** Counts and medians over the runs that finished with a valid guide; null medians when none did. */
+export function runSummary(apps: AppResult[]) {
+  const ok = apps.filter((a) => a.ok);
+  const med = (xs: number[]) => (xs.length ? median(xs) : null);
+  return {
+    apps: apps.length,
+    valid: ok.length,
+    tested: apps.reduce((n, a) => n + a.tested, 0),
+    median_verified_share: med(ok.map((a) => (a.verified.m ? a.verified.n / a.verified.m : 0))),
+    median_cost_usd: med(ok.map((a) => a.cost_usd)),
+    median_seconds_to_guide: med(ok.map((a) => a.seconds_to_guide)),
+  };
+}
 
 export type Check = { check: string; need: string; got: string; pass: boolean };
 
@@ -71,16 +85,12 @@ export function passTable(apps: AppResult[]): Check[] {
   const rows = ok.flatMap((a) => a.rows);
   const agreeing = (test: (field: string) => boolean) => rows.filter((r) => test(r.field) && r.agree).length;
   const verdicts = ok.flatMap((a) => a.facts.map((f) => f.verdict));
-  const valid = ok.length;
-  const tested = apps.reduce((n, a) => n + a.tested, 0);
+  const { valid, tested, median_verified_share: share, median_cost_usd: cost, median_seconds_to_guide: seconds } = runSummary(apps);
   const difficulty = agreeing((f) => f === 'difficulty');
   const bands = agreeing((f) => f.startsWith('band_'));
   const stated = verdicts.filter((v) => v === 'stated').length;
   const contradicted = verdicts.filter((v) => v === 'contradicted').length;
-  const share = median(ok.map((a) => (a.verified.m ? a.verified.n / a.verified.m : 0)));
-  const cost = median(ok.map((a) => a.cost_usd));
-  const seconds = median(ok.map((a) => a.seconds_to_guide));
-  const pct = (x: number) => (Number.isNaN(x) ? 'none' : `${Math.round(x * 1000) / 10}%`);
+  const pct = (x: number | null) => (x === null ? 'none' : `${Math.round(x * 1000) / 10}%`);
   return [
     { check: 'Runs that finish with a valid guide', need: `${APPS} of ${APPS}`, got: `${valid} of ${APPS}`, pass: valid === APPS },
     { check: 'Tested levels in generated guides', need: '0', got: String(tested), pass: tested === 0 },
@@ -88,8 +98,8 @@ export function passTable(apps: AppResult[]): Check[] {
     { check: 'Stage bands agree', need: 'at least 33 of 39', got: `${bands} of ${APPS * 3}`, pass: bands >= 33 },
     { check: 'Key facts stated', need: 'at least 46 of 65', got: `${stated} of ${APPS * 5}`, pass: stated >= 46 },
     { check: 'Key facts contradicted', need: 'at most 2', got: String(contradicted), pass: contradicted <= 2 },
-    { check: 'Median verified share', need: 'at least 70%', got: pct(share), pass: share >= 0.7 },
-    { check: 'Median cost', need: 'at most 0.50 USD', got: Number.isNaN(cost) ? 'none' : `${cost.toFixed(3)} USD`, pass: cost <= 0.5 },
-    { check: 'Median time to guide on screen', need: `at most ${TARGET_SECONDS} s`, got: Number.isNaN(seconds) ? 'none' : `${seconds.toFixed(1)} s`, pass: seconds <= TARGET_SECONDS },
+    { check: 'Median verified share', need: 'at least 70%', got: pct(share), pass: share !== null && share >= 0.7 },
+    { check: 'Median cost', need: 'at most 0.50 USD', got: cost === null ? 'none' : `${cost.toFixed(3)} USD`, pass: cost !== null && cost <= 0.5 },
+    { check: 'Median time to guide on screen', need: `at most ${TARGET_SECONDS} s`, got: seconds === null ? 'none' : `${seconds.toFixed(1)} s`, pass: seconds !== null && seconds <= TARGET_SECONDS },
   ];
 }

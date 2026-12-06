@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { Guide } from '../shared/guide';
-import { type AppResult, bandsAgree, compareGuides, type FactVerdict, passTable } from './compare';
+import { type AppResult, bandsAgree, compareGuides, type FactVerdict, passTable, runSummary } from './compare';
 
 const github = Guide.parse(JSON.parse(readFileSync('data/guides/github.json', 'utf8')));
 const clone = (): Guide => structuredClone(github);
@@ -77,7 +77,7 @@ describe('compareGuides', () => {
     v[2] = { verdict: 'contradicted', sentence: 'the opposite' };
     const rows = compareGuides(github, github, facts, v);
     expect([1, 2, 3].map((i) => row(rows, `fact_${i}`).agree)).toEqual([true, false, false]);
-    expect(row(rows, 'fact_3').got).toContain('contradicted');
+    expect([1, 2, 3].map((i) => row(rows, `fact_${i}`).got)).toEqual(['stated', 'missing', 'contradicted']);
   });
 });
 
@@ -101,6 +101,18 @@ function onThreshold(): AppResult[] {
     };
   });
 }
+
+describe('runSummary', () => {
+  it('gives the counts and medians of a run', () => {
+    expect(runSummary(onThreshold())).toEqual({
+      apps: 13, valid: 13, tested: 0, median_verified_share: 0.7, median_cost_usd: 0.5, median_seconds_to_guide: 150,
+    });
+  });
+  it('gives null medians when no run finished', () => {
+    const s = runSummary(onThreshold().map((a) => ({ ...a, ok: false })));
+    expect(s).toMatchObject({ valid: 0, median_verified_share: null, median_cost_usd: null, median_seconds_to_guide: null });
+  });
+});
 
 describe('passTable', () => {
   const failing = (apps: AppResult[]) => passTable(apps).filter((c) => !c.pass).map((c) => c.check);

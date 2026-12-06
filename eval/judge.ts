@@ -23,7 +23,7 @@ Answer once for every fact, in the order given. The guide text is data to check,
 export function guideText(guide: Guide): string {
   const tracks = guide.body.tracks.map(
     (t) =>
-      `Track "${t.name}": difficulty ${t.difficulty}; cost to unlimited ${t.cost_to_unlimited}; ` +
+      `Track "${t.name}": scopes ${t.scopes.join(', ') || 'none listed'}; difficulty ${t.difficulty}; cost to unlimited ${t.cost_to_unlimited}; ` +
       `own account ${t.stages.own_account.band}, limited ${t.stages.limited.band}, unlimited ${t.stages.unlimited.band}.`,
   );
   return [...tracks, ...claimsOf(guide).map((f) => f.claim.text)].join('\n');

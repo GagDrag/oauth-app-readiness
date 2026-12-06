@@ -20,13 +20,29 @@ export const HandCheck = z.strictObject({
   checked_on: Day,
 });
 
+// The numbers of the eval run behind evals that the pass criteria need beyond the rows. Written by scripts/build-report.ts.
+export const EvalRun = z.strictObject({
+  run_at: z.string(), // ISO time the run started
+  fake: z.boolean(), // true for an eval/run.ts --fake run: not real numbers
+  apps: z.number().int(), // apps in the run
+  valid: z.number().int(), // runs that finished with a valid guide
+  tested: z.number().int(), // claims at level tested across the generated guides
+  median_verified_share: z.number().min(0).max(1).nullable(), // null when no run finished
+  median_cost_usd: z.number().nullable(),
+  median_seconds_to_guide: z.number().nullable(),
+  target_seconds: z.number(), // latency target the median time is held to
+  spent_usd: z.number(), // everything the run spent, judge calls and failed attempts included
+});
+
 export const Report = z.strictObject({
   updated_on: Day,
   evals: z.array(EvalRow),
   hand_checks: z.array(HandCheck),
   field_notes: z.array(FieldNote.extend({ slug: z.string() })),
+  eval_run: EvalRun.optional(), // optional so reports built before it still parse
 });
 
 export type EvalRow = z.infer<typeof EvalRow>;
+export type EvalRun = z.infer<typeof EvalRun>;
 export type HandCheck = z.infer<typeof HandCheck>;
 export type Report = z.infer<typeof Report>;
