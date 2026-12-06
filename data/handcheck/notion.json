@@ -1,0 +1,236 @@
+[
+  {
+    "slug": "notion",
+    "claim": "Composio redirect URI (claims-to-recheck row 15)",
+    "outcome": "confirmed",
+    "before": "Register the redirect URI your Composio auth config shows, and make sure it matches oauth_redirect_uri exactly. Composio's docs name /api/v3/toolkits/auth/callback and call /api/v1/auth-apps/add a supported legacy callback.",
+    "after": "Register the redirect URI your Composio auth config shows, and make sure it matches oauth_redirect_uri exactly. Composio's docs name /api/v3/toolkits/auth/callback and call /api/v1/auth-apps/add a supported legacy callback.",
+    "source": "https://docs.composio.dev/docs/authentication/white-labeling-authentication.md",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "notion",
+    "claim": "Notion toolkit page redirect URI",
+    "outcome": "confirmed",
+    "before": "Composio's Notion toolkit page gives /api/v1/auth-apps/add; composio.dev/auth/notion gives /api/v3/toolkits/auth/callback. Copy the value your auth config shows.",
+    "after": "Composio's Notion toolkit page gives /api/v1/auth-apps/add; composio.dev/auth/notion gives /api/v3/toolkits/auth/callback. Copy the value your auth config shows.",
+    "source": "https://docs.composio.dev/toolkits/notion.md",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "notion",
+    "claim": "Custom domain for the Composio callback",
+    "outcome": "corrected",
+    "before": "Custom domain: none in Composio Cloud (composio-auth.md line 104).",
+    "after": "Composio documents a callback forwarder on your own domain: register your HTTPS endpoint, which 302s to the Composio callback. It does not hide Composio, and Notion does not need it.",
+    "source": "https://docs.composio.dev/docs/authentication/white-labeling-authentication.md",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "notion",
+    "claim": "Difficulty: self-serve, no review for plain use",
+    "outcome": "confirmed",
+    "before": "A public OAuth integration works for any workspace as soon as you create it; only the optional Marketplace listing is reviewed.",
+    "after": "A public OAuth integration works for any workspace as soon as you create it; only the optional Marketplace listing is reviewed.",
+    "source": "https://developers.notion.com/guides/authorization/overview",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "notion",
+    "claim": "Unlimited stage opens in minutes, no listing needed",
+    "outcome": "confirmed",
+    "before": "A public integration can be used through its OAuth link without being listed (\"your connection can be used via its OAuth flow without being listed\").",
+    "after": "A public integration can be used through its OAuth link without being listed (\"your connection can be used via its OAuth flow without being listed\").",
+    "source": "https://developers.notion.com/guides/connections-and-tokens/public-integrations/marketplace-listing",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "notion",
+    "claim": "Listing review time",
+    "outcome": "confirmed",
+    "before": "Marketplace listing: Notion says \"expect to hear back from our team within 5-10 business days via email\".",
+    "after": "Marketplace listing: Notion says \"expect to hear back from our team within 5-10 business days via email\".",
+    "source": "https://developers.notion.com/guides/connections-and-tokens/public-integrations/marketplace-listing",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "notion",
+    "claim": "Listing needs a security review",
+    "outcome": "confirmed",
+    "before": "Public connections must undergo a Notion security review before being listed on the Marketplace; not needed for plain use.",
+    "after": "Public connections must undergo a Notion security review before being listed on the Marketplace; not needed for plain use.",
+    "source": "https://developers.notion.com/guides/connections-and-tokens/public-integrations/overview",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "notion",
+    "claim": "Composio managed app exists",
+    "outcome": "confirmed",
+    "before": "Notion is listed under \"Composio-managed OAuth available\"; Notion MCP is bring-your-own.",
+    "after": "Notion is listed under \"Composio-managed OAuth available\"; Notion MCP is bring-your-own.",
+    "source": "https://docs.composio.dev/toolkits/managed-auth.md",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "notion",
+    "claim": "Composio box: when to move",
+    "outcome": "corrected",
+    "before": "Listed under \"Composio-managed OAuth available\" (Notion, slug NOTION). No advice on when to move.",
+    "after": "Composio's Notion page now says: \"For production Notion integrations, we strongly recommend using your own Notion app so your users' tokens are isolated to your product.\" Moving forces every managed-app user to reconnect.",
+    "source": "https://docs.composio.dev/toolkits/notion.md",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "notion",
+    "claim": "Moving off the managed app forces reconnects",
+    "outcome": "confirmed",
+    "before": "Every existing user must reconnect; tokens belong to one client ID and managed tokens cannot be exported.",
+    "after": "Every existing user must reconnect; tokens belong to one client ID and managed tokens cannot be exported.",
+    "source": "https://docs.composio.dev/docs/migration-guide/managed-to-own-app.md",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "notion",
+    "claim": "Composio needs a Public integration and empty scopes",
+    "outcome": "confirmed",
+    "before": "Own-app steps say set the integration to Public, add the redirect URI, leave scopes empty; API key works only with internal integrations.",
+    "after": "Own-app steps say set the integration to Public, add the redirect URI, leave scopes empty; API key works only with internal integrations.",
+    "source": "https://docs.composio.dev/toolkits/notion.md",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "notion",
+    "claim": "Track 1 scopes",
+    "outcome": "confirmed",
+    "before": "Notion uses capabilities, not OAuth scopes; Composio says to leave scopes empty.",
+    "after": "Notion uses capabilities, not OAuth scopes; Composio says to leave scopes empty.",
+    "source": "https://docs.composio.dev/toolkits/notion.md",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "notion",
+    "claim": "Cost: listing is free",
+    "outcome": "confirmed",
+    "before": "A third-party directory says \"Listing is free\" (community, 1 report).",
+    "after": "A third-party directory says \"Listing is free\" (community, 1 report).",
+    "source": "https://tools.launchllama.co/tools/launch-directories/notion-integrations",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "notion",
+    "claim": "Who can create a connection",
+    "outcome": "confirmed",
+    "before": "On Free and Plus plans only workspace owners can create connections; sharing ownership needs Plus or higher.",
+    "after": "On Free and Plus plans only workspace owners can create connections; sharing ownership needs Plus or higher.",
+    "source": "https://www.notion.com/help/create-integrations-with-the-notion-api",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "notion",
+    "claim": "Enterprise owners restrict connections",
+    "outcome": "confirmed",
+    "before": "On Enterprise plans, workspace owners can restrict which connections members are allowed to install, or block providers.",
+    "after": "On Enterprise plans, workspace owners can restrict which connections members are allowed to install, or block providers.",
+    "source": "https://www.notion.com/help/add-and-manage-connections-with-the-api",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "notion",
+    "claim": "Admins and members can authorize",
+    "outcome": "confirmed",
+    "before": "Since 2021 both workspace admins and members can go through OAuth (tokens are per user).",
+    "after": "Since 2021 both workspace admins and members can go through OAuth (tokens are per user).",
+    "source": "https://developers.notion.com/guides/resources/historical-changelog",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "notion",
+    "claim": "Each user authorizes separately",
+    "outcome": "confirmed",
+    "before": "Each user must authorize separately; one user's token does not cover teammates.",
+    "after": "Each user must authorize separately; one user's token does not cover teammates.",
+    "source": "https://developers.notion.com/guides/connections-and-tokens/public-integrations/overview",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "notion",
+    "claim": "Help Center vs developer docs on the development workspace",
+    "outcome": "confirmed",
+    "before": "Help Center says connections start internal and the development workspace can be switched without starting over; developer docs say it cannot be changed later. Not resolved.",
+    "after": "Help Center says connections start internal and the development workspace can be switched without starting over; developer docs say it cannot be changed later. Not resolved.",
+    "source": "https://www.notion.com/help/create-integrations-with-the-notion-api",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "notion",
+    "claim": "Installation scope fixed at creation",
+    "outcome": "confirmed",
+    "before": "Installation scope and development workspace are fixed at creation. Pick \"Any workspace\" if you might ever list.",
+    "after": "Installation scope and development workspace are fixed at creation. Pick \"Any workspace\" if you might ever list.",
+    "source": "https://developers.notion.com/guides/connections-and-tokens/public-integrations/overview",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "notion",
+    "claim": "New token pair on every authorization",
+    "outcome": "confirmed",
+    "before": "Since June 8, 2026, new public connections mint a fresh token pair on every authorization (including re-auth); store each pair, keyed by bot_id.",
+    "after": "Since June 8, 2026, new public connections mint a fresh token pair on every authorization (including re-auth); store each pair, keyed by bot_id.",
+    "source": "https://developers.notion.com/page/changelog",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "notion",
+    "claim": "Rate limits",
+    "outcome": "confirmed",
+    "before": "600 req/min per connection on Business/Enterprise, 180 req/min on other plans, plus a shared per-workspace limit; data source query about 3 req/s.",
+    "after": "600 req/min per connection on Business/Enterprise, 180 req/min on other plans, plus a shared per-workspace limit; data source query about 3 req/s.",
+    "source": "https://developers.notion.com/reference/request-limits",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "notion",
+    "claim": "Free workspace block limit scope",
+    "outcome": "confirmed",
+    "before": "Free-workspace block limit is enforced on internal and selected-workspace OAuth connections, not on \"Any workspace\" OAuth connections.",
+    "after": "Free-workspace block limit is enforced on internal and selected-workspace OAuth connections, not on \"Any workspace\" OAuth connections.",
+    "source": "https://developers.notion.com/reference/workspace-block-limits",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "notion",
+    "claim": "Public integration owners",
+    "outcome": "confirmed",
+    "before": "Public integrations are not managed by workspace owners by default; only the creator, unless shared.",
+    "after": "Public integrations are not managed by workspace owners by default; only the creator, unless shared.",
+    "source": "https://developers.notion.com/guides/connections-and-tokens/share-a-connection",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "notion",
+    "claim": "Blocked API access",
+    "outcome": "confirmed",
+    "before": "A 429 with public_api_request_blocked means the connection's API access was restricted; \"Contact Notion support.\"",
+    "after": "A 429 with public_api_request_blocked means the connection's API access was restricted; \"Contact Notion support.\"",
+    "source": "https://developers.notion.com/reference/request-limits",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "notion",
+    "claim": "Listing rejection and edits",
+    "outcome": "confirmed",
+    "before": "Listing rejection reasons: brand/trademark issues, quality concerns, baseline criteria not met. You cannot edit a listing while it waits for review.",
+    "after": "Listing rejection reasons: brand/trademark issues, quality concerns, baseline criteria not met. You cannot edit a listing while it waits for review.",
+    "source": "https://developers.notion.com/guides/connections-and-tokens/public-integrations/marketplace-listing",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "notion",
+    "claim": "No API or CLI to create a connection",
+    "outcome": "confirmed",
+    "before": "The ntn CLI covers login, Workers, API calls and files only; no connection-create endpoint in the API index.",
+    "after": "The ntn CLI covers login, Workers, API calls and files only; no connection-create endpoint in the API index.",
+    "source": "https://developers.notion.com/llms.txt",
+    "checked_on": "2026-12-06"
+  }
+]

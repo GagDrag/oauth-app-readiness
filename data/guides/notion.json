@@ -1,0 +1,722 @@
+{
+  "meta": {
+    "schema_version": 1,
+    "slug": "notion",
+    "app": "Notion",
+    "toolkit": "notion",
+    "composio_status": "managed",
+    "badge": "hand_checked",
+    "checked_on": "2026-12-06",
+    "not_found": [
+      {
+        "section": "tracks",
+        "what": "Which Notion capabilities Composio's managed app requests. Composio says to leave scopes empty and names capabilities only as examples for your own integration.",
+        "checked": [
+          "https://docs.composio.dev/toolkits/notion.md",
+          "https://docs.composio.dev/toolkits/managed-auth.md"
+        ]
+      },
+      {
+        "section": "requirements",
+        "what": "Whether the current Developer portal form asks for a privacy policy, terms of use or support email for a public integration. The form is behind login.",
+        "checked": [
+          "https://developers.notion.com/guides/connections-and-tokens/public-integrations/overview",
+          "https://developers.notion.com/guides/authorization/overview"
+        ]
+      },
+      {
+        "section": "gotchas",
+        "what": "How long a public integration access token lasts before it must be refreshed.",
+        "checked": [
+          "https://developers.notion.com/guides/authorization/overview",
+          "https://developers.notion.com/reference/create-a-token"
+        ]
+      },
+      {
+        "section": "listing",
+        "what": "What Notion's security review for a Marketplace listing checks, and any independent report of real listing review times.",
+        "checked": [
+          "https://developers.notion.com/guides/connections-and-tokens/public-integrations/overview",
+          "https://developers.notion.com/guides/connections-and-tokens/public-integrations/marketplace-listing",
+          "https://tools.launchllama.co/tools/launch-directories/notion-integrations"
+        ]
+      },
+      {
+        "section": "blockers",
+        "what": "A typical Notion support response time, or an appeal path for a rejected listing.",
+        "checked": [
+          "https://developers.notion.com/guides/connections-and-tokens/public-integrations/marketplace-listing",
+          "https://developers.notion.com/reference/request-limits"
+        ]
+      },
+      {
+        "section": "cost",
+        "what": "Any fee for creating, using or listing a public integration.",
+        "checked": [
+          "https://developers.notion.com/guides/connections-and-tokens/public-integrations/overview",
+          "https://developers.notion.com/guides/connections-and-tokens/public-integrations/marketplace-listing"
+        ]
+      },
+      {
+        "section": "upcoming",
+        "what": "A dated future change for public integrations. The latest dated items (token pairs, rate limits, block limit) already took effect.",
+        "checked": [
+          "https://developers.notion.com/page/changelog"
+        ]
+      }
+    ],
+    "field_notes": [],
+    "run": {
+      "model": "",
+      "cost_usd": 0,
+      "seconds": 0
+    }
+  },
+  "body": {
+    "summary": {
+      "text": "Self-serve: your own public Notion integration works for any workspace as soon as you create it, and Notion reviews only Marketplace listings.",
+      "level": "docs",
+      "sources": [
+        {
+          "url": "https://developers.notion.com/guides/authorization/overview",
+          "quote": "You can start authorization as soon as you configure the integration’s client credentials and redirect URI; Marketplace submission or review is not required."
+        },
+        {
+          "url": "https://developers.notion.com/guides/connections-and-tokens/public-integrations/marketplace-listing",
+          "quote": "your connection can be used via its OAuth flow without being listed."
+        }
+      ],
+      "checked_on": "2026-12-06",
+      "verify": "pending"
+    },
+    "tracks": [
+      {
+        "name": "Public integration, installable in Any workspace (what Composio documents)",
+        "scopes": [],
+        "difficulty": "self_serve",
+        "cost_to_unlimited": "none",
+        "stages": {
+          "own_account": {
+            "band": "minutes",
+            "time": {
+              "text": "About 10 to 30 minutes: create the connection, copy the client ID and secret, and paste them into a Composio auth config. Notion has no wait.",
+              "level": "unverified",
+              "sources": [],
+              "checked_on": "2026-12-06",
+              "verify": "no_source"
+            },
+            "conditions": [
+              {
+                "text": "On Free and Plus plans only a workspace owner can create the connection.",
+                "level": "docs",
+                "sources": [
+                  {
+                    "url": "https://www.notion.com/help/create-integrations-with-the-notion-api",
+                    "quote": "On Free and Plus plans, only workspace owners can create connections."
+                  }
+                ],
+                "checked_on": "2026-12-06",
+                "verify": "pending"
+              }
+            ]
+          },
+          "limited": {
+            "band": "not_applicable",
+            "time": {
+              "text": "No limited stage: Notion documents no user cap, test-user list or unverified-app screen.",
+              "level": "unverified",
+              "sources": [],
+              "checked_on": "2026-12-06",
+              "verify": "no_source"
+            },
+            "conditions": []
+          },
+          "unlimited": {
+            "band": "minutes",
+            "time": {
+              "text": "Any workspace can install the integration through its OAuth link as soon as it exists. No listing or review is needed.",
+              "level": "docs",
+              "sources": [
+                {
+                  "url": "https://developers.notion.com/guides/authorization/overview",
+                  "quote": "You can start authorization as soon as you configure the integration’s client credentials and redirect URI; Marketplace submission or review is not required."
+                },
+                {
+                  "url": "https://developers.notion.com/guides/connections-and-tokens/public-integrations/marketplace-listing",
+                  "quote": "your connection can be used via its OAuth flow without being listed."
+                }
+              ],
+              "checked_on": "2026-12-06",
+              "verify": "pending"
+            },
+            "conditions": [
+              {
+                "text": "Each user authorizes separately. One user's token does not cover teammates.",
+                "level": "docs",
+                "sources": [
+                  {
+                    "url": "https://developers.notion.com/guides/connections-and-tokens/public-integrations/overview",
+                    "quote": "If multiple members in a workspace want to use the same OAuth integration, each user needs to complete the authorization flow individually."
+                  }
+                ],
+                "checked_on": "2026-12-06",
+                "verify": "pending"
+              },
+              {
+                "text": "Users pick the pages to share, and the page picker shows only pages where they have full access.",
+                "level": "docs",
+                "sources": [
+                  {
+                    "url": "https://developers.notion.com/guides/authorization/overview",
+                    "quote": "The page picker only displays pages or databases to which a user has"
+                  }
+                ],
+                "checked_on": "2026-12-06",
+                "verify": "pending"
+              }
+            ]
+          }
+        },
+        "traction_gate": []
+      }
+    ],
+    "composio": {
+      "today": {
+        "text": "Notion has a Composio managed app, so you can connect users today without your own integration. Notion shows Composio's name on the consent screen and on actions.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/notion.md",
+            "quote": "Composio-managed OAuth available? Yes"
+          },
+          {
+            "url": "https://docs.composio.dev/toolkits/notion.md",
+            "quote": "Notion attributes actions to the integration itself, not the individual user. The name and logo shown come from the integration configuration."
+          }
+        ],
+        "checked_on": "2026-12-06",
+        "verify": "pending"
+      },
+      "move_when": {
+        "text": "Move before production: Composio strongly recommends your own Notion integration so your users' tokens are isolated to your product. Every user connected through the managed app must reconnect when you move.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/notion.md",
+            "quote": "For production Notion integrations, we strongly recommend using your own Notion app so your users' tokens are isolated to your product."
+          },
+          {
+            "url": "https://docs.composio.dev/docs/migration-guide/managed-to-own-app.md",
+            "quote": "Existing users must reconnect."
+          }
+        ],
+        "checked_on": "2026-12-06",
+        "verify": "pending"
+      },
+      "own_vs_managed": {
+        "text": "Your own integration is better here and cheap to get: no Notion review, and your name and logo on the consent screen and in Notion activity. Composio needs it set to Public.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/notion.md",
+            "quote": "Use your own Notion integration when you want your own name and logo on the consent screen and in Notion's activity, or to keep your users' tokens isolated to your product."
+          },
+          {
+            "url": "https://docs.composio.dev/toolkits/notion.md",
+            "quote": "Composio's OAuth flow requires a public integration."
+          }
+        ],
+        "checked_on": "2026-12-06",
+        "verify": "pending"
+      }
+    },
+    "cost": [
+      {
+        "text": "No fee was found for creating, using or listing a public integration.",
+        "level": "unverified",
+        "sources": [],
+        "checked_on": "2026-12-06",
+        "verify": "no_source"
+      },
+      {
+        "text": "Listing is free, per 1 third-party directory report.",
+        "level": "community",
+        "sources": [
+          {
+            "url": "https://tools.launchllama.co/tools/launch-directories/notion-integrations",
+            "quote": "Listing is free, but you need a public connection and Notion reviews every listing."
+          }
+        ],
+        "checked_on": "2026-12-06",
+        "verify": "pending"
+      }
+    ],
+    "listing": [
+      {
+        "text": "Marketplace listing is optional and separate from connecting users. Notion says to expect a reply by email within 5 to 10 business days.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://developers.notion.com/guides/connections-and-tokens/public-integrations/marketplace-listing",
+            "quote": "expect to hear back from our team within 5-10 business days via email"
+          },
+          {
+            "url": "https://developers.notion.com/guides/connections-and-tokens/public-integrations/marketplace-listing",
+            "quote": "your connection can be used via its OAuth flow without being listed."
+          }
+        ],
+        "checked_on": "2026-12-06",
+        "verify": "pending"
+      },
+      {
+        "text": "A listing needs a Notion security review, and only integrations installable in Any workspace can be listed.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://developers.notion.com/guides/connections-and-tokens/public-integrations/overview",
+            "quote": "Public connections must undergo a Notion security review before being"
+          },
+          {
+            "url": "https://developers.notion.com/guides/connections-and-tokens/public-integrations/overview",
+            "quote": "Installation scope is set once, at creation time, and can't be changed afterward."
+          }
+        ],
+        "checked_on": "2026-12-06",
+        "verify": "pending"
+      },
+      {
+        "text": "Rejections cite brand or trademark issues, quality, or unmet baseline criteria. Fix and resubmit. You can't edit a listing while it waits for review.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://developers.notion.com/guides/connections-and-tokens/public-integrations/marketplace-listing",
+            "quote": "Connections are rejected for various reasons, from brand/trademark issues to quality concerns to situations where the baseline connection criteria isn't met."
+          },
+          {
+            "url": "https://developers.notion.com/guides/connections-and-tokens/public-integrations/marketplace-listing",
+            "quote": "You can't edit a listing while its submission is waiting for review."
+          }
+        ],
+        "checked_on": "2026-12-06",
+        "verify": "pending"
+      }
+    ],
+    "customer_approval": [
+      {
+        "text": "On Enterprise plans, the customer's workspace owners can restrict which connections members may install, or block providers outright.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://www.notion.com/help/add-and-manage-connections-with-the-api",
+            "quote": "On Enterprise plans, workspace owners can restrict which connections members are allowed to install."
+          },
+          {
+            "url": "https://www.notion.com/help/add-and-manage-connections-with-the-api",
+            "quote": "Allow or block specific providers and connection types across the workspace."
+          }
+        ],
+        "checked_on": "2026-12-06",
+        "verify": "pending"
+      },
+      {
+        "text": "Enterprise workspace owners can also disconnect individual users from your integration.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://www.notion.com/help/add-and-manage-connections-with-the-api",
+            "quote": "Disconnect individual users from a connection."
+          }
+        ],
+        "checked_on": "2026-12-06",
+        "verify": "pending"
+      },
+      {
+        "text": "Outside those restrictions, any admin or member can authorize your integration for themselves.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://developers.notion.com/guides/resources/historical-changelog",
+            "quote": "These can be granted by any admin or member in the workspace"
+          }
+        ],
+        "checked_on": "2026-12-06",
+        "verify": "pending"
+      }
+    ],
+    "steps": [
+      {
+        "actor": "you",
+        "stage": "own_account",
+        "time": "5 min",
+        "claim": {
+          "text": "Pick the workspace to build in. It becomes the integration's development workspace, which the developer docs say can't be changed later. On Free and Plus you must be its owner.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://developers.notion.com/guides/connections-and-tokens/public-integrations/overview",
+              "quote": "It can't be changed later, and the connection appears in the Developer portal only when you're in that workspace."
+            },
+            {
+              "url": "https://www.notion.com/help/create-integrations-with-the-notion-api",
+              "quote": "On Free and Plus plans, only workspace owners can create connections."
+            }
+          ],
+          "checked_on": "2026-12-06",
+          "verify": "pending"
+        }
+      },
+      {
+        "actor": "agent",
+        "stage": "own_account",
+        "time": "5 min",
+        "claim": {
+          "text": "In the Developer portal, create a connection with OAuth, installable in Any workspace, with the redirect URI your Composio auth config shows. Install scope is fixed once created.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://developers.notion.com/guides/connections-and-tokens/public-integrations/overview",
+              "quote": "Installation scope is set once, at creation time, and can't be changed afterward."
+            }
+          ],
+          "checked_on": "2026-12-06",
+          "verify": "pending"
+        }
+      },
+      {
+        "actor": "agent",
+        "stage": "own_account",
+        "time": "2 min",
+        "claim": {
+          "text": "Choose capabilities (Notion has no OAuth scopes), then copy the client ID and secret.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://docs.composio.dev/toolkits/notion.md",
+              "quote": "Notion uses capabilities instead of OAuth scopes."
+            }
+          ],
+          "checked_on": "2026-12-06",
+          "verify": "pending"
+        }
+      },
+      {
+        "actor": "agent",
+        "stage": "own_account",
+        "time": "2-5 min",
+        "claim": {
+          "text": "In Composio, create a Notion auth config with your own client ID and secret. Leave scopes empty.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://docs.composio.dev/toolkits/notion.md",
+              "quote": "Leave scopes empty."
+            }
+          ],
+          "checked_on": "2026-12-06",
+          "verify": "pending"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "own_account",
+        "time": "1 min",
+        "claim": {
+          "text": "Connect a test account and choose pages in Notion's page picker.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://docs.composio.dev/toolkits/notion.md",
+              "quote": "choose the pages to share during Notion's authorization"
+            }
+          ],
+          "checked_on": "2026-12-06",
+          "verify": "pending"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "own_account",
+        "time": "2 min",
+        "claim": {
+          "text": "Add a second owner to the integration. Workspace owners don't manage a public integration by default.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://developers.notion.com/guides/connections-and-tokens/share-a-connection",
+              "quote": "A public integration doesn't give workspace owners access by default because it can be installed in any workspace."
+            }
+          ],
+          "checked_on": "2026-12-06",
+          "verify": "pending"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "listing",
+        "time": "1-2 h",
+        "claim": {
+          "text": "Optional: draft a Marketplace listing (name, description, category, images, logo) and submit it.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://developers.notion.com/guides/connections-and-tokens/public-integrations/marketplace-listing",
+              "quote": "Submit your listing for review by the Notion team."
+            },
+            {
+              "url": "https://developers.notion.com/guides/connections-and-tokens/public-integrations/marketplace-listing",
+              "quote": "Listing images and logo"
+            }
+          ],
+          "checked_on": "2026-12-06",
+          "verify": "pending"
+        }
+      },
+      {
+        "actor": "wait",
+        "stage": "listing",
+        "time": "5-10 business days",
+        "claim": {
+          "text": "Wait for Notion to answer the listing by email.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://developers.notion.com/guides/connections-and-tokens/public-integrations/marketplace-listing",
+              "quote": "expect to hear back from our team within 5-10 business days via email"
+            }
+          ],
+          "checked_on": "2026-12-06",
+          "verify": "pending"
+        }
+      }
+    ],
+    "requirements": [
+      {
+        "item": "Business verification",
+        "need": "not_required",
+        "claim": {
+          "text": "No business or identity check appears in the steps to create or use a public integration.",
+          "level": "unverified",
+          "sources": [],
+          "checked_on": "2026-12-06",
+          "verify": "no_source"
+        }
+      },
+      {
+        "item": "Domain verification",
+        "need": "not_required",
+        "claim": {
+          "text": "No domain check for the redirect URI appears in the docs.",
+          "level": "unverified",
+          "sources": [],
+          "checked_on": "2026-12-06",
+          "verify": "no_source"
+        }
+      },
+      {
+        "item": "Privacy policy, terms of use, support email",
+        "need": "depends",
+        "claim": {
+          "text": "The current docs name only a connection name, auth method, redirect URI and install scope. Older sources said privacy policy, terms and support email were required. Check the form.",
+          "level": "unverified",
+          "sources": [],
+          "checked_on": "2026-12-06",
+          "verify": "no_source"
+        }
+      },
+      {
+        "item": "Logo and listing images",
+        "need": "depends",
+        "claim": {
+          "text": "Needed only for a Marketplace listing.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://developers.notion.com/guides/connections-and-tokens/public-integrations/marketplace-listing",
+              "quote": "Listing images and logo"
+            }
+          ],
+          "checked_on": "2026-12-06",
+          "verify": "pending"
+        }
+      },
+      {
+        "item": "Workspace owner role",
+        "need": "depends",
+        "claim": {
+          "text": "On Free and Plus plans you must be a workspace owner to create the connection.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://www.notion.com/help/create-integrations-with-the-notion-api",
+              "quote": "On Free and Plus plans, only workspace owners can create connections."
+            }
+          ],
+          "checked_on": "2026-12-06",
+          "verify": "pending"
+        }
+      }
+    ],
+    "gotchas": [
+      {
+        "text": "Register the redirect URI your Composio auth config shows, and make sure it matches oauth_redirect_uri exactly. Composio's docs name /api/v3/toolkits/auth/callback and call /api/v1/auth-apps/add a supported legacy callback.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/docs/authentication/white-labeling-authentication.md",
+            "quote": "Some toolkit defaults use the supported legacy callback"
+          },
+          {
+            "url": "https://docs.composio.dev/docs/authentication/white-labeling-authentication.md",
+            "quote": "don't rely on a default that differs from your provider registration."
+          }
+        ],
+        "checked_on": "2026-12-06",
+        "verify": "pending"
+      },
+      {
+        "text": "Each authorization, including a reconnect, returns a new token pair, and a second connection by the same user can invalidate the older refresh token. Keep one connection per user.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://developers.notion.com/page/changelog",
+            "quote": "New public connections now mint a fresh"
+          },
+          {
+            "url": "https://docs.composio.dev/toolkits/notion.md",
+            "quote": "If the same user connects to the same Notion app again, whether it is Composio-managed or custom, Notion can issue a new token pair and invalidate the older"
+          }
+        ],
+        "checked_on": "2026-12-06",
+        "verify": "pending"
+      },
+      {
+        "text": "Your users' workspace plan sets your rate limit: 600 requests per minute per connection on Business and Enterprise, 180 on other plans, plus a limit shared by every connection in the workspace.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://developers.notion.com/reference/request-limits",
+            "quote": "600 requests per minute (an average of 10 per second)"
+          },
+          {
+            "url": "https://developers.notion.com/reference/request-limits",
+            "quote": "180 requests per minute (an average of 3 per second)"
+          },
+          {
+            "url": "https://developers.notion.com/reference/request-limits",
+            "quote": "A separate limit is shared across all of the workspace's connections and scaled to the workspace's plan."
+          }
+        ],
+        "checked_on": "2026-12-06",
+        "verify": "pending"
+      },
+      {
+        "text": "The Free workspace block limit applies to internal and selected-workspace connections, not to Any-workspace ones.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://developers.notion.com/reference/workspace-block-limits",
+            "quote": "The limit applies to internal connections and OAuth connections restricted to selected workspaces."
+          }
+        ],
+        "checked_on": "2026-12-06",
+        "verify": "pending"
+      },
+      {
+        "text": "Notion's developer docs say the development workspace can't be changed later; its Help Center says you can switch it. Plan as if it is fixed.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://developers.notion.com/guides/connections-and-tokens/public-integrations/overview",
+            "quote": "It can't be changed later, and the connection appears in the Developer portal only when you're in that workspace."
+          },
+          {
+            "url": "https://www.notion.com/help/create-integrations-with-the-notion-api",
+            "quote": "You can switch to a different one without starting over."
+          }
+        ],
+        "checked_on": "2026-12-06",
+        "verify": "pending"
+      },
+      {
+        "text": "Composio says its OAuth flow needs a public integration. Notion's scoped OAuth integration (selected workspaces only) uses the same flow, but no source shows it working with Composio.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/notion.md",
+            "quote": "Composio's OAuth flow requires a public integration."
+          },
+          {
+            "url": "https://developers.notion.com/guides/connections-and-tokens/overview",
+            "quote": "OAuth integrations and public integrations use the same OAuth authorization flow."
+          }
+        ],
+        "checked_on": "2026-12-06",
+        "verify": "pending"
+      },
+      {
+        "text": "Composio's API key method works only with an internal integration in your own workspace. It can't connect other people's workspaces.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/notion.md",
+            "quote": "API keys only work with internal integrations; public integrations must use OAuth."
+          }
+        ],
+        "checked_on": "2026-12-06",
+        "verify": "pending"
+      },
+      {
+        "text": "Composio documents a callback forwarder on your own domain. Notion does not need it, and it does not hide Composio from the browser.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/docs/authentication/white-labeling-authentication.md",
+            "quote": "If the toolkit and provider support a custom redirect URI, you can register an HTTPS endpoint you control"
+          },
+          {
+            "url": "https://docs.composio.dev/docs/authentication/white-labeling-authentication.md",
+            "quote": "The browser still visits"
+          }
+        ],
+        "checked_on": "2026-12-06",
+        "verify": "pending"
+      }
+    ],
+    "upcoming": [],
+    "blockers": [
+      {
+        "text": "A 429 error with public_api_request_blocked means Notion restricted your integration's API access. Retrying won't help; contact Notion support.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://developers.notion.com/reference/request-limits",
+            "quote": "This connection's API access has been restricted. Retrying won't help. Contact Notion support."
+          }
+        ],
+        "checked_on": "2026-12-06",
+        "verify": "pending"
+      }
+    ],
+    "agent_can": [
+      {
+        "text": "Notion's CLI covers login, Workers and API calls. No API or CLI command creates a connection, so an agent needs a logged-in browser for the Developer portal.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://developers.notion.com/cli/get-started/overview",
+            "quote": "and make API requests — all from your terminal."
+          }
+        ],
+        "checked_on": "2026-12-06",
+        "verify": "pending"
+      },
+      {
+        "text": "Login can ask for an email code, SSO or 2FA, which a human must handle. After that an agent can do every step except approving the page picker.",
+        "level": "unverified",
+        "sources": [],
+        "checked_on": "2026-12-06",
+        "verify": "no_source"
+      }
+    ]
+  }
+}

@@ -34,7 +34,7 @@
   },
   "body": {
     "summary": {
-      "text": "Self-serve. GitHub has no app review for either app type, so any GitHub user can connect the same day. The real gate is each customer organization, whose owner must approve an OAuth App or install a GitHub App.",
+      "text": "Self-serve with no GitHub review; the wait is each customer organization's owner approving or installing your app.",
       "level": "unverified",
       "sources": [],
       "checked_on": "2026-12-06",
@@ -185,6 +185,14 @@
           {
             "url": "https://docs.composio.dev/docs/migration-guide/managed-to-own-app.md",
             "quote": "Existing users must reconnect."
+          },
+          {
+            "url": "https://docs.composio.dev/docs/authentication/custom-app-vs-managed-app.md",
+            "quote": "On a managed app, connections share them with other Composio customers."
+          },
+          {
+            "url": "https://docs.composio.dev/docs/authentication/custom-app-vs-managed-app.md",
+            "quote": "Users see your app name when they approve access."
           }
         ],
         "checked_on": "2026-12-06",
@@ -238,12 +246,32 @@
         "verify": "pending"
       },
       {
-        "text": "Marketplace review has no SLA. Developers report waits from about 3 weeks to over 2 months.",
+        "text": "Marketplace review has no SLA, says 1 GitHub staff reply.",
         "level": "community",
         "sources": [
           {
             "url": "https://github.com/orgs/community/discussions/145962",
             "quote": "we do not have a SLA in place here"
+          }
+        ],
+        "checked_on": "2026-12-06",
+        "verify": "pending"
+      },
+      {
+        "text": "3 developer reports describe Marketplace review waits of 30 days to about 2 months.",
+        "level": "community",
+        "sources": [
+          {
+            "url": "https://github.com/orgs/community/discussions/174681",
+            "quote": "It's been a month and 3 weeks now"
+          },
+          {
+            "url": "https://github.com/orgs/community/discussions/190613",
+            "quote": "I have not received any email or communication from an onboarding expert in 30 days."
+          },
+          {
+            "url": "https://github.com/orgs/community/discussions/210534",
+            "quote": "for publication on the GitHub Marketplace around two months ago"
           }
         ],
         "checked_on": "2026-12-06",
@@ -295,10 +323,15 @@
         "time": "1 min",
         "claim": {
           "text": "Pick the owner: your personal account or an organization you administer. An organization keeps the app from depending on one person.",
-          "level": "unverified",
-          "sources": [],
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://docs.composio.dev/toolkits/github.md",
+              "quote": "To keep the app with a team, register it under an organization you can manage apps for."
+            }
+          ],
           "checked_on": "2026-12-06",
-          "verify": "no_source"
+          "verify": "pending"
         }
       },
       {
@@ -375,10 +408,15 @@
         "time": "1 min",
         "claim": {
           "text": "Connect a test account and approve the consent screen yourself.",
-          "level": "unverified",
-          "sources": [],
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://docs.composio.dev/toolkits/github.md",
+              "quote": "click Authorize on the GitHub consent screen. Confirm the account shows as Active."
+            }
+          ],
           "checked_on": "2026-12-06",
-          "verify": "no_source"
+          "verify": "pending"
         }
       },
       {
@@ -432,10 +470,19 @@
         "need": "required",
         "claim": {
           "text": "The OAuth App and GitHub App forms both ask for a homepage URL.",
-          "level": "unverified",
-          "sources": [],
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/creating-an-oauth-app",
+              "quote": "In \"Homepage URL\", type the full URL to your app's website."
+            },
+            {
+              "url": "https://docs.github.com/en/apps/creating-github-apps/registering-a-github-app/registering-a-github-app",
+              "quote": "Under \"Homepage URL\", type the full URL to your app's website."
+            }
+          ],
           "checked_on": "2026-12-06",
-          "verify": "no_source"
+          "verify": "pending"
         }
       }
     ],
@@ -501,11 +548,32 @@
         "verify": "pending"
       },
       {
-        "text": "Composio pages show two callback URLs (v1 and v3). Copy the one your auth config shows.",
-        "level": "unverified",
-        "sources": [],
+        "text": "A GitHub App user token cannot reach an organization's resources until the app is also installed on that organization.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.github.com/en/apps/creating-github-apps/authenticating-with-a-github-app/authenticating-with-a-github-app-on-behalf-of-a-user",
+            "quote": "If your app is only installed on a user's personal account, it cannot access resources in an organization that the user is a member of unless the app is also installed on that organization."
+          }
+        ],
         "checked_on": "2026-12-06",
-        "verify": "no_source"
+        "verify": "pending"
+      },
+      {
+        "text": "Register the redirect URI your Composio auth config shows, and make sure it matches oauth_redirect_uri exactly. Composio's docs name /api/v3/toolkits/auth/callback and call /api/v1/auth-apps/add a supported legacy callback.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/docs/authentication/white-labeling-authentication.md",
+            "quote": "Some toolkit defaults use the supported legacy callback /api/v1/auth-apps/add; don't rely on a default that differs from your provider registration."
+          },
+          {
+            "url": "https://docs.composio.dev/toolkits/github.md",
+            "quote": "It must exactly match the oauth_redirect_uri field in your Composio auth config."
+          }
+        ],
+        "checked_on": "2026-12-06",
+        "verify": "pending"
       }
     ],
     "upcoming": [
@@ -556,12 +624,12 @@
     ],
     "agent_can": [
       {
-        "text": "No API creates an OAuth App, so an agent needs a logged-in browser for the form.",
+        "text": "No API creates an OAuth App, so an agent needs a logged-in browser for the form (1 GitHub staff reply, 2019).",
         "level": "community",
         "sources": [
           {
             "url": "https://github.com/orgs/community/discussions/24813",
-            "quote": "It's currently not possible to automate the creation of an OAuth app."
+            "quote": "currently not possible to automate the creation of an OAuth app"
           }
         ],
         "checked_on": "2026-12-06",
@@ -581,10 +649,15 @@
       },
       {
         "text": "Generating a client secret needs sudo mode, so a human may have to confirm a password, passkey or 2FA prompt.",
-        "level": "unverified",
-        "sources": [],
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/sudo-mode",
+            "quote": "Generating or removing a client secret"
+          }
+        ],
         "checked_on": "2026-12-06",
-        "verify": "no_source"
+        "verify": "pending"
       }
     ]
   }

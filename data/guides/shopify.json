@@ -1,0 +1,1082 @@
+{
+  "meta": {
+    "schema_version": 1,
+    "slug": "shopify",
+    "app": "Shopify",
+    "toolkit": "shopify",
+    "composio_status": "own_app_needed",
+    "badge": "hand_checked",
+    "checked_on": "2026-12-06",
+    "not_found": [
+      {
+        "section": "tracks",
+        "what": "The exact scope names in Composio's default Shopify auth config. The toolkit page names only the areas (products, orders, customers and more).",
+        "checked": [
+          "https://docs.composio.dev/toolkits/shopify.md",
+          "https://composio.dev/auth/shopify"
+        ]
+      },
+      {
+        "section": "unlimited",
+        "what": "An official App Store review time.",
+        "checked": [
+          "https://shopify.dev/docs/apps/launch/app-store-review/review-process.md",
+          "https://shopify.dev/docs/apps/launch/app-store-review/submit-app-for-review.md",
+          "https://shopify.dev/docs/apps/launch/app-store-review/pass-app-review.md"
+        ]
+      },
+      {
+        "section": "gotchas",
+        "what": "Whether Composio refreshes Shopify's expiring offline access tokens (1 hour access, 90 day refresh).",
+        "checked": [
+          "https://docs.composio.dev/toolkits/shopify.md",
+          "https://composio.dev/auth/shopify"
+        ]
+      },
+      {
+        "section": "composio",
+        "what": "The status of the \"default Shopify OAuth app\" named in the Composio FAQ. The same page says managed OAuth is not available.",
+        "checked": [
+          "https://docs.composio.dev/toolkits/shopify.md",
+          "https://docs.composio.dev/toolkits/managed-auth.md"
+        ]
+      },
+      {
+        "section": "requirements",
+        "what": "A privacy policy or terms of service line in the App Store requirements.",
+        "checked": [
+          "https://shopify.dev/docs/apps/launch/shopify-app-store/app-store-requirements.md",
+          "https://shopify.dev/docs/apps/launch/app-store-review/submit-app-for-review.md"
+        ]
+      },
+      {
+        "section": "requirements",
+        "what": "When identity verification becomes required for new App Store submissions, and which documents it needs.",
+        "checked": [
+          "https://community.shopify.dev/t/updates-to-app-store-submission-requirements-build-grow-then-expand/39596",
+          "https://shopify.dev/docs/api/development-stores.md"
+        ]
+      },
+      {
+        "section": "own_account",
+        "what": "An official time for a first test connection.",
+        "checked": [
+          "https://docs.composio.dev/toolkits/shopify.md",
+          "https://shopify.dev/docs/apps/build/dev-dashboard.md"
+        ]
+      }
+    ],
+    "field_notes": [],
+    "run": {
+      "model": "",
+      "cost_usd": 0,
+      "seconds": 0
+    }
+  },
+  "body": {
+    "summary": {
+      "text": "You need your own OAuth app: one store connects within an hour with no review, but any merchant needs Shopify App Store review, which has no published time.",
+      "level": "unverified",
+      "sources": [],
+      "checked_on": "2026-12-06",
+      "verify": "no_source"
+    },
+    "tracks": [
+      {
+        "name": "One store: custom distribution",
+        "scopes": [
+          "products (read, write)",
+          "orders (read, write)",
+          "customers (read, write)",
+          "inventory (read, write)",
+          "fulfillments (read, write)",
+          "content (read, write)",
+          "themes (read, write)",
+          "discounts (read, write)",
+          "draft orders (read, write)",
+          "metaobjects (read, write)",
+          "webhooks (read, write)"
+        ],
+        "difficulty": "self_serve",
+        "cost_to_unlimited": "none",
+        "stages": {
+          "own_account": {
+            "band": "minutes",
+            "time": {
+              "text": "Under an hour: create the app, set scopes and the redirect URI, release a version, put the keys in Composio and install on your own store.",
+              "level": "unverified",
+              "sources": [],
+              "checked_on": "2026-12-06",
+              "verify": "no_source"
+            },
+            "conditions": [
+              {
+                "text": "Composio requests broad read and write scopes by default. Set the same scopes on your Shopify app and drop the ones your tools do not use.",
+                "level": "docs",
+                "sources": [
+                  {
+                    "url": "https://docs.composio.dev/toolkits/shopify.md",
+                    "quote": "The default auth config requests read and write access to products, orders, customers, inventory, fulfillments, content, themes, discounts, draft orders, metaobjects, webhooks, and more."
+                  },
+                  {
+                    "url": "https://docs.composio.dev/toolkits/shopify.md",
+                    "quote": "Select the same scopes on the Shopify app, and remove the ones you don't need from both."
+                  }
+                ],
+                "checked_on": "2026-12-06",
+                "verify": "pending"
+              }
+            ]
+          },
+          "limited": {
+            "band": "not_applicable",
+            "time": {
+              "text": "No limited stage: custom distribution has no user cap, test-user list or review.",
+              "level": "unverified",
+              "sources": [],
+              "checked_on": "2026-12-06",
+              "verify": "no_source"
+            },
+            "conditions": []
+          },
+          "unlimited": {
+            "band": "minutes",
+            "time": {
+              "text": "No Shopify approval. Generate an install link and send it to the store owner.",
+              "level": "docs",
+              "sources": [
+                {
+                  "url": "https://shopify.dev/docs/apps/launch/distribution/select-distribution-method.md",
+                  "quote": "then generate an install link and send it to the store owner."
+                }
+              ],
+              "checked_on": "2026-12-06",
+              "verify": "pending"
+            },
+            "conditions": [
+              {
+                "text": "Works for one store, or several stores in the same Plus organization.",
+                "level": "docs",
+                "sources": [
+                  {
+                    "url": "https://shopify.dev/docs/apps/launch/distribution/select-distribution-method.md",
+                    "quote": "A custom app can be installed on multiple stores when those stores belong to the same Plus organization."
+                  }
+                ],
+                "checked_on": "2026-12-06",
+                "verify": "pending"
+              },
+              {
+                "text": "A store outside your organization needs an IP allowlist on your app before install, since November 20, 2026. Add Composio's four Cloud outbound IPs.",
+                "level": "docs",
+                "sources": [
+                  {
+                    "url": "https://shopify.dev/docs/apps/launch/distribution/select-distribution-method.md",
+                    "quote": "Starting November 20, 2026, a custom app needs an IP allowlist before you can install it on a store outside your organization."
+                  },
+                  {
+                    "url": "https://docs.composio.dev/docs/security/outbound-ips.md",
+                    "quote": "Add all four. Requests can come from any of them, so a partial list makes connections fail intermittently."
+                  }
+                ],
+                "checked_on": "2026-12-06",
+                "verify": "pending"
+              }
+            ]
+          }
+        },
+        "traction_gate": []
+      },
+      {
+        "name": "Any merchant: Shopify App Store (public distribution)",
+        "scopes": [
+          "products (read, write)",
+          "orders (read, write)",
+          "customers (read, write)",
+          "inventory (read, write)",
+          "fulfillments (read, write)",
+          "content (read, write)",
+          "themes (read, write)",
+          "discounts (read, write)",
+          "draft orders (read, write)",
+          "metaobjects (read, write)",
+          "webhooks (read, write)"
+        ],
+        "difficulty": "heavy_review",
+        "cost_to_unlimited": "paid",
+        "stages": {
+          "own_account": {
+            "band": "minutes",
+            "time": {
+              "text": "Under an hour to a first test connection. Before review, a public app works on dev stores, including customer data once you fill in the access request.",
+              "level": "docs",
+              "sources": [
+                {
+                  "url": "https://shopify.dev/docs/apps/launch/protected-customer-data.md",
+                  "quote": "If your app is for testing or installed only on a development store, you can access customer data in development after Step 6. You don't need to submit for review."
+                }
+              ],
+              "checked_on": "2026-12-06",
+              "verify": "pending"
+            },
+            "conditions": []
+          },
+          "limited": {
+            "band": "not_applicable",
+            "time": {
+              "text": "No limited stage: until Shopify approves it, a public app installs only on dev stores.",
+              "level": "unverified",
+              "sources": [],
+              "checked_on": "2026-12-06",
+              "verify": "no_source"
+            },
+            "conditions": []
+          },
+          "unlimited": {
+            "band": "weeks",
+            "time": {
+              "text": "Shopify publishes no review time. 5 developer reports in 2026: 9 to 10 business days per review round, a month or more in total, and 4 months after four rejections. A rejection sends you to the back of the queue.",
+              "level": "community",
+              "sources": [
+                {
+                  "url": "https://community.shopify.dev/t/how-many-days-does-it-take-to-approve-an-shopify-app/32984",
+                  "quote": "It’s more than 4 weeks and still they haven’t assigned a reviewer."
+                },
+                {
+                  "url": "https://community.shopify.dev/t/app-in-review-since-nov-13-approval-pending-resolve-action-items-in-the-dev-dashboard-and-no-reviewer-activity-since-the-first-day/39944",
+                  "quote": "I’ve had 3 rejected reviews and it was 10, 9 and 9 business days each time."
+                },
+                {
+                  "url": "https://community.shopify.dev/t/app-stuck-in-repeated-review-failures-for-4-months-how-can-we-break-the-cycle/39545",
+                  "quote": "We had to serve out the six weeks suspension then another four weeks in the queue."
+                },
+                {
+                  "url": "https://community.shopify.dev/t/longer-app-store-review-times-what-you-need-to-know/31728",
+                  "quote": "it took 1 month to even get looked at."
+                }
+              ],
+              "checked_on": "2026-12-06",
+              "verify": "pending"
+            },
+            "conditions": [
+              {
+                "text": "Only one new app per organization can be in review at a time.",
+                "level": "docs",
+                "sources": [
+                  {
+                    "url": "https://shopify.dev/docs/apps/launch/app-store-review/submit-app-for-review.md",
+                    "quote": "Only one new app in review at a time"
+                  }
+                ],
+                "checked_on": "2026-12-06",
+                "verify": "pending"
+              },
+              {
+                "text": "Customer data (names, addresses, orders) needs its own protected customer data approval. Request it before you submit: you cannot apply during review.",
+                "level": "docs",
+                "sources": [
+                  {
+                    "url": "https://shopify.dev/docs/apps/launch/protected-customer-data.md",
+                    "quote": "Shopify will approve your app to use protected customer data if the requested data is the minimum amount required by your app to provide the merchant with the app functionality."
+                  },
+                  {
+                    "url": "https://shopify.dev/docs/apps/launch/app-store-review/submit-app-for-review.md",
+                    "quote": "Applying for protected customer data isn't possible while the app is under review."
+                  }
+                ],
+                "checked_on": "2026-12-06",
+                "verify": "pending"
+              },
+              {
+                "text": "Since November 20, 2026, public apps without an IP allowlist are delisted and blocked from new installs. Add all four Composio Cloud outbound IPs.",
+                "level": "docs",
+                "sources": [
+                  {
+                    "url": "https://shopify.dev/docs/apps/build/dev-dashboard/ip-allowlist.md",
+                    "quote": "Public apps without an IP allowlist are delisted from the Shopify App Store and blocked from new installs."
+                  },
+                  {
+                    "url": "https://docs.composio.dev/docs/security/outbound-ips.md",
+                    "quote": "Add all four. Requests can come from any of them, so a partial list makes connections fail intermittently."
+                  }
+                ],
+                "checked_on": "2026-12-06",
+                "verify": "pending"
+              }
+            ]
+          }
+        },
+        "traction_gate": [
+          {
+            "text": "Only if your organization already has published apps: each one needs 10 or more paid installs before you can submit a new app.",
+            "level": "docs",
+            "sources": [
+              {
+                "url": "https://shopify.dev/docs/apps/launch/app-store-review/submit-app-for-review.md",
+                "quote": "If your organization has published apps, each one needs 10 or more installs from active stores on paid plans."
+              }
+            ],
+            "checked_on": "2026-12-06",
+            "verify": "pending"
+          }
+        ]
+      }
+    ],
+    "composio": {
+      "today": {
+        "text": "Composio has no managed app for Shopify, so you need your own OAuth app from the first connection. Its FAQ mentions a default app that \"may be under review or expired\"; do not plan on it.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/shopify.md",
+            "quote": "Composio-managed OAuth available? No"
+          },
+          {
+            "url": "https://docs.composio.dev/toolkits/shopify.md",
+            "quote": "The default Shopify OAuth app may be under review or expired."
+          }
+        ],
+        "checked_on": "2026-12-06",
+        "verify": "pending"
+      },
+      "move_when": {
+        "text": "There is no managed app to move off. Choose the distribution method with care: Shopify does not let you change it, and tokens belong to one client ID, so moving stores to a different OAuth app means each one connects again.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://shopify.dev/docs/apps/launch/distribution.md",
+            "quote": "You can't change the distribution method after you select it."
+          },
+          {
+            "url": "https://docs.composio.dev/docs/migration-guide/managed-to-own-app.md",
+            "quote": "A provider issues OAuth tokens to a specific client ID"
+          }
+        ],
+        "checked_on": "2026-12-06",
+        "verify": "pending"
+      },
+      "own_vs_managed": {
+        "text": "Register the redirect URI your Composio auth config shows, and make sure it matches oauth_redirect_uri exactly. Composio's docs name /api/v3/toolkits/auth/callback and call /api/v1/auth-apps/add a supported legacy callback. You can also register a callback on your own domain that forwards to Composio's.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/docs/authentication/white-labeling-authentication.md",
+            "quote": "don't rely on a default that differs from your provider registration."
+          },
+          {
+            "url": "https://docs.composio.dev/docs/authentication/white-labeling-authentication.md",
+            "quote": "you can register an HTTPS endpoint you control"
+          }
+        ],
+        "checked_on": "2026-12-06",
+        "verify": "pending"
+      }
+    },
+    "cost": [
+      {
+        "text": "Custom distribution: no fee found, and no App Store registration needed.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://shopify.dev/docs/apps/launch/distribution/revenue-share.md",
+            "quote": "Registration isn't required if you're only developing custom apps for a single merchant."
+          }
+        ],
+        "checked_on": "2026-12-06",
+        "verify": "pending"
+      },
+      {
+        "text": "App Store: a one-time 19 US dollar registration per Partner account.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://shopify.dev/docs/apps/launch/distribution/revenue-share.md",
+            "quote": "one-time fee of $19 USD per Partner account"
+          }
+        ],
+        "checked_on": "2026-12-06",
+        "verify": "pending"
+      },
+      {
+        "text": "If you charge through Shopify: 0% revenue share on your first 1 million US dollars, 15% above that, plus a 2.9% processing fee.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://shopify.dev/docs/apps/launch/distribution/revenue-share.md",
+            "quote": "You keep 100% of your first $1,000,000 USD in lifetime gross app revenue, and 85% of earnings above that."
+          },
+          {
+            "url": "https://shopify.dev/docs/apps/launch/distribution/revenue-share.md",
+            "quote": "All billing is subject to a 2.9% processing fee and applicable sales tax."
+          }
+        ],
+        "checked_on": "2026-12-06",
+        "verify": "pending"
+      },
+      {
+        "text": "Custom apps can't use Shopify's app billing, so you bill the merchant yourself.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://shopify.dev/docs/apps/launch/distribution.md",
+            "quote": "Can't charge merchants through"
+          }
+        ],
+        "checked_on": "2026-12-06",
+        "verify": "pending"
+      }
+    ],
+    "listing": [
+      {
+        "text": "A public app needs an App Store listing page. You can limit its visibility, but the review is the same.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://shopify.dev/docs/apps/launch/distribution/visibility.md",
+            "quote": "but you can choose whether the page is fully visible or has limited visibility."
+          },
+          {
+            "url": "https://shopify.dev/docs/apps/launch/app-store-review/review-process.md",
+            "quote": "Shopify's app requirements are the same for both"
+          }
+        ],
+        "checked_on": "2026-12-06",
+        "verify": "pending"
+      },
+      {
+        "text": "Custom apps are never listed.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://shopify.dev/docs/apps/launch/distribution/visibility.md",
+            "quote": "Custom apps are built exclusively for a single Shopify store or Plus organization and aren't listed on the Shopify App Store."
+          }
+        ],
+        "checked_on": "2026-12-06",
+        "verify": "pending"
+      },
+      {
+        "text": "Shopify staff said in February 2026 that review times were longer than usual (1 staff post).",
+        "level": "community",
+        "sources": [
+          {
+            "url": "https://community.shopify.dev/t/longer-app-store-review-times-what-you-need-to-know/31728",
+            "quote": "review times are longer than usual right now"
+          }
+        ],
+        "checked_on": "2026-12-06",
+        "verify": "pending"
+      }
+    ],
+    "customer_approval": [
+      {
+        "text": "The store owner installs the app: from your install link for a custom app, or from the App Store for a public app. No other admin approval was found.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://shopify.dev/docs/apps/launch/distribution/select-distribution-method.md",
+            "quote": "then generate an install link and send it to the store owner."
+          }
+        ],
+        "checked_on": "2026-12-06",
+        "verify": "pending"
+      }
+    ],
+    "steps": [
+      {
+        "actor": "agent",
+        "stage": "own_account",
+        "time": "2-5 min",
+        "claim": {
+          "text": "Create the app in the Dev Dashboard, or with shopify app init --name --organization-id after a person logs the CLI in once.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://shopify.dev/docs/api/shopify-cli/app/app-init.md",
+              "quote": "creates a new app with this name"
+            }
+          ],
+          "checked_on": "2026-12-06",
+          "verify": "pending"
+        }
+      },
+      {
+        "actor": "agent",
+        "stage": "own_account",
+        "time": "2-5 min",
+        "claim": {
+          "text": "Set the scopes and the redirect URI your Composio auth config shows, then release a version.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://docs.composio.dev/toolkits/shopify.md",
+              "quote": "Select the same scopes on the Shopify app, and remove the ones you don't need from both."
+            }
+          ],
+          "checked_on": "2026-12-06",
+          "verify": "pending"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "own_account",
+        "time": "1-3 min",
+        "claim": {
+          "text": "Copy the client ID and secret from the Dev Dashboard into a Composio auth config. They are only shown in the dashboard.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://shopify.dev/docs/apps/build/dev-dashboard.md",
+              "quote": "A few settings live only here"
+            }
+          ],
+          "checked_on": "2026-12-06",
+          "verify": "pending"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "own_account",
+        "time": "2-5 min",
+        "claim": {
+          "text": "Add Composio's four Cloud outbound IPs (52.72.72.59, 54.243.138.89, 54.224.131.195, 34.233.50.61) to the app's IP allowlist, test, then enforce. BYOC or self-hosted Composio uses its own addresses.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://docs.composio.dev/docs/security/outbound-ips.md",
+              "quote": "Add all four. Requests can come from any of them, so a partial list makes connections fail intermittently."
+            }
+          ],
+          "checked_on": "2026-12-06",
+          "verify": "pending"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "own_account",
+        "time": "1 min",
+        "claim": {
+          "text": "Pick custom or public distribution on the production app. You cannot change it later.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://shopify.dev/docs/apps/launch/distribution.md",
+              "quote": "You can't change the distribution method after you select it."
+            }
+          ],
+          "checked_on": "2026-12-06",
+          "verify": "pending"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "own_account",
+        "time": "1-2 min",
+        "claim": {
+          "text": "Connect a test store: enter its permanent myshopify subdomain in Composio and approve the install.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://docs.composio.dev/toolkits/shopify.md",
+              "quote": "enter the store subdomain"
+            }
+          ],
+          "checked_on": "2026-12-06",
+          "verify": "pending"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "unlimited",
+        "time": "1-2 min per store",
+        "claim": {
+          "text": "Custom track: generate an install link for each store and send it to the store owner.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://shopify.dev/docs/apps/launch/distribution/select-distribution-method.md",
+              "quote": "then generate an install link and send it to the store owner."
+            }
+          ],
+          "checked_on": "2026-12-06",
+          "verify": "pending"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "listing",
+        "time": "minutes",
+        "claim": {
+          "text": "App Store track: register for the App Store and pay the 19 US dollar fee.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://shopify.dev/docs/apps/launch/distribution/revenue-share.md",
+              "quote": "one-time fee of $19 USD per Partner account"
+            }
+          ],
+          "checked_on": "2026-12-06",
+          "verify": "pending"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "listing",
+        "time": "days to weeks",
+        "claim": {
+          "text": "Build what review checks: an embedded admin UI with App Bridge, Shopify billing if you charge, compliance webhooks and an install that starts on Shopify.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://shopify.dev/docs/apps/launch/shopify-app-store/app-store-requirements.md",
+              "quote": "to provide an embedded admin experience"
+            },
+            {
+              "url": "https://shopify.dev/docs/apps/launch/app-store-review/submit-app-for-review.md",
+              "quote": "Apps that are distributed through the Shopify App Store must subscribe to"
+            }
+          ],
+          "checked_on": "2026-12-06",
+          "verify": "pending"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "listing",
+        "time": "under an hour",
+        "claim": {
+          "text": "Request protected customer data access in the Dev Dashboard before you submit.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://shopify.dev/docs/apps/launch/app-store-review/submit-app-for-review.md",
+              "quote": "Applying for protected customer data isn't possible while the app is under review."
+            }
+          ],
+          "checked_on": "2026-12-06",
+          "verify": "pending"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "listing",
+        "time": "hours",
+        "claim": {
+          "text": "Prepare the listing, a 1200 x 1200 icon, a demo screencast, test credentials and an emergency contact, then pass the automated checks.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://shopify.dev/docs/apps/launch/app-store-review/submit-app-for-review.md",
+              "quote": "must be 1200 x 1200 pixels in size and in either JPEG or PNG format"
+            },
+            {
+              "url": "https://shopify.dev/docs/apps/launch/app-store-review/submit-app-for-review.md",
+              "quote": "These checks must be run and completed successfully"
+            }
+          ],
+          "checked_on": "2026-12-06",
+          "verify": "pending"
+        }
+      },
+      {
+        "actor": "wait",
+        "stage": "listing",
+        "time": "weeks to months",
+        "claim": {
+          "text": "Shopify publishes no review time. 5 developer reports in 2026: 9 to 10 business days per review round, a month or more in total, and 4 months after four rejections. A rejection sends you to the back of the queue.",
+          "level": "community",
+          "sources": [
+            {
+              "url": "https://community.shopify.dev/t/how-many-days-does-it-take-to-approve-an-shopify-app/32984",
+              "quote": "It’s more than 4 weeks and still they haven’t assigned a reviewer."
+            },
+            {
+              "url": "https://community.shopify.dev/t/app-in-review-since-nov-13-approval-pending-resolve-action-items-in-the-dev-dashboard-and-no-reviewer-activity-since-the-first-day/39944",
+              "quote": "I’ve had 3 rejected reviews and it was 10, 9 and 9 business days each time."
+            },
+            {
+              "url": "https://community.shopify.dev/t/app-stuck-in-repeated-review-failures-for-4-months-how-can-we-break-the-cycle/39545",
+              "quote": "We had to serve out the six weeks suspension then another four weeks in the queue."
+            },
+            {
+              "url": "https://community.shopify.dev/t/longer-app-store-review-times-what-you-need-to-know/31728",
+              "quote": "it took 1 month to even get looked at."
+            }
+          ],
+          "checked_on": "2026-12-06",
+          "verify": "pending"
+        }
+      }
+    ],
+    "requirements": [
+      {
+        "item": "Identity verification",
+        "need": "depends",
+        "claim": {
+          "text": "Not needed for custom distribution. A Shopify staff post (November 2026) says it \"will soon be required\" for partners submitting new App Store apps.",
+          "level": "community",
+          "sources": [
+            {
+              "url": "https://community.shopify.dev/t/updates-to-app-store-submission-requirements-build-grow-then-expand/39596",
+              "quote": "Identity verification will soon be required for partners submitting new apps"
+            }
+          ],
+          "checked_on": "2026-12-06",
+          "verify": "pending"
+        }
+      },
+      {
+        "item": "Embedded admin UI",
+        "need": "depends",
+        "claim": {
+          "text": "App Store only: the app must have a UI merchants use, embedded in the Shopify admin.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://shopify.dev/docs/apps/launch/shopify-app-store/app-store-requirements.md",
+              "quote": "All apps in the Shopify App Store must be operational through a UI regardless of how the app is launched."
+            }
+          ],
+          "checked_on": "2026-12-06",
+          "verify": "pending"
+        }
+      },
+      {
+        "item": "Shopify billing",
+        "need": "depends",
+        "claim": {
+          "text": "App Store apps that charge must bill through Shopify.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://shopify.dev/docs/apps/launch/shopify-app-store/app-store-requirements.md",
+              "quote": "Apps that use off-platform billing cannot be distributed through the Shopify App store."
+            }
+          ],
+          "checked_on": "2026-12-06",
+          "verify": "pending"
+        }
+      },
+      {
+        "item": "Demo screencast",
+        "need": "depends",
+        "claim": {
+          "text": "App Store only, in English or with English subtitles.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://shopify.dev/docs/apps/launch/shopify-app-store/app-store-requirements.md",
+              "quote": "The screencast should be in English or have English subtitles."
+            }
+          ],
+          "checked_on": "2026-12-06",
+          "verify": "pending"
+        }
+      },
+      {
+        "item": "Reviewer test account",
+        "need": "depends",
+        "claim": {
+          "text": "App Store only, if your app has its own login: a test account with no 2FA, OTP or SSO prompts.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://shopify.dev/docs/apps/launch/shopify-app-store/app-store-requirements.md",
+              "quote": "Provide a dedicated test account that is exempted from 2FA, OTP, or SSO challenges"
+            }
+          ],
+          "checked_on": "2026-12-06",
+          "verify": "pending"
+        }
+      },
+      {
+        "item": "Emergency contact",
+        "need": "depends",
+        "claim": {
+          "text": "App Store only: an email and phone number.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://shopify.dev/docs/apps/launch/app-store-review/submit-app-for-review.md",
+              "quote": "You need to provide an email and phone number in case critical technical issues with your app arise"
+            }
+          ],
+          "checked_on": "2026-12-06",
+          "verify": "pending"
+        }
+      },
+      {
+        "item": "IP allowlist",
+        "need": "depends",
+        "claim": {
+          "text": "Required for public apps, and for custom apps on stores outside your organization. Recommended otherwise.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://shopify.dev/docs/apps/build/dev-dashboard/ip-allowlist.md",
+              "quote": "IP allowlists are required for all public apps:"
+            },
+            {
+              "url": "https://shopify.dev/docs/apps/build/dev-dashboard/ip-allowlist.md",
+              "quote": "We also highly recommend IP allowlists for apps installed only on stores in your own organization, though they aren't required."
+            }
+          ],
+          "checked_on": "2026-12-06",
+          "verify": "pending"
+        }
+      },
+      {
+        "item": "Expiring offline access tokens",
+        "need": "required",
+        "claim": {
+          "text": "Required for every app created on or after December 1, 2026.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://shopify.dev/docs/apps/build/authentication-authorization/access-token-types/offline-access-tokens.md",
+              "quote": "All apps created on or after December 1, 2026 must use expiring offline access tokens."
+            }
+          ],
+          "checked_on": "2026-12-06",
+          "verify": "pending"
+        }
+      }
+    ],
+    "gotchas": [
+      {
+        "text": "Since November 20, 2026, Shopify delists public apps without an IP allowlist and blocks new installs. Composio publishes its four Cloud outbound IPs. Add all four to your app's allowlist. BYOC or self-hosted Composio uses its own addresses.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://shopify.dev/docs/apps/build/dev-dashboard/ip-allowlist.md",
+            "quote": "Public apps without an IP allowlist are delisted from the Shopify App Store and blocked from new installs."
+          },
+          {
+            "url": "https://docs.composio.dev/docs/security/outbound-ips.md",
+            "quote": "or a self-hosted installation sends requests from its own network, not from these addresses."
+          }
+        ],
+        "checked_on": "2026-12-06",
+        "verify": "pending"
+      },
+      {
+        "text": "App Store rule 2.3.1 bans asking merchants to type their shop domain, but Composio's connect step asks for the store subdomain. That is fine for a custom app. For the App Store, the install has to start on Shopify.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://shopify.dev/docs/apps/launch/shopify-app-store/app-store-requirements.md",
+            "quote": "Your app must not request the manual entry of a myshopify.com URL or a shop's domain during the installation or configuration flow."
+          },
+          {
+            "url": "https://docs.composio.dev/toolkits/shopify.md",
+            "quote": "enter the store subdomain"
+          }
+        ],
+        "checked_on": "2026-12-06",
+        "verify": "pending"
+      },
+      {
+        "text": "New apps get expiring offline tokens: the access token lasts 1 hour and the refresh token 90 days. Composio does not say how it handles the refresh.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://shopify.dev/docs/apps/build/authentication-authorization/access-token-types/offline-access-tokens.md",
+            "quote": "All apps created on or after December 1, 2026 must use expiring offline access tokens."
+          },
+          {
+            "url": "https://shopify.dev/docs/apps/build/authentication-authorization/access-token-types/offline-access-tokens.md",
+            "quote": "Refresh token for an expiring offline access token"
+          }
+        ],
+        "checked_on": "2026-12-06",
+        "verify": "pending"
+      },
+      {
+        "text": "Without read_all_orders, only the last 60 days of orders are visible. App Store review asks you to justify that scope.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/shopify.md",
+            "quote": "Only the last 60 days' worth of orders are accessible by default unless the app has been granted the read_all_orders scope."
+          },
+          {
+            "url": "https://shopify.dev/docs/apps/launch/shopify-app-store/app-store-requirements.md",
+            "quote": "it must demonstrate the need for this scope."
+          }
+        ],
+        "checked_on": "2026-12-06",
+        "verify": "pending"
+      },
+      {
+        "text": "App Store review wants only the scopes your app needs, and Composio's defaults are broad. Trim them before you submit.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://shopify.dev/docs/apps/launch/shopify-app-store/app-store-requirements.md",
+            "quote": "Your app must request only the access scopes that are necessary for your app to function properly."
+          }
+        ],
+        "checked_on": "2026-12-06",
+        "verify": "pending"
+      },
+      {
+        "text": "The redirect URI must match the one on your app exactly.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://shopify.dev/docs/apps/build/authentication-authorization/access-tokens/authorization-code-grant.md",
+            "quote": "Must exactly match a redirect URI you've configured in the Dev Dashboard or your app's configuration TOML file."
+          }
+        ],
+        "checked_on": "2026-12-06",
+        "verify": "pending"
+      },
+      {
+        "text": "You can no longer create custom apps in the Shopify admin. Use the Dev Dashboard.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://shopify.dev/docs/apps/launch/distribution.md",
+            "quote": "Shopify admin (no longer available for new apps)"
+          }
+        ],
+        "checked_on": "2026-12-06",
+        "verify": "pending"
+      },
+      {
+        "text": "An App Store app that no merchant installs within six months is removed automatically (1 Shopify staff post).",
+        "level": "community",
+        "sources": [
+          {
+            "url": "https://community.shopify.dev/t/updates-to-app-store-submission-requirements-build-grow-then-expand/39596",
+            "quote": "An app that no merchant has installed after six months"
+          }
+        ],
+        "checked_on": "2026-12-06",
+        "verify": "pending"
+      }
+    ],
+    "upcoming": [
+      {
+        "date": "2027-01-01",
+        "claim": {
+          "text": "Every custom app already installed on stores outside your organization needs an IP allowlist.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://shopify.dev/docs/apps/launch/distribution/select-distribution-method.md",
+              "quote": "Starting January 1, 2027, every app that you've already installed on stores outside your organization needs one too."
+            }
+          ],
+          "checked_on": "2026-12-06",
+          "verify": "pending"
+        }
+      },
+      {
+        "date": "2027-01-01",
+        "claim": {
+          "text": "Public apps still on non-expiring offline tokens are delisted and blocked from new installs. Their Admin API calls are rejected from April 1, 2027.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://shopify.dev/docs/apps/build/authentication-authorization/access-token-types/offline-access-tokens.md",
+              "quote": "Public apps that still use non-expiring offline access tokens are delisted and blocked from new installs on January 1, 2027."
+            }
+          ],
+          "checked_on": "2026-12-06",
+          "verify": "pending"
+        }
+      },
+      {
+        "date": "2027-01-15",
+        "claim": {
+          "text": "Merchants see a warning in the Shopify admin for public apps without an IP allowlist.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://shopify.dev/docs/apps/build/dev-dashboard/ip-allowlist.md",
+              "quote": "Merchants using the app see a warning in the Shopify admin."
+            }
+          ],
+          "checked_on": "2026-12-06",
+          "verify": "pending"
+        }
+      }
+    ],
+    "blockers": [
+      {
+        "text": "A headless connector with no merchant UI will not pass App Store review. If you cannot build an embedded admin UI, stay on custom distribution, one store at a time.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://shopify.dev/docs/apps/launch/shopify-app-store/app-store-requirements.md",
+            "quote": "All apps in the Shopify App Store must be operational through a UI regardless of how the app is launched."
+          }
+        ],
+        "checked_on": "2026-12-06",
+        "verify": "pending"
+      },
+      {
+        "text": "Custom distribution cannot reach many merchants: that needs the App Store.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://shopify.dev/docs/apps/launch/distribution/revenue-share.md",
+            "quote": "If you distribute your app to multiple merchants, you need to publish it through the Shopify App Store."
+          }
+        ],
+        "checked_on": "2026-12-06",
+        "verify": "pending"
+      },
+      {
+        "text": "Repeated rejections put the app in a cooldown, and each cooldown is longer than the last. Fix every issue before you resubmit.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://shopify.dev/docs/apps/launch/app-store-review/submit-app-for-review.md",
+            "quote": "Each additional cooldown is longer than the last."
+          }
+        ],
+        "checked_on": "2026-12-06",
+        "verify": "pending"
+      }
+    ],
+    "agent_can": [
+      {
+        "text": "With a service account token, the Shopify CLI can deploy and configure one existing app headless. Creating the first app needs a person to log in.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://shopify.dev/docs/apps/build/cli-for-apps/service-accounts.md",
+            "quote": "Use a service account token to run Shopify CLI where no one can log in through a browser, such as CI/CD pipelines, scripts, and AI agents."
+          },
+          {
+            "url": "https://shopify.dev/docs/apps/build/cli-for-apps/service-accounts.md",
+            "quote": "Use Shopify CLI to deploy and manage one existing app"
+          }
+        ],
+        "checked_on": "2026-12-06",
+        "verify": "pending"
+      },
+      {
+        "text": "The client secret, IP allowlist, icon and contact email live only in the Dev Dashboard, so an agent needs a logged-in browser for them.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://shopify.dev/docs/apps/build/dev-dashboard.md",
+            "quote": "A few settings live only here"
+          }
+        ],
+        "checked_on": "2026-12-06",
+        "verify": "pending"
+      },
+      {
+        "text": "The 19 US dollar payment, identity verification and the demo screencast need a person.",
+        "level": "unverified",
+        "sources": [],
+        "checked_on": "2026-12-06",
+        "verify": "no_source"
+      }
+    ]
+  }
+}

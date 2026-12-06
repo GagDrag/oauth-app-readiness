@@ -1,0 +1,27 @@
+[
+  {
+    "fact": "Linear has a Composio managed app, so developers can connect Linear users today without registering their own OAuth app.",
+    "why_it_matters": "It decides whether a developer needs any Linear setup before shipping.",
+    "source": "https://docs.composio.dev/toolkits/linear.md"
+  },
+  {
+    "fact": "Linear has no app review: setting an OAuth app's distribution to public lets other workspaces install it within minutes.",
+    "why_it_matters": "It makes Linear self-serve, and a private app silently works only in its own workspace.",
+    "source": "https://linear.app/developers/oauth-app-manifests"
+  },
+  {
+    "fact": "Since September 2026, workspaces on paid Linear plans can turn on third-party app approvals, and then an admin must approve an app before members can install it.",
+    "why_it_matters": "This customer-side approval is the only gate that can stop users from connecting.",
+    "source": "https://linear.app/docs/third-party-application-approvals"
+  },
+  {
+    "fact": "Moving from Composio's managed app to your own Linear OAuth app forces every existing user to reconnect.",
+    "why_it_matters": "The earlier a developer moves, the fewer users have to reconnect.",
+    "source": "https://docs.composio.dev/docs/migration-guide/managed-to-own-app.md"
+  },
+  {
+    "fact": "Installing a Linear app as the app actor (actor=app) needs a workspace admin, and that install cannot request the admin scope.",
+    "why_it_matters": "Agent builders who want actions to come from the app must reach an admin in every customer workspace.",
+    "source": "https://linear.app/developers/agents"
+  }
+]
