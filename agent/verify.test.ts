@@ -59,6 +59,12 @@ describe('findQuote', () => {
     expect(findQuote(page, 'must be checked before they can be installed by users').found).toBe(true);
     expect(findQuote(page, 'must be checked before they could be installed by users').found).toBe(false);
   });
+  it('ignores Markdown links and inline markup on the page and in the quote', () => {
+    const md = 'Apps in development mode can only request [permissions](https://developers.facebook.com/docs/permissions/reference) from [role](https://developers.facebook.com/docs/development/build-and-test/app-roles) users. Use **Live** mode for `public_profile`.';
+    expect(findQuote(md, 'can only request permissions from role users').found).toBe(true);
+    expect(findQuote(md, 'Use Live mode for public_profile.').found).toBe(true);
+    expect(findQuote('can only request permissions from role users', 'can only request [permissions](https://x.example/p) from *role* users').found).toBe(true);
+  });
   it('fails a quote that is not there', () => {
     expect(findQuote(page, 'Pricing starts at ten dollars per seat per month').found).toBe(false);
   });

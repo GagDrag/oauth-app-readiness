@@ -35,7 +35,13 @@ export function applyVerdict(claim: Claim, outcome: Outcome): Claim {
   }
 }
 
-const flat = (s: string) => s.replace(/\s+/g, ' ').trim();
+// Pages fetched as Markdown carry links and inline markup inside sentences; quotes are stored in the rendered wording.
+const flat = (s: string) =>
+  s
+    .replace(/!?\[([^\]]*)\]\([^)]*\)/g, '$1')
+    .replace(/[*`]/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
 const WORD = /[\p{L}\p{N}]+/gu;
 
 /** A page tokenised once (words as ids into its own vocabulary), so checking many quotes against it stays cheap. */
