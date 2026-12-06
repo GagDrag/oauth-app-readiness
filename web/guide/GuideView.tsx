@@ -1,6 +1,6 @@
 // The guide page body (spec section 8): the verdict card on top, then every section with its evidence.
 // All guide text is rendered as React text (never HTML); only http(s) and #fn- URLs become links.
-import { createContext, useContext, useEffect, useRef, useState } from 'react';
+import { createContext, Fragment, useContext, useEffect, useRef, useState } from 'react';
 import { verifiedShare, type Claim, type Guide } from '../../shared/guide';
 import { toAgentBrief } from '../lib/brief';
 import {
@@ -48,9 +48,13 @@ function ClaimView({ claim }: { claim: Claim }) {
       <span className="claim-meta">
         <Chips claim={claim} />
         {links.map((s, i) => (
-          <a key={i} className="source" href={s.url} rel="noopener noreferrer">
-            {linkText(s.url)}
-          </a>
+          // The space lets a row of links wrap between links, not inside a host name.
+          <Fragment key={i}>
+            {' '}
+            <a className="source" href={s.url} rel="noopener noreferrer">
+              {linkText(s.url)}
+            </a>
+          </Fragment>
         ))}
       </span>
       {quotes.length > 0 && (
@@ -322,9 +326,12 @@ export default function GuideView({ guide, live = false }: { guide: Guide; live?
               <li key={i}>
                 {n.what} <span className="claim-meta">Checked:</span>{' '}
                 {n.checked.filter(isHttp).map((u) => (
-                  <a key={u} className="source" href={u} rel="noopener noreferrer">
-                    {linkText(u)}
-                  </a>
+                  <Fragment key={u}>
+                    {' '}
+                    <a className="source" href={u} rel="noopener noreferrer">
+                      {linkText(u)}
+                    </a>
+                  </Fragment>
                 ))}
               </li>
             ))}
