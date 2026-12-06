@@ -239,3 +239,15 @@ describe('without TURNSTILE_SECRET (generation not yet proven)', () => {
     expect((await call('/api/_measure', { method: 'POST', body: JSON.stringify({ app: 'Slack' }) })).status).toBe(404);
   });
 });
+
+describe('the per-IP limit from IP_RUNS_PER_DAY', () => {
+  it('at 1: the first run starts, the second is refused with the per-IP message and starts nothing', async () => {
+    env.IP_RUNS_PER_DAY = '1';
+    expect((await generate('Slack')).status).toBe(200);
+    const second = await generate('Notion');
+    expect(second.status).toBe(429);
+    expect(await second.json()).toMatchObject({ error: 'ip_limited', message: expect.stringMatching(/today/) });
+    expect(runs().map((r) => r.slug)).toEqual(['slack']);
+    expect(calls.filter((c) => c.url === FN_URL)).toHaveLength(1);
+  });
+});

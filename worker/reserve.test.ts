@@ -12,8 +12,8 @@ function db() {
 }
 const NOW = Date.parse('2026-12-06T12:00:00Z');
 let n = 0;
-function reserve(d: DatabaseSync, o: { slug?: string; ipHash?: string; cap?: number; now?: number } = {}) {
-  const b = reserveBinds({ runId: `r${n++}`, slug: o.slug ?? `app${n}`, ipHash: o.ipHash ?? 'ip-a', cap: o.cap ?? 10, now: o.now ?? NOW });
+function reserve(d: DatabaseSync, o: { slug?: string; ipHash?: string; cap?: number; now?: number; ipLimit?: number } = {}) {
+  const b = reserveBinds({ runId: `r${n++}`, slug: o.slug ?? `app${n}`, ipHash: o.ipHash ?? 'ip-a', cap: o.cap ?? 10, ipLimit: o.ipLimit ?? IP_RUNS_PER_DAY, now: o.now ?? NOW });
   d.prepare(LOST_RUNS_SQL).run(...b.lost);
   const changes = Number(d.prepare(RESERVE_RUN_SQL).run(...b.run).changes);
   d.prepare(RESERVE_GUIDE_SQL).run(...b.guide);
@@ -27,6 +27,11 @@ describe('reserving a run', () => {
     const results = Array.from({ length: 17 }, () => reserve(d, { cap: 100 }));
     expect(results.filter((c) => c === 1)).toHaveLength(IP_RUNS_PER_DAY);
     expect(reserve(d, { ipHash: 'ip-b', cap: 100 })).toBe(1); // another IP still can
+  });
+
+  it('lets one IP reserve only 1 run a day when the limit is 1', () => {
+    const d = db();
+    expect([reserve(d, { ipLimit: 1 }), reserve(d, { ipLimit: 1 })]).toEqual([1, 0]);
   });
 
   it('never lets the reservations cross the daily cap', () => {

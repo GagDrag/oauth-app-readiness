@@ -1,4 +1,4 @@
-import { IP_RUNS_PER_DAY, RESERVE_USD, RUNNING_MS } from './limits';
+import { RESERVE_USD, RUNNING_MS } from './limits';
 
 // Index rows are built in SQL so the Worker never parses every guide (Free plan: 10 ms CPU per request).
 // n and m match verifiedShare() in shared/guide.ts: a claim is any object with a "verify" key; stored guides only hold http(s) or #fn- URLs.
@@ -58,13 +58,13 @@ export const SETTLE_RUN_SQL = `
 UPDATE runs SET status = ?5, cost_usd = ?6, finished_at = ?4
 WHERE id = ?1 AND slug = ?2 AND status = 'running' AND (?5 = 'failed' OR (?5 = 'done' AND ${GUIDE_OK}))`;
 
-export function reserveBinds(a: { runId: string; slug: string; ipHash: string; cap: number; now: number }) {
+export function reserveBinds(a: { runId: string; slug: string; ipHash: string; cap: number; ipLimit: number; now: number }) {
   const started = new Date(a.now).toISOString();
   const day = started.slice(0, 10);
   const cutoff = new Date(a.now - RUNNING_MS).toISOString();
   return {
     lost: [started, cutoff],
-    run: [a.runId, a.slug, day, a.ipHash, RESERVE_USD, started, day, RESERVE_USD, a.cap, day, a.ipHash, IP_RUNS_PER_DAY, a.slug, cutoff],
+    run: [a.runId, a.slug, day, a.ipHash, RESERVE_USD, started, day, RESERVE_USD, a.cap, day, a.ipHash, a.ipLimit, a.slug, cutoff],
     guide: [a.slug, started, a.runId],
   };
 }
