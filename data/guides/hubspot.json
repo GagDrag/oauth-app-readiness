@@ -121,7 +121,7 @@
             "conditions": [
               {
                 "text": "New apps are built with HubSpot's CLI as projects. Legacy public apps can no longer be created.",
-                "level": "unverified",
+                "level": "docs",
                 "sources": [
                   {
                     "url": "https://developers.hubspot.com/docs/apps/legacy-apps/public-apps/overview",
@@ -141,7 +141,7 @@
                   }
                 ],
                 "checked_on": "2026-12-06",
-                "verify": "downgraded"
+                "verify": "confirmed"
               }
             ]
           },
@@ -165,12 +165,12 @@
                 }
               ],
               "checked_on": "2026-12-06",
-              "verify": "disputed"
+              "verify": "downgraded"
             },
             "conditions": [
               {
                 "text": "Every installer sees an unverified-app warning and must type \"I accept the risk\" to connect.",
-                "level": "docs",
+                "level": "unverified",
                 "sources": [
                   {
                     "url": "https://developers.hubspot.com/docs/apps/developer-platform/build-apps/manage-apps-in-hubspot",
@@ -178,11 +178,11 @@
                   }
                 ],
                 "checked_on": "2026-12-06",
-                "verify": "confirmed"
+                "verify": "downgraded"
               },
               {
                 "text": "Verifying your domain does not remove the warning. HubSpot still shows a banner saying the app was not reviewed.",
-                "level": "unverified",
+                "level": "docs",
                 "sources": [
                   {
                     "url": "https://developers.hubspot.com/docs/apps/developer-platform/build-apps/manage-apps-in-hubspot",
@@ -190,7 +190,7 @@
                   }
                 ],
                 "checked_on": "2026-12-06",
-                "verify": "downgraded"
+                "verify": "confirmed"
               },
               {
                 "text": "Developers say the warning scares off prospective customers, and two report the \"I accept the risk\" box not accepting typing (2 reports, Aug and Oct 2026).",
@@ -235,7 +235,7 @@
             "conditions": [
               {
                 "text": "For the listing, an app where an AI reads natural language and picks the CRM actions must enforce each user's own HubSpot permissions. This is a listing rule; it does not apply to unlisted apps.",
-                "level": "unverified",
+                "level": "docs",
                 "sources": [
                   {
                     "url": "https://developers.hubspot.com/docs/apps/developer-platform/list-apps/listing-your-app/marketplace-restrictions",
@@ -247,7 +247,7 @@
                   }
                 ],
                 "checked_on": "2026-12-06",
-                "verify": "downgraded"
+                "verify": "confirmed"
               },
               {
                 "text": "Only one app can be in review at a time. A second submission is rejected automatically.",
@@ -375,7 +375,7 @@
       },
       "own_vs_managed": {
         "text": "Your own app is no better for users until it is listed: they see the same warning, and you are capped at 25 installs. Once listed, your own app has no warning and no cap.",
-        "level": "unverified",
+        "level": "docs",
         "sources": [
           {
             "url": "https://developers.hubspot.com/docs/apps/developer-platform/build-apps/manage-apps-in-hubspot",
@@ -399,7 +399,7 @@
           }
         ],
         "checked_on": "2026-12-06",
-        "verify": "downgraded"
+        "verify": "confirmed"
       }
     },
     "cost": [
@@ -417,7 +417,7 @@
       },
       {
         "text": "A free HubSpot account is enough to build and test the app.",
-        "level": "unverified",
+        "level": "docs",
         "sources": [
           {
             "url": "https://developers.hubspot.com/docs/getting-started/account-types",
@@ -433,11 +433,11 @@
           }
         ],
         "checked_on": "2026-12-06",
-        "verify": "disputed"
+        "verify": "confirmed"
       },
       {
         "text": "Sensitive data scopes only work in customer accounts on an Enterprise subscription. That cost falls on the customer.",
-        "level": "docs",
+        "level": "unverified",
         "sources": [
           {
             "url": "https://developers.hubspot.com/docs/api-reference/latest/crm/properties/sensitive-data",
@@ -445,7 +445,7 @@
           }
         ],
         "checked_on": "2026-12-06",
-        "verify": "confirmed"
+        "verify": "downgraded"
       }
     ],
     "listing": [
@@ -797,7 +797,7 @@
             }
           ],
           "checked_on": "2026-12-06",
-          "verify": "disputed"
+          "verify": "downgraded"
         }
       },
       {
@@ -860,7 +860,7 @@
       },
       {
         "text": "Copy the redirect URI your auth config shows. Composio's pages show both a v1 and a v3 value.",
-        "level": "unverified",
+        "level": "docs",
         "sources": [
           {
             "url": "https://docs.composio.dev/docs/authentication/white-labeling-authentication.md",
@@ -876,7 +876,7 @@
           }
         ],
         "checked_on": "2026-12-06",
-        "verify": "downgraded"
+        "verify": "confirmed"
       },
       {
         "text": "Scopes must be in the same category (required or optional) in HubSpot and in Composio, or HubSpot rejects the authorization.",
@@ -983,7 +983,7 @@
     "blockers": [
       {
         "text": "Cannot reach 3 active installs: use private distribution for up to 10 allowlisted customers (100 for Solution Partners), then switch to marketplace distribution later without breaking installs.",
-        "level": "unverified",
+        "level": "docs",
         "sources": [
           {
             "url": "https://developers.hubspot.com/changelog/new-marketplace-distribution-app-install-limits",
@@ -995,7 +995,7 @@
           }
         ],
         "checked_on": "2026-12-06",
-        "verify": "downgraded"
+        "verify": "confirmed"
       },
       {
         "text": "An AI-agent app built with account-level access cannot be listed and cannot be converted. You need a new user-level or MCP app, and new installs.",

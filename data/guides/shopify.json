@@ -275,7 +275,7 @@
             "conditions": [
               {
                 "text": "Composio requests broad read and write scopes by default. Set the same scopes on your Shopify app and drop the ones your tools do not use.",
-                "level": "unverified",
+                "level": "docs",
                 "sources": [
                   {
                     "url": "https://docs.composio.dev/toolkits/shopify.md",
@@ -287,7 +287,7 @@
                   }
                 ],
                 "checked_on": "2026-12-06",
-                "verify": "downgraded"
+                "verify": "confirmed"
               }
             ]
           },
@@ -335,7 +335,7 @@
               },
               {
                 "text": "A store outside your organization needs an IP allowlist on your app before install, since November 20, 2026. Add Composio's four Cloud outbound IPs.",
-                "level": "unverified",
+                "level": "docs",
                 "sources": [
                   {
                     "url": "https://shopify.dev/docs/apps/launch/distribution/select-distribution-method.md",
@@ -347,7 +347,7 @@
                   }
                 ],
                 "checked_on": "2026-12-06",
-                "verify": "downgraded"
+                "verify": "confirmed"
               }
             ]
           }
@@ -358,7 +358,7 @@
     "composio": {
       "today": {
         "text": "Composio has no managed app for Shopify, so you need your own OAuth app from the first connection. Its FAQ mentions a default app that \"may be under review or expired\"; do not plan on it.",
-        "level": "unverified",
+        "level": "docs",
         "sources": [
           {
             "url": "https://docs.composio.dev/toolkits/shopify.md",
@@ -370,7 +370,7 @@
           }
         ],
         "checked_on": "2026-12-06",
-        "verify": "downgraded"
+        "verify": "confirmed"
       },
       "move_when": {
         "text": "There is no managed app to move off. Choose the distribution method with care: Shopify does not let you change it, and tokens belong to one client ID, so moving stores to a different OAuth app means each one connects again.",
@@ -530,7 +530,7 @@
         "time": "2-5 min",
         "claim": {
           "text": "Create the app in the Dev Dashboard, or with shopify app init --name --organization-id after a person logs the CLI in once.",
-          "level": "unverified",
+          "level": "docs",
           "sources": [
             {
               "url": "https://shopify.dev/docs/api/shopify-cli/app/app-init.md",
@@ -550,7 +550,7 @@
             }
           ],
           "checked_on": "2026-12-06",
-          "verify": "downgraded"
+          "verify": "confirmed"
         }
       },
       {
@@ -580,7 +580,7 @@
         "time": "2-5 min",
         "claim": {
           "text": "Set the scopes on your list and the default redirect URI, then release a version.",
-          "level": "unverified",
+          "level": "docs",
           "sources": [
             {
               "url": "https://docs.composio.dev/toolkits/shopify.md",
@@ -596,7 +596,7 @@
             }
           ],
           "checked_on": "2026-12-07",
-          "verify": "downgraded"
+          "verify": "confirmed"
         }
       },
       {
@@ -706,7 +706,7 @@
         "time": "days to weeks",
         "claim": {
           "text": "Build what review checks: an embedded admin UI with App Bridge, Shopify billing if you charge, compliance webhooks and an install that starts on Shopify.",
-          "level": "unverified",
+          "level": "docs",
           "sources": [
             {
               "url": "https://shopify.dev/docs/apps/launch/shopify-app-store/app-store-requirements.md",
@@ -730,7 +730,7 @@
             }
           ],
           "checked_on": "2026-12-06",
-          "verify": "downgraded"
+          "verify": "confirmed"
         }
       },
       {
@@ -756,7 +756,7 @@
         "time": "hours",
         "claim": {
           "text": "Prepare the listing, a 1200 x 1200 icon, a demo screencast, test credentials and an emergency contact, then pass the automated checks.",
-          "level": "unverified",
+          "level": "docs",
           "sources": [
             {
               "url": "https://shopify.dev/docs/apps/launch/app-store-review/submit-app-for-review.md",
@@ -784,7 +784,7 @@
             }
           ],
           "checked_on": "2026-12-06",
-          "verify": "downgraded"
+          "verify": "confirmed"
         }
       },
       {
@@ -987,7 +987,7 @@
     "gotchas": [
       {
         "text": "Since November 20, 2026, Shopify delists public apps without an IP allowlist and blocks new installs. Composio publishes its four Cloud outbound IPs. Add all four to your app's allowlist. BYOC or self-hosted Composio uses its own addresses.",
-        "level": "unverified",
+        "level": "docs",
         "sources": [
           {
             "url": "https://shopify.dev/docs/apps/build/dev-dashboard/ip-allowlist.md",
@@ -1003,7 +1003,7 @@
           }
         ],
         "checked_on": "2026-12-06",
-        "verify": "downgraded"
+        "verify": "confirmed"
       },
       {
         "text": "App Store rule 2.3.1 bans asking merchants to type their shop domain, but Composio's connect step asks for the store subdomain. That is fine for a custom app. For the App Store, the install has to start on Shopify.",
@@ -1023,7 +1023,7 @@
       },
       {
         "text": "New apps get expiring offline tokens: the access token lasts 1 hour and the refresh token 90 days. Composio does not say how it handles the refresh.",
-        "level": "unverified",
+        "level": "docs",
         "sources": [
           {
             "url": "https://shopify.dev/docs/apps/build/authentication-authorization/access-token-types/offline-access-tokens.md",
@@ -1043,7 +1043,7 @@
           }
         ],
         "checked_on": "2026-12-07",
-        "verify": "downgraded"
+        "verify": "confirmed"
       },
       {
         "text": "Without read_all_orders, only the last 60 days of orders are visible. App Store review asks you to justify that scope.",
@@ -1184,7 +1184,7 @@
     "blockers": [
       {
         "text": "A headless connector with no merchant UI will not pass App Store review. If you cannot build an embedded admin UI, stay on custom distribution, one store at a time.",
-        "level": "docs",
+        "level": "unverified",
         "sources": [
           {
             "url": "https://shopify.dev/docs/apps/launch/shopify-app-store/app-store-requirements.md",
@@ -1192,7 +1192,7 @@
           }
         ],
         "checked_on": "2026-12-06",
-        "verify": "confirmed"
+        "verify": "downgraded"
       },
       {
         "text": "Custom distribution cannot reach many merchants: that needs the App Store.",

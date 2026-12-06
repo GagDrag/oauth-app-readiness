@@ -529,5 +529,32 @@
     "after": "limited condition: Testers can grant any permission while the app is in Development mode, so you can test before review.",
     "source": "https://developers.facebook.com/documentation/development/build-and-test/app-roles.md",
     "checked_on": "2026-12-07"
+  },
+  {
+    "slug": "instagram",
+    "claim": "Difficulty of track 2, Facebook Login with public_profile and email (master ruling)",
+    "outcome": "corrected",
+    "before": "difficulty: review_for_public_use",
+    "after": "difficulty: self_serve (the docs say these two permissions need no App Review; Business Verification stays an Unverified condition on the unlimited stage)",
+    "source": "https://developers.facebook.com/documentation/facebook-login/guides/permissions/review.md",
+    "checked_on": "2026-12-07"
+  },
+  {
+    "slug": "instagram",
+    "claim": "Blocker: Business Verification for public_profile and email (master ruling)",
+    "outcome": "corrected",
+    "before": "(no blocker)",
+    "after": "Meta's pages disagree on whether these two permissions need Business Verification before people outside your business can grant them. Test it with an outside account before you rely on it.",
+    "source": "https://developers.facebook.com/docs/graph-api/overview/access-levels",
+    "checked_on": "2026-12-07"
+  },
+  {
+    "slug": "instagram",
+    "claim": "/body/gotchas/1: earlier correction reverted; with every quote now sent to the model, the original wording is confirmed and was right",
+    "outcome": "corrected",
+    "before": "Composio's pages show two redirect URIs: the v3 /api/v3/toolkits/auth/callback and the legacy v1 /api/v1/auth-apps/add, which some toolkit auth configs use by default. Copy the one your auth config shows.",
+    "after": "Composio's pages show two redirect URIs: the v3 /api/v3/toolkits/auth/callback and the legacy v1 /api/v1/auth-apps/add, which the Instagram auth config uses by default. Copy the one your auth config shows.",
+    "source": "https://docs.composio.dev/docs/authentication/white-labeling-authentication.md",
+    "checked_on": "2026-12-07"
   }
 ]

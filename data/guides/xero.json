@@ -226,7 +226,7 @@
             "conditions": [
               {
                 "text": "Plus allows up to 1,000 connections for A$245 a month. Advanced allows 10,000 for A$1,445 and needs a security assessment.",
-                "level": "unverified",
+                "level": "docs",
                 "sources": [
                   {
                     "url": "https://developer.xero.com/pricing",
@@ -242,7 +242,7 @@
                   }
                 ],
                 "checked_on": "2026-12-06",
-                "verify": "downgraded"
+                "verify": "confirmed"
               },
               {
                 "text": "Before 1,000 connections you must pass a security self-assessment. Until then you are capped at 999. Xero sends it when you reach 800 connections.",
@@ -258,7 +258,7 @@
               },
               {
                 "text": "The self-assessment takes about 5 working days to fill in, then 5 to 10 working days for Xero to review, and it repeats every year.",
-                "level": "unverified",
+                "level": "docs",
                 "sources": [
                   {
                     "url": "https://developer.xero.com/faq/xero-ecosystem-security-requirements-update",
@@ -270,7 +270,7 @@
                   }
                 ],
                 "checked_on": "2026-12-06",
-                "verify": "downgraded"
+                "verify": "confirmed"
               }
             ]
           }
@@ -414,7 +414,7 @@
       },
       {
         "text": "Xero publishes no review time. One third-party directory lists 2 to 4 weeks for App Store review (1 report).",
-        "level": "community",
+        "level": "unverified",
         "sources": [
           {
             "url": "https://appstores.dev/stores/xero",
@@ -422,7 +422,7 @@
           }
         ],
         "checked_on": "2026-12-06",
-        "verify": "confirmed"
+        "verify": "downgraded"
       }
     ],
     "customer_approval": [
@@ -487,7 +487,7 @@
         "time": "2 min",
         "claim": {
           "text": "Read the default redirect URI and default scopes from the auth fields on Composio's Xero toolkit page, and list the scopes your tools need. No login or secret is needed.",
-          "level": "unverified",
+          "level": "docs",
           "sources": [
             {
               "url": "https://docs.composio.dev/toolkits/xero",
@@ -499,7 +499,7 @@
             }
           ],
           "checked_on": "2026-12-07",
-          "verify": "downgraded"
+          "verify": "confirmed"
         }
       },
       {
@@ -525,7 +525,7 @@
         "time": "2-5 min",
         "claim": {
           "text": "Generate a client secret, then create a Xero auth config in Composio with your own credentials. Check that the redirect URI the form shows is the one in the app, and remove default scopes you do not need but keep offline_access.",
-          "level": "unverified",
+          "level": "docs",
           "sources": [
             {
               "url": "https://docs.composio.dev/toolkits/xero.md",
@@ -541,7 +541,7 @@
             }
           ],
           "checked_on": "2026-12-07",
-          "verify": "downgraded"
+          "verify": "confirmed"
         }
       },
       {
@@ -728,7 +728,7 @@
         "need": "depends",
         "claim": {
           "text": "Needed from Core upward.",
-          "level": "docs",
+          "level": "unverified",
           "sources": [
             {
               "url": "https://developer.xero.com/pricing",
@@ -740,7 +740,7 @@
             }
           ],
           "checked_on": "2026-12-06",
-          "verify": "confirmed"
+          "verify": "downgraded"
         }
       },
       {
@@ -780,7 +780,7 @@
         "need": "depends",
         "claim": {
           "text": "Needed before 1,000 connections, on Advanced and above, and for premium APIs such as Journals.",
-          "level": "unverified",
+          "level": "docs",
           "sources": [
             {
               "url": "https://developer.xero.com/faq/pricing-and-policy-updates",
@@ -796,7 +796,7 @@
             }
           ],
           "checked_on": "2026-12-06",
-          "verify": "downgraded"
+          "verify": "confirmed"
         }
       },
       {
@@ -942,7 +942,7 @@
       },
       {
         "text": "Xero's pages disagree on Sign Up with Xero: the certification steps list it as a prerequisite, the pricing FAQ says it is not required.",
-        "level": "unverified",
+        "level": "docs",
         "sources": [
           {
             "url": "https://developer.xero.com/documentation/xero-app-store/app-partner-guides/building-and-growing-your-app/",
@@ -954,7 +954,7 @@
           }
         ],
         "checked_on": "2026-12-06",
-        "verify": "disputed"
+        "verify": "confirmed"
       },
       {
         "text": "You can no longer create a Custom Connection app. For a single organisation, use a Single Organisation App.",
@@ -1077,7 +1077,7 @@
       },
       {
         "text": "An agent can list and remove connections through the connections API, which keeps your paid count down.",
-        "level": "unverified",
+        "level": "docs",
         "sources": [
           {
             "url": "https://developer.xero.com/faq/pricing-and-policy-updates",
@@ -1089,11 +1089,11 @@
           }
         ],
         "checked_on": "2026-12-06",
-        "verify": "downgraded"
+        "verify": "confirmed"
       },
       {
         "text": "You must add the credit card and apply for plans yourself.",
-        "level": "unverified",
+        "level": "docs",
         "sources": [
           {
             "url": "https://developer.xero.com/faq/pricing-and-policy-updates",
@@ -1105,7 +1105,7 @@
           }
         ],
         "checked_on": "2026-12-06",
-        "verify": "downgraded"
+        "verify": "confirmed"
       }
     ]
   }

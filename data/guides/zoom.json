@@ -163,7 +163,7 @@
                   }
                 ],
                 "checked_on": "2026-12-06",
-                "verify": "disputed"
+                "verify": "downgraded"
               },
               {
                 "text": "At most 10 installs for an account-level app or 100 for a user-level app. Ask marketplace.security@zoom.us to raise it.",
@@ -195,7 +195,7 @@
               },
               {
                 "text": "While the URL is active you may not announce the app or present it as a Zoom integration.",
-                "level": "unverified",
+                "level": "docs",
                 "sources": [
                   {
                     "url": "https://developers.zoom.us/docs/distribute/sharing-private-and-beta-apps.md",
@@ -203,7 +203,7 @@
                   }
                 ],
                 "checked_on": "2026-12-06",
-                "verify": "downgraded"
+                "verify": "confirmed"
               }
             ]
           },
@@ -211,7 +211,7 @@
             "band": "weeks",
             "time": {
               "text": "Expect weeks. Zoom staff wrote on Nov 20, 2026 that all reviews are significantly delayed, and 5 devforum threads from Oct to Dec 2026 report waits of about a week to about a month.",
-              "level": "community",
+              "level": "unverified",
               "sources": [
                 {
                   "url": "https://devforum.zoom.us/t/app-review-waiting-for-approval/148122",
@@ -235,12 +235,12 @@
                 }
               ],
               "checked_on": "2026-12-06",
-              "verify": "confirmed"
+              "verify": "downgraded"
             },
             "conditions": [
               {
                 "text": "Zoom's blog promises a first response within 5 business days. That is the first response, not the approval.",
-                "level": "unverified",
+                "level": "docs",
                 "sources": [
                   {
                     "url": "https://developers.zoom.us/blog/how-long-does-app-review-take.md",
@@ -248,11 +248,11 @@
                   }
                 ],
                 "checked_on": "2026-12-06",
-                "verify": "downgraded"
+                "verify": "confirmed"
               },
               {
                 "text": "To submit, every domain in your app's URLs must be verified as yours, including the OAuth redirect URL.",
-                "level": "unverified",
+                "level": "docs",
                 "sources": [
                   {
                     "url": "https://developers.zoom.us/docs/distribute/app-submission/verify-domains.md",
@@ -268,11 +268,11 @@
                   }
                 ],
                 "checked_on": "2026-12-06",
-                "verify": "downgraded"
+                "verify": "confirmed"
               },
               {
                 "text": "The review has three parts: submission and branding checks, a functional and compliance review, and a security review with OWASP Top 10 testing.",
-                "level": "unverified",
+                "level": "docs",
                 "sources": [
                   {
                     "url": "https://developers.zoom.us/docs/distribute/app-review-process.md",
@@ -288,7 +288,7 @@
                   }
                 ],
                 "checked_on": "2026-12-06",
-                "verify": "downgraded"
+                "verify": "confirmed"
               }
             ]
           }
@@ -315,7 +315,7 @@
       },
       "move_when": {
         "text": "Move to your own OAuth app when you need webinars or your own name on the consent screen, and finish Zoom's review first. Moving off the managed app forces every user to reconnect.",
-        "level": "docs",
+        "level": "unverified",
         "sources": [
           {
             "url": "https://docs.composio.dev/docs/migration-guide/managed-to-own-app.md",
@@ -335,7 +335,7 @@
           }
         ],
         "checked_on": "2026-12-06",
-        "verify": "confirmed"
+        "verify": "downgraded"
       },
       "own_vs_managed": {
         "text": "Your own app is worse until Zoom approves it: before a beta URL is approved or the review passes, only your own Zoom account can use it, and the review needs a redirect domain you own. It gains scope control and your own name on the consent screen; a Composio contributor confirmed on GitHub (1 report) that webinar:write needs your own app.",
@@ -381,7 +381,7 @@
           }
         ],
         "checked_on": "2026-12-06",
-        "verify": "disputed"
+        "verify": "downgraded"
       },
       {
         "text": "Selling through Zoom's own billing is optional; if you use it, Zoom keeps 15%.",
@@ -441,7 +441,7 @@
       },
       {
         "text": "An admin-managed app can only be added by an account admin. Users can add a user-managed app themselves, and the default scopes Composio names (such as meeting:read:meeting and user:read:user) have no :admin suffix.",
-        "level": "unverified",
+        "level": "docs",
         "sources": [
           {
             "url": "https://developers.zoom.us/docs/build-flow/basic-info/app-mgmt.md",
@@ -457,7 +457,7 @@
           }
         ],
         "checked_on": "2026-12-06",
-        "verify": "downgraded"
+        "verify": "confirmed"
       }
     ],
     "steps": [
@@ -484,7 +484,7 @@
         "time": "2 min",
         "claim": {
           "text": "Create a user-managed General app.",
-          "level": "unverified",
+          "level": "docs",
           "sources": [
             {
               "url": "https://docs.composio.dev/toolkits/zoom.md",
@@ -496,7 +496,7 @@
             }
           ],
           "checked_on": "2026-12-06",
-          "verify": "downgraded"
+          "verify": "confirmed"
         }
       },
       {
@@ -592,7 +592,7 @@
         "time": "3-4 business days after the documents are ready",
         "claim": {
           "text": "Optional: upload the security documents and request a beta authorization URL for outside testers.",
-          "level": "unverified",
+          "level": "docs",
           "sources": [
             {
               "url": "https://developers.zoom.us/docs/distribute/sharing-private-and-beta-apps.md",
@@ -604,7 +604,7 @@
             }
           ],
           "checked_on": "2026-12-06",
-          "verify": "downgraded"
+          "verify": "confirmed"
         }
       },
       {
@@ -630,7 +630,7 @@
         "time": "unknown",
         "claim": {
           "text": "Put a callback forwarder on your own domain that redirects to Composio's callback with the query string unchanged, and register that URL in Zoom and as the auth config's oauth_redirect_uri. Composio documents this; it is not yet tested with Zoom.",
-          "level": "unverified",
+          "level": "docs",
           "sources": [
             {
               "url": "https://docs.composio.dev/docs/authentication/white-labeling-authentication.md",
@@ -638,7 +638,7 @@
             }
           ],
           "checked_on": "2026-12-06",
-          "verify": "downgraded"
+          "verify": "confirmed"
         }
       },
       {
@@ -701,7 +701,7 @@
         "time": "weeks",
         "claim": {
           "text": "Zoom runs the functional, compliance and security reviews.",
-          "level": "unverified",
+          "level": "docs",
           "sources": [
             {
               "url": "https://developers.zoom.us/docs/distribute/app-review-process.md",
@@ -709,7 +709,7 @@
             }
           ],
           "checked_on": "2026-12-06",
-          "verify": "downgraded"
+          "verify": "confirmed"
         }
       },
       {
@@ -753,7 +753,7 @@
         "need": "required",
         "claim": {
           "text": "Needed to submit for review. The check covers the OAuth redirect URL along with the privacy, terms, webhook and home URLs.",
-          "level": "unverified",
+          "level": "docs",
           "sources": [
             {
               "url": "https://developers.zoom.us/docs/distribute/app-submission/verify-domains.md",
@@ -765,7 +765,7 @@
             }
           ],
           "checked_on": "2026-12-06",
-          "verify": "downgraded"
+          "verify": "confirmed"
         }
       },
       {
@@ -991,7 +991,7 @@
       },
       {
         "text": "Reviewers reject scopes your app does not use. Trim Composio's default scope set to what your agent calls.",
-        "level": "unverified",
+        "level": "docs",
         "sources": [
           {
             "url": "https://developers.zoom.us/docs/distribute/app-review-process.md",
@@ -999,7 +999,7 @@
           }
         ],
         "checked_on": "2026-12-06",
-        "verify": "downgraded"
+        "verify": "confirmed"
       },
       {
         "text": "The security review has no set end date (1 report, a Zoom staff reply in Oct 2026).",

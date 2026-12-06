@@ -68,7 +68,7 @@
             "band": "minutes",
             "time": {
               "text": "Personal mode (only the Google account that created the app) needs no verification and has no user cap.",
-              "level": "unverified",
+              "level": "docs",
               "sources": [
                 {
                   "url": "https://support.google.com/cloud/answer/15549945",
@@ -80,7 +80,7 @@
                 }
               ],
               "checked_on": "2026-12-06",
-              "verify": "downgraded"
+              "verify": "confirmed"
             },
             "conditions": [
               {
@@ -114,7 +114,7 @@
             "conditions": [
               {
                 "text": "Testing mode allows up to 100 listed test users, who see a warning screen before consent.",
-                "level": "unverified",
+                "level": "docs",
                 "sources": [
                   {
                     "url": "https://support.google.com/cloud/answer/15549945",
@@ -126,11 +126,11 @@
                   }
                 ],
                 "checked_on": "2026-12-06",
-                "verify": "downgraded"
+                "verify": "confirmed"
               },
               {
                 "text": "In Testing mode a test user's authorization for Gmail scopes, including the refresh token, expires 7 days after consent, so test users must reconnect weekly. Only apps asking just for name, email and profile are exempt.",
-                "level": "unverified",
+                "level": "docs",
                 "sources": [
                   {
                     "url": "https://support.google.com/cloud/answer/15549945",
@@ -146,7 +146,7 @@
                   }
                 ],
                 "checked_on": "2026-12-06",
-                "verify": "downgraded"
+                "verify": "confirmed"
               },
               {
                 "text": "Until verified, users see the unverified app screen before consent, and only 100 new users can connect.",
@@ -162,7 +162,7 @@
               },
               {
                 "text": "The 100-user cap counts over the whole life of the project and cannot be reset. It counts users granting unapproved sensitive or restricted scopes.",
-                "level": "unverified",
+                "level": "docs",
                 "sources": [
                   {
                     "url": "https://support.google.com/cloud/answer/15549945",
@@ -174,11 +174,11 @@
                   }
                 ],
                 "checked_on": "2026-12-06",
-                "verify": "downgraded"
+                "verify": "confirmed"
               },
               {
                 "text": "Internal user type: only members of your own Google Workspace or Cloud Identity organization can connect, with no verification, but their admin may need to allow restricted Gmail scopes.",
-                "level": "unverified",
+                "level": "docs",
                 "sources": [
                   {
                     "url": "https://support.google.com/cloud/answer/15549945",
@@ -194,7 +194,7 @@
                   }
                 ],
                 "checked_on": "2026-12-06",
-                "verify": "downgraded"
+                "verify": "confirmed"
               }
             ]
           },
@@ -278,7 +278,7 @@
             "band": "minutes",
             "time": {
               "text": "Personal mode (only the Google account that created the app) needs no verification and has no user cap.",
-              "level": "unverified",
+              "level": "docs",
               "sources": [
                 {
                   "url": "https://support.google.com/cloud/answer/15549945",
@@ -290,7 +290,7 @@
                 }
               ],
               "checked_on": "2026-12-06",
-              "verify": "downgraded"
+              "verify": "confirmed"
             },
             "conditions": [
               {
@@ -324,7 +324,7 @@
             "conditions": [
               {
                 "text": "Testing mode allows up to 100 listed test users, who see a warning screen before consent.",
-                "level": "unverified",
+                "level": "docs",
                 "sources": [
                   {
                     "url": "https://support.google.com/cloud/answer/15549945",
@@ -336,11 +336,11 @@
                   }
                 ],
                 "checked_on": "2026-12-06",
-                "verify": "downgraded"
+                "verify": "confirmed"
               },
               {
                 "text": "In Testing mode a test user's authorization for Gmail scopes, including the refresh token, expires 7 days after consent, so test users must reconnect weekly. Only apps asking just for name, email and profile are exempt.",
-                "level": "unverified",
+                "level": "docs",
                 "sources": [
                   {
                     "url": "https://support.google.com/cloud/answer/15549945",
@@ -356,7 +356,7 @@
                   }
                 ],
                 "checked_on": "2026-12-06",
-                "verify": "downgraded"
+                "verify": "confirmed"
               },
               {
                 "text": "Until verified, users see the unverified app screen before consent, and only 100 new users can connect.",
@@ -388,7 +388,7 @@
               },
               {
                 "text": "Internal user type: only members of your own Google Workspace or Cloud Identity organization can connect, with no verification, but their admin may need to allow restricted Gmail scopes.",
-                "level": "unverified",
+                "level": "docs",
                 "sources": [
                   {
                     "url": "https://support.google.com/cloud/answer/15549945",
@@ -404,7 +404,7 @@
                   }
                 ],
                 "checked_on": "2026-12-06",
-                "verify": "downgraded"
+                "verify": "confirmed"
               }
             ]
           },
@@ -459,7 +459,7 @@
       },
       "move_when": {
         "text": "Move to your own OAuth app when you need a dedicated quota, your own name on Google's consent screen, or scopes the managed app does not cover. Every user connected through the managed app must reconnect when you move.",
-        "level": "unverified",
+        "level": "docs",
         "sources": [
           {
             "url": "https://docs.composio.dev/toolkits/gmail.md",
@@ -471,7 +471,7 @@
           }
         ],
         "checked_on": "2026-12-06",
-        "verify": "downgraded"
+        "verify": "confirmed"
       },
       "own_vs_managed": {
         "text": "Stay on the managed app until its shared quota or scopes hold you back, because your own public app with Composio's default scopes needs restricted-scope verification, which can include a security assessment.",
@@ -528,8 +528,8 @@
         "verify": "unreachable"
       },
       {
-        "text": "Google's CASA framework assigns the assurance level (AL1 or AL2) from user count, requested scopes and other signals; you do not pick it. Once an app is validated at AL2 it stays at AL2 in later years.",
-        "level": "unverified",
+        "text": "Google, not you, sets the assurance level (AL1 or AL2). Once an app is validated at AL2 it stays at AL2 in later years.",
+        "level": "docs",
         "sources": [
           {
             "url": "https://support.google.com/cloud/answer/13465431",
@@ -545,7 +545,7 @@
           }
         ],
         "checked_on": "2026-12-06",
-        "verify": "downgraded"
+        "verify": "confirmed"
       },
       {
         "text": "Restricted scopes must be reverified, with a new security assessment, at least every 12 months.",
@@ -740,7 +740,7 @@
         "time": "1 min",
         "claim": {
           "text": "Publish the External app to production to let outside users connect before verification, within the 100-user cap.",
-          "level": "unverified",
+          "level": "docs",
           "sources": [
             {
               "url": "https://docs.composio.dev/toolkits/gmail.md",
@@ -756,7 +756,7 @@
             }
           ],
           "checked_on": "2026-12-06",
-          "verify": "downgraded"
+          "verify": "confirmed"
         }
       },
       {
@@ -828,7 +828,7 @@
             }
           ],
           "checked_on": "2026-12-06",
-          "verify": "unreachable"
+          "verify": "confirmed"
         }
       },
       {
@@ -854,7 +854,7 @@
         "time": "weeks",
         "claim": {
           "text": "Restricted track only: when Google asks, have an authorised lab run the security assessment, pay the lab and fix its findings.",
-          "level": "unverified",
+          "level": "docs",
           "sources": [
             {
               "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/restricted-scope-verification",
@@ -874,7 +874,7 @@
             }
           ],
           "checked_on": "2026-12-06",
-          "verify": "downgraded"
+          "verify": "confirmed"
         }
       }
     ],
@@ -932,7 +932,7 @@
         "need": "required",
         "claim": {
           "text": "Needed for sensitive and restricted scopes.",
-          "level": "docs",
+          "level": "unverified",
           "sources": [
             {
               "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/sensitive-scope-verification",
@@ -940,7 +940,7 @@
             }
           ],
           "checked_on": "2026-12-06",
-          "verify": "unreachable"
+          "verify": "downgraded"
         }
       },
       {
@@ -1122,7 +1122,7 @@
       },
       {
         "text": "Adding a scope such as gmail.settings.basic on the managed app can bring up Google's \"app is blocked\" or unverified-app screen.",
-        "level": "unverified",
+        "level": "docs",
         "sources": [
           {
             "url": "https://docs.composio.dev/toolkits/gmail.md",
@@ -1130,7 +1130,7 @@
           }
         ],
         "checked_on": "2026-12-06",
-        "verify": "downgraded"
+        "verify": "confirmed"
       }
     ],
     "upcoming": [
@@ -1203,7 +1203,7 @@
           }
         ],
         "checked_on": "2026-12-06",
-        "verify": "unreachable"
+        "verify": "confirmed"
       },
       {
         "text": "No other API was found that creates a general OAuth client, so an agent needs a browser a human has signed in to the Google Cloud console.",

@@ -547,5 +547,14 @@
     "after": "limited condition: In Testing mode a test user's authorization for Gmail scopes, including the refresh token, expires 7 days after consent, so test users must reconnect weekly. Only apps asking just for name, email and profile are exempt.",
     "source": "https://support.google.com/cloud/answer/15549945",
     "checked_on": "2026-12-07"
+  },
+  {
+    "slug": "gmail",
+    "claim": "/body/cost/2: earlier correction reverted; with every quote now sent to the model, the original wording is confirmed and was right",
+    "outcome": "corrected",
+    "before": "Google's CASA framework assigns the assurance level (AL1 or AL2) from user count, requested scopes and other signals; you do not pick it. Once an app is validated at AL2 it stays at AL2 in later years.",
+    "after": "Google, not you, sets the assurance level (AL1 or AL2). Once an app is validated at AL2 it stays at AL2 in later years.",
+    "source": "https://support.google.com/cloud/answer/13465431",
+    "checked_on": "2026-12-07"
   }
 ]

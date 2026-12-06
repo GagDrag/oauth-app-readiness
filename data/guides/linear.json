@@ -110,7 +110,7 @@
             "band": "minutes",
             "time": {
               "text": "Set the app's distribution to public and other workspaces can install it. A private app works only in your own workspace.",
-              "level": "unverified",
+              "level": "docs",
               "sources": [
                 {
                   "url": "https://linear.app/developers/oauth-app-manifests",
@@ -118,7 +118,7 @@
                 }
               ],
               "checked_on": "2026-12-06",
-              "verify": "downgraded"
+              "verify": "confirmed"
             },
             "conditions": [
               {
@@ -239,7 +239,7 @@
       },
       "own_vs_managed": {
         "text": "Your own OAuth app works for other workspaces on Linear: set its distribution to public and other workspaces can install it.",
-        "level": "unverified",
+        "level": "docs",
         "sources": [
           {
             "url": "https://linear.app/developers/oauth-app-manifests",
@@ -247,7 +247,7 @@
           }
         ],
         "checked_on": "2026-12-07",
-        "verify": "downgraded"
+        "verify": "confirmed"
       }
     },
     "cost": [
@@ -306,7 +306,7 @@
           }
         ],
         "checked_on": "2026-12-06",
-        "verify": "disputed"
+        "verify": "downgraded"
       }
     ],
     "customer_approval": [
@@ -370,7 +370,7 @@
         "time": "5 min",
         "claim": {
           "text": "Pick a workspace where you are an admin. Linear suggests a separate workspace for the app so every admin can manage it.",
-          "level": "docs",
+          "level": "unverified",
           "sources": [
             {
               "url": "https://linear.app/developers/oauth-2-0-authentication",
@@ -378,7 +378,7 @@
             }
           ],
           "checked_on": "2026-12-06",
-          "verify": "confirmed"
+          "verify": "downgraded"
         }
       },
       {
@@ -466,7 +466,7 @@
         "time": "2-5 min",
         "claim": {
           "text": "Create a Linear auth config in Composio with your client ID and secret. Check that the redirect URI the form shows is the one in the OAuth app, and remove the default scopes your tools do not need.",
-          "level": "unverified",
+          "level": "docs",
           "sources": [
             {
               "url": "https://docs.composio.dev/toolkits/linear.md",
@@ -482,7 +482,7 @@
             }
           ],
           "checked_on": "2026-12-07",
-          "verify": "downgraded"
+          "verify": "confirmed"
         }
       },
       {
@@ -503,7 +503,7 @@
         "time": "minutes to never",
         "claim": {
           "text": "In a paid workspace with approvals on, a member requests your app and an admin approves or denies it.",
-          "level": "unverified",
+          "level": "docs",
           "sources": [
             {
               "url": "https://linear.app/docs/third-party-application-approvals",
@@ -511,7 +511,7 @@
             }
           ],
           "checked_on": "2026-12-06",
-          "verify": "downgraded"
+          "verify": "confirmed"
         }
       },
       {
@@ -700,7 +700,7 @@
           }
         ],
         "checked_on": "2026-12-07",
-        "verify": "disputed"
+        "verify": "downgraded"
       },
       {
         "text": "Token requests are rate limited: an invalid client secret or a burst from one IP gets HTTP 429 with Retry-After.",
@@ -720,7 +720,7 @@
       },
       {
         "text": "If you want the redirect URI on your own domain, Composio documents a 302 forwarder. The browser still passes through backend.composio.dev.",
-        "level": "unverified",
+        "level": "docs",
         "sources": [
           {
             "url": "https://docs.composio.dev/docs/authentication/white-labeling-authentication.md",
@@ -736,7 +736,7 @@
           }
         ],
         "checked_on": "2026-12-06",
-        "verify": "downgraded"
+        "verify": "confirmed"
       },
       {
         "text": "1 developer report: Linear rejects a PKCE app-actor token exchange without the client secret, though Linear's docs call the secret optional.",
@@ -752,7 +752,7 @@
       },
       {
         "text": "3 developers in one n8n issue hit an error authorizing with the old actor=application value (2 said HTTP 503); a contributor said to use actor=app instead.",
-        "level": "unverified",
+        "level": "community",
         "sources": [
           {
             "url": "https://github.com/n8n-io/n8n/issues/16250",
@@ -772,7 +772,7 @@
           }
         ],
         "checked_on": "2026-12-06",
-        "verify": "downgraded"
+        "verify": "confirmed"
       },
       {
         "text": "Register the redirect URI your Composio auth config shows, and make sure it matches oauth_redirect_uri exactly. Composio's docs name /api/v3/toolkits/auth/callback and call /api/v1/auth-apps/add a supported legacy callback.",
@@ -845,7 +845,7 @@
           }
         ],
         "checked_on": "2026-12-06",
-        "verify": "unreachable"
+        "verify": "confirmed"
       },
       {
         "text": "The consent screen and any login, passkey or 2FA prompt need a human.",

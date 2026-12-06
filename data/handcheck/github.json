@@ -439,5 +439,14 @@
     "after": "An organization owner who never approves your OAuth App blocks access to that organization. Ask the member to request access so the owner is notified. [added quote \"Users can request owner approval for OAuth apps they'd like to use, and organization owners receive a notification of pending requests.\" (https://docs.github.com/en/organizations/managing-oauth-access-to-your-organizations-data/about-oauth-app-access-restrictions)]",
     "source": "https://docs.github.com/en/organizations/managing-oauth-access-to-your-organizations-data/about-oauth-app-access-restrictions",
     "checked_on": "2026-12-07"
+  },
+  {
+    "slug": "github",
+    "claim": "/body/requirements/1/claim: earlier correction reverted; with every quote now sent to the model, the original wording is confirmed and was right",
+    "outcome": "corrected",
+    "before": "Needed for a Marketplace listing.",
+    "after": "Needed only for a Marketplace listing.",
+    "source": "https://docs.github.com/en/apps/github-marketplace/creating-apps-for-github-marketplace/requirements-for-listing-an-app",
+    "checked_on": "2026-12-07"
   }
 ]

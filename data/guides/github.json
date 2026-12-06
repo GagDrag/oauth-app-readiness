@@ -173,7 +173,7 @@
     "composio": {
       "today": {
         "text": "GitHub has a Composio managed app, so you can connect users today without registering your own OAuth app.",
-        "level": "docs",
+        "level": "unverified",
         "sources": [
           {
             "url": "https://docs.composio.dev/toolkits/github.md",
@@ -181,11 +181,11 @@
           }
         ],
         "checked_on": "2026-12-06",
-        "verify": "confirmed"
+        "verify": "downgraded"
       },
       "move_when": {
         "text": "Move to your own OAuth app when you need your own rate limits or your own name on the consent screen. Every user connected through the managed app must reconnect when you move.",
-        "level": "unverified",
+        "level": "docs",
         "sources": [
           {
             "url": "https://docs.composio.dev/docs/migration-guide/managed-to-own-app.md",
@@ -201,7 +201,7 @@
           }
         ],
         "checked_on": "2026-12-06",
-        "verify": "downgraded"
+        "verify": "confirmed"
       },
       "own_vs_managed": {
         "text": "Your own OAuth App works with Composio; a GitHub App also works, but you must send users its install link yourself.",
@@ -272,7 +272,7 @@
       },
       {
         "text": "3 developer reports describe Marketplace review waits of 30 days to about 2 months.",
-        "level": "unverified",
+        "level": "community",
         "sources": [
           {
             "url": "https://github.com/orgs/community/discussions/174681",
@@ -288,13 +288,13 @@
           }
         ],
         "checked_on": "2026-12-06",
-        "verify": "downgraded"
+        "verify": "confirmed"
       }
     ],
     "customer_approval": [
       {
         "text": "OAuth app access restrictions are on by default for new organizations, so expect an owner to approve your OAuth App in most customer orgs. Approval is per organization, not per repository.",
-        "level": "unverified",
+        "level": "docs",
         "sources": [
           {
             "url": "https://docs.github.com/en/organizations/managing-oauth-access-to-your-organizations-data/about-oauth-app-access-restrictions",
@@ -306,7 +306,7 @@
           }
         ],
         "checked_on": "2026-12-07",
-        "verify": "downgraded"
+        "verify": "confirmed"
       },
       {
         "text": "Members can ask an owner to approve your OAuth App, and the owner is notified.",
@@ -322,7 +322,7 @@
       },
       {
         "text": "A GitHub App must be installed on an organization by an owner, or by a repository admin when it asks for no organization permissions.",
-        "level": "unverified",
+        "level": "docs",
         "sources": [
           {
             "url": "https://docs.github.com/en/apps/using-github-apps/installing-a-github-app-from-a-third-party",
@@ -334,7 +334,7 @@
           }
         ],
         "checked_on": "2026-12-06",
-        "verify": "downgraded"
+        "verify": "confirmed"
       }
     ],
     "steps": [
@@ -386,7 +386,7 @@
         "time": "2-5 min",
         "claim": {
           "text": "In Developer settings, create a new OAuth App with a name, homepage URL and the default redirect URI as the callback URL. You can add up to 10 callback URLs.",
-          "level": "unverified",
+          "level": "docs",
           "sources": [
             {
               "url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/creating-an-oauth-app",
@@ -394,7 +394,7 @@
             }
           ],
           "checked_on": "2026-12-07",
-          "verify": "downgraded"
+          "verify": "confirmed"
         }
       },
       {
@@ -437,7 +437,7 @@
         "time": "2-5 min",
         "claim": {
           "text": "In Composio, create a GitHub auth config with your own client ID and secret. Check that the redirect URI the form shows is the callback URL in the GitHub app, and remove the default scopes your tools do not need.",
-          "level": "unverified",
+          "level": "docs",
           "sources": [
             {
               "url": "https://docs.composio.dev/toolkits/github.md",
@@ -453,7 +453,7 @@
             }
           ],
           "checked_on": "2026-12-07",
-          "verify": "downgraded"
+          "verify": "confirmed"
         }
       },
       {
@@ -479,7 +479,7 @@
         "time": "minutes to never",
         "claim": {
           "text": "For each customer organization, a member requests access and an owner approves it.",
-          "level": "unverified",
+          "level": "docs",
           "sources": [
             {
               "url": "https://docs.github.com/en/organizations/managing-oauth-access-to-your-organizations-data/about-oauth-app-access-restrictions",
@@ -487,7 +487,7 @@
             }
           ],
           "checked_on": "2026-12-06",
-          "verify": "downgraded"
+          "verify": "confirmed"
         }
       }
     ],
@@ -507,8 +507,8 @@
         "item": "Privacy policy",
         "need": "depends",
         "claim": {
-          "text": "Needed for a Marketplace listing.",
-          "level": "docs",
+          "text": "Needed only for a Marketplace listing.",
+          "level": "unverified",
           "sources": [
             {
               "url": "https://docs.github.com/en/apps/github-marketplace/creating-apps-for-github-marketplace/requirements-for-listing-an-app",
@@ -516,7 +516,7 @@
             }
           ],
           "checked_on": "2026-12-06",
-          "verify": "confirmed"
+          "verify": "downgraded"
         }
       },
       {

@@ -80,7 +80,7 @@
             "band": "minutes",
             "time": {
               "text": "X lists three steps and no review: sign up, create an app, save your credentials.",
-              "level": "unverified",
+              "level": "docs",
               "sources": [
                 {
                   "url": "https://docs.x.com/x-api/getting-started/getting-access",
@@ -88,12 +88,12 @@
                 }
               ],
               "checked_on": "2026-12-06",
-              "verify": "downgraded"
+              "verify": "confirmed"
             },
             "conditions": [
               {
                 "text": "No call works until you have prepaid credits. With a zero balance every call fails with 402.",
-                "level": "docs",
+                "level": "unverified",
                 "sources": [
                   {
                     "url": "https://docs.x.com/x-api/getting-started/pricing",
@@ -109,7 +109,7 @@
                   }
                 ],
                 "checked_on": "2026-12-06",
-                "verify": "confirmed"
+                "verify": "downgraded"
               },
               {
                 "text": "You need a verified phone number on the X account to buy credits.",
@@ -191,7 +191,7 @@
       },
       "move_when": {
         "text": "You start on your own OAuth app, so there is nothing to move from. If you later switch to a different OAuth app, every connected user must reconnect, because tokens belong to the client ID that issued them.",
-        "level": "unverified",
+        "level": "docs",
         "sources": [
           {
             "url": "https://docs.composio.dev/docs/migration-guide/managed-to-own-app.md",
@@ -203,7 +203,7 @@
           }
         ],
         "checked_on": "2026-12-06",
-        "verify": "downgraded"
+        "verify": "confirmed"
       },
       "own_vs_managed": {
         "text": "Your own OAuth app is the only option, and it is also what pays: X bills every call to the app owner's credits, and scopes alone grant no access.",
@@ -223,7 +223,7 @@
           }
         ],
         "checked_on": "2026-12-06",
-        "verify": "downgraded"
+        "verify": "disputed"
       }
     },
     "cost": [
@@ -245,7 +245,7 @@
       },
       {
         "text": "Prices today: a post read costs $0.005, creating a post $0.015, and a post with a URL $0.20. X says prices can change.",
-        "level": "unverified",
+        "level": "docs",
         "sources": [
           {
             "url": "https://docs.x.com/x-api/getting-started/pricing",
@@ -265,7 +265,7 @@
           }
         ],
         "checked_on": "2026-12-06",
-        "verify": "downgraded"
+        "verify": "confirmed"
       },
       {
         "text": "Free credits come only after you pay, and X says they are still rolling out: a one-time $20 after your first card completes its first credit purchase, plus a one-time credit matching your first auto-recharge, up to $50. They expire after 3 months.",
@@ -289,11 +289,11 @@
           }
         ],
         "checked_on": "2026-12-06",
-        "verify": "disputed"
+        "verify": "downgraded"
       },
       {
         "text": "The same resource is billed once per UTC day, but X calls this deduplication a soft guarantee.",
-        "level": "unverified",
+        "level": "docs",
         "sources": [
           {
             "url": "https://docs.x.com/x-api/getting-started/pricing",
@@ -305,13 +305,13 @@
           }
         ],
         "checked_on": "2026-12-06",
-        "verify": "downgraded"
+        "verify": "confirmed"
       }
     ],
     "listing": [
       {
         "text": "Listing on the Exhibit gallery is optional and separate from connecting users. Grok reviews the listing, and the console asks you to come back in about a minute.",
-        "level": "unverified",
+        "level": "docs",
         "sources": [
           {
             "url": "https://docs.x.com/exhibit",
@@ -323,7 +323,7 @@
           }
         ],
         "checked_on": "2026-12-06",
-        "verify": "downgraded"
+        "verify": "confirmed"
       }
     ],
     "customer_approval": [],
@@ -334,7 +334,7 @@
         "time": "5-10 min",
         "claim": {
           "text": "Sign in to the Developer Console with your X account, accept the Developer Agreement and describe your use. Accepting is a legal act, so you do it.",
-          "level": "unverified",
+          "level": "docs",
           "sources": [
             {
               "url": "https://docs.x.com/x-api/getting-started/getting-access",
@@ -346,7 +346,7 @@
             }
           ],
           "checked_on": "2026-12-06",
-          "verify": "downgraded"
+          "verify": "confirmed"
         }
       },
       {
@@ -376,7 +376,7 @@
         "time": "5 min",
         "claim": {
           "text": "Create the app, set it up as a confidential OAuth 2.0 client (Web App, Automated App or Bot) and add the default redirect URI.",
-          "level": "unverified",
+          "level": "docs",
           "sources": [
             {
               "url": "https://docs.composio.dev/toolkits/twitter.md",
@@ -384,7 +384,7 @@
             }
           ],
           "checked_on": "2026-12-07",
-          "verify": "downgraded"
+          "verify": "confirmed"
         }
       },
       {
@@ -393,7 +393,7 @@
         "time": "1 min",
         "claim": {
           "text": "Copy the OAuth 2.0 Client ID and Secret and the Bearer Token. X shows credentials only once.",
-          "level": "unverified",
+          "level": "docs",
           "sources": [
             {
               "url": "https://docs.x.com/x-api/getting-started/getting-access",
@@ -401,7 +401,7 @@
             }
           ],
           "checked_on": "2026-12-06",
-          "verify": "downgraded"
+          "verify": "confirmed"
         }
       },
       {
@@ -752,7 +752,7 @@
         "date": "2027-01-31",
         "claim": {
           "text": "OAuth 1.0a retires for all apps. Older apps and tools that still use it must move to OAuth 2.0.",
-          "level": "unverified",
+          "level": "docs",
           "sources": [
             {
               "url": "https://docs.x.com/x-api/getting-started/getting-access",
@@ -764,14 +764,14 @@
             }
           ],
           "checked_on": "2026-12-06",
-          "verify": "downgraded"
+          "verify": "confirmed"
         }
       }
     ],
     "blockers": [
       {
         "text": "Suspension of the app or the owning X account is the main blocker. X tells you to check your email for its notice.",
-        "level": "docs",
+        "level": "unverified",
         "sources": [
           {
             "url": "https://docs.x.com/fundamentals/developer-apps",
@@ -783,7 +783,7 @@
           }
         ],
         "checked_on": "2026-12-06",
-        "verify": "confirmed"
+        "verify": "downgraded"
       },
       {
         "text": "Running out of credits stops every call with 402 until you top up.",
@@ -799,7 +799,7 @@
       },
       {
         "text": "More than 3 million post reads a month, Enterprise-only endpoints or policy exceptions need Enterprise, through a sales form.",
-        "level": "unverified",
+        "level": "docs",
         "sources": [
           {
             "url": "https://docs.x.com/x-api/getting-started/pricing",
@@ -819,7 +819,7 @@
           }
         ],
         "checked_on": "2026-12-06",
-        "verify": "downgraded"
+        "verify": "confirmed"
       }
     ],
     "agent_can": [
@@ -865,7 +865,7 @@
       },
       {
         "text": "An agent on pay per use cannot follow, like or quote-post, and can reply only when summoned. Plan agent features around this.",
-        "level": "unverified",
+        "level": "docs",
         "sources": [
           {
             "url": "https://docs.x.com/changelog",
@@ -877,7 +877,7 @@
           }
         ],
         "checked_on": "2026-12-06",
-        "verify": "downgraded"
+        "verify": "confirmed"
       }
     ]
   }

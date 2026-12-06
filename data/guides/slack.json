@@ -127,7 +127,7 @@
             "band": "minutes",
             "time": {
               "text": "Minutes. Slack reviews nothing for an app that stays in your own workspace, and it gets every capability there.",
-              "level": "unverified",
+              "level": "docs",
               "sources": [
                 {
                   "url": "https://docs.slack.dev/distribution/",
@@ -135,7 +135,7 @@
                 }
               ],
               "checked_on": "2026-12-06",
-              "verify": "downgraded"
+              "verify": "confirmed"
             },
             "conditions": []
           },
@@ -425,7 +425,7 @@
     "listing": [
       {
         "text": "For most apps, the Marketplace listing is also the production gate for commercial use. A new submission needs a demo video.",
-        "level": "docs",
+        "level": "unverified",
         "sources": [
           {
             "url": "https://slack.com/terms/api",
@@ -441,7 +441,7 @@
           }
         ],
         "checked_on": "2026-12-06",
-        "verify": "confirmed"
+        "verify": "downgraded"
       },
       {
         "text": "You must add a collaborator to the app before you submit.",
@@ -571,7 +571,7 @@
         "time": "2-5 min",
         "claim": {
           "text": "Create the Slack app, in the browser or with apps.manifest.create from a manifest.",
-          "level": "unverified",
+          "level": "docs",
           "sources": [
             {
               "url": "https://docs.slack.dev/reference/methods/apps.manifest.create",
@@ -579,7 +579,7 @@
             }
           ],
           "checked_on": "2026-12-06",
-          "verify": "downgraded"
+          "verify": "confirmed"
         }
       },
       {
@@ -588,7 +588,7 @@
         "time": "5-10 min",
         "claim": {
           "text": "Add the default redirect URI, and add every scope on your list as a user token scope.",
-          "level": "unverified",
+          "level": "docs",
           "sources": [
             {
               "url": "https://docs.composio.dev/toolkits/slack.md",
@@ -604,7 +604,7 @@
             }
           ],
           "checked_on": "2026-12-07",
-          "verify": "downgraded"
+          "verify": "confirmed"
         }
       },
       {
@@ -671,7 +671,7 @@
         "time": "0 to days",
         "claim": {
           "text": "Workspaces with app approval on wait for an owner to approve your app.",
-          "level": "unverified",
+          "level": "docs",
           "sources": [
             {
               "url": "https://slack.com/help/articles/222386767-Manage-app-approval-for-your-workspace",
@@ -683,7 +683,7 @@
             }
           ],
           "checked_on": "2026-12-06",
-          "verify": "downgraded"
+          "verify": "confirmed"
         }
       },
       {
@@ -785,7 +785,7 @@
         "need": "depends",
         "claim": {
           "text": "Needed for a Marketplace submission only.",
-          "level": "docs",
+          "level": "unverified",
           "sources": [
             {
               "url": "https://docs.slack.dev/slack-marketplace/slack-marketplace-review-guide",
@@ -793,7 +793,7 @@
             }
           ],
           "checked_on": "2026-12-06",
-          "verify": "confirmed"
+          "verify": "downgraded"
         }
       },
       {
@@ -801,7 +801,7 @@
         "need": "depends",
         "claim": {
           "text": "Needed for a Marketplace submission only.",
-          "level": "docs",
+          "level": "unverified",
           "sources": [
             {
               "url": "https://docs.slack.dev/slack-marketplace/slack-marketplace-review-guide",
@@ -809,7 +809,7 @@
             }
           ],
           "checked_on": "2026-12-06",
-          "verify": "confirmed"
+          "verify": "downgraded"
         }
       },
       {
@@ -839,11 +839,11 @@
           }
         ],
         "checked_on": "2026-12-06",
-        "verify": "disputed"
+        "verify": "confirmed"
       },
       {
         "text": "Composio's default scopes include user-token history scopes, which Slack says it is unlikely to approve without a clear use case. Trim them before you submit.",
-        "level": "unverified",
+        "level": "docs",
         "sources": [
           {
             "url": "https://docs.composio.dev/toolkits/slack.md",
@@ -855,7 +855,7 @@
           }
         ],
         "checked_on": "2026-12-06",
-        "verify": "downgraded"
+        "verify": "confirmed"
       },
       {
         "text": "Turning public distribution off uninstalls the app from every other workspace.",
@@ -968,7 +968,7 @@
     "agent_can": [
       {
         "text": "With an app configuration token, an agent can create the app by API and get its client ID and secret back.",
-        "level": "unverified",
+        "level": "docs",
         "sources": [
           {
             "url": "https://docs.slack.dev/reference/methods/apps.manifest.create",
@@ -980,7 +980,7 @@
           }
         ],
         "checked_on": "2026-12-06",
-        "verify": "downgraded"
+        "verify": "confirmed"
       },
       {
         "text": "A human must generate the first configuration token in the browser. It lasts 12 hours and can be rotated by API.",

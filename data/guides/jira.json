@@ -314,7 +314,7 @@
       },
       {
         "text": "Optional: Marketplace approval removes the \"not reviewed by Atlassian\" warning, which Atlassian shows only for unapproved apps. You can submit for approval without a listing.",
-        "level": "unverified",
+        "level": "docs",
         "sources": [
           {
             "url": "https://developer.atlassian.com/cloud/jira/platform/oauth-2-3lo-apps/",
@@ -326,11 +326,11 @@
           }
         ],
         "checked_on": "2026-12-06",
-        "verify": "downgraded"
+        "verify": "confirmed"
       },
       {
         "text": "Atlassian says approval takes 10 to 15 business days; another of its pages says 5 to 10 for new submissions.",
-        "level": "unverified",
+        "level": "docs",
         "sources": [
           {
             "url": "https://developer.atlassian.com/platform/marketplace/app-approval-guidelines/",
@@ -342,7 +342,7 @@
           }
         ],
         "checked_on": "2026-12-06",
-        "verify": "downgraded"
+        "verify": "confirmed"
       },
       {
         "text": "Approval needs a one-time KYC and KYB check of you and your company.",
@@ -428,7 +428,7 @@
         "time": "2 min",
         "claim": {
           "text": "Create an OAuth 2.0 integration in the console. There is no API for this, so the agent needs a logged-in browser (1 report).",
-          "level": "unverified",
+          "level": "community",
           "sources": [
             {
               "url": "https://apievangelist.com/2026/08/29/atlassian-three-legged-oauth-console-first/",
@@ -436,7 +436,7 @@
             }
           ],
           "checked_on": "2026-12-06",
-          "verify": "disputed"
+          "verify": "confirmed"
         }
       },
       {
@@ -529,7 +529,7 @@
         "time": "5 min",
         "claim": {
           "text": "Turn on Sharing and fill in the vendor name, privacy policy URL and personal-data declaration. These are statements about your company, so a person signs off.",
-          "level": "docs",
+          "level": "unverified",
           "sources": [
             {
               "url": "https://docs.composio.dev/toolkits/jira.md",
@@ -537,7 +537,7 @@
             }
           ],
           "checked_on": "2026-12-06",
-          "verify": "confirmed"
+          "verify": "downgraded"
         }
       },
       {
@@ -563,7 +563,7 @@
         "time": "hours",
         "claim": {
           "text": "Optional: submit the app for Atlassian approval and pass partner verification.",
-          "level": "unverified",
+          "level": "docs",
           "sources": [
             {
               "url": "https://developer.atlassian.com/platform/marketplace/app-approval-security-workflow/",
@@ -579,7 +579,7 @@
             }
           ],
           "checked_on": "2026-12-06",
-          "verify": "disputed"
+          "verify": "confirmed"
         }
       },
       {
@@ -646,7 +646,7 @@
         "need": "required",
         "claim": {
           "text": "Needed to turn on Sharing. Answering Yes means you have built personal-data reporting.",
-          "level": "unverified",
+          "level": "docs",
           "sources": [
             {
               "url": "https://developer.atlassian.com/cloud/jira/platform/user-privacy-developer-guide/",
@@ -662,7 +662,7 @@
             }
           ],
           "checked_on": "2026-12-06",
-          "verify": "downgraded"
+          "verify": "confirmed"
         }
       },
       {
@@ -814,7 +814,7 @@
           }
         ],
         "checked_on": "2026-12-06",
-        "verify": "disputed"
+        "verify": "downgraded"
       },
       {
         "text": "A customer whose admin blocked user apps cannot connect until that admin allows it (1 Atlassian announcement).",

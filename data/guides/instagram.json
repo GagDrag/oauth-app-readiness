@@ -83,7 +83,7 @@
             "conditions": [
               {
                 "text": "A new Meta app can't set up Instagram Login, which is where the instagram_business_* permissions Composio requests belong. It gets Unified Login, which needs the app to be owned by a business portfolio.",
-                "level": "unverified",
+                "level": "docs",
                 "sources": [
                   {
                     "url": "https://developers.facebook.com/documentation/instagram-platform/instagram-api-with-instagram-login/migration-guide.md",
@@ -99,7 +99,7 @@
                   }
                 ],
                 "checked_on": "2026-12-06",
-                "verify": "downgraded"
+                "verify": "confirmed"
               },
               {
                 "text": "Only Instagram professional accounts (Business or Creator) can connect. Personal accounts can't.",
@@ -115,7 +115,7 @@
               },
               {
                 "text": "Test with your own professional account invited as an Instagram Tester. Meta's test users aren't supported.",
-                "level": "docs",
+                "level": "unverified",
                 "sources": [
                   {
                     "url": "https://developers.facebook.com/documentation/instagram-platform/instagram-api-with-unified-login/get-started.md",
@@ -123,7 +123,7 @@
                   }
                 ],
                 "checked_on": "2026-12-06",
-                "verify": "confirmed"
+                "verify": "downgraded"
               }
             ]
           },
@@ -144,7 +144,7 @@
             "conditions": [
               {
                 "text": "Most apps can have up to 50 testers. Testers must be your employees or have an agreement to test for you, so this stage cannot serve customers.",
-                "level": "unverified",
+                "level": "docs",
                 "sources": [
                   {
                     "url": "https://developers.facebook.com/documentation/development/build-and-test/app-roles.md",
@@ -156,7 +156,7 @@
                   }
                 ],
                 "checked_on": "2026-12-06",
-                "verify": "downgraded"
+                "verify": "confirmed"
               }
             ]
           },
@@ -164,7 +164,7 @@
             "band": "weeks",
             "time": {
               "text": "Meta's docs say a review decision usually comes in under a week, often 2-3 days, per submission.",
-              "level": "unverified",
+              "level": "docs",
               "sources": [
                 {
                   "url": "https://developers.facebook.com/docs/resp-plat-initiatives/app-review/introduction",
@@ -176,7 +176,7 @@
                 }
               ],
               "checked_on": "2026-12-06",
-              "verify": "downgraded"
+              "verify": "confirmed"
             },
             "conditions": [
               {
@@ -225,7 +225,7 @@
               },
               {
                 "text": "Each permission in a submission needs its own screencast and at least one successful API call in the 30 days before you submit.",
-                "level": "unverified",
+                "level": "docs",
                 "sources": [
                   {
                     "url": "https://developers.facebook.com/documentation/instagram-platform/app-review.md",
@@ -237,7 +237,7 @@
                   }
                 ],
                 "checked_on": "2026-12-06",
-                "verify": "downgraded"
+                "verify": "confirmed"
               },
               {
                 "text": "Your app must be connected to a business portfolio that has completed Business Verification before outside users can grant permissions.",
@@ -262,7 +262,7 @@
           "public_profile",
           "email"
         ],
-        "difficulty": "review_for_public_use",
+        "difficulty": "self_serve",
         "cost_to_unlimited": "none",
         "stages": {
           "own_account": {
@@ -310,7 +310,7 @@
             "conditions": [
               {
                 "text": "Most apps can have up to 50 testers. Testers must be your employees or have an agreement to test for you, so this stage cannot serve customers.",
-                "level": "unverified",
+                "level": "docs",
                 "sources": [
                   {
                     "url": "https://developers.facebook.com/documentation/development/build-and-test/app-roles.md",
@@ -322,7 +322,7 @@
                   }
                 ],
                 "checked_on": "2026-12-06",
-                "verify": "downgraded"
+                "verify": "confirmed"
               }
             ]
           },
@@ -359,11 +359,11 @@
                   }
                 ],
                 "checked_on": "2026-12-06",
-                "verify": "disputed"
+                "verify": "confirmed"
               },
               {
                 "text": "Going Live needs a terms of service URL, app icon, category and app purpose in Basic settings. App Review also requires a privacy policy URL.",
-                "level": "unverified",
+                "level": "docs",
                 "sources": [
                   {
                     "url": "https://developers.facebook.com/documentation/development/create-an-app/app-dashboard/basic-settings.md",
@@ -391,7 +391,7 @@
                   }
                 ],
                 "checked_on": "2026-12-06",
-                "verify": "downgraded"
+                "verify": "confirmed"
               }
             ]
           }
@@ -460,7 +460,7 @@
               },
               {
                 "text": "Most apps can have up to 50 testers. Testers must be your employees or have an agreement to test for you, so this stage cannot serve customers.",
-                "level": "unverified",
+                "level": "docs",
                 "sources": [
                   {
                     "url": "https://developers.facebook.com/documentation/development/build-and-test/app-roles.md",
@@ -472,7 +472,7 @@
                   }
                 ],
                 "checked_on": "2026-12-06",
-                "verify": "downgraded"
+                "verify": "confirmed"
               }
             ]
           },
@@ -529,7 +529,7 @@
               },
               {
                 "text": "Every one of these permissions needs App Review before you can go Live, with a screencast per permission.",
-                "level": "docs",
+                "level": "unverified",
                 "sources": [
                   {
                     "url": "https://developers.facebook.com/documentation/development/create-an-app/facebook-login-use-case.md",
@@ -541,7 +541,7 @@
                   }
                 ],
                 "checked_on": "2026-12-06",
-                "verify": "confirmed"
+                "verify": "downgraded"
               },
               {
                 "text": "Your app must be connected to a business portfolio that has completed Business Verification before outside users can grant permissions.",
@@ -564,7 +564,7 @@
     "composio": {
       "today": {
         "text": "Instagram has a Composio managed app, so you can connect professional accounts today without your own Meta app.",
-        "level": "unverified",
+        "level": "docs",
         "sources": [
           {
             "url": "https://docs.composio.dev/toolkits/instagram.md",
@@ -572,7 +572,7 @@
           }
         ],
         "checked_on": "2026-12-07",
-        "verify": "downgraded"
+        "verify": "confirmed"
       },
       "move_when": {
         "text": "Move to your own Meta app when you need your name on the consent screen or a permission the managed app lacks, such as comment management, but only after a test connection shows Composio's auth config works with a Unified Login app (see blockers). Every user connected through the managed app must reconnect when you move.",
@@ -661,7 +661,7 @@
     "customer_approval": [
       {
         "text": "With Unified Login, the person connecting needs access to the business portfolio that owns the Instagram account. Every professional account already has one.",
-        "level": "unverified",
+        "level": "docs",
         "sources": [
           {
             "url": "https://developers.facebook.com/documentation/instagram-platform/instagram-api-with-unified-login/eligibility-and-troubleshooting.md",
@@ -673,7 +673,7 @@
           }
         ],
         "checked_on": "2026-12-06",
-        "verify": "downgraded"
+        "verify": "confirmed"
       }
     ],
     "steps": [
@@ -886,7 +886,7 @@
         "need": "depends",
         "claim": {
           "text": "Required for a new Instagram app (Unified Login). Facebook Login alone needs one only once the app accesses data you do not own.",
-          "level": "unverified",
+          "level": "docs",
           "sources": [
             {
               "url": "https://developers.facebook.com/documentation/instagram-platform/instagram-api-with-unified-login/get-started.md",
@@ -898,7 +898,7 @@
             }
           ],
           "checked_on": "2026-12-06",
-          "verify": "downgraded"
+          "verify": "confirmed"
         }
       },
       {
@@ -922,7 +922,7 @@
             }
           ],
           "checked_on": "2026-12-06",
-          "verify": "disputed"
+          "verify": "downgraded"
         }
       },
       {
@@ -930,7 +930,7 @@
         "need": "required",
         "claim": {
           "text": "The terms of service URL is required to switch the app to Live mode, along with an app icon, category and app purpose. App Review also requires a privacy policy URL.",
-          "level": "unverified",
+          "level": "docs",
           "sources": [
             {
               "url": "https://developers.facebook.com/documentation/development/create-an-app/app-dashboard/basic-settings.md",
@@ -958,7 +958,7 @@
             }
           ],
           "checked_on": "2026-12-06",
-          "verify": "downgraded"
+          "verify": "confirmed"
         }
       },
       {
@@ -1004,7 +1004,7 @@
         "verify": "downgraded"
       },
       {
-        "text": "Composio's pages show two redirect URIs: the v3 /api/v3/toolkits/auth/callback and the legacy v1 /api/v1/auth-apps/add, which some toolkit auth configs use by default. Copy the one your auth config shows.",
+        "text": "Composio's pages show two redirect URIs: the v3 /api/v3/toolkits/auth/callback and the legacy v1 /api/v1/auth-apps/add, which the Instagram auth config uses by default. Copy the one your auth config shows.",
         "level": "docs",
         "sources": [
           {
@@ -1061,7 +1061,7 @@
           }
         ],
         "checked_on": "2026-12-06",
-        "verify": "downgraded"
+        "verify": "confirmed"
       },
       {
         "text": "Facebook Login long-lived tokens last about 60 days and Meta warns this can change.",
@@ -1205,6 +1205,22 @@
         ],
         "checked_on": "2026-12-06",
         "verify": "confirmed"
+      },
+      {
+        "text": "Meta's pages disagree on whether these two permissions need Business Verification before people outside your business can grant them. Test it with an outside account before you rely on it.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://developers.facebook.com/docs/graph-api/overview/access-levels",
+            "quote": "However, Business Verification is required to get Advanced Access."
+          },
+          {
+            "url": "https://developers.facebook.com/documentation/development/release/business-verification.md",
+            "quote": "now requires Business Verification."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "downgraded"
       }
     ],
     "agent_can": [

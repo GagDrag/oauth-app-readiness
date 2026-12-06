@@ -84,7 +84,7 @@
   "body": {
     "summary": {
       "text": "Self-serve: your own public Notion integration works for any workspace as soon as you create it, and Notion reviews only Marketplace listings.",
-      "level": "unverified",
+      "level": "docs",
       "sources": [
         {
           "url": "https://developers.notion.com/guides/authorization/overview",
@@ -96,7 +96,7 @@
         }
       ],
       "checked_on": "2026-12-06",
-      "verify": "downgraded"
+      "verify": "confirmed"
     },
     "tracks": [
       {
@@ -144,7 +144,7 @@
             "band": "minutes",
             "time": {
               "text": "Any workspace can install the integration through its OAuth link as soon as it exists. No listing or review is needed.",
-              "level": "unverified",
+              "level": "docs",
               "sources": [
                 {
                   "url": "https://developers.notion.com/guides/authorization/overview",
@@ -160,7 +160,7 @@
                 }
               ],
               "checked_on": "2026-12-06",
-              "verify": "downgraded"
+              "verify": "confirmed"
             },
             "conditions": [
               {
@@ -216,7 +216,7 @@
       },
       "move_when": {
         "text": "Move before production: Composio strongly recommends your own Notion integration so your users' tokens are isolated to your product. Every user connected through the managed app must reconnect when you move.",
-        "level": "docs",
+        "level": "unverified",
         "sources": [
           {
             "url": "https://docs.composio.dev/toolkits/notion.md",
@@ -228,7 +228,7 @@
           }
         ],
         "checked_on": "2026-12-06",
-        "verify": "confirmed"
+        "verify": "downgraded"
       },
       "own_vs_managed": {
         "text": "Your own public integration is the better choice here: Composio recommends it for production and Notion needs no review to use it.",
@@ -295,7 +295,7 @@
       },
       {
         "text": "A listing needs a Notion security review, and only integrations installable in Any workspace can be listed.",
-        "level": "unverified",
+        "level": "docs",
         "sources": [
           {
             "url": "https://developers.notion.com/guides/connections-and-tokens/public-integrations/overview",
@@ -311,11 +311,11 @@
           }
         ],
         "checked_on": "2026-12-06",
-        "verify": "downgraded"
+        "verify": "confirmed"
       },
       {
         "text": "Rejections cite brand or trademark issues, quality, or unmet baseline criteria. Fix and resubmit. You can't edit a listing while it waits for review.",
-        "level": "unverified",
+        "level": "docs",
         "sources": [
           {
             "url": "https://developers.notion.com/guides/connections-and-tokens/public-integrations/marketplace-listing",
@@ -331,7 +331,7 @@
           }
         ],
         "checked_on": "2026-12-06",
-        "verify": "downgraded"
+        "verify": "confirmed"
       }
     ],
     "customer_approval": [
@@ -429,7 +429,7 @@
         "time": "5 min",
         "claim": {
           "text": "In the Developer portal, create a connection with OAuth, installable in Any workspace, with the default redirect URI. Install scope is fixed once created.",
-          "level": "unverified",
+          "level": "docs",
           "sources": [
             {
               "url": "https://developers.notion.com/guides/connections-and-tokens/public-integrations/overview",
@@ -441,7 +441,7 @@
             }
           ],
           "checked_on": "2026-12-07",
-          "verify": "downgraded"
+          "verify": "confirmed"
         }
       },
       {
@@ -467,7 +467,7 @@
         "time": "2-5 min",
         "claim": {
           "text": "In Composio, create a Notion auth config with your own client ID and secret, and leave scopes empty. Check that the redirect URI the form shows is the one in the connection.",
-          "level": "unverified",
+          "level": "docs",
           "sources": [
             {
               "url": "https://docs.composio.dev/toolkits/notion.md",
@@ -479,7 +479,7 @@
             }
           ],
           "checked_on": "2026-12-07",
-          "verify": "downgraded"
+          "verify": "confirmed"
         }
       },
       {
@@ -665,7 +665,7 @@
       },
       {
         "text": "Your users' workspace plan sets your rate limit: 600 requests per minute per connection on Business and Enterprise, 180 on other plans, plus a limit shared by every connection in the workspace.",
-        "level": "unverified",
+        "level": "docs",
         "sources": [
           {
             "url": "https://developers.notion.com/reference/request-limits",
@@ -681,7 +681,7 @@
           }
         ],
         "checked_on": "2026-12-06",
-        "verify": "downgraded"
+        "verify": "confirmed"
       },
       {
         "text": "The Free workspace block limit applies to internal and selected-workspace connections, not to Any-workspace ones.",
@@ -697,7 +697,7 @@
       },
       {
         "text": "Notion's developer docs say the development workspace can't be changed later; its Help Center says you can switch it. Plan as if it is fixed.",
-        "level": "unverified",
+        "level": "docs",
         "sources": [
           {
             "url": "https://developers.notion.com/guides/connections-and-tokens/public-integrations/overview",
@@ -709,11 +709,11 @@
           }
         ],
         "checked_on": "2026-12-06",
-        "verify": "downgraded"
+        "verify": "confirmed"
       },
       {
         "text": "Composio says its OAuth flow needs a public integration. Notion's scoped OAuth integration (selected workspaces only) uses the same flow, but no source shows it working with Composio.",
-        "level": "unverified",
+        "level": "docs",
         "sources": [
           {
             "url": "https://docs.composio.dev/toolkits/notion.md",
@@ -725,7 +725,7 @@
           }
         ],
         "checked_on": "2026-12-06",
-        "verify": "downgraded"
+        "verify": "confirmed"
       },
       {
         "text": "Composio's API key method works only with an internal integration in your own workspace. It can't connect other people's workspaces.",
