@@ -1,6 +1,7 @@
 import Anthropic from '@anthropic-ai/sdk';
 import { runGuide, type Deps } from '../agent/run';
 import { toSse, type RunEvent } from '../shared/events';
+import { measure } from './measure';
 
 const json = (body: unknown, status = 200) => Response.json(body, { status, headers: { 'cache-control': 'no-store' } });
 
@@ -16,6 +17,7 @@ export default {
     const guide = pathname.match(/^\/api\/guides\/([a-z0-9_]+)$/);
     if (get && guide) return getGuide(env, guide[1]);
     if (request.method === 'POST' && pathname === '/api/generate') return generate(request, env, ctx);
+    if (request.method === 'POST' && pathname === '/api/_measure') return measure(request, env, ctx); // TEMPORARY (T00 spike)
     return json({ error: 'Not found.' }, 404);
   },
 } satisfies ExportedHandler<Env>;
@@ -27,6 +29,7 @@ async function getGuide(env: Env, slug: string): Promise<Response> {
 }
 
 // Index rows are built in SQL so the Worker never parses every guide (Free plan: 10 ms CPU per request).
+// Must count the same claims as claimsOf()/verifiedShare() in shared/guide.ts, which build "N of M" on the guide page.
 // n and m match verifiedShare() in shared/guide.ts: a claim is any object with a "verify" key; stored guides only hold http(s) or #fn- URLs.
 const INDEX_SQL = `
 WITH claims AS (
