@@ -6,21 +6,21 @@ We make one own OAuth app at each of three providers, plug it into Composio as a
 
 ## For the owner: what you do
 
-Set aside **about 2 hours**: one sitting, or three sittings of about 40 minutes (one per provider). Each provider is cleaned up before the next one starts, so a break never leaves anything behind.
+Set aside **about 2 hours**: one sitting, or one sitting per provider. The order is GitHub, Google, Slack. Each provider is cleaned up before the next one starts, so a break never leaves anything behind.
 
 0. **Before anything else (about 5 minutes):** create a free Composio account at platform.composio.dev. Do not create an API key; we only use the dashboard.
-1. Have these ready: your GitHub login (with 2FA), a Google account for Google Cloud, and a Slack login. A free Slack developer sandbox comes in step 6.
+1. Have these ready: your GitHub login (with 2FA), a Google account for Google Cloud, and a Slack login. A free Slack developer sandbox comes in step 8.
 2. Tell the master you are ready. The agent opens Orca's embedded browser.
 3. **GitHub (about 25 minutes).** Sign in to GitHub and to Composio in that browser. The agent fills the forms. You do three things:
    - answer the 2FA or password check when GitHub asks (it asks when the secret is made),
    - copy the client ID and the client secret from GitHub and paste them into the Composio form yourself,
    - click "Authorize" on the GitHub consent screen for the test connection.
 4. **GitHub cleanup (about 5 minutes).** Watch the agent delete the app and the Composio parts, and say "yes" when each deletion shows on screen.
-5. Short break if you like.
-6. **Slack (about 35 minutes).** Sign in to Slack and join the free Slack Developer Program, then make a free developer sandbox (Slack may email you a code or a link; open it). After that, the same three jobs as GitHub: copy and paste the client ID and secret into Composio, and click "Allow" on the Slack consent screen.
-7. **Slack cleanup (about 5 minutes).** Same as step 4.
-8. **Google (about 40 minutes).** Sign in to Google Cloud with your Google account. Accept Google Cloud's terms if it asks; that is your choice, not the agent's. Then the same three jobs: copy and paste the client ID and secret into Composio, and approve the Google consent screen. Google will warn that the app is not verified; you click through ("Advanced", then "Go to ...").
-9. **Google cleanup (about 10 minutes).** Same as step 4, plus the test project is shut down.
+5. **Google (about 40 minutes).** Sign in to Google Cloud with your Google account. Accept Google Cloud's terms if it asks; that is your choice, not the agent's. Then the same three jobs: copy and paste the client ID and secret into Composio, and approve the Google consent screen. Google will warn that the app is not verified; you click through ("Advanced", then "Go to ...").
+6. **Google cleanup (about 10 minutes).** Same as step 4, plus the test project is shut down.
+7. Short break if you like. **GitHub plus Google (about 80 minutes) is the minimum useful sitting**: those two tell us the most. If you run out of time, stop here.
+8. **Slack (about 35 minutes).** Sign in to Slack and join the free Slack Developer Program, then make a free developer sandbox (Slack may email you a code or a link; open it). After that, the same three jobs: copy and paste the client ID and secret into Composio, and click "Allow" on the Slack consent screen.
+9. **Slack cleanup (about 5 minutes).** Same as step 4.
 10. Read the PR the agent opens and check that nothing of yours (IDs, secrets, emails) is in it.
 
 Rules for you: the agent never sees you type a password, and never copies an ID or secret. If it asks you to read one out, say no.
@@ -58,17 +58,6 @@ Orca's embedded browser, driven with the `orca` CLI (skill `orca-cli`). The owne
 
 Stop line: no GitHub Marketplace listing, no publisher verification, no org access requests.
 
-## Slack (app in a free developer sandbox)
-
-1. Owner joins the Slack Developer Program and provisions a sandbox. Agent times it, including any wait for the sandbox to be ready.
-2. Composio: create a Slack auth config with own credentials. **Record the redirect URI it shows (v1 or v3)** and the user token scopes it asks for.
-3. api.slack.com/apps: Create New App, From scratch, pick the sandbox workspace. Name `readiness-test-<date>`.
-4. OAuth & Permissions: add the redirect URL from step 2 and the user token scopes from step 2.
-5. Basic Information: owner copies the client ID and client secret into Composio. Skip the verification token (no triggers).
-6. Test connection as in GitHub step 5. Owner clicks Allow in the sandbox workspace. Confirm **ACTIVE**.
-
-Stop line: do not touch Manage Distribution, do not click "Activate Public Distribution", do not open "Submit to Marketplace". Do not turn on token rotation.
-
 ## Google Cloud (OAuth client for Gmail)
 
 1. New project `readiness-test-<date>`. Enable the Gmail API.
@@ -81,14 +70,26 @@ Stop line: do not touch Manage Distribution, do not click "Activate Public Distr
 
 Stop line: do not click "Publish app" (Testing to In production), "Verify branding", "Prepare for verification" or "Submit for verification". No Search Console, no Verification Center, no CASA.
 
+## Slack (app in a free developer sandbox)
+
+1. Owner joins the Slack Developer Program and provisions a sandbox. Agent times it, including any wait for the sandbox to be ready.
+2. Composio: create a Slack auth config with own credentials. **Record the redirect URI it shows (v1 or v3)** and the user token scopes it asks for.
+3. api.slack.com/apps: Create New App, From scratch, pick the sandbox workspace. Name `readiness-test-<date>`.
+4. OAuth & Permissions: add the redirect URL from step 2 and the user token scopes from step 2.
+5. Basic Information: owner copies the client ID and client secret into Composio. Skip the verification token (no triggers).
+6. Test connection as in GitHub step 5. Owner clicks Allow in the sandbox workspace. Confirm **ACTIVE**.
+7. Open Manage Distribution **read-only**. Copy word for word the checklist it shows before activation into the notes. Click nothing on that page.
+
+Stop line: on Manage Distribution, tick nothing and never click "Activate Public Distribution". Do not open "Submit to Marketplace". Do not turn on token rotation.
+
 ## Cleanup (end of each provider, before the next one)
 
 Each deletion is confirmed on screen by the owner, and recorded as the last field note of that provider.
 
 1. Composio: delete the connected account, then the auth config.
 2. GitHub: delete the OAuth App (Settings, Developer settings, OAuth Apps, the app, Advanced, Delete). Check github.com/settings/applications no longer lists it.
-3. Slack: delete the app (Basic Information, Delete App). The sandbox can stay; it is free and empty.
-4. Google: delete the OAuth client, then shut down the test project (IAM & Admin, Settings, Shut down). Check myaccount.google.com/permissions no longer lists the app.
+3. Google: delete the OAuth client, then shut down the test project (IAM & Admin, Settings, Shut down). Check myaccount.google.com/permissions no longer lists the app.
+4. Slack: delete the app (Basic Information, Delete App). The sandbox can stay; it is free and empty.
 
 Nothing may be left: no app, no auth config, no connected account.
 
@@ -96,12 +97,14 @@ Nothing may be left: no app, no auth config, no connected account.
 
 `data/field-notes/github.json`, `slack.json`, `gmail.json`. Each is an array of `{ id, date, did, saw, minutes }`, the same shape as `meta.field_notes` in the spec (section 4). Ids are `github-1`, `github-2` and so on. Date is `YYYY-MM-DD`. `did` and `saw` are one or two short sentences each. `minutes` is a whole number.
 
+When the agent could not do a step on its own, `saw` says so and names exactly what stopped it: a 2FA prompt, a sudo check, a CAPTCHA, an email code, terms to accept, a secret on screen, or a consent click. This is the evidence behind the "Agent can do" and "You must do" labels in the guides.
+
 Never in a field note, the PR or chat: a client ID, client secret, token, password, email address or account name. No screenshots in the repo.
 
 Example:
 
 ```json
-{ "id": "github-3", "date": "2026-12-07", "did": "Generated the client secret.", "saw": "GitHub asked for a 2FA code before showing the secret. The secret is shown once.", "minutes": 2 }
+{ "id": "github-3", "date": "2026-12-07", "did": "Generated the client secret.", "saw": "The agent could not do this alone: GitHub asked for a 2FA code (sudo check) before showing the secret, and the secret on screen is for the owner to copy. The secret is shown once.", "minutes": 2 }
 ```
 
 ## Done when
