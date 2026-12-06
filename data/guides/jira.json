@@ -66,6 +66,7 @@
       }
     ],
     "field_notes": [],
+    "official_domains": [],
     "run": {
       "model": "",
       "cost_usd": 0,
@@ -75,7 +76,7 @@
   "body": {
     "summary": {
       "text": "Start today on Composio's managed app; your own Atlassian app needs no review to share, only an honest answer on whether you store personal data.",
-      "level": "docs",
+      "level": "unverified",
       "sources": [
         {
           "url": "https://developer.atlassian.com/cloud/jira/platform/oauth-2-3lo-apps/",
@@ -88,10 +89,18 @@
         {
           "url": "https://developer.atlassian.com/cloud/jira/platform/oauth-2-3lo-apps/",
           "quote": "Users trying to install an unapproved OAuth 2.0 integration are warned that the app has not yet been reviewed by Atlassian."
+        },
+        {
+          "url": "https://community.developer.atlassian.com/t/sharing-of-oauth-2-0-3lo-app-does-not-show-warning-that-the-app-has-not-yet-been-reviewed-by-atlassian/58967",
+          "quote": "You can share the app without going through the approval procedure."
+        },
+        {
+          "url": "https://docs.composio.dev/toolkits/jira.md",
+          "quote": "Atlassian asks for a vendor name, privacy policy URL, and a personal data declaration."
         }
       ],
       "checked_on": "2026-12-06",
-      "verify": "pending"
+      "verify": "downgraded"
     },
     "tracks": [
       {
@@ -135,7 +144,7 @@
                   }
                 ],
                 "checked_on": "2026-12-06",
-                "verify": "pending"
+                "verify": "confirmed"
               }
             ]
           },
@@ -154,7 +163,7 @@
             "band": "minutes",
             "time": {
               "text": "Minutes after you turn on Sharing, if you answer No to the personal-data question: you send users the authorization URL and they can install with a not-reviewed warning. An Atlassian staff member confirms sharing needs no approval.",
-              "level": "docs",
+              "level": "unverified",
               "sources": [
                 {
                   "url": "https://developer.atlassian.com/cloud/jira/platform/oauth-2-3lo-apps/",
@@ -171,23 +180,31 @@
                 {
                   "url": "https://community.developer.atlassian.com/t/sharing-of-oauth-2-0-3lo-app-does-not-show-warning-that-the-app-has-not-yet-been-reviewed-by-atlassian/58967",
                   "quote": "You can share the app without going through the approval procedure."
+                },
+                {
+                  "url": "https://docs.composio.dev/toolkits/jira.md",
+                  "quote": "Atlassian asks for a vendor name, privacy policy URL, and a personal data declaration."
                 }
               ],
               "checked_on": "2026-12-06",
-              "verify": "pending"
+              "verify": "downgraded"
             },
             "conditions": [
               {
                 "text": "Until Atlassian approves the app, every user sees a warning that it has not been reviewed by Atlassian. They can still install it. Marketplace approval removes the warning.",
-                "level": "docs",
+                "level": "unverified",
                 "sources": [
                   {
                     "url": "https://developer.atlassian.com/cloud/jira/platform/oauth-2-3lo-apps/",
                     "quote": "Users trying to install an unapproved OAuth 2.0 integration are warned that the app has not yet been reviewed by Atlassian."
+                  },
+                  {
+                    "url": "https://developer.atlassian.com/cloud/jira/platform/oauth-2-3lo-apps/",
+                    "quote": "To get your integration reviewed and approved, follow the steps on Listing a third party integration on the Atlassian Marketplace."
                   }
                 ],
                 "checked_on": "2026-12-06",
-                "verify": "pending"
+                "verify": "downgraded"
               },
               {
                 "text": "If your app stores personal data, you must report it through the Personal Data Reporting API before you can honestly answer Yes.",
@@ -199,7 +216,7 @@
                   }
                 ],
                 "checked_on": "2026-12-06",
-                "verify": "pending"
+                "verify": "confirmed"
               },
               {
                 "text": "All of your customers share one hourly rate-limit pool by default.",
@@ -211,7 +228,7 @@
                   }
                 ],
                 "checked_on": "2026-12-06",
-                "verify": "pending"
+                "verify": "confirmed"
               }
             ]
           }
@@ -222,7 +239,7 @@
     "composio": {
       "today": {
         "text": "Jira and Confluence each have a Composio managed app, so you can connect users today. Confluence is its own toolkit and works the same way.",
-        "level": "docs",
+        "level": "unverified",
         "sources": [
           {
             "url": "https://docs.composio.dev/toolkits/jira.md",
@@ -234,7 +251,7 @@
           }
         ],
         "checked_on": "2026-12-06",
-        "verify": "pending"
+        "verify": "downgraded"
       },
       "move_when": {
         "text": "Move to your own app when the shared rate limits bite or you want your name on the consent screen. Moving off the managed app forces every user to reconnect.",
@@ -247,14 +264,18 @@
           {
             "url": "https://docs.composio.dev/docs/authentication/custom-app-vs-managed-app.md",
             "quote": "Its OAuth app is shared with other Composio customers, so you may run into shared provider rate limits as your usage grows."
+          },
+          {
+            "url": "https://docs.composio.dev/docs/authentication/custom-app-vs-managed-app.md",
+            "quote": "Users see your app name when they approve access."
           }
         ],
         "checked_on": "2026-12-06",
-        "verify": "pending"
+        "verify": "confirmed"
       },
       "own_vs_managed": {
-        "text": "Your own app is better at scale: it gets its own 65,000-point hourly pool, while the managed app shares one pool across every Composio customer. It costs about 30 minutes plus the Sharing form.",
-        "level": "docs",
+        "text": "Your own app is better at scale: it gets its own 65,000-point hourly pool, while the managed app shares one pool across every Composio customer. It costs a one-time app setup plus the Sharing form.",
+        "level": "unverified",
         "sources": [
           {
             "url": "https://developer.atlassian.com/cloud/jira/platform/rate-limiting/",
@@ -266,7 +287,7 @@
           }
         ],
         "checked_on": "2026-12-06",
-        "verify": "pending"
+        "verify": "downgraded"
       }
     },
     "cost": [
@@ -289,11 +310,11 @@
           }
         ],
         "checked_on": "2026-12-06",
-        "verify": "pending"
+        "verify": "confirmed"
       },
       {
         "text": "Optional: Marketplace approval removes the \"not reviewed by Atlassian\" warning, which Atlassian shows only for unapproved apps. You can submit for approval without a listing.",
-        "level": "docs",
+        "level": "unverified",
         "sources": [
           {
             "url": "https://developer.atlassian.com/cloud/jira/platform/oauth-2-3lo-apps/",
@@ -305,11 +326,11 @@
           }
         ],
         "checked_on": "2026-12-06",
-        "verify": "pending"
+        "verify": "downgraded"
       },
       {
         "text": "Atlassian says approval takes 10 to 15 business days; another of its pages says 5 to 10 for new submissions.",
-        "level": "docs",
+        "level": "unverified",
         "sources": [
           {
             "url": "https://developer.atlassian.com/platform/marketplace/app-approval-guidelines/",
@@ -321,7 +342,7 @@
           }
         ],
         "checked_on": "2026-12-06",
-        "verify": "pending"
+        "verify": "downgraded"
       },
       {
         "text": "Approval needs a one-time KYC and KYB check of you and your company.",
@@ -333,7 +354,7 @@
           }
         ],
         "checked_on": "2026-12-06",
-        "verify": "pending"
+        "verify": "confirmed"
       }
     ],
     "customer_approval": [
@@ -347,7 +368,7 @@
           }
         ],
         "checked_on": "2026-12-06",
-        "verify": "pending"
+        "verify": "unreachable"
       },
       {
         "text": "The app can only do what the connected user can do, whatever its scopes.",
@@ -359,7 +380,7 @@
           }
         ],
         "checked_on": "2026-12-06",
-        "verify": "pending"
+        "verify": "confirmed"
       }
     ],
     "steps": [
@@ -377,7 +398,7 @@
             }
           ],
           "checked_on": "2026-12-06",
-          "verify": "pending"
+          "verify": "confirmed"
         }
       },
       {
@@ -398,7 +419,7 @@
             }
           ],
           "checked_on": "2026-12-07",
-          "verify": "pending"
+          "verify": "unreachable"
         }
       },
       {
@@ -407,7 +428,7 @@
         "time": "2 min",
         "claim": {
           "text": "Create an OAuth 2.0 integration in the console. There is no API for this, so the agent needs a logged-in browser (1 report).",
-          "level": "community",
+          "level": "unverified",
           "sources": [
             {
               "url": "https://apievangelist.com/2026/08/29/atlassian-three-legged-oauth-console-first/",
@@ -415,7 +436,7 @@
             }
           ],
           "checked_on": "2026-12-06",
-          "verify": "pending"
+          "verify": "disputed"
         }
       },
       {
@@ -432,7 +453,7 @@
             }
           ],
           "checked_on": "2026-12-07",
-          "verify": "pending"
+          "verify": "confirmed"
         }
       },
       {
@@ -441,15 +462,23 @@
         "time": "5 min",
         "claim": {
           "text": "On Permissions, add the Jira API (or Confluence API) and every scope on your list, except offline_access. A missing scope breaks the connection.",
-          "level": "docs",
+          "level": "unverified",
           "sources": [
             {
               "url": "https://docs.composio.dev/toolkits/jira.md",
               "quote": "If one is missing, the connection fails with a \"Something went wrong\" error."
+            },
+            {
+              "url": "https://docs.composio.dev/toolkits/jira.md",
+              "quote": "Click **Add** next to the **Jira API**, then **Configure**, and add every classic or granular scope your auth config will request"
+            },
+            {
+              "url": "https://docs.composio.dev/toolkits/confluence.md",
+              "quote": "Click **Add** next to the **Confluence API**, then **Configure**, and add every classic or granular scope your auth config will request"
             }
           ],
           "checked_on": "2026-12-07",
-          "verify": "pending"
+          "verify": "downgraded"
         }
       },
       {
@@ -474,7 +503,7 @@
             }
           ],
           "checked_on": "2026-12-07",
-          "verify": "pending"
+          "verify": "confirmed"
         }
       },
       {
@@ -491,7 +520,7 @@
             }
           ],
           "checked_on": "2026-12-06",
-          "verify": "pending"
+          "verify": "confirmed"
         }
       },
       {
@@ -508,7 +537,7 @@
             }
           ],
           "checked_on": "2026-12-06",
-          "verify": "pending"
+          "verify": "confirmed"
         }
       },
       {
@@ -525,7 +554,7 @@
             }
           ],
           "checked_on": "2026-12-06",
-          "verify": "pending"
+          "verify": "confirmed"
         }
       },
       {
@@ -534,15 +563,23 @@
         "time": "hours",
         "claim": {
           "text": "Optional: submit the app for Atlassian approval and pass partner verification.",
-          "level": "docs",
+          "level": "unverified",
           "sources": [
             {
               "url": "https://developer.atlassian.com/platform/marketplace/app-approval-security-workflow/",
               "quote": "2-3 business days (one-time process)"
+            },
+            {
+              "url": "https://developer.atlassian.com/platform/marketplace/app-approval-security-workflow/",
+              "quote": "All partners will be required to complete this process when onboarding new apps to the Marketplace."
+            },
+            {
+              "url": "https://community.developer.atlassian.com/t/sharing-of-oauth-2-0-3lo-app-does-not-show-warning-that-the-app-has-not-yet-been-reviewed-by-atlassian/58967",
+              "quote": "You can share the app without going through the approval procedure."
             }
           ],
           "checked_on": "2026-12-06",
-          "verify": "pending"
+          "verify": "disputed"
         }
       },
       {
@@ -551,15 +588,19 @@
         "time": "10-15 business days",
         "claim": {
           "text": "Wait for Atlassian's approval, which removes the not-reviewed warning.",
-          "level": "docs",
+          "level": "unverified",
           "sources": [
             {
               "url": "https://developer.atlassian.com/platform/marketplace/app-approval-guidelines/",
               "quote": "Approvals take 10-15 business days"
+            },
+            {
+              "url": "https://developer.atlassian.com/cloud/jira/platform/oauth-2-3lo-apps/",
+              "quote": "Users trying to install an unapproved OAuth 2.0 integration are warned that the app has not yet been reviewed by Atlassian."
             }
           ],
           "checked_on": "2026-12-06",
-          "verify": "pending"
+          "verify": "downgraded"
         }
       }
     ],
@@ -581,7 +622,7 @@
             }
           ],
           "checked_on": "2026-12-06",
-          "verify": "pending"
+          "verify": "confirmed"
         }
       },
       {
@@ -597,7 +638,7 @@
             }
           ],
           "checked_on": "2026-12-06",
-          "verify": "pending"
+          "verify": "confirmed"
         }
       },
       {
@@ -605,7 +646,7 @@
         "need": "required",
         "claim": {
           "text": "Needed to turn on Sharing. Answering Yes means you have built personal-data reporting.",
-          "level": "docs",
+          "level": "unverified",
           "sources": [
             {
               "url": "https://developer.atlassian.com/cloud/jira/platform/user-privacy-developer-guide/",
@@ -614,10 +655,14 @@
             {
               "url": "https://docs.cloud.google.com/gemini/enterprise/docs/connectors/jira-cloud/third-party-config",
               "quote": "I confirm that I've implemented the personal data reporting API"
+            },
+            {
+              "url": "https://docs.composio.dev/toolkits/jira.md",
+              "quote": "Atlassian asks for a vendor name, privacy policy URL, and a personal data declaration."
             }
           ],
           "checked_on": "2026-12-06",
-          "verify": "pending"
+          "verify": "downgraded"
         }
       },
       {
@@ -625,7 +670,7 @@
         "need": "depends",
         "claim": {
           "text": "Only for Atlassian approval, not for Sharing.",
-          "level": "docs",
+          "level": "unverified",
           "sources": [
             {
               "url": "https://developer.atlassian.com/platform/marketplace/app-approval-security-workflow/",
@@ -633,7 +678,7 @@
             }
           ],
           "checked_on": "2026-12-06",
-          "verify": "pending"
+          "verify": "downgraded"
         }
       },
       {
@@ -670,7 +715,7 @@
           }
         ],
         "checked_on": "2026-12-06",
-        "verify": "pending"
+        "verify": "confirmed"
       },
       {
         "text": "Over the hourly limit there is no slow-down: every request fails until the next hourly reset. Limits are not raised on demand.",
@@ -682,7 +727,7 @@
           }
         ],
         "checked_on": "2026-12-06",
-        "verify": "pending"
+        "verify": "confirmed"
       },
       {
         "text": "Refresh tokens rotate: each refresh returns a new one and kills the old one.",
@@ -694,7 +739,7 @@
           }
         ],
         "checked_on": "2026-12-06",
-        "verify": "pending"
+        "verify": "confirmed"
       },
       {
         "text": "Refresh tokens expire after 90 days without use, and the user must authorize again.",
@@ -706,7 +751,7 @@
           }
         ],
         "checked_on": "2026-12-06",
-        "verify": "pending"
+        "verify": "confirmed"
       },
       {
         "text": "Keep offline_access in the auth config, or the connection dies when the first access token expires.",
@@ -718,7 +763,7 @@
           }
         ],
         "checked_on": "2026-12-06",
-        "verify": "pending"
+        "verify": "confirmed"
       },
       {
         "text": "Adding scopes later makes every user consent again.",
@@ -730,7 +775,7 @@
           }
         ],
         "checked_on": "2026-12-06",
-        "verify": "pending"
+        "verify": "confirmed"
       },
       {
         "text": "Do not tell each customer to create their own 3LO app or collect their API tokens. Atlassian says that breaks its rules.",
@@ -742,11 +787,11 @@
           }
         ],
         "checked_on": "2026-12-06",
-        "verify": "pending"
+        "verify": "confirmed"
       },
       {
         "text": "Composio's Jira and Confluence pages show the v1 callback, while its white-labeling page names v3. Copy the redirect URI your auth config shows.",
-        "level": "docs",
+        "level": "unverified",
         "sources": [
           {
             "url": "https://docs.composio.dev/docs/authentication/white-labeling-authentication.md",
@@ -754,14 +799,14 @@
           }
         ],
         "checked_on": "2026-12-06",
-        "verify": "pending"
+        "verify": "downgraded"
       }
     ],
     "upcoming": [],
     "blockers": [
       {
         "text": "If you store personal data and have not built the reporting API, you cannot honestly turn on Sharing. Build it, or stop storing the data and answer No. One project was blocked this way (1 report).",
-        "level": "community",
+        "level": "unverified",
         "sources": [
           {
             "url": "https://github.com/corsairdev/corsair/pull/547",
@@ -769,7 +814,7 @@
           }
         ],
         "checked_on": "2026-12-06",
-        "verify": "pending"
+        "verify": "disputed"
       },
       {
         "text": "A customer whose admin blocked user apps cannot connect until that admin allows it (1 Atlassian announcement).",
@@ -781,7 +826,7 @@
           }
         ],
         "checked_on": "2026-12-06",
-        "verify": "pending"
+        "verify": "unreachable"
       }
     ],
     "agent_can": [
@@ -795,7 +840,7 @@
           }
         ],
         "checked_on": "2026-12-06",
-        "verify": "pending"
+        "verify": "confirmed"
       },
       {
         "text": "With a logged-in browser an agent can create the app, add scopes, set the callback and run the test connection.",

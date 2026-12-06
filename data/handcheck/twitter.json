@@ -259,5 +259,113 @@
     "after": "[\"The full list of scopes in Composio's default Twitter auth config. The page names tweet.read, users.read, tweet.write and offline.access, and says the default also covers DMs, likes, lists, bookmarks and media.\",\"The Enterprise plan price and the sales response time.\",\"An appeal form or response time for a suspended X app or account.\",\"Whether X's ban on browser automation covers an agent working in the Developer Console itself.\",\"A business or identity check for buying X API credits.\"] Fixes a nit from the second check of PR #6.",
     "source": "https://docs.x.com/x-api/getting-started/pricing",
     "checked_on": "2026-12-07"
+  },
+  {
+    "slug": "twitter",
+    "claim": "/body/tracks/0/stages/own_account/conditions/0: The quotes say neither that credits are prepaid nor that a zero balance returns 402; the same pages say both.",
+    "outcome": "corrected",
+    "before": "No call works until you have prepaid credits. With a zero balance every call fails with 402.",
+    "after": "No call works until you have prepaid credits. With a zero balance every call fails with 402. [replaced quote \"Credits are deducted as you make API requests.\" with \"Purchase credits upfront in the Developer Console. Credits are deducted as you make API requests.\"; added quote \"Account credit balance is depleted ( 402 Payment Required\" (https://docs.x.com/x-api/fundamentals/response-codes-and-errors)]",
+    "source": "https://docs.x.com/x-api/getting-started/pricing",
+    "checked_on": "2026-12-07"
+  },
+  {
+    "slug": "twitter",
+    "claim": "/body/composio/own_vs_managed: The only quote says scopes grant no credits, but not that your own app is the only option or that calls are paid from credits you buy.",
+    "outcome": "corrected",
+    "before": "Your own OAuth app is the only option, and it is also what pays: X bills every call to the app owner's credits, and scopes alone grant no access.",
+    "after": "Your own OAuth app is the only option, and it is also what pays: X bills every call to the app owner's credits, and scopes alone grant no access. [added quote \"Composio has no managed OAuth app for Twitter, so you need your own X developer app.\" (https://docs.composio.dev/toolkits/twitter.md); added quote \"Purchase credits upfront in the Developer Console. Credits are deducted as you make API requests.\" (https://docs.x.com/x-api/getting-started/pricing)]",
+    "source": "https://docs.composio.dev/toolkits/twitter.md",
+    "checked_on": "2026-12-07"
+  },
+  {
+    "slug": "twitter",
+    "claim": "/body/listing/0: The Exhibit quote does not show that listing is optional; the getting-started steps (sign up, create an app, save credentials) leave it out.",
+    "outcome": "corrected",
+    "before": "Listing on the Exhibit gallery is optional and separate from connecting users. Grok reviews the listing, and the console asks you to come back in about a minute.",
+    "after": "Listing on the Exhibit gallery is optional and separate from connecting users. Grok reviews the listing, and the console asks you to come back in about a minute. [added quote \"Get started with the X API in three steps: sign up, create an app, and save your credentials.\" (https://docs.x.com/x-api/getting-started/getting-access)]",
+    "source": "https://docs.x.com/x-api/getting-started/getting-access",
+    "checked_on": "2026-12-07"
+  },
+  {
+    "slug": "twitter",
+    "claim": "/body/steps/0/claim: No cited or nearby X page mentions a verified phone, so drop it, and add the quote for describing your use.",
+    "outcome": "corrected",
+    "before": "Sign in to the Developer Console with an X account that has a verified phone, accept the Developer Agreement and describe your use. Accepting is a legal act, so you do it.",
+    "after": "Sign in to the Developer Console with your X account, accept the Developer Agreement and describe your use. Accepting is a legal act, so you do it. [added quote \"Provide basic information about how you’ll use the API.\" (https://docs.x.com/x-api/getting-started/getting-access)]",
+    "source": "https://docs.x.com/x-api/getting-started/getting-access",
+    "checked_on": "2026-12-07"
+  },
+  {
+    "slug": "twitter",
+    "claim": "/body/gotchas/1: The changelog quote covers the removal but not that the like.write and follows.write scopes still exist; X's scope mapping lists both.",
+    "outcome": "corrected",
+    "before": "Some capabilities depend on X's tier, not on scopes. Following, likes and quote-posts were removed from all self-serve tiers in April 2026, even though the follows.write and like.write scopes still exist.",
+    "after": "Some capabilities depend on X's tier, not on scopes. Following, likes and quote-posts were removed from all self-serve tiers in April 2026, even though the follows.write and like.write scopes still exist. [added quote \"Like a Tweet POST /2/users/:id/likes Undo a Like of a Tweet DELETE /2/users/:id/likes/:tweet_id ✅ ✅ Scopes: tweet.read users.read like.write\" (https://docs.x.com/fundamentals/authentication/guides/v2-authentication-mapping); added quote \"Scopes: tweet.read users.read follows.write\" (https://docs.x.com/fundamentals/authentication/guides/v2-authentication-mapping)]",
+    "source": "https://docs.x.com/fundamentals/authentication/guides/v2-authentication-mapping",
+    "checked_on": "2026-12-07"
+  },
+  {
+    "slug": "twitter",
+    "claim": "/body/gotchas/5: No quote names the v1 callback on the Twitter page or the v3 callback and legacy label on the white-labeling page.",
+    "outcome": "corrected",
+    "before": "Register the redirect URI your Composio auth config shows; X needs an exact match, trailing slash included. Composio's Twitter page shows the v1 callback, while its white-labeling page names the v3 one and calls v1 a supported legacy callback.",
+    "after": "Register the redirect URI your Composio auth config shows; X needs an exact match, trailing slash included. Composio's Twitter page shows the v1 callback, while its white-labeling page names the v3 one and calls v1 a supported legacy callback. [replaced quote \"don't rely on a default that differs from your provider registration.\" with \"Some toolkit defaults use the supported legacy callback `/api/v1/auth-apps/add`; don't rely on a default that differs from your provider registration.\"; added quote \"set **Callback URI / Redirect URL** to `https://backend.composio.dev/api/v1/auth-apps/add`.\" (https://docs.composio.dev/toolkits/twitter.md); added quote \"Register `https://backend.composio.dev/api/v3/toolkits/auth/callback` as the provider's authorized redirect URI.\" (https://docs.composio.dev/docs/authentication/white-labeling-authentication.md)]",
+    "source": "https://docs.composio.dev/docs/authentication/white-labeling-authentication.md",
+    "checked_on": "2026-12-07"
+  },
+  {
+    "slug": "twitter",
+    "claim": "/body/gotchas/10: The changelog fragment does not show Pro listed as self-serve, and no quote says new developers start on pay per use.",
+    "outcome": "corrected",
+    "before": "Whether legacy Pro is retired is unverified. One vendor blog says Pro subscribers moved to pay per use after September 1, 2026, but X's changelog still named Pro as a self-serve tier on November 30, 2026. New developers start on pay per use either way.",
+    "after": "Whether legacy Pro is retired is unverified. One vendor blog says Pro subscribers moved to pay per use after September 1, 2026, but X's changelog still named Pro as a self-serve tier on November 30, 2026. New developers start on pay per use either way. [replaced quote \"and Pro), Enterprise, and Partner tiers.\" with \"Both trends.new and news.new are available on self-serve (Pay-Per-Use at $0.005 per delivered event, and Pro), Enterprise, and Partner tiers.\"; added quote \"The X API uses pay-per-usage pricing. No subscriptions—pay only for what you use.\" (https://docs.x.com/x-api/getting-started/pricing)]",
+    "source": "https://docs.x.com/changelog",
+    "checked_on": "2026-12-07"
+  },
+  {
+    "slug": "twitter",
+    "claim": "/body/gotchas/11: The quote gives neither the 403 client-not-enrolled error, the healthy-looking connection, nor the August 2026 date.",
+    "outcome": "corrected",
+    "before": "A connection made through Composio's old shared app showed Active, yet every call failed with 403 client-not-enrolled. 1 developer report, August 2026. Check a real call, not only the connection status.",
+    "after": "A connection made through Composio's old shared app showed Active, yet every call failed with 403 client-not-enrolled. 1 developer report, August 2026. Check a real call, not only the connection status. [replaced quote \"which is not attached to a project with paid X API access\" with \"the failure is only visible at call time - the connection itself reports healthy.\"; added quote \"403 Forbidden {\"reason\":\"client-not-enrolled\"\" (https://github.com/ComposioHQ/composio/issues/4190); added quote \"opened on Aug 21, 2026\" (https://github.com/ComposioHQ/composio/issues/4190)]",
+    "source": "https://github.com/ComposioHQ/composio/issues/4190",
+    "checked_on": "2026-12-07"
+  },
+  {
+    "slug": "twitter",
+    "claim": "/body/upcoming/0/claim: The quote states the cut-off for existing apps but not that OAuth 1.0a retires for all apps or that the move is to OAuth 2.0.",
+    "outcome": "corrected",
+    "before": "OAuth 1.0a retires for all apps. Older apps and tools that still use it must move to OAuth 2.0.",
+    "after": "OAuth 1.0a retires for all apps. Older apps and tools that still use it must move to OAuth 2.0. [replaced quote \"Existing apps with OAuth 1.0a enabled can continue using it until January 31, 2027\" with \"Existing apps with OAuth 1.0a enabled can continue using it until January 31, 2027 — see Migrate from OAuth 1.0a to OAuth 2.0\"; added quote \"OAuth 1.0a is disabled for newly created apps and is scheduled to be retired on January 31, 2027 .\" (https://docs.x.com/x-api/getting-started/getting-access)]",
+    "source": "https://docs.x.com/x-api/getting-started/getting-access",
+    "checked_on": "2026-12-07"
+  },
+  {
+    "slug": "twitter",
+    "claim": "/body/blockers/0: The quote covers app suspension only; the developer guidelines also name account bans.",
+    "outcome": "corrected",
+    "before": "Suspension of the app or the owning X account is the main blocker. X tells you to check your email for its notice.",
+    "after": "Suspension of the app or the owning X account is the main blocker. X tells you to check your email for its notice. [added quote \"Violations can result in app suspension, API access revocation, or permanent account bans.\" (https://docs.x.com/developer-guidelines)]",
+    "source": "https://docs.x.com/developer-guidelines",
+    "checked_on": "2026-12-07"
+  },
+  {
+    "slug": "twitter",
+    "claim": "/body/blockers/2: The cap quote omits the Enterprise upgrade, and no quote shows Enterprise-only endpoints or that self-serve gets no policy exceptions.",
+    "outcome": "corrected",
+    "before": "More than 3 million post reads a month, Enterprise-only endpoints or policy exceptions need Enterprise, through a sales form.",
+    "after": "More than 3 million post reads a month, Enterprise-only endpoints or policy exceptions need Enterprise, through a sales form. [replaced quote \"Pay-per-usage plans are capped at 3 million post reads per monthly billing cycle\" with \"Pay-per-usage plans are capped at 3 million Post reads per monthly billing cycle . If you need higher volume, upgrade to an Enterprise plan\"; added quote \"X does not make policy exceptions for self-serve customers.\" (https://docs.x.com/developer-guidelines); added quote \"Requires an X Enterprise API plan.\" (https://docs.composio.dev/toolkits/twitter.md)]",
+    "source": "https://docs.x.com/x-api/getting-started/pricing",
+    "checked_on": "2026-12-07"
+  },
+  {
+    "slug": "twitter",
+    "claim": "/body/agent_can/2: The error quote leaves out the 402 status code that the claim tells agents to watch for.",
+    "outcome": "corrected",
+    "before": "After setup an agent can track usage through the API and should treat 402 as out of credits.",
+    "after": "After setup an agent can track usage through the API and should treat 402 as out of credits. [replaced quote \"Account credit balance is depleted\" with \"Account credit balance is depleted ( 402 Payment Required\"]",
+    "source": "https://docs.x.com/x-api/fundamentals/response-codes-and-errors",
+    "checked_on": "2026-12-07"
   }
 ]
