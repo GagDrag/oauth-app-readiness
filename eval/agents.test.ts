@@ -22,10 +22,11 @@ describe('eval/results/agents.json', () => {
     for (const a of agents) expect(a).toMatchObject({ agent: expect.stringMatching(/\S/), commit: expect.stringMatching(/^[0-9a-f]{7,40}$/), live: expect.any(Boolean) });
   });
 
-  it.skipIf(!hasMain)('result files that exist on main are identical to main\'s', () => {
+  // One git call for all files, not two per file: per-file calls passed 5 s under a loaded full run.
+  it.skipIf(!hasMain)('result files that exist on main are identical to main\'s', { timeout: 30_000 }, () => {
     const onMain = new Set(git('ls-tree', '--name-only', 'origin/main', `${DIR}/`).split('\n'));
     const shared = results.map((f) => `${DIR}/${f}`).filter((p) => onMain.has(p));
     expect(shared.length).toBeGreaterThan(0);
-    for (const p of shared) expect(git('hash-object', p), p).toBe(git('rev-parse', `origin/main:${p}`));
+    expect(git('diff', '--name-only', 'origin/main', '--', ...shared)).toBe('');
   });
 });
