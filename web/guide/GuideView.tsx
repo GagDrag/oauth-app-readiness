@@ -34,7 +34,12 @@ function Chips({ claim, unlessConfirmed = false }: { claim: Claim; unlessConfirm
   return (
     <>
       <span className={`chip level level-${claim.level}`}>{LEVEL_LABEL[claim.level]}</span>
-      {verify && !(unlessConfirmed && claim.verify === 'confirmed') && <span className={`chip verify verify-${claim.verify}`}>{verify}</span>}
+      {/* Keyed by state, so a chip the verifier changes is a new element and fades in (guide.css). */}
+      {verify && !(unlessConfirmed && claim.verify === 'confirmed') && (
+        <span key={verify} className={`chip verify verify-${claim.verify}`}>
+          {verify}
+        </span>
+      )}
     </>
   );
 }
@@ -69,10 +74,10 @@ function ClaimView({ claim }: { claim: Claim }) {
   );
 }
 
-function ClaimList({ title, claims }: { title: string; claims: Claim[] }) {
+function ClaimList({ id, title, claims }: { id: string; title: string; claims: Claim[] }) {
   if (claims.length === 0) return null;
   return (
-    <section>
+    <section id={id}>
       <h2>{title}</h2>
       <ul className="claims">
         {claims.map((c, i) => (
@@ -108,13 +113,14 @@ function Actions({ guide }: { guide: Guide }) {
   useEffect(() => () => clearTimeout(timer.current), []);
   return (
     <div className="guide-actions">
-      <button type="button" onClick={() => copy('as Markdown', toMarkdown(guide))}>
+      <button type="button" className="btn" onClick={() => copy('as Markdown', toMarkdown(guide))}>
         Copy as Markdown
       </button>
-      <button type="button" onClick={() => copy('the agent brief', toAgentBrief(guide))}>
+      {/* The page's one primary action: hand the agent steps to your own agent. */}
+      <button type="button" className="btn btn-primary" onClick={() => copy('the agent brief', toAgentBrief(guide))}>
         Copy agent brief
       </button>
-      <button type="button" onClick={() => window.print()}>
+      <button type="button" className="btn btn-quiet print" onClick={() => window.print()}>
         Print
       </button>
       <span role="status" className="copy-status">
@@ -132,6 +138,25 @@ export default function GuideView({ guide, live = false }: { guide: Guide; live?
   const sources = [...new Set(collectUrls(guide))];
   const official = officialSites(meta.official_domains);
   const article = useRef<HTMLElement>(null);
+  // "On this page": the sections this guide has, in page order (Miller: a long guide read in named chunks).
+  const toc = (
+    [
+      ['sec-verdict', 'Verdict in full', true],
+      ['sec-composio', 'Composio', true],
+      ['sec-cost', 'Cost', body.cost.length > 0],
+      ['sec-steps', 'Steps', body.steps.length > 0],
+      ['sec-requirements', 'Requirements', body.requirements.length > 0],
+      ['sec-customer-approval', 'Customer-side approval', body.customer_approval.length > 0],
+      ['sec-gotchas', 'Gotchas', body.gotchas.length > 0],
+      ['sec-upcoming', 'Upcoming changes', body.upcoming.length > 0],
+      ['sec-blockers', 'Blockers', body.blockers.length > 0],
+      ['sec-agent-can', 'What an agent can do', body.agent_can.length > 0],
+      ['sec-listing', 'Listing', body.listing.length > 0],
+      ['sec-not-found', 'Not found', meta.not_found.length > 0],
+      ['sec-field-notes', 'Field notes', meta.field_notes.length > 0],
+      ['sec-sources', 'Sources', sources.length > 0],
+    ] as const
+  ).filter(([, , has]) => has);
 
   // Print shows every quote: open all disclosures before the print dialog renders.
   useEffect(() => {
@@ -204,7 +229,19 @@ export default function GuideView({ guide, live = false }: { guide: Guide; live?
 
       <Actions guide={guide} />
 
-      <section>
+      <div className="guide-body">
+      <nav className="toc" aria-label="On this page">
+        <h2 className="toc-title">On this page</h2>
+        <ul>
+          {toc.map(([id, title]) => (
+            <li key={id}>
+              <a href={`#${id}`}>{title}</a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+      <div className="guide-sections">
+      <section id="sec-verdict">
         <h2>Verdict in full</h2>
         <div>
           <ClaimView claim={body.summary} />
@@ -244,7 +281,7 @@ export default function GuideView({ guide, live = false }: { guide: Guide; live?
         ))}
       </section>
 
-      <section>
+      <section id="sec-composio">
         <h2>Composio</h2>
         <p>{STATUS_LABEL[meta.composio_status]}</p>
         <ul className="claims">
@@ -261,22 +298,31 @@ export default function GuideView({ guide, live = false }: { guide: Guide; live?
         <p>{RECONNECT}</p>
       </section>
 
-      <ClaimList title="Cost" claims={body.cost} />
+      <ClaimList id="sec-cost" title="Cost" claims={body.cost} />
 
       {body.steps.length > 0 && (
-        <section>
+        <section id="sec-steps">
           <h2>Steps</h2>
           {(['own_account', 'limited', 'unlimited', 'listing'] as const).map((k) => {
             const steps = body.steps.filter((s) => s.stage === k);
             if (steps.length === 0) return null;
+            // Who does the work in this stage, counted, so the split is clear before reading the steps.
+            const actors = (['agent', 'you', 'wait'] as const).map((a) => [a, steps.filter((s) => s.actor === a).length] as const).filter(([, n]) => n > 0);
             return (
-              <section key={k}>
+              <section key={k} className="stage-steps">
                 <h3>{STAGE_LABEL[k]}</h3>
+                <p className="stage-count">
+                  {steps.length} {steps.length === 1 ? 'step' : 'steps'}: {actors.map(([a, n]) => `${n} ${ACTOR_LABEL[a]}`).join(', ')}
+                </p>
                 <ol className="claims steps">
                   {steps.map((s, i) => (
                     <li key={i}>
-                      <span className={`chip actor actor-${s.actor}`}>{ACTOR_LABEL[s.actor]}</span> <span className="time">{s.time}</span>{' '}
-                      <ClaimView claim={s.claim} />
+                      <span className="step-head">
+                        <span className={`chip actor actor-${s.actor}`}>{ACTOR_LABEL[s.actor]}</span> <span className="time">{s.time}</span>
+                      </span>{' '}
+                      <span className="step-text">
+                        <ClaimView claim={s.claim} />
+                      </span>
                     </li>
                   ))}
                 </ol>
@@ -287,7 +333,7 @@ export default function GuideView({ guide, live = false }: { guide: Guide; live?
       )}
 
       {body.requirements.length > 0 && (
-        <section>
+        <section id="sec-requirements">
           <h2>Requirements</h2>
           <ul className="claims">
             {body.requirements.map((r, i) => (
@@ -301,10 +347,10 @@ export default function GuideView({ guide, live = false }: { guide: Guide; live?
           </ul>
         </section>
       )}
-      <ClaimList title="Customer-side approval" claims={body.customer_approval} />
-      <ClaimList title="Gotchas" claims={body.gotchas} />
+      <ClaimList id="sec-customer-approval" title="Customer-side approval" claims={body.customer_approval} />
+      <ClaimList id="sec-gotchas" title="Gotchas" claims={body.gotchas} />
       {body.upcoming.length > 0 && (
-        <section>
+        <section id="sec-upcoming">
           <h2>Upcoming changes</h2>
           <ul className="claims">
             {body.upcoming.map((u, i) => (
@@ -315,11 +361,11 @@ export default function GuideView({ guide, live = false }: { guide: Guide; live?
           </ul>
         </section>
       )}
-      <ClaimList title="Blockers" claims={body.blockers} />
-      <ClaimList title="What an agent can do" claims={body.agent_can} />
-      <ClaimList title="Listing" claims={body.listing} />
+      <ClaimList id="sec-blockers" title="Blockers" claims={body.blockers} />
+      <ClaimList id="sec-agent-can" title="What an agent can do" claims={body.agent_can} />
+      <ClaimList id="sec-listing" title="Listing" claims={body.listing} />
       {meta.not_found.length > 0 && (
-        <section>
+        <section id="sec-not-found">
           <h2>Not found</h2>
           <ul className="claims">
             {meta.not_found.map((n, i) => (
@@ -339,7 +385,7 @@ export default function GuideView({ guide, live = false }: { guide: Guide; live?
         </section>
       )}
       {meta.field_notes.length > 0 && (
-        <section>
+        <section id="sec-field-notes">
           <h2>Field notes</h2>
           <ul className="claims">
             {meta.field_notes.map((n) => (
@@ -354,7 +400,7 @@ export default function GuideView({ guide, live = false }: { guide: Guide; live?
         </section>
       )}
       {sources.length > 0 && (
-        <section>
+        <section id="sec-sources">
           <h2>Sources</h2>
           <ol className="sources">
             {sources.map((u) => (
@@ -368,6 +414,8 @@ export default function GuideView({ guide, live = false }: { guide: Guide; live?
         </section>
       )}
       {official && <p className="official">{official}</p>}
+      </div>
+      </div>
     </article>
     </Running.Provider>
   );

@@ -42,7 +42,8 @@ function problems(m: Awaited<ReturnType<typeof measure>>, vp: { width: number; h
   for (const v of new Set(m.verifies)) if (!VERIFY.includes(v)) out.push(`verify chip reads "${v}"`); // "checking" lands here
   if (m.sources.length === 0) out.push('no source links');
   for (const h of m.sources) if (!/^https?:\/\//.test(h)) out.push(`source link not http(s): ${h}`);
-  for (const h of m.links) if (!/^(https?:\/\/|#fn-)/.test(h)) out.push(`guide link not http(s) or #fn-: ${h}`);
+  // #sec- links are the page's own "On this page" list, built in code from fixed section ids, never from guide data.
+  for (const h of m.links) if (!/^(https?:\/\/|#fn-|#sec-[a-z-]+$)/.test(h)) out.push(`guide link not http(s), #fn- or #sec-: ${h}`);
   for (const e of errors) out.push(`page error: ${e}`);
   return out;
 }

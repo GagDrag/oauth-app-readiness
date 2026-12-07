@@ -26,7 +26,8 @@ const load = () =>
   }));
 
 /** Calls onToken with a token, or with '' when the token expires or the check fails. */
-export default function Turnstile({ siteKey, onToken }: { siteKey: string; onToken: (token: string) => void }) {
+/** `interactionOnly` keeps the widget out of sight unless the check needs a click (Cloudflare's appearance option). */
+export default function Turnstile({ siteKey, onToken, interactionOnly = false }: { siteKey: string; onToken: (token: string) => void; interactionOnly?: boolean }) {
   const box = useRef<HTMLDivElement>(null);
   const [failed, setFailed] = useState(false);
   const callback = useRef(onToken);
@@ -40,6 +41,7 @@ export default function Turnstile({ siteKey, onToken }: { siteKey: string; onTok
         id = window.turnstile.render(box.current, {
           sitekey: siteKey,
           action: 'generate',
+          appearance: interactionOnly ? 'interaction-only' : 'always',
           callback: (token: string) => callback.current(token),
           'expired-callback': () => callback.current(''),
           'error-callback': () => callback.current(''),
@@ -50,7 +52,7 @@ export default function Turnstile({ siteKey, onToken }: { siteKey: string; onTok
       gone = true;
       if (id) window.turnstile?.remove(id);
     };
-  }, [siteKey]);
+  }, [siteKey, interactionOnly]);
   return (
     <div className="turnstile" ref={box}>
       {failed && <p role="alert">The bot check could not load. Check your connection and reload the page.</p>}

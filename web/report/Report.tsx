@@ -68,7 +68,7 @@ export default function Report() {
       )}
       <h1>Verification report</h1>
       <p className="headline">
-        <strong>{head.verdict}</strong>
+        <strong className={`verdict-${head.verdict === 'Pass'}`}>{head.verdict}</strong>
         {head.note && ` (${head.note})`}
         {report.eval_run ? '.' : ': no eval run is recorded yet.'} Report updated {report.updated_on}. Eval run date: {head.date}. Spent: {head.spent}. Retries:{' '}
         {head.retries}. Split votes: {head.splitVotes}. Dropped judge votes: {head.droppedVotes}.

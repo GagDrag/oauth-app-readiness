@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { filterIndex, mergeIndex, type GuideRow, type ListEntry } from './index';
+import { filterIndex, groupStarts, libraryMatch, mergeIndex, type GuideRow, type IndexRow, type ListEntry } from './index';
 
 const guides: GuideRow[] = [
   { slug: 'github', app: 'GitHub', badge: 'hand_checked', difficulty: 'self_serve', composio_status: 'managed', verified: { n: 20, m: 28 }, checked_on: '2026-12-06' },
@@ -35,8 +35,41 @@ describe('filterIndex', () => {
     expect(filterIndex(rows, { difficulty: '', status: 'own_app_needed' }).map((r) => r.slug)).toEqual(['airtable', 'attio']);
   });
 
+  it('narrows by the text typed in the search box, in the app name or the slug', () => {
+    expect(filterIndex(rows, { difficulty: '', status: '', text: ' GIT ' }).map((r) => r.slug)).toEqual(['github']);
+    expect(filterIndex(rows, { difficulty: '', status: '', text: 'a' }).map((r) => r.slug)).toEqual(['airtable', 'gmail', 'asana', 'attio']);
+    expect(filterIndex(rows, { difficulty: '', status: '', text: 'pipedrive' })).toEqual([]);
+  });
+
   it('combines both filters', () => {
     expect(filterIndex(rows, { difficulty: 'heavy_review', status: 'managed_caveat' }).map((r) => r.slug)).toEqual(['gmail']);
     expect(filterIndex(rows, { difficulty: 'heavy_review', status: 'managed' })).toEqual([]);
+  });
+});
+
+describe('libraryMatch', () => {
+  const named = mergeIndex([{ ...guides[1], app: 'Gmail (Google)' }, guides[0]], list);
+  it('finds a guide by slug, app name or the app name without its bracket, ignoring case and spaces', () => {
+    expect(libraryMatch(named, ' gmail ')?.slug).toBe('gmail');
+    expect(libraryMatch(named, 'Gmail (Google)')?.slug).toBe('gmail');
+    expect(libraryMatch(named, 'GITHUB')?.slug).toBe('github');
+  });
+  it('never matches a part of a name, an app without a guide, or an empty box', () => {
+    expect(libraryMatch(named, 'git')).toBeUndefined();
+    expect(libraryMatch(named, 'asana')).toBeUndefined();
+    expect(libraryMatch(named, '  ')).toBeUndefined();
+  });
+});
+
+describe('groupStarts', () => {
+  const row = (guide: string, verified = guide !== 'Generate on demand'): IndexRow =>
+    ({ slug: guide, app: guide, guide, difficulty: null, composio_status: 'managed', verified: verified ? { n: 1, m: 2 } : null });
+  it('breaks only between guides and apps without one while badges are mixed by name', () => {
+    const mixed = [row('Agent-generated'), row('Hand-checked'), row('Agent-generated'), row('Generate on demand'), row('Generate on demand')];
+    expect(groupStarts(mixed)).toEqual([false, false, false, true, false]);
+  });
+  it('breaks between each badge group once the guides are grouped by badge', () => {
+    const grouped = ['Hand-checked', 'Hand-checked', 'Agent draft', 'Generate on demand'].map((g) => row(g));
+    expect(groupStarts(grouped)).toEqual([false, false, true, true]);
   });
 });

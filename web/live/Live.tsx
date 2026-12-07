@@ -42,6 +42,56 @@ function Step({ e }: { e: TimelineEvent }) {
   }
 }
 
+const CHECK = (
+  <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+    <path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+  </svg>
+);
+const PHASES = ['Research', 'Write the guide', 'Check the sources'] as const;
+
+/** Where the run is, shown from the first moment (Doherty): the phase, what the agent has done so far, and its latest step. */
+function Progress({ state, failed }: { state: typeof initialState; failed: boolean }) {
+  const count = (t: TimelineEvent['type']) => state.timeline.filter((e) => e.type === t).length;
+  const current = state.done ? PHASES.length : state.guide ? 2 : 0;
+  const latest = state.timeline.at(-1);
+  const counts = [
+    [count('search'), 'search', 'searches'],
+    [count('read'), 'page read', 'pages read'],
+    [count('claim'), 'claim found', 'claims found'],
+  ] as const;
+  return (
+    <div className={`run${failed ? ' run-stopped' : ''}`}>
+      <ol className="phases" aria-label="Progress">
+        {PHASES.map((p, i) => {
+          const at = i < current ? 'done' : i === current && !failed ? 'current' : 'todo';
+          return (
+            <li key={p} className={`phase phase-${at}`} aria-current={at === 'current' ? 'step' : undefined}>
+              <span className="phase-mark" aria-hidden="true">
+                {at === 'done' ? CHECK : i + 1}
+              </span>
+              {p}
+            </li>
+          );
+        })}
+      </ol>
+      {!state.done && !failed && <div className="run-bar" aria-hidden="true" />}
+      <p className="run-counts">
+        {counts.map(([n, one, many], i) => (
+          <span key={one}>
+            {i > 0 && ' · '}
+            {n} {n === 1 ? one : many}
+          </span>
+        ))}
+      </p>
+      {latest && !state.guide && (
+        <p className="run-latest">
+          <Step e={latest} />
+        </p>
+      )}
+    </div>
+  );
+}
+
 const reducer = (state: typeof initialState, event: RunEvent | null) => (event ? applyEvent(state, event) : initialState);
 
 export default function Live() {
@@ -57,6 +107,7 @@ export default function Live() {
   const [busySlug, setBusySlug] = useState('');
   const [attempt, setAttempt] = useState(0);
   const [saved, setSaved] = useState<Guide | null>(null);
+  const [copied, setCopied] = useState('');
   const started = useRef('');
 
   useEffect(() => {
@@ -153,6 +204,15 @@ export default function Live() {
         ? `Researching ${app}. Composio: ${STATUS_LABEL[state.composio.status]}.`
         : '';
   const failed = notice ?? (state.error ? { message: state.error.message, retry: state.error.retryable } : null);
+  const permalink = state.done ? `/g/${state.done.slug}` : '';
+  const copyLink = async () => {
+    try {
+      await navigator.clipboard.writeText(new URL(permalink, window.location.href).href);
+      setCopied('Copied the link.');
+    } catch {
+      setCopied('Copy failed. Your browser blocked the clipboard.');
+    }
+  };
 
   return (
     <div className="live">
@@ -170,7 +230,7 @@ export default function Live() {
         <div className="live-actions" role="alert">
           <p>{failed.message}</p>
           {failed.retry && phase === 'ended' && (
-            <button type="button" onClick={retry}>
+            <button type="button" className="btn btn-primary" onClick={retry}>
               Try again
             </button>
           )}
@@ -182,11 +242,29 @@ export default function Live() {
           <Turnstile key={attempt} siteKey={siteKey} onToken={setToken} />
         </>
       )}
-      {phase === 'running' && !state.app && <p>Starting…</p>}
+      {phase !== 'waiting' && !state.done && <Progress state={state} failed={!!failed} />}
+      {phase === 'running' && !state.app && <p className="live-status">Starting…</p>}
       {state.done && (
-        <p className="live-done">
-          Done in {Math.round(state.done.seconds)} s for {state.done.cost_usd.toFixed(2)} USD.{share && ` ${share.n} of ${share.m} claims confirmed.`} Permalink: <Link to={`/g/${state.done.slug}`}>/g/{state.done.slug}</Link>
-        </p>
+        // The end of the run: one clear result, with the link to share.
+        <div className="live-done">
+          <span className="done-mark" aria-hidden="true">
+            {CHECK}
+          </span>
+          <div>
+            <p className="done-line">
+              Done in {Math.round(state.done.seconds)} s for {state.done.cost_usd.toFixed(2)} USD.{share && ` ${share.n} of ${share.m} claims confirmed.`}
+            </p>
+            <p className="done-link">
+              Permalink: <Link to={permalink}>{permalink}</Link>{' '}
+              <button type="button" className="btn" onClick={copyLink}>
+                Copy link
+              </button>{' '}
+              <span role="status" className="copy-status">
+                {copied}
+              </span>
+            </p>
+          </div>
+        </div>
       )}
       {state.guide && !state.done && <p className="live-status">The guide is written. Checking its sources: claims marked “checking” update as each one is checked.</p>}
       {guide && <GuideView guide={guide} live={!state.done && !failed} />}
