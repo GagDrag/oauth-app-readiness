@@ -18,8 +18,9 @@ const guide = Guide.parse(JSON.parse(readFileSync(file, 'utf8')));
 const only = flags.includes('--unreachable') ? new Set(claimsOf(guide).filter(({ claim }) => claim.verify === 'unreachable').map(({ path }) => path)) : undefined;
 // The verifier skips a claim without an http source, so the other claims go in without sources and come back from the file.
 const input = structuredClone(guide);
-if (only) for (const { path, claim } of claimsOf(input)) if (!only.has(path)) claim.sources = [];
-const before = new Map(claimsOf(guide).map(({ path, claim }) => [path, claim.level]));
+// no_source keeps them out of the verifier's own counts too, so its log line counts only the claims re-checked.
+if (only) for (const { path, claim } of claimsOf(input)) if (!only.has(path)) Object.assign(claim, { sources: [], verify: 'no_source' });
+const before = new Map(claimsOf(guide).map(({ path, claim }) => [path, claim]));
 const outcomes: Record<string, number> = {};
 const changes: string[] = [];
 const t0 = Date.now();
@@ -29,7 +30,8 @@ const { guide: verified, cost_usd, split, split_paths } = await verifyGuide(
   (e) => {
     if (e.type !== 'verify' || (only && !only.has(e.path))) return;
     outcomes[e.verify] = (outcomes[e.verify] ?? 0) + 1;
-    if (e.verify !== 'confirmed') changes.push(`${e.path}: ${before.get(e.path)} -> ${e.level} (${e.verify})`);
+    const was = before.get(e.path)!;
+    if (e.verify !== 'confirmed' && (e.level !== was.level || e.verify !== was.verify)) changes.push(`${e.path}: ${was.level} -> ${e.level} (${e.verify})`);
   },
   { anthropic: new Anthropic(), fetch, now: Date.now, log: (message, data) => console.log(message, JSON.stringify(data)) },
   flags.includes('--all') ? { fetches: Infinity, requests: Infinity, pageChars: Infinity } : undefined,

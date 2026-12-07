@@ -55,7 +55,7 @@ export default function Method() {
       <p>
         After a guide is written, a second pass re-fetches up to 10 cited pages and checks that the page supports the claim. A claim the page does not support drops
         to Unverified and is marked downgraded, or disputed when the page says the opposite. The verifier can lower a level and cannot raise one, so a claim never
-        looks better supported than its source. On a new guide you may see claims marked "checking" change after the guide appears; a claim the verifier did not reach reads "not checked". The verified share,
+        looks better supported than its source. On a new guide you may see claims marked "checking" change after the guide appears; a claim the verifier did not reach reads "not checked", and "could not re-check" means the page did not load or no longer shows the quote. The verified share,
         shown as "N of M", counts the claims the verifier confirmed.
       </p>
 

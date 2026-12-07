@@ -3,6 +3,7 @@ import * as z from 'zod';
 import { claimsOf, type Claim, type Guide } from '../shared/guide';
 import { MODELS, costUsd } from './config';
 import { htmlToText } from './html';
+import { isPublicSuffix, officialDomains, under } from './levels';
 import type { Deps, Sink } from './run';
 
 export type Outcome = 'supports' | 'partial' | 'contradicts' | 'unrelated' | 'unreachable';
@@ -116,21 +117,26 @@ function pieces(quote: string): string[] {
   return quote
     .replace(/[\p{L}\p{N}]*(?:\.{3,}|…)[\p{L}\p{N}]*/gu, '\n')
     .split('\n')
+    .map((s) => s.trim())
     .filter((s) => (s.match(WORD)?.length ?? 0) >= MIN_PIECE_WORDS);
 }
 
 /**
- * findQuote on the whole quote; failing that, a quote stitched from several passages is found when every piece of
- * MIN_PIECE_WORDS words or more is on the page. at: where each matched passage starts, for the excerpts.
+ * findQuote on the whole quote; failing that, on the pieces of a quote stitched from several passages.
+ * parts: the text that was matched and where it starts, for the excerpts; the model is shown only these, never the whole stitched quote.
  */
-export function findQuote(page: string | Page, quote: string): { found: boolean; index: number; at: number[] } {
+export function findQuote(page: string | Page, quote: string): { found: boolean; index: number; parts: { text: string; at: number }[] } {
   const p = typeof page === 'string' ? toPage(page) : page;
   const whole = match(p, quote);
-  if (whole.found) return { ...whole, at: [whole.index] };
+  if (whole.found) return { ...whole, parts: [{ text: quote, at: whole.index }] };
+  const none = { ...whole, parts: [] };
   const parts = pieces(quote);
-  if (!parts.length || (parts.length === 1 && parts[0] === quote)) return { ...whole, at: [] };
-  const found = parts.map((s) => match(p, s));
-  return found.every((m) => m.found) ? { found: true, index: found[0].index, at: found.map((m) => m.index) } : { ...whole, at: [] };
+  if (!parts.length || (parts.length === 1 && parts[0] === quote.trim())) return none;
+  const found = parts.map((text) => ({ text, ...match(p, text) }));
+  const words = (s: string) => s.match(WORD)?.length ?? 0;
+  // Every piece of MIN_PIECE_WORDS or more is on the page, in page order, and those pieces hold at least two thirds of the quote's words (shorter pieces are not checked).
+  const ok = found.every((m, i) => m.found && (i === 0 || m.index > found[i - 1].index)) && 3 * found.reduce((n, m) => n + words(m.text), 0) >= 2 * words(quote);
+  return ok ? { found: true, index: found[0].index, parts: found.map(({ text, index }) => ({ text, at: index })) } : none;
 }
 
 /** Where the excerpt around a match starts and ends in the page text. */
@@ -185,7 +191,15 @@ async function readCapped(res: Response): Promise<string> {
   return text.slice(0, MAX_PAGE_BYTES);
 }
 
-export async function fetchText(url: string, fetch: Deps['fetch'], budget: { left: number }): Promise<string | null> {
+/** The registrable domain of a host, by shape (docs.a.example -> a.example, b.co.uk -> b.co.uk). */
+function site(host: string): string {
+  const labels = host.toLowerCase().split('.');
+  const two = labels.slice(-2).join('.');
+  return isPublicSuffix(two) ? labels.slice(-3).join('.') : two;
+}
+
+/** official: the guide's official domains; a redirect is followed only within the cited site or to one of them, so a login or parking page never stands in for the source. */
+export async function fetchText(url: string, fetch: Deps['fetch'], budget: { left: number }, official: string[] = []): Promise<string | null> {
   try {
     const signal = AbortSignal.timeout(FETCH_TIMEOUT_MS); // starts now, when this fetch really starts
     let res: Response | undefined;
@@ -197,7 +211,9 @@ export async function fetchText(url: string, fetch: Deps['fetch'], budget: { lef
       const next = res.status >= 300 && res.status < 400 && res.headers.get('location');
       if (!next) break;
       await res.body?.cancel().catch(() => {}); // free the connection
-      url = new URL(next, url).href;
+      const to = new URL(next, url);
+      if (site(to.hostname) !== site(new URL(url).hostname) && !officialDomains(official).some((d) => under(to.hostname.toLowerCase(), d))) return null;
+      url = to.href;
       res = undefined;
     }
     if (!res?.ok || !/text\/|html|xml/i.test(res.headers.get('content-type') ?? '')) {
@@ -250,7 +266,7 @@ const Verdicts = z.strictObject({
 
 const SYSTEM = `You check claims in a guide against the web pages they cite.
 You get a JSON list of items: id, claim, and sources, each with quotes (passages the claim cites) and an excerpt (text from the cited page around them).
-For each item, decide from its excerpts alone, read together, whether its sources support the claim. For each item, use only that item's own sources; never use another item's excerpts.
+For each item, decide from its excerpts alone, read together, whether its sources support the claim. The excerpts of one source may be separate passages of the page; do not join them into a fact that no single excerpt states. For each item, use only that item's own sources; never use another item's excerpts.
 - supports: the excerpts together say what the claim says.
 - partial: the excerpts back part of the claim, but the claim adds or overstates something.
 - contradicts: an excerpt says something incompatible with the claim.
@@ -290,7 +306,7 @@ export async function verifyGuide(
   const read = new Map(urls.filter((u) => pages[u]).map((u) => [u, toPage(pages[u], pageChars)])); // what the agent saw
   const toFetch = urls.filter((u) => !read.has(u)).slice(0, fetches);
   const budget = { left: requests };
-  const fetched = await pool(toFetch, PARALLEL_FETCHES, (u) => fetchText(u, deps.fetch, budget));
+  const fetched = await pool(toFetch, PARALLEL_FETCHES, (u) => fetchText(u, deps.fetch, budget, guide.meta.official_domains));
   const refetched = new Map(toFetch.map((u, i) => [u, fetched[i] === null ? null : toPage(fetched[i], pageChars)]));
 
   const outcome = new Map<number, Outcome>();
@@ -309,7 +325,7 @@ export async function verifyGuide(
     const hits = checks.filter((c) => c.m?.found);
     if (hits.length) {
       if (full) return; // stays pending
-      const item = { id: `c${i}`, claim: claim.text, sources: excerpts(hits.flatMap((c) => c.m!.at.map((at) => ({ page: c.page!, quote: c.s.quote, at })))) };
+      const item = { id: `c${i}`, claim: claim.text, sources: excerpts(hits.flatMap((c) => c.m!.parts.map(({ text, at }) => ({ page: c.page!, quote: text, at })))) };
       const size = JSON.stringify(item).length + 1;
       if (promptChars + size > MAX_PROMPT_CHARS) return void (full = true);
       promptChars += size;

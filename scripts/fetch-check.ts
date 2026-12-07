@@ -17,13 +17,13 @@ if (!paths.length) {
 }
 const files = paths.flatMap((p) => (statSync(p).isDirectory() ? readdirSync(p).filter((f) => f.endsWith('.json')).map((f) => join(p, f)) : [p]));
 
-type Cite = { slug: string; verify: string; quote: string };
+type Cite = { slug: string; verify: string; quote: string; official: string[] };
 const cites = new Map<string, Cite[]>();
 for (const f of files) {
   const guide = Guide.parse(JSON.parse(readFileSync(f, 'utf8')));
   for (const { claim } of claimsOf(guide)) {
     if (onlyUnreachable && claim.verify !== 'unreachable') continue;
-    for (const s of claim.sources) if (/^https?:\/\//i.test(s.url)) cites.set(s.url, [...(cites.get(s.url) ?? []), { slug: guide.meta.slug, verify: claim.verify, quote: s.quote }]);
+    for (const s of claim.sources) if (/^https?:\/\//i.test(s.url)) cites.set(s.url, [...(cites.get(s.url) ?? []), { slug: guide.meta.slug, verify: claim.verify, quote: s.quote, official: guide.meta.official_domains }]);
   }
 }
 
@@ -44,7 +44,7 @@ async function check(url: string, list: Cite[]) {
     }
   }) as typeof fetch;
   const t0 = Date.now();
-  const text = await fetchText(url, spy, { left: 20 });
+  const text = await fetchText(url, spy, { left: 20 }, [...new Set(list.flatMap((c) => c.official))]);
   const quotes = list.filter((c) => c.quote.trim());
   const found = text === null ? 0 : quotes.filter((c) => findQuote(text, c.quote).found).length;
   return { url, host: new URL(url).hostname, claims: list.length, slugs: [...new Set(list.map((c) => c.slug))], ms: Date.now() - t0, chars: text?.length ?? null, quotes: quotes.length, found, hops };
@@ -65,4 +65,4 @@ for (const r of rows) {
   const last = r.hops.at(-1);
   console.log([r.url, r.claims, r.ms + 'ms', r.chars ?? 'null', r.found + '/' + r.quotes, r.hops.map((h) => h.error ?? h.status).join('>'), last?.type ?? ''].join('\t'));
 }
-console.log(`${rows.length} URLs, ${rows.filter((r) => r.chars !== null).length} read, ${rows.reduce((n, r) => n + r.claims, 0)} cites`);
+console.log(`${rows.length} URLs, ${rows.filter((r) => r.chars !== null).length} read, ${rows.reduce((n, r) => n + r.claims, 0)} cites, ${rows.reduce((n, r) => n + r.found, 0)} of ${rows.reduce((n, r) => n + r.quotes, 0)} quotes found`);
