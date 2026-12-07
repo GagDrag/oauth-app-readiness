@@ -68,7 +68,7 @@ export function headline(run: EvalRun | undefined) {
   };
 }
 
-/** The result file whose agent the live site runs now: the hybrid, merged as pull request #42 (eval/results/agents.json). */
+/** Source: eval/results/agents.json. The result file whose agent the live site runs now: the hybrid, merged as pull request #42 (eval/results/agents.json). */
 export const LIVE_FILE = '2026-12-07-2.json';
 type AgentEntry = { file: string; agent: string; commit: string; live: boolean };
 const entryOf = (source: string) => (agents as AgentEntry[]).find((a) => source.split('/').at(-1) === a.file);
@@ -86,7 +86,7 @@ const SHORT: Record<string, string> = {
   'Difficulty exact': 'difficulty',
   'Stage bands agree': 'stage bands',
   'Key facts stated': 'key facts',
-  'Key facts contradicted': 'contradicted facts',
+  'Key facts contradicted': 'few contradicted facts',
   'Median verified share': 'verified share',
   'Median cost': 'cost',
   'Median time to guide on screen': 'time to guide',
@@ -113,7 +113,7 @@ export function runLine(run: RunEntry | undefined): string {
   ].join(' ');
 }
 
-/** Three hand-check corrections a provider-savvy reader finds telling, picked by app and claim; their text comes from data/handcheck. */
+/** Source: data/handcheck (the text). Three corrections a provider-savvy reader finds telling, picked by app and claim. */
 export const EXAMPLES = [
   ['github', 'Marketplace review time'],
   ['gmail', 'Track 1 production time'],
@@ -127,21 +127,29 @@ const median = (xs: number[]) => {
   const s = [...xs].sort((a, b) => a - b);
   return s.length ? (s.length % 2 ? s[(s.length - 1) / 2] : (s[s.length / 2 - 1] + s[s.length / 2]) / 2) : 0;
 };
-/** The batch of agent drafts in one line, every number from its results file (docs/measurements/t17.md). */
+const num = (n: number) => n.toLocaleString('en-US'); // 1,437 as the README writes it
+/** The batch run in one line, from its results file (docs/measurements/t17.md): how many were written, the spend, median cost and time. */
 export function batchLine(b: BatchResults): string {
   const w = b.apps.filter((a) => a.outcome === 'written');
-  const confirmed = w.reduce((n, a) => n + a.confirmed, 0);
-  const claims = w.reduce((n, a) => n + a.claims, 0);
-  const under = w.filter((a) => a.confirmed < a.claims / 2).length;
-  return [
-    `The batch of agent drafts: ${w.length} of ${b.apps.length} written, ${b.spent_usd.toFixed(2)} USD in all, a median of ${median(w.map((a) => a.cost_usd)).toFixed(2)} USD and ${median(w.map((a) => a.seconds)).toFixed(1)} s per guide.`,
-    `The verifier confirmed ${confirmed} of their ${claims} claims with a web source (${((100 * confirmed) / (claims || 1)).toFixed(1)}%), and ${under} drafts have under half their claims confirmed.`,
-  ].join(' ');
+  return `The batch of agent drafts: ${w.length} of ${b.apps.length} written, ${b.spent_usd.toFixed(2)} USD in all, a median of ${median(w.map((a) => a.cost_usd)).toFixed(2)} USD and ${median(w.map((a) => a.seconds)).toFixed(1)} s per guide.`;
 }
-/** Runs 4 and 5 in plain words: docs/measurements/t27.md (the numbers) and the owner's merge decision for pull request #42. */
+/** The agent drafts as the library holds them now (GET /api/guides, after the re-verify): claims confirmed and drafts under half. */
+export function draftLine(rows: { badge: string; verified: { n: number; m: number } }[]): string {
+  const drafts = rows.filter((r) => r.badge === 'agent_generated');
+  if (!drafts.length) return '';
+  const n = drafts.reduce((s, r) => s + r.verified.n, 0);
+  const m = drafts.reduce((s, r) => s + r.verified.m, 0);
+  const under = drafts.filter((r) => r.verified.n < r.verified.m / 2).length;
+  return `The ${num(drafts.length)} agent drafts in the library: the verifier confirmed ${num(n)} of their ${num(m)} claims with a web source (${((100 * n) / (m || 1)).toFixed(1)}%), and ${num(under)} have under half their claims confirmed.`;
+}
+/** Source: docs/measurements/t17-unreachable.md "Re-verify (2026-12-07)" and docs/measurements/t17.md "After the re-verify". */
+export const REVERIFY = { all: 320, confirmed: 92, downgraded: 50, disputed: 2, still: 176, before: 1345, after: 1437, of: 2218 };
+export const reverifyText = (r = REVERIFY) =>
+  `fixed its quote check and re-checked all ${r.all} claims: ${r.confirmed} confirmed, ${r.downgraded} downgraded, ${r.disputed} disputed, ${r.still} still could not be re-checked. The drafts went from ${num(r.before)} to ${num(r.after)} confirmed of ${num(r.of)}`;
+/** Source: docs/measurements/t27.md (every number) and the owner's merge decision for pull request #42. */
 export const RUNS_4_AND_5 =
-  "Runs 4 and 5, on 7 December: run 4 measured a candidate that asks for code-checked quotes on every research request; it was not merged. Run 5 measured the hybrid: the main agent's research request first, and the quotes request only when the first comes back with no citations. The owner's rule for merging it asked for at least run 3's 27 key facts stated; on the same 11 apps the hybrid stated 22, so it missed that rule. The owner merged it anyway: the same unchanged first request, on the 9 apps where no retry ran, fell from 20 to 15 stated facts between two runs, which the owner read as run-to-run noise; no run ended without a guide (13 eval apps and 4 direct runs); and it had 0 contradicted facts and 31 of 38 stage bands. Known limit: LinkedIn's first request came back with 1 cited line, so no retry ran, and its guide has 1 sourced claim of 27.";
-/** docs/redteam.md, "Headline": 10 unfamiliar apps through the live flow on a local stack, 7 Dec 2026. */
+  "Runs 4 and 5, on 7 December: run 4 measured a candidate that asks for code-checked quotes on every research request; it was not merged. Run 5 measured the hybrid: the main agent's research request first, and the quotes request only when the first comes back with no citations. The owner's rule for merging it asked for at least run 3's 27 key facts stated; on the same 11 apps the hybrid stated 22, so it missed that rule. The owner merged it anyway: the same unchanged first request, on the 9 apps where no retry ran, fell from 20 to 15 stated facts between two runs, which the owner read as run-to-run noise; no run ended without a guide (13 eval apps and 4 direct runs); and it had 0 contradicted facts and 31 of 38 stage bands, against run 3's 28 (the bar is 32). Known limit: LinkedIn's first request came back with 1 cited line, so no retry ran, and its guide has 1 sourced claim of 27.";
+/** Source: docs/redteam.md, "Headline": 10 unfamiliar apps through the live flow on a local stack, 7 Dec 2026. */
 export const RED_TEAM = { apps: 10, first: 8, retry: 9 };
 
 /** The runs before the latest, newest first, as one short line each; the latest is shown in full. */

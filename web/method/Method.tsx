@@ -72,7 +72,7 @@ export default function Method() {
         questions that changed the result. A team of Claude Code agents did the research, code and checks, working from written specs: I approved the product
         spec, the tickets and the working rules; inside those, an orchestrating agent wrote each worker's brief from my instructions and ruled on smaller
         questions, and one of its rulings was wrong (see <a href={`${DOCS_URL}how-i-used-agents.md`}>docs/how-i-used-agents.md</a>). Most merged pull requests had an independent
-        reviewer agent; the rest were test-merged only, and the README lists them. The specs are in{' '}
+        reviewer agent; the rest were test-merged only, and the README names the main ones. The specs are in{' '}
         <a href={AGENTS_URL} rel="noopener noreferrer">
           docs/agents/specs/
         </a>
@@ -83,10 +83,12 @@ export default function Method() {
         <li>The scope: a guide for deciding, not a click-by-click walkthrough (<a href={`${DOCS_URL}adr/0001-decision-guide-not-walkthrough.md`}>ADR 0001</a>).</li>
         <li>Evidence levels are set by code from the sources a claim cites, and only our own setup attempts can give Tested by us (<a href={`${DOCS_URL}adr/0004-evidence-levels-and-rules.md`}>ADR 0004</a>).</li>
         <li>
-          No research rounds 2 and 3 in the live agent: agents built and measured both and recommended against shipping them, and I agreed. Round 2 stated more key
+          Not shipping round 2's coverage prompt or round 3's two research calls: agents built and measured both and recommended against shipping them, and I
+          agreed. The coverage prompt stated more key
           facts but cost more and lowered the verified share (<a href={`${DOCS_URL}measurements/t16-round2.md`}>round 2</a>); round 3 doubled the cost per guide for a gain too
           small to call real (<a href={`${DOCS_URL}measurements/t16-round3.md`}>round 3</a>).
         </li>
+        {/* Source of 87: data/batch/list.json and docs/measurements/t17.md (87 of 87 written). */}
         <li>
           The 87 agent drafts went up labelled "Agent draft, not hand-checked", although the agent does not yet meet my eval bar (<a href={`${DOCS_URL}adr/0012-batch-runs-without-the-eval-gate.md`}>ADR 0012</a>).
         </li>

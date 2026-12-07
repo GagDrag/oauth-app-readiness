@@ -135,8 +135,9 @@ export default function Home() {
           </label>
         </div>
         <p className="help">
-          Verified counts the claims the verifier confirmed against their cited page, out of the claims with a web source. A note beside a low count says
-          why: pages unreadable, or most claims not backed by their source.
+          Verified counts the claims the verifier confirmed against their cited page, out of the claims with a web source.
+          {/* Only once the API sends the count the notes need. */}
+          {rows?.some((r) => r.unreadable != null) && ' A note beside a low count says why: pages unreadable, or most claims not backed by their source.'}
         </p>
         {loadError && <p role="alert">{loadError}</p>}
         {!rows ? (

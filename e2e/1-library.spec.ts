@@ -106,3 +106,20 @@ test('the line under the title counts the guides GET /api/guides returns, and fo
   await expect(page.locator('.scope')).toHaveText(line([...guides, extra]));
   await expect(page.locator('.scope')).toContainText(`${guides.length + 1} apps:`);
 });
+
+test('the Verified notes and their help sentence show only once the API sends the unreadable count', async ({ page, request }) => {
+  const guides = (await (await request.get('/api/guides')).json()) as GuideRow[];
+  const help = page.getByText('A note beside a low count says why');
+  if (guides.every((g) => g.unreadable == null)) {
+    await page.goto('/');
+    await expect(page.locator('#library-caption')).toBeVisible();
+    await expect(help).toHaveCount(0);
+    await expect(page.locator('.verified-note')).toHaveCount(0);
+  }
+  // With the count: a draft at 0 of 28, 2 unreadable, reads as one to distrust.
+  const low = { ...guides[0], slug: 'note_e2e', app: 'Note e2e', badge: 'agent_generated' as const, verified: { n: 0, m: 28 }, unreadable: 2 };
+  await page.route('**/api/guides', (r) => r.fulfill({ json: [...guides, low] }));
+  await page.goto('/');
+  await expect(help).toBeVisible();
+  await expect(page.getByRole('row', { name: /Note e2e/ })).toContainText('most claims not backed by their source');
+});

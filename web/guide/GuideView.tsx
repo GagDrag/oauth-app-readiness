@@ -23,7 +23,7 @@ import {
   VERIFY_LABEL,
 } from '../lib/labels';
 import { toMarkdown } from '../lib/markdown';
-import { firstSentence, hostOf, isFootnote, isHttp, officialSites } from '../lib/text';
+import { firstSentence, hostOf, isFootnote, isHttp, officialSites, oneLine } from '../lib/text';
 import './guide.css';
 import './print.css';
 
@@ -34,9 +34,36 @@ const addsToBand = (text: string, band: string) => !['', band.toLowerCase()].inc
 /** The longest first sentence the verdict card shows, per field; a longer one is left to the section below, so the card
  * stays on the first screen at 360 x 640 without cutting a sentence. */
 const CARD_MAX = { summary: 250, composio: 120, stage: 80 };
-/** A Composio line on the card: its first sentence, or a link to the full text when that sentence is too long. */
-const CardLine = ({ text }: { text: string }) =>
-  firstSentence(text, CARD_MAX.composio) || <a href="#sec-composio">Read it in the Composio section</a>;
+/**
+ * A text on the verdict card: its first sentence when that is short enough, and a link to the section whenever the card does
+ * not show the whole text, so no warning drops off without a cue. With `band`, a sentence that only repeats the band is left out.
+ */
+function CardText({ text, max, href, band = '' }: { text: string; max: number; href: string; band?: string }) {
+  const full = oneLine(text);
+  const first = firstSentence(full, max);
+  const shown = addsToBand(first, band) ? first : '';
+  const more = shown !== full && addsToBand(full, band);
+  return (
+    <>
+      {shown}
+      {more && (
+        <>
+          {shown && ' '}
+          <a className="more" href={href}>
+            {shown ? 'More below' : 'Read it below'}
+          </a>
+        </>
+      )}
+    </>
+  );
+}
+/** A Composio line on the card, with its verify chip when the verifier downgraded or disputed it. */
+const CardLine = ({ claim }: { claim: Claim }) => (
+  <>
+    {(claim.verify === 'downgraded' || claim.verify === 'disputed') && <span className={`chip verify verify-${claim.verify}`}>{VERIFY_LABEL[claim.verify]}</span>}
+    <CardText text={claim.text} max={CARD_MAX.composio} href="#sec-composio" />
+  </>
+);
 /** The label a summary with no source of its own carries instead of a level chip. */
 const SummaryLabel = () => <span className="summary-label">{SUMMARY_LABEL}</span>;
 /** True while a run is live: a claim still pending is being checked, not left unchecked. */
@@ -197,7 +224,7 @@ export default function GuideView({ guide, live = false }: { guide: Guide; live?
           <p className="summary">
             {/* A hand-checked guide's headline sums up its checked claims, so it carries no Unverified or downgraded chip here; the chips stay in "Verdict in full". */}
             {isSynthesis(body.summary) || meta.badge === 'hand_checked' ? <SummaryLabel /> : <span className={`chip level level-${body.summary.level}`}>{LEVEL_LABEL[body.summary.level]}</span>}{' '}
-            {firstSentence(body.summary.text, CARD_MAX.summary) || <a href="#sec-verdict">Read the verdict in full</a>}
+            <CardText text={body.summary.text} max={CARD_MAX.summary} href="#sec-verdict" />
           </p>
           {body.tracks.length > 1 && (
             <label className="track-switch">
@@ -211,6 +238,12 @@ export default function GuideView({ guide, live = false }: { guide: Guide; live?
               </select>
             </label>
           )}
+          {/* A select cannot wrap, so on a phone the chosen track's whole name sits under it. */}
+          {body.tracks.length > 1 && (
+            <p className="track-full" aria-hidden="true">
+              {track.name}
+            </p>
+          )}
           <p className="verdict-line">
             <strong>{DIFFICULTY_LABEL[track.difficulty]}</strong> · {COST_LABEL[track.cost_to_unlimited]}
           </p>
@@ -219,8 +252,10 @@ export default function GuideView({ guide, live = false }: { guide: Guide; live?
               <li key={k} className={`stage band-${track.stages[k].band}`}>
                 <span className="stage-name">{STAGE_LABEL[k]}</span>
                 <strong className="band">{BAND_LABEL[track.stages[k].band]}</strong>
-                {addsToBand(track.stages[k].time.text, BAND_LABEL[track.stages[k].band]) && firstSentence(track.stages[k].time.text, CARD_MAX.stage) && (
-                  <span className="stage-time">{firstSentence(track.stages[k].time.text, CARD_MAX.stage)}</span>
+                {addsToBand(track.stages[k].time.text, BAND_LABEL[track.stages[k].band]) && (
+                  <span className="stage-time">
+                    <CardText text={track.stages[k].time.text} max={CARD_MAX.stage} href="#sec-verdict" band={BAND_LABEL[track.stages[k].band]} />
+                  </span>
                 )}
               </li>
             ))}
@@ -236,15 +271,15 @@ export default function GuideView({ guide, live = false }: { guide: Guide; live?
           <dl>
             <dt>Today</dt>
             <dd>
-              <CardLine text={body.composio.today.text} />
+              <CardLine claim={body.composio.today} />
             </dd>
             <dt className="wide-only">Move when</dt>
             <dd className="wide-only">
-              <CardLine text={body.composio.move_when.text} />
+              <CardLine claim={body.composio.move_when} />
             </dd>
             <dt className="wide-only">Own OAuth app</dt>
             <dd className="wide-only">
-              <CardLine text={body.composio.own_vs_managed.text} />
+              <CardLine claim={body.composio.own_vs_managed} />
             </dd>
           </dl>
           )}

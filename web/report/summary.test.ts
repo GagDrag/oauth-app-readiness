@@ -2,7 +2,9 @@ import { describe, expect, it } from 'vitest';
 import { Report, type EvalRow, type EvalRun } from '../../shared/report';
 import realReport from '../../data/report.json';
 import batchResults from '../../data/batch/results.json';
-import { batchLine, examples } from './summary';
+import { readdirSync, readFileSync } from 'node:fs';
+import { Guide, verifiedShare } from '../../shared/guide';
+import { batchLine, draftLine, examples, REVERIFY, reverifyText } from './summary';
 import { agentLine, cellOutcome, headline, history, isLive, LIVE_FILE, liveRun, runLine, summarize } from './summary';
 
 const row = (slug: string, field: string, expected: string, got: string, agree: boolean, scored?: boolean): EvalRow =>
@@ -184,7 +186,20 @@ describe('what checking the guides changed', () => {
       { outcome: 'written', cost_usd: 0.4, seconds: 60, claims: 10, confirmed: 2 },
       { outcome: 'failed', cost_usd: 0.9, seconds: 99, claims: 0, confirmed: 0 },
     ] });
-    expect(line).toBe('The batch of agent drafts: 2 of 3 written, 1.50 USD in all, a median of 0.30 USD and 50.0 s per guide. The verifier confirmed 10 of their 20 claims with a web source (50.0%), and 1 drafts have under half their claims confirmed.');
+    expect(line).toBe('The batch of agent drafts: 2 of 3 written, 1.50 USD in all, a median of 0.30 USD and 50.0 s per guide.');
     expect(batchLine(batchResults)).toMatch(/^The batch of agent drafts: \d+ of 87 written/);
+  });
+  it('counts the drafts as the library holds them: today 1,437 of 2,218 confirmed and 16 under half, read from the draft files', () => {
+    const dir = 'data/batch/guides';
+    const rows = readdirSync(dir).map((f) => {
+      const g = Guide.parse(JSON.parse(readFileSync(`${dir}/${f}`, 'utf8')));
+      return { badge: g.meta.badge, verified: verifiedShare(g) };
+    });
+    expect(draftLine(rows)).toBe('The 87 agent drafts in the library: the verifier confirmed 1,437 of their 2,218 claims with a web source (64.8%), and 16 have under half their claims confirmed.');
+    expect(draftLine([{ badge: 'hand_checked', verified: { n: 1, m: 9 } }])).toBe('');
+    // The typed re-verify figures agree with the drafts as they are now.
+    expect(REVERIFY.after).toBe(rows.reduce((s, r) => s + r.verified.n, 0));
+    expect(REVERIFY.of).toBe(rows.reduce((s, r) => s + r.verified.m, 0));
+    expect(reverifyText()).toContain('re-checked all 320 claims: 92 confirmed, 50 downgraded, 2 disputed, 176 still could not be re-checked. The drafts went from 1,345 to 1,437 confirmed of 2,218');
   });
 });

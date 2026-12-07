@@ -110,9 +110,29 @@ describe('the verdict card headline', () => {
   it('shows the first whole sentence, or a link to the section when it is too long, never a cut one', () => {
     expect(summaryP(synthesis)).toContain('Use the managed app now.');
     expect(summaryP(synthesis)).not.toContain('months of review');
+    // The rest of the text is not shown, so the card says where it is.
+    expect(summaryP(synthesis)).toContain('<a class="more" href="#sec-verdict">More below</a>');
     const long = withBody({ summary: claim(`${'Very long words '.repeat(20)}end.`), composio: { ...testGuide.body.composio, today: claim(`${'Long '.repeat(40)}end.`) } });
-    expect(summaryP(long)).toContain('href="#sec-verdict"');
-    expect(card(long)).toContain('<a href="#sec-composio">Read it in the Composio section</a>');
+    expect(summaryP(long)).toContain('<a class="more" href="#sec-verdict">Read it below</a>');
+    expect(card(long)).toContain('<a class="more" href="#sec-composio">Read it below</a>');
     expect(card(long)).not.toContain('…');
+  });
+
+  it('adds no link when the card shows the whole text', () => {
+    const whole = withBody({ summary: claim('Easy to start.') });
+    expect(summaryP(whole)).not.toContain('class="more"');
+  });
+
+  it('tests the shown sentence of a stage against its band: no "Minutes / Minutes.", and a link to the rest', () => {
+    const g = structuredClone(testGuide);
+    g.body.tracks[0].stages.own_account = { band: 'minutes', time: claim('Minutes. Publish the app before verification.'), conditions: [] };
+    const stage = card(Guide.parse(g)).match(/<li class="stage band-minutes">.*?<\/li>/)![0];
+    expect(stage).not.toContain('Minutes.');
+    expect(stage).toContain('<a class="more" href="#sec-verdict">Read it below</a>');
+  });
+
+  it('marks a downgraded Composio line on the card', () => {
+    const g = withBody({ composio: { ...testGuide.body.composio, today: { ...claim('Managed app works.'), verify: 'downgraded' } } });
+    expect(card(g)).toMatch(/<dd><span class="chip verify verify-downgraded">downgraded<\/span>Managed app works\.<\/dd>/);
   });
 });

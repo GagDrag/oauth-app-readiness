@@ -91,18 +91,18 @@ describe('scopeLine', () => {
 });
 
 describe('verifiedNote', () => {
-  const v = (n: number, m: number, unreadable?: number) => verifiedNote({ verified: { n, m }, unreadable });
-  it('says pages unreadable when over half the claims could not be re-checked', () => {
+  const v = (n: number, m: number, unreadable?: number | null) => verifiedNote({ verified: { n, m }, unreadable });
+  it('names the larger cause when under half the claims are confirmed', () => {
     expect(v(3, 20, 11)).toBe('pages unreadable');
-  });
-  it('says most claims are not backed when over half were read and not confirmed', () => {
+    expect(v(25, 62, 30)).toBe('pages unreadable'); // xero: 30 unreadable, 7 read and not confirmed
     expect(v(0, 28, 2)).toBe('most claims not backed by their source');
-    expect(v(2, 30, 0)).toBe('most claims not backed by their source');
+    expect(v(12, 31, 5)).toBe('most claims not backed by their source');
   });
-  it('says nothing for a sound count, a 50-50 split, or a row without the unreadable count', () => {
+  it('says nothing at half or more confirmed, or without the unreadable count (null or absent)', () => {
     expect(v(20, 28, 2)).toBe('');
     expect(v(5, 10, 5)).toBe('');
     expect(v(0, 28)).toBe('');
+    expect(v(0, 28, null)).toBe('');
     expect(verifiedNote({ verified: null, unreadable: 3 })).toBe('');
   });
 });
