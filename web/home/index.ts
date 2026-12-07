@@ -20,19 +20,20 @@ export type IndexRow = {
   difficulty: Difficulty | null;
   composio_status: Status;
   verified: { n: number; m: number } | null;
+  badge: Guide['meta']['badge'] | null; // null: on the list, no guide yet
 };
 
-/** Guides first, by app name; then list entries that have no guide yet, in priority order. */
+/** Hand-checked guides, then agent drafts, each by app name; then list entries that have no guide yet, in priority order. */
 export function mergeIndex(guides: GuideRow[], list: ListEntry[]): IndexRow[] {
   const have = new Set(guides.map((g) => g.slug));
   return [
     ...[...guides]
-      .sort((a, b) => a.app.localeCompare(b.app))
-      .map((g) => ({ slug: g.slug, app: g.app, guide: BADGE_LABEL[g.badge], difficulty: g.difficulty, composio_status: g.composio_status, verified: g.verified })),
+      .sort((a, b) => Number(b.badge === 'hand_checked') - Number(a.badge === 'hand_checked') || a.app.localeCompare(b.app))
+      .map((g) => ({ slug: g.slug, app: g.app, guide: BADGE_LABEL[g.badge], difficulty: g.difficulty, composio_status: g.composio_status, verified: g.verified, badge: g.badge })),
     ...[...list]
       .sort((a, b) => a.rank - b.rank)
       .filter((e) => !have.has(e.slug))
-      .map((e) => ({ slug: e.slug, app: e.app, guide: 'Generate on demand', difficulty: null, composio_status: e.composio_status, verified: null })),
+      .map((e) => ({ slug: e.slug, app: e.app, guide: 'Generate on demand', difficulty: null, composio_status: e.composio_status, verified: null, badge: null })),
   ];
 }
 

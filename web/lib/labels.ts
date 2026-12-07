@@ -79,6 +79,6 @@ export const FIELD_LABEL: Record<string, string> = {
   fact_5: 'Key fact 5',
 };
 export const labelOf = (labels: Record<string, string>, key: string) => labels[key] ?? key.replaceAll('_', ' ');
-export const BADGE_LABEL: Record<Guide['meta']['badge'], string> = { hand_checked: 'Hand-checked', agent_generated: 'Agent-generated' };
+export const BADGE_LABEL: Record<Guide['meta']['badge'], string> = { hand_checked: 'Hand-checked', agent_generated: 'Agent draft, not hand-checked' };
 export const STAGES = ['own_account', 'limited', 'unlimited'] as const;
 export const RECONNECT = 'Moving to your own OAuth app makes every connected user reconnect.';

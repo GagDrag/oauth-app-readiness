@@ -18,7 +18,7 @@ export function toMarkdown(guide: Guide): string {
   return [
     `# ${oneLine(meta.app)}`,
     '',
-    `${BADGE_LABEL[meta.badge]} guide · ${share.n} of ${share.m} claims confirmed · checked ${meta.checked_on}`,
+    `${BADGE_LABEL[meta.badge]} · ${share.n} of ${share.m} claims confirmed · checked ${meta.checked_on}`,
     '',
     claim(body.summary),
     '',
