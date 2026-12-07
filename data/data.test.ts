@@ -17,10 +17,13 @@ describe('data/guides', () => {
     const g = Guide.parse(JSON.parse(readFileSync(`${dir}/${f}`, 'utf8')));
     const file = `data/field-notes/${f}`;
     expect(g.meta.field_notes).toEqual(existsSync(file) ? JSON.parse(readFileSync(file, 'utf8')) : []);
-    const notes = new Map(g.meta.field_notes.map((n) => [`#fn-${n.id}`, `${n.did} ${n.saw}`]));
+    // Newline join: a quote may not run from did into saw.
+    const notes = new Map(g.meta.field_notes.map((n) => [`#fn-${n.id}`, `${n.did}\n${n.saw}`]));
     for (const { path, claim } of claimsOf(g))
-      for (const s of claim.sources.filter((s) => s.url.startsWith('#fn-') && s.quote.trim()))
-        expect(notes.get(s.url), `${path} ${s.url}`).toContain(s.quote);
+      for (const s of claim.sources.filter((s) => s.url.startsWith('#fn-'))) {
+        expect(notes.has(s.url), `${path} ${s.url} has no note`).toBe(true);
+        if (s.quote.trim()) expect(notes.get(s.url), `${path} ${s.url}`).toContain(s.quote);
+      }
   });
 });
 

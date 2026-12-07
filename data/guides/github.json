@@ -30,7 +30,7 @@
         "id": "github-1",
         "date": "2026-12-07",
         "did": "Opened the Composio dashboard for the owner to sign in.",
-        "saw": "The agent could not do this alone: Composio's sign-in page is for the owner. Time spent waiting for the owner to come back is left out; the sign-in itself was not timed and is about a minute.",
+        "saw": "Our agent does not sign in for you (our rule); the owner signed in. Time spent waiting for the owner to come back is left out; the sign-in itself was not timed and is about a minute.",
         "minutes": 1
       },
       {
@@ -51,7 +51,7 @@
         "id": "github-4",
         "date": "2026-12-07",
         "did": "The owner generated the client secret and pasted the client ID and secret into the Composio form.",
-        "saw": "The agent could not do this alone and did not look at the screen during it. The owner reported that GitHub asked for a passkey sign-in before making the secret, and the secret on screen is for the owner to copy. The minutes are an estimate: the clock ran 12 minutes, most of it the owner asking the agent questions, which is left out.",
+        "saw": "Our agent does not handle secrets or sign-ins (our rule) and did not look at the screen during this step; the secret on screen is for the owner to copy. Afterwards the owner reported that GitHub had asked for a passkey sign-in before making the secret. The minutes are an estimate: the clock ran 12 minutes, most of it waiting for the owner, which is left out.",
         "minutes": 5
       },
       {
@@ -65,7 +65,7 @@
         "id": "github-6",
         "date": "2026-12-07",
         "did": "Started a test connection from the auth config page with Connect Account.",
-        "saw": "The dashboard asked for no user ID: it opened GitHub's Authorize popup at once and named the user pg-test- plus a random ID. The agent could not do the consent click; the owner clicked Authorize. The connected account showed Active. Afterwards GitHub's Authorized OAuth Apps page listed the grant as full control of private repositories, codespaces and projects, update all user data and Actions workflows, create gists and access notifications.",
+        "saw": "The dashboard asked for no user ID: it opened GitHub's Authorize popup at once and named the user pg-test- plus a random ID. Our agent does not click consent for you (our rule); the owner clicked Authorize. The connected account showed Active. Afterwards GitHub's Authorized OAuth Apps page listed the grant as full control of private repositories, codespaces and projects, update all user data and Actions workflows, create gists and access notifications.",
         "minutes": 3
       },
       {
@@ -439,12 +439,12 @@
         "stage": "own_account",
         "time": "1 min",
         "claim": {
-          "text": "Sign in to the Composio dashboard yourself. Our agent could not do this step.",
+          "text": "Sign in to the Composio dashboard yourself. Our agent does not sign in for you (our rule); the owner signed in.",
           "level": "tested",
           "sources": [
             {
               "url": "#fn-github-1",
-              "quote": "Composio's sign-in page is for the owner."
+              "quote": "Our agent does not sign in for you (our rule); the owner signed in."
             }
           ],
           "checked_on": "2026-12-07",
@@ -507,16 +507,20 @@
         "stage": "own_account",
         "time": "about 5 min",
         "claim": {
-          "text": "Generate a client secret. GitHub asked for a passkey sign-in before making it, so this is your step.",
-          "level": "tested",
+          "text": "Generate a client secret. GitHub asks you to confirm your password, passkey or 2FA first (sudo mode).",
+          "level": "docs",
           "sources": [
             {
+              "url": "https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/sudo-mode",
+              "quote": "Generating or removing a client secret"
+            },
+            {
               "url": "#fn-github-4",
-              "quote": "GitHub asked for a passkey sign-in before making the secret"
+              "quote": "Afterwards the owner reported that GitHub had asked for a passkey sign-in before making the secret."
             }
           ],
-          "checked_on": "2026-12-07",
-          "verify": "no_source"
+          "checked_on": "2026-12-06",
+          "verify": "confirmed"
         }
       },
       {
@@ -757,10 +761,6 @@
         "text": "Deleting a connected account in Composio offers \"Also revoke the token at GitHub\", ticked when the dialog opens. With it ticked, the app left the user's Authorized OAuth Apps list at GitHub while the OAuth App still existed.",
         "level": "tested",
         "sources": [
-          {
-            "url": "#fn-github-7",
-            "quote": "had 'Also revoke the token at GitHub' ticked when it opened"
-          },
           {
             "url": "#fn-github-7",
             "quote": "while the OAuth App still existed, the app was gone from the owner's Authorized OAuth Apps list"

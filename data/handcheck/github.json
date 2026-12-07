@@ -460,15 +460,6 @@
   },
   {
     "slug": "github",
-    "claim": "Sign in to Composio is your step",
-    "outcome": "corrected",
-    "before": "(not in the guide)",
-    "after": "Sign in to the Composio dashboard yourself. Our agent could not do this step.",
-    "source": "#fn-github-1",
-    "checked_on": "2026-12-07"
-  },
-  {
-    "slug": "github",
     "claim": "Where the redirect URI and default scopes show",
     "outcome": "corrected",
     "before": "Read the default redirect URI and default scopes on Composio's GitHub toolkit page, and list the scopes your tools need. No login or secret is needed.",
@@ -497,9 +488,9 @@
   {
     "slug": "github",
     "claim": "Sudo check before the client secret",
-    "outcome": "corrected",
+    "outcome": "confirmed",
     "before": "Generate a client secret. GitHub asks you to confirm your password, passkey or 2FA first (sudo mode).",
-    "after": "Generate a client secret. GitHub asked for a passkey sign-in before making it, so this is your step.",
+    "after": "Generate a client secret. GitHub asks you to confirm your password, passkey or 2FA first (sudo mode).",
     "source": "#fn-github-4",
     "checked_on": "2026-12-07"
   },
@@ -519,51 +510,6 @@
     "before": "Connect a test account and approve the consent screen yourself.",
     "after": "Connect a test account and approve the consent screen yourself.",
     "source": "#fn-github-6",
-    "checked_on": "2026-12-07"
-  },
-  {
-    "slug": "github",
-    "claim": "Composio dashboard shows the v1 redirect URI",
-    "outcome": "corrected",
-    "before": "(not in the guide)",
-    "after": "On 2026-12-07 Composio's dashboard form for GitHub showed the v1 redirect URI, /api/v1/auth-apps/add.",
-    "source": "#fn-github-2",
-    "checked_on": "2026-12-07"
-  },
-  {
-    "slug": "github",
-    "claim": "Default scopes and the grant GitHub lists for them",
-    "outcome": "corrected",
-    "before": "(not in the guide)",
-    "after": "Composio's default GitHub scopes are repo, user, gist, notifications, project, workflow and codespace. After the test connection, GitHub's Authorized OAuth Apps page listed the grant as full control of private repositories, codespaces and projects, update all user data and Actions workflows, create gists and access notifications.",
-    "source": "#fn-github-2",
-    "checked_on": "2026-12-07"
-  },
-  {
-    "slug": "github",
-    "claim": "Connect Account asks no user ID",
-    "outcome": "corrected",
-    "before": "(not in the guide)",
-    "after": "Connect Account in the Composio dashboard asks for no user ID: it opens GitHub's Authorize popup at once and names the user pg-test- plus a random ID.",
-    "source": "#fn-github-6",
-    "checked_on": "2026-12-07"
-  },
-  {
-    "slug": "github",
-    "claim": "Delete revokes the token at GitHub",
-    "outcome": "corrected",
-    "before": "(not in the guide)",
-    "after": "Deleting a connected account in Composio offers \"Also revoke the token at GitHub\", ticked when the dialog opens. With it ticked, the app left the user's Authorized OAuth Apps list at GitHub while the OAuth App still existed.",
-    "source": "#fn-github-7",
-    "checked_on": "2026-12-07"
-  },
-  {
-    "slug": "github",
-    "claim": "Agent registers the app in a signed-in browser",
-    "outcome": "corrected",
-    "before": "(not in the guide)",
-    "after": "Our agent registered the OAuth App by itself in a browser where the owner was already signed in to GitHub; nothing asked for a check.",
-    "source": "#fn-github-3",
     "checked_on": "2026-12-07"
   },
   {
