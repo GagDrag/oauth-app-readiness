@@ -29,10 +29,10 @@ export function decide(i: DecideInput): Decision {
   return 'go';
 }
 
-/** DAILY_SPEND_CAP_USD, or 10 when it is missing or not a number. */
+/** DAILY_SPEND_CAP_USD as a number from 0 to 10; anything else is 10, so the var can only make the cap stricter. */
 export function capUsd(raw: string | undefined): number {
   const n = raw?.trim() ? Number(raw) : NaN;
-  return Number.isFinite(n) && n >= 0 ? n : 10;
+  return n >= 0 && n <= 10 ? n : 10;
 }
 
 /** IP_RUNS_PER_DAY as a whole number from 0 to 10; anything else is 10, so the var can only make the limit stricter. */

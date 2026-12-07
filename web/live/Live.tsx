@@ -16,7 +16,7 @@ const MESSAGES: Record<number, string> = {
   400: 'Type an app name or its URL, up to 100 characters.',
   403: 'The bot check did not pass. Select Try again to do it again.',
   409: 'Someone is generating this guide now. This page opens it as soon as it is ready.',
-  429: 'You have started the most new guides we allow per day. Guides in the library still load.',
+  429: "You have used today's new guides. Try again tomorrow, or browse the library.", // the same words as the API's ip_limited
   503: 'New guides are paused for today because the daily spending cap is reached. Guides in the library still load.',
 };
 const OTHER = 'Something went wrong on our side. Try again in a minute.';
