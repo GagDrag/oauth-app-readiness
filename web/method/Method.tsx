@@ -45,8 +45,8 @@ export default function Method() {
           not the same as Tested by us, which comes only from a real setup attempt.
         </li>
         <li>
-          Agent-generated: the live agent wrote the guide, and no person checked it against the sources. The verifier re-checked the claims it could, and the
-          guide shows how many were confirmed.
+          Agent draft, not hand-checked: the live agent wrote the guide, in the batch run over the most-requested apps or when someone asked for it on this
+          site, and no person checked it against the sources. The verifier re-checked the claims it could, and the guide shows how many were confirmed.
         </li>
       </ul>
 

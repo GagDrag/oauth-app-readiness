@@ -99,8 +99,12 @@ How a claim in a guide is supported: Tested by us, Docs say, Community reports, 
 _Avoid_: Confidence, score
 
 **Guide badge**:
-Says who stands behind a guide as a whole: Hand-checked (a person-directed pass against sources or a setup attempt) or Agent-generated (written and verified by the live agent only).
+Says who stands behind a guide as a whole: Hand-checked (a person-directed pass against sources or a setup attempt) or Agent draft (written and verified by the live agent only, in the batch or on demand). The badge text is the term itself, with "not hand-checked" added to Agent draft: "Hand-checked" and "Agent draft, not hand-checked". In code the two values are `hand_checked` and `agent_generated`; the code name is not shown to users.
 _Avoid_: Tier, quality label
+
+**Agent draft**:
+A guide with the Agent draft badge: the live agent wrote it and the verifier checked it, and no person checked it against the sources. Shown as "Agent draft, not hand-checked" (ADR 0012).
+_Avoid_: Agent-generated guide (in user-facing text), generated guide, unverified guide (Unverified is an evidence level)
 
 **Verified share**:
 How many of a guide's claims the verifier confirmed against the cited source, shown as "N of M".

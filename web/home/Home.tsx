@@ -6,6 +6,13 @@ import type { Status } from '../../shared/guide';
 import { DIFFICULTY_LABEL, STATUS_LABEL } from '../lib/labels';
 import Turnstile from '../live/Turnstile';
 import { filterIndex, mergeIndex, type GuideRow, type IndexRow, type ListEntry } from './index';
+
+// The three parts of the library, in the order mergeIndex sorts them.
+const GROUPS = [
+  { badge: 'hand_checked', heading: 'Hand-checked guides' },
+  { badge: 'agent_generated', heading: 'Agent drafts, not hand-checked' },
+  { badge: null, heading: 'Not generated yet' },
+] as const;
 import './home.css';
 
 type SiteStatus = { generation: 'open' | 'paused'; reason: string; turnstile_site_key: string };
@@ -114,8 +121,16 @@ export default function Home() {
                   <th scope="col">Verified</th>
                 </tr>
               </thead>
-              <tbody>
-                {shown.map((r) => (
+              {GROUPS.map(({ badge, heading }) => {
+                const group = shown.filter((r) => r.badge === badge);
+                return group.length === 0 ? null : (
+              <tbody key={heading}>
+                <tr>
+                  <th scope="rowgroup" colSpan={5}>
+                    {heading}
+                  </th>
+                </tr>
+                {group.map((r) => (
                   <tr key={r.slug}>
                     <th scope="row">{r.verified ? <Link to={`/g/${r.slug}`}>{r.app}</Link> : r.app}</th>
                     <td>{r.verified ? r.guide : <Link to={`/new?q=${encodeURIComponent(r.app)}`}>
@@ -128,6 +143,8 @@ export default function Home() {
                   </tr>
                 ))}
               </tbody>
+                );
+              })}
             </table>
           </div>
         )}
