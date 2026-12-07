@@ -225,7 +225,7 @@
             "conditions": [
               {
                 "text": "The app must be shared to Any workspace and submitted for review.",
-                "level": "docs",
+                "level": "unverified",
                 "sources": [
                   {
                     "url": "https://developers.asana.com/docs/share-your-app",
@@ -233,7 +233,7 @@
                   }
                 ],
                 "checked_on": "2026-12-07",
-                "verify": "unreachable"
+                "verify": "downgraded"
               }
             ]
           }
@@ -319,7 +319,7 @@
           }
         ],
         "checked_on": "2026-12-07",
-        "verify": "unreachable"
+        "verify": "confirmed"
       },
       {
         "text": "OAuth is required for apps that wish to be published to Asana's App Directory.",

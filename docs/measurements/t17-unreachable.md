@@ -26,6 +26,10 @@ A claim is counted once, under the cause of the source that now matches, else of
 
 "Quote not on the live page" includes translated or other-locale pages (a Google Translate proxy of Granola's docs, Stripe pages with `?locale=it-IT`), pages whose body is mostly rendered by JavaScript but pass the 200-character floor (support.google.com, docs.ramp.com, Gusto), two pages longer than the 300,000-character cut (lifted by `--all`), pages reworded since the search index read them (Box, Microsoft Learn, mentio.dev, singhamandeep.com), and quotes with a sentence left out and no "...".
 
+## Re-verify (2026-12-07)
+
+The 320 claims were re-checked with this code (`verify-guide.ts --unreachable --all --write` on the 71 drafts that had any): **92 confirmed, 50 downgraded, 2 disputed, 176 still "could not re-check"**, for 0.065 USD. The library went from 1,345 to 1,437 confirmed of 2,218, median share 65.4% to 70.4%, drafts under half from 20 to 16. Vercel's 28 were all downgraded. Details: docs/measurements/t17.md.
+
 ## What changed
 
 - The quote check (`findQuote` in `agent/verify.ts`): when the whole quote is not on the page, it is split into pieces at line breaks and "..." (the word cut at each "..." dropped). It is found when every piece of 4 words or more is on the page (exact or 90% fuzzy), in page order, and those pieces hold at least two thirds of the quote's words. Pieces under 4 words are not checked. The model gets only the pieces that were found, each with the page text around it, and the prompt says that excerpts of one source may be separate passages, not to be joined into a fact no single excerpt states. A quote found whole is matched as before.

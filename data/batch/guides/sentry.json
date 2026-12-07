@@ -586,7 +586,7 @@
     "blockers": [
       {
         "text": "Sentry's partnership-platform OAuth route requires Sentry to register your application before you implement OAuth, and gives partnership-platform@sentry.io as the contact.",
-        "level": "docs",
+        "level": "unverified",
         "sources": [
           {
             "url": "https://docs.sentry.io/product/partnership-platform/oauth-integration/",
@@ -594,7 +594,7 @@
           }
         ],
         "checked_on": "2026-12-07",
-        "verify": "unreachable"
+        "verify": "downgraded"
       }
     ],
     "agent_can": [

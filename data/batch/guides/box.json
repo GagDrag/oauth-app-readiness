@@ -218,7 +218,7 @@
           }
         ],
         "checked_on": "2026-12-07",
-        "verify": "unreachable"
+        "verify": "confirmed"
       },
       {
         "text": "To list, the app must be production-ready and use OAuth 2.0.",
@@ -230,7 +230,7 @@
           }
         ],
         "checked_on": "2026-12-07",
-        "verify": "unreachable"
+        "verify": "confirmed"
       },
       {
         "text": "After a publishing request, the Box Partner team reviews it as soon as possible, with no stated timeframe.",
@@ -372,7 +372,7 @@
       },
       {
         "text": "A third-party guide says scope changes don't take effect until the app is re-authorised by admins with Reauthorize in Platform Apps.",
-        "level": "community",
+        "level": "unverified",
         "sources": [
           {
             "url": "https://verapli.com/guides/box/app",
@@ -380,7 +380,7 @@
           }
         ],
         "checked_on": "2026-12-07",
-        "verify": "unreachable"
+        "verify": "downgraded"
       },
       {
         "text": "The Box \"Ask question\" tool requires the manage_ai scope.",

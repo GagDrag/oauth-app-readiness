@@ -170,7 +170,7 @@
               },
               {
                 "text": "Apps configured with all scopes will not be approved for public listing",
-                "level": "docs",
+                "level": "unverified",
                 "sources": [
                   {
                     "url": "https://developer.bigcommerce.com/api-docs/apps/guide/developer-portal",
@@ -178,7 +178,7 @@
                   }
                 ],
                 "checked_on": "2026-12-07",
-                "verify": "unreachable"
+                "verify": "downgraded"
               }
             ]
           }
@@ -251,7 +251,7 @@
           }
         ],
         "checked_on": "2026-12-07",
-        "verify": "unreachable"
+        "verify": "confirmed"
       }
     ],
     "listing": [
@@ -303,7 +303,7 @@
       },
       {
         "text": "Merchants must approve all scopes to install and cannot pick and choose scopes.",
-        "level": "docs",
+        "level": "unverified",
         "sources": [
           {
             "url": "http://docs.bigcommerce.com/developer/docs/integrations/apps/tutorial-single-click-app/3-single-click-auth",
@@ -311,7 +311,7 @@
           }
         ],
         "checked_on": "2026-12-07",
-        "verify": "unreachable"
+        "verify": "disputed"
       }
     ],
     "steps": [
@@ -329,7 +329,7 @@
             }
           ],
           "checked_on": "2026-12-07",
-          "verify": "unreachable"
+          "verify": "confirmed"
         }
       },
       {
@@ -398,7 +398,7 @@
             }
           ],
           "checked_on": "2026-12-07",
-          "verify": "unreachable"
+          "verify": "confirmed"
         }
       },
       {
@@ -426,7 +426,7 @@
         "need": "required",
         "claim": {
           "text": "The app must request only the OAuth scopes its functionality needs.",
-          "level": "docs",
+          "level": "unverified",
           "sources": [
             {
               "url": "https://developer.bigcommerce.com/api-docs/apps/guide/developer-portal",
@@ -434,7 +434,7 @@
             }
           ],
           "checked_on": "2026-12-07",
-          "verify": "unreachable"
+          "verify": "downgraded"
         }
       },
       {
@@ -492,7 +492,7 @@
     "blockers": [
       {
         "text": "Registering the app, setting scopes and submitting for review are Developer Portal web console steps that a human must do.",
-        "level": "community",
+        "level": "unverified",
         "sources": [
           {
             "url": "https://www.platformappstores.com/categories/ecommerce-storefront-platforms/bigcommerce-apps",
@@ -500,7 +500,7 @@
           }
         ],
         "checked_on": "2026-12-07",
-        "verify": "unreachable"
+        "verify": "downgraded"
       }
     ],
     "agent_can": []
