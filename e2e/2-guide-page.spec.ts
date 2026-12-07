@@ -58,8 +58,12 @@ test('every guide in the library', async ({ page, request }, info) => {
   const results: { slug: string; problems: string[] }[] = [];
   for (const slug of slugs) {
     errors.length = 0;
-    await page.goto('/g/' + slug);
-    const found = await page.locator('section.verdict').waitFor({ timeout: 10_000 }).then(() => true, () => false);
+    const load = async () => {
+      await page.goto('/g/' + slug);
+      return page.locator('section.verdict').waitFor({ timeout: 10_000 }).then(() => true, () => false);
+    };
+    // One retry: a single blank load (seen once, the app shell itself missing) is a network blip; two in a row fail.
+    const found = (await load()) || (info.annotations.push({ type: 'retried', description: slug }), await load());
     const p = found ? problems(await measure(page), vp, errors) : ['the guide did not load'];
     if (p.length) await page.screenshot({ path: info.outputPath(`${slug}.png`) });
     results.push({ slug, problems: p });
