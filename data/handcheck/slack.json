@@ -340,5 +340,23 @@
     "after": "difficulty: review_for_public_use",
     "source": "https://docs.slack.dev/slack-marketplace/slack-marketplace-review-guide",
     "checked_on": "2026-12-07"
+  },
+  {
+    "slug": "slack",
+    "claim": "Where the redirect URI and default scopes show",
+    "outcome": "corrected",
+    "before": "Read the default redirect URI and default scopes from the auth fields on Composio's Slack toolkit page, and list the scopes your tools need. No login or secret is needed.",
+    "after": "In a Composio session you are signed in to, open Auth Configs, Create, Slack, Your Own Credentials. The form shows the redirect URI and the default scopes.",
+    "source": "#fn-slack-3",
+    "checked_on": "2026-12-08"
+  },
+  {
+    "slug": "slack",
+    "claim": "Test connection and own consent",
+    "outcome": "confirmed",
+    "before": "Connect your own workspace and approve the consent screen yourself.",
+    "after": "Connect your own workspace and approve the consent screen yourself.",
+    "source": "#fn-slack-7",
+    "checked_on": "2026-12-08"
   }
 ]

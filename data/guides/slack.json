@@ -52,7 +52,71 @@
         ]
       }
     ],
-    "field_notes": [],
+    "field_notes": [
+      {
+        "id": "slack-1",
+        "date": "2026-12-08",
+        "did": "Opened the Slack Developer Program page; the owner signed in and joined the program.",
+        "saw": "Our agent does not sign in for you (our rule); the owner signed in and joined. The program dashboard then said: 'Please join a paid plan workspace or provide a payment method for your developer workspace to provision a sandbox.' Not timed; the minutes are the clock from the hand-over to the owner's 'done'.",
+        "minutes": 7
+      },
+      {
+        "id": "slack-2",
+        "date": "2026-12-08",
+        "did": "Provisioned a developer sandbox: a name, password-free sign-in, an empty sandbox.",
+        "saw": "The agent did this alone, and no card was asked for, despite the dashboard text. The sandbox was listed at once as a basic sandbox that archives in 29 days; the page shows limits of 2 active sandboxes and 10 new sandboxes a month. The basic-sandbox note says that a paid plan workspace or a payment method unlocks more advanced features ('you won't be charged, it just confirms you're a human'); nobody added one.",
+        "minutes": 2
+      },
+      {
+        "id": "slack-3",
+        "date": "2026-12-08",
+        "did": "Opened Auth Configs, Create, Slack, Your Own Credentials in Composio, and read the form.",
+        "saw": "Composio lists Slack and a separate Slackbot toolkit. The Slack form shows the v1 redirect URI (/api/v1/auth-apps/add), a Verification Token field, not marked required, that it says is required to enable Slack triggers, and 47 default scopes in one list, not split into bot and user scopes, from calls:read to users:write, including chat:write, search:read and users:read.email.",
+        "minutes": 2
+      },
+      {
+        "id": "slack-4",
+        "date": "2026-12-08",
+        "did": "Tried to create the app at api.slack.com/apps, which needs a session in the sandbox.",
+        "saw": "The workspace list offered only 'Add new workspace'. The owner reported that signing in kept looping back to the sign-in page. Opening the sandbox's own address showed 'Sign in to the Slack Developer sandbox'; there the owner signed in with an emailed code, first in their own Chrome and then in the agent's browser, and the sandbox appeared in the list. The minutes run from the owner's return to the sign-in; 21 minutes before that, when the owner was away or stuck, are left out.",
+        "minutes": 12
+      },
+      {
+        "id": "slack-5",
+        "date": "2026-12-08",
+        "did": "Created the app from a pasted manifest: a name, the Composio redirect URI and Composio's 47 scopes as user token scopes, token rotation off.",
+        "saw": "The Create dialog offers templates (AI agent, Starter app), 'Paste a manifest', 'Pick features' and a prompt for a coding agent. Slack accepted all 47 scopes as user scopes. The last button is 'Create and Install': the agent's click created the app and installed it in the sandbox, and the agent saw no approval page. The owner reported clicking Allow at about that time; the agent did not see where.",
+        "minutes": 4
+      },
+      {
+        "id": "slack-6",
+        "date": "2026-12-08",
+        "did": "The owner copied the client ID and client secret from Basic Information into the Composio form.",
+        "saw": "Our agent does not handle secrets (our rule) and did not look at the screen during this step; afterwards it checked only that both fields were filled, and left the Verification Token empty. Not timed; the minutes are the clock from the hand-over to the owner's 'done'.",
+        "minutes": 3
+      },
+      {
+        "id": "slack-7",
+        "date": "2026-12-08",
+        "did": "Saved the auth config and started a test connection with Connect Account.",
+        "saw": "The agent saved it alone; it shows as Custom, OAuth2, Enabled. Connect Account asked for no user ID and opened Slack's consent popup, which the agent read before the owner clicked: it said the app was created by a member of the workspace, that it can view content and info about you, about channels and conversations and about your workspace, and perform actions as you, in channels and conversations and in your workspace, and that allowing also agrees to the app's privacy agreement and terms. Our agent does not click consent for you (our rule); the owner clicked Allow. The connected account showed Active.",
+        "minutes": 2
+      },
+      {
+        "id": "slack-8",
+        "date": "2026-12-08",
+        "did": "Opened Manage Distribution read-only and clicked nothing.",
+        "saw": "There was no checklist and no 'Activate Public Distribution' button. The page says: 'Public distribution is disabled for apps that are created in a Slack Developer Sandbox.' It offers an Add to Slack button and a URL for the sandbox workspace, and org-wide installation inside the sandbox's grid. The Slack Marketplace steps in the menu were greyed out.",
+        "minutes": 1
+      },
+      {
+        "id": "slack-9",
+        "date": "2026-12-08",
+        "did": "Cleanup: deleted the connected account, then the auth config, then the Slack app.",
+        "saw": "The agent did this alone. The dialog for deleting the connected account had 'Also revoke the token at Slack' ticked when it opened, and Composio then reported 'Revoked the token at Slack.' Slack's Delete App dialog warns that all existing tokens become invalid and that it cannot be undone. At the end Slack lists no readiness-test app, Composio lists no auth config, and the owner confirmed it on screen. The empty sandbox stays and archives on its own.",
+        "minutes": 2
+      }
+    ],
     "official_domains": [],
     "run": {
       "model": "",
@@ -543,28 +607,16 @@
         "stage": "own_account",
         "time": "2 min",
         "claim": {
-          "text": "Read the default redirect URI and default scopes from the auth fields on Composio's Slack toolkit page, and list the scopes your tools need. No login or secret is needed.",
-          "level": "unverified",
+          "text": "In a Composio session you are signed in to, open Auth Configs, Create, Slack, Your Own Credentials. The form shows the redirect URI and the default scopes.",
+          "level": "tested",
           "sources": [
             {
-              "url": "https://docs.composio.dev/toolkits/slack",
-              "quote": "Add this Redirect URL to your app's OAuth allow list."
-            },
-            {
-              "url": "https://docs.composio.dev/toolkits/slack",
-              "quote": "Scopes to request from the user, comma separated"
-            },
-            {
-              "url": "https://docs.composio.dev/toolkits/slack.md",
-              "quote": "enter `https://backend.composio.dev/api/v1/auth-apps/add`"
-            },
-            {
-              "url": "https://docs.composio.dev/toolkits/slack.md",
-              "quote": "The default auth config requests a broad set covering channels, groups, DMs, chat, files, reactions, pins, reminders, search, usergroups, and users."
+              "url": "#fn-slack-3",
+              "quote": "The Slack form shows the v1 redirect URI (/api/v1/auth-apps/add)"
             }
           ],
-          "checked_on": "2026-12-07",
-          "verify": "downgraded"
+          "checked_on": "2026-12-08",
+          "verify": "no_source"
         }
       },
       {
@@ -644,9 +696,14 @@
         "time": "1-2 min",
         "claim": {
           "text": "Connect your own workspace and approve the consent screen yourself.",
-          "level": "unverified",
-          "sources": [],
-          "checked_on": "2026-12-06",
+          "level": "tested",
+          "sources": [
+            {
+              "url": "#fn-slack-7",
+              "quote": "the owner clicked Allow. The connected account showed Active."
+            }
+          ],
+          "checked_on": "2026-12-08",
           "verify": "no_source"
         }
       },
@@ -926,6 +983,74 @@
         ],
         "checked_on": "2026-12-06",
         "verify": "confirmed"
+      },
+      {
+        "text": "On 2026-12-08 Composio's dashboard form for Slack showed the v1 redirect URI, /api/v1/auth-apps/add, and 47 default scopes in one list, not split into bot and user scopes. Slack accepted all 47 as user token scopes in a pasted manifest.",
+        "level": "tested",
+        "sources": [
+          {
+            "url": "#fn-slack-3",
+            "quote": "47 default scopes in one list, not split into bot and user scopes"
+          },
+          {
+            "url": "#fn-slack-5",
+            "quote": "Slack accepted all 47 scopes as user scopes."
+          }
+        ],
+        "checked_on": "2026-12-08",
+        "verify": "no_source"
+      },
+      {
+        "text": "The Developer Program dashboard says a paid plan workspace or a payment method is needed to provision a sandbox, but provisioning a basic sandbox asked for no card. A basic sandbox archives in 29 days.",
+        "level": "tested",
+        "sources": [
+          {
+            "url": "#fn-slack-1",
+            "quote": "Please join a paid plan workspace or provide a payment method for your developer workspace to provision a sandbox."
+          },
+          {
+            "url": "#fn-slack-2",
+            "quote": "no card was asked for, despite the dashboard text. The sandbox was listed at once as a basic sandbox that archives in 29 days"
+          }
+        ],
+        "checked_on": "2026-12-08",
+        "verify": "no_source"
+      },
+      {
+        "text": "To create an app in a new sandbox, sign in at the sandbox's own address with the emailed code. Until then the workspace list in Create app offers only \"Add new workspace\".",
+        "level": "tested",
+        "sources": [
+          {
+            "url": "#fn-slack-4",
+            "quote": "there the owner signed in with an emailed code, first in their own Chrome and then in the agent's browser, and the sandbox appeared in the list"
+          }
+        ],
+        "checked_on": "2026-12-08",
+        "verify": "no_source"
+      },
+      {
+        "text": "An app made in a developer sandbox cannot be distributed publicly: Manage Distribution shows no checklist and says \"Public distribution is disabled for apps that are created in a Slack Developer Sandbox.\"",
+        "level": "tested",
+        "sources": [
+          {
+            "url": "#fn-slack-8",
+            "quote": "There was no checklist and no 'Activate Public Distribution' button."
+          }
+        ],
+        "checked_on": "2026-12-08",
+        "verify": "no_source"
+      },
+      {
+        "text": "Deleting a connected account in Composio offers \"Also revoke the token at Slack\", ticked when the dialog opens; Composio then reports that it revoked the token.",
+        "level": "tested",
+        "sources": [
+          {
+            "url": "#fn-slack-9",
+            "quote": "had 'Also revoke the token at Slack' ticked when it opened, and Composio then reported 'Revoked the token at Slack.'"
+          }
+        ],
+        "checked_on": "2026-12-08",
+        "verify": "no_source"
       }
     ],
     "upcoming": [],
@@ -1017,6 +1142,26 @@
         "level": "unverified",
         "sources": [],
         "checked_on": "2026-12-06",
+        "verify": "no_source"
+      },
+      {
+        "text": "Our agent provisioned the sandbox, created the app from a manifest and saved the auth config by itself, once the owner had signed in to the sandbox. The owner signed in, copied the secret and clicked Allow.",
+        "level": "tested",
+        "sources": [
+          {
+            "url": "#fn-slack-2",
+            "quote": "The agent did this alone"
+          },
+          {
+            "url": "#fn-slack-5",
+            "quote": "the agent's click created the app and installed it in the sandbox"
+          },
+          {
+            "url": "#fn-slack-7",
+            "quote": "The agent saved it alone"
+          }
+        ],
+        "checked_on": "2026-12-08",
         "verify": "no_source"
       }
     ]
