@@ -1,10 +1,10 @@
 # How I used agents, in full
 
-I made the product and evidence decisions; agents did the volume. I set the rules: how much money each step may spend, what goes public, the product calls and the quality bar. A master session applied those rules: it ruled on review findings inside them, brought me every call outside them, and did the final test-merge. The five calls that changed the result are in the [README](../README.md#how-i-used-agents).
+Agents wrote the code, did the research and ran the first checks. I made the product and evidence calls; the five that changed the result are in the [README](../README.md#how-i-used-agents). I set the rules: how much money each step may spend, what goes public and the quality bar. A master session applied those rules: it ruled on review findings inside them, brought me every call outside them, and did the final test-merge.
 
-- The master session writes no code. It writes specs from my decisions, answers workers' questions, brings me the calls that are mine, and is the last check before a merge.
-- Builders work each on its own branch and worktree, under a written spec and a ticket ([docs/agents/specs/](agents/specs/), 42 specs; [docs/tickets/](tickets/)). Each spec that spends API money sets a cap.
-- Every pull request gets an independent reviewer: a fresh agent that did not write the code, told to try to make it lie, to run the tests, to break new rules on purpose and see a test fail, and to make no API calls ([an example spec](agents/specs/ae-review-pr16.md)).
+- The master session writes no code. It writes each worker's brief from my instructions, answers workers' questions, brings me the calls that are mine, and is the last check before a merge.
+- Builders work each on its own branch and worktree, under a written spec and a ticket ([docs/agents/specs/](agents/specs/): 41 on main, and 59 once the pull request that adds ap to bj merges; [docs/tickets/](tickets/)). Most specs that spend API money set a cap; ac-t14, which ran the paid verifier over the 13 hand-checked guides, did not.
+- Every pull request but one was test-merged before it reached main (unit tests, typecheck, build, secret scan). Pull requests that changed the product, the guides or the agent also got an independent reviewer: a fresh agent that did not write the code, told to look for false claims in the change, to run the tests, to break new rules on purpose and see a test fail, and to make no API calls ([an example spec](agents/specs/ae-review-pr16.md)). Of the 48 merged pull requests, 30 had one. The other 18 were tests, docs, small follow-ups and the batch result data: #9 to #15, #17, #23, #25, #26, #28, #31, #33, #34, #37, #38 and #44.
 - Research workers found the provider facts, and an independent checker re-opened the riskiest claims.
 
 What my review process caught before merge:
@@ -17,7 +17,17 @@ What my review process caught before merge:
 
 What did not work:
 
+- The one pull request merged without a test-merge, #9, turned main red (1 of 225 tests failing) until #10 fixed it.
 - The master's rulings can be wrong, as the auth config case shows. Only the reviewer layer caught it.
 - Workers do not always hold a budget. The round 2 worker went 0.27 USD over its revised cap ([t16-round2.md](measurements/t16-round2.md), Money).
 - Tests written by agents checked too little at first. The first browser test checked 3 guides and missed 3 others with the same sideways-scroll bug at 360 px ([docs/e2e.md](e2e.md)).
-- Agents cannot log in for me, so I do the setup attempts myself in the browser.
+- Agents cannot log in for me, so the setup attempts are mine to do in the browser. **TO FILL (owner): what the setup attempts at GitHub, Google and Slack found, with links to their field notes.**
+
+## Other decisions
+
+- Three stages: your own account, limited outside use, unlimited use. The clock stops at the production gate, and a marketplace listing gets its own line ([ADR 0002](adr/0002-clock-two-ends-at-production-gate.md), [ADR 0010](adr/0010-three-stages-and-schema-additions.md)).
+- Two model calls with a claim table between them. The research call writes one fact per line with its citations; the writer has no tools, cites claim ids, and a number guard drops numbers the claims do not hold ([spec section 6](spec.md)).
+- The guide shows first and the verifier runs after, so a claim can drop a level while you read, in exchange for a fast first view ([ADR 0004](adr/0004-evidence-levels-and-rules.md)).
+- The agent runs on Vercel. Workers Free allows 10 ms of CPU a request; with the agent inside, the Worker took 29 to 305 ms, and now 2 to 4 ms ([ADR 0011](adr/0011-agent-run-on-vercel.md), [cpu.md](measurements/cpu.md)).
+- Spend guards: each run reserves 0.60 USD when it starts, so parallel runs cannot pass the daily cap together while no run costs more than its reserve (the dearest so far cost 0.424 USD). A hand-checked guide is never re-run, and a draft is reused for 30 days ([ADR 0007](adr/0007-spend-limits.md), [worker/limits.ts](../worker/limits.ts)).
+- The agent brief with STOP lines ([ADR 0006](adr/0006-agent-brief-per-guide.md)).

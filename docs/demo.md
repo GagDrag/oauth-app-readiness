@@ -1,6 +1,6 @@
 # Demo, about six minutes
 
-About six minutes: 564 spoken words (about four minutes at 150 words a minute, less with the "skip if short on time" lines cut) plus about 25 clicks. I speak the lines in quote blocks. "Do" lines are what I click. Comments in `<!-- -->` hold the source of each number and are not read aloud. Lines marked "skip if short on time" can go. Live site: https://oauth-app-readiness.ojassuniljoshi.workers.dev
+About six minutes: 566 spoken words (about four minutes at 150 words a minute, less with the "skip if short on time" lines cut) plus about 25 clicks. I speak the lines in quote blocks. "Do" lines are what I click. Comments in `<!-- -->` hold the source of each number and are not read aloud. Lines marked "skip if short on time" can go. Live site: https://oauth-app-readiness.ojassuniljoshi.workers.dev
 
 ## 1. Open (0:00 to 0:30)
 
@@ -8,7 +8,7 @@ Do: start on the home page.
 
 > You're building an agent, and your users want to click "Connect Gmail". Behind that button sits an OAuth app at Google, and nobody tells you whether approval takes an hour or months. Composio's managed app lets you start today. This site tells you what your own app will take.
 >
-> The library has 100 apps. 13 are hand-checked against their sources. The other 87 are agent drafts, labelled as such, each showing how many of its claims the verifier confirmed.
+> The library has 100 seeded guides. 13 are hand-checked against their sources. The other 87 are agent drafts, labelled as such, each showing how many of its claims the verifier confirmed.
 
 <!-- docs/problem.md, first paragraphs; Hand-checked as defined on /method (web/method/Method.tsx); 13 + 87 and the label: docs/measurements/t17.md, ADR 0012, GLOSSARY.md "Agent draft" -->
 
@@ -18,7 +18,7 @@ Do: start on the home page.
 
 Do: open GitHub from the library. Point at the verdict card: "Self-serve", and the stages "Minutes", "No such stage", "Minutes".
 
-> GitHub is the easy end. Self-serve, no review, no fee. Your own app works in about five to twenty minutes. The wait is on your customer's side.
+> GitHub is the easy end. Self-serve, no review, no fee. The guide estimates five to twenty minutes for your own app. The wait is on your customer's side.
 
 Do: scroll to "Customer-side approval" and click "Quotes" on the first claim.
 
@@ -64,11 +64,11 @@ Do: press "Copy agent brief" and paste it into the open text editor. Point at th
 ## 4. Live generation (3:15 to 5:00)
 
 > Now name any app that isn't in the library. Before you do: in my last eval this agent got the difficulty right on 12 of 13 apps, every app got a guide, and it stated about a third of the specific facts a hand-checked guide has.
-<!-- docs/measurements/t27.md, run 5 (the hybrid agent of PR #42): 13 of 13 guides, difficulty 12 of 13, 23 of 65 key facts stated. True only once PR #42 is merged and deployed; before that the live agent is run 3's (t16.md: 11 of 13, 27 of 65, LinkedIn no guide) -->
+<!-- docs/measurements/t27.md, run 5 (the hybrid agent of PR #42): 13 of 13 guides, difficulty 12 of 13, 23 of 65 key facts stated. PR #42 was merged and deployed on 2026-12-07 at 13:15 IST; the "Before the demo" list checks the deployed function. The 87 drafts are from main's run-3 agent (t16.md: 11 of 13, 27 of 65) -->
 
-Do: type the app into "App name or URL" and press "Get the guide". If the reviewer has none, offer one of these, in this order: YNAB, FreshBooks, Google Classroom, Contentful (all four have a Composio managed app), or Clio (no managed app, so you need your own from the first user).
+Do: type the app into "App name or URL" and press "Get the guide". If the reviewer has none, offer one of these, in this order: YNAB, FreshBooks, Google Classroom, Contentful (all four have a Composio managed app), or Clio Manage (typed as "Clio Manage": Composio has the toolkit with no managed app, so you need your own from the first user).
 
-<!-- Composio status from docs/research/composio-toolkits.json: ynab, freshbooks, google_classroom, contentful managed true; clio_manage managed false. None is in data/batch/list.json, data/guides, docs/redteam.md, or the apps run live or kept for tests (Procore, Basecamp, Harvest, Twitch, Patreon, Coinbase); none was in live /api/guides on 2026-12-07 -->
+<!-- Composio status from docs/research/composio-toolkits.json: ynab, freshbooks, google_classroom, contentful managed true; clio_manage managed false; shared/slug.ts turns "Clio Manage" into slug and toolkit clio_manage (own_app_needed), while "Clio" alone gives slug clio with no toolkit and shows "Not in Composio". None is in data/batch/list.json, data/guides, docs/redteam.md, or the apps run live or kept for tests (Procore, Basecamp, Harvest, Twitch, Patreon, Coinbase); none was in live /api/guides on 2026-12-07 -->
 
 > It shows Composio's status, then its searches, the pages it reads and each claim it finds.
 
@@ -96,19 +96,19 @@ If something goes wrong:
 
 Do: open /report. Point at the hand-check log first, then at the "Pass criteria" row "Key facts stated".
 
-> First, the checked sample: 612 hand-checks on the 13 guides. 232 confirmed, 369 corrected, 11 I could not verify.
+> First, the checked sample: 612 hand-checks on the 13 guides. 232 confirmed, 369 corrected, 11 could not be verified.
 >
 > Then my eval of the agent, a bar stricter than the brief. It fails: 23 of 65 key facts stated, against 46 needed. I publish every run, failures included.
 
 Skip if short on time.
 
-> One run is noisy: the same request on the same nine apps went from 20 facts to 15 between two runs. So I judge an agent on several runs, not one.
+> One run is noisy: the same request on the same nine apps went from 20 facts to 15 between two runs. So one run can't settle a gap that size.
 
 <!-- hand-check log: data/handcheck/ (612 entries: 232 confirmed, 369 corrected, 11 could_not_verify), shown on /report. Run 5 numbers (23 of 65, need 46) and the 20 to 15 swing: docs/measurements/t27.md; they are the /report headline only once PR #42 lands. Before that the headline is run 3: "27 of 65 stated", need 46 (data/report.json) -->
 
 ## 6. Close (5:40 to 6:00)
 
-> Next, I'd run each agent several times on the same apps before choosing between them, and send a first answer with only a few citations, like LinkedIn's, to the quotes retry. And I'd hand-check the drafts with the lowest verified share first.
+> Next time I'd run each agent several times on the same apps before choosing between them, and send a first answer with only a few citations, like LinkedIn's, to the quotes retry. And I'd hand-check the drafts with the lowest verified share first.
 
 <!-- t27.md: "Deciding on a gap this size needs several runs of each agent on the same apps"; "Open finding: a near-uncited first attempt ships"; drafts under half: t17.md -->
 
@@ -128,7 +128,8 @@ Skip if short on time.
 - [ ] Today's spend leaves room for three runs. The cap is 10 USD a day (UTC) and a run reserves 0.60 USD to start, so three runs fit when the sum is 8.20 or less; null means no runs today. Run in Git Bash (not PowerShell), read-only: `npx wrangler d1 execute guides_db --remote --command "SELECT ROUND(SUM(cost_usd), 2) AS usd, COUNT(*) AS runs FROM runs WHERE day = '$(date -u +%F)'"`
 - [ ] Rehearse on a different day or network than the demo: each network gets 10 runs per day, failed ones included.
 - [ ] A browser profile where the bot check passes: on the home page the bot check shows its tick without a puzzle. Do not submit the form.
-- [ ] YNAB, FreshBooks, Google Classroom, Contentful and Clio still have no guide (none of them in `curl -s https://oauth-app-readiness.ojassuniljoshi.workers.dev/api/guides`).
+- [ ] The live agent is the hybrid of PR #42: the Vercel function was deployed from main at or after the merge of #42 (check its deployment time in the Vercel dashboard).
+- [ ] YNAB, FreshBooks, Google Classroom, Contentful and Clio Manage (slug clio_manage) still have no guide (none of them in `curl -s https://oauth-app-readiness.ojassuniljoshi.workers.dev/api/guides`).
 - [ ] Never run a demo input before the demo, not even to rehearse. A run stores the guide, and the next visit opens the stored page instead of a live run. Rehearse with an app that is not on the list.
 - [ ] Three tabs open: the home page, [/report](https://oauth-app-readiness.ojassuniljoshi.workers.dev/report), and [/g/googledrive](https://oauth-app-readiness.ojassuniljoshi.workers.dev/g/googledrive) as the fallback. Plus an empty text editor for the agent brief.
 
