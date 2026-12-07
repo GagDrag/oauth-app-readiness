@@ -1,5 +1,6 @@
 // Turns the research call's text blocks and citations into claim rows (spec section 6 step 3).
 // Line format: C|<section>|<text>   NF|<section>|<what>|<url>,<url>   DOMAINS|<host>,<host>
+// Quotes mode (the second research attempt, T27): C|<section>|<text>|<source url>|<exact quote>
 import type { ClaimRow } from '../shared/events';
 
 export const SECTIONS = [
@@ -22,8 +23,10 @@ export const SECTIONS = [
 ] as const;
 
 export type Cite = { url: string; cited_text: string };
+/** A source the model typed on the line: our code checks the quote is on that page before it counts (research.ts). */
+export type Quote = { url: string; text: string };
 export type Parsed =
-  | { type: 'claim'; row: ClaimRow }
+  | { type: 'claim'; row: ClaimRow; quote?: Quote }
   | { type: 'not_found'; section: string; what: string; checked: string[] }
   | { type: 'domains'; hosts: string[] };
 
@@ -36,13 +39,26 @@ const host = (s: string) =>
   s.trim().toLowerCase().replace(/^[a-z]+:\/\//, '').split(/[/?#:]/)[0].replace(/^www\./, '');
 
 /**
+ * A tag glued to a finished sentence of prose ("Let me read the docs.C|composio|...") starts the line there.
+ * Only when no pipe comes before it, so a pipe inside a claim never cuts the claim.
+ */
+function unglue(line: string): string {
+  if (/^(?:C|NF|DOMAINS)\|/i.test(line)) return line;
+  const at = line.search(/[.!?:]\s*(?:C|NF|DOMAINS)\|/i);
+  return at >= 0 && !line.slice(0, at).includes('|') ? line.slice(at + 1).trimStart() : line;
+}
+
+/**
  * Feed text blocks in order. The API often sends a line's citations in an empty text block right after it,
  * so a line is only emitted once text of a later line arrives (or at end()).
  */
 export class LineParser {
   dropped = 0;
-  /** startAt: claims already numbered by an earlier run, so ids stay unique across a retry. */
-  constructor(private claims = 0) {}
+  /** claims: already numbered by an earlier run, so ids stay unique across a retry. quotes: lines carry a source URL and an exact quote. */
+  constructor(
+    private claims = 0,
+    private quotes = false,
+  ) {}
   private lines: { text: string; cites: Cite[] }[] = [{ text: '', cites: [] }]; // the last one is open
 
   push(text: string, citations: Cite[]): Parsed[] {
@@ -102,7 +118,8 @@ export class LineParser {
         const key = c.url + '\n' + c.cited_text;
         return !seen.has(key) && seen.add(key);
       });
-      const parsed = this.parse(text.trim().replace(/^[-*]\s+/, ''), citations);
+      const line = text.trim().replace(/^[-*]\s+/, '');
+      const parsed = this.parse(this.quotes ? unglue(line) : line, citations);
       if (parsed === 'malformed') this.dropped++;
       else if (parsed) out.push(parsed);
     }
@@ -114,14 +131,20 @@ export class LineParser {
     const [tag, ...rest] = line.split('|');
     switch (tag.trim().toUpperCase()) {
       case 'C': {
-        const [sec = '', ...words] = rest;
+        const [sec = '', ...fields] = rest;
+        // Quotes mode: the source is the first bare URL field followed by a quote that is not another URL; the quote may hold pipes (a table row).
+        // A URL as the last field after the source is the quote itself (a redirect URI quoted from the page).
+        const at = this.quotes ? fields.findIndex((f, i) => i > 0 && isHttp(f.trim()) && !!fields[i + 1]?.trim() && (!isHttp(fields[i + 1].trim()) || i + 2 === fields.length)) : -1;
+        const words = at > 0 ? fields.slice(0, at) : fields;
+        const quote = at > 0 ? { url: fields[at].trim(), text: fields.slice(at + 1).join('|').trim() } : undefined;
         // A last field that is empty, or only URLs after a finished sentence, is a source typed as text (not a citation).
         // A URL after "Default redirect URI:" is the fact itself and stays. Split, not a regex: model text must not backtrack.
         const onlyUrls = (f: string) => f.split(/[\s,]+/).filter(Boolean).every(isHttp);
         while (words.length > 1 && (!words[words.length - 1].trim() || (onlyUrls(words[words.length - 1]) && /[.!?]\s*$/.test(words[words.length - 2])))) words.pop();
         const text = words.join('|').trim();
         if (!sec.trim() || !text) return 'malformed';
-        return { type: 'claim', row: { id: `c${++this.claims}`, section: section(sec), text, citations } };
+        const row = { id: `c${++this.claims}`, section: section(sec), text, citations };
+        return quote ? { type: 'claim', row, quote } : { type: 'claim', row };
       }
       case 'NF': {
         const [sec = '', what = '', urls = ''] = rest;
@@ -134,7 +157,8 @@ export class LineParser {
         return hosts.length ? { type: 'domains', hosts } : 'malformed';
       }
       default:
-        return undefined; // prose between claim lines
+        // Prose between claim lines. In quotes mode, prose that still holds a tag or a typed source lost a claim, so count it.
+        return this.quotes && /\|https?:\/\/|(?:^|[^a-z])(?:C|NF|DOMAINS)\|/i.test(line) ? 'malformed' : undefined;
     }
   }
 }

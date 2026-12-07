@@ -11,7 +11,7 @@ const MAX_FETCHES = 10;
 const PARALLEL_FETCHES = 5; // a Worker opens at most 6 connections at once
 const FETCH_TIMEOUT_MS = 8_000;
 const MAX_PAGE_BYTES = 2 * 1024 * 1024;
-const MAX_PAGE_CHARS = 300_000; // bounds the CPU of the quote check
+export const MAX_PAGE_CHARS = 300_000; // bounds the CPU of the quote check
 const MAX_REDIRECTS = 2;
 const MAX_REQUESTS = 20; // page fetches per run, redirects included. With 3 verifier calls (up to 9 with SDK retries) and about 15 research and writer calls, a run makes about 44 of the 50 subrequests allowed
 const EXCERPT_CHARS = 1_500;
@@ -42,7 +42,7 @@ export function applyVerdict(claim: Claim, outcome: Outcome): Claim {
 }
 
 // Pages fetched as Markdown carry links and inline markup inside sentences; quotes are stored in the rendered wording.
-const flat = (s: string) =>
+export const flat = (s: string) =>
   s
     // Bounded, and the text part stops at the next "[": linear even on a page full of unmatched brackets.
     .replace(/!?\[([^[\]\n]{0,300})\]\([^()\s]{0,500}\)/g, '$1')
@@ -157,7 +157,8 @@ async function readCapped(res: Response): Promise<string> {
   return text.slice(0, MAX_PAGE_BYTES);
 }
 
-async function fetchText(url: string, fetch: Deps['fetch'], budget: { left: number }): Promise<string | null> {
+/** The page's text and its URL after redirects (the page the text really comes from), or null. */
+export async function fetchText(url: string, fetch: Deps['fetch'], budget: { left: number }): Promise<{ url: string; text: string } | null> {
   try {
     const signal = AbortSignal.timeout(FETCH_TIMEOUT_MS); // starts now, when this fetch really starts
     let res: Response | undefined;
@@ -181,7 +182,7 @@ async function fetchText(url: string, fetch: Deps['fetch'], budget: { left: numb
     }
     const text = htmlToText(await readCapped(res));
     // shortcut: a near-empty page is most likely rendered by JavaScript, so it counts as unreachable; tune if real pages fall below.
-    return text.length >= 200 ? text : null;
+    return text.length >= 200 ? { url, text } : null;
   } catch {
     return null; // timeout, DNS, TLS: the page could not be re-checked
   }
@@ -262,7 +263,7 @@ export async function verifyGuide(
   const toFetch = urls.filter((u) => !read.has(u)).slice(0, fetches);
   const budget = { left: requests };
   const fetched = await pool(toFetch, PARALLEL_FETCHES, (u) => fetchText(u, deps.fetch, budget));
-  const refetched = new Map(toFetch.map((u, i) => [u, fetched[i] === null ? null : toPage(fetched[i], pageChars)]));
+  const refetched = new Map(toFetch.map((u, i) => [u, fetched[i] === null ? null : toPage(fetched[i].text, pageChars)]));
 
   const outcome = new Map<number, Outcome>();
   const items: { id: string; claim: string; sources: { quotes: string[]; excerpt: string }[] }[] = [];
