@@ -32,7 +32,8 @@ async function listGuides(env: Env): Promise<Response> {
   const { results } = await env.guides_db
     .prepare(INDEX_SQL)
     .all<{ slug: string; app: string; badge: string; difficulty: string; composio_status: string; n: number; m: number; checked_on: string }>();
-  return json(results.map(({ n, m, ...row }) => ({ ...row, verified: { n, m } })));
+  // shortcut: browser cache only; the Cache API does nothing on *.workers.dev. With a custom domain, add an edge cache purged in settle.
+  return Response.json(results.map(({ n, m, ...row }) => ({ ...row, verified: { n, m } })), { headers: { 'cache-control': 'max-age=60' } });
 }
 
 const MESSAGES = {

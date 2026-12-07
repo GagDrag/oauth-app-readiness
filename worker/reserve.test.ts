@@ -1,5 +1,5 @@
 import { DatabaseSync } from 'node:sqlite';
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { LOST_RUNS_SQL, RESERVE_GUIDE_SQL, RESERVE_RUN_SQL, reserveBinds } from './index-sql';
 import { IP_RUNS_PER_DAY, RESERVE_USD } from './limits';
@@ -7,7 +7,7 @@ import { IP_RUNS_PER_DAY, RESERVE_USD } from './limits';
 // The reserve batch, run against the real migrations in node:sqlite. D1 runs a batch as one transaction, so each reserve is atomic.
 function db() {
   const d = new DatabaseSync(':memory:');
-  for (const f of ['0001_init.sql', '0002_guides_json_nullable.sql']) d.exec(readFileSync(`migrations/${f}`, 'utf8'));
+  for (const f of readdirSync('migrations').sort()) d.exec(readFileSync(`migrations/${f}`, 'utf8'));
   return d;
 }
 const NOW = Date.parse('2026-12-06T12:00:00Z');
@@ -58,7 +58,7 @@ describe('reserving a run', () => {
 
   it('inserts the guide row as running with no json, and keeps a ready guide readable', () => {
     const d = db();
-    d.prepare("INSERT INTO guides VALUES ('linear', '{}', 'agent_generated', 'ready', '2026-10-01')").run();
+    d.prepare("INSERT INTO guides (slug, json, badge, status, updated_at) VALUES ('linear', '{}', 'agent_generated', 'ready', '2026-10-01')").run();
     reserve(d, { slug: 'notion' });
     reserve(d, { slug: 'linear' });
     const rows = d.prepare('SELECT slug, json, status FROM guides ORDER BY slug').all();
