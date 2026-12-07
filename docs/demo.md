@@ -96,7 +96,7 @@ If something goes wrong:
 
 Do: open /report. Point at the hand-check log first, then at the "Pass criteria" row "Key facts stated".
 
-> First, the checked sample: 612 hand-checks on the 13 guides. 232 confirmed, 369 corrected, 11 could not be verified.
+> First, the checked sample: 625 hand-checks on the 13 guides. 241 confirmed, 373 corrected, 11 could not be verified.
 >
 > Then my eval of the agent, a bar stricter than the brief. It fails: 23 of 65 key facts stated, against 46 needed. I publish every run, failures included.
 
@@ -104,7 +104,7 @@ Skip if short on time.
 
 > One run is noisy: the same request on the same nine apps went from 20 facts to 15 between two runs. So one run can't settle a gap that size.
 
-<!-- hand-check log: data/handcheck/ (612 entries: 232 confirmed, 369 corrected, 11 could_not_verify), shown on /report. Run 5 numbers (23 of 65, need 46) and the 20 to 15 swing: docs/measurements/t27.md; they are the /report headline only once PR #42 lands. Before that the headline is run 3: "27 of 65 stated", need 46 (data/report.json) -->
+<!-- hand-check log: data/handcheck/ (625 entries: 241 confirmed, 373 corrected, 11 could_not_verify), shown on /report. Run 5 numbers (23 of 65, need 46) and the 20 to 15 swing: docs/measurements/t27.md; they are the /report headline only once PR #42 lands. Before that the headline is run 3: "27 of 65 stated", need 46 (data/report.json) -->
 
 ## 6. Close (5:40 to 6:00)
 
