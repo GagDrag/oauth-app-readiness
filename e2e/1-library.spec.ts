@@ -1,4 +1,4 @@
-// Spec 1, library: the 13 hand-checked guides, then any agent drafts, then any apps on the batch list without a guide, each part under its heading (a part with no rows has no heading), and both filters.
+// Spec 1, library: the 13 hand-checked guides, then any agent drafts, then the apps not generated yet, each part under its heading, and both filters.
 import { expect, test, type Page } from '@playwright/test';
 import list from '../data/batch/list.json' with { type: 'json' };
 import type { GuideRow } from '../web/home/index';
@@ -31,20 +31,17 @@ test.beforeEach(async ({ page }) => {
   await expect(page.locator('#library-caption')).toHaveText(/^\d+ of \d+ apps$/);
 });
 
-test('the index lists hand-checked guides, then agent drafts, each by app name, then any apps not generated yet', async ({ page, request }) => {
+test('the index lists hand-checked guides, then agent drafts, each by app name, then the apps not generated yet', async ({ page, request }) => {
   const guides = (await (await request.get('/api/guides')).json()) as GuideRow[];
   const rows: Row[] = await readRows(page);
   const guideRows = rows.slice(0, guides.length);
-  // List entries with no guide: none once the batch has run, so the last heading and rows exist only when this is not empty.
-  const have = new Set(guides.map((g) => g.slug));
-  const missing = [...list].filter((e) => !have.has(e.slug)).sort((a, b) => a.rank - b.rank);
 
   // Hand-checked guides first, then agent drafts, each part sorted by app name, each row with its own badge, difficulty and verified share from the API.
   const byApp = (badge: GuideRow['badge']) => guides.filter((g) => g.badge === badge).sort((a, b) => a.app.localeCompare(b.app));
   expect(guideRows.map((r) => r.href)).toEqual([...byApp('hand_checked'), ...byApp('agent_generated')].map((g) => '/g/' + g.slug));
   const headings = await page.locator('table th[scope="rowgroup"]').allTextContents();
   expect(headings.map((h) => h.trim())).toEqual(
-    ['Hand-checked guides', byApp('agent_generated').length ? 'Agent drafts, not hand-checked' : '', missing.length ? 'Not generated yet' : ''].filter(Boolean),
+    ['Hand-checked guides', byApp('agent_generated').length ? 'Agent drafts, not hand-checked' : '', 'Not generated yet'].filter(Boolean),
   );
   for (const r of guideRows) {
     const g = guides.find((x) => '/g/' + x.slug === r.href)!;
@@ -55,10 +52,11 @@ test('the index lists hand-checked guides, then agent drafts, each by app name, 
   // The 13 hand-checked guides of spec section 9 are all there; agent drafts may be any number.
   expect(guides.filter((g) => g.badge === 'hand_checked').map((g) => g.slug).sort()).toEqual([...HAND_CHECKED].sort());
 
-  // Then every list entry without a guide (if any), in priority order, shown as not generated: no guide link, an on-demand link,
+  // Then every list entry without a guide, in priority order, shown as not generated: no guide link, an on-demand link,
   // no made-up difficulty or share.
   const waiting = rows.slice(guides.length);
-  expect(waiting.map((r) => r.app)).toEqual(missing.map((e) => e.app));
+  const have = new Set(guides.map((g) => g.slug));
+  expect(waiting.map((r) => r.app)).toEqual([...list].filter((e) => !have.has(e.slug)).sort((a, b) => a.rank - b.rank).map((e) => e.app));
   for (const r of waiting) {
     expect(r.guide, r.app).toBe('Generate on demand');
     expect(r.href, r.app).toBeNull();

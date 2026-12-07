@@ -66,16 +66,10 @@ describe('findQuote', () => {
     expect(findQuote('can only request permissions from role users', 'can only request [permissions](https://x.example/p) from *role* users').found).toBe(true);
   });
   it('stays linear on a 2 MB page of unmatched brackets', () => {
-    // CPU time, best of 3, not wall time: a busy machine stretches the clock but not the CPU the scan needs (it failed 3 of 6 suite runs). A quadratic scan takes seconds.
-    let best = Infinity;
-    for (let i = 0; i < 3; i++) {
-      const t0 = process.cpuUsage();
-      expect(findQuote('['.repeat(2 * 1024 * 1024), 'can only request permissions').found).toBe(false);
-      expect(findQuote('[a]('.repeat(500_000), 'can only request permissions').found).toBe(false);
-      const used = process.cpuUsage(t0);
-      best = Math.min(best, (used.user + used.system) / 1000);
-    }
-    expect(best).toBeLessThan(300);
+    const t0 = performance.now();
+    expect(findQuote('['.repeat(2 * 1024 * 1024), 'can only request permissions').found).toBe(false);
+    expect(findQuote('[a]('.repeat(500_000), 'can only request permissions').found).toBe(false);
+    expect(performance.now() - t0).toBeLessThan(300);
   });
   it('fails a quote that is not there', () => {
     expect(findQuote(page, 'Pricing starts at ten dollars per seat per month').found).toBe(false);
