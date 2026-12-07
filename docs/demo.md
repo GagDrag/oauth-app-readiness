@@ -59,7 +59,7 @@ Do: press "Copy agent brief" and paste it into the open text editor. Point at th
 
 > This turns the steps into a prompt for your own agent. Here the agent reads Composio's default scopes. Every portal step is a STOP, because a person has to be signed in: ask the human, then wait until they say it's done.
 
-<!-- live Gmail guide: 14 steps, 1 agent step (read the default redirect URI and scopes on Composio's toolkit page), 13 STOP lines; web/lib/brief.ts -->
+<!-- live Gmail guide: 14 steps, 1 agent step (open Composio's Your Own Credentials form for Gmail, which shows the redirect URI and the default scopes; Tested by us since the 8 December attempt), 13 STOP lines; web/lib/brief.ts -->
 
 ## 4. Live generation (3:15 to 5:00)
 
@@ -68,7 +68,7 @@ Do: press "Copy agent brief" and paste it into the open text editor. Point at th
 
 Do: type the app into "App name or URL" and press "Get the guide". If the reviewer has none, offer one of these, in this order: YNAB, FreshBooks, Google Classroom, Contentful (all four have a Composio managed app), or Clio Manage (typed as "Clio Manage": Composio has the toolkit with no managed app, so you need your own from the first user).
 
-<!-- Composio status from docs/research/composio-toolkits.json: ynab, freshbooks, google_classroom, contentful managed true; clio_manage managed false; shared/slug.ts turns "Clio Manage" into slug and toolkit clio_manage (own_app_needed), while "Clio" alone gives slug clio with no toolkit and shows "Not in Composio". None is in data/batch/list.json, data/guides, docs/redteam.md, or the apps run live or kept for tests (Procore, Basecamp, Harvest, Twitch, Patreon, Coinbase); none was in live /api/guides on 2026-12-07. None of the five, typed as written here, asks "Did you mean …?": `typo()` in web/home/index.ts returns nothing for each, checked with a throwaway unit test at 776c8fe, not on the live site -->
+<!-- Composio status from docs/research/composio-toolkits.json: ynab, freshbooks, google_classroom, contentful managed true; clio_manage managed false; shared/slug.ts turns "Clio Manage" into slug and toolkit clio_manage (own_app_needed), while "Clio" alone gives slug clio with no toolkit and shows "Not in Composio". None is in data/batch/list.json, data/guides, docs/redteam.md, or the apps run live or kept for tests (Procore, Basecamp, Harvest, Twitch, Patreon, Coinbase); none was in live /api/guides on 2026-12-07. None of the five, typed as written here, asks "Did you mean …?": `typo()` in shared/known.ts, which the page and the Worker both use, returns nothing for each, checked with a throwaway script at be69447, not on the live site -->
 
 > It shows Composio's status, then its searches, the pages it reads and each claim it finds.
 
@@ -98,13 +98,13 @@ Do: open /report. Point at the box at the top ("The bar is our own") first, then
 
 > First, my eval of the agent, a bar stricter than the brief. It fails: 7 of 9 checks pass, and it states 23 of 65 key facts, against 46 needed. I publish every run, failures included.
 >
-> Then the checked sample: 621 hand-checks on the 13 guides. 234 confirmed, 376 corrected, 11 could not be verified.
+> Then the checked sample: 625 hand-checks on the 13 guides. 236 confirmed, 378 corrected, 11 could not be verified.
 
 Skip if short on time.
 
 > One run is noisy: the same request on the same nine apps went from 20 facts to 15 between two runs. So one run can't settle a gap that size.
 
-<!-- hand-check log: data/handcheck/ (621 entries: 234 confirmed, 376 corrected, 11 could_not_verify), shown on /report. Run 5 numbers (23 of 65, need 46) and the 20 to 15 swing: docs/measurements/t27.md; the box at the top of /report ("The bar is our own"; its heading "In short" is visually hidden) gives run 5 (7 of 9 checks, 23 of 65 stated, need 46; data/report.json) -->
+<!-- hand-check log: data/handcheck/ (625 entries: 236 confirmed, 378 corrected, 11 could_not_verify; live /report shows the same since the deploy of #67), shown on /report. Run 5 numbers (23 of 65, need 46) and the 20 to 15 swing: docs/measurements/t27.md; the box at the top of /report ("The bar is our own"; its heading "In short" is visually hidden) gives run 5 (7 of 9 checks, 23 of 65 stated, need 46; data/report.json) -->
 
 ## 6. Close (5:40 to 6:00)
 
@@ -114,7 +114,7 @@ Skip if short on time.
 
 ## Questions to expect
 
-- How many claims are "Tested by us"? 12, all in the GitHub guide, from one real setup attempt. The agent registered the app, saved the auth config and started the test connection. By our rule it does not sign in or handle secrets, so I signed in, made the secret, pasted the client ID and secret into Composio's form and clicked Authorize. It took about 14 minutes from the Composio form to an active test connection, 19 with the sign-in and cleanup, waits for me left out. Composio's default scopes include repo, which GitHub shows as full control of private repositories. Notes: data/field-notes/github.json. **TO FILL (owner): Google and Slack.**
+- How many claims are "Tested by us"? 29, from three real setup attempts: 12 in the GitHub guide, 9 in Gmail's, 8 in Slack's. In each, the agent did most of the portal work and the cleanup. By our rule it does not sign in, handle secrets or click consent, so I did those. GitHub took about 14 minutes from the Composio form to an active test connection, 19 with the sign-in and cleanup, waits for me left out; Composio's default scopes include repo, which GitHub shows as full control of private repositories. Google and Slack, on 8 December, took about 35 minutes each, not counting some of my own time (my untimed entries at Google, 21 minutes stuck or away at Slack's sandbox sign-in). Two gaps: I approved Google's consent screen before the agent read it, so its unverified-app warning was not recorded; and Slack ran in a developer sandbox, so it shows one sandbox on one day. Notes: data/field-notes/.
 - Why publish 87 drafts from an agent that fails your eval? The eval is my own bar, not the brief's. A labelled draft with its verified share tells a reader more than an empty row, and the failed eval stays on /report (ADR 0012).
 - Why do some drafts show "0 of 28"? The verifier could not read the page or the claim cites the wrong page; 16 of the 87 batch drafts are under half. The home page puts a note beside such a count: "pages unreadable" or "most claims not backed by their source". Vercel's 28 claims all cite one page that does not hold them.
 - What does Hand-checked mean? Agents, directed by me, read each claim against its cited sources, mostly the provider's own docs, and corrected what the sources did not support. Every change is logged in data/handcheck/. It is not Tested by us.

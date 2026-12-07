@@ -42,8 +42,8 @@ export function mergeIndex(guides: GuideRow[], list: ListEntry[]): IndexRow[] {
 }
 
 /** Providers where a real, logged setup attempt is done (data/field-notes); the home line names them only once this list has any.
- * Add a provider here when its attempt is merged (Google and Slack are not done yet). */
-export const SETUP_ATTEMPTS: string[] = ['GitHub'];
+ * Add a provider here when its attempt is merged. */
+export const SETUP_ATTEMPTS: string[] = ['GitHub', 'Google', 'Slack'];
 
 /** The line under the home title: the library's scope, counted from the guides GET /api/guides returned, so it grows with every run. */
 export function scopeLine(rows: IndexRow[], attempts: string[] = SETUP_ATTEMPTS): string {

@@ -28,6 +28,10 @@ Measured on 2026-12-06 on the deployed Worker (Workers Free) with `wrangler tail
 
 Run 1: 39.7 s to done, 0.164 USD, 17 of 26 claims verified. Run 2: 30.5 s, 0.182 USD, 4 of 18 verified. First byte to the browser in 0.8 to 0.9 s.
 
+## After the server-side name check (PR #65), 2026-12-08
+
+Read by the orchestrating agent with `wrangler tail` on the deployed Worker right after a deploy, so the first request hit a new isolate. 22 requests captured, 0 to 4 ms of CPU each: the first POST /api/generate after the deploy took 4 ms, and the near-miss refusals ("Did you mean …?") took 0 to 3 ms. An earlier capture the same night showed 3 and 5 ms on two requests. All under the 10 ms limit; this is one night's capture, not a load test.
+
 ## Conclusion
 
 Before, the agent cost the Worker 29 to 305 ms of CPU per request against a 10 ms limit.

@@ -11,6 +11,7 @@ describe('Method page', () => {
     expect(html).toContain('data/handcheck/');
     expect(html).toContain('a hand-checked guide can still hold Community reports and Unverified claims');
     expect(html).toContain('It is not the same as Tested by us, which comes only from a real setup attempt.');
+    expect(html).toContain('Tested by us: we did it during one of our own logged setup attempts, at GitHub, Google and Slack.');
     expect(html).toContain('Agent draft, not hand-checked: the live agent wrote the guide');
     expect(html).toContain('and no person checked it against the sources.');
     expect(html).not.toContain('Agent-generated');
