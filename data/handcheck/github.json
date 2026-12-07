@@ -448,5 +448,86 @@
     "after": "Needed only for a Marketplace listing.",
     "source": "https://docs.github.com/en/apps/github-marketplace/creating-apps-for-github-marketplace/requirements-for-listing-an-app",
     "checked_on": "2026-12-07"
+  },
+  {
+    "slug": "github",
+    "claim": "Own-account time for an OAuth App",
+    "outcome": "corrected",
+    "before": "About 5 to 20 minutes: fill one form, copy the client ID, generate a secret and paste both into Composio. GitHub has no wait.",
+    "after": "Our attempt took about 14 minutes from the Composio form to an active test connection: reading the form, registering the app, the secret, the auth config and the test connection.",
+    "source": "#fn-github-2",
+    "checked_on": "2026-12-07"
+  },
+  {
+    "slug": "github",
+    "claim": "Where the redirect URI and default scopes show",
+    "outcome": "corrected",
+    "before": "Read the default redirect URI and default scopes on Composio's GitHub toolkit page, and list the scopes your tools need. No login or secret is needed.",
+    "after": "In a Composio session you are signed in to, switch from the consumer view to the Platform view, open your project, close the upsell pop-up, then open Auth Configs, Create, GitHub, OAuth 2.0, Your Own Credentials. The form shows the redirect URI and the default scopes.",
+    "source": "#fn-github-2",
+    "checked_on": "2026-12-07"
+  },
+  {
+    "slug": "github",
+    "claim": "Create the OAuth App form",
+    "outcome": "corrected",
+    "before": "In Developer settings, create a new OAuth App with a name, homepage URL and the default redirect URI as the callback URL. You can add up to 10 callback URLs.",
+    "after": "Open github.com/settings/applications/new and register a new OAuth App with an application name, a homepage URL and the redirect URI from the Composio form. The form takes several redirect URIs and has an \"Allow wildcard matching\" box.",
+    "source": "#fn-github-3",
+    "checked_on": "2026-12-07"
+  },
+  {
+    "slug": "github",
+    "claim": "Expire user access tokens on",
+    "outcome": "corrected",
+    "before": "Leave \"Expire user access tokens\" on. It is on by default when available.",
+    "after": "Leave \"Expire user access tokens\" on. It was already ticked when the form opened.",
+    "source": "#fn-github-3",
+    "checked_on": "2026-12-07"
+  },
+  {
+    "slug": "github",
+    "claim": "Sudo check before the client secret",
+    "outcome": "confirmed",
+    "before": "Generate a client secret. GitHub asks you to confirm your password, passkey or 2FA first (sudo mode).",
+    "after": "Generate a client secret. GitHub asks you to confirm your password, passkey or 2FA first (sudo mode).",
+    "source": "#fn-github-4",
+    "checked_on": "2026-12-07"
+  },
+  {
+    "slug": "github",
+    "claim": "Auth config with your own credentials",
+    "outcome": "corrected",
+    "before": "In Composio, create a GitHub auth config with your own client ID and secret. Check that the redirect URI the form shows is the callback URL in the GitHub app, and remove the default scopes your tools do not need.",
+    "after": "Paste the client ID and secret into the Composio auth config form, then save it. Ours showed as Custom, OAuth2, Enabled.",
+    "source": "#fn-github-4",
+    "checked_on": "2026-12-07"
+  },
+  {
+    "slug": "github",
+    "claim": "Test connection and own consent",
+    "outcome": "confirmed",
+    "before": "Connect a test account and approve the consent screen yourself.",
+    "after": "Connect a test account and approve the consent screen yourself.",
+    "source": "#fn-github-6",
+    "checked_on": "2026-12-07"
+  },
+  {
+    "slug": "github",
+    "claim": "Up to 10 callback URLs",
+    "outcome": "corrected",
+    "before": "In Developer settings, create a new OAuth App with a name, homepage URL and the default redirect URI as the callback URL. You can add up to 10 callback URLs.",
+    "after": "A GitHub OAuth App can have up to 10 callback URLs.",
+    "source": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/creating-an-oauth-app",
+    "checked_on": "2026-12-07"
+  },
+  {
+    "slug": "github",
+    "claim": "Remove the scopes you do not need",
+    "outcome": "corrected",
+    "before": "In Composio, create a GitHub auth config with your own client ID and secret. Check that the redirect URI the form shows is the callback URL in the GitHub app, and remove the default scopes your tools do not need.",
+    "after": "Composio's GitHub docs say to remove the default scopes your tools don't need.",
+    "source": "https://docs.composio.dev/toolkits/github.md",
+    "checked_on": "2026-12-07"
   }
 ]

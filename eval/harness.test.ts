@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { Guide } from '../shared/guide';
+import { Guide, claimsOf } from '../shared/guide';
 import type { AppResult } from './compare';
 import { type Case, type Judge, type RunOne, rejudgeApps, runApps } from './harness';
 
@@ -8,6 +8,8 @@ const github = Guide.parse(JSON.parse(readFileSync('data/guides/github.json', 'u
 const generated = (cost: number): Guide => {
   const g = structuredClone(github);
   g.meta = { ...g.meta, badge: 'agent_generated', run: { model: 'm', cost_usd: cost, seconds: 1 } };
+  // An agent guide never holds tested (ADR 0004): drop the field-note claims the hand-checked guide has.
+  for (const { claim } of claimsOf(g)) if (claim.level === 'tested') Object.assign(claim, { level: 'unverified', sources: [], verify: 'no_source' });
   return g;
 };
 const facts = [{ fact: 'f', why_it_matters: '', source: 'https://example.com' }];
