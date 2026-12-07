@@ -6783,7 +6783,7 @@
       "id": "gmail-1",
       "date": "2026-12-08",
       "did": "Opened the Google Cloud console at the New Project page, in a browser where the owner was already signed in to Google.",
-      "saw": "Before the form, Google showed a Terms of Service box with the agreement unticked and 'Agree and continue' greyed out, and a banner offering a free trial ('Start free'), which nobody clicked. Our agent does not accept terms for you (our rule); the owner ticked the box and continued. That step was not timed; the minutes are the clock from the hand-over to the owner's 'done', so they include reading the instructions.",
+      "saw": "Before the form, Google showed a Terms of Service box with the agreement unticked and 'Agree and continue' greyed out, and a banner offering a free trial ('Start free'), which nobody clicked. Our agent does not accept terms for you (our rule); the owner reported 'done', and the box was gone. That step was not timed; the minutes are the clock from the hand-over to the owner's 'done', so they include reading the instructions.",
       "minutes": 6,
       "slug": "gmail"
     },
@@ -6855,7 +6855,7 @@
       "id": "gmail-10",
       "date": "2026-12-08",
       "did": "Started a test connection from the auth config with Connect Account.",
-      "saw": "The dashboard asked for no user ID and opened Google's account chooser in a popup. The owner went through Google's sign-in and consent screens and approved before the agent had read them, so the agent did not see those screens. The connected account showed Active, with a user named pg-test- plus a random ID.",
+      "saw": "The dashboard asked for no user ID and opened Google's account chooser in a popup. The owner reported going through Google's sign-in and consent screens and approving before the agent had read them, so the agent did not see those screens. The connected account showed Active, with a user named pg-test- plus a random ID.",
       "minutes": 2,
       "slug": "gmail"
     },

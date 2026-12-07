@@ -39,7 +39,7 @@
         "id": "gmail-1",
         "date": "2026-12-08",
         "did": "Opened the Google Cloud console at the New Project page, in a browser where the owner was already signed in to Google.",
-        "saw": "Before the form, Google showed a Terms of Service box with the agreement unticked and 'Agree and continue' greyed out, and a banner offering a free trial ('Start free'), which nobody clicked. Our agent does not accept terms for you (our rule); the owner ticked the box and continued. That step was not timed; the minutes are the clock from the hand-over to the owner's 'done', so they include reading the instructions.",
+        "saw": "Before the form, Google showed a Terms of Service box with the agreement unticked and 'Agree and continue' greyed out, and a banner offering a free trial ('Start free'), which nobody clicked. Our agent does not accept terms for you (our rule); the owner reported 'done', and the box was gone. That step was not timed; the minutes are the clock from the hand-over to the owner's 'done', so they include reading the instructions.",
         "minutes": 6
       },
       {
@@ -102,7 +102,7 @@
         "id": "gmail-10",
         "date": "2026-12-08",
         "did": "Started a test connection from the auth config with Connect Account.",
-        "saw": "The dashboard asked for no user ID and opened Google's account chooser in a popup. The owner went through Google's sign-in and consent screens and approved before the agent had read them, so the agent did not see those screens. The connected account showed Active, with a user named pg-test- plus a random ID.",
+        "saw": "The dashboard asked for no user ID and opened Google's account chooser in a popup. The owner reported going through Google's sign-in and consent screens and approving before the agent had read them, so the agent did not see those screens. The connected account showed Active, with a user named pg-test- plus a random ID.",
         "minutes": 2
       },
       {
@@ -1240,7 +1240,7 @@
         "verify": "no_source"
       },
       {
-        "text": "In a Google Cloud project with no organization, Internal is greyed out, so the app is External and starts in testing mode.",
+        "text": "On 2026-12-08, in a Google Cloud project with no organization, Internal was greyed out, so the app was External and started in testing mode.",
         "level": "tested",
         "sources": [
           {
@@ -1387,9 +1387,13 @@
         "verify": "no_source"
       },
       {
-        "text": "Our agent created the project, enabled the Gmail API, added the scopes and created the OAuth client by itself in a browser where the owner was signed in to Google. The owner accepted the terms, typed the email addresses, ticked the User Data Policy agreement and copied the secret.",
+        "text": "Our agent created the project, enabled the Gmail API, added the scopes and created the OAuth client by itself in a browser where the owner was signed in to Google. The owner accepted the terms, picked or typed the email addresses, ticked the User Data Policy agreement and copied the secret.",
         "level": "tested",
         "sources": [
+          {
+            "url": "#fn-gmail-1",
+            "quote": "Our agent does not accept terms for you (our rule)"
+          },
           {
             "url": "#fn-gmail-2",
             "quote": "The agent did this alone."
@@ -1399,12 +1403,20 @@
             "quote": "the owner picked the support email, typed the contact email and ticked"
           },
           {
+            "url": "#fn-gmail-4",
+            "quote": "the owner typed the address and saved it"
+          },
+          {
             "url": "#fn-gmail-6",
             "quote": "The agent did this alone; saving asked for nothing more."
           },
           {
             "url": "#fn-gmail-7",
             "quote": "The agent did this alone."
+          },
+          {
+            "url": "#fn-gmail-8",
+            "quote": "The owner copied the client ID and secret into the Composio form"
           }
         ],
         "checked_on": "2026-12-08",
