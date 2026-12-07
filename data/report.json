@@ -6677,13 +6677,13 @@
       }
     ],
     "passed": false,
-    "note": "run 4: PR #30 agent (code-checked quotes)"
+    "note": "candidate agent, not on main: PR #30 (code-checked quotes), branch GagDrag/t26-citations-reliability at 7e1fef3"
   },
   "runs": [
     {
       "run_at": "2026-12-07T01:38:47.104Z",
       "source": "eval/results/2026-12-07.json",
-      "note": "run 4: PR #30 agent (code-checked quotes)",
+      "note": "candidate agent, not on main: PR #30 (code-checked quotes), branch GagDrag/t26-citations-reliability at 7e1fef3",
       "checks": [
         {
           "check": "Runs that finish with a valid guide",
