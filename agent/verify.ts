@@ -53,6 +53,9 @@ const flat = (s: string) =>
     .trim();
 const WORD = /[\p{L}\p{N}]+/gu;
 const wordChar = (c: string | undefined) => !!c && /[\p{L}\p{N}]/u.test(c);
+const MAX_WIDEN = 40; // characters on each side: a match next to a long run of letters must not send it all
+/** text[i] is part of a word: a letter or digit, or an apostrophe between two of them (can't, don’t). */
+const inWord = (text: string, i: number) => wordChar(text[i]) || (/['’]/.test(text[i] ?? '') && wordChar(text[i - 1]) && wordChar(text[i + 1]));
 // "İ" lower-cases to two code units; mapping it first keeps offsets in the lower-cased text valid in the text.
 const lowerSameLength = (s: string) => s.replace(/İ/g, 'I').toLowerCase();
 
@@ -103,6 +106,7 @@ function match(p: Page, quote: string): { found: boolean; index: number; end: nu
   let best = 0;
   let bestAt = -1;
   let bestEnd = -1;
+  let bestI = -1;
   // Sliding window over page words; overlap = shared words, counting repeats at most as often as the quote has them.
   for (let i = 0; i < p.ids.length; i++) {
     const add = p.ids[i];
@@ -115,7 +119,8 @@ function match(p: Page, quote: string): { found: boolean; index: number; end: nu
       best = overlap;
       bestAt = p.at[Math.max(0, i - qLen + 1)];
       bestEnd = p.end[i];
-    } else if (overlap === best && bestEnd === p.end[i - 1]) bestEnd = p.end[i]; // equally good next windows: keep their trailing words (a "not required")
+      bestI = i;
+    } else if (overlap === best && bestEnd === p.end[i - 1] && i - bestI <= qLen) bestEnd = p.end[i]; // equally good next windows: keep their trailing words (a "not required"), at most qLen more on a repetitive page
   }
   return { found: best / qLen >= FUZZY_PASS, index: bestAt, end: bestEnd };
 }
@@ -139,8 +144,9 @@ export function findQuote(page: string | Page, quote: string): { found: boolean;
   const whole = match(p, quote);
   // Whole page words only: a match inside "unable" must not send "able".
   const onPage = ({ index, end }: { index: number; end: number }) => {
-    while (wordChar(p.text[index - 1])) index--;
-    while (wordChar(p.text[end])) end++;
+    const [lo, hi] = [index - MAX_WIDEN, end + MAX_WIDEN];
+    while (index > lo && inWord(p.text, index - 1)) index--;
+    while (end < hi && inWord(p.text, end)) end++;
     return { text: p.text.slice(index, end), at: index };
   };
   if (whole.found) return { ...whole, parts: [onPage(whole)] };

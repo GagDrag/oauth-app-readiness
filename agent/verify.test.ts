@@ -130,6 +130,26 @@ describe('findQuote: the page text sent to the model', () => {
     const [text] = sent('Filler about other things. ' + nums + ' not required. More filler.', nums + ' required');
     expect(text).toContain(nums + ' not required');
   });
+  it('a fuzzy match extends at most the quote\'s length in words past its first best window (a repetitive page)', () => {
+    const sentence = 'Apps must be reviewed before they can be installed by users outside your own organisation. ';
+    const quote = 'Apps must be checked before they can be installed by users outside your own organisation';
+    const [text] = sent('Filler. ' + sentence.repeat(300), quote);
+    expect(text.split(' ').length).toBeLessThanOrEqual(2 * quote.split(' ').length);
+  });
+  it.each([
+    ["Filler text. Every member of the workspace can't install apps.", 'Every member of the workspace can', "Every member of the workspace can't"],
+    ['Filler text. Every member of the workspace can’t install apps.', 'Every member of the workspace can', 'Every member of the workspace can’t'],
+    ['Filler text. Apps listed in the directory don’t require review before launch.', 'Apps listed in the directory don', 'Apps listed in the directory don’t'],
+    ["Filler text. Apps are installed by all users' teams.", 'Apps are installed by all users', 'Apps are installed by all users'],
+  ])('steps over an apostrophe with a letter after it: %s', (page, quote, words) => {
+    expect(sent(page, quote)).toEqual([words]);
+  });
+  it('widens at most about 40 characters on each side', () => {
+    const quote = 'able to publish apps without a review from our team';
+    const [text] = sent('x'.repeat(100_000) + quote + 'y'.repeat(100_000), quote);
+    expect(text.length).toBeLessThanOrEqual(quote.length + 80);
+    expect(text).toContain(quote);
+  });
 });
 
 // --- verifyGuide -------------------------------------------------------------------------------
