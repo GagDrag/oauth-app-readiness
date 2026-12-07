@@ -119,6 +119,34 @@ export function runLine(run: RunEntry | undefined): string {
   ].join(' ');
 }
 
+/** Three hand-check corrections a provider-savvy reader finds telling, picked by app and claim; their text comes from data/handcheck. */
+export const EXAMPLES = [
+  ['github', 'Marketplace review time'],
+  ['gmail', 'Track 1 production time'],
+  ['hubspot', 'Free accounts count toward the 3 installs'],
+] as const;
+export const examples = (report: Report) => EXAMPLES.flatMap(([slug, claim]) => report.hand_checks.filter((c) => c.slug === slug && c.claim === claim).slice(0, 1));
+
+/** data/batch/results.json as scripts/batch.ts writes it (the fields /report reads). */
+export type BatchResults = { spent_usd: number; apps: { outcome: string; cost_usd: number; seconds: number; claims: number; confirmed: number }[] };
+const median = (xs: number[]) => {
+  const s = [...xs].sort((a, b) => a - b);
+  return s.length ? (s.length % 2 ? s[(s.length - 1) / 2] : (s[s.length / 2 - 1] + s[s.length / 2]) / 2) : 0;
+};
+/** The batch of agent drafts in one line, every number from its results file (docs/measurements/t17.md). */
+export function batchLine(b: BatchResults): string {
+  const w = b.apps.filter((a) => a.outcome === 'written');
+  const confirmed = w.reduce((n, a) => n + a.confirmed, 0);
+  const claims = w.reduce((n, a) => n + a.claims, 0);
+  const under = w.filter((a) => a.confirmed < a.claims / 2).length;
+  return [
+    `The batch of agent drafts: ${w.length} of ${b.apps.length} written, ${b.spent_usd.toFixed(2)} USD in all, a median of ${median(w.map((a) => a.cost_usd)).toFixed(2)} USD and ${median(w.map((a) => a.seconds)).toFixed(1)} s per guide.`,
+    `The verifier confirmed ${confirmed} of their ${claims} claims with a web source (${((100 * confirmed) / (claims || 1)).toFixed(1)}%), and ${under} drafts have under half their claims confirmed.`,
+  ].join(' ');
+}
+/** docs/redteam.md, "Headline": 10 unfamiliar apps through the live flow on a local stack, 7 Dec 2026. */
+export const RED_TEAM = { apps: 10, first: 8, retry: 9 };
+
 /** The runs before the latest, newest first, as one short line each; the latest is shown in full. */
 export function history(report: Report) {
   return (report.runs ?? []).slice(1).map((r) => ({

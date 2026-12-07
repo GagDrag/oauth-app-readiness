@@ -93,8 +93,15 @@ describe('the verdict card headline', () => {
     expect(toMarkdown(synthesis)).not.toContain('review. (Unverified');
   });
 
-  it('keeps the level of a summary that has its own source, with one chip at most', () => {
-    const sourced = withBody({ summary: { ...claim('Easy to start.'), verify: 'downgraded', level: 'unverified' } });
+  it('labels a hand-checked guide headline as the summary even when it cites a source', () => {
+    const hand = Guide.parse({ ...withBody({ summary: { ...claim('Easy to start.'), verify: 'downgraded', level: 'unverified' } }), meta: { ...testGuide.meta, badge: 'hand_checked' } });
+    expect(summaryP(hand)).toContain(SUMMARY_LABEL);
+    expect(summaryP(hand)).not.toContain('chip');
+  });
+
+  it('keeps the level of an agent draft summary that has its own source, with one chip at most', () => {
+    const body = withBody({ summary: { ...claim('Easy to start.'), verify: 'downgraded', level: 'unverified' } });
+    const sourced = Guide.parse({ ...body, meta: { ...body.meta, badge: 'agent_generated' } });
     expect(summaryP(sourced)).not.toContain(SUMMARY_LABEL);
     expect(summaryP(sourced).match(/class="chip /g)).toHaveLength(1);
     expect(summaryP(sourced)).toContain('Unverified');

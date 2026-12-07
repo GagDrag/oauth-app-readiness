@@ -4,7 +4,8 @@ import data from '../../data/report.json';
 import { Report as ReportSchema, type HandCheck } from '../../shared/report';
 import { FIELD_LABEL, labelOf } from '../lib/labels';
 import { hostOf, isHttp } from '../lib/text';
-import { agentLine, cellOutcome, headline, history, liveRun, runLine, summarize, type Outcome } from './summary';
+import batch from '../../data/batch/results.json';
+import { agentLine, batchLine, cellOutcome, examples, headline, history, liveRun, RED_TEAM, runLine, summarize, type Outcome } from './summary';
 import './report.css';
 
 const report = ReportSchema.parse(data);
@@ -98,6 +99,32 @@ export default function Report() {
           guides (<a href={`${REPO}docs/adr/0012-batch-runs-without-the-eval-gate.md`}>the decision</a>); we traced every claim the verifier could not re-check
           in the batch and fixed its quote check (<a href={`${REPO}docs/measurements/t17-unreachable.md`}>the measurement</a>); typed citation markers are
           stripped from agent text (<a href={`${REPO}docs/redteam.md`}>the red-team report</a>).
+        </p>
+      </section>
+
+      <section aria-labelledby="changed-heading">
+        <h2 id="changed-heading">What checking the guides changed</h2>
+        <p>
+          {total} checks of claims in the {checkedGuides} hand-checked guides: {by('confirmed').length} confirmed, {by('corrected').length} corrected,{' '}
+          {by('could_not_verify').length} could not verify. Three of the corrections, each with its source:
+        </p>
+        <ul className="checks examples">
+          {examples(report).map((c) => (
+            <li key={c.claim}>
+              <Link to={`/g/${c.slug}`}>{c.slug}</Link>: <del>{c.before}</del> <span aria-hidden="true">→</span>
+              <span className="visually-hidden">corrected to</span> <ins>{c.after}</ins>{' '}
+              <span className="muted">
+                <Source url={c.source} />
+              </span>
+            </li>
+          ))}
+        </ul>
+        <p>
+          {batchLine(batch)} <a href={`${REPO}docs/measurements/t17.md`}>The batch measurement</a>.
+        </p>
+        <p>
+          A red team ran {RED_TEAM.apps} unfamiliar apps through the site: {RED_TEAM.first} had a guide on screen at the first try, {RED_TEAM.retry} after one
+          "Try again". <a href={`${REPO}docs/redteam.md`}>The red-team report</a>.
         </p>
       </section>
 

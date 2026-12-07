@@ -1,7 +1,7 @@
 // Spec 1, library: the 13 hand-checked guides, then any agent drafts, then any apps on the batch list without a guide, each part under its heading (a part with no rows has no heading), and both filters.
 import { expect, test, type Page } from '@playwright/test';
 import list from '../data/batch/list.json' with { type: 'json' };
-import { mergeIndex, scopeLine, type GuideRow, type ListEntry } from '../web/home/index';
+import type { GuideRow } from '../web/home/index';
 import { BADGE_LABEL, DIFFICULTY_LABEL } from '../web/lib/labels';
 
 const HAND_CHECKED = ['github', 'notion', 'linear', 'shopify', 'xero', 'slack', 'hubspot', 'zoom', 'jira', 'gmail', 'instagram', 'linkedin', 'twitter'];
@@ -91,13 +91,18 @@ for (const [name, values] of [['Composio status', STATUS], ['Difficulty', DIFFIC
 test('the line under the title counts the guides GET /api/guides returns, and follows it', async ({ page, request }) => {
   const guides = (await (await request.get('/api/guides')).json()) as GuideRow[];
   await page.goto('/');
-  await expect(page.locator('.scope')).toHaveText(scopeLine(mergeIndex(guides, list as ListEntry[])));
+  // web/home/index.ts cannot load here (it reaches a JSON import without an attribute), so the line is spelled out.
+  const line = (g: GuideRow[]) => {
+    const hand = g.filter((r) => r.badge === 'hand_checked').length;
+    return `${g.length} apps: ${hand} hand-checked guides, ${g.length - hand} agent drafts, and a live agent for any other app.`;
+  };
+  await expect(page.locator('.scope')).toHaveText(line(guides));
   await expect(page.locator('.scope')).toContainText(`${guides.length} apps: ${guides.filter((g) => g.badge === 'hand_checked').length} hand-checked guides`);
   await expect(page.locator('.scope')).not.toContainText('setup attempts');
   // One more agent draft from a live run: one more in the line.
   const extra = { ...guides[0], slug: 'scope_e2e', app: 'Scope e2e', badge: 'agent_generated' as const };
   await page.route('**/api/guides', (r) => r.fulfill({ json: [...guides, extra] }));
   await page.reload();
-  await expect(page.locator('.scope')).toHaveText(scopeLine(mergeIndex([...guides, extra], list as ListEntry[])));
+  await expect(page.locator('.scope')).toHaveText(line([...guides, extra]));
   await expect(page.locator('.scope')).toContainText(`${guides.length + 1} apps:`);
 });

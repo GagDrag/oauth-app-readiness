@@ -1,5 +1,6 @@
 // /method (spec section 8): what a guide is, the stages, the evidence levels, the guide badges, the verifier, the limits and who built this.
 const AGENTS_URL = 'https://github.com/GagDrag/oauth-app-readiness/tree/main/docs/agents';
+const DOCS_URL = 'https://github.com/GagDrag/oauth-app-readiness/blob/main/docs/';
 const HANDCHECK_URL = 'https://github.com/GagDrag/oauth-app-readiness/tree/main/data/handcheck';
 
 export default function Method() {
@@ -67,9 +68,34 @@ export default function Method() {
 
       <h2>Who built this</h2>
       <p>
-        I designed and ran this project. I chose the problem framing, the evidence levels, the eval bar and the spend limits, and I decided every product
-        question. A team of Claude Code agents did the research, code and checks under written specs I approved, and every change had an independent reviewer
-        agent. The specs are in{' '}
+        I did, using a team of Claude Code agents. I chose the problem framing, the three stages, the evidence rules, the eval bar and the spend limits, and I
+        decided every product question. Five of those calls:
+      </p>
+      <ul>
+        <li>
+          The scope: a guide for deciding, not a click-by-click walkthrough (<a href={`${DOCS_URL}adr/0001-decision-guide-not-walkthrough.md`}>ADR 0001</a>).
+        </li>
+        <li>
+          Evidence levels are set by code from the sources a claim cites, and only our own setup attempts can give Tested by us (
+          <a href={`${DOCS_URL}adr/0004-evidence-levels-and-rules.md`}>ADR 0004</a>).
+        </li>
+        <li>
+          Two research changes stayed out of the live agent: one stated more key facts but cost more and lowered the verified share (
+          <a href={`${DOCS_URL}measurements/t16-round2.md`}>round 2</a>), and the other doubled the cost per guide for a gain too small to call real (
+          <a href={`${DOCS_URL}measurements/t16-round3.md`}>round 3</a>).
+        </li>
+        <li>
+          The 87 agent drafts went up labelled "Agent draft, not hand-checked", although the agent does not yet meet my eval bar (
+          <a href={`${DOCS_URL}adr/0012-batch-runs-without-the-eval-gate.md`}>ADR 0012</a>).
+        </li>
+        <li>
+          Every guide with a managed app warns that moving to your own OAuth app makes every connected user reconnect (
+          <a href={`${DOCS_URL}adr/0001-decision-guide-not-walkthrough.md`}>ADR 0001</a>).
+        </li>
+      </ul>
+      <p>
+        Agents did the reading, the code and the first checks under the specs I approved, and an independent reviewer agent checked every change before it was
+        merged. The specs are in{' '}
         <a href={AGENTS_URL} rel="noopener noreferrer">
           docs/agents/
         </a>

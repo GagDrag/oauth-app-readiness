@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { filterIndex, libraryMatch, mergeIndex, scopeLine, SETUP_ATTEMPTS, type GuideRow, type IndexRow, type ListEntry } from './index';
+import { filterIndex, libraryMatch, mergeIndex, scopeLine, SETUP_ATTEMPTS, verifiedNote, type GuideRow, type IndexRow, type ListEntry } from './index';
 
 const guides: GuideRow[] = [
   { slug: 'github', app: 'GitHub', badge: 'hand_checked', difficulty: 'self_serve', composio_status: 'managed', verified: { n: 20, m: 28 }, checked_on: '2026-12-06' },
@@ -87,5 +87,22 @@ describe('scopeLine', () => {
     expect(scopeLine(rows, ['GitHub', 'Google', 'Slack'])).toBe(
       '3 apps: 2 hand-checked guides, 1 agent drafts, a live agent for any other app, and real setup attempts on GitHub, Google and Slack.',
     );
+  });
+});
+
+describe('verifiedNote', () => {
+  const v = (n: number, m: number, unreadable?: number) => verifiedNote({ verified: { n, m }, unreadable });
+  it('says pages unreadable when over half the claims could not be re-checked', () => {
+    expect(v(3, 20, 11)).toBe('pages unreadable');
+  });
+  it('says most claims are not backed when over half were read and not confirmed', () => {
+    expect(v(0, 28, 2)).toBe('most claims not backed by their source');
+    expect(v(2, 30, 0)).toBe('most claims not backed by their source');
+  });
+  it('says nothing for a sound count, a 50-50 split, or a row without the unreadable count', () => {
+    expect(v(20, 28, 2)).toBe('');
+    expect(v(5, 10, 5)).toBe('');
+    expect(v(0, 28)).toBe('');
+    expect(verifiedNote({ verified: null, unreadable: 3 })).toBe('');
   });
 });

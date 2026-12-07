@@ -33,7 +33,7 @@ const NBSP = String.fromCharCode(160);
 const addsToBand = (text: string, band: string) => !['', band.toLowerCase()].includes(text.trim().replace(/\.$/, '').toLowerCase());
 /** The longest first sentence the verdict card shows, per field; a longer one is left to the section below, so the card
  * stays on the first screen at 360 x 640 without cutting a sentence. */
-const CARD_MAX = { summary: 200, composio: 140, stage: 70 };
+const CARD_MAX = { summary: 140, composio: 120, stage: 80 };
 /** A Composio line on the card: its first sentence, or a link to the full text when that sentence is too long. */
 const CardLine = ({ text }: { text: string }) =>
   firstSentence(text, CARD_MAX.composio) || <a href="#sec-composio">Read it in the Composio section</a>;
@@ -195,7 +195,8 @@ export default function GuideView({ guide, live = false }: { guide: Guide; live?
           </h2>
           {/* One evidence chip at most next to the headline; the verify chip and the rest sit in the sections below. */}
           <p className="summary">
-            {isSynthesis(body.summary) ? <SummaryLabel /> : <span className={`chip level level-${body.summary.level}`}>{LEVEL_LABEL[body.summary.level]}</span>}{' '}
+            {/* A hand-checked guide's headline sums up its checked claims, so it carries no Unverified or downgraded chip here; the chips stay in "Verdict in full". */}
+            {isSynthesis(body.summary) || meta.badge === 'hand_checked' ? <SummaryLabel /> : <span className={`chip level level-${body.summary.level}`}>{LEVEL_LABEL[body.summary.level]}</span>}{' '}
             {firstSentence(body.summary.text, CARD_MAX.summary) || <a href="#sec-verdict">Read the verdict in full</a>}
           </p>
           {body.tracks.length > 1 && (
@@ -237,15 +238,20 @@ export default function GuideView({ guide, live = false }: { guide: Guide; live?
             <dd>
               <CardLine text={body.composio.today.text} />
             </dd>
-            <dt>Move when</dt>
-            <dd>
+            <dt className="wide-only">Move when</dt>
+            <dd className="wide-only">
               <CardLine text={body.composio.move_when.text} />
             </dd>
-            <dt>Own OAuth app</dt>
-            <dd>
+            <dt className="wide-only">Own OAuth app</dt>
+            <dd className="wide-only">
               <CardLine text={body.composio.own_vs_managed.text} />
             </dd>
           </dl>
+          )}
+          {meta.composio_status !== 'not_in_composio' && (
+            <p className="narrow-only">
+              <a href="#sec-composio">When to move to your own OAuth app</a>
+            </p>
           )}
           {hasReconnect(meta.composio_status) && <p className="reconnect">{RECONNECT}</p>}
         </div>

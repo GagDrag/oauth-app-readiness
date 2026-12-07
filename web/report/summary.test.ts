@@ -1,5 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { Report, type EvalRow, type EvalRun } from '../../shared/report';
+import realReport from '../../data/report.json';
+import batchResults from '../../data/batch/results.json';
+import { batchLine, examples } from './summary';
 import { agentLine, agentOf, cellOutcome, headline, history, LIVE_AGENT, liveRun, runLine, summarize } from './summary';
 
 const row = (slug: string, field: string, expected: string, got: string, agree: boolean, scored?: boolean): EvalRow =>
@@ -168,5 +171,22 @@ describe('the summary at the top of /report', () => {
     );
     expect(runLine(report.runs![0])).toContain('3 of 3 checks pass, key facts, cost and time to guide. None fails.');
     expect(runLine(undefined)).toBe('');
+  });
+});
+
+describe('what checking the guides changed', () => {
+  it('finds all three example corrections in the hand-check data, each with a before, an after and a source', () => {
+    const ex = examples(Report.parse(realReport));
+    expect(ex).toHaveLength(3);
+    for (const c of ex) expect(c.outcome === 'corrected' && c.before !== c.after && c.source.startsWith('http')).toBe(true);
+  });
+  it('reads the batch line from the results file', () => {
+    const line = batchLine({ spent_usd: 1.5, apps: [
+      { outcome: 'written', cost_usd: 0.2, seconds: 40, claims: 10, confirmed: 8 },
+      { outcome: 'written', cost_usd: 0.4, seconds: 60, claims: 10, confirmed: 2 },
+      { outcome: 'failed', cost_usd: 0.9, seconds: 99, claims: 0, confirmed: 0 },
+    ] });
+    expect(line).toBe('The batch of agent drafts: 2 of 3 written, 1.50 USD in all, a median of 0.30 USD and 50.0 s per guide. The verifier confirmed 10 of their 20 claims with a web source (50.0%), and 1 drafts have under half their claims confirmed.');
+    expect(batchLine(batchResults)).toMatch(/^The batch of agent drafts: \d+ of 87 written/);
   });
 });

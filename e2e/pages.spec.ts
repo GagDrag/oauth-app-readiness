@@ -2,7 +2,8 @@
 import { expect, test } from '@playwright/test';
 import data from '../data/report.json' with { type: 'json' };
 import { Report } from '../shared/report';
-import { agentLine, headline, history, liveRun, runLine, summarize } from '../web/report/summary';
+import batch from '../data/batch/results.json' with { type: 'json' };
+import { agentLine, batchLine, examples, headline, history, liveRun, RED_TEAM, runLine, summarize } from '../web/report/summary';
 
 const report = Report.parse(data);
 
@@ -54,6 +55,9 @@ const allowedNumbers = () => {
     head: headline(report.eval_run),
     hand: report.hand_checks.length,
     lead: runLine(liveRun(report)),
+    batch: batchLine(batch),
+    redTeam: RED_TEAM, // typed from docs/redteam.md, the one source of these numbers
+    examples: examples(report),
     guides: new Set(report.hand_checks.map((c) => c.slug)).size,
   };
   const byOutcome = (['confirmed', 'corrected', 'could_not_verify'] as const).map((o) => report.hand_checks.filter((c) => c.outcome === o).length);
@@ -96,6 +100,11 @@ test('/report shows the report data, or "No data", and no made-up number', async
   if (report.runs?.[0]) await expect(page.locator('.run-agent')).toHaveText(agentLine(report.runs[0].note));
   const corrected = report.hand_checks.filter((c) => c.outcome === 'corrected').length;
   await expect(page.locator('.log-intro')).toContainText(`Corrected (${corrected} of ${report.hand_checks.length}): the source did not support it as written`);
+
+  // What checking the guides changed: the counts, three corrections with their sources, the batch and the red team.
+  await expect(page.getByRole('heading', { level: 2, name: 'What checking the guides changed' })).toBeVisible();
+  await expect(page.locator('.examples li')).toHaveCount(3);
+  await expect(page.locator('main')).toContainText(batchLine(batch));
 
   // Earlier runs, newest first, one line each, folded until opened.
   const earlier = history(report);
@@ -141,9 +150,9 @@ test('/method loads', async ({ page }) => {
     'The agent does not yet meet our own eval bar, which is stricter than the brief; every run is on the report.',
   );
   // Who built this, in the owner's words, and the verifier section the done banner links to.
-  await expect(page.locator('h2:has-text("Who built this") + p')).toHaveText(
-    'I designed and ran this project. I chose the problem framing, the evidence levels, the eval bar and the spend limits, and I decided every product question. A team of Claude Code agents did the research, code and checks under written specs I approved, and every change had an independent reviewer agent. The specs are in docs/agents/.',
-  );
+  await expect(page.locator('h2:has-text("Who built this") + p')).toContainText('I did, using a team of Claude Code agents.');
+  await expect(page.locator('h2:has-text("Who built this") + p + ul > li')).toHaveCount(5);
+  await expect(page.locator('h2:has-text("Who built this") + p + ul + p')).toContainText('The specs are in docs/agents/.');
   await expect(page.locator('#verifier')).toHaveText('The verifier');
 });
 

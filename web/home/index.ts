@@ -12,6 +12,7 @@ export type GuideRow = {
   composio_status: Status;
   verified: { n: number; m: number };
   checked_on: string;
+  unreadable?: number; // claims marked "could not re-check", counted as n and m are; optional until the API sends it
 };
 export type ListEntry = { rank: number; slug: string; app: string; composio_status: Status; why: string };
 export type IndexRow = {
@@ -21,6 +22,7 @@ export type IndexRow = {
   difficulty: Difficulty | null;
   composio_status: Status;
   verified: { n: number; m: number } | null;
+  unreadable?: number;
   badge: Guide['meta']['badge'] | null; // null: on the list, no guide yet
 };
 
@@ -30,7 +32,7 @@ export function mergeIndex(guides: GuideRow[], list: ListEntry[]): IndexRow[] {
   return [
     ...[...guides]
       .sort((a, b) => Number(b.badge === 'hand_checked') - Number(a.badge === 'hand_checked') || a.app.localeCompare(b.app))
-      .map((g) => ({ slug: g.slug, app: g.app, guide: BADGE_LABEL[g.badge], difficulty: g.difficulty, composio_status: g.composio_status, verified: g.verified, badge: g.badge })),
+      .map((g) => ({ slug: g.slug, app: g.app, guide: BADGE_LABEL[g.badge], difficulty: g.difficulty, composio_status: g.composio_status, verified: g.verified, unreadable: g.unreadable, badge: g.badge })),
     ...[...list]
       .sort((a, b) => a.rank - b.rank)
       .filter((e) => !have.has(e.slug))
@@ -49,6 +51,19 @@ export function scopeLine(rows: IndexRow[], attempts: string[] = SETUP_ATTEMPTS)
   const and = (xs: string[]) => (xs.length > 1 ? `${xs.slice(0, -1).join(', ')} and ${xs.at(-1)}` : xs.join(''));
   const parts = [`${hand} hand-checked guides`, `${drafts} agent drafts`, 'a live agent for any other app', ...(attempts.length ? [`real setup attempts on ${and(attempts)}`] : [])];
   return `${hand + drafts} apps: ${parts.slice(0, -1).join(', ')}, and ${parts.at(-1)}.`;
+}
+
+/**
+ * The note beside a low Verified count, so a low count reads for what it is. Over half of the claims could not be re-checked:
+ * "pages unreadable". Otherwise over half were read and not confirmed (downgraded or disputed): "most claims not backed by
+ * their source". Nothing without the unreadable count, since the two cases cannot be told apart.
+ */
+export function verifiedNote(r: Pick<IndexRow, 'verified' | 'unreadable'>): string {
+  if (!r.verified || !r.verified.m || r.unreadable === undefined) return '';
+  const { n, m } = r.verified;
+  if (r.unreadable * 2 > m) return 'pages unreadable';
+  if ((m - n - r.unreadable) * 2 > m) return 'most claims not backed by their source';
+  return '';
 }
 
 /** The slug the Worker would give the typed text (a URL or alias such as gmail.com or google), or '' for text it refuses. */

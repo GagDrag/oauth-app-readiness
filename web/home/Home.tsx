@@ -6,7 +6,7 @@ import type { Status } from '../../shared/guide';
 import { normalise } from '../../shared/slug';
 import { DIFFICULTY_LABEL, STATUS_LABEL } from '../lib/labels';
 import Turnstile, { type CheckState } from '../live/Turnstile';
-import { filterIndex, libraryMatch, mergeIndex, scopeLine, type GuideRow, type IndexRow, type ListEntry } from './index';
+import { filterIndex, libraryMatch, mergeIndex, scopeLine, verifiedNote, type GuideRow, type IndexRow, type ListEntry } from './index';
 import './home.css';
 
 // The three parts of the library, in the order mergeIndex sorts them.
@@ -134,6 +134,10 @@ export default function Home() {
             </select>
           </label>
         </div>
+        <p className="help">
+          Verified counts the claims the verifier confirmed against their cited page, out of the claims with a web source. A note beside a low count says
+          why: pages unreadable, or most claims not backed by their source.
+        </p>
         {loadError && <p role="alert">{loadError}</p>}
         {!rows ? (
           <p>Loading…</p>
@@ -170,7 +174,10 @@ export default function Home() {
                         </Link>}</td>
                     <td>{r.difficulty ? DIFFICULTY_LABEL[r.difficulty] : 'Not known yet'}</td>
                     <td>{STATUS_LABEL[r.composio_status]}</td>
-                    <td>{r.verified ? `${r.verified.n} of ${r.verified.m}` : ''}</td>
+                    <td>
+                      {r.verified ? `${r.verified.n} of ${r.verified.m}` : ''}
+                      {verifiedNote(r) && <span className="verified-note">{verifiedNote(r)}</span>}
+                    </td>
                   </tr>
                 ))}
               </tbody>
