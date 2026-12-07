@@ -66,7 +66,11 @@ test('the progress panel shows the phase and counts at once, then the finished r
   await push(page, guideAt + 2, undefined, true);
   const done = page.locator('.live-done');
   await expect(done).toBeVisible();
-  await expect(done).toContainText(/Done in \d+ s for \d+\.\d\d USD\. \d+ of \d+ claims confirmed(, \d+ could not be re-checked)?\./);
+  // What the user got leads; the confirmed count follows on its own line, with a link to what it means.
+  await expect(done.locator('.done-line')).toHaveText(/^Guide ready\. Done in \d+ s for \d+\.\d\d USD\.$/);
+  await expect(done.locator('.done-share')).toHaveText(/^\d+ of \d+ claims confirmed(, \d+ could not be re-checked)?\. What this means$/);
+  await expect(done.getByRole('link', { name: 'What this means' })).toHaveAttribute('href', '/method#verifier');
+  expect(await done.innerText()).toMatch(/Done in[\s\S]*claims confirmed/);
   await expect(done.getByRole('link', { name: '/g/sample_run_e2e' })).toHaveAttribute('href', '/g/sample_run_e2e');
   await expect(done.getByRole('button', { name: 'Copy link' })).toBeVisible();
   await expect(page.locator('.run')).toBeHidden();
@@ -143,7 +147,7 @@ test('a run that found no sources offers Try again with readable text', async ({
   expect(await contrast(button)).toBeGreaterThanOrEqual(4.5);
 });
 
-// Owner, before merge: under reduced motion the progress bar must not move. It stands still and fills a third per phase,
+// Owner, before merge: under reduced motion the progress bar must not move. It stands still and fills a third per phase completed,
 // and the phase and counts still update.
 test('under reduced motion the run panel does not move and its bar fills by phase', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
@@ -163,12 +167,12 @@ test('under reduced motion the run panel does not move and its bar fills by phas
     });
   let m = await panel();
   expect(m.moving).toBe(0);
-  expect(m.fill).toBeCloseTo(1 / 3, 2);
+  expect(m.fill).toBeCloseTo(0, 2); // research under way: no phase completed yet
   await push(page, 14, guideAt + 2);
   await expect(run.locator('[aria-current="step"]')).toHaveText(/Check the sources/);
   m = await panel();
   expect(m.moving).toBe(0);
-  expect(m.fill).toBeCloseTo(1, 2);
+  expect(m.fill).toBeCloseTo(2 / 3, 2); // research and writing done, the sources still being checked
 });
 
 /** Every running animation and transition on the page, with its duration and whether it loops. */

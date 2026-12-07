@@ -1,5 +1,6 @@
 // What /report shows from data/report.json. The pass rule itself lives only in eval/compare.ts; this file reads its result.
-import type { EvalRow, EvalRun, Report } from '../../shared/report';
+import agents from '../../eval/results/agents.json' with { type: 'json' };
+import type { EvalRow, EvalRun, Report, RunEntry } from '../../shared/report';
 
 export type Outcome = 'agree' | 'partial' | 'disagree' | 'unscored' | 'not_judged';
 const NO_DATA = 'No data';
@@ -67,9 +68,94 @@ export function headline(run: EvalRun | undefined) {
   };
 }
 
+/** Source: eval/results/agents.json. The result file whose agent the live site runs now: the hybrid, merged as pull request #42 (eval/results/agents.json). */
+export const LIVE_FILE = '2026-12-07-2.json';
+type AgentEntry = { file: string; agent: string; commit: string; live: boolean };
+const entryOf = (source: string) => (agents as AgentEntry[]).find((a) => source.split('/').at(-1) === a.file);
+const liveCommit = (agents as AgentEntry[]).find((a) => a.file === LIVE_FILE)?.commit;
+/** True when the run measured the agent the live site runs now (same commit as LIVE_FILE's run). */
+export const isLive = (r: { source: string }) => !!liveCommit && entryOf(r.source)?.commit === liveCommit;
+/** The line every run carries: whether it measured the agent the site runs now. The run's note names the agent. */
+export const agentLine = (r: { source: string }) =>
+  isLive(r) ? 'This run measured the agent the site runs now.' : 'This run did not measure the agent the site runs now; its note names the agent it measured.';
+
+/** Short names for the pass criteria in the summary; a criterion not listed keeps its own name. */
+const SHORT: Record<string, string> = {
+  'Runs that finish with a valid guide': 'runs with a guide',
+  'Tested levels in generated guides': 'no Tested level',
+  'Difficulty exact': 'difficulty',
+  'Stage bands agree': 'stage bands',
+  'Key facts stated': 'key facts',
+  'Key facts contradicted': 'few contradicted facts',
+  'Median verified share': 'verified share',
+  'Median cost': 'cost',
+  'Median time to guide on screen': 'time to guide',
+};
+const short = (check: string) => SHORT[check] ?? check.toLowerCase();
+const and = (xs: string[]) => (xs.length > 1 ? `${xs.slice(0, -1).join(', ')} and ${xs.at(-1)}` : xs.join(''));
+const head = (s: string) => s.split(/[;,]/)[0].trim(); // "27 of 65 stated; 14 partial, ..." -> "27 of 65 stated"
+
+/** The newest run of the agent the live site runs: the run the summary speaks of. */
+export const liveRun = (report: Report): RunEntry | undefined => (report.runs ?? []).find(isLive);
+
+/**
+ * The newest live-agent run in one line, every number read from its pass table: how many checks pass and which, and each
+ * failing check with what it got and what it needed. Empty when there is no such run.
+ */
+export function runLine(run: RunEntry | undefined): string {
+  if (!run) return '';
+  const pass = run.checks.filter((c) => c.pass);
+  const fail = run.checks.filter((c) => !c.pass);
+  const failing = fail.map((c) => `${short(c.check)} (${head(c.got)}, needs ${head(c.need)})`);
+  return [
+    `Newest run of the live agent, ${run.run_at.slice(0, 10)}: ${pass.length} of ${run.checks.length} checks pass${pass.length ? `, ${and(pass.map((c) => short(c.check)))}` : ''}.`,
+    fail.length ? `${fail.length} fail: ${and(failing)}.` : 'None fails.',
+  ].join(' ');
+}
+
+/** Source: data/handcheck (the text). Three corrections a provider-savvy reader finds telling, picked by app and claim. */
+export const EXAMPLES = [
+  ['github', 'Marketplace review time'],
+  ['gmail', 'Track 1 production time'],
+  ['hubspot', 'Free accounts count toward the 3 installs'],
+] as const;
+export const examples = (report: Report) => EXAMPLES.flatMap(([slug, claim]) => report.hand_checks.filter((c) => c.slug === slug && c.claim === claim).slice(0, 1));
+
+/** data/batch/results.json as scripts/batch.ts writes it (the fields /report reads). */
+export type BatchResults = { spent_usd: number; apps: { outcome: string; cost_usd: number; seconds: number; claims: number; confirmed: number }[] };
+const median = (xs: number[]) => {
+  const s = [...xs].sort((a, b) => a - b);
+  return s.length ? (s.length % 2 ? s[(s.length - 1) / 2] : (s[s.length / 2 - 1] + s[s.length / 2]) / 2) : 0;
+};
+const num = (n: number) => n.toLocaleString('en-US'); // 1,437 as the README writes it
+/** The batch run in one line, from its results file (docs/measurements/t17.md): how many were written, the spend, median cost and time. */
+export function batchLine(b: BatchResults): string {
+  const w = b.apps.filter((a) => a.outcome === 'written');
+  return `The batch of agent drafts: ${w.length} of ${b.apps.length} written, ${b.spent_usd.toFixed(2)} USD in all, a median of ${median(w.map((a) => a.cost_usd)).toFixed(2)} USD and ${median(w.map((a) => a.seconds)).toFixed(1)} s per guide.`;
+}
+/** The agent drafts as the library holds them now (GET /api/guides, after the re-verify): claims confirmed and drafts under half. */
+export function draftLine(rows: { badge: string; verified: { n: number; m: number } }[]): string {
+  const drafts = rows.filter((r) => r.badge === 'agent_generated');
+  if (!drafts.length) return '';
+  const n = drafts.reduce((s, r) => s + r.verified.n, 0);
+  const m = drafts.reduce((s, r) => s + r.verified.m, 0);
+  const under = drafts.filter((r) => r.verified.n < r.verified.m / 2).length;
+  return `The ${num(drafts.length)} agent drafts in the library now (the batch and live runs): the verifier confirmed ${num(n)} of their ${num(m)} claims with a web source (${((100 * n) / (m || 1)).toFixed(1)}%), and ${num(under)} have under half their claims confirmed.`;
+}
+/** Source: docs/measurements/t17-unreachable.md "Re-verify (2026-12-07)" and docs/measurements/t17.md "After the re-verify". */
+export const REVERIFY = { all: 320, confirmed: 92, downgraded: 50, disputed: 2, still: 176, before: 1345, after: 1437, of: 2218 };
+export const reverifyText = (r = REVERIFY) =>
+  `fixed its quote check and re-checked all ${r.all} claims: ${r.confirmed} confirmed, ${r.downgraded} downgraded, ${r.disputed} disputed, ${r.still} still could not be re-checked. The drafts went from ${num(r.before)} to ${num(r.after)} confirmed of ${num(r.of)}`;
+/** Source: docs/measurements/t27.md (every number) and the owner's merge decision for pull request #42. */
+export const RUNS_4_AND_5 =
+  "Runs 4 and 5, on 7 December: run 4 measured a candidate that asks for code-checked quotes on every research request; it was not merged. Run 5 measured the hybrid: the main agent's research request first, and the quotes request only when the first comes back with no citations. The owner's rule for merging it asked for at least run 3's 27 key facts stated; on the same 11 apps the hybrid stated 22, so it missed that rule. The owner merged it anyway: the same unchanged first request, on the 9 apps where no retry ran, fell from 20 to 15 stated facts between two runs, which the owner read as run-to-run noise; no run ended without a guide (13 eval apps and 4 direct runs); and it had 0 contradicted facts and 31 of 38 stage bands, against run 3's 28 (the bar is 32). Known limit: LinkedIn's first request came back with 1 cited line, so no retry ran, and its guide has 1 sourced claim of 27.";
+/** Source: docs/redteam.md, "Headline": 10 unfamiliar apps through the live flow on a local stack, 7 Dec 2026. */
+export const RED_TEAM = { apps: 10, first: 8, retry: 9 };
+
 /** The runs before the latest, newest first, as one short line each; the latest is shown in full. */
 export function history(report: Report) {
   return (report.runs ?? []).slice(1).map((r) => ({
+    agent: isLive(r) ? 'yes' : 'no',
     date: r.run_at.slice(0, 10),
     note: r.note,
     verdict: r.passed ? 'Pass' : 'Fail',

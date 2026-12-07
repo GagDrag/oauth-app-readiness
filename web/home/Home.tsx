@@ -6,7 +6,7 @@ import type { Status } from '../../shared/guide';
 import { normalise } from '../../shared/slug';
 import { DIFFICULTY_LABEL, STATUS_LABEL } from '../lib/labels';
 import Turnstile, { type CheckState } from '../live/Turnstile';
-import { filterIndex, libraryMatch, mergeIndex, type GuideRow, type IndexRow, type ListEntry } from './index';
+import { filterIndex, libraryMatch, mergeIndex, scopeLine, verifiedNote, type GuideRow, type IndexRow, type ListEntry } from './index';
 import './home.css';
 
 // The three parts of the library, in the order mergeIndex sorts them.
@@ -64,9 +64,14 @@ export default function Home() {
   };
 
   const shown = rows ? filterIndex(rows, { ...filter, text: query }) : [];
+  // Text the site refuses (localhost, an IP address, a path) gets its refusal, not the promise of a run.
+  const typed = query.trim() ? normalise(query) : null;
+  const refused = typed && 'error' in typed ? typed.error : null;
   return (
     <>
       <h1>OAuth app readiness guides</h1>
+      {/* Counted from the API, so it is empty until the library loads, and left out when it fails to load. */}
+      <p className="scope">{rows && !loadError ? scopeLine(rows) : ''}</p>
       <p className="intro">How hard and how slow it is to get your own OAuth app approved at a provider, what an agent can do, and what to use on Composio today.</p>
 
       {site?.generation === 'paused' && (
@@ -100,7 +105,8 @@ export default function Home() {
             interactionOnly
             onState={(s) => {
               setCheck(s);
-              setHint('');
+              // Clear only the wait message the check answers; a refusal of the typed text stays.
+              setHint((h) => (h.startsWith('Wait a moment for the bot check') ? '' : h));
             }}
           />
         )}
@@ -132,6 +138,11 @@ export default function Home() {
             </select>
           </label>
         </div>
+        <p className="help">
+          Verified counts the claims the verifier confirmed against their cited page, out of the claims with a web source.
+          {/* Only once the API sends the count the notes need. */}
+          {rows?.some((r) => r.unreadable != null) && ' A note beside a low count says why: pages unreadable, or most claims not backed by their source.'}
+        </p>
         {loadError && <p role="alert">{loadError}</p>}
         {!rows ? (
           <p>Loading…</p>
@@ -168,7 +179,10 @@ export default function Home() {
                         </Link>}</td>
                     <td>{r.difficulty ? DIFFICULTY_LABEL[r.difficulty] : 'Not known yet'}</td>
                     <td>{STATUS_LABEL[r.composio_status]}</td>
-                    <td>{r.verified ? `${r.verified.n} of ${r.verified.m}` : ''}</td>
+                    <td>
+                      {r.verified ? `${r.verified.n} of ${r.verified.m}` : ''}
+                      {verifiedNote(r) && <span className="verified-note">{verifiedNote(r)}</span>}
+                    </td>
                   </tr>
                 ))}
               </tbody>
@@ -181,7 +195,7 @@ export default function Home() {
           <p className="empty">
             {filter.difficulty || filter.status
               ? `No app matches “${query.trim()}” with these filters. Set both filters to Any to search every app.`
-              : `No app in the library matches “${query.trim()}”. Select Get the guide and an agent writes one.`}
+              : `No app in the library matches “${query.trim()}”. ${refused ?? 'Select Get the guide and an agent writes one.'}`}
           </p>
         )}
       </section>

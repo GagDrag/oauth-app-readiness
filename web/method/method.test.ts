@@ -15,8 +15,21 @@ describe('Method page', () => {
     expect(html).toContain('and no person checked it against the sources.');
     expect(html).not.toContain('Agent-generated');
     expect(html).toContain('either when someone asked for the app on this site or in a batch over the most-requested apps');
-    expect(html).toContain('The agent fails our own eval; every run is on <a href="/report">the report</a>.');
+    expect(html).toContain('The agent does not yet meet our own eval bar, which is stricter than the brief; every run is on <a href="/report">the report</a>.');
+    expect(html).not.toContain('fails our own eval');
     expect(html).toContain('The verifier re-checked the claims it could');
     expect(html).not.toContain('No person read it');
+  });
+
+  it('says who built this in the owner\'s words, with the five calls, each linked to its record', () => {
+    expect(html).toContain('I designed and ran this project. I chose the problem framing, the evidence levels, the eval bar and the spend limits, and I decided the product questions that changed the result.');
+    expect(html).toContain('brief from my instructions and ruled on smaller questions, and one of its rulings was wrong');
+    expect(html).toContain('Most merged pull requests had an independent reviewer agent; the rest were test-merged only, and the README names the main ones.');
+    expect(html).toMatch(/The specs are in <a [^>]*>docs\/agents\/specs\/<\/a>\./);
+    for (const record of ['how-i-used-agents.md', 'adr/0001-decision-guide-not-walkthrough.md', 'adr/0004-evidence-levels-and-rules.md', 'measurements/t16-round2.md', 'measurements/t16-round3.md', 'adr/0012-batch-runs-without-the-eval-gate.md', 'research/composio-auth.md'])
+      expect(html).toContain(record);
+    expect(html).toContain('agents built and measured both and recommended against shipping them, and I agreed');
+    expect(html).not.toContain('{');
+    expect(html).not.toMatch(/#\d/); // no pull-request numbers on the site
   });
 });

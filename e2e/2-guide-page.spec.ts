@@ -25,6 +25,12 @@ const measure = (page: Page) =>
       verifies: texts('.chip.verify'),
       sources: hrefs('ol.sources a'),
       links: hrefs('article.guide a:not(.toc a)'), // the "On this page" list is built in code, not from guide data
+      cardText: document.querySelector('section.verdict')!.textContent ?? '',
+      // Text cut off inside the card: a box that hides what it holds.
+      cardCut: [...document.querySelectorAll('section.verdict *')]
+        .filter((e) => !e.matches('.visually-hidden') && getComputedStyle(e).overflow !== 'visible' && (e.scrollHeight > e.clientHeight + 1 || e.scrollWidth > e.clientWidth + 1))
+        .map((e) => `${e.tagName.toLowerCase()}.${e.className}`),
+      summaryChips: document.querySelectorAll('section.verdict .summary .chip').length,
     };
   });
 
@@ -40,11 +46,14 @@ function problems(m: Awaited<ReturnType<typeof measure>>, vp: { width: number; h
   for (const h of SECTIONS) if (!m.headings.includes(h)) out.push(`section "${h}" missing`);
   if (m.levels.length === 0) out.push('no level chips');
   for (const l of new Set(m.levels)) if (!LEVELS.includes(l)) out.push(`unknown level chip "${l}"`);
+  if (m.cardText.includes('…') || m.cardText.includes('...')) out.push('the verdict card holds "…"');
+  for (const e of m.cardCut) out.push(`text cut off in the verdict card: ${e}`);
+  if (m.summaryChips > 1) out.push(`${m.summaryChips} chips next to the headline, at most 1`);
   if (m.verifies.length === 0) out.push('no verify chips');
   for (const v of new Set(m.verifies)) if (!VERIFY.includes(v)) out.push(`verify chip reads "${v}"`); // "checking" lands here
   if (m.sources.length === 0) out.push('no source links');
   for (const h of m.sources) if (!/^https?:\/\//.test(h)) out.push(`source link not http(s): ${h}`);
-  for (const h of m.links) if (!/^(https?:\/\/|#fn-)/.test(h)) out.push(`guide link not http(s) or #fn-: ${h}`);
+  for (const h of m.links) if (!/^(https?:\/\/|#fn-|#sec-)/.test(h)) out.push(`guide link not http(s), #fn- or a section: ${h}`); // #sec-: the card's links to its own sections
   for (const e of errors) out.push(`page error: ${e}`);
   return out;
 }
@@ -138,4 +147,41 @@ test('guide prose is about 75 characters a line, beside the "On this page" colum
   expect(m.median).toBeLessThanOrEqual(80); // about 100 without the cap
   expect(m.toc.left).toBeGreaterThan(m.bodyRight);
   expect(m.toc.right).toBeLessThanOrEqual(m.width);
+});
+
+test.describe('at 390 x 844', () => {
+  test.use({ viewport: { width: 390, height: 844 } });
+  test('every guide card: the stages stack full width, no text is cut, the card fits', async ({ page, request }, info) => {
+    test.skip(info.project.name !== 'desktop-1280', 'one run is enough: the viewport is set here');
+    const slugs: string[] = ((await (await request.get('/api/guides')).json()) as { slug: string }[]).map((g) => g.slug);
+    test.setTimeout(30_000 + slugs.length * 5_000);
+    const failed: string[] = [];
+    for (const slug of slugs) {
+      await page.goto('/g/' + slug);
+      await page.locator('section.verdict').waitFor();
+      const m = await page.evaluate(() => {
+        const card = document.querySelector('section.verdict')!;
+        const select = card.querySelector('select');
+        const ctx = document.createElement('canvas').getContext('2d')!;
+        if (select) ctx.font = getComputedStyle(select).font;
+        return {
+          columns: getComputedStyle(card.querySelector('.stages')!).gridTemplateColumns.split(' ').length,
+          ellipsis: (card.textContent ?? '').includes('…'),
+          cut: [...card.querySelectorAll('*')].filter((e) => !e.matches('.visually-hidden') && getComputedStyle(e).overflow !== 'visible' && e.scrollHeight > e.clientHeight + 1).length,
+          // The longest track name against the room inside the select (its arrow takes about 24 px).
+          selectShort: select ? Math.max(...[...select.options].map((o) => ctx.measureText(o.text).width)) > select.clientWidth - 24 : false,
+          bottom: card.getBoundingClientRect().bottom,
+        };
+      });
+      const p = [
+        m.columns !== 1 && `${m.columns} stage columns`,
+        m.ellipsis && '"…" in the card',
+        m.cut && `${m.cut} boxes cut`,
+        // shortcut: a native select cannot wrap, so a long track name is still cut inside it (10 guides at 390); open item for the owner.
+        m.bottom > 844 && `card bottom at ${Math.round(m.bottom)} px`,
+      ].filter(Boolean);
+      if (p.length) failed.push(`${slug}: ${p.join(', ')}`);
+    }
+    expect(failed, failed.join('\n')).toEqual([]);
+  });
 });

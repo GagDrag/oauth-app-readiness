@@ -4,9 +4,9 @@ import { MemoryRouter } from 'react-router';
 import { describe, expect, it } from 'vitest';
 import { claimsOf, Guide, type Status } from '../../shared/guide';
 import { toAgentBrief } from '../lib/brief';
-import { NOT_IN_COMPOSIO, RECONNECT, shareText } from '../lib/labels';
+import { NOT_IN_COMPOSIO, RECONNECT, shareText, SUMMARY_LABEL } from '../lib/labels';
 import { toMarkdown } from '../lib/markdown';
-import { claim, testGuide } from '../lib/test-guide';
+import { claim, testGuide, withBody } from '../lib/test-guide';
 import GuideView from './GuideView';
 
 const html = (g: Guide) => renderToStaticMarkup(createElement(MemoryRouter, null, createElement(GuideView, { guide: g })));
@@ -35,7 +35,7 @@ describe('the verified share names the claims the verifier could not re-check', 
 });
 
 describe('a stage card shows its time text only when it adds to the band', () => {
-  const stageTimes = (g: Guide) => [...html(g).matchAll(/<span class="clamp stage-time">([^<]*)<\/span>/g)].map((m) => m[1]);
+  const stageTimes = (g: Guide) => [...html(g).matchAll(/<span class="stage-time">([^<]*)<\/span>/g)].map((m) => m[1]);
   const unknown = (text: string) => {
     const g = structuredClone(testGuide);
     g.body.tracks[0].stages.own_account = { band: 'unknown', time: claim(text), conditions: [] };
@@ -75,5 +75,75 @@ describe('the reconnect line and the not-in-Composio sentence', () => {
     expect(md).toContain(NOT_IN_COMPOSIO);
     expect(md).not.toMatch(/- Today:|- Move when:/);
     expect(html(withStatus('own_app_needed'))).toContain('Move when');
+  });
+});
+
+describe('the verdict card headline', () => {
+  const card = (g: Guide) => html(g).split('<div class="guide-actions">')[0];
+  const summaryP = (g: Guide) => card(g).match(/<p class="summary">.*?<\/p>/)![0];
+  const synthesis = withBody({ summary: { ...claim('Use the managed app now. Your own app needs months of review.'), level: 'unverified', sources: [], verify: 'no_source' } });
+
+  it('labels a summary with no source of its own as the summary of the claims below, with no level chip, here and in the Markdown', () => {
+    expect(summaryP(synthesis)).toContain(SUMMARY_LABEL);
+    expect(summaryP(synthesis)).not.toContain('chip');
+    const verdictInFull = html(synthesis).split('id="sec-verdict"')[1].split('<section')[0];
+    expect(verdictInFull).toContain(SUMMARY_LABEL);
+    expect(verdictInFull).not.toContain('chip');
+    expect(toMarkdown(synthesis)).toContain(`Your own app needs months of review. (${SUMMARY_LABEL})`);
+    expect(toMarkdown(synthesis)).not.toContain('review. (Unverified');
+  });
+
+  it('labels a hand-checked guide headline as the summary even when it cites a source', () => {
+    const hand = Guide.parse({ ...withBody({ summary: { ...claim('Easy to start.'), verify: 'downgraded', level: 'unverified' } }), meta: { ...testGuide.meta, badge: 'hand_checked' } });
+    expect(summaryP(hand)).toContain(SUMMARY_LABEL);
+    expect(summaryP(hand)).not.toContain('chip');
+  });
+
+  it('keeps the level of an agent draft summary that has its own source, with one chip at most', () => {
+    const body = withBody({ summary: { ...claim('Easy to start.'), verify: 'downgraded', level: 'unverified' } });
+    const sourced: Guide = { ...body, meta: { ...body.meta, badge: 'agent_generated' } }; // not parsed: the test guide holds Tested claims
+    expect(summaryP(sourced)).not.toContain(SUMMARY_LABEL);
+    expect(summaryP(sourced).match(/class="chip /g)).toHaveLength(1);
+    expect(summaryP(sourced)).toContain('Unverified');
+  });
+
+  it('shows the first whole sentence, or a link to the section when it is too long, never a cut one', () => {
+    expect(summaryP(synthesis)).toContain('Use the managed app now.');
+    expect(summaryP(synthesis)).not.toContain('months of review');
+    // The rest of the text is not shown, so the card says where it is.
+    expect(summaryP(synthesis)).toContain('<a class="more" href="#sec-verdict">More below</a>');
+    const long = withBody({ summary: claim(`${'Very long words '.repeat(20)}end.`), composio: { ...testGuide.body.composio, today: claim(`${'Long '.repeat(40)}end.`) } });
+    expect(summaryP(long)).toContain('<a class="more" href="#sec-verdict">Read it below</a>');
+    expect(card(long)).toContain('<a class="more" href="#sec-composio">Read it below</a>');
+    expect(card(long)).not.toContain('…');
+  });
+
+  it('adds no link when the card shows the whole text', () => {
+    const whole = withBody({ summary: claim('Easy to start.') });
+    expect(summaryP(whole)).not.toContain('class="more"');
+  });
+
+  it('tests the shown sentence of a stage against its band: no "Minutes / Minutes.", and a link to the rest', () => {
+    const g = structuredClone(testGuide);
+    g.body.tracks[0].stages.own_account = { band: 'minutes', time: claim('Minutes. Publish the app before verification.'), conditions: [] };
+    const stage = card(Guide.parse(g)).match(/<li class="stage band-minutes">.*?<\/li>/)![0];
+    expect(stage).not.toContain('Minutes.');
+    expect(stage).toContain('<a class="more" href="#sec-verdict">Read it below</a>');
+  });
+
+  it('marks a downgraded Composio line on a draft card, never on a hand-checked card', () => {
+    const body = withBody({ composio: { ...testGuide.body.composio, today: { ...claim('Managed app works.'), verify: 'downgraded' } } });
+    const draft: Guide = { ...body, meta: { ...body.meta, badge: 'agent_generated' } }; // not parsed: the test guide holds Tested claims
+    const hand = Guide.parse({ ...body, meta: { ...body.meta, badge: 'hand_checked' } });
+    expect(card(draft)).toMatch(/<dd><span class="chip verify verify-downgraded">downgraded<\/span>Managed app works\.<\/dd>/);
+    expect(card(hand)).toContain('<dd>Managed app works.</dd>');
+    expect(card(hand)).not.toContain('verify-downgraded');
+    // The chip stays in the Composio section below.
+    expect(html(hand).split('id="sec-composio"')[1]).toContain('verify-downgraded');
+  });
+
+  it('lets the card links move focus to their sections', () => {
+    expect(html(testGuide)).toContain('<section id="sec-verdict" tabindex="-1">');
+    expect(html(testGuide)).toContain('<section id="sec-composio" tabindex="-1">');
   });
 });

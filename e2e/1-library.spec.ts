@@ -50,7 +50,8 @@ test('the index lists hand-checked guides, then agent drafts, each by app name, 
     const g = guides.find((x) => '/g/' + x.slug === r.href)!;
     expect(r.guide, g.slug).toBe(BADGE_LABEL[g.badge]);
     expect(r.difficulty, g.slug).toBe(DIFFICULTY_LABEL[g.difficulty]);
-    expect(r.verified, g.slug).toBe(`${g.verified.n} of ${g.verified.m}`);
+    // The count, then the row's note if it has one (see the Verified notes test below).
+    expect(r.verified, g.slug).toMatch(new RegExp(`^${g.verified.n} of ${g.verified.m}(pages unreadable|most claims not backed by their source)?$`));
   }
   // The 13 hand-checked guides of spec section 9 are all there; agent drafts may be any number.
   expect(guides.filter((g) => g.badge === 'hand_checked').map((g) => g.slug).sort()).toEqual([...HAND_CHECKED].sort());
@@ -87,3 +88,39 @@ for (const [name, values] of [['Composio status', STATUS], ['Difficulty', DIFFIC
     await expect(page.locator('#library-caption')).toHaveText(`${all.length} of ${all.length} apps`);
   });
 }
+
+test('the line under the title counts the guides GET /api/guides returns, and follows it', async ({ page, request }) => {
+  const guides = (await (await request.get('/api/guides')).json()) as GuideRow[];
+  await page.goto('/');
+  // web/home/index.ts cannot load here (it reaches a JSON import without an attribute), so the line is spelled out.
+  const line = (g: GuideRow[]) => {
+    const hand = g.filter((r) => r.badge === 'hand_checked').length;
+    return `${g.length} apps: ${hand} hand-checked guides, ${g.length - hand} agent drafts, and a live agent for any other app.`;
+  };
+  await expect(page.locator('.scope')).toHaveText(line(guides));
+  await expect(page.locator('.scope')).toContainText(`${guides.length} apps: ${guides.filter((g) => g.badge === 'hand_checked').length} hand-checked guides`);
+  await expect(page.locator('.scope')).not.toContainText('setup attempts');
+  // One more agent draft from a live run: one more in the line.
+  const extra = { ...guides[0], slug: 'scope_e2e', app: 'Scope e2e', badge: 'agent_generated' as const };
+  await page.route('**/api/guides', (r) => r.fulfill({ json: [...guides, extra] }));
+  await page.reload();
+  await expect(page.locator('.scope')).toHaveText(line([...guides, extra]));
+  await expect(page.locator('.scope')).toContainText(`${guides.length + 1} apps:`);
+});
+
+test('the Verified notes and their help sentence show only once the API sends the unreadable count', async ({ page, request }) => {
+  const guides = (await (await request.get('/api/guides')).json()) as GuideRow[];
+  const help = page.getByText('A note beside a low count says why');
+  if (guides.every((g) => g.unreadable == null)) {
+    await page.goto('/');
+    await expect(page.locator('#library-caption')).toBeVisible();
+    await expect(help).toHaveCount(0);
+    await expect(page.locator('.verified-note')).toHaveCount(0);
+  }
+  // With the count: a draft at 0 of 28, 2 unreadable, reads as one to distrust.
+  const low = { ...guides[0], slug: 'note_e2e', app: 'Note e2e', badge: 'agent_generated' as const, verified: { n: 0, m: 28 }, unreadable: 2 };
+  await page.route('**/api/guides', (r) => r.fulfill({ json: [...guides, low] }));
+  await page.goto('/');
+  await expect(help).toBeVisible();
+  await expect(page.getByRole('row', { name: /Note e2e/ })).toContainText('most claims not backed by their source');
+});

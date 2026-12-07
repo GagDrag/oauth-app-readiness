@@ -1,15 +1,16 @@
-/* Guide page. The verdict card must fit above the fold at 360 x 640 and 1280 x 720 whatever the guide holds:
-   every variable-length field in it is clamped, and the full text sits in the detail below. */
-.clamp { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: var(--lines, 2); overflow: hidden; }
+/* Guide page. The verdict card must fit above the fold at 360 x 640 and 1280 x 720 whatever the guide holds: each
+   text on it is one whole sentence, or a link to the section when the sentence is too long (CARD_MAX in GuideView). */
 
 .verdict { border: 2px solid var(--ink); border-radius: 0.5rem; padding: 0.625rem; margin-block: 0.5rem 0.75rem; display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.5rem; font-size: 0.875rem; line-height: 1.35; }
 .verdict p { margin: 0; }
 .verdict-main { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.375rem; align-content: start; }
-.verdict h1 { font-size: 1.25rem; line-height: 1.2; margin: 0; --lines: 1; }
+.verdict h1 { font-size: 1.25rem; line-height: 1.2; margin: 0; overflow-wrap: anywhere; }
 .guide-meta { color: var(--muted); font-size: 0.8125rem; }
-.summary { --lines: 3; font-size: 0.9375rem; }
-.track-switch { display: flex; gap: 0.5rem; align-items: center; font-weight: 600; }
-.track-switch select { flex: 1; min-width: 0; width: 100%; font: inherit; font-weight: 400; padding: 0.125rem 0.25rem; }
+.summary { font-size: 0.9375rem; }
+/* Not an evidence level: a summary with no source of its own names itself, and its claims below carry the levels. */
+.summary-label { display: inline-block; font-size: 0.75rem; line-height: 1.35; color: var(--muted); border-radius: 0.25rem; background: var(--line); padding: 0 0.3rem; margin-inline-end: 0.25rem; vertical-align: 0.05em; }
+.track-switch { display: flex; flex-wrap: wrap; gap: 0.25rem 0.5rem; align-items: center; font-weight: 600; }
+.track-switch select { flex: 1 1 14rem; min-width: 0; max-width: 100%; font: inherit; font-weight: 400; padding: 0.125rem 0.25rem; }
 .verdict-line { font-size: 0.9375rem; }
 
 .stages { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.375rem; }
@@ -18,21 +19,40 @@
 .band { display: block; font-size: 0.9375rem; }
 .band-not_applicable { border-style: dashed; }
 .band-not_applicable .band { font-weight: 400; font-style: italic; }
-.stage-time { --lines: 2; }
+.stage-time { display: block; }
+/* On a phone the three stages stack full width, so each keeps its sentence on one or two lines. */
+@media (max-width: 30rem) {
+  .stages { grid-template-columns: minmax(0, 1fr); gap: 0.1875rem; }
+  /* One flowing row: name, band, then the sentence or its link, wrapping only when it must. */
+  .stage { padding-block: 0.125rem; line-height: 1.25; display: flex; flex-wrap: wrap; column-gap: 0.5rem; align-items: baseline; }
+  .stage-name, .band { display: inline; }
+  /* Label and select on one row; the chosen track's whole name sits under it (.track-full). */
+  .track-switch { flex-wrap: nowrap; }
+  .track-switch select { flex: 1 1 0; }
+  .track-full { margin-top: -0.125rem; }
+  .verdict { gap: 0.375rem; padding: 0.5rem; margin-top: 0.25rem; }
+  .summary { font-size: 0.875rem; }
+  .verdict-main { gap: 0.25rem; }
+}
 
 .composio { border: 1px solid var(--line); border-radius: 0.375rem; padding: 0.375rem 0.5rem; background: #f6f8fa; display: grid; gap: 0.25rem; align-content: start; }
 .composio dl { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 0.125rem 0.5rem; margin: 0; }
 .composio dt { font-weight: 600; }
 .composio dd { margin: 0; }
 .reconnect { font-weight: 600; }
+/* On a phone the card keeps Today and links to the rest of the Composio box, so it stays on the first screen. */
+.narrow-only, .track-full { display: none; }
+@media (max-width: 30rem) {
+  .composio .wide-only { display: none; }
+  .composio .narrow-only, .verdict .track-full { display: block; }
+  .track-full { font-size: 0.8125rem; color: var(--muted); }
+}
 
 @media (min-width: 48rem) {
   .verdict { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 0.75rem; padding: 0.875rem; font-size: 0.9375rem; }
   .verdict h1 { font-size: 1.75rem; }
   .stage { font-size: 0.8125rem; }
   .band { font-size: 1.0625rem; }
-  .stage-time { --lines: 3; }
-  .composio dd { --lines: 3; }
 }
 
 /* Copy as Markdown, then the primary Copy agent brief; Print sits apart at the end. */
@@ -60,6 +80,8 @@
 .guide-sections { max-width: 46rem; }
 .guide-sections :is(p, li, #sec-verdict > div) { max-width: 65ch; }
 .guide section[id] { scroll-margin-top: var(--s-4); }
+/* Sections take focus from the card's links (tabindex -1); a mouse user gets no ring around a whole section. */
+.guide section[tabindex='-1']:focus:not(:focus-visible) { outline: none; }
 
 .guide h2 { font-size: 1.25rem; margin-block: var(--s-6) var(--s-2); border-bottom: 1px solid var(--line); padding-bottom: var(--s-1); }
 .guide h3 { font-size: 1.0625rem; margin-block: var(--s-4) var(--s-1); }

@@ -1,16 +1,21 @@
-// /report (spec section 10): only what data/report.json holds, read at build time.
+// /report (spec section 10): what data/report.json holds, read at build time, plus the draft counts from GET /api/guides.
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router';
 import data from '../../data/report.json';
 import { Report as ReportSchema, type HandCheck } from '../../shared/report';
 import { FIELD_LABEL, labelOf } from '../lib/labels';
 import { hostOf, isHttp } from '../lib/text';
-import { cellOutcome, headline, history, summarize, type Outcome } from './summary';
+import batch from '../../data/batch/results.json';
+import { agentLine, batchLine, draftLine, reverifyText, RUNS_4_AND_5, cellOutcome, examples, headline, history, liveRun, RED_TEAM, runLine, summarize, type Outcome } from './summary';
 import './report.css';
 
 const report = ReportSchema.parse(data);
 const summary = summarize(report);
 const head = headline(report.eval_run);
 const earlier = history(report);
+const live = liveRun(report);
+const failed = (check: string) => live?.checks.some((c) => c.check === check && !c.pass);
+const REPO = 'https://github.com/GagDrag/oauth-app-readiness/blob/main/';
 const MARK: Record<Outcome, string> = { agree: '✓ agree', partial: '≈ partial', disagree: '✗ disagree', unscored: '– no expected value', not_judged: '– not judged' };
 
 function Source({ url }: { url: string }) {
@@ -60,7 +65,17 @@ function Checks({ title, checks, corrected = false }: { title: string; checks: H
 }
 
 export default function Report() {
+  // The drafts as the library holds them now (after the re-verify), the same counts the home table shows.
+  const [drafts, setDrafts] = useState('');
+  useEffect(() => {
+    fetch('/api/guides')
+      .then((r) => (r.ok ? r.json() : []))
+      .then((rows) => setDrafts(draftLine(rows)))
+      .catch(() => {}); // the sentence is left out when the library does not load
+  }, []);
   const by = (o: HandCheck['outcome']) => report.hand_checks.filter((c) => c.outcome === o);
+  const total = report.hand_checks.length;
+  const checkedGuides = new Set(report.hand_checks.map((c) => c.slug)).size;
   const guides = [...new Set([...summary.apps, ...report.hand_checks.map((c) => c.slug), ...report.field_notes.map((n) => n.slug)])].sort();
   const cell = (slug: string, field: string) => report.evals.find((r) => r.slug === slug && r.field === field);
   return (
@@ -71,6 +86,64 @@ export default function Report() {
         </p>
       )}
       <h1>Verification report</h1>
+      {/* Context before the verdicts: whose bar this is, what the newest live-agent run shows, and what changed. Every
+          number comes from data/report.json; every Fail stays in the tables below. */}
+      <section className="lead" aria-labelledby="lead-heading">
+        <h2 id="lead-heading" className="visually-hidden">
+          In short
+        </h2>
+        <p>
+          <strong>The bar is our own.</strong> It is stricter than the brief, which asks for a library of guides, not a score: a run passes only when all{' '}
+          {live?.checks.length ?? 'the'} checks below hold in it.
+        </p>
+        {live && (
+          <p>
+            {runLine(live)}
+            {failed('Key facts stated') && ' The agent misses specific facts a hand-checked guide has, such as an install cap, a stated review time or a clause in the terms.'}
+            {failed('Median verified share') && ' The verifier confirms a claim only when its cited page loads, shows the quote and supports the claim.'}
+          </p>
+        )}
+        <p>
+          <strong>What we changed after these results:</strong> agent output is labelled "Agent draft, not hand-checked" and listed under the hand-checked
+          guides (<a href={`${REPO}docs/adr/0012-batch-runs-without-the-eval-gate.md`}>the decision</a>); we traced every claim the verifier could not re-check
+          in the batch, {reverifyText()} (<a href={`${REPO}docs/measurements/t17-unreachable.md`}>the measurement</a>); typed citation markers are
+          stripped from agent text (<a href={`${REPO}docs/redteam.md`}>the red-team report</a>).
+        </p>
+      </section>
+
+      <section aria-labelledby="changed-heading">
+        <h2 id="changed-heading">What checking the guides changed</h2>
+        <p>
+          {total} checks of claims in the {checkedGuides} hand-checked guides: {by('confirmed').length} confirmed, {by('corrected').length} corrected,{' '}
+          {by('could_not_verify').length} could not verify. Three of the corrections, each with one of its sources: the research claim before, and what the
+          guide says after.
+        </p>
+        <ul className="checks examples">
+          {examples(report).map((c) => (
+            <li key={c.claim}>
+              <Link to={`/g/${c.slug}`}>{c.slug}</Link>: research claim <del>{c.before}</del> <span aria-hidden="true">→</span> guide now{' '}
+              <ins>{c.after}</ins>{' '}
+              <span className="muted">
+                <Source url={c.source} />
+              </span>
+            </li>
+          ))}
+        </ul>
+        <p>
+          {batchLine(batch)}
+          {drafts && ` ${drafts}`} <a href={`${REPO}docs/measurements/t17.md`}>The batch measurement</a>.
+        </p>
+        <p>
+          A red team ran {RED_TEAM.apps} unfamiliar apps through the site: {RED_TEAM.first} had a guide on screen at the first try, {RED_TEAM.retry} after one
+          "Try again". <a href={`${REPO}docs/redteam.md`}>The red-team report</a>.
+        </p>
+      </section>
+
+      <h2>Newest run</h2>
+      {report.runs?.[0] && <p className="run-agent">{agentLine(report.runs[0])}</p>}
+      <p>
+        {RUNS_4_AND_5} <a href={`${REPO}docs/measurements/t27.md`}>The measurement</a>.
+      </p>
       <p className="headline">
         <strong className={head.verdict === 'Pass' ? 'verdict-true' : head.verdict === 'Fail' ? 'verdict-false' : undefined}>{head.verdict}</strong>
         {head.note && ` (${head.note})`}
@@ -112,12 +185,15 @@ export default function Report() {
       {earlier.length > 0 && (
         <section>
           <h2>Earlier runs</h2>
+          <details>
+            <summary>Show the {earlier.length} earlier runs, failed runs included</summary>
           <div className="table-wrap" tabIndex={0} role="region" aria-labelledby="history-caption">
             <table>
               <caption id="history-caption">Every earlier eval run, newest first, failed runs included</caption>
               <thead>
                 <tr>
                   <th scope="col">Run date</th>
+                  <th scope="col">Live agent</th>
                   <th scope="col">Note</th>
                   <th scope="col">Verdict</th>
                   <th scope="col">Checks passed</th>
@@ -128,6 +204,7 @@ export default function Report() {
                 {earlier.map((r) => (
                   <tr key={r.source}>
                     <th scope="row">{r.date}</th>
+                    <td>{r.agent}</td>
                     <td>{r.note}</td>
                     <td className={`verdict-${r.verdict === 'Pass'}`}>{r.verdict === 'Pass' ? '✓ Pass' : '✗ Fail'}</td>
                     <td>{r.checks}</td>
@@ -137,6 +214,7 @@ export default function Report() {
               </tbody>
             </table>
           </div>
+          </details>
         </section>
       )}
 
@@ -246,6 +324,12 @@ export default function Report() {
 
       <section>
         <h2>Hand-check log</h2>
+        <p className="log-intro">
+          {total} checks of claims in the {checkedGuides} hand-checked guides against their sources. Confirmed ({by('confirmed').length}): the source says it as
+          the guide did. Corrected ({by('corrected').length} of {total}): the claim was rewritten to say only what the source or our setup attempt shows, or
+          its quote was fixed; each one shows its text before and after. Could not verify ({by('could_not_verify').length}): no source states
+          it, or the sources disagree, so the claim stays Unverified.
+        </p>
         <Checks title="Confirmed" checks={by('confirmed')} />
         <Checks title="Corrected" checks={by('corrected')} corrected />
         <Checks title="Could not verify" checks={by('could_not_verify')} />
