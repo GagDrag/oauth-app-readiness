@@ -26,9 +26,9 @@ describe('toMarkdown', () => {
     const track = { ...testGuide.body.tracks[0], stages: { own_account: t('unknown', 'unknown'), limited: t('not_applicable', 'unknown'), unlimited: t('weeks', 'Not found.') } };
     const steps = testGuide.body.steps.map((s) => ({ ...s, time: 'unknown' }));
     const out = toMarkdown(withBody({ tracks: [track], steps }));
-    expect(out).toContain(`- Your own account (Unknown): ${NO_TIME} (Docs say`);
+    expect(out).toContain(`- Your own account (Unknown): ${NO_TIME}\n`); // our sentence, so no level
     expect(out).toContain('- Limited outside use (No such stage).\n');
-    expect(out).toContain(`- Unlimited use (Weeks): ${NO_CLOSER_TIME} (Docs say`);
+    expect(out).toContain(`- Unlimited use (Weeks): ${NO_CLOSER_TIME}\n`);
     expect(out).not.toMatch(/\): unknown|unknown:|Not found\./);
     expect(out).toContain('- You must do: Register the app at the provider.');
   });

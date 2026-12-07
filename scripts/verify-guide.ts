@@ -10,7 +10,8 @@ import { Guide, claimsOf } from '../shared/guide';
 
 const FLAGS = ['--write', '--all', '--unreachable', '--pending'];
 const [file, ...flags] = process.argv.slice(2);
-if (!file || flags.some((f) => !FLAGS.includes(f))) {
+// --unreachable and --pending pick different claims; both at once would silently run only one.
+if (!file || flags.some((f) => !FLAGS.includes(f)) || (flags.includes('--unreachable') && flags.includes('--pending'))) {
   console.error('Usage: npx tsx --env-file=.dev.vars scripts/verify-guide.ts <file> [--write] [--all] [--unreachable | --pending]');
   process.exit(1);
 }

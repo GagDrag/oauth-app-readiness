@@ -84,10 +84,31 @@ describe('no stored guide prints a band or an actor followed by a bare unknown, 
   });
 });
 
+// Stored agent drafts written before the writer's Composio check (pull request #53) still hold steps their status rules out.
+describe('a stored agent draft shows no step its Composio status rules out, on the page, in the Markdown or in the brief', () => {
+  const stale = /toolkit page|auth fields on Composio/;
+  it.each(['data/batch/guides/apollo_mcp.json', 'data/batch/guides/mixpanel_mcp.json', 'agent/fixtures/guide-procore-live.json'])('%s', (f) => {
+    const g = Guide.parse(JSON.parse(readFileSync(f, 'utf8')));
+    expect(g.body.steps.some((s) => stale.test(s.claim.text))).toBe(true); // the stored step is still there
+    const steps = html(g).split('id="sec-steps"')[1]?.split('<section id="sec-')[0] ?? '';
+    expect(steps).not.toMatch(stale);
+    expect(toMarkdown(g).split('\n').filter((l) => /^- (Agent can do|You must do|Wait)/.test(l)).join('\n')).not.toMatch(stale);
+    expect(toAgentBrief(g).split('Steps:')[1]).not.toMatch(stale);
+  });
+  it('keeps every step of a hand-checked guide', () => {
+    const steps = testGuide.body.steps.map((s) => ({ ...s, claim: claim("Use Composio's managed app.") }));
+    const g = Guide.parse({ ...withBody({ steps }), meta: { ...testGuide.meta, badge: 'hand_checked', composio_status: 'own_app_needed' } });
+    expect(toAgentBrief(g).match(/managed app/g)).toHaveLength(3);
+  });
+});
+
 describe('the Start today on Composio link and the agent brief help', () => {
   it('links the toolkit page in Composio\'s docs only for an app you can connect through Composio today', () => {
     const link = '<a href="https://docs.composio.dev/toolkits/github" rel="noopener noreferrer">Start today on Composio<span class="visually-hidden">: the Testapp toolkit page</span></a>';
-    for (const s of ['managed', 'managed_caveat', 'own_app_needed'] as const) expect(html(withStatus(s)), s).toContain(link);
+    for (const s of ['managed', 'managed_caveat'] as const) expect(html(withStatus(s)), s).toContain(link);
+    // An own-app toolkit cannot start today: the same page, named as what it is.
+    expect(html(withStatus('own_app_needed'))).toContain('<a href="https://docs.composio.dev/toolkits/github" rel="noopener noreferrer">Composio&#x27;s Testapp toolkit page</a>');
+    expect(html(withStatus('own_app_needed'))).not.toContain('Start today');
     for (const s of ['no_app', 'not_in_composio'] as const) expect(html(withStatus(s)), s).not.toContain('Start today');
     // A toolkit with no page in Composio's docs (not in the toolkit list) gets no link.
     expect(html(Guide.parse({ ...testGuide, meta: { ...testGuide.meta, toolkit: 'nosuchtoolkit' } }))).not.toContain('Start today');

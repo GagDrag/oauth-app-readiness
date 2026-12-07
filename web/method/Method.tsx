@@ -24,7 +24,7 @@ export default function Method() {
 
       <h2>Evidence levels</h2>
       <ul>
-        <li>Tested by us: we did it during one of our own logged setup attempts, at GitHub, Slack or Google Cloud. Only hand-checked guides can hold this level.</li>
+        <li>Tested by us: we did it during our own logged setup attempt at GitHub. Only hand-checked guides can hold this level.</li>
         <li>Docs say: an official provider or Composio page says so, and the guide stores the quote.</li>
         <li>Community reports: a forum thread, issue or blog post says so.</li>
         <li>Unverified: no source we found supports it.</li>

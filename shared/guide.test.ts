@@ -181,6 +181,22 @@ describe('isCut: a card sentence is a cut of its claim', () => {
     expect(isCut('Under an hour to a first test connection.', 'Under an hour to a first test connection (not an official number).')).toBe(true);
     expect(isCut('Same day: up to 25 accounts.', 'Same day: once you sign, any HubSpot account can install the app, up to 25 accounts.')).toBe(true);
   });
+  // The reviewer's attacks on #58: each drops a limit, a condition or a negation the card keeps the rest of.
+  it.each([
+    ['"up to" from a limit', 'Marketplace review takes 10 weeks.', 'Months. After 10 active installs, Marketplace review takes up to 10 business days for the first pass and up to 10 weeks for the functional review.'],
+    ['"at least"', 'It takes 3 days.', 'It takes at least 3 days.'],
+    ['"only"', 'In Development mode the app can request permissions from people with a role.', 'In Development mode the app can only request permissions from people with a role on the app.'],
+    ['"under"', 'An hour to a first test connection.', 'Under an hour to a first test connection (not an official number).'],
+    ['an "if" clause after a kept word', 'Minutes after you turn on Sharing.', 'Minutes after you turn on Sharing, if you answer No to the personal-data question: you send users the authorization URL.'],
+    ['a negated tail', 'Google says these estimates are.', text],
+  ])('rejects a cut that drops %s', (_, card, claimText) => expect(isCut(card, claimText)).toBe(false));
+  it('lets a negation after a sentence end go with its sentence', () => {
+    expect(isCut('Any workspace can install the integration as soon as it exists.', 'Any workspace can install the integration as soon as it exists. No listing or review is needed.')).toBe(true);
+  });
+  // Known limit: isCut checks word order and guarded words, not meaning. A reviewer reads every card sentence.
+  it('does not catch a number moved to another noun (a person reads each card)', () => {
+    expect(isCut('Google estimates 2-3 business days for restricted-scope verification.', text)).toBe(true);
+  });
   it('finds a line-up that keeps the rule when the first match would break it', () => {
     expect(isCut('No user cap or test-user list.', 'No limited stage: no user cap or test-user list.')).toBe(true);
   });

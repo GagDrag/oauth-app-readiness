@@ -1,7 +1,7 @@
 // The guide page body (spec section 8): the verdict card on top, then every section with its evidence.
 // All guide text is rendered as React text (never HTML); only http(s) and #fn- URLs become links.
 import { createContext, Fragment, useContext, useEffect, useRef, useState } from 'react';
-import { toolkitUrl } from '../../shared/composio';
+import { shownSteps, toolkitUrl } from '../../shared/composio';
 import type { Claim, Guide } from '../../shared/guide';
 import { toAgentBrief } from '../lib/brief';
 import {
@@ -195,6 +195,9 @@ export default function GuideView({ guide, live = false }: { guide: Guide; live?
   const official = officialSites(meta.official_domains);
   // Only an app you can connect through Composio today gets the link; a no-app toolkit needs no app of yours to start.
   const start = ['managed', 'managed_caveat', 'own_app_needed'].includes(meta.composio_status) ? toolkitUrl(meta.toolkit) : undefined;
+  // "Start today" only where Composio's managed app lets you start today; an own-app toolkit needs your app first.
+  const managed = meta.composio_status === 'managed' || meta.composio_status === 'managed_caveat';
+  const stepsShown = shownSteps(guide);
   const article = useRef<HTMLElement>(null);
   // "On this page": the sections this guide has, in page order (Miller: a long guide read in named chunks).
   const toc = (
@@ -202,7 +205,7 @@ export default function GuideView({ guide, live = false }: { guide: Guide; live?
       ['sec-verdict', 'Verdict in full', true],
       ['sec-composio', 'Composio', true],
       ['sec-cost', 'Cost', body.cost.length > 0],
-      ['sec-steps', 'Steps', body.steps.length > 0],
+      ['sec-steps', 'Steps', stepsShown.length > 0],
       ['sec-requirements', 'Requirements', body.requirements.length > 0],
       ['sec-customer-approval', 'Customer-side approval', body.customer_approval.length > 0],
       ['sec-gotchas', 'Gotchas', body.gotchas.length > 0],
@@ -303,7 +306,13 @@ export default function GuideView({ guide, live = false }: { guide: Guide; live?
           {start && (
             <p className="start">
               <a href={start} rel="noopener noreferrer">
-                Start today on Composio<span className="visually-hidden">: the {meta.app} toolkit page</span>
+                {managed ? (
+                  <>
+                    Start today on Composio<span className="visually-hidden">: the {meta.app} toolkit page</span>
+                  </>
+                ) : (
+                  <>Composio's {meta.app} toolkit page</>
+                )}
               </a>
             </p>
           )}
@@ -357,7 +366,8 @@ export default function GuideView({ guide, live = false }: { guide: Guide; live?
                   <strong>
                     {STAGE_LABEL[k]} ({BAND_LABEL[t.stages[k].band]}){text ? ':' : '.'}
                   </strong>{' '}
-                  {text && <ClaimView claim={{ ...t.stages[k].time, text }} />}
+                  {/* A sentence we wrote for a time that says nothing carries no chips: it rates nothing. */}
+                  {text && (saysNothing(t.stages[k].time.text, t.stages[k].band) ? text : <ClaimView claim={{ ...t.stages[k].time, text }} />)}
                   {t.stages[k].conditions.length > 0 && (
                     <ul className="claims">
                       {t.stages[k].conditions.map((c, j) => (
@@ -403,11 +413,11 @@ export default function GuideView({ guide, live = false }: { guide: Guide; live?
 
       <ClaimList id="sec-cost" title="Cost" claims={body.cost} />
 
-      {body.steps.length > 0 && (
+      {stepsShown.length > 0 && (
         <section id="sec-steps">
           <h2>Steps</h2>
           {(['own_account', 'limited', 'unlimited', 'listing'] as const).map((k) => {
-            const steps = body.steps.filter((s) => s.stage === k);
+            const steps = stepsShown.filter((s) => s.stage === k);
             if (steps.length === 0) return null;
             // Who does the work in this stage, counted, so the split is clear before reading the steps.
             const actors = (['agent', 'you', 'wait'] as const).map((a) => [a, steps.filter((s) => s.actor === a).length] as const).filter(([, n]) => n > 0);

@@ -1,7 +1,8 @@
 // Copy as Markdown: the whole guide as plain Markdown, every claim with its evidence level and source URLs.
 // Every guide string is put on one line first, so guide text cannot open a heading or a list of its own.
 import type { Claim, Guide } from '../../shared/guide';
-import { ACTOR_LABEL, BADGE_LABEL, BAND_LABEL, COST_LABEL, DIFFICULTY_LABEL, hasReconnect, LEVEL_LABEL, NEED_LABEL, NOT_IN_COMPOSIO, isSynthesis, RECONNECT, shareText, SUMMARY_LABEL, STAGE_LABEL, STAGES, stageTime, STATUS_LABEL, stepTime, VERIFY_LABEL } from './labels';
+import { ACTOR_LABEL, BADGE_LABEL, BAND_LABEL, COST_LABEL, DIFFICULTY_LABEL, hasReconnect, LEVEL_LABEL, NEED_LABEL, NOT_IN_COMPOSIO, isSynthesis, RECONNECT, shareText, SUMMARY_LABEL, saysNothing, STAGE_LABEL, STAGES, stageTime, STATUS_LABEL, stepTime, VERIFY_LABEL } from './labels';
+import { shownSteps } from '../../shared/composio';
 import { oneLine } from './text';
 
 const claim = (c: Claim) => {
@@ -30,7 +31,9 @@ export function toMarkdown(guide: Guide): string {
       ...STAGES.flatMap((k) => {
         const { band, time } = t.stages[k];
         const text = stageTime(band, time.text);
-        return [`- ${STAGE_LABEL[k]} (${BAND_LABEL[band]})${text ? `: ${claim({ ...time, text })}` : '.'}`, ...t.stages[k].conditions.map((c) => `  - ${claim(c)}`)];
+        // A sentence we wrote for a time that says nothing carries no level: it rates nothing.
+        const shown = !text ? '.' : saysNothing(time.text, band) ? `: ${text}` : `: ${claim({ ...time, text })}`;
+        return [`- ${STAGE_LABEL[k]} (${BAND_LABEL[band]})${shown}`, ...t.stages[k].conditions.map((c) => `  - ${claim(c)}`)];
       }),
       ...t.traction_gate.map((c) => `- Traction gate: ${claim(c)}`),
       '',
@@ -50,7 +53,7 @@ export function toMarkdown(guide: Guide): string {
     ...(hasReconnect(meta.composio_status) ? [RECONNECT, ''] : []),
     ...list('Cost', body.cost.map(claim)),
     ...stageOrder.flatMap((k) =>
-      list(`Steps: ${STAGE_LABEL[k]}`, body.steps.filter((s) => s.stage === k).map((s) => `${[ACTOR_LABEL[s.actor], stepTime(s.time)].filter(Boolean).join(', ')}: ${claim(s.claim)}`)),
+      list(`Steps: ${STAGE_LABEL[k]}`, shownSteps(guide).filter((s) => s.stage === k).map((s) => `${[ACTOR_LABEL[s.actor], stepTime(s.time)].filter(Boolean).join(', ')}: ${claim(s.claim)}`)),
     ),
     ...list('Requirements', body.requirements.map((r) => `${r.item} (${NEED_LABEL[r.need]}): ${claim(r.claim)}`)),
     ...list('Customer-side approval', body.customer_approval.map(claim)),

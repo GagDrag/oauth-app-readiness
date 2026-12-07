@@ -42,8 +42,8 @@ function problems(m: Awaited<ReturnType<typeof measure>>, vp: { width: number; h
   const px = (n: number) => `${Math.round(n)} px`;
   if (m.scrollY !== 0) out.push(`page opened scrolled to ${px(m.scrollY)}`);
   const { left, top, right } = m.card;
-  // Part 2 gave every stage a short sentence on the card (the owner's request), so on a 640 px tall phone the Composio box may
-  // run past the fold; the answer itself (headline, difficulty, the three stages) must not. Taller screens show the whole card.
+  // Part 2 gave stages a short card sentence (the owner's request) and in-Composio cards a toolkit link (about 24 px), so on a
+  // 640 px tall phone the Composio box may run past the fold (greenhouse and googledocs have no card sentence, only the link); the answer itself (headline, difficulty, the three stages) must not. Taller screens show the whole card.
   const bottom = vp.height < 700 ? m.mainBottom : m.card.bottom;
   if (left < 0 || top < 0 || right > vp.width || bottom > vp.height)
     out.push(`verdict card outside the first screen: left ${px(left)}, top ${px(top)}, right ${px(right)} of ${vp.width}, bottom ${px(bottom)} of ${vp.height}`);

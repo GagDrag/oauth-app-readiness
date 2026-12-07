@@ -85,27 +85,44 @@ export function claimsOf(guide: { body: unknown }): Found[] {
   return walk(guide.body, '/body');
 }
 
-const words = (s: string) => s.toLowerCase().match(/[\p{L}\p{N}'’+-]+/gu) ?? [];
-// A number or a negation belongs to the words after it ("not guaranteed", "10 weeks"), and a number also to a "to" before it ("2 to 3").
-const BINDS = /\d|^(?:not|no|never|without|none|nor)$|n['’]t$/;
+// Word tokens of a text; `stop` marks a token followed by a sentence or clause end (. ; : ! ?), `pause` by any punctuation.
+const tokens = (s: string) => {
+  const ms = [...s.toLowerCase().matchAll(/[\p{L}\p{N}'’+-]+/gu)];
+  return ms.map((m, i) => {
+    const gap = s.slice(m.index + m[0].length, ms[i + 1]?.index ?? s.length);
+    return { w: m[0], stop: /[.;:!?]/.test(gap), pause: /[^\s]/.test(gap) };
+  });
+};
+// Words that belong to the words after them: a number ("10 weeks"), a negation ("not guaranteed"), a limit ("only", "up to",
+// "at least", "under", "over") and a condition ("if", "unless", "until", "after", "before").
+const BINDS = /\d|^(?:not|no|never|without|none|nor|only|up|least|under|over|if|unless|until|after|before)$|n['’]t$/;
+// A negation also belongs to the word right before it ("are not"), and a condition to the word before it in the same
+// clause ("Sharing, if you answer"); "days, not guaranteed" can go as a whole.
+const NEGATES = /^(?:not|no|never|without|none|nor)$|n['’]t$/;
+const CONDITIONS = /^(?:only|if|unless|until)$/;
 const JOINS = /^(?:to|and|or|than)$/;
 
 /**
  * True when a card sentence is a cut of the claim text: every word of the card is in the text, in the same order, and no
- * number or "not" is cut out of a phrase whose other words the card keeps ("not guaranteed" may not become "guaranteed").
+ * guarded word (a number, a negation, a limit such as "only" or "up to", a condition such as "if") is cut out of a phrase
+ * whose other words the card keeps ("not guaranteed" may not become "guaranteed", "up to 10 weeks" not "10 weeks").
  * A kept number also keeps the word after it, its unit ("10 business days" may not become "10 days").
- * Case and punctuation are ignored. Any way of lining the words up that keeps the rule will do.
+ * Case and punctuation are ignored, except that a sentence or clause end lets a negation after it go.
+ * This checks word order and guarded words, not meaning: a number can still end up next to another noun, so a person
+ * reads every card sentence against its claim.
  */
 export function isCut(card: string, text: string): boolean {
-  const c = words(card);
-  const t = words(text);
+  const c = tokens(card).map((x) => x.w);
+  const tt = tokens(text);
+  const t = tt.map((x) => x.w);
   const seen = new Map<string, boolean>();
   // t[from..to) are dropped; t[from - 1] is kept when kept > 0, and t[to] is kept unless the card is used up.
   const dropOk = (from: number, to: number, kept: number) => {
     for (let k = from; k < to; k++) {
-      if (!BINDS.test(t[k])) continue;
-      if (k === to - 1 && kept < c.length) return false;
+      const next = k === to - 1 && kept < c.length;
+      if (next && (BINDS.test(t[k]) || (t[k] === 'to' && t[k - 1] === 'up' && k > from))) return false;
       if (k === from && kept > 0 && JOINS.test(t[k - 1]) && /\d/.test(t[k])) return false;
+      if (k === from && kept > 0 && ((!tt[k - 1].pause && NEGATES.test(t[k])) || (!tt[k - 1].stop && CONDITIONS.test(t[k])))) return false;
     }
     return true;
   };
