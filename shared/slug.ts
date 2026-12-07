@@ -1,5 +1,5 @@
 // Turns what a user types (an app name or URL) into a guide slug (spec sections 6 and 9).
-import { findToolkit } from './composio';
+import { findToolkit, TOOLKIT_NAMES } from './composio';
 
 const ALIASES: Record<string, string> = {
   confluence: 'jira',
@@ -52,3 +52,51 @@ export function normalise(query: string): Normalised {
 
 /** What the Worker sends the agent function: the toolkit slug when there is one, since some display names (Aha!, WordPress.com) do not normalise back to their slug. */
 export const runQuery = (n: { app: string; toolkit: string }) => n.toolkit || n.app;
+
+const key = (s: string) => s.toLowerCase().replace(/[^a-z0-9]/g, '');
+
+/** Edits from a to b: insert, delete, change, or swap two neighbours (optimal string alignment). */
+function distance(a: string, b: string): number {
+  const d = Array.from({ length: a.length + 1 }, (_, i) => [i, ...Array<number>(b.length).fill(0)]);
+  for (let j = 1; j <= b.length; j++) d[0][j] = j;
+  for (let i = 1; i <= a.length; i++)
+    for (let j = 1; j <= b.length; j++) {
+      d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+      if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) d[i][j] = Math.min(d[i][j], d[i - 2][j - 2] + 1);
+    }
+  return d[a.length][b.length];
+}
+
+/** The one known name the typed text is a near miss of, or undefined: an exact name, a tie outside the library, or
+ * nothing close. One edit for 4 to 11 letters, two from 12, none for 3 or fewer; 8 to 11 letters allow one edit, not two,
+ * because two let real toolkits suggest each other (Google Meet and Google Keep, Databox and Datadog). */
+export function nearest(typed: string, library: string[], toolkits: string[]): string | undefined {
+  const k = key(typed);
+  const known = new Map<string, { name: string; library: boolean }>(); // by key; the library's spelling wins
+  for (const name of toolkits) known.set(key(name), { name, library: false });
+  for (const name of library) known.set(key(name), { name, library: true }).set(key(name.replace(/\s*\(.*\)\s*$/, '')), { name, library: true });
+  if (known.has(k)) return undefined;
+  let best = Infinity;
+  let near: { name: string; library: boolean }[] = [];
+  for (const [nk, entry] of known) {
+    const shorter = Math.min(k.length, nk.length);
+    const allowed = shorter <= 3 ? 0 : shorter <= 11 ? 1 : 2;
+    if (Math.abs(k.length - nk.length) > allowed) continue;
+    const d = distance(k, nk);
+    if (d > allowed || d > best) continue;
+    if (d < best) [best, near] = [d, []];
+    if (!near.some((n) => n.name === entry.name)) near.push(entry);
+  }
+  if (near.length === 1) return near[0].name;
+  const inLibrary = near.filter((n) => n.library);
+  return inLibrary.length === 1 ? inLibrary[0].name : undefined;
+}
+
+/** "Did you mean Patreon?" for a typed app name, asked before the bot check and any spend. Nothing for a URL (its host
+ * names the app), an alias or toolkit the Worker already maps, or text the Worker refuses. */
+export function didYouMean(typed: string, library: string[], toolkits: string[] = TOOLKIT_NAMES): string | undefined {
+  const q = typed.trim();
+  const n = normalise(q);
+  if ('error' in n || n.toolkit || /^[a-z][a-z0-9+.-]*:\/\//i.test(q) || (q.includes('.') && !q.includes(' '))) return undefined;
+  return nearest(q, library, toolkits);
+}

@@ -3,7 +3,7 @@ import { useEffect, useState, type FormEvent } from 'react';
 import { Link, useNavigate } from 'react-router';
 import list from '../../data/batch/list.json';
 import type { Status } from '../../shared/guide';
-import { normalise } from '../../shared/slug';
+import { didYouMean, normalise } from '../../shared/slug';
 import { DIFFICULTY_LABEL, STATUS_LABEL } from '../lib/labels';
 import Turnstile, { type CheckState } from '../live/Turnstile';
 import { filterIndex, libraryMatch, mergeIndex, scopeLine, verifiedNote, type GuideRow, type IndexRow, type ListEntry } from './index';
@@ -28,6 +28,8 @@ export default function Home() {
   const [query, setQuery] = useState('');
   const [token, setToken] = useState('');
   const [hint, setHint] = useState('');
+  const [ask, setAsk] = useState<{ typed: string; name: string } | null>(null); // "Did you mean Patreon?"
+  const [kept, setKept] = useState(''); // a name the user chose to keep as typed
   const [check, setCheck] = useState<CheckState>('pending');
   const [filter, setFilter] = useState<Filter>({ difficulty: '', status: '' });
 
@@ -50,17 +52,25 @@ export default function Home() {
     e.preventDefault();
     const q = query.trim();
     if (!q) return setHint('Type an app name or URL.');
+    start(q);
+  };
+
+  const start = (q: string, keep = q === kept) => {
     // A guide already in the library opens at once: no bot check, no run.
     const match = rows && libraryMatch(rows, q);
     if (match) return navigate(`/g/${match.slug}`);
     // Text the Worker would refuse (one letter, symbols) gets its plain message here, before any bot check or run.
     const named = normalise(q);
     if ('error' in named) return setHint(named.error);
+    // A near miss of a known name asks first, before the bot check and any spend ("Patreoen" ran and saved a guide).
+    const name = !keep && didYouMean(q, rows?.map((r) => r.app) ?? []);
+    setAsk(name ? { typed: q, name } : null);
+    if (name) return setHint(`Did you mean ${name}?`);
     if (statusFailed) return setHint('The bot check did not load, so new guides cannot start. Reload the page to try again.');
     if (!site) return setHint('Wait a moment for the page to finish loading, then try again.');
     // A failed check or one that needs a click already says so below; only a check still running asks for a moment.
     if (site?.turnstile_site_key && !token) return setHint(check === 'pending' ? 'Wait a moment for the bot check to finish, then try again.' : '');
-    navigate(`/new?q=${encodeURIComponent(q)}`, { state: { turnstile: token } });
+    navigate(`/new?q=${encodeURIComponent(q)}`, { state: { turnstile: token, asked: true } });
   };
 
   const shown = rows ? filterIndex(rows, { ...filter, text: query }) : [];
@@ -82,7 +92,7 @@ export default function Home() {
       <form className="ask" role="search" onSubmit={submit}>
         <label htmlFor="q">App name or URL</label>
         <div className="ask-row">
-          <input id="q" name="q" type="text" maxLength={100} autoComplete="off" spellCheck={false} aria-describedby="q-help" value={query} onChange={(e) => { setQuery(e.target.value); setHint(''); }} />
+          <input id="q" name="q" type="text" maxLength={100} autoComplete="off" spellCheck={false} aria-describedby="q-help" value={query} onChange={(e) => { setQuery(e.target.value); setHint(''); setAsk(null); }} />
           <button type="submit" className="btn btn-primary">
             Get the guide
           </button>
@@ -93,6 +103,16 @@ export default function Home() {
         <p className="hint" role="status">
           {hint || (check === 'needs-click' && !token ? 'Complete the bot check below to start a new guide.' : '')}
         </p>
+        {ask && (
+          <div className="ask-row">
+            <button type="button" className="btn btn-primary" onClick={() => { setQuery(ask.name); start(ask.name); }}>
+              Yes, {ask.name}
+            </button>
+            <button type="button" className="btn" onClick={() => { setKept(ask.typed); start(ask.typed, true); }}>
+              Keep “{ask.typed}”
+            </button>
+          </div>
+        )}
         {check === 'failed' && (
           <p className="hint" role="alert">
             The bot check failed, so a new guide cannot start. Reload the page to try again. Library guides still open.
