@@ -1,6 +1,6 @@
 # Five-minute demo
 
-I speak the lines in quotes blocks. "Do" lines are what I click. Comments in `<!-- -->` hold the source of each number and are not read aloud. Live site: https://oauth-app-readiness.ojassuniljoshi.workers.dev
+I speak the lines in quote blocks. "Do" lines are what I click. Comments in `<!-- -->` hold the source of each number and are not read aloud. Live site: https://oauth-app-readiness.ojassuniljoshi.workers.dev
 
 ## 1. Open (0:00 to 0:20)
 
@@ -75,10 +75,10 @@ Do: point at two STOP lines.
 Do: type the app into "App name or URL" and press "Get the guide". If the reviewer has none, offer one of these:
 
 - Salesforce: the largest CRM, with a Composio managed app.
-- Pipedrive: a sales CRM with no managed app, so you need your own from the first user.
+- PayPal: payments, with no managed app, so you need your own from the first user.
 - DocuSign: e-signature, also no managed app.
 
-<!-- data/batch/list.json: salesforce rank 5 managed, pipedrive rank 9 own_app_needed, docusign rank 17 own_app_needed. None is in the library or cached (live /api/guides lists 15 guides: the 13 hand-checked plus asana and discord). Not Trello: browser spec 7 needs it to have no guide -->
+<!-- data/batch/list.json: salesforce rank 5 managed, docusign rank 17 own_app_needed, paypal rank 54 own_app_needed. None is in the library or cached (live /api/guides lists 15 guides: the 13 hand-checked plus asana and discord). Not Pipedrive or Trello: browser specs 5 and 7 need them to have no guide -->
 
 > First you see Composio's status for the app. Then its searches, the pages it reads, and each claim as it finds it.
 >
@@ -117,7 +117,7 @@ Do: open /report. Point at the key facts row.
 - [ ] Generation is open: `curl -s https://oauth-app-readiness.ojassuniljoshi.workers.dev/api/status` shows `"generation":"open"`.
 - [ ] Today's spend leaves room for at least three runs. The cap is 10 USD a day (UTC), and a run reserves 0.60 USD to start, so the site pauses above 9.40. Read-only query: `npx wrangler d1 execute guides_db --remote --command "SELECT ROUND(SUM(cost_usd), 2) AS usd, COUNT(*) AS runs FROM runs WHERE day = '$(date -u +%F)'"`
 - [ ] A browser profile where the bot check passes: on the home page, the bot check shows its tick without a puzzle. Do not submit the form.
-- [ ] Salesforce, Pipedrive and DocuSign still have no guide (none of them in `curl -s https://oauth-app-readiness.ojassuniljoshi.workers.dev/api/guides`). Do not test-run them: a run caches the guide and spends money.
+- [ ] Salesforce, DocuSign and PayPal still have no guide (none of them in `curl -s https://oauth-app-readiness.ojassuniljoshi.workers.dev/api/guides`). Do not test-run them: a run caches the guide and spends money.
 - [ ] Three tabs open: the home page, [/report](https://oauth-app-readiness.ojassuniljoshi.workers.dev/report), and [/g/asana](https://oauth-app-readiness.ojassuniljoshi.workers.dev/g/asana) as the fallback. Plus an empty text editor for the agent brief.
 
 <!-- cap and reserve: wrangler.jsonc DAILY_SPEND_CAP_USD, worker/limits.ts RESERVE_USD, worker/index.ts pause rule (spent + reserve > cap) -->
