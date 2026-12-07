@@ -15,11 +15,12 @@ What my review process caught before merge:
 - Holes in the number guard. A loosened guard let "up to 10 of your customers" pass against a source that said "10 business days", "March 31st" against "March 15", and "Q3" against "Q1". The reviewer listed five such holes before merge ([PR #19](https://github.com/GagDrag/oauth-app-readiness/pull/19)).
 - A deploy step that would have uploaded secrets. The owner step in the PR body, a plain `npx vercel deploy --prod` from the repo root, would have uploaded `.dev.vars`, with the API key, to Vercel. The step was never run, and the deploy is now prebuilt only ([PR #21](https://github.com/GagDrag/oauth-app-readiness/pull/21)).
 - Any github.com page counted as an official source, so a stranger's README on GitHub would have shown as "Docs say". Now only GitHub's docs count, and gists, READMEs, issues and wikis are community ([PR #4](https://github.com/GagDrag/oauth-app-readiness/pull/4)).
-- A spelling check that would have learned a typo. My own typo test on the live site found the gap: "Patreoen" ran under that name. The reviewer of the fix ([PR #62](https://github.com/GagDrag/oauth-app-readiness/pull/62)) then found that a guide saved under a typo would itself become a suggestion ("Patreon" would have been asked "Did you mean Patreoen?"), so guides from live runs never count as known names.
+- A spelling check that would have learned a typo. The reviewer of the "Did you mean" fix ([PR #62](https://github.com/GagDrag/oauth-app-readiness/pull/62)) found that a guide saved under a typo would itself become a suggestion ("Patreon" would have been asked "Did you mean Patreoen?"), so guides from live runs never count as known names.
 - A guide with zero sources would have been saved as a normal guide, after a change removed the uncited-research retry. This was caught on [PR #30](https://github.com/GagDrag/oauth-app-readiness/pull/30), which is still open and fixed it in ea06cf6. It is not what runs today.
 
 What did not work:
 
+- A typed name had no spelling check. My own typo test on the live site, "Patreoen", ran under that name, cost 0.16 USD and saved a guide with Patreon's content, which I deleted. PR #62 added "Did you mean …?", but Patreon is in none of the lists it checks, so the same typo would still run today.
 - The one pull request merged without a test-merge, #9, turned main red (1 of 225 tests failing) until #10 fixed it.
 - The master's rulings can be wrong, as the auth config case shows. Only the reviewer layer caught it.
 - Workers do not always hold a budget. The round 2 worker went 0.27 USD over its revised cap ([t16-round2.md](measurements/t16-round2.md), Money).

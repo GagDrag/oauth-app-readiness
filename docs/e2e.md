@@ -31,7 +31,7 @@ Specs 5 and 6 are skipped unless `E2E_LIVE=1` is set (see "What specs 5 and 6 st
 
 ## Result, 2026-12-07, spec 12 alone
 
-`npx playwright test e2e/12-did-you-mean.spec.ts` from main at 776c8fe (the same code as 6102258, PR #62; #63 changed docs only) against the deployed site: **2 passed, 0 failed** (10.1 s), one test at 360 x 640 and one at 1280 x 720. The full suite has not been re-run since d747bd0. **Full suite re-run at the final commit: TO FILL.**
+`npx playwright test e2e/12-did-you-mean.spec.ts` from main at 776c8fe (the same code as 6102258, PR #62; #63 changed docs only) against the deployed site: **2 passed, 0 failed** (10.1 s), one test at 360 x 640 and one at 1280 x 720. The full suite last ran at 74b3e02, in the fresh-clone test (86 passed, 20 skipped, 0 failed, against the live site and the local one); spec 12 did not exist then. **Full suite re-run at the final commit: TO FILL.**
 
 ## Result, 2026-12-07, final UI
 
