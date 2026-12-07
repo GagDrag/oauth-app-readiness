@@ -34,7 +34,12 @@ describe('quoteText', () => {
     ['[Docs](https://x.io/logo.svg)](https://x.io/) Leave `redirect_uri` as is; snake_case_name stays.', 'Docs Leave redirect_uri as is; snake_case_name stays.'],
     ['[Home](https://a.io/)[Get Started](https://a.io/s)[API](https://a.io/r)', 'Home Get Started API'],
     ['Open /oauth/authorize?client_id=___&state=___', 'Open /oauth/authorize?client_id=___&state=___'],
-    ['A __bold__ word and _italic_ one.', 'A bold word and italic one.'],
+    // A lower-case single word in __ __ reads as a code name (__main__), so it stays; bold with a capital or a space goes.
+    ['A __bold words__ and _italic_ one.', 'A bold words and italic one.'],
+    ['A __bold__ word.', 'A __bold__ word.'],
+    ['if __name__ == "__main__":', 'if __name__ == "__main__":'],
+    ['Call __init__(self) first.', 'Call __init__(self) first.'],
+    ['__Note__: keep it.', 'Note: keep it.'],
   ])('%j -> %j', (q, shown) => expect(quoteText(q)).toBe(shown));
 
   // Display only: the stored quote is what the verifier matches on the page, so cleaning never touches it.

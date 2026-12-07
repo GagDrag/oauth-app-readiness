@@ -1,5 +1,6 @@
 // Call 2 of the live agent: the claim table in, a guide body draft out (spec section 6 step 5).
 import { betaZodOutputFormat } from '@anthropic-ai/sdk/helpers/beta/zod';
+import { ruledOut } from '../shared/composio';
 import { GuideDraft, type DraftClaim, type Status } from '../shared/guide';
 import { mapDraftClaims } from './assemble';
 import { BETAS, costUsd, MODELS, PRICES } from './config';
@@ -80,7 +81,9 @@ export function plainUnknowns(draft: GuideDraft): GuideDraft {
   type Stage = GuideDraft['tracks'][number]['stages']['own_account'];
   const stage = (s: Stage): Stage => {
     if (s.band === 'not_applicable') return s;
-    const text = BARE_UNKNOWN.test(s.time.text) || (s.band === 'unknown' && !s.time.text.trim()) ? 'unknown' : s.time.text.replace(/^\s*unknown\s*[:.;,-]\s+(\S)/i, (_, c: string) => c.toUpperCase());
+    // Only an unknown band gets the word; any other band's blank is stored as "Not found." (assemble), and the page says what is missing.
+    const bare = BARE_UNKNOWN.test(s.time.text) || !s.time.text.trim();
+    const text = bare ? (s.band === 'unknown' ? 'unknown' : '') : s.time.text.replace(/^\s*unknown\s*[:.;,-]\s+(\S)/i, (_, c: string) => c.toUpperCase());
     return { ...s, time: { ...s.time, text } };
   };
   return {
@@ -90,28 +93,13 @@ export function plainUnknowns(draft: GuideDraft): GuideDraft {
   };
 }
 
-// What a step may not name for each Composio status: a managed app where there is none, Composio's toolkit page where
-// the toolkit has no OAuth app of yours (no_app), and anything on Composio for an app that is not in it.
-const MANAGED = /managed (oauth )?app|composio-managed|managed oauth/i;
-const RULED_OUT: Record<Status, RegExp | undefined> = {
-  managed: undefined,
-  managed_caveat: undefined,
-  own_app_needed: MANAGED,
-  no_app: /managed (oauth )?app|composio-managed|managed oauth|toolkit page/i,
-  not_in_composio: /composio|toolkit page|auth config|managed (oauth )?app/i,
-};
-// Saying there is none is not naming one: "Composio has no managed OAuth app, so create your own".
-const NEGATED = /\b(?:no|not|without)\s+(?:(?:a|an|any|the)\s+)?(?:composio[- ]?)?managed(?:\s+oauth)?(?:\s+app)?\b|\bnot (?:in|on) composio\b/gi;
-
 /**
  * Drops every step that names what the app's Composio status rules out. The whole step goes: its other sentences can
  * lean on the one that broke the rule ("Confirm the auth config form shows the same one").
  */
 export function fitComposio(draft: GuideDraft, status: Status, log: Deps['log']): GuideDraft {
-  const ruled = RULED_OUT[status];
-  if (!ruled) return draft;
   const steps = draft.steps.filter((s) => {
-    if (!ruled.test(s.claim.text.replace(NEGATED, ' '))) return true;
+    if (!ruledOut(status, s.claim.text)) return true;
     log('step does not fit the Composio status, dropped it', { status, text: s.claim.text });
     return false;
   });

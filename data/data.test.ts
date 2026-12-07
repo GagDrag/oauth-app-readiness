@@ -2,6 +2,8 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { Guide, claimsOf } from '../shared/guide';
 import { Report } from '../shared/report';
+import { saysNothing, stageTime } from '../web/lib/labels';
+import { firstSentence } from '../web/lib/text';
 
 const dir = 'data/guides';
 const files = readdirSync(dir).filter((f) => f.endsWith('.json'));
@@ -25,6 +27,18 @@ describe('data/guides', () => {
         if (s.quote.trim()) expect(notes.get(s.url), `${path} ${s.url}`).toContain(s.quote);
       }
   });
+});
+
+// The owner asked for one short full sentence per stage on the card: a stage whose first sentence does not fit (the card would
+// show only "Read it below") carries a card sentence, which Guide checks is a cut of the claim (shared/guide.ts isCut).
+it.each(files)('%s gives a card sentence to every stage whose time text does not fit the card', (f) => {
+  const g = Guide.parse(JSON.parse(readFileSync(`${dir}/${f}`, 'utf8')));
+  for (const t of g.body.tracks)
+    for (const [k, s] of Object.entries(t.stages)) {
+      const text = stageTime(s.band, s.time.text);
+      const first = firstSentence(text, 80);
+      if (text && (!first || saysNothing(first, s.band))) expect(s.time.card, `${t.name} ${k}`).toBeTruthy();
+    }
 });
 
 describe('data/report.json', () => {

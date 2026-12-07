@@ -78,7 +78,8 @@
               "level": "unverified",
               "sources": [],
               "checked_on": "2026-12-06",
-              "verify": "no_source"
+              "verify": "no_source",
+              "card": "About 10 to 20 minutes: a workspace admin creates the OAuth app and connects."
             },
             "conditions": [
               {
@@ -102,7 +103,8 @@
               "level": "unverified",
               "sources": [],
               "checked_on": "2026-12-06",
-              "verify": "no_source"
+              "verify": "no_source",
+              "card": "Linear has no user cap, no test-user list and no review for OAuth apps."
             },
             "conditions": []
           },
@@ -160,7 +162,8 @@
               "level": "unverified",
               "sources": [],
               "checked_on": "2026-12-06",
-              "verify": "no_source"
+              "verify": "no_source",
+              "card": "Same OAuth app as track 1, authorized with actor=app."
             },
             "conditions": []
           },
@@ -187,7 +190,8 @@
                 }
               ],
               "checked_on": "2026-12-06",
-              "verify": "downgraded"
+              "verify": "downgraded",
+              "card": "A public app: only a workspace admin can complete that install."
             },
             "conditions": [
               {

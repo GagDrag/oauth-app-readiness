@@ -210,6 +210,13 @@ describe('writeDraft plain unknowns', () => {
     expect(draft.steps.map((x) => x.time)).toEqual(['', '', '5 minutes']);
   });
 
+  it('stores the band word only when the band is unknown: weeks plus a bare "unknown" is blanked, never "Weeks unknown"', async () => {
+    const t = (band: string, text: string) => ({ band, time: { text, refs: [] }, conditions: [] });
+    const track = { ...validDraft.tracks[0], stages: { own_account: t('minutes', 'TBD'), limited: t('unknown', 'unknown'), unlimited: t('weeks', 'unknown') } };
+    const s = (await written({ ...validDraft, tracks: [track] })).draft.tracks[0].stages;
+    expect([s.own_account.time.text, s.limited.time.text, s.unlimited.time.text]).toEqual(['', 'unknown', '']);
+  });
+
   it('leaves a not_applicable stage\'s "N/A" alone', async () => {
     const na = { band: 'not_applicable', time: { text: 'N/A', refs: [] }, conditions: [] };
     const { draft } = await written({ ...validDraft, tracks: [{ ...validDraft.tracks[0], stages: { own_account: na, limited: na, unlimited: na } }] });
@@ -255,6 +262,17 @@ describe('writeDraft Composio status check', () => {
 
   it('an own-app toolkit keeps the toolkit page, the auth config and a step that says there is no managed app; loses a managed-app step', async () => {
     expect((await stepsFor('own_app_needed', [REAL.bamboohr, REAL.github, NONE, MANAGED_STEP, OWN])).texts).toEqual([REAL.bamboohr, REAL.github, NONE, OWN]);
+  });
+
+  // The five phrasings the second look at #53 found dropped: a step that only says there is no managed app must survive.
+  it.each([
+    'Composio does not offer a managed app here, so register your own OAuth app.',
+    "Composio doesn't provide a managed app, so register your own OAuth app.",
+    'Composio lacks a managed app for this provider, so register your own OAuth app.',
+    'Since a managed app is not available, register your own OAuth app.',
+    'A managed app is not offered by Composio, so register your own OAuth app.',
+  ])('an own-app toolkit keeps a step that says there is no managed app: %s', async (text) => {
+    expect((await stepsFor('own_app_needed', [text])).texts).toEqual([text]);
   });
 
   it('saying an app is not in Composio is not a step about Composio for a no-app toolkit either', async () => {

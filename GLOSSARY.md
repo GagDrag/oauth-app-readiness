@@ -114,6 +114,10 @@ _Avoid_: Confidence, accuracy score, percentage without the counts
 The second agent pass that re-fetches each cited page and checks that it supports the claim. It can only downgrade an evidence level. "Could not re-check" (verify value `unreachable`): the page did not load, or it no longer shows the quote; the level stays as it was.
 _Avoid_: Fact-checker, reviewer (collides with provider review)
 
+**Card sentence**:
+A short cut of a stage's time claim that the verdict card shows in place of the full text: at most 80 characters, every word taken from the claim in the same order, and no guarded word (a number, a negation, a limit such as "only" or "up to", a condition such as "if") cut out of its phrase. `isCut` checks word order and guarded words, not meaning, so a reviewer reads each card sentence against its claim. Only hand-checked guides carry one; it is not a claim of its own, so the claim's level and verify result stand for it. In code: `card` on a stage's `time`.
+_Avoid_: Summary, short claim, teaser
+
 **Agent brief**:
 A copyable prompt built from a guide's steps that tells an agent which steps to do and where to stop for the human.
 _Avoid_: Prompt pack, script

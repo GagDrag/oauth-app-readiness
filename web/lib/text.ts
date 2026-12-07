@@ -23,7 +23,7 @@ export const quoteText = (q: string) =>
       .replace(/^[ \t]*(?:-{3,}|\*{3,}|`{3,}\w*)[ \t]*$/gm, '') // rules and code fences
       .replace(/^[ \t]*[-*+][ \t]+/gm, '') // list bullets
       .replace(/\*\*|`/g, '') // bold and code marks
-      .replace(/(?<!_)__([^_\s][^_]*?)__(?!_)/g, '$1') // __bold__, not a placeholder such as client_id=___
+      .replace(/(?<![_\w])__(?![a-z][a-z0-9]*__)([^_\s][^_]*?)__(?![_\w])/g, '$1') // __bold__, not a placeholder (client_id=___) or a code name (__name__)
       .replace(/(^|[\s(])(?:\*|_(?!_))(?=\S)|(?<=\S)(?:\*|(?<!_)_)(?=[\s).,;:!?]|$)/g, '$1'), // italics
   );
 /** The line under a guide's sources; empty when the guide names no official sites. */

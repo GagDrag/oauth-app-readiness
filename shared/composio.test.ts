@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { caveats, composioStatus, findToolkit, toolkitUrl } from './composio';
+import { caveats, composioStatus, findToolkit, ruledOut, toolkitUrl } from './composio';
 
 // No toolkit in today's data is unmanaged with only non-OAuth auth, so add one for the test.
 vi.mock('../docs/research/composio-toolkits.json', async (importOriginal) => {
@@ -42,5 +42,19 @@ describe('toolkitUrl', () => {
     expect(toolkitUrl('apollo_mcp')).toBe('https://docs.composio.dev/toolkits/apollo_mcp'); // no-app toolkits have a page too
     expect(toolkitUrl('procore')).toBeUndefined();
     expect(toolkitUrl('')).toBeUndefined();
+  });
+});
+
+describe('ruledOut', () => {
+  it.each([
+    'Managed apps are not provided for this toolkit, so register your own.',
+    'Composio never shipped a managed app for this provider.',
+    'Composio does not offer a managed app here.',
+  ])('keeps a step that says there is no managed app: %s', (text) => expect(ruledOut('own_app_needed', text)).toBe(false));
+  it('rules out a managed-app step for an own-app toolkit, and anything on Composio for an app not in it', () => {
+    expect(ruledOut('own_app_needed', "Use Composio's managed app today.")).toBe(true);
+    expect(ruledOut('not_in_composio', 'Create an auth config in Composio.')).toBe(true);
+    expect(ruledOut('not_in_composio', 'Procore is not in Composio, so build the OAuth flow yourself.')).toBe(false);
+    expect(ruledOut('managed', "Use Composio's managed app today.")).toBe(false);
   });
 });

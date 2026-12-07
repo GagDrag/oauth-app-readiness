@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import * as z from 'zod';
-import { Guide, GuideDraft, verifiedShare } from './guide';
+import { Guide, GuideDraft, isCut, verifiedShare } from './guide';
 
 // A small valid guide owned by this file, so editing a seed in data/guides/ cannot change these tests (data/data.test.ts checks the seeds).
 const day = '2026-12-06';
@@ -159,5 +159,65 @@ describe('GuideDraft JSON Schema (structured-output limits)', () => {
     const text = JSON.stringify(schema);
     expect(text).not.toContain('$ref');
     expect(text).not.toMatch(/minLength|maxLength/);
+  });
+});
+
+describe('isCut: a card sentence is a cut of its claim', () => {
+  const text = 'Google estimates 2-3 business days for brand verification and 6 weeks for restricted-scope verification, and says these estimates are not guaranteed. 3 developer reports (2026) took longer: about 2 to 3 months.';
+  it.each([
+    'Google estimates 6 weeks; 3 developer reports (2026) took about 2 to 3 months.',
+    'Google estimates 6 weeks for restricted-scope verification, not guaranteed.',
+    'GOOGLE ESTIMATES 6 WEEKS.',
+  ])('accepts %j', (card) => expect(isCut(card, text)).toBe(true));
+  it.each([
+    ['a new word', 'Google estimates 6 weeks at most.'],
+    ['words out of order', '6 weeks, Google estimates.'],
+    ['"not" cut from its phrase', 'Google says these estimates are guaranteed.'],
+    ['a number cut from before its word', 'Google estimates business days for brand verification.'],
+    ['a number cut after "to"', 'About 2 to months.'],
+    ['an empty card', ' '],
+  ])('rejects %s', (_, card) => expect(isCut(card, text)).toBe(false));
+  it('drops a whole phrase with a number or "not" in it', () => {
+    expect(isCut('Under an hour to a first test connection.', 'Under an hour to a first test connection (not an official number).')).toBe(true);
+    expect(isCut('Same day: up to 25 accounts.', 'Same day: once you sign, any HubSpot account can install the app, up to 25 accounts.')).toBe(true);
+  });
+  // The reviewer's attacks on #58: each drops a limit, a condition or a negation the card keeps the rest of.
+  it.each([
+    ['"up to" from a limit', 'Marketplace review takes 10 weeks.', 'Months. After 10 active installs, Marketplace review takes up to 10 business days for the first pass and up to 10 weeks for the functional review.'],
+    ['"at least"', 'It takes 3 days.', 'It takes at least 3 days.'],
+    ['"only"', 'In Development mode the app can request permissions from people with a role.', 'In Development mode the app can only request permissions from people with a role on the app.'],
+    ['"under"', 'An hour to a first test connection.', 'Under an hour to a first test connection (not an official number).'],
+    ['an "if" clause after a kept word', 'Minutes after you turn on Sharing.', 'Minutes after you turn on Sharing, if you answer No to the personal-data question: you send users the authorization URL.'],
+    ['a negated tail', 'Google says these estimates are.', text],
+  ])('rejects a cut that drops %s', (_, card, claimText) => expect(isCut(card, claimText)).toBe(false));
+  it('lets a negation after a sentence end go with its sentence', () => {
+    expect(isCut('Any workspace can install the integration as soon as it exists.', 'Any workspace can install the integration as soon as it exists. No listing or review is needed.')).toBe(true);
+  });
+  // Known limit: isCut checks word order and guarded words, not meaning. A reviewer reads every card sentence.
+  it('does not catch a number moved to another noun (a person reads each card)', () => {
+    expect(isCut('Google estimates 2-3 business days for restricted-scope verification.', text)).toBe(true);
+  });
+  it('finds a line-up that keeps the rule when the first match would break it', () => {
+    expect(isCut('No user cap or test-user list.', 'No limited stage: no user cap or test-user list.')).toBe(true);
+  });
+});
+
+describe('Guide: the card sentence of a stage time', () => {
+  const withCard = (card: string, badge = 'hand_checked') => {
+    const g = fixture();
+    g.meta.badge = badge;
+    g.body.tracks[0].stages.unlimited.time = { ...claim({ text: 'Review takes up to 10 business days, not guaranteed.' }), card };
+    return g;
+  };
+  it('accepts a cut of the claim on a hand-checked guide', () => {
+    expect(Guide.safeParse(withCard('Review takes up to 10 business days.')).error).toBeUndefined();
+  });
+  it('rejects a card that is not a cut, one on an agent draft, and one over 80 characters', () => {
+    rejects(withCard('Review takes 10 days.'), /must be a cut of the claim text/);
+    rejects(withCard('Review takes up to 10 business days.', 'agent_generated'), /only a hand-checked guide may hold a card sentence/);
+    expect(Guide.safeParse(withCard('Review '.repeat(12) + 'takes.')).success).toBe(false);
+  });
+  it('is not part of the writer draft schema', () => {
+    expect(JSON.stringify(z.toJSONSchema(GuideDraft))).not.toContain('card');
   });
 });
