@@ -3,13 +3,16 @@ import { LineParser, type Parsed } from './parse';
 
 const q = (url: string, cited_text = 'quote') => ({ url, cited_text });
 
-function run(blocks: [string, { url: string; cited_text: string }[]][]) {
-  const p = new LineParser();
+function run(blocks: [string, { url: string; cited_text: string }[]][], quotes = false) {
+  const p = new LineParser(0, quotes);
   const out: Parsed[] = [];
   for (const [text, cites] of blocks) out.push(...p.push(text, cites));
   out.push(...p.end());
   return { out, p };
 }
+
+/** The second attempt's parser (T27): lines carry a source URL and an exact quote. */
+const runQ = (blocks: [string, { url: string; cited_text: string }[]][]) => run(blocks, true);
 
 describe('LineParser', () => {
   it('parses C, NF and DOMAINS lines', () => {
@@ -197,5 +200,87 @@ describe('LineParser', () => {
   it('numbers ids c1, c2, ... in order and only counts claims', () => {
     const { out } = run([['C|cost|A\nNF|cost|B|https://x.com\nC|cost|C\nC|cost|D\n', []]]);
     expect(out.flatMap((o) => (o.type === 'claim' ? [o.row.id] : []))).toEqual(['c1', 'c2', 'c3']);
+  });
+  // T27: the second attempt's line format (from PR #30). The first attempt's parser is unchanged: see the next test.
+  describe('quotes mode', () => {
+    describe('claim lines glued to prose (T26 review)', () => {
+      it('keeps a claim line that runs on from a finished sentence of prose', () => {
+        const { out, p } = runQ([['Let me read the official docs.C|composio|The default scopes are openid and profile.|https://docs.composio.dev/t.md|Default scopes: openid, profile\n', []]]);
+        expect(out).toEqual([
+          {
+            type: 'claim',
+            row: { id: 'c1', section: 'composio', text: 'The default scopes are openid and profile.', citations: [] },
+            quote: { url: 'https://docs.composio.dev/t.md', text: 'Default scopes: openid, profile' },
+          },
+        ]);
+        expect(p.dropped).toBe(0);
+      });
+  
+      it('counts a prose line that still holds a claim tag or a typed source as dropped', () => {
+        const { out, p } = runQ([['see belowC|cost|Free.|https://a.com/x|Registration is free for all.\nPlain prose with no tag.\n', []]]);
+        expect(out).toEqual([]);
+        expect(p.dropped).toBe(1);
+      });
+    });
+  
+    it('a quote that is only a URL is the quote, not part of the claim text (redirect URI claims)', () => {
+      const { out } = runQ([
+        ['C|composio|The default redirect URI is https://backend.composio.dev/api/v3/toolkits/auth/callback.|https://docs.composio.dev/toolkits/linkedin.md|https://backend.composio.dev/api/v3/toolkits/auth/callback\n', []],
+      ]);
+      expect(out[0]).toMatchObject({
+        row: { text: 'The default redirect URI is https://backend.composio.dev/api/v3/toolkits/auth/callback.' },
+        quote: { url: 'https://docs.composio.dev/toolkits/linkedin.md', text: 'https://backend.composio.dev/api/v3/toolkits/auth/callback' },
+      });
+    });
+  
+    describe('source and quote fields (T26)', () => {
+      const claimOf = (line: string) => runQ([[line + '\n', []]]).out[0];
+  
+      it('reads a source URL and an exact quote after the fact', () => {
+        expect(claimOf('C|limited|Unlisted apps are capped.|https://docs.acme.com/limits|Unlisted apps can be installed in up to 10 workspaces.')).toEqual({
+          type: 'claim',
+          row: { id: 'c1', section: 'limited', text: 'Unlisted apps are capped.', citations: [] },
+          quote: { url: 'https://docs.acme.com/limits', text: 'Unlisted apps can be installed in up to 10 workspaces.' },
+        });
+      });
+  
+      it('keeps pipes inside the quote (a table row)', () => {
+        expect(claimOf('C|limited|The cap is 10.|https://docs.acme.com/t|Workspaces | 10 | 100')).toMatchObject({
+          row: { text: 'The cap is 10.' },
+          quote: { url: 'https://docs.acme.com/t', text: 'Workspaces | 10 | 100' },
+        });
+      });
+  
+      it('a URL that is the fact stays in the text when the source follows it', () => {
+        expect(claimOf('C|composio|The default redirect URI is|https://backend.acme.dev/cb|https://docs.composio.dev/t.md|Redirect URI https://backend.acme.dev/cb')).toMatchObject({
+          row: { text: 'The default redirect URI is|https://backend.acme.dev/cb' },
+          quote: { url: 'https://docs.composio.dev/t.md', text: 'Redirect URI https://backend.acme.dev/cb' },
+        });
+      });
+  
+      it('a line without a quote has no quote (old format, or a URL with nothing after it)', () => {
+        expect(claimOf('C|cost|Free.')).not.toHaveProperty('quote');
+        expect(claimOf('C|cost|Registering is free.|https://acme.com/pricing')).toEqual({
+          type: 'claim',
+          row: { id: 'c1', section: 'cost', text: 'Registering is free.', citations: [] },
+        });
+      });
+  
+      it('a cited block after the source keeps its citation and the line keeps its typed quote', () => {
+        const { out } = runQ([
+          ['C|cost|Registering is free.|https://acme.com/pricing|', []],
+          ['Registration costs nothing.', [q('https://acme.com/pricing', 'Registration costs nothing.')]],
+          ['\nC|cost|Next.', []],
+        ]);
+        expect(out[0]).toMatchObject({ row: { text: 'Registering is free.', citations: [q('https://acme.com/pricing', 'Registration costs nothing.')] } });
+      });
+    });
+  
+  });
+
+  it('the first attempt (no quotes mode) parses lines exactly as before: a glued line stays prose, a typed URL is dropped', () => {
+    const { out, p } = run([['Let me read the docs.C|composio|Default scopes are openid.|https://docs.composio.dev/t.md|Default scopes: openid, profile\nC|cost|Registering is free.|https://acme.com/pricing\n', []]]);
+    expect(out).toEqual([{ type: 'claim', row: { id: 'c1', section: 'cost', text: 'Registering is free.', citations: [] } }]);
+    expect(p.dropped).toBe(0);
   });
 });
