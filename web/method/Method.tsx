@@ -47,11 +47,11 @@ export default function Method() {
         <li>
           Agent draft, not hand-checked: the live agent wrote the guide, either when someone asked for the app on this site or in a batch over the
           most-requested apps, and no person checked it against the sources. The verifier re-checked the claims it could, and the guide shows how many were
-          confirmed. The agent fails our own eval; every run is on <a href="/report">the report</a>.
+          confirmed. The agent does not yet meet our own eval bar, which is stricter than the brief; every run is on <a href="/report">the report</a>.
         </li>
       </ul>
 
-      <h2>The verifier</h2>
+      <h2 id="verifier">The verifier</h2>
       <p>
         After a guide is written, a second pass re-fetches up to 10 cited pages and checks that the page supports the claim. A claim the page does not support drops
         to Unverified and is marked downgraded, or disputed when the page says the opposite. The verifier can lower a level and cannot raise one, so a claim never
@@ -67,12 +67,13 @@ export default function Method() {
 
       <h2>Who built this</h2>
       <p>
-        AI agents researched the providers, wrote the code and checked the claims. One master agent split the work, gave each agent a written spec that the project
-        owner approved, and reviewed what came back. The specs are in{' '}
+        I designed and ran this project. I chose the problem framing, the evidence levels, the eval bar and the spend limits, and I decided every product
+        question. A team of Claude Code agents did the research, code and checks under written specs I approved, and every change had an independent reviewer
+        agent. The specs are in{' '}
         <a href={AGENTS_URL} rel="noopener noreferrer">
           docs/agents/
-        </a>{' '}
-        in the repository.
+        </a>
+        .
       </p>
     </article>
   );

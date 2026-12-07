@@ -1,7 +1,7 @@
 // Copy as Markdown: the whole guide as plain Markdown, every claim with its evidence level and source URLs.
 // Every guide string is put on one line first, so guide text cannot open a heading or a list of its own.
 import type { Claim, Guide } from '../../shared/guide';
-import { ACTOR_LABEL, BADGE_LABEL, BAND_LABEL, COST_LABEL, DIFFICULTY_LABEL, hasReconnect, LEVEL_LABEL, NEED_LABEL, NOT_IN_COMPOSIO, RECONNECT, shareText, STAGE_LABEL, STAGES, STATUS_LABEL, VERIFY_LABEL } from './labels';
+import { ACTOR_LABEL, BADGE_LABEL, BAND_LABEL, COST_LABEL, DIFFICULTY_LABEL, hasReconnect, LEVEL_LABEL, NEED_LABEL, NOT_IN_COMPOSIO, isSynthesis, RECONNECT, shareText, SUMMARY_LABEL, STAGE_LABEL, STAGES, STATUS_LABEL, VERIFY_LABEL } from './labels';
 import { oneLine } from './text';
 
 const claim = (c: Claim) => {
@@ -19,7 +19,7 @@ export function toMarkdown(guide: Guide): string {
     '',
     `${BADGE_LABEL[meta.badge]} · ${shareText(guide)} · checked ${meta.checked_on}`,
     '',
-    claim(body.summary),
+    isSynthesis(body.summary) ? oneLine(`${body.summary.text} (${SUMMARY_LABEL})`) : claim(body.summary),
     '',
     ...body.tracks.flatMap((t) => [
       `## ${oneLine(t.name)}`,

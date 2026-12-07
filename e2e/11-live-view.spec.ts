@@ -66,7 +66,11 @@ test('the progress panel shows the phase and counts at once, then the finished r
   await push(page, guideAt + 2, undefined, true);
   const done = page.locator('.live-done');
   await expect(done).toBeVisible();
-  await expect(done).toContainText(/Done in \d+ s for \d+\.\d\d USD\. \d+ of \d+ claims confirmed(, \d+ could not be re-checked)?\./);
+  // What the user got leads; the confirmed count follows on its own line, with a link to what it means.
+  await expect(done.locator('.done-line')).toHaveText(/^Guide ready\. Done in \d+ s for \d+\.\d\d USD\.$/);
+  await expect(done.locator('.done-share')).toHaveText(/^\d+ of \d+ claims confirmed(, \d+ could not be re-checked)?\. What this means$/);
+  await expect(done.getByRole('link', { name: 'What this means' })).toHaveAttribute('href', '/method#verifier');
+  expect(await done.innerText()).toMatch(/Done in[\s\S]*claims confirmed/);
   await expect(done.getByRole('link', { name: '/g/sample_run_e2e' })).toHaveAttribute('href', '/g/sample_run_e2e');
   await expect(done.getByRole('button', { name: 'Copy link' })).toBeVisible();
   await expect(page.locator('.run')).toBeHidden();

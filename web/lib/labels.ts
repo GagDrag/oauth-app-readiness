@@ -1,5 +1,5 @@
 // The words the UI shows for schema values (spec sections 4, 5 and GLOSSARY.md).
-import { claimsOf, verifiedShare, type Guide, type Level, type Status, type Verify } from '../../shared/guide';
+import { claimsOf, verifiedShare, type Claim, type Guide, type Level, type Status, type Verify } from '../../shared/guide';
 import { isHttp } from './text';
 
 type Track = Guide['body']['tracks'][number];
@@ -82,6 +82,10 @@ export const FIELD_LABEL: Record<string, string> = {
 export const labelOf = (labels: Record<string, string>, key: string) => labels[key] ?? key.replaceAll('_', ' ');
 export const BADGE_LABEL: Record<Guide['meta']['badge'], string> = { hand_checked: 'Hand-checked', agent_generated: 'Agent draft, not hand-checked' };
 export const STAGES = ['own_account', 'limited', 'unlimited'] as const;
+/** Shown instead of a level on a guide summary with no source of its own: it sums up the claims below, which carry the levels. */
+export const SUMMARY_LABEL = 'Summary of the claims below';
+/** A summary that cites nothing is a synthesis of the guide's claims (spec section 4 would give it Unverified as uncited). */
+export const isSynthesis = (c: Claim) => c.sources.length === 0;
 export const RECONNECT = 'Moving to your own OAuth app makes every connected user reconnect.';
 /** Only a managed app has connected users to move off it. */
 export const hasReconnect = (status: Status) => status === 'managed' || status === 'managed_caveat';

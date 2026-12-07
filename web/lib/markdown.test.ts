@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import github from '../../data/guides/github.json';
 import long from '../guide/fixtures/long.json';
 import { claimsOf, Guide } from '../../shared/guide';
+import { isSynthesis, SUMMARY_LABEL } from './labels';
 import { toMarkdown } from './markdown';
 import { claim, testGuide, withBody } from './test-guide';
 
@@ -28,7 +29,8 @@ describe('toMarkdown on the GitHub guide', () => {
 
   it('holds every claim text with its level label', () => {
     for (const { claim: c } of claimsOf(guide)) {
-      const label = { tested: 'Tested by us', docs: 'Docs say', community: 'Community reports', unverified: 'Unverified' }[c.level];
+      // A summary with no source of its own is labelled as the summary instead of with a level.
+      const label = isSynthesis(c) && c === guide.body.summary ? SUMMARY_LABEL : { tested: 'Tested by us', docs: 'Docs say', community: 'Community reports', unverified: 'Unverified' }[c.level];
       expect(out).toContain(`${c.text} (${label}`);
     }
   });

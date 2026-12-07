@@ -10,6 +10,7 @@ import {
   COST_LABEL,
   DIFFICULTY_LABEL,
   hasReconnect,
+  isSynthesis,
   LEVEL_LABEL,
   NEED_LABEL,
   NOT_IN_COMPOSIO,
@@ -18,10 +19,11 @@ import {
   STAGE_LABEL,
   STAGES,
   STATUS_LABEL,
+  SUMMARY_LABEL,
   VERIFY_LABEL,
 } from '../lib/labels';
 import { toMarkdown } from '../lib/markdown';
-import { hostOf, isFootnote, isHttp, officialSites } from '../lib/text';
+import { firstSentence, hostOf, isFootnote, isHttp, officialSites } from '../lib/text';
 import './guide.css';
 import './print.css';
 
@@ -29,18 +31,26 @@ const linkText = (url: string) => (isFootnote(url) ? `field note ${url.slice(4)}
 const NBSP = String.fromCharCode(160);
 /** A stage's time text adds something unless it only repeats the band ("Unknown" over "unknown"). */
 const addsToBand = (text: string, band: string) => !['', band.toLowerCase()].includes(text.trim().replace(/\.$/, '').toLowerCase());
+/** The longest first sentence the verdict card shows, per field; a longer one is left to the section below, so the card
+ * stays on the first screen at 360 x 640 without cutting a sentence. */
+const CARD_MAX = { summary: 200, composio: 140, stage: 70 };
+/** A Composio line on the card: its first sentence, or a link to the full text when that sentence is too long. */
+const CardLine = ({ text }: { text: string }) =>
+  firstSentence(text, CARD_MAX.composio) || <a href="#sec-composio">Read it in the Composio section</a>;
+/** The label a summary with no source of its own carries instead of a level chip. */
+const SummaryLabel = () => <span className="summary-label">{SUMMARY_LABEL}</span>;
 /** True while a run is live: a claim still pending is being checked, not left unchecked. */
 const Running = createContext(false);
 
-/** The level chip, and the verify chip when there is one. `unlessConfirmed` hides a confirmed chip (the verdict card). */
-function Chips({ claim, unlessConfirmed = false }: { claim: Claim; unlessConfirmed?: boolean }) {
+/** The level chip, and the verify chip when there is one. */
+function Chips({ claim }: { claim: Claim }) {
   const running = useContext(Running);
   const verify = claim.verify === 'pending' && running ? 'checking' : VERIFY_LABEL[claim.verify];
   return (
     <>
       <span className={`chip level level-${claim.level}`}>{LEVEL_LABEL[claim.level]}</span>
       {/* Keyed by state, so a chip the verifier changes is a new element and fades in (guide.css). */}
-      {verify && !(unlessConfirmed && claim.verify === 'confirmed') && (
+      {verify && (
         <span key={verify} className={`chip verify verify-${claim.verify}`}>
           {verify}
         </span>
@@ -174,7 +184,7 @@ export default function GuideView({ guide, live = false }: { guide: Guide; live?
     <article className="guide" ref={article}>
       <section className="verdict" aria-labelledby="verdict-heading">
         <div className="verdict-main">
-          <h1 className="clamp">{meta.app}</h1>
+          <h1>{meta.app}</h1>
           <p className="guide-meta">
             <span className={`chip badge badge-${meta.badge}`}>{BADGE_LABEL[meta.badge]}</span>{' '}
             <span>{shareText(guide)}</span>{' '}
@@ -183,8 +193,10 @@ export default function GuideView({ guide, live = false }: { guide: Guide; live?
           <h2 id="verdict-heading" className="visually-hidden">
             Verdict
           </h2>
-          <p className="summary clamp">
-            <Chips claim={body.summary} unlessConfirmed /> {body.summary.text}
+          {/* One evidence chip at most next to the headline; the verify chip and the rest sit in the sections below. */}
+          <p className="summary">
+            {isSynthesis(body.summary) ? <SummaryLabel /> : <span className={`chip level level-${body.summary.level}`}>{LEVEL_LABEL[body.summary.level]}</span>}{' '}
+            {firstSentence(body.summary.text, CARD_MAX.summary) || <a href="#sec-verdict">Read the verdict in full</a>}
           </p>
           {body.tracks.length > 1 && (
             <label className="track-switch">
@@ -206,7 +218,9 @@ export default function GuideView({ guide, live = false }: { guide: Guide; live?
               <li key={k} className={`stage band-${track.stages[k].band}`}>
                 <span className="stage-name">{STAGE_LABEL[k]}</span>
                 <strong className="band">{BAND_LABEL[track.stages[k].band]}</strong>
-                {addsToBand(track.stages[k].time.text, BAND_LABEL[track.stages[k].band]) && <span className="clamp stage-time">{track.stages[k].time.text}</span>}
+                {addsToBand(track.stages[k].time.text, BAND_LABEL[track.stages[k].band]) && firstSentence(track.stages[k].time.text, CARD_MAX.stage) && (
+                  <span className="stage-time">{firstSentence(track.stages[k].time.text, CARD_MAX.stage)}</span>
+                )}
               </li>
             ))}
           </ol>
@@ -220,13 +234,17 @@ export default function GuideView({ guide, live = false }: { guide: Guide; live?
           ) : (
           <dl>
             <dt>Today</dt>
-            <dd className="clamp">
-              <Chips claim={body.composio.today} unlessConfirmed /> {body.composio.today.text}
+            <dd>
+              <CardLine text={body.composio.today.text} />
             </dd>
             <dt>Move when</dt>
-            <dd className="clamp">{body.composio.move_when.text}</dd>
+            <dd>
+              <CardLine text={body.composio.move_when.text} />
+            </dd>
             <dt>Own OAuth app</dt>
-            <dd className="clamp">{body.composio.own_vs_managed.text}</dd>
+            <dd>
+              <CardLine text={body.composio.own_vs_managed.text} />
+            </dd>
           </dl>
           )}
           {hasReconnect(meta.composio_status) && <p className="reconnect">{RECONNECT}</p>}
@@ -250,7 +268,13 @@ export default function GuideView({ guide, live = false }: { guide: Guide; live?
       <section id="sec-verdict">
         <h2>Verdict in full</h2>
         <div>
-          <ClaimView claim={body.summary} />
+          {isSynthesis(body.summary) ? (
+            <>
+              {body.summary.text} <SummaryLabel />
+            </>
+          ) : (
+            <ClaimView claim={body.summary} />
+          )}
         </div>
         {body.tracks.map((t, i) => (
           <section key={i}>

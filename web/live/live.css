@@ -30,6 +30,7 @@
 .live-done { display: flex; gap: var(--s-3); align-items: flex-start; padding: var(--s-3) var(--s-4); border: 2px solid var(--docs); border-radius: var(--r-md); background: var(--success-bg); }
 .live-done p { margin: 0; }
 .done-line { font-weight: 600; font-size: 1.0625rem; }
+.live-done .done-share { margin-top: var(--s-1); }
 .done-link { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-2); margin-top: var(--s-2) !important; }
 .done-mark { flex: none; display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: 50%; background: var(--docs); color: #fff; }
 .done-mark svg { width: 1.125rem; height: 1.125rem; }

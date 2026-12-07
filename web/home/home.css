@@ -1,3 +1,5 @@
+/* The scope line: counted from the API, so it holds its line while the library loads. */
+.scope { font-weight: 600; max-width: 42rem; margin-block: 0 var(--s-2); min-height: 1.5em; }
 .intro { color: var(--muted); max-width: 42rem; margin-block: 0 var(--s-5); }
 .notice { border: 2px solid var(--ink); border-radius: var(--r-sm); padding: var(--s-2) var(--s-3); font-weight: 600; }
 

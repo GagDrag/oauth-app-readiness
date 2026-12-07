@@ -4,7 +4,6 @@
   .guide-body, .guide-sections { display: block; max-width: none; }
   .stage-steps { border: 0; padding: 0; }
   .verdict { break-inside: avoid; }
-  .clamp { display: block; -webkit-line-clamp: none; overflow: visible; }
   .guide section { break-inside: auto; }
   .guide h2, .guide h3 { break-after: avoid; }
   .quote summary { display: none; }

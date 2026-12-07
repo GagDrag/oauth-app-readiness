@@ -202,7 +202,7 @@ export default function Live() {
   const guide = saved ?? state.guide;
   const share = guide ? shareText(guide) : null;
   const announce = state.done && share
-    ? `Done. ${share}.`
+    ? `Guide ready. ${share}.`
     : state.guide
       ? 'The guide is written. Checking its sources now.'
       : state.composio
@@ -260,9 +260,15 @@ export default function Live() {
             {CHECK}
           </span>
           <div>
+            {/* What the user got first; then how much of it the verifier confirmed, and where that is explained. */}
             <p className="done-line">
-              Done in {Math.round(state.done.seconds)} s for {state.done.cost_usd.toFixed(2)} USD.{share && ` ${share}.`}
+              Guide ready. Done in {Math.round(state.done.seconds)} s for {state.done.cost_usd.toFixed(2)} USD.
             </p>
+            {share && (
+              <p className="done-share">
+                {share}. <a href="/method#verifier">What this means</a>
+              </p>
+            )}
             <p className="done-link">
               Permalink: <Link to={permalink}>{permalink}</Link>{' '}
               <button type="button" className="btn" onClick={copyLink}>

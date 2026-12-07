@@ -25,6 +25,12 @@ const measure = (page: Page) =>
       verifies: texts('.chip.verify'),
       sources: hrefs('ol.sources a'),
       links: hrefs('article.guide a:not(.toc a)'), // the "On this page" list is built in code, not from guide data
+      cardText: document.querySelector('section.verdict')!.textContent ?? '',
+      // Text cut off inside the card: a box that hides what it holds.
+      cardCut: [...document.querySelectorAll('section.verdict *')]
+        .filter((e) => getComputedStyle(e).overflow !== 'visible' && (e.scrollHeight > e.clientHeight + 1 || e.scrollWidth > e.clientWidth + 1))
+        .map((e) => `${e.tagName.toLowerCase()}.${e.className}`),
+      summaryChips: document.querySelectorAll('section.verdict .summary .chip').length,
     };
   });
 
@@ -40,6 +46,9 @@ function problems(m: Awaited<ReturnType<typeof measure>>, vp: { width: number; h
   for (const h of SECTIONS) if (!m.headings.includes(h)) out.push(`section "${h}" missing`);
   if (m.levels.length === 0) out.push('no level chips');
   for (const l of new Set(m.levels)) if (!LEVELS.includes(l)) out.push(`unknown level chip "${l}"`);
+  if (m.cardText.includes('…') || m.cardText.includes('...')) out.push('the verdict card holds "…"');
+  for (const e of m.cardCut) out.push(`text cut off in the verdict card: ${e}`);
+  if (m.summaryChips > 1) out.push(`${m.summaryChips} chips next to the headline, at most 1`);
   if (m.verifies.length === 0) out.push('no verify chips');
   for (const v of new Set(m.verifies)) if (!VERIFY.includes(v)) out.push(`verify chip reads "${v}"`); // "checking" lands here
   if (m.sources.length === 0) out.push('no source links');

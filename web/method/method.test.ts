@@ -15,8 +15,17 @@ describe('Method page', () => {
     expect(html).toContain('and no person checked it against the sources.');
     expect(html).not.toContain('Agent-generated');
     expect(html).toContain('either when someone asked for the app on this site or in a batch over the most-requested apps');
-    expect(html).toContain('The agent fails our own eval; every run is on <a href="/report">the report</a>.');
+    expect(html).toContain('The agent does not yet meet our own eval bar, which is stricter than the brief; every run is on <a href="/report">the report</a>.');
+    expect(html).not.toContain('fails our own eval');
     expect(html).toContain('The verifier re-checked the claims it could');
     expect(html).not.toContain('No person read it');
+  });
+
+  it('says who built this in the owner\'s words', () => {
+    expect(html).toContain(
+      'I designed and ran this project. I chose the problem framing, the evidence levels, the eval bar and the spend limits, and I decided every product question. A team of Claude Code agents did the research, code and checks under written specs I approved, and every change had an independent reviewer agent. The specs are in',
+    );
+    expect(html).toMatch(/The specs are in <a [^>]*>docs\/agents\/<\/a>\./);
+    expect(html).not.toContain('AI agents researched the providers');
   });
 });

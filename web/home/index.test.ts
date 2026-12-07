@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { filterIndex, libraryMatch, mergeIndex, type GuideRow, type IndexRow, type ListEntry } from './index';
+import { filterIndex, libraryMatch, mergeIndex, scopeLine, SETUP_ATTEMPTS, type GuideRow, type IndexRow, type ListEntry } from './index';
 
 const guides: GuideRow[] = [
   { slug: 'github', app: 'GitHub', badge: 'hand_checked', difficulty: 'self_serve', composio_status: 'managed', verified: { n: 20, m: 28 }, checked_on: '2026-12-06' },
@@ -74,3 +74,18 @@ describe('libraryMatch', () => {
   });
 });
 
+
+describe('scopeLine', () => {
+  it('counts the hand-checked guides and agent drafts the API returned, not the list entries without a guide', () => {
+    expect(scopeLine(rows, [])).toBe('3 apps: 2 hand-checked guides, 1 agent drafts, and a live agent for any other app.');
+    const more = mergeIndex([...guides, { ...guides[2], slug: 'asana', app: 'Asana' }], list);
+    expect(scopeLine(more, [])).toMatch(/^4 apps: 2 hand-checked guides, 2 agent drafts,/);
+  });
+  it('names setup attempts only once the constant lists them, and lists none today', () => {
+    expect(SETUP_ATTEMPTS).toEqual([]);
+    expect(scopeLine(rows)).not.toContain('setup attempts');
+    expect(scopeLine(rows, ['GitHub', 'Google', 'Slack'])).toBe(
+      '3 apps: 2 hand-checked guides, 1 agent drafts, a live agent for any other app, and real setup attempts on GitHub, Google and Slack.',
+    );
+  });
+});

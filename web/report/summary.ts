@@ -1,5 +1,5 @@
 // What /report shows from data/report.json. The pass rule itself lives only in eval/compare.ts; this file reads its result.
-import type { EvalRow, EvalRun, Report } from '../../shared/report';
+import type { EvalRow, EvalRun, Report, RunEntry } from '../../shared/report';
 
 export type Outcome = 'agree' | 'partial' | 'disagree' | 'unscored' | 'not_judged';
 const NO_DATA = 'No data';
@@ -67,9 +67,62 @@ export function headline(run: EvalRun | undefined) {
   };
 }
 
+/** The agents the eval has measured, told apart by the note a run was started with (eval/run.ts --note); a run whose note
+ * names neither candidate measured the main agent. The first match wins, so the hybrid comes before the candidate it grew from. */
+export const AGENTS = [
+  { id: 'hybrid', name: 'the hybrid agent (main first, quotes on the retry)', match: /t27-quotes-fallback|hybrid/i },
+  { id: 'candidate', name: 'the quotes-first candidate agent', match: /t26-citations-reliability|PR #30/i },
+  { id: 'main', name: 'the main agent', match: /(?:)/ },
+] as const;
+export type AgentId = (typeof AGENTS)[number]['id'];
+/** The agent the live site runs. Switch to 'hybrid' if pull request #42 merges; the summary then speaks of its newest run. */
+export const LIVE_AGENT: AgentId = 'main';
+
+export const agentOf = (note: string) => AGENTS.find((a) => a.match.test(note))!;
+/** The line every run carries: which agent it measured, and whether that is the one the live site runs. */
+export const agentLine = (note: string) => {
+  const a = agentOf(note);
+  return `Measured ${a.name}, ${a.id === LIVE_AGENT ? 'the one the live site runs' : 'not the one the live site runs'}.`;
+};
+
+/** Short names for the pass criteria in the summary; a criterion not listed keeps its own name. */
+const SHORT: Record<string, string> = {
+  'Runs that finish with a valid guide': 'runs with a guide',
+  'Tested levels in generated guides': 'no Tested level',
+  'Difficulty exact': 'difficulty',
+  'Stage bands agree': 'stage bands',
+  'Key facts stated': 'key facts',
+  'Key facts contradicted': 'contradicted facts',
+  'Median verified share': 'verified share',
+  'Median cost': 'cost',
+  'Median time to guide on screen': 'time to guide',
+};
+const short = (check: string) => SHORT[check] ?? check.toLowerCase();
+const and = (xs: string[]) => (xs.length > 1 ? `${xs.slice(0, -1).join(', ')} and ${xs.at(-1)}` : xs.join(''));
+const head = (s: string) => s.split(/[;,]/)[0].trim(); // "27 of 65 stated; 14 partial, ..." -> "27 of 65 stated"
+
+/** The newest run of the agent the live site runs: the run the summary speaks of. */
+export const liveRun = (report: Report): RunEntry | undefined => (report.runs ?? []).find((r) => agentOf(r.note).id === LIVE_AGENT);
+
+/**
+ * The newest live-agent run in one line, every number read from its pass table: how many checks pass and which, and each
+ * failing check with what it got and what it needed. Empty when there is no such run.
+ */
+export function runLine(run: RunEntry | undefined): string {
+  if (!run) return '';
+  const pass = run.checks.filter((c) => c.pass);
+  const fail = run.checks.filter((c) => !c.pass);
+  const failing = fail.map((c) => `${short(c.check)} (${head(c.got)}, needs ${head(c.need)})`);
+  return [
+    `Newest run of the live agent, ${run.run_at.slice(0, 10)}: ${pass.length} of ${run.checks.length} checks pass${pass.length ? `, ${and(pass.map((c) => short(c.check)))}` : ''}.`,
+    fail.length ? `${fail.length} fail: ${and(failing)}.` : 'None fails.',
+  ].join(' ');
+}
+
 /** The runs before the latest, newest first, as one short line each; the latest is shown in full. */
 export function history(report: Report) {
   return (report.runs ?? []).slice(1).map((r) => ({
+    agent: agentOf(r.note).id === LIVE_AGENT ? 'live agent' : agentOf(r.note).name.replace(/^the /, ''),
     date: r.run_at.slice(0, 10),
     note: r.note,
     verdict: r.passed ? 'Pass' : 'Fail',

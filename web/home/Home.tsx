@@ -6,7 +6,7 @@ import type { Status } from '../../shared/guide';
 import { normalise } from '../../shared/slug';
 import { DIFFICULTY_LABEL, STATUS_LABEL } from '../lib/labels';
 import Turnstile, { type CheckState } from '../live/Turnstile';
-import { filterIndex, libraryMatch, mergeIndex, type GuideRow, type IndexRow, type ListEntry } from './index';
+import { filterIndex, libraryMatch, mergeIndex, scopeLine, type GuideRow, type IndexRow, type ListEntry } from './index';
 import './home.css';
 
 // The three parts of the library, in the order mergeIndex sorts them.
@@ -67,6 +67,8 @@ export default function Home() {
   return (
     <>
       <h1>OAuth app readiness guides</h1>
+      {/* Counted from the API, so it is empty until the library loads, and left out when it fails to load. */}
+      <p className="scope">{rows && !loadError ? scopeLine(rows) : ''}</p>
       <p className="intro">How hard and how slow it is to get your own OAuth app approved at a provider, what an agent can do, and what to use on Composio today.</p>
 
       {site?.generation === 'paused' && (

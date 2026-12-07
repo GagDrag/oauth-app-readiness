@@ -4,9 +4,9 @@ import { MemoryRouter } from 'react-router';
 import { describe, expect, it } from 'vitest';
 import { claimsOf, Guide, type Status } from '../../shared/guide';
 import { toAgentBrief } from '../lib/brief';
-import { NOT_IN_COMPOSIO, RECONNECT, shareText } from '../lib/labels';
+import { NOT_IN_COMPOSIO, RECONNECT, shareText, SUMMARY_LABEL } from '../lib/labels';
 import { toMarkdown } from '../lib/markdown';
-import { claim, testGuide } from '../lib/test-guide';
+import { claim, testGuide, withBody } from '../lib/test-guide';
 import GuideView from './GuideView';
 
 const html = (g: Guide) => renderToStaticMarkup(createElement(MemoryRouter, null, createElement(GuideView, { guide: g })));
@@ -35,7 +35,7 @@ describe('the verified share names the claims the verifier could not re-check', 
 });
 
 describe('a stage card shows its time text only when it adds to the band', () => {
-  const stageTimes = (g: Guide) => [...html(g).matchAll(/<span class="clamp stage-time">([^<]*)<\/span>/g)].map((m) => m[1]);
+  const stageTimes = (g: Guide) => [...html(g).matchAll(/<span class="stage-time">([^<]*)<\/span>/g)].map((m) => m[1]);
   const unknown = (text: string) => {
     const g = structuredClone(testGuide);
     g.body.tracks[0].stages.own_account = { band: 'unknown', time: claim(text), conditions: [] };
@@ -75,5 +75,37 @@ describe('the reconnect line and the not-in-Composio sentence', () => {
     expect(md).toContain(NOT_IN_COMPOSIO);
     expect(md).not.toMatch(/- Today:|- Move when:/);
     expect(html(withStatus('own_app_needed'))).toContain('Move when');
+  });
+});
+
+describe('the verdict card headline', () => {
+  const card = (g: Guide) => html(g).split('<div class="guide-actions">')[0];
+  const summaryP = (g: Guide) => card(g).match(/<p class="summary">.*?<\/p>/)![0];
+  const synthesis = withBody({ summary: { ...claim('Use the managed app now. Your own app needs months of review.'), level: 'unverified', sources: [], verify: 'no_source' } });
+
+  it('labels a summary with no source of its own as the summary of the claims below, with no level chip, here and in the Markdown', () => {
+    expect(summaryP(synthesis)).toContain(SUMMARY_LABEL);
+    expect(summaryP(synthesis)).not.toContain('chip');
+    const verdictInFull = html(synthesis).split('id="sec-verdict"')[1].split('<section')[0];
+    expect(verdictInFull).toContain(SUMMARY_LABEL);
+    expect(verdictInFull).not.toContain('chip');
+    expect(toMarkdown(synthesis)).toContain(`Your own app needs months of review. (${SUMMARY_LABEL})`);
+    expect(toMarkdown(synthesis)).not.toContain('review. (Unverified');
+  });
+
+  it('keeps the level of a summary that has its own source, with one chip at most', () => {
+    const sourced = withBody({ summary: { ...claim('Easy to start.'), verify: 'downgraded', level: 'unverified' } });
+    expect(summaryP(sourced)).not.toContain(SUMMARY_LABEL);
+    expect(summaryP(sourced).match(/class="chip /g)).toHaveLength(1);
+    expect(summaryP(sourced)).toContain('Unverified');
+  });
+
+  it('shows the first whole sentence, or a link to the section when it is too long, never a cut one', () => {
+    expect(summaryP(synthesis)).toContain('Use the managed app now.');
+    expect(summaryP(synthesis)).not.toContain('months of review');
+    const long = withBody({ summary: claim(`${'Very long words '.repeat(20)}end.`), composio: { ...testGuide.body.composio, today: claim(`${'Long '.repeat(40)}end.`) } });
+    expect(summaryP(long)).toContain('href="#sec-verdict"');
+    expect(card(long)).toContain('<a href="#sec-composio">Read it in the Composio section</a>');
+    expect(card(long)).not.toContain('…');
   });
 });

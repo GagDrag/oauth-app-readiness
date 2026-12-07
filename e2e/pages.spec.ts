@@ -2,7 +2,7 @@
 import { expect, test } from '@playwright/test';
 import data from '../data/report.json' with { type: 'json' };
 import { Report } from '../shared/report';
-import { headline, history, summarize } from '../web/report/summary';
+import { agentLine, headline, history, liveRun, runLine, summarize } from '../web/report/summary';
 
 const report = Report.parse(data);
 
@@ -48,7 +48,14 @@ for (const [name, key, line] of checkStates)
  * derives from its rows (through the page's own summary functions, so the test types no number of its own). */
 const allowedNumbers = () => {
   const values = (s: string) => (s.match(/\d+(?:\.\d+)?/g) ?? []).map(Number);
-  const derived = { summary: summarize(report), history: history(report), head: headline(report.eval_run), hand: report.hand_checks.length };
+  const derived = {
+    summary: summarize(report),
+    history: history(report),
+    head: headline(report.eval_run),
+    hand: report.hand_checks.length,
+    lead: runLine(liveRun(report)),
+    guides: new Set(report.hand_checks.map((c) => c.slug)).size,
+  };
   const byOutcome = (['confirmed', 'corrected', 'could_not_verify'] as const).map((o) => report.hand_checks.filter((c) => c.outcome === o).length);
   return new Set([...values(JSON.stringify(report)), ...values(JSON.stringify(derived)), ...byOutcome, report.field_notes.length].flatMap((n) => [n, Math.round(n * 100) / 100]));
 };
@@ -81,10 +88,21 @@ test('/report shows the report data, or "No data", and no made-up number', async
   }
   await expect(page.locator('.fake-run')).toHaveCount(head.fake ? 1 : 0);
 
-  // Earlier runs, newest first, one line each.
+  // The summary comes first and reads from the data: the newest live-agent run, through the page's own function.
+  const lead = page.locator('.lead');
+  await expect(lead).toContainText('The bar is our own.');
+  if (liveRun(report)) await expect(lead).toContainText(runLine(liveRun(report)));
+  expect(await page.locator('.lead').evaluate((el) => el.compareDocumentPosition(document.querySelector('.headline')!) & Node.DOCUMENT_POSITION_FOLLOWING)).toBeTruthy();
+  if (report.runs?.[0]) await expect(page.locator('.run-agent')).toHaveText(agentLine(report.runs[0].note));
+  const corrected = report.hand_checks.filter((c) => c.outcome === 'corrected').length;
+  await expect(page.locator('.log-intro')).toContainText(`Corrected (${corrected} of ${report.hand_checks.length}): the source did not support it as written`);
+
+  // Earlier runs, newest first, one line each, folded until opened.
   const earlier = history(report);
+  if (earlier.length) await expect(page.getByText(`Show the ${earlier.length} earlier runs, failed runs included`)).toBeVisible();
+  await expect(rows('history-caption').first()).toBeHidden();
   await expect(rows('history-caption')).toHaveCount(earlier.length);
-  for (const [i, r] of earlier.entries()) for (const t of [r.date, r.note, r.checks, r.spent]) await expect(rows('history-caption').nth(i)).toContainText(t);
+  for (const [i, r] of earlier.entries()) for (const t of [r.date, r.agent, r.note, r.checks, r.spent]) await expect(rows('history-caption').nth(i)).toContainText(t);
 
   // The agreement table and the key facts table, with their totals.
   if (summary.apps.length === 0) await expect(page.getByText('No eval rows yet.')).toBeVisible();
@@ -119,6 +137,14 @@ test('/method loads', async ({ page }) => {
   await expect(page.getByRole('heading', { level: 2, name: 'Guide badges' })).toBeVisible();
   await expect(page.getByRole('listitem').filter({ hasText: 'Hand-checked: agents, directed by a person' })).toContainText('not the same as Tested by us');
   await expect(page.getByRole('listitem').filter({ hasText: 'Agent draft, not hand-checked:' })).toContainText('no person checked it against the sources');
+  await expect(page.getByRole('listitem').filter({ hasText: 'Agent draft, not hand-checked:' })).toContainText(
+    'The agent does not yet meet our own eval bar, which is stricter than the brief; every run is on the report.',
+  );
+  // Who built this, in the owner's words, and the verifier section the done banner links to.
+  await expect(page.locator('h2:has-text("Who built this") + p')).toHaveText(
+    'I designed and ran this project. I chose the problem framing, the evidence levels, the eval bar and the spend limits, and I decided every product question. A team of Claude Code agents did the research, code and checks under written specs I approved, and every change had an independent reviewer agent. The specs are in docs/agents/.',
+  );
+  await expect(page.locator('#verifier')).toHaveText('The verifier');
 });
 
 test('an unknown guide shows the not-found message', async ({ page }) => {
