@@ -1,6 +1,6 @@
 # T19 (draft): the README, "How I built this"
 
-You are a writer for the repo GagDrag/oauth-app-readiness, on a new worktree from main. Open a pull request against main with the README draft, do not merge, report with worker_done. No API spend. This is a take-home for Composio ("OAuth app readiness guides"); the README is the first thing the graders read. The brief is at C:/Users/Eronix/Code/Tools-I-Use/Advisor-Composio/TASK.md (read it first; read-only, never edit or copy it into the repo).
+You are a writer for the repo GagDrag/oauth-app-readiness, on a new worktree from main. Open a pull request against main with the README draft, do not merge, report with worker_done. No API spend. This is a take-home for Composio ("OAuth app readiness guides"); the README is the first thing the graders read. The brief is the take-home task text, a file the owner keeps outside the repo (read it first; read-only, never edit or copy it into the repo).
 
 ## What the graders judge
 

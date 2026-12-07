@@ -35,7 +35,7 @@ A live run, from the e2e suite's recorded sample on a local stack, not the live 
 | A focused scope, and why | A guide for deciding, not a click-by-click walkthrough ([ADR 0001](docs/adr/0001-decision-guide-not-walkthrough.md)) |
 | Repo, short README, no credentials | This file; [scripts/secret-scan.sh](scripts/secret-scan.sh) |
 
-## Also built
+## Also built (beyond the brief)
 
 - An eval against the hand-checked guides, every run on /report, failures included.
 - A verifier that can only lower a claim's level.
