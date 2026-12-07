@@ -55,16 +55,34 @@ export const runQuery = (n: { app: string; toolkit: string }) => n.toolkit || n.
 
 const key = (s: string) => s.toLowerCase().replace(/[^a-z0-9]/g, '');
 
-/** Edits from a to b: insert, delete, change, or swap two neighbours (optimal string alignment). */
+/** Edits from a to b: insert, delete, change, or swap two neighbours (optimal string alignment). Keeps the rows it
+ * needs (this one, the last, and the one before for a swap) instead of the whole table: it runs on every request. */
 function distance(a: string, b: string): number {
-  const d = Array.from({ length: a.length + 1 }, (_, i) => [i, ...Array<number>(b.length).fill(0)]);
-  for (let j = 1; j <= b.length; j++) d[0][j] = j;
-  for (let i = 1; i <= a.length; i++)
+  let before = new Array<number>(b.length + 1).fill(0);
+  let last = Array.from({ length: b.length + 1 }, (_, j) => j);
+  let row = new Array<number>(b.length + 1).fill(0);
+  for (let i = 1; i <= a.length; i++) {
+    row[0] = i;
     for (let j = 1; j <= b.length; j++) {
-      d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
-      if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) d[i][j] = Math.min(d[i][j], d[i - 2][j - 2] + 1);
+      row[j] = Math.min(last[j] + 1, row[j - 1] + 1, last[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+      if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) row[j] = Math.min(row[j], before[j - 2] + 1);
     }
-  return d[a.length][b.length];
+    [before, last, row] = [last, row, before];
+  }
+  return last[b.length];
+}
+
+type Known = Map<string, { name: string; library: boolean }>; // by key; the library's spelling wins
+let memo: { library: string[]; toolkits: string[]; known: Known } | undefined;
+/** The known names by key, built once for the lists typo passes (the same two arrays on every call), not per request.
+ * shortcut: one cached pair, matched by array identity, so the lists must never be changed in place; key on content if they ever are. */
+function knownByKey(library: string[], toolkits: string[]): Known {
+  if (memo?.library === library && memo.toolkits === toolkits) return memo.known;
+  const known: Known = new Map();
+  for (const name of toolkits) known.set(key(name), { name, library: false });
+  for (const name of library) known.set(key(name), { name, library: true }).set(key(name.replace(/\s*\(.*\)\s*$/, '')), { name, library: true });
+  memo = { library, toolkits, known };
+  return known;
 }
 
 /** The one known name the typed text is a near miss of, or undefined: an exact name, a tie outside the library, or
@@ -72,16 +90,14 @@ function distance(a: string, b: string): number {
  * because two let real toolkits suggest each other (Google Meet and Google Keep, Databox and Datadog). */
 export function nearest(typed: string, library: string[], toolkits: string[]): string | undefined {
   const k = key(typed);
-  const known = new Map<string, { name: string; library: boolean }>(); // by key; the library's spelling wins
-  for (const name of toolkits) known.set(key(name), { name, library: false });
-  for (const name of library) known.set(key(name), { name, library: true }).set(key(name.replace(/\s*\(.*\)\s*$/, '')), { name, library: true });
+  const known = knownByKey(library, toolkits);
   if (known.has(k)) return undefined;
   let best = Infinity;
   let near: { name: string; library: boolean }[] = [];
   for (const [nk, entry] of known) {
     const shorter = Math.min(k.length, nk.length);
     const allowed = shorter <= 3 ? 0 : shorter <= 11 ? 1 : 2;
-    if (Math.abs(k.length - nk.length) > allowed) continue;
+    if (Math.abs(k.length - nk.length) > allowed) continue; // more letters apart than edits allowed: skip the distance
     const d = distance(k, nk);
     if (d > allowed || d > best) continue;
     if (d < best) [best, near] = [d, []];
