@@ -1,7 +1,6 @@
 # The task (Composio, APM Integrations take-home)
 
 Source: https://composio.notion.site/APM-Integrations-Take-home-Assignment-3f9f261a6dfe81489ee5e3643151f9d6 (fetched 2026-12-06 via Notion's API; the page is JS-only, so WebFetch shows nothing).
-Email: "Next Steps with Composio | Short Technical Assessment [APM - integrations]", Ashby, 4 Dec 2026 16:42 IST. "Typically takes 6-8 hours." Submit at https://forms.gle/uHLgNSe7C8GtqE3w8 (Google sign-in needed; I could not read its fields). **No deadline stated.**
 
 ## In plain words
 

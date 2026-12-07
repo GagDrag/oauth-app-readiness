@@ -219,6 +219,8 @@ The Anthropic console limit is 100 USD for December (ADR 0007). The owner buys c
 
 ## 14. Tickets
 
+The agent briefs and tickets are kept out of the repo for length and are available on request.
+
 | # | Title | Lane | Depends on |
 |---|---|---|---|
 | T00 | Walking skeleton | - | - |

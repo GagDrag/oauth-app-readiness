@@ -62,7 +62,7 @@ None of these stopped a step. Most important first. The first pass's ordering, `
 
 Result: **PASS**. From `gh repo clone` to a running site took about 2.2 minutes on this machine, counting the time I spent reading the README (the commands themselves took about 1.5 minutes).
 
-Tester: a worker who read only `docs/tickets/T22-fresh-clone.md` and `README.md` before the test. Machine: Windows 11, Node v24.22.3, npm 11.19.1, bash. Clone: `gh repo clone GagDrag/oauth-app-readiness` at `5133a56` (main), in a new empty folder outside every worktree. No Anthropic key, no Cloudflare or Vercel login, no generation started, no API spend.
+Tester: a worker who read only its ticket (T22, since removed from the repo; the agent briefs and tickets are kept out of the repo for length and are available on request) and `README.md` before the test. Machine: Windows 11, Node v24.22.3, npm 11.19.1, bash. Clone: `gh repo clone GagDrag/oauth-app-readiness` at `5133a56` (main), in a new empty folder outside every worktree. No Anthropic key, no Cloudflare or Vercel login, no generation started, no API spend.
 
 Pages were checked with a real browser (Playwright, Chromium, 1280 x 720, from the repo's own install), not curl alone. I read the code only after the success checks were done, to explain one behaviour (step 9).
 

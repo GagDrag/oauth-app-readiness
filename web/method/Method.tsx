@@ -1,5 +1,4 @@
 // /method (spec section 8): what a guide is, the stages, the evidence levels, the guide badges, the verifier, the limits and who built this.
-const AGENTS_URL = 'https://github.com/GagDrag/oauth-app-readiness/tree/main/docs/agents/specs';
 const DOCS_URL = 'https://github.com/GagDrag/oauth-app-readiness/blob/main/docs/';
 const HANDCHECK_URL = 'https://github.com/GagDrag/oauth-app-readiness/tree/main/data/handcheck';
 
@@ -72,11 +71,7 @@ export default function Method() {
         questions that changed the result. A team of Claude Code agents did the research, code and checks, working from written specs: I approved the product
         spec, the tickets and the working rules; inside those, an orchestrating agent wrote each worker's brief from my instructions and ruled on smaller
         questions, and one of its rulings was wrong (see <a href={`${DOCS_URL}how-i-used-agents.md`}>docs/how-i-used-agents.md</a>). Most merged pull requests had an independent
-        reviewer agent; the rest were test-merged only, and the README names the main ones. The specs are in{' '}
-        <a href={AGENTS_URL} rel="noopener noreferrer">
-          docs/agents/specs/
-        </a>
-        .
+        reviewer agent; the rest were test-merged only, and the README names the main ones. The agent briefs and tickets are kept out of the repo for length and are available on request.
       </p>
       <p>Five of the calls I made, each with its record:</p>
       <ul>
