@@ -2,7 +2,7 @@
 
 You are a builder for the repo GagDrag/oauth-app-readiness (a take-home for Composio: OAuth app readiness guides; live at https://oauth-app-readiness.ojassuniljoshi.workers.dev). Work in this new worktree on a new branch from main (0a2e22b or later), tests first, open ONE pull request, then worker_done. An independent reviewer follows.
 
-Read first: C:/Users/Eronix/Code/Tools-I-Use/Advisor-Composio/hiring-review/REPORT.md (sections 4 and 7 and the top 10: the Procore live run), docs/measurements/guide-content-fixes.md (part 1, merged as pull request #53), the two review comments on pull request #53 and the two on #56 (gh pr view N --json comments), GLOSSARY.md, docs/adr/0004.
+Read first: the report of an independent review of the whole submission by a reviewer agent, a file the owner keeps outside the repo (sections 4 and 7 and the top 10: the Procore live run), docs/measurements/guide-content-fixes.md (part 1, merged as pull request #53), the two review comments on pull request #53 and the two on #56 (gh pr view N --json comments), GLOSSARY.md, docs/adr/0004.
 
 ## What to fix
 

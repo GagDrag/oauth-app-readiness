@@ -2,7 +2,7 @@
 
 You are a fresh designer and front-end builder in the repo GagDrag/oauth-app-readiness. This worktree (branch GagDrag/ui-presentation) is stacked on the UI pass branch GagDrag/ui-ux-pass (pull request #43), whose look the owner has approved. Another worker is still finishing two fixes on that branch: the /report tables wrapping at 1280, and the run panel's progress bar standing still under prefers-reduced-motion. Do not redo those; before you push, fetch and merge origin/GagDrag/ui-ux-pass again and keep their version of those two fixes. Your pull request targets main; it will be merged after #43.
 
-The owner wants a hiring panel that opens the site cold to see at once what was delivered, and every claim on the site to stay true. Evidence honesty is what this project is graded on: nothing below may hide a Fail, a low count or a level; it gives them context.
+The owner wants the people grading the submission, opening the site cold, to see at once what was delivered, and every claim on the site to stay true. Evidence honesty is what this project is graded on: nothing below may hide a Fail, a low count or a level; it gives them context.
 
 Read first: GLOSSARY.md, docs/spec.md (sections on the guide, the levels, the report), README.md, web/report, web/method, web/home, web/guide, web/live, docs/redteam.md, docs/measurements/t17.md, docs/adr/0012. Three plugins are on in this worktree (taste-skill, impeccable, emil-skills): say in your first status line whether you see them; run impeccable's audit on what you change. Local dev server only (README Dev section; npm run load:local; Turnstile test keys; pick a free port, 5173 and 5191 are taken). web/ and e2e/ and docs only; no new dependencies; no API spend; never touch the live site; do not merge.
 
@@ -25,7 +25,7 @@ Read first: GLOSSARY.md, docs/spec.md (sections on the guide, the levels, the re
 
 - Tests: unit and browser tests for each item (the summary reads from data; no "…" inside the summary card on any of the 100 guides; the summary label; the banner order; the Method wording; the home line follows the API). npm test, typecheck, build, secret scan; the whole browser suite on your local server at 360 and 1280: counts for your branch and for its base.
 - Screenshots: before and after for /report (top), a hand-checked guide card (Gmail), an agent draft card (Asana), the done banner, /method "Who built this", home top; 360 and 1280; into docs/ui-pass/presentation/. Put them in the pull request body with one line per item and a list of every sentence of new copy, so the owner can read the words in one place.
-- A reviewer follows. The owner has one more round of presentation findings coming (a hiring-panel review): keep your context under 50 percent if you can, and say your percent in the report.
+- A reviewer follows. The owner has one more round of presentation findings coming (an independent review of the whole submission by a reviewer agent): keep your context under 50 percent if you can, and say your percent in the report.
 
 Report with worker_done: the link, one line per item, the answers the notes ask for (what "corrected" means, the summary-level finding, README differences, the constant for the setup-attempts clause), test counts, anything for me to rule on.
 
