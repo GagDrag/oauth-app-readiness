@@ -1,0 +1,603 @@
+{
+  "meta": {
+    "schema_version": 1,
+    "slug": "ebay",
+    "app": "eBay",
+    "toolkit": "ebay",
+    "composio_status": "own_app_needed",
+    "badge": "agent_generated",
+    "checked_on": "2026-12-07",
+    "not_found": [
+      {
+        "section": "composio",
+        "what": "Default scopes Composio requests and the redirect URI. The fetched page was cut off before any auth config section, and the part that loaded lists none.",
+        "checked": [
+          "https://docs.composio.dev/toolkits/ebay.md"
+        ]
+      },
+      {
+        "section": "traction_gate",
+        "what": "Install or customer-count requirement for the growth check. I found none in the growth check pages.",
+        "checked": [
+          "https://developer.ebay.com/api-docs/static/gs_request-an-application-growth.html",
+          "https://developer.ebay.com/grow/application-growth-check"
+        ]
+      },
+      {
+        "section": "listing",
+        "what": "Marketplace listing requirement. I found no mention of one in the eBay docs I read.",
+        "checked": [
+          "https://developer.ebay.com/develop/guides/sell/get-started-with-ebay-apis"
+        ]
+      },
+      {
+        "section": "customer_approval",
+        "what": "Customer-side admin approval. I found none in the eBay docs I read; for user tokens the end user grants consent.",
+        "checked": [
+          "https://developer.ebay.com/api-docs/static/oauth-scopes.html"
+        ]
+      },
+      {
+        "section": "upcoming",
+        "what": "Dated upcoming changes. I found none in the pages I read.",
+        "checked": [
+          "https://developer.ebay.com/develop/guides/sell/get-started-with-ebay-apis"
+        ]
+      },
+      {
+        "section": "requirements",
+        "what": "Domain verification, business verification or a video. I found none required, though the growth check does review compliance with eBay's privacy notice.",
+        "checked": [
+          "https://developer.ebay.com/api-docs/static/gs_request-an-application-growth.html"
+        ]
+      },
+      {
+        "section": "limited",
+        "what": "How long it takes to get a Production keyset after you submit the exemption or an endpoint. I found no stated time.",
+        "checked": [
+          "https://www.developer.ebay.com/marketplace-account-deletion"
+        ]
+      }
+    ],
+    "field_notes": [],
+    "official_domains": [
+      "developer.ebay.com",
+      "developers.ebay.com",
+      "edp.ebay.com",
+      "auth.ebay.com",
+      "api.ebay.com",
+      "docs.composio.dev"
+    ],
+    "run": {
+      "model": "claude-sonnet-5-5",
+      "cost_usd": 0.1958123,
+      "seconds": 43.7
+    }
+  },
+  "body": {
+    "summary": {
+      "text": "Composio has no managed eBay app, so you must bring your own eBay keyset. You create it yourself, but it stays disabled until you handle account deletion notifications. The Application Growth Check is eBay's review for higher call limits and restricted APIs, and eBay says to expect a reply within 3-5 business days.",
+      "level": "unverified",
+      "sources": [
+        {
+          "url": "https://docs.composio.dev/toolkits/ebay.md",
+          "quote": "- **Category:** ecommerce\n- **Auth:** S2S_OAUTH2\n- **Composio-managed OAuth available?** No\n- **Tools:** 31\n- **Triggers:** 0\n- **Slug:** `EBAY`\n- **Version:** 20261101_00\n\n## Tools\n\n### Browse: Check Compatibility\n\n**Slug:** `EBAY_BUY_BROWSE_CHECK_COMPATIBILITY`\n\nCheck whether an eBay Motors part is compatible with a supplied car, truck, or motorcycle definition without changing the item.\n\n"
+        },
+        {
+          "url": "https://developer.ebay.com/develop/guides/sell/get-started-with-ebay-apis",
+          "quote": "** Before you can use your Production keyset, you must subscribe to or opt out of eBay marketplace account deletion/closure notifications. If you see ..."
+        },
+        {
+          "url": "https://developer.ebay.com/grow/application-growth-check",
+          "quote": "The Application Growth Check is a free service that the eBay Developers Program provides to its members. During the Application Growth Check process, ..."
+        },
+        {
+          "url": "https://www.developer.ebay.com/api-docs/sell/static/dev-app.html",
+          "quote": "When you submit the *App Growth Check* form, you should hear back from eBay within 3-5 business days.\n\n"
+        }
+      ],
+      "checked_on": "2026-12-07",
+      "verify": "downgraded"
+    },
+    "tracks": [
+      {
+        "name": "Production keyset with Application Growth Check",
+        "scopes": [],
+        "difficulty": "review_for_public_use",
+        "cost_to_unlimited": "none",
+        "stages": {
+          "own_account": {
+            "band": "minutes",
+            "time": {
+              "text": "No review: you create a Production keyset yourself, but it is disabled until you subscribe to or opt out of deletion notifications.",
+              "level": "unverified",
+              "sources": [
+                {
+                  "url": "https://developer.ebay.com/develop/guides/sell/get-started-with-ebay-apis",
+                  "quote": "An application keyset serves as your application's credentials and is required for making API calls.\n\nYou can create a separate keyset for the Sandbox..."
+                },
+                {
+                  "url": "https://developer.ebay.com/develop/guides/sell/get-started-with-ebay-apis",
+                  "quote": "Under either Sandbox or Production, select **Create a keyset**.\n\n"
+                },
+                {
+                  "url": "https://developer.ebay.com/develop/guides/sell/get-started-with-ebay-apis",
+                  "quote": "** Before you can use your Production keyset, you must subscribe to or opt out of eBay marketplace account deletion/closure notifications. If you see ..."
+                }
+              ],
+              "checked_on": "2026-12-07",
+              "verify": "downgraded"
+            },
+            "conditions": [
+              {
+                "text": "Production keyset stays disabled until you subscribe to eBay marketplace account deletion notifications or opt out.",
+                "level": "docs",
+                "sources": [
+                  {
+                    "url": "https://developer.ebay.com/develop/guides/sell/get-started-with-ebay-apis",
+                    "quote": "** Before you can use your Production keyset, you must subscribe to or opt out of eBay marketplace account deletion/closure notifications. If you see ..."
+                  }
+                ],
+                "checked_on": "2026-12-07",
+                "verify": "confirmed"
+              }
+            ]
+          },
+          "limited": {
+            "band": "not_applicable",
+            "time": {
+              "text": "eBay documents no separate capped stage for outside users.",
+              "level": "unverified",
+              "sources": [
+                {
+                  "url": "https://www.developer.ebay.com/api-docs/sell/static/dev-app.html",
+                  "quote": "## Complete an App Growth Check on your application\nIn order to increase the number of eBay API calls your application can make per day beyond the def..."
+                }
+              ],
+              "checked_on": "2026-12-07",
+              "verify": "downgraded"
+            },
+            "conditions": [
+              {
+                "text": "The only documented limits are default API call limits, which rise after the Application Growth Check.",
+                "level": "unverified",
+                "sources": [
+                  {
+                    "url": "https://www.developer.ebay.com/api-docs/sell/static/dev-app.html",
+                    "quote": "## Complete an App Growth Check on your application\nIn order to increase the number of eBay API calls your application can make per day beyond the def..."
+                  }
+                ],
+                "checked_on": "2026-12-07",
+                "verify": "downgraded"
+              }
+            ]
+          },
+          "unlimited": {
+            "band": "days",
+            "time": {
+              "text": "eBay says you should hear back within 3-5 business days after you submit the form.",
+              "level": "docs",
+              "sources": [
+                {
+                  "url": "https://www.developer.ebay.com/api-docs/sell/static/dev-app.html",
+                  "quote": "When you submit the *App Growth Check* form, you should hear back from eBay within 3-5 business days.\n\n"
+                }
+              ],
+              "checked_on": "2026-12-07",
+              "verify": "confirmed"
+            },
+            "conditions": [
+              {
+                "text": "The Application Growth Check is needed to increase API call limits or to use restricted APIs in production.",
+                "level": "docs",
+                "sources": [
+                  {
+                    "url": "https://developer.ebay.com/grow/application-growth-check",
+                    "quote": "The Application Growth Check is a free service that the eBay Developers Program provides to its members. During the Application Growth Check process, ..."
+                  }
+                ],
+                "checked_on": "2026-12-07",
+                "verify": "unreachable"
+              },
+              {
+                "text": "The growth check needs a working application that eBay can test for compliance.",
+                "level": "docs",
+                "sources": [
+                  {
+                    "url": "https://developer.ebay.com/api-docs/static/gs_request-an-application-growth.html",
+                    "quote": "Requesting an application growth check is required if you want to:\n\nThe following lists some helpful recommendations to review before you submit an ap..."
+                  }
+                ],
+                "checked_on": "2026-12-07",
+                "verify": "unreachable"
+              },
+              {
+                "text": "You must activate developer account support before you can apply for the growth check.",
+                "level": "docs",
+                "sources": [
+                  {
+                    "url": "https://developer.ebay.com/api-docs/static/gs_apply-for-the-application.html",
+                    "quote": "If you haven’t already done so, activate developer account support.\n"
+                  }
+                ],
+                "checked_on": "2026-12-07",
+                "verify": "confirmed"
+              }
+            ]
+          }
+        },
+        "traction_gate": []
+      }
+    ],
+    "composio": {
+      "today": {
+        "text": "Create your own eBay keyset and use it in a Composio auth config, because Composio-managed OAuth is not available for eBay. In the auth fields on Composio's toolkit page, use the default redirect URI and confirm that the auth config form shows the same one.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/ebay.md",
+            "quote": "- **Category:** ecommerce\n- **Auth:** S2S_OAUTH2\n- **Composio-managed OAuth available?** No\n- **Tools:** 31\n- **Triggers:** 0\n- **Slug:** `EBAY`\n- **Version:** 20261101_00\n\n## Tools\n\n### Browse: Check Compatibility\n\n**Slug:** `EBAY_BUY_BROWSE_CHECK_COMPATIBILITY`\n\nCheck whether an eBay Motors part is compatible with a supplied car, truck, or motorcycle definition without changing the item.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "downgraded"
+      },
+      "move_when": {
+        "text": "There is no managed app to move from. Apply for the Application Growth Check when you need higher call limits or restricted APIs.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/ebay.md",
+            "quote": "- **Category:** ecommerce\n- **Auth:** S2S_OAUTH2\n- **Composio-managed OAuth available?** No\n- **Tools:** 31\n- **Triggers:** 0\n- **Slug:** `EBAY`\n- **Version:** 20261101_00\n\n## Tools\n\n### Browse: Check Compatibility\n\n**Slug:** `EBAY_BUY_BROWSE_CHECK_COMPATIBILITY`\n\nCheck whether an eBay Motors part is compatible with a supplied car, truck, or motorcycle definition without changing the item.\n\n"
+          },
+          {
+            "url": "https://developer.ebay.com/grow/application-growth-check",
+            "quote": "The Application Growth Check is a free service that the eBay Developers Program provides to its members. During the Application Growth Check process, ..."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      "own_vs_managed": {
+        "text": "Your own app is the only option here, since Composio-managed OAuth is not available for eBay. There is no managed app to compare against, so no users need to reconnect on a move.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/ebay.md",
+            "quote": "- **Category:** ecommerce\n- **Auth:** S2S_OAUTH2\n- **Composio-managed OAuth available?** No\n- **Tools:** 31\n- **Triggers:** 0\n- **Slug:** `EBAY`\n- **Version:** 20261101_00\n\n## Tools\n\n### Browse: Check Compatibility\n\n**Slug:** `EBAY_BUY_BROWSE_CHECK_COMPATIBILITY`\n\nCheck whether an eBay Motors part is compatible with a supplied car, truck, or motorcycle definition without changing the item.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "downgraded"
+      }
+    },
+    "cost": [
+      {
+        "text": "The Application Growth Check is free of charge.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://developer.ebay.com/api-docs/static/gs_request-an-application-growth.html",
+            "quote": "The application growth check is a free service that the eBay Developers Program provides to its members. During the application growth check process, ..."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "unreachable"
+      },
+      {
+        "text": "The eBay Developer Program account is free.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://ebayerpro.codebase.ebay.com/develop/guides/get-started-with-ebay-apis.md",
+            "quote": "# Get started with eBay APIs\n## Create the eBay API keysets\n1. "
+          },
+          {
+            "url": "https://ebayerpro.codebase.ebay.com/develop/guides/get-started-with-ebay-apis.md",
+            "quote": "Under either Sandbox or Production, select **Create a keyset**. "
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "downgraded"
+      }
+    ],
+    "listing": [],
+    "customer_approval": [],
+    "steps": [
+      {
+        "actor": "you",
+        "stage": "own_account",
+        "time": "minutes",
+        "claim": {
+          "text": "Create a Production keyset in the developer portal.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://developer.ebay.com/develop/guides/sell/get-started-with-ebay-apis",
+              "quote": "If you see the “Your Keyset is currently disabled” message, select the link in the message to begin the compliance process.\n\nYour keyset appears on th..."
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "own_account",
+        "time": "unknown",
+        "claim": {
+          "text": "Subscribe to account deletion notifications or opt out, to enable the keyset.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://developer.ebay.com/develop/guides/sell/get-started-with-ebay-apis",
+              "quote": "** Before you can use your Production keyset, you must subscribe to or opt out of eBay marketplace account deletion/closure notifications. If you see ..."
+            },
+            {
+              "url": "https://developer.ebay.com/develop/guides/sell/get-started-with-ebay-apis",
+              "quote": "If you see the “Your Keyset is currently disabled” message, select the link in the message to begin the compliance process.\n\nYour keyset appears on th..."
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "actor": "agent",
+        "stage": "own_account",
+        "time": "minutes",
+        "claim": {
+          "text": "A third-party guide says an agent can exchange the client credentials for an application token and call the APIs.",
+          "level": "community",
+          "sources": [
+            {
+              "url": "https://sellenvo.com/guides/how-to-get-an-ebay-api-key/",
+              "quote": "Get seller consent Send the seller to https://auth.ebay.com/oauth2/authorize, then exchange the code at https://api.ebay.com/identity/v1/oauth2/token...."
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "unlimited",
+        "time": "unknown",
+        "claim": {
+          "text": "Fill in the Application Growth Check form on the developer portal's App Growth Check tab.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://developer.ebay.com/develop/guides-v2/get-started-with-ebay-apis/get-started-with-ebay-apis",
+              "quote": "3. In MyAccount, go to the App Growth Check tab.\n"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "actor": "wait",
+        "stage": "unlimited",
+        "time": "3-5 business days",
+        "claim": {
+          "text": "Wait for eBay to review the growth check.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://www.developer.ebay.com/api-docs/sell/static/dev-app.html",
+              "quote": "When you submit the *App Growth Check* form, you should hear back from eBay within 3-5 business days.\n\n"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      }
+    ],
+    "requirements": [
+      {
+        "item": "Account deletion notification subscription or opt-out",
+        "need": "required",
+        "claim": {
+          "text": "New third-party developers must subscribe to or opt out of account deletion notifications before their first production API call.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://www.developer.ebay.com/marketplace-account-deletion",
+              "quote": "New third-party developers coming to the platform must subscribe to or opt out of eBay marketplace account deletion/closure notifications before they ..."
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "unreachable"
+        }
+      },
+      {
+        "item": "HTTPS notification endpoint",
+        "need": "depends",
+        "claim": {
+          "text": "A third-party guide says subscribing means hosting an HTTPS notification endpoint that eBay can call.",
+          "level": "community",
+          "sources": [
+            {
+              "url": "https://github.com/matbanik/ebay-listing-agent/blob/main/EBAY-API-SETUP.md",
+              "quote": "- **Subscribe an endpoint.** Choose **Marketplace Account Deletion** and enter:\n\n- an HTTPS **notification endpoint** that you host\n\nIt must also acce..."
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "unreachable"
+        }
+      },
+      {
+        "item": "Working application for testing",
+        "need": "required",
+        "claim": {
+          "text": "The growth check needs a working application that eBay can test for compliance.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://developer.ebay.com/api-docs/static/gs_request-an-application-growth.html",
+              "quote": "Requesting an application growth check is required if you want to:\n\nThe following lists some helpful recommendations to review before you submit an ap..."
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "unreachable"
+        }
+      },
+      {
+        "item": "Estimated call peaks and API versions",
+        "need": "required",
+        "claim": {
+          "text": "The growth check form asks for estimated hourly and daily call peaks for each API call, and the version of each API you use.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://developer.ebay.com/api-docs/static/gs_apply-for-the-application.html",
+              "quote": "Preview and prepare answers to all the questions in the application growth check form, including your estimated call peak, both hourly and daily volum..."
+            },
+            {
+              "url": "https://ebayerpro.codebase.ebay.com/develop/guides/get-started-with-ebay-apis.md",
+              "quote": "When you submit your information, you'll need to specify which version of each API your application is using.\n  "
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "item": "Developer account support activated",
+        "need": "required",
+        "claim": {
+          "text": "You must activate developer account support before you can apply for the growth check.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://developer.ebay.com/api-docs/static/gs_apply-for-the-application.html",
+              "quote": "If you haven’t already done so, activate developer account support.\n"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      }
+    ],
+    "gotchas": [
+      {
+        "text": "You can opt out of deletion notifications only if you do not store any eBay data, and then you may apply for an exemption.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://www.developer.ebay.com/marketplace-account-deletion",
+            "quote": "Use this guide to set up or opt out of eBay Marketplace Account Deletion/Closure Notifications through the following procedures:\n\nNote: All existing a..."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "unreachable"
+      },
+      {
+        "text": "A third-party guide says some developers report keysets that stayed \"Non Compliant\" after they applied for the exemption.",
+        "level": "community",
+        "sources": [
+          {
+            "url": "https://github.com/matbanik/ebay-listing-agent/blob/main/EBAY-API-SETUP.md",
+            "quote": "Developers on eBay's forum report keysets that stayed \"Non Compliant\" after applying, so keep using the Sandbox keyset until the Production one shows ..."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "An eBay developer-support reply in the community forum says exceptions to the account deletion requirement are rare.",
+        "level": "community",
+        "sources": [
+          {
+            "url": "https://community.ebay.com/forum/apis-feedback-comments-and-suggestions-57951/topic/requesting-exemption-from-marketplace-account-deletion-notifications-8103/?focus_post=44695",
+            "quote": "If the link provided by @developer-support@ebay.com does not meet you needs, it is likely nothing will be done to meet your need. Exceptions are rare,..."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "pending"
+      },
+      {
+        "text": "Some Composio eBay tools are limited-release and need eBay approval, such as the Deal tools that need approval for the buy.deal scope.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/ebay.md",
+            "quote": "This limited-release operation requires eBay approval for the buy.deal scope.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "The Composio Browse Get Items tool is limited-release and requires selected-partner access.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/ebay.md",
+            "quote": "|\n\n#### Output\n\n| Parameter | Type | Required | Description |\n|-----------|------|----------|-------------|\n| `data` | string | Yes | Data from the action execution |\n| `error` | string | No | Error if any occurred during the execution of the action |\n| `successful` | boolean | Yes | Whether or not the action execution was successful or not |\n\n### Browse: Get Items\n\n**Slug:** `EBAY_BUY_BROWSE_GET_ITEMS`\n\nRetrieve details for up to 20 eBay items or 10 item groups in one request. This limited-release operation requires selected-partner access.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "The growth check reviews compliance with the eBay API License Agreement and site policies, including that your app does not collect eBay usernames and passwords from customers.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://developer.ebay.com/api-docs/static/gs_request-an-application-growth.html",
+            "quote": "• API license and eBay policies—Check that your application complies with:\n\n• The eBay API License Agreement.\n\n"
+          },
+          {
+            "url": "https://developer.ebay.com/api-docs/static/gs_request-an-application-growth.html",
+            "quote": "• Doesn't collect eBay usernames and passwords from your customers.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "unreachable"
+      }
+    ],
+    "upcoming": [],
+    "blockers": [
+      {
+        "text": "The Production keyset is disabled until you subscribe to or opt out of account deletion notifications.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://developer.ebay.com/develop/guides/sell/get-started-with-ebay-apis",
+            "quote": "** Before you can use your Production keyset, you must subscribe to or opt out of eBay marketplace account deletion/closure notifications. If you see ..."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "Restricted APIs in production need the Application Growth Check.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://developer.ebay.com/grow/application-growth-check",
+            "quote": "The Application Growth Check is a free service that the eBay Developers Program provides to its members. During the Application Growth Check process, ..."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "unreachable"
+      }
+    ],
+    "agent_can": [
+      {
+        "text": "A third-party guide says an agent can exchange the client credentials for an application token and then call the APIs.",
+        "level": "community",
+        "sources": [
+          {
+            "url": "https://sellenvo.com/guides/how-to-get-an-ebay-api-key/",
+            "quote": "Get seller consent Send the seller to https://auth.ebay.com/oauth2/authorize, then exchange the code at https://api.ebay.com/identity/v1/oauth2/token...."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      }
+    ]
+  }
+}

@@ -1,0 +1,352 @@
+{
+  "meta": {
+    "schema_version": 1,
+    "slug": "gitlab",
+    "app": "GitLab",
+    "toolkit": "gitlab",
+    "composio_status": "managed",
+    "badge": "agent_generated",
+    "checked_on": "2026-12-07",
+    "not_found": [
+      {
+        "section": "limited",
+        "what": "A capped, warned or throttled stage for outside users. No such stage appears in the GitLab pages I read.",
+        "checked": [
+          "https://docs.composio.dev/toolkits/gitlab.md",
+          "https://docs.gitlab.com/integration/oauth_provider"
+        ]
+      },
+      {
+        "section": "unlimited",
+        "what": "A production review, verification, security assessment, cost or timeline before anyone can connect.",
+        "checked": [
+          "https://docs.gitlab.com/integration/oauth_provider",
+          "https://gitlab.com/gitlab-org/gitlab/-/blob/master/doc/integration/oauth_provider.md"
+        ]
+      },
+      {
+        "section": "traction_gate",
+        "what": "Install or customer thresholds, and whether a marketplace listing is required.",
+        "checked": [
+          "https://docs.gitlab.com/integration/oauth_provider"
+        ]
+      },
+      {
+        "section": "requirements",
+        "what": "Domain verification, privacy policy, business verification or video requirements.",
+        "checked": [
+          "https://docs.gitlab.com/integration/oauth_provider"
+        ]
+      },
+      {
+        "section": "upcoming",
+        "what": "Dated upcoming changes to GitLab OAuth app rules.",
+        "checked": [
+          "https://docs.gitlab.com/integration/oauth_provider"
+        ]
+      },
+      {
+        "section": "scopes",
+        "what": "The tier (sensitive or restricted) that the default scopes fall in. The GitLab docs I read describe no such tiers.",
+        "checked": [
+          "https://docs.gitlab.com/integration/oauth_provider"
+        ]
+      }
+    ],
+    "field_notes": [],
+    "official_domains": [
+      "docs.gitlab.com",
+      "gitlab.com",
+      "docs.composio.dev"
+    ],
+    "run": {
+      "model": "claude-sonnet-5-5",
+      "cost_usd": 0.11935919999999998,
+      "seconds": 31.2
+    }
+  },
+  "body": {
+    "summary": {
+      "text": "A third-party guide says GitLab has no review, verification or marketplace gate for OAuth apps; you create the application yourself in GitLab's Applications settings.",
+      "level": "unverified",
+      "sources": [
+        {
+          "url": "https://docs.composio.dev/toolkits/gitlab.md",
+          "quote": "### Create the GitLab app\n\n1. Sign in to GitLab, click your avatar in the top-right corner, and select **Edit profile**.\n"
+        },
+        {
+          "url": "https://docs.composio.dev/toolkits/gitlab.md",
+          "quote": "In the left sidebar, click **Applications** (direct link on GitLab.com: `https://gitlab.com/-/profile/applications`). "
+        },
+        {
+          "url": "https://docs.composio.dev/toolkits/gitlab.md",
+          "quote": "Click **New application** and enter a name, such as `Composio GitLab Integration`.\n"
+        },
+        {
+          "url": "https://docs.composio.dev/toolkits/gitlab.md",
+          "quote": "In **Redirect URI**, paste `https://backend.composio.dev/api/v1/auth-apps/add` with no trailing `/`. "
+        },
+        {
+          "url": "https://docs.composio.dev/toolkits/gitlab.md",
+          "quote": "Select the scopes your integration needs, then click **Save application**.\n"
+        }
+      ],
+      "checked_on": "2026-12-07",
+      "verify": "downgraded"
+    },
+    "tracks": [
+      {
+        "name": "GitLab OAuth application (user-owned)",
+        "scopes": [
+          "api",
+          "read_api",
+          "read_user",
+          "read_repository",
+          "write_repository",
+          "profile",
+          "email"
+        ],
+        "difficulty": "self_serve",
+        "cost_to_unlimited": "unknown",
+        "stages": {
+          "own_account": {
+            "band": "minutes",
+            "time": {
+              "text": "No review: a third-party guide says you create the application yourself in Applications settings",
+              "level": "unverified",
+              "sources": [
+                {
+                  "url": "https://docs.composio.dev/toolkits/gitlab.md",
+                  "quote": "### Create the GitLab app\n\n1. Sign in to GitLab, click your avatar in the top-right corner, and select **Edit profile**.\n"
+                },
+                {
+                  "url": "https://docs.composio.dev/toolkits/gitlab.md",
+                  "quote": "In the left sidebar, click **Applications** (direct link on GitLab.com: `https://gitlab.com/-/profile/applications`). "
+                },
+                {
+                  "url": "https://docs.composio.dev/toolkits/gitlab.md",
+                  "quote": "Click **New application** and enter a name, such as `Composio GitLab Integration`.\n"
+                },
+                {
+                  "url": "https://docs.composio.dev/toolkits/gitlab.md",
+                  "quote": "In **Redirect URI**, paste `https://backend.composio.dev/api/v1/auth-apps/add` with no trailing `/`. "
+                },
+                {
+                  "url": "https://docs.composio.dev/toolkits/gitlab.md",
+                  "quote": "Select the scopes your integration needs, then click **Save application**.\n"
+                }
+              ],
+              "checked_on": "2026-12-07",
+              "verify": "downgraded"
+            },
+            "conditions": []
+          },
+          "limited": {
+            "band": "unknown",
+            "time": {
+              "text": "unknown",
+              "level": "unverified",
+              "sources": [],
+              "checked_on": "2026-12-07",
+              "verify": "no_source"
+            },
+            "conditions": []
+          },
+          "unlimited": {
+            "band": "unknown",
+            "time": {
+              "text": "unknown",
+              "level": "unverified",
+              "sources": [],
+              "checked_on": "2026-12-07",
+              "verify": "no_source"
+            },
+            "conditions": []
+          }
+        },
+        "traction_gate": []
+      }
+    ],
+    "composio": {
+      "today": {
+        "text": "Composio offers a managed OAuth app for GitLab, so you can use it today without creating your own app.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/gitlab.md",
+            "quote": "- **Category:** developer tools\n- **Auth:** OAUTH2, API_KEY\n- **Composio-managed OAuth available?** Yes\n- **Tools:** 317\n- **Triggers:** 0\n- **Slug:** `GITLAB`\n- **Version:** 20261116_00\n\n## Frequently Asked Questions\n\n### How do I set up custom OAuth credentials for GitLab?\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      "move_when": {
+        "text": "Move to your own app if you need a self-managed GitLab instance, where you create the OAuth application on that instance.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/gitlab.md",
+            "quote": "For a self-managed instance, create the OAuth application on that instance and set both fields to your instance's URL, for example `https://gitlab.example.com/api/v4` and `https://gitlab.example.com`.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      "own_vs_managed": {
+        "text": "Your own app is not shown to be better than the managed app by the research. Moving off the managed app forces every user to reconnect.",
+        "level": "unverified",
+        "sources": [],
+        "checked_on": "2026-12-07",
+        "verify": "no_source"
+      }
+    },
+    "cost": [],
+    "listing": [],
+    "customer_approval": [
+      {
+        "text": "A third-party guide says instance-wide applications created in the Admin area can be marked as trusted, which skips the user authorization step, on self-managed GitLab only.",
+        "level": "community",
+        "sources": [
+          {
+            "url": "https://gitlab.abinit.org/help/integration/oauth_provider.md",
+            "quote": "# Configure GitLab as an OAuth 2.0 authentication identity provider\n## Create an instance-wide application\n- Tier: Free, Premium, Ultimate\n- Offering:..."
+          },
+          {
+            "url": "https://gitlab.abinit.org/help/integration/oauth_provider.md",
+            "quote": "When creating application in the **Admin area** , mark it as **trusted**. The user authorization step is automatically skipped for this application."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "unreachable"
+      }
+    ],
+    "steps": [
+      {
+        "actor": "you",
+        "stage": "own_account",
+        "time": "minutes",
+        "claim": {
+          "text": "Create the application from your profile's Applications page; a third-party guide says you enter a name, redirect URI and scopes.",
+          "level": "community",
+          "sources": [
+            {
+              "url": "https://docs.composio.dev/toolkits/gitlab.md",
+              "quote": "Sign in to GitLab, click your avatar in the top-right corner, and select **Edit profile**.\n"
+            },
+            {
+              "url": "https://docs.composio.dev/toolkits/gitlab.md",
+              "quote": "In the left sidebar, click **Applications** (direct link on GitLab.com: `https://gitlab.com/-/profile/applications`). "
+            },
+            {
+              "url": "https://docs.composio.dev/toolkits/gitlab.md",
+              "quote": "### Create the GitLab app\n\n1. Sign in to GitLab, click your avatar in the top-right corner, and select **Edit profile**.\n"
+            },
+            {
+              "url": "https://docs.composio.dev/toolkits/gitlab.md",
+              "quote": "Click **New application** and enter a name, such as `Composio GitLab Integration`.\n"
+            },
+            {
+              "url": "https://docs.composio.dev/toolkits/gitlab.md",
+              "quote": "In **Redirect URI**, paste `https://backend.composio.dev/api/v1/auth-apps/add` with no trailing `/`. "
+            },
+            {
+              "url": "https://docs.composio.dev/toolkits/gitlab.md",
+              "quote": "Select the scopes your integration needs, then click **Save application**.\n"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "own_account",
+        "time": "minutes",
+        "claim": {
+          "text": "Use the default redirect URI from the auth fields on Composio's toolkit page and confirm the auth config form shows the same one.",
+          "level": "unverified",
+          "sources": [],
+          "checked_on": "2026-12-07",
+          "verify": "no_source"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "own_account",
+        "time": "minutes",
+        "claim": {
+          "text": "Copy the application secret at creation, because GitLab shows it only once.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://docs.composio.dev/toolkits/gitlab.md",
+              "quote": "Copy the **Application ID** (your Client ID) and the **Secret** (your Client Secret). GitLab shows the secret only once.\n\n   "
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "actor": "agent",
+        "stage": "own_account",
+        "time": "unknown",
+        "claim": {
+          "text": "GitLab's docs list the Applications API as a way to create and manage OAuth 2 applications.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://docs.gitlab.com/integration/oauth_provider",
+              "quote": "Other ways to use OAuth 2 in GitLab\n\n• Create and manage OAuth 2 applications using the Applications API.\n  "
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "unreachable"
+        }
+      }
+    ],
+    "requirements": [],
+    "gotchas": [
+      {
+        "text": "GitLab stores application secrets hashed by default, and they are only available right after the application is created.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.gitlab.com/integration/oauth_provider",
+            "quote": "Hashed OAuth application secrets\n\nBy default, GitLab stores OAuth application secrets in the database in hashed format. These secrets are only availab..."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "For a self-managed GitLab instance, set both the full and authorizationUrl fields in the Composio auth config to that instance's URL.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/gitlab.md",
+            "quote": "For a self-managed instance, create the OAuth application on that instance and set both fields to your instance's URL, for example `https://gitlab.example.com/api/v4` and `https://gitlab.example.com`.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      }
+    ],
+    "upcoming": [],
+    "blockers": [],
+    "agent_can": [
+      {
+        "text": "GitLab's docs list the Applications API for creating and managing OAuth 2 applications, so an agent could register the app through the API.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.gitlab.com/integration/oauth_provider",
+            "quote": "Other ways to use OAuth 2 in GitLab\n\n• Create and manage OAuth 2 applications using the Applications API.\n  "
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "unreachable"
+      }
+    ]
+  }
+}

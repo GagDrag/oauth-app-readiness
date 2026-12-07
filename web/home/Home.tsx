@@ -5,8 +5,15 @@ import list from '../../data/batch/list.json';
 import type { Status } from '../../shared/guide';
 import { DIFFICULTY_LABEL, STATUS_LABEL } from '../lib/labels';
 import Turnstile from '../live/Turnstile';
-import { filterIndex, groupStarts, libraryMatch, mergeIndex, type GuideRow, type IndexRow, type ListEntry } from './index';
+import { filterIndex, libraryMatch, mergeIndex, type GuideRow, type IndexRow, type ListEntry } from './index';
 import './home.css';
+
+// The three parts of the library, in the order mergeIndex sorts them.
+const GROUPS = [
+  { badge: 'hand_checked', heading: 'Hand-checked guides' },
+  { badge: 'agent_generated', heading: 'Agent drafts, not hand-checked' },
+  { badge: null, heading: 'Not generated yet' },
+] as const;
 
 type SiteStatus = { generation: 'open' | 'paused'; reason: string; turnstile_site_key: string };
 type Filter = Omit<Parameters<typeof filterIndex>[1], 'text'>;
@@ -51,7 +58,6 @@ export default function Home() {
   };
 
   const shown = rows ? filterIndex(rows, { ...filter, text: query }) : [];
-  const starts = groupStarts(shown);
   return (
     <>
       <h1>OAuth app readiness guides</h1>
@@ -123,11 +129,19 @@ export default function Home() {
                   <th scope="col">Verified</th>
                 </tr>
               </thead>
-              <tbody>
-                {shown.map((r, i) => (
-                  <tr key={r.slug} className={[starts[i] && 'group-start', !r.verified && 'on-demand'].filter(Boolean).join(' ') || undefined}>
+              {GROUPS.map(({ badge, heading }) => {
+                const group = shown.filter((r) => r.badge === badge);
+                return group.length === 0 ? null : (
+              <tbody key={heading}>
+                <tr>
+                  <th scope="rowgroup" colSpan={5}>
+                    <span>{heading}</span>
+                  </th>
+                </tr>
+                {group.map((r) => (
+                  <tr key={r.slug} className={r.verified ? undefined : 'on-demand'}>
                     <th scope="row">{r.verified ? <Link to={`/g/${r.slug}`}>{r.app}</Link> : r.app}</th>
-                    <td>{r.verified ? <span className={`chip badge badge-${r.guide === 'Hand-checked' ? 'hand_checked' : 'agent_generated'}`}>{r.guide}</span> : <Link to={`/new?q=${encodeURIComponent(r.app)}`}>
+                    <td>{r.verified ? <span className={`chip badge badge-${r.badge}`}>{r.guide}</span> : <Link to={`/new?q=${encodeURIComponent(r.app)}`}>
                           {r.guide}
                           <span className="visually-hidden"> for {r.app}</span>
                         </Link>}</td>
@@ -137,6 +151,8 @@ export default function Home() {
                   </tr>
                 ))}
               </tbody>
+                );
+              })}
             </table>
           </div>
         )}

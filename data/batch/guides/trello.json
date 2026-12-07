@@ -1,0 +1,418 @@
+{
+  "meta": {
+    "schema_version": 1,
+    "slug": "trello",
+    "app": "Trello",
+    "toolkit": "trello",
+    "composio_status": "managed",
+    "badge": "agent_generated",
+    "checked_on": "2026-12-07",
+    "not_found": [
+      {
+        "section": "limited",
+        "what": "Any cap, warning or throttle on outside users connecting through an unreviewed Trello API key or OAuth app, and how long it takes to reach that stage",
+        "checked": [
+          "https://developer.atlassian.com/cloud/trello/guides/rest-api/authorization/",
+          "https://docs.composio.dev/toolkits/trello.md"
+        ]
+      },
+      {
+        "section": "unlimited",
+        "what": "Any review, verification or security assessment, with its cost and duration, that is needed before anyone can connect",
+        "checked": [
+          "https://developer.atlassian.com/cloud/trello/guides/rest-api/authorization/",
+          "https://developer.atlassian.com/cloud/trello/guides/rest-api/oauth-2-client-configuration/"
+        ]
+      },
+      {
+        "section": "traction_gate",
+        "what": "Any install or customer threshold needed before a review is accepted",
+        "checked": [
+          "https://developer.atlassian.com/cloud/trello/guides/rest-api/authorization/"
+        ]
+      },
+      {
+        "section": "listing",
+        "what": "Whether listing in the Trello Power-Up directory is required for outside users to connect",
+        "checked": [
+          "https://developer.atlassian.com/cloud/trello/power-ups/rest-api-client/"
+        ]
+      },
+      {
+        "section": "customer_approval",
+        "what": "Any requirement for a workspace admin in the customer's organisation to approve the app",
+        "checked": [
+          "https://developer.atlassian.com/cloud/trello/guides/rest-api/authorization/"
+        ]
+      },
+      {
+        "section": "agent_can",
+        "what": "Any API or CLI way to create the Power-Up or API key without the web admin portal",
+        "checked": [
+          "https://developer.atlassian.com/cloud/trello/guides/rest-api/authorization/",
+          "https://docs.composio.dev/toolkits/trello.md"
+        ]
+      },
+      {
+        "section": "requirements",
+        "what": "Requirements for domain verification, a privacy policy, business verification or a video",
+        "checked": [
+          "https://developer.atlassian.com/cloud/trello/guides/rest-api/authorization/",
+          "https://docs.composio.dev/toolkits/trello.md"
+        ]
+      }
+    ],
+    "field_notes": [],
+    "official_domains": [
+      "developer.atlassian.com",
+      "trello.com",
+      "auth.atlassian.com",
+      "api.trello.com",
+      "docs.composio.dev"
+    ],
+    "run": {
+      "model": "claude-sonnet-5-5",
+      "cost_usd": 0.1272266,
+      "seconds": 28.2
+    }
+  },
+  "body": {
+    "summary": {
+      "text": "Trello has no provider review in the claims: you create a Power-Up in the admin portal and generate an API key yourself. Composio already offers managed OAuth for Trello.",
+      "level": "unverified",
+      "sources": [
+        {
+          "url": "https://docs.composio.dev/toolkits/trello.md",
+          "quote": "** Yes\n- **Tools:** 336\n- **Triggers:** 43\n- **Slug:** `TRELLO`\n- **Version:** 20261201_00\n\n## Frequently Asked Questions\n\n### How do I set up custom credentials for Trello?\n\nComposio connects Trello with OAuth 1.0a. "
+        },
+        {
+          "url": "https://docs.composio.dev/toolkits/trello.md",
+          "quote": "Sign in to Trello and open the [Power-Ups admin portal](https://trello.com/power-ups/admin). "
+        },
+        {
+          "url": "https://docs.composio.dev/toolkits/trello.md",
+          "quote": "Click **New** and fill in the form: an app name, any workspace you belong to, an email and support contact, an author, and an **Iframe connector URL**. "
+        },
+        {
+          "url": "https://docs.composio.dev/toolkits/trello.md",
+          "quote": "Open the Power-Up, go to the **API Key** tab, and click **Generate a new API Key**.\n\n   "
+        },
+        {
+          "url": "https://docs.composio.dev/toolkits/trello.md",
+          "quote": "Copy the **API Key**, then reveal and copy the **Secret**.\n\n   "
+        }
+      ],
+      "checked_on": "2026-12-07",
+      "verify": "downgraded"
+    },
+    "tracks": [
+      {
+        "name": "Trello API key (OAuth 1.0a) for multi-user use",
+        "scopes": [
+          "read",
+          "write",
+          "account"
+        ],
+        "difficulty": "self_serve",
+        "cost_to_unlimited": "unknown",
+        "stages": {
+          "own_account": {
+            "band": "minutes",
+            "time": {
+              "text": "No review: you create the Power-Up and generate the API key yourself",
+              "level": "community",
+              "sources": [
+                {
+                  "url": "https://docs.composio.dev/toolkits/trello.md",
+                  "quote": "Sign in to Trello and open the [Power-Ups admin portal](https://trello.com/power-ups/admin). "
+                },
+                {
+                  "url": "https://docs.composio.dev/toolkits/trello.md",
+                  "quote": "Click **New** and fill in the form: an app name, any workspace you belong to, an email and support contact, an author, and an **Iframe connector URL**. "
+                },
+                {
+                  "url": "https://docs.composio.dev/toolkits/trello.md",
+                  "quote": "Open the Power-Up, go to the **API Key** tab, and click **Generate a new API Key**.\n\n   "
+                },
+                {
+                  "url": "https://docs.composio.dev/toolkits/trello.md",
+                  "quote": "Copy the **API Key**, then reveal and copy the **Secret**.\n\n   "
+                }
+              ],
+              "checked_on": "2026-12-07",
+              "verify": "confirmed"
+            },
+            "conditions": []
+          },
+          "limited": {
+            "band": "not_applicable",
+            "time": {
+              "text": "No limited stage is described in the claims",
+              "level": "unverified",
+              "sources": [],
+              "checked_on": "2026-12-07",
+              "verify": "no_source"
+            },
+            "conditions": []
+          },
+          "unlimited": {
+            "band": "unknown",
+            "time": {
+              "text": "unknown",
+              "level": "unverified",
+              "sources": [],
+              "checked_on": "2026-12-07",
+              "verify": "no_source"
+            },
+            "conditions": []
+          }
+        },
+        "traction_gate": []
+      }
+    ],
+    "composio": {
+      "today": {
+        "text": "Use the Composio-managed OAuth for Trello today. It is available on the toolkit page.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/trello.md",
+            "quote": "** Yes\n- **Tools:** 336\n- **Triggers:** 43\n- **Slug:** `TRELLO`\n- **Version:** 20261201_00\n\n## Frequently Asked Questions\n\n### How do I set up custom credentials for Trello?\n\nComposio connects Trello with OAuth 1.0a. "
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      "move_when": {
+        "text": "Move to your own Trello API key and secret when you want the authorization screen to show your app name.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/trello.md",
+            "quote": "Use your own Trello API key and secret when you want the authorization screen to show your app name. "
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      "own_vs_managed": {
+        "text": "Your own app shows your app name on the authorization screen, which the managed app does not. Moving off the managed app forces every user to reconnect.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/trello.md",
+            "quote": "Use your own Trello API key and secret when you want the authorization screen to show your app name. "
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "downgraded"
+      }
+    },
+    "cost": [],
+    "listing": [],
+    "customer_approval": [
+      {
+        "text": "A third-party guide says each Trello user can see and revoke the tokens they have granted under Applications in their account page.",
+        "level": "community",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/trello.md",
+            "quote": "Each Trello user can see and revoke the tokens they've granted at `https://trello.com/u/{username}/account` under **Applications**. "
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      }
+    ],
+    "steps": [
+      {
+        "actor": "you",
+        "stage": "own_account",
+        "time": "minutes",
+        "claim": {
+          "text": "Create the app in the Power-Ups admin portal with a name, workspace, email and support contact, author and an Iframe connector URL.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://docs.composio.dev/toolkits/trello.md",
+              "quote": "Sign in to Trello and open the [Power-Ups admin portal](https://trello.com/power-ups/admin). "
+            },
+            {
+              "url": "https://docs.composio.dev/toolkits/trello.md",
+              "quote": "Click **New** and fill in the form: an app name, any workspace you belong to, an email and support contact, an author, and an **Iframe connector URL**. "
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "own_account",
+        "time": "minutes",
+        "claim": {
+          "text": "A placeholder Iframe connector URL works if you are not building a Power-Up UI.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://docs.composio.dev/toolkits/trello.md",
+              "quote": "A placeholder such as `https://example.com` works if you aren't building a Power-Up UI. "
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "own_account",
+        "time": "minutes",
+        "claim": {
+          "text": "A third-party guide says you generate an API key on the API Key tab and copy the key and secret.",
+          "level": "community",
+          "sources": [
+            {
+              "url": "https://docs.composio.dev/toolkits/trello.md",
+              "quote": "Open the Power-Up, go to the **API Key** tab, and click **Generate a new API Key**.\n\n   "
+            },
+            {
+              "url": "https://docs.composio.dev/toolkits/trello.md",
+              "quote": "Copy the **API Key**, then reveal and copy the **Secret**.\n\n   "
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "own_account",
+        "time": "minutes",
+        "claim": {
+          "text": "In the Composio auth config, enter the API key as the consumer key and the secret as the consumer secret.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://docs.composio.dev/toolkits/trello.md",
+              "quote": "Your Trello API key is the auth config's consumer key, and the Trello secret is its consumer secret.\n\n"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "own_account",
+        "time": "minutes",
+        "claim": {
+          "text": "Use the default redirect URI from the auth fields on Composio's toolkit page and confirm the auth config form shows the same one. Add it to Allowed origins.",
+          "level": "unverified",
+          "sources": [
+            {
+              "url": "https://docs.composio.dev/toolkits/trello.md",
+              "quote": "**Allowed origins** lists the origins Trello may redirect users back to after they authorize. Trello blocks redirects to any origin not on the list. "
+            },
+            {
+              "url": "https://developer.atlassian.com/cloud/trello/guides/rest-api/authorization/",
+              "quote": "*Note:* If your API key has no allowed origins set, then no redirect URL will work.\n\n"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "downgraded"
+        }
+      }
+    ],
+    "requirements": [
+      {
+        "item": "Power-Up with API key",
+        "need": "required",
+        "claim": {
+          "text": "Trello's docs say the API key is tied to a Power-Up and is generated on the Power-Up admin page.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://developer.atlassian.com/cloud/trello/guides/rest-api/authorization/",
+              "quote": "# Authorizing With Trello's REST API\n\nTo begin the authentication process, you need an API key. As an API key is tied to a Power-Up, you can visit the..."
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "unreachable"
+        }
+      },
+      {
+        "item": "Working Power-Up UI",
+        "need": "not_required",
+        "claim": {
+          "text": "A placeholder Iframe connector URL works if you are not building a Power-Up UI.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://docs.composio.dev/toolkits/trello.md",
+              "quote": "A placeholder such as `https://example.com` works if you aren't building a Power-Up UI. "
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "item": "Allowed origins",
+        "need": "required",
+        "claim": {
+          "text": "Trello's own docs say that if an API key has no allowed origins set, no redirect URL will work.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://developer.atlassian.com/cloud/trello/guides/rest-api/authorization/",
+              "quote": "*Note:* If your API key has no allowed origins set, then no redirect URL will work.\n\n"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      }
+    ],
+    "gotchas": [
+      {
+        "text": "The Composio docs say to add https://backend.composio.dev to Allowed origins if authorization fails at the redirect step.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/trello.md",
+            "quote": "If authorization fails at the redirect step, add `https://backend.composio.dev`.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "The Composio docs say Trello cannot reset an API key, so if one is exposed you should rotate the secret and revoke the affected tokens.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/trello.md",
+            "quote": "Trello can't reset an API key. If yours is exposed, rotate the secret and revoke the affected tokens.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "Power-Up OAuth 2.0 clients are workspace-restricted, so a user may have to authorize again in each workspace.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://developer.atlassian.com/cloud/trello/guides/rest-api/oauth-2-client-configuration/",
+            "quote": "Power-Up OAuth 2.0 clients are workspace-restricted.\n\nThis means your Power-Up may need to request authorization multiple times from a single user if ..."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "unreachable"
+      }
+    ],
+    "upcoming": [],
+    "blockers": [],
+    "agent_can": []
+  }
+}

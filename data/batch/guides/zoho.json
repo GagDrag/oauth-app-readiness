@@ -1,0 +1,413 @@
+{
+  "meta": {
+    "schema_version": 1,
+    "slug": "zoho",
+    "app": "Zoho",
+    "toolkit": "zoho",
+    "composio_status": "managed",
+    "badge": "agent_generated",
+    "checked_on": "2026-12-07",
+    "not_found": [
+      {
+        "section": "cost",
+        "what": "Any fee or timeline for an OAuth app review, verification or security assessment in Zoho's own documentation",
+        "checked": [
+          "https://www.zoho.com/developer/rest-api.html",
+          "https://docs.composio.dev/toolkits/zoho.md"
+        ]
+      },
+      {
+        "section": "listing",
+        "what": "Whether listing in the Zoho Marketplace is required for outside users to connect",
+        "checked": [
+          "https://www.zoho.com/developer/rest-api.html",
+          "https://docs.composio.dev/toolkits/zoho.md"
+        ]
+      },
+      {
+        "section": "upcoming",
+        "what": "Dated upcoming changes to Zoho's OAuth app policy",
+        "checked": [
+          "https://www.zoho.com/developer/rest-api.html",
+          "https://docs.composio.dev/toolkits/zoho.md"
+        ]
+      },
+      {
+        "section": "requirements",
+        "what": "Official Zoho requirements for domain verification, a privacy policy, business verification or a video",
+        "checked": [
+          "https://www.zoho.com/developer/rest-api.html",
+          "https://www.zoho.com/accounts/protocol/oauth/self-client/overview.html"
+        ]
+      },
+      {
+        "section": "agent_can",
+        "what": "An official Zoho API or CLI for creating OAuth clients programmatically",
+        "checked": [
+          "https://www.zoho.com/developer/rest-api.html",
+          "https://www.zoho.com/accounts/protocol/oauth/self-client/overview.html"
+        ]
+      }
+    ],
+    "field_notes": [],
+    "official_domains": [
+      "api-console.zoho.com",
+      "accounts.zoho.com",
+      "zoho.com",
+      "help.zoho.com",
+      "docs.catalyst.zoho.com",
+      "docs.composio.dev"
+    ],
+    "run": {
+      "model": "claude-sonnet-5-5",
+      "cost_usd": 0.165146,
+      "seconds": 31.9
+    }
+  },
+  "body": {
+    "summary": {
+      "text": "Composio has a managed Zoho OAuth app. A third-party source says Zoho has no app review, so you register a Server-based client yourself.",
+      "level": "unverified",
+      "sources": [
+        {
+          "url": "https://docs.composio.dev/toolkits/zoho.md",
+          "quote": "---\ncanonical_url: \"https://docs.composio.dev/toolkits/zoho\"\nmarkdown_url: \"https://docs.composio.dev/toolkits/zoho.md\"\nproduct: \"platform\"\nversion: null\nlast_updated: null\n---\n\n# Zoho\n\nZoho is a suite of cloud applications including CRM, email marketing, and collaboration tools, enabling businesses to automate and scale operations\n\n- **Category:** crm\n- **Auth:** OAUTH2\n- **Composio-managed OAuth available?"
+        },
+        {
+          "url": "https://docs.composio.dev/toolkits/zoho.md",
+          "quote": "Use your own Zoho OAuth client when you want the consent screen to show your app name and to manage the client credentials yourself.\n\n"
+        },
+        {
+          "url": "https://developers.apideck.com/apis/crm/zoho-crm/overview",
+          "quote": "**Webhooks**: No webhooks — Zoho CRM changes are not surfaced as Apideck events; sync by polling the CRM and Lead APIs\n**Partnership Required**: No(No..."
+        }
+      ],
+      "checked_on": "2026-12-07",
+      "verify": "downgraded"
+    },
+    "tracks": [
+      {
+        "name": "Server-based client with Composio default scopes",
+        "scopes": [
+          "ZohoCRM.modules.ALL",
+          "ZohoCRM.settings.ALL",
+          "ZohoCRM.users.ALL"
+        ],
+        "difficulty": "self_serve",
+        "cost_to_unlimited": "none",
+        "stages": {
+          "own_account": {
+            "band": "minutes",
+            "time": {
+              "text": "No review: a self client is created in the API console with a few clicks",
+              "level": "unverified",
+              "sources": [
+                {
+                  "url": "https://www.zoho.com/developer/rest-api.html",
+                  "quote": "Learn about OAuth flows\n\n**Self client:** Generate tokens without any user-authorization flows to try out the API endpoints with your own account data..."
+                },
+                {
+                  "url": "https://www.zoho.com/accounts/protocol/oauth/self-client/overview.html",
+                  "quote": "· Click GET STARTED. · **Hover over the Self Client option and click CREATE NOW**. · Click CREATE, then click OK. A Client ID and Client Secret will b..."
+                }
+              ],
+              "checked_on": "2026-12-07",
+              "verify": "downgraded"
+            },
+            "conditions": []
+          },
+          "limited": {
+            "band": "not_applicable",
+            "time": {
+              "text": "No capped or throttled stage is described in the Zoho documentation read",
+              "level": "unverified",
+              "sources": [
+                {
+                  "url": "https://www.zoho.com/developer/rest-api.html",
+                  "quote": "Get started by registering an OAuth client in the API console, and learn how to get delegated access from users through secure OAuth flows.\n\n"
+                },
+                {
+                  "url": "https://www.zoho.com/developer/rest-api.html",
+                  "quote": "You can register different application types including:\n  - Web applications (server-based)\n  - JavaScript applications (client-based)\n\n- IoT and limi..."
+                }
+              ],
+              "checked_on": "2026-12-07",
+              "verify": "downgraded"
+            },
+            "conditions": []
+          },
+          "unlimited": {
+            "band": "minutes",
+            "time": {
+              "text": "No review: a third-party source says you register a Server-based client yourself",
+              "level": "community",
+              "sources": [
+                {
+                  "url": "https://developers.apideck.com/apis/crm/zoho-crm/overview",
+                  "quote": "**Webhooks**: No webhooks — Zoho CRM changes are not surfaced as Apideck events; sync by polling the CRM and Lead APIs\n**Partnership Required**: No(No..."
+                }
+              ],
+              "checked_on": "2026-12-07",
+              "verify": "confirmed"
+            },
+            "conditions": []
+          }
+        },
+        "traction_gate": []
+      }
+    ],
+    "composio": {
+      "today": {
+        "text": "Keep using the Composio-managed Zoho app. Move to your own Zoho client only if you want the consent screen to show your app name.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/zoho.md",
+            "quote": "---\ncanonical_url: \"https://docs.composio.dev/toolkits/zoho\"\nmarkdown_url: \"https://docs.composio.dev/toolkits/zoho.md\"\nproduct: \"platform\"\nversion: null\nlast_updated: null\n---\n\n# Zoho\n\nZoho is a suite of cloud applications including CRM, email marketing, and collaboration tools, enabling businesses to automate and scale operations\n\n- **Category:** crm\n- **Auth:** OAUTH2\n- **Composio-managed OAuth available?"
+          },
+          {
+            "url": "https://docs.composio.dev/toolkits/zoho.md",
+            "quote": "Use your own Zoho OAuth client when you want the consent screen to show your app name and to manage the client credentials yourself.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "downgraded"
+      },
+      "move_when": {
+        "text": "Move when you want your own app name on the consent screen.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/zoho.md",
+            "quote": "---\ncanonical_url: \"https://docs.composio.dev/toolkits/zoho\"\nmarkdown_url: \"https://docs.composio.dev/toolkits/zoho.md\"\nproduct: \"platform\"\nversion: null\nlast_updated: null\n---\n\n# Zoho\n\nZoho is a suite of cloud applications including CRM, email marketing, and collaboration tools, enabling businesses to automate and scale operations\n\n- **Category:** crm\n- **Auth:** OAUTH2\n- **Composio-managed OAuth available?"
+          },
+          {
+            "url": "https://docs.composio.dev/toolkits/zoho.md",
+            "quote": "Use your own Zoho OAuth client when you want the consent screen to show your app name and to manage the client credentials yourself.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      "own_vs_managed": {
+        "text": "Your own client shows your app name on the consent screen, which the managed app does not. Moving off the managed app forces every user to reconnect.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/zoho.md",
+            "quote": "---\ncanonical_url: \"https://docs.composio.dev/toolkits/zoho\"\nmarkdown_url: \"https://docs.composio.dev/toolkits/zoho.md\"\nproduct: \"platform\"\nversion: null\nlast_updated: null\n---\n\n# Zoho\n\nZoho is a suite of cloud applications including CRM, email marketing, and collaboration tools, enabling businesses to automate and scale operations\n\n- **Category:** crm\n- **Auth:** OAUTH2\n- **Composio-managed OAuth available?"
+          },
+          {
+            "url": "https://docs.composio.dev/toolkits/zoho.md",
+            "quote": "Use your own Zoho OAuth client when you want the consent screen to show your app name and to manage the client credentials yourself.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "downgraded"
+      }
+    },
+    "cost": [],
+    "listing": [],
+    "customer_approval": [
+      {
+        "text": "A third-party source says a connecting user needs the Zoho CRM API Access permission in their profile, which administrators have by default.",
+        "level": "community",
+        "sources": [
+          {
+            "url": "https://developers.apideck.com/apis/crm/zoho-crm/overview",
+            "quote": "**Account Type Required**: Any Zoho CRM edition, including Free\n\n**Consumer Access Level**: Any user whose profile has the Zoho CRM API Access permiss..."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      }
+    ],
+    "steps": [
+      {
+        "actor": "you",
+        "stage": "unlimited",
+        "time": "minutes",
+        "claim": {
+          "text": "Create a Server-based Applications client in the Zoho API Console for your account's data center.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://docs.composio.dev/toolkits/zoho.md",
+              "quote": "Click **Add Client** (or **Get Started** for your first client) and choose **Server-based Applications**. "
+            },
+            {
+              "url": "https://docs.composio.dev/toolkits/zoho.md",
+              "quote": "In **Authorized Redirect URIs**, enter `https://backend.composio.dev/api/v1/auth-apps/add`. "
+            },
+            {
+              "url": "https://docs.composio.dev/toolkits/zoho.md",
+              "quote": "Use the console for your account's data center, for example `https://api-console.zoho.in/` for India.\n"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "unlimited",
+        "time": "minutes",
+        "claim": {
+          "text": "Use a Server-based client, because a client-based app won't work with Composio's backend callback.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://docs.composio.dev/toolkits/zoho.md",
+              "quote": "Composio's callback is a backend endpoint, so a client-based app won't work. "
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "unlimited",
+        "time": "minutes",
+        "claim": {
+          "text": "Use the default redirect URI from the auth fields on Composio's toolkit page, and confirm the auth config form shows the same one.",
+          "level": "unverified",
+          "sources": [
+            {
+              "url": "https://docs.composio.dev/toolkits/zoho.md",
+              "quote": "In **Authorized Redirect URIs**, enter `https://backend.composio.dev/api/v1/auth-apps/add`. It must exactly match the auth config's `oauth_redirect_uri` field.\n"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "downgraded"
+        }
+      },
+      {
+        "actor": "agent",
+        "stage": "unlimited",
+        "time": "minutes",
+        "claim": {
+          "text": "Once the Client ID and Secret exist, create the Composio auth config in the Composio dashboard.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://docs.composio.dev/toolkits/zoho.md",
+              "quote": "In the [Composio dashboard](https://dashboard.composio.dev/~/project/auth-configs?utm_source=docs&utm_medium=content&utm_campaign=toolkits-zoho), go to **Auth Configs** → **Create** and select **Zoho CRM**.\n"
+            },
+            {
+              "url": "https://docs.composio.dev/toolkits/zoho.md",
+              "quote": "Choose **OAuth 2.0** and **Your Own Credentials**, then paste the Client ID and Client Secret.\n"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "unlimited",
+        "time": "minutes",
+        "claim": {
+          "text": "If you connect accounts in more than one data center, enable multi-DC support on the client in the API Console.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://docs.composio.dev/toolkits/zoho.md",
+              "quote": "If your app connects accounts in more than one data center, enable [multi-DC support](https://www.zoho.com/developer/oauth/web-server-apps/overview.html) for those regions on the client in the API Console.\n\n"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      }
+    ],
+    "requirements": [
+      {
+        "item": "Client Name and Homepage URL",
+        "need": "required",
+        "claim": {
+          "text": "A third-party source says the console asks for a Client Name and a Homepage URL, and rejects names that contain ZOHO.",
+          "level": "community",
+          "sources": [
+            {
+              "url": "https://docs.composio.dev/toolkits/zoho.md",
+              "quote": "Enter a **Client Name** and a **Homepage URL**. Use your own product name: Zoho rejects client names that contain `ZOHO`.\n"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      }
+    ],
+    "gotchas": [
+      {
+        "text": "Scopes are not set in the Zoho API Console. Zoho takes them from the authorization request, so set them in the Composio auth config.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/zoho.md",
+            "quote": "### Scopes\n\nThe Zoho API Console has no scope settings. Zoho takes scopes from the authorization request, so you set them in the auth config. "
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "Extra scopes add to what the user has to approve.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/zoho.md",
+            "quote": "Add or remove scopes to match the tools you use; extra scopes add to what the user has to approve. "
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "A third-party guide says credentials registered at api-console.zoho.com work for the US data center only, and that you must register the app in each regional console.",
+        "level": "community",
+        "sources": [
+          {
+            "url": "https://smart-webtech.com/guide/zoho-api-setup-to-integrations/",
+            "quote": "# Complete Zoho API Guide: From Setup to Integrations\n\n### How to Handle Multi-DC Correctly\n\n// After OAuth callback\n\n### Multi-DC Warning\n\nIf you reg..."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "unreachable"
+      },
+      {
+        "text": "Apideck, a third-party source, says Zoho keeps at most 20 refresh tokens per user per client, so a 21st authorisation by the same user silently invalidates the oldest connection.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://developers.apideck.com/apis/crm/zoho-crm/overview",
+            "quote": "**Account Type Required**: Any Zoho CRM edition, including Free\n\n**Consumer Access Level**: Any user whose profile has the Zoho CRM API Access permiss..."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "downgraded"
+      }
+    ],
+    "upcoming": [],
+    "blockers": [],
+    "agent_can": [
+      {
+        "text": "Once the Client ID and Secret exist, creating the Composio auth config can be done in the Composio dashboard.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/zoho.md",
+            "quote": "In the [Composio dashboard](https://dashboard.composio.dev/~/project/auth-configs?utm_source=docs&utm_medium=content&utm_campaign=toolkits-zoho), go to **Auth Configs** → **Create** and select **Zoho CRM**.\n"
+          },
+          {
+            "url": "https://docs.composio.dev/toolkits/zoho.md",
+            "quote": "Choose **OAuth 2.0** and **Your Own Credentials**, then paste the Client ID and Client Secret.\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      }
+    ]
+  }
+}

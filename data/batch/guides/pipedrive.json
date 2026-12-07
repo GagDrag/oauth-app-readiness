@@ -1,0 +1,617 @@
+{
+  "meta": {
+    "schema_version": 1,
+    "slug": "pipedrive",
+    "app": "Pipedrive",
+    "toolkit": "pipedrive",
+    "composio_status": "own_app_needed",
+    "badge": "agent_generated",
+    "checked_on": "2026-12-07",
+    "not_found": [
+      {
+        "section": "scopes",
+        "what": "The scopes Composio requests by default, and the tier they fall in, are not listed on the Composio toolkit page.",
+        "checked": [
+          "https://docs.composio.dev/toolkits/pipedrive.md"
+        ]
+      },
+      {
+        "section": "requirements",
+        "what": "Whether domain verification, business verification or a security assessment is required for public apps was not found.",
+        "checked": [
+          "https://pipedrive.readme.io/docs/marketplace-app-approval-process",
+          "https://pipedrive.readme.io/docs/marketplace-registering-the-app"
+        ]
+      },
+      {
+        "section": "own_account",
+        "what": "How long it takes to get a developer sandbox account was not found.",
+        "checked": [
+          "https://pipedrive.readme.io/docs/marketplace-registering-the-app"
+        ]
+      },
+      {
+        "section": "upcoming",
+        "what": "No dated upcoming changes to the approval process were found. The page only says the marketplace is \"going through some changes\".",
+        "checked": [
+          "https://pipedrive.readme.io/docs/marketplace-app-approval-process"
+        ]
+      },
+      {
+        "section": "agent_can",
+        "what": "No official API or CLI for creating or submitting a Pipedrive OAuth app was found.",
+        "checked": [
+          "https://pipedrive.readme.io/docs/marketplace-registering-the-app",
+          "https://pipedrive.readme.io/docs/marketplace-oauth-api"
+        ]
+      }
+    ],
+    "field_notes": [],
+    "official_domains": [
+      "pipedrive.readme.io",
+      "developers.pipedrive.com",
+      "app.pipedrive.com",
+      "oauth.pipedrive.com",
+      "docs.composio.dev"
+    ],
+    "run": {
+      "model": "claude-sonnet-5-5",
+      "cost_usd": 0.2536562,
+      "seconds": 55.6
+    }
+  },
+  "body": {
+    "summary": {
+      "text": "Composio has no managed Pipedrive OAuth app, so you must register your own in the Developer Hub. A Private app can be shared by install link without review. A Public app needs Pipedrive Marketplace approval for unlimited use.",
+      "level": "unverified",
+      "sources": [
+        {
+          "url": "https://docs.composio.dev/toolkits/pipedrive.md",
+          "quote": "** No\n- **Tools:** 408\n- **Triggers:** 3\n- **Slug:** `PIPEDRIVE`\n- **Version:** 20261129_00\n\n## Frequently Asked Questions\n\n### How do I set up custom OAuth credentials for Pipedrive?\n\n"
+        },
+        {
+          "url": "https://docs.composio.dev/toolkits/pipedrive.md",
+          "quote": "A **Private** app works only for users you select and doesn't need Pipedrive's review. "
+        },
+        {
+          "url": "https://pipedrive.readme.io/docs/marketplace-app-approval-process",
+          "quote": "---\n\n## Introduction [](#introduction)\n\n---\n\n> 🚧\n>\n> Submitting the app is unnecessary if it’s only used internally. You can instead [create a Private app](https://pipedrive.readme.io/docs/marketplace-registering-a-private-app) and share it with any Pipedrive company using a direct installation link\n\nAfter you have built and tested your app, submit your app to start the approval process. "
+        },
+        {
+          "url": "https://pipedrive.readme.io/docs/marketplace-app-approval-process",
+          "quote": "Each new public app submitted to the Pipedrive Marketplace has to pass our approval process to ensure the standards of quality and reliability that our customers (the salespeople) expect.\n\n"
+        }
+      ],
+      "checked_on": "2026-12-07",
+      "verify": "downgraded"
+    },
+    "tracks": [
+      {
+        "name": "Public app (any Pipedrive user)",
+        "scopes": [],
+        "difficulty": "review_for_public_use",
+        "cost_to_unlimited": "unknown",
+        "stages": {
+          "own_account": {
+            "band": "minutes",
+            "time": {
+              "text": "No review: a Private app works only for users you select and needs no Pipedrive review",
+              "level": "community",
+              "sources": [
+                {
+                  "url": "https://docs.composio.dev/toolkits/pipedrive.md",
+                  "quote": "A **Private** app works only for users you select and doesn't need Pipedrive's review. "
+                }
+              ],
+              "checked_on": "2026-12-07",
+              "verify": "confirmed"
+            },
+            "conditions": []
+          },
+          "limited": {
+            "band": "minutes",
+            "time": {
+              "text": "No review: a private app can be shared with any Pipedrive company through a direct installation link",
+              "level": "docs",
+              "sources": [
+                {
+                  "url": "https://pipedrive.readme.io/docs/marketplace-app-approval-process",
+                  "quote": "---\n\n## Introduction [](#introduction)\n\n---\n\n> 🚧\n>\n> Submitting the app is unnecessary if it’s only used internally. You can instead [create a Private app](https://pipedrive.readme.io/docs/marketplace-registering-a-private-app) and share it with any Pipedrive company using a direct installation link\n\nAfter you have built and tested your app, submit your app to start the approval process. "
+                }
+              ],
+              "checked_on": "2026-12-07",
+              "verify": "confirmed"
+            },
+            "conditions": [
+              {
+                "text": "The approval page does not describe a user cap for private apps.",
+                "level": "unverified",
+                "sources": [
+                  {
+                    "url": "https://pipedrive.readme.io/docs/marketplace-app-approval-process",
+                    "quote": "---\n\n## Introduction [](#introduction)\n\n---\n\n> 🚧\n>\n> Submitting the app is unnecessary if it’s only used internally. You can instead [create a Private app](https://pipedrive.readme.io/docs/marketplace-registering-a-private-app) and share it with any Pipedrive company using a direct installation link\n\nAfter you have built and tested your app, submit your app to start the approval process. "
+                  }
+                ],
+                "checked_on": "2026-12-07",
+                "verify": "downgraded"
+              }
+            ]
+          },
+          "unlimited": {
+            "band": "weeks",
+            "time": {
+              "text": "A third-party guide quotes Pipedrive's approval documentation as saying public app reviews \"may take up to 21 business days\"",
+              "level": "community",
+              "sources": [
+                {
+                  "url": "https://crmbooster.io/en/blog/pipedrive-marketplace/",
+                  "quote": "According to the approval process documentation, reviews \"**may take up to 21 business days**\", which Pipedrive attributes to \"a surge in demand and o..."
+                }
+              ],
+              "checked_on": "2026-12-07",
+              "verify": "confirmed"
+            },
+            "conditions": [
+              {
+                "text": "A public app must pass Pipedrive's Marketplace approval process.",
+                "level": "docs",
+                "sources": [
+                  {
+                    "url": "https://pipedrive.readme.io/docs/marketplace-app-approval-process",
+                    "quote": "Each new public app submitted to the Pipedrive Marketplace has to pass our approval process to ensure the standards of quality and reliability that our customers (the salespeople) expect.\n\n"
+                  }
+                ],
+                "checked_on": "2026-12-07",
+                "verify": "confirmed"
+              },
+              {
+                "text": "Pipedrive's approval page says marketplace reviews are taking longer.",
+                "level": "docs",
+                "sources": [
+                  {
+                    "url": "https://pipedrive.readme.io/docs/marketplace-app-approval-process",
+                    "quote": "Pipedrive marketplace is going through some changes so app reviews take longer. We recommend publishing your app as a private app to use and distribute it with your customers immediately.\n\n"
+                  }
+                ],
+                "checked_on": "2026-12-07",
+                "verify": "confirmed"
+              }
+            ]
+          }
+        },
+        "traction_gate": [
+          {
+            "text": "The checklist lists no minimum installs or customers before review. It does require test accounts and a support contact.",
+            "level": "unverified",
+            "sources": [
+              {
+                "url": "https://pipedrive.readme.io/docs/marketplace-app-approval-process",
+                "quote": "### Technical requirements\n\n- Your app doesn’t cause significant performance issues for the user’s Pipedrive account\n- Your app is ready to support a ..."
+              }
+            ],
+            "checked_on": "2026-12-07",
+            "verify": "downgraded"
+          }
+        ]
+      }
+    ],
+    "composio": {
+      "today": {
+        "text": "Register your own app in Pipedrive's Developer Hub and use it in a custom auth config on Composio. Use the default redirect URI from the auth fields on Composio's toolkit page and confirm the auth config form shows the same one. Start the connection from Composio, not Pipedrive's Install and Test button.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/pipedrive.md",
+            "quote": "** No\n- **Tools:** 408\n- **Triggers:** 3\n- **Slug:** `PIPEDRIVE`\n- **Version:** 20261129_00\n\n## Frequently Asked Questions\n\n### How do I set up custom OAuth credentials for Pipedrive?\n\n"
+          },
+          {
+            "url": "https://docs.composio.dev/toolkits/pipedrive.md",
+            "quote": "On the **Basic info** tab, enter an **App name** and set **Callback URL** to `https://backend.composio.dev/api/v1/auth-apps/add`. It must exactly match the auth config's `oauth_redirect_uri` field. "
+          },
+          {
+            "url": "https://docs.composio.dev/toolkits/pipedrive.md",
+            "quote": "Start the connection from Composio. Don't use **Install and Test** in Pipedrive's app settings: that button runs Pipedrive's own install flow and sends the user to the callback URL without the Composio auth config context.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      "move_when": {
+        "text": "Composio has no managed Pipedrive OAuth app, so there is nothing to move off. Plan for Pipedrive Marketplace approval when you need a public app for any Pipedrive user.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/pipedrive.md",
+            "quote": "** No\n- **Tools:** 408\n- **Triggers:** 3\n- **Slug:** `PIPEDRIVE`\n- **Version:** 20261129_00\n\n## Frequently Asked Questions\n\n### How do I set up custom OAuth credentials for Pipedrive?\n\n"
+          },
+          {
+            "url": "https://pipedrive.readme.io/docs/marketplace-app-approval-process",
+            "quote": "Each new public app submitted to the Pipedrive Marketplace has to pass our approval process to ensure the standards of quality and reliability that our customers (the salespeople) expect.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "downgraded"
+      },
+      "own_vs_managed": {
+        "text": "There is no managed app to compare with, so your own app is the only OAuth option on Composio. If a managed app appears later, moving to it would force every user to reconnect.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/pipedrive.md",
+            "quote": "---\ncanonical_url: \"https://docs.composio.dev/toolkits/pipedrive\"\nmarkdown_url: \"https://docs.composio.dev/toolkits/pipedrive.md\"\nproduct: \"platform\"\nversion: null\nlast_updated: null\n---\n\n# Pipedrive\n\nPipedrive is a sales management tool built around pipeline visualization, lead tracking, activity reminders, and automation to keep deals progressing\n\n- **Category:** crm\n- **Auth:** OAUTH2, API_KEY\n- **Composio-managed OAuth available?** No\n- **Tools:** 408\n- **Triggers:** 3\n- **Slug:** `PIPEDRIVE`\n- **Version:** 20261129_00\n\n## Frequently Asked Questions\n\n### How do I set up custom OAuth credentials for Pipedrive?\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "downgraded"
+      }
+    },
+    "cost": [
+      {
+        "text": "A third-party guide says it found no listing fee in Pipedrive's developer agreement.",
+        "level": "community",
+        "sources": [
+          {
+            "url": "https://crmbooster.io/en/blog/pipedrive-integrations-guide/",
+            "quote": "We found no listing fee in Pipedrive's developer agreement.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      }
+    ],
+    "listing": [
+      {
+        "text": "A public app is published on the Marketplace with its own listing page, visible to all Marketplace visitors.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://pipedrive.readme.io/docs/marketplace-creating-a-proper-app",
+            "quote": "# Creating an app\n\n- You can offer your public app in the Pipedrive Marketplace as it will be available to all users\n- The app is published to our Mar..."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "unreachable"
+      },
+      {
+        "text": "The approval checklist covers the listing: a unique app name, a short summary and full description, 3-5 images, a pricing page link for paid apps, and support details.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://pipedrive.readme.io/docs/marketplace-app-approval-process",
+            "quote": "### Marketplace listing [](#marketplace-listing)\n\n---\n\n#### General [](#general)\n\n- [ ] Your selected app categories reflect the main **use cases** of the app\n- [ ] Your app name is unique and isn’t similar to another app in the Marketplace\n- [ ] Your app name does not convey false information, such as leading customers to believe that Pipedrive developed the app\n- [ ] Your app name and Built by name don't include placeholder or test words such as Sandbox, Test, Demo, Beta, Staging or V2. "
+          },
+          {
+            "url": "https://pipedrive.readme.io/docs/marketplace-app-approval-process",
+            "quote": "- [ ] The app **short summary** contains a value proposition for the customer and **clearly conveys** what your app does\n- [ ] The app **full description** is **specific to your integration**, well-written and has a comprehensive overview of what the app does and how it works with Pipedrive\n- [ ] The app listing uses white space, bullet points, rich text functionality and clear paragraphs in a logical order\n- [ ] If your app focuses on non-English speaking markets, your app listing page includes a disclaimer at the top stating that the app works only in specific markets or in a particular language\n- [ ] No advertisements of other apps, products or services in your listing or app extensions\n\n#### Setup and Installation [](#setup-and-installation)\n\n- [ ] The app provides helpful and accurate **step-by-step installation instructions** to existing customers and newcomers, with a clear understanding of the effort and flows required to use the app\n\n#### Support [](#support)\n\n- [ ] Your team is ready to provide **customer support** and your app includes the necessary contact details and links in the listing\n- [ ] Your team has the necessary processes in place for monitoring, replying to [reviews and ratings](https://pipedrive.readme.io/docs/about-the-marketplace#ratings-and-reviews-in-the-pipedrive-marketplace), and addressing any concerns, questions, or feedback\n- [ ] Your documentation URL links to an article about connecting and using your Pipedrive integration, not your homepage.\n\n#### Pricing [](#pricing)\n\n- [ ] If your app isn't free, your app listing links to a pricing page that lists your plans or rates.\n\n#### Media content [](#media-content)\n\n- [ ] Your app has a distinctive icon that does not resemble Pipedrive’s or any other on the Marketplace\n- [ ] Your media content does not include sensitive information, such as personal contact details or access tokens\n- [ ] The app icon should be of high quality and suitable for display on a [dark background](https://www.pipedrive.com/en/blog/dark-theme)\n- [ ] Your app listing includes **3-5 high-quality images** that are easily readable and include assistive cues, such as annotations and highlights, illustrating how the app works in conjunction with Pipedrive\n- [ ] If your app listing includes a demonstration video, it needs to visualize and communicate the experience of using your tool and educate prospective customers about the value it brings\n\n### User experience [](#user-experience)\n\n---\n\n#### Registration [](#registration)\n\n- [ ] If your app does not allow **self-service registration** and one-on-one setup is required, mention who should be contacted and how\n\n#### Installation [](#installation)\n\n- [ ] No other public or private apps will be installed for the user, except the one listed\n- [ ] When starting the [authorization process](https://pipedrive.readme.io/docs/marketplace-oauth-authorization), the user experiences a seamless and uninterrupted flow from beginning to end\n- [ ] Once installation is complete, the customer is redirected back to Pipedrive or an appropriate onboarding page in your app\n\n#### Onboarding for users [](#onboarding-for-users)\n\n- [ ] Your app has an onboarding guide that works after installation: images load, links work and the steps match your app. "
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      }
+    ],
+    "customer_approval": [
+      {
+        "text": "The \"Let admins add this app to their team\" setting lets a company admin add the app to other users in one step, and each added user still authorizes the app themselves. Changing it on a public app goes through app review.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://pipedrive.readme.io/docs/marketplace-registering-the-app",
+            "quote": "Show a page or redirect the user instead of returning an error.<br>*Example:* [https://www.carservicesapp.com/API/v2/callback](https://www.carservicesapp.com/API/v2/callback) |\n| Let admins add this app to their team    | Lets a company admin add your app to other users in one step. Each added user authorizes the app themselves. [Learn more about app sharing](https://pipedrive.readme.io/docs/app-sharing-adding-apps-to-multiple-users).<br>Changing this setting on a public app is a critical field change and goes through app review.                                                                                                                                                                                                                                                                                                                                                                                                                                                                      "
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      }
+    ],
+    "steps": [
+      {
+        "actor": "you",
+        "stage": "own_account",
+        "time": "unknown",
+        "claim": {
+          "text": "Sign up for a developer sandbox account, which you need to see the Developer Hub.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://pipedrive.readme.io/docs/marketplace-registering-the-app",
+              "quote": "[2576](https://files.readme.io/a4b7881-How_to_find_Developer_Hub.png)\n\nYou must have a developer sandbox account for app creation to see Developer Hub. [Sign up here](https://developers.pipedrive.com/) if you don’t have one.\n\n"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "own_account",
+        "time": "minutes",
+        "claim": {
+          "text": "Pick the app type carefully, Private or Public, because it cannot be changed later.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://pipedrive.readme.io/docs/marketplace-registering-a-private-app",
+              "quote": "> NB: Do pick your app type carefully, as it cannot be changed later on Developer Hub.\n\n"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "own_account",
+        "time": "minutes",
+        "claim": {
+          "text": "In the Developer Hub, click Create an app.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://docs.composio.dev/toolkits/pipedrive.md",
+              "quote": "Sign in to the [Pipedrive Developer Hub](https://app.pipedrive.com/developer-hub) with your developer sandbox account and click **Create an app**.\n\n   "
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "limited",
+        "time": "minutes",
+        "claim": {
+          "text": "For a Private app, click Change to live and share the installation link.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://pipedrive.readme.io/docs/marketplace-registering-a-private-app",
+              "quote": "You can do this by clicking the “Change to live” button in the app registration form or the “Change to live” option in the three-dot menu next to your..."
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "actor": "agent",
+        "stage": "limited",
+        "time": "minutes",
+        "claim": {
+          "text": "After you copy the client ID and secret from the Developer Hub, an agent can create the Composio auth config and run the connection flow.",
+          "level": "unverified",
+          "sources": [
+            {
+              "url": "https://docs.composio.dev/toolkits/pipedrive.md",
+              "quote": "Scroll down to **OAuth credentials** and copy the **Client ID** and **Client Secret**.\n\n   "
+            },
+            {
+              "url": "https://docs.composio.dev/toolkits/pipedrive.md",
+              "quote": "For a public app, submit it from the **App review info** tab. "
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "downgraded"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "unlimited",
+        "time": "minutes",
+        "claim": {
+          "text": "For a Public app, agree to the Developer Partner Agreement, click Send to review and give test account details.",
+          "level": "unverified",
+          "sources": [
+            {
+              "url": "https://pipedrive.readme.io/docs/marketplace-registering-the-app",
+              "quote": "## Save your app and send it for review\nSend it for review by agreeing to the terms and conditions of the Pipedrive Developer Partner Agreement and cl..."
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "downgraded"
+        }
+      },
+      {
+        "actor": "wait",
+        "stage": "unlimited",
+        "time": "up to 21 business days",
+        "claim": {
+          "text": "A third-party guide quotes Pipedrive's approval documentation as saying public app reviews \"may take up to 21 business days\".",
+          "level": "community",
+          "sources": [
+            {
+              "url": "https://crmbooster.io/en/blog/pipedrive-marketplace/",
+              "quote": "According to the approval process documentation, reviews \"**may take up to 21 business days**\", which Pipedrive attributes to \"a surge in demand and o..."
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      }
+    ],
+    "requirements": [
+      {
+        "item": "Developer sandbox account",
+        "need": "required",
+        "claim": {
+          "text": "You need a developer sandbox account to see the Developer Hub.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://pipedrive.readme.io/docs/marketplace-registering-the-app",
+              "quote": "[2576](https://files.readme.io/a4b7881-How_to_find_Developer_Hub.png)\n\nYou must have a developer sandbox account for app creation to see Developer Hub. [Sign up here](https://developers.pipedrive.com/) if you don’t have one.\n\n"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "item": "OAuth 2.0 with token refresh",
+        "need": "required",
+        "claim": {
+          "text": "Pipedrive's checklist requires OAuth 2.0, forbids asking for users' API tokens, and requires refreshing the access token when its 60-minute lifetime expires.",
+          "level": "unverified",
+          "sources": [
+            {
+              "url": "https://pipedrive.readme.io/docs/marketplace-app-approval-process",
+              "quote": "#### Media content [](#media-content)\n\n- [ ] Your app has a distinctive icon that does not resemble Pipedrive’s or any other on the Marketplace\n- [ ] Your media content does not include sensitive information, such as personal contact details or access tokens\n- [ ] The app icon should be of high quality and suitable for display on a [dark background](https://www.pipedrive.com/en/blog/dark-theme)\n- [ ] Your app listing includes **3-5 high-quality images** that are easily readable and include assistive cues, such as annotations and highlights, illustrating how the app works in conjunction with Pipedrive\n- [ ] If your app listing includes a demonstration video, it needs to visualize and communicate the experience of using your tool and educate prospective customers about the value it brings\n\n### User experience [](#user-experience)\n\n---\n\n#### Registration [](#registration)\n\n- [ ] If your app does not allow **self-service registration** and one-on-one setup is required, mention who should be contacted and how\n\n#### Installation [](#installation)\n\n- [ ] No other public or private apps will be installed for the user, except the one listed\n- [ ] When starting the [authorization process](https://pipedrive.readme.io/docs/marketplace-oauth-authorization), the user experiences a seamless and uninterrupted flow from beginning to end\n- [ ] Once installation is complete, the customer is redirected back to Pipedrive or an appropriate onboarding page in your app\n\n#### Onboarding for users [](#onboarding-for-users)\n\n- [ ] Your app has an onboarding guide that works after installation: images load, links work and the steps match your app. "
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "downgraded"
+        }
+      },
+      {
+        "item": "Test accounts and a support contact",
+        "need": "required",
+        "claim": {
+          "text": "The checklist requires fully functional test accounts and a contact available during approval.",
+          "level": "unverified",
+          "sources": [
+            {
+              "url": "https://pipedrive.readme.io/docs/marketplace-app-approval-process",
+              "quote": "### Technical requirements\n\n- Your app doesn’t cause significant performance issues for the user’s Pipedrive account\n- Your app is ready to support a ..."
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "downgraded"
+        }
+      },
+      {
+        "item": "Main contact email, Terms of Service, Privacy Policy and Pricing page URLs",
+        "need": "required",
+        "claim": {
+          "text": "Public apps need a main contact email, and the Terms of Service, Privacy Policy and Pricing page URLs are fields on the registration form.",
+          "level": "unverified",
+          "sources": [
+            {
+              "url": "https://pipedrive.readme.io/docs/marketplace-registering-the-app",
+              "quote": "### App review info\nDeveloper Hub > public apps - app review info\n\n| Main contact email (required) | The main point of contact to receive– Results and..."
+            },
+            {
+              "url": "https://pipedrive.readme.io/docs/marketplace-updating-the-existing-app",
+              "quote": "| Basic info– Callback URL OAuth & access scopes– Access scopes– Installation URL App extensions– Link actions– JSON modals– JSON panels– Custom modal..."
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "downgraded"
+        }
+      },
+      {
+        "item": "Demonstration video",
+        "need": "not_required",
+        "claim": {
+          "text": "A demonstration video is only mentioned as optional in the listing checklist.",
+          "level": "unverified",
+          "sources": [
+            {
+              "url": "https://pipedrive.readme.io/docs/marketplace-app-approval-process",
+              "quote": "#### Media content [](#media-content)\n\n- [ ] Your app has a distinctive icon that does not resemble Pipedrive’s or any other on the Marketplace\n- [ ] Your media content does not include sensitive information, such as personal contact details or access tokens\n- [ ] The app icon should be of high quality and suitable for display on a [dark background](https://www.pipedrive.com/en/blog/dark-theme)\n- [ ] Your app listing includes **3-5 high-quality images** that are easily readable and include assistive cues, such as annotations and highlights, illustrating how the app works in conjunction with Pipedrive\n- [ ] If your app listing includes a demonstration video, it needs to visualize and communicate the experience of using your tool and educate prospective customers about the value it brings\n\n### User experience [](#user-experience)\n\n---\n\n#### Registration [](#registration)\n\n- [ ] If your app does not allow **self-service registration** and one-on-one setup is required, mention who should be contacted and how\n\n#### Installation [](#installation)\n\n- [ ] No other public or private apps will be installed for the user, except the one listed\n- [ ] When starting the [authorization process](https://pipedrive.readme.io/docs/marketplace-oauth-authorization), the user experiences a seamless and uninterrupted flow from beginning to end\n- [ ] Once installation is complete, the customer is redirected back to Pipedrive or an appropriate onboarding page in your app\n\n#### Onboarding for users [](#onboarding-for-users)\n\n- [ ] Your app has an onboarding guide that works after installation: images load, links work and the steps match your app. "
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "disputed"
+        }
+      }
+    ],
+    "gotchas": [
+      {
+        "text": "Pipedrive's Install and Test button sends the user to the callback URL without the Composio auth config context, so start the connection from Composio.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/pipedrive.md",
+            "quote": "Start the connection from Composio. Don't use **Install and Test** in Pipedrive's app settings: that button runs Pipedrive's own install flow and sends the user to the callback URL without the Composio auth config context.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "Changing the callback URL, access scopes or installation URL on an approved public app means going through approval again.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://pipedrive.readme.io/docs/marketplace-updating-the-existing-app",
+            "quote": "A critical field in your app registration form is an aspect of your app that can affect how it works for users, for example, the callback URL, scopes ..."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "Users either accept or deny all scopes, so request only the scopes you need.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://pipedrive.readme.io/docs/marketplace-registering-the-app",
+            "quote": "|\n\n> 🚧\n>\n> The user has the option to either **accept or deny all scopes**. Because of this, it’s a good idea to **build apps that only request necessary scopes** for your particular use case.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "A developer in the Pipedrive community forum reported two apps still \"In Review\" after about 28 days, and another reported a public app in review for more than 2 months. These are user reports, not Pipedrive figures.",
+        "level": "community",
+        "sources": [
+          {
+            "url": "https://devcommunity.pipedrive.com/t/marketplace-app-review-timeline-2-weeks-no-updates-yet/20214",
+            "quote": "However, they seem to have a lot of new submissions on their hands because ours is about 28 days into the process.\n\n"
+          },
+          {
+            "url": "https://devcommunity.pipedrive.com/t/public-app-review-pending-for-2-months/20728",
+            "quote": "It has been showing **“In Review”** ever since, and it’s now been **more than 2 months** without any reviewer feedback or update.\n\n "
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "A community source says Pipedrive shows \"App not found\" when the OAuth app is not approved or not available to that user or workspace.",
+        "level": "community",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/pipedrive.md",
+            "quote": "Pipedrive usually shows \"App not found\" when the OAuth app used for the connection is not approved or available for that user/workspace.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      }
+    ],
+    "upcoming": [],
+    "blockers": [
+      {
+        "text": "Unlimited access requires a public app that passes Pipedrive's Marketplace approval process.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://pipedrive.readme.io/docs/marketplace-app-approval-process",
+            "quote": "Each new public app submitted to the Pipedrive Marketplace has to pass our approval process to ensure the standards of quality and reliability that our customers (the salespeople) expect.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "downgraded"
+      }
+    ],
+    "agent_can": [
+      {
+        "text": "An agent can create the Composio auth config and run the connection flow after you register the app in the Developer Hub.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/pipedrive.md",
+            "quote": "Scroll down to **OAuth credentials** and copy the **Client ID** and **Client Secret**.\n\n   "
+          },
+          {
+            "url": "https://docs.composio.dev/toolkits/pipedrive.md",
+            "quote": "For a public app, submit it from the **App review info** tab. "
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "downgraded"
+      }
+    ]
+  }
+}

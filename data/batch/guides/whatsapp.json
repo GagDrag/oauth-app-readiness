@@ -1,0 +1,457 @@
+{
+  "meta": {
+    "schema_version": 1,
+    "slug": "whatsapp",
+    "app": "WhatsApp",
+    "toolkit": "whatsapp",
+    "composio_status": "managed",
+    "badge": "agent_generated",
+    "checked_on": "2026-12-07",
+    "not_found": [
+      {
+        "section": "composio",
+        "what": "Default scopes requested by the Composio WhatsApp toolkit, plus its auth config and redirect URI. The fetched page was cut off before the authentication section.",
+        "checked": [
+          "https://docs.composio.dev/toolkits/whatsapp.md"
+        ]
+      },
+      {
+        "section": "cost",
+        "what": "Any fee for App Review or business verification.",
+        "checked": [
+          "https://developers.facebook.com/documentation/business-messaging/whatsapp/solution-providers/app-review.md"
+        ]
+      },
+      {
+        "section": "traction_gate",
+        "what": "Any install or customer count needed before review, and any marketplace listing requirement.",
+        "checked": [
+          "https://developers.facebook.com/documentation/business-messaging/whatsapp/solution-providers/app-review.md"
+        ]
+      },
+      {
+        "section": "steps",
+        "what": "Which setup steps are API or CLI versus a Meta web console. I did not find an official statement.",
+        "checked": [
+          "https://developers.facebook.com/documentation/business-messaging/whatsapp/embedded-signup/overview"
+        ]
+      }
+    ],
+    "field_notes": [],
+    "official_domains": [
+      "developers.facebook.com",
+      "docs.composio.dev"
+    ],
+    "run": {
+      "model": "claude-sonnet-5-5",
+      "cost_usd": 0.1689723,
+      "seconds": 36.2
+    }
+  },
+  "body": {
+    "summary": {
+      "text": "Your own business can use the WhatsApp API with no App Review, but an app that other businesses use needs Advanced access through App Review.",
+      "level": "docs",
+      "sources": [
+        {
+          "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/solution-providers/app-review.md",
+          "quote": "**This means that if you are using the API for yourself as a Direct Developer, you do not need Advanced access or app review."
+        },
+        {
+          "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/solution-providers/app-review",
+          "quote": "**\n\n**If you are building an app that other businesses will be using, you must request Advanced access for any permissions your app needs.** You can r..."
+        }
+      ],
+      "checked_on": "2026-12-07",
+      "verify": "confirmed"
+    },
+    "tracks": [
+      {
+        "name": "Multi-business app (Advanced access)",
+        "scopes": [
+          "whatsapp_business_management",
+          "whatsapp_business_messaging"
+        ],
+        "difficulty": "heavy_review",
+        "cost_to_unlimited": "unknown",
+        "stages": {
+          "own_account": {
+            "band": "minutes",
+            "time": {
+              "text": "No review: Business apps get Standard Access automatically, which covers testing",
+              "level": "docs",
+              "sources": [
+                {
+                  "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/solution-providers/app-review.md",
+                  "quote": "The following video provides a brief overview of the App Review process:\n\nBusiness apps are automatically approved for [Standard Access](https://devel..."
+                },
+                {
+                  "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/solution-providers/app-review.md",
+                  "quote": "**This means that if you are using the API for yourself as a Direct Developer, you do not need Advanced access or app review."
+                }
+              ],
+              "checked_on": "2026-12-07",
+              "verify": "confirmed"
+            },
+            "conditions": []
+          },
+          "limited": {
+            "band": "days",
+            "time": {
+              "text": "A third-party guide says business verification typically takes 2-5 business days",
+              "level": "community",
+              "sources": [
+                {
+                  "url": "https://sfailabs.com/guides/how-to-get-whatsapp-business-api",
+                  "quote": "Verification typically takes 2-5 business days, though it can stretch longer.\n\n"
+                }
+              ],
+              "checked_on": "2026-12-07",
+              "verify": "confirmed"
+            },
+            "conditions": [
+              {
+                "text": "A third-party guide says that without business verification the Cloud API is capped at 250 unique customers per 24 hours, 250 templates and 2 phone numbers.",
+                "level": "community",
+                "sources": [
+                  {
+                    "url": "https://blueticks.co/blog/whatsapp-api-without-meta-verification",
+                    "quote": "# WhatsApp API Without Meta Business Verification (2026)\nMeta's own Cloud API runs without business verification, capped at 250 unique customers per 2..."
+                  }
+                ],
+                "checked_on": "2026-12-07",
+                "verify": "unreachable"
+              }
+            ]
+          },
+          "unlimited": {
+            "band": "hours",
+            "time": {
+              "text": "Meta says the average App Review turnaround is about 24 hours",
+              "level": "docs",
+              "sources": [
+                {
+                  "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/solution-providers/app-review.md",
+                  "quote": "The average turnaround time for App Review is about 24 hours. "
+                }
+              ],
+              "checked_on": "2026-12-07",
+              "verify": "confirmed"
+            },
+            "conditions": [
+              {
+                "text": "App Review needs screencasts that demonstrate each requested permission.",
+                "level": "docs",
+                "sources": [
+                  {
+                    "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/solution-providers/app-review.md",
+                    "quote": "This demonstrates your app using the **whatsapp_business_management** permission, which you requested in your App Review submission.\n\nThis demonstrate..."
+                  }
+                ],
+                "checked_on": "2026-12-07",
+                "verify": "confirmed"
+              },
+              {
+                "text": "A third-party guide says business verification must be complete before App Review.",
+                "level": "community",
+                "sources": [
+                  {
+                    "url": "https://360dialog.com/blog/embedded-signup-versions-migration/",
+                    "quote": "- Business verification: Verify your business with Meta before App Review.\n\n"
+                  }
+                ],
+                "checked_on": "2026-12-07",
+                "verify": "confirmed"
+              }
+            ]
+          }
+        },
+        "traction_gate": []
+      }
+    ],
+    "composio": {
+      "today": {
+        "text": "Composio-managed OAuth is listed as available for the WhatsApp toolkit, so use the managed app today. Only WhatsApp Business accounts backed by a WABA work, not personal accounts.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/whatsapp.md",
+            "quote": "Only supports WhatsApp Business accounts, not WhatsApp Personal accounts.\n\n- **Category:** phone & sms\n- **Auth:** OAUTH2, API_KEY\n- **Composio-managed OAuth available?** Yes\n- **Tools:** 127\n- **Triggers:** 1\n- **Slug:** `WHATSAPP`\n- **Version:** 20261116_00\n\n## Frequently Asked Questions\n\n### Why isn't my WhatsApp message being delivered?\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "downgraded"
+      },
+      "move_when": {
+        "text": "Move to your own app when you need your own branding or your own App Review, and you are ready for other businesses to use it through Advanced access.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/solution-providers/app-review",
+            "quote": "**\n\n**If you are building an app that other businesses will be using, you must request Advanced access for any permissions your app needs.** You can r..."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "downgraded"
+      },
+      "own_vs_managed": {
+        "text": "Your own OAuth app is not better by default: it adds App Review work. Moving off the managed app forces every user to reconnect. When setting it up, use the default redirect URI from the auth fields on Composio's toolkit page and confirm the auth config form shows the same one.",
+        "level": "unverified",
+        "sources": [],
+        "checked_on": "2026-12-07",
+        "verify": "no_source"
+      }
+    },
+    "cost": [],
+    "listing": [],
+    "customer_approval": [
+      {
+        "text": "Customers grant the app access to their WhatsApp assets during Embedded Signup.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/embedded-signup/overview",
+            "quote": "# Embedded Signup\n## How it works\n\n- accept terms of service for Cloud API, WhatsApp Business, Meta, Marketing Messages API for WhatsApp, and Meta Bus..."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "unreachable"
+      }
+    ],
+    "steps": [
+      {
+        "actor": "you",
+        "stage": "own_account",
+        "time": "15 minutes",
+        "claim": {
+          "text": "A third-party guide says test messages can be sent within 15 minutes of creating a Meta Developer app.",
+          "level": "community",
+          "sources": [
+            {
+              "url": "https://sfailabs.com/guides/how-to-get-whatsapp-business-api",
+              "quote": "You can send test messages within 15 minutes of creating your Meta Developer app. "
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "limited",
+        "time": "2-5 business days",
+        "claim": {
+          "text": "A third-party guide says business verification typically takes 2-5 business days.",
+          "level": "community",
+          "sources": [
+            {
+              "url": "https://sfailabs.com/guides/how-to-get-whatsapp-business-api",
+              "quote": "Verification typically takes 2-5 business days, though it can stretch longer.\n\n"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "unlimited",
+        "time": "unknown",
+        "claim": {
+          "text": "App Review needs screencasts that demonstrate each requested permission.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/solution-providers/app-review.md",
+              "quote": "This demonstrates your app using the **whatsapp_business_management** permission, which you requested in your App Review submission.\n\nThis demonstrate..."
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "actor": "wait",
+        "stage": "unlimited",
+        "time": "about 24 hours",
+        "claim": {
+          "text": "Meta says the average App Review turnaround is about 24 hours.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/solution-providers/app-review.md",
+              "quote": "The average turnaround time for App Review is about 24 hours. "
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      }
+    ],
+    "requirements": [
+      {
+        "item": "Advanced access for whatsapp_business_management and whatsapp_business_messaging",
+        "need": "depends",
+        "claim": {
+          "text": "The permissions that need Advanced access are whatsapp_business_management and whatsapp_business_messaging.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/embedded-signup/overview",
+              "quote": "- **whatsapp\\_business\\_management** — necessary if your app needs access to onboarded customer WhatsApp Business account settings and message templat..."
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "item": "Screencasts for each permission",
+        "need": "required",
+        "claim": {
+          "text": "Meta says App Review needs screencasts that demonstrate each requested permission.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/solution-providers/app-review.md",
+              "quote": "This demonstrates your app using the **whatsapp_business_management** permission, which you requested in your App Review submission.\n\nThis demonstrate..."
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "item": "Business verification",
+        "need": "depends",
+        "claim": {
+          "text": "A third-party guide says business verification must be complete before App Review.",
+          "level": "community",
+          "sources": [
+            {
+              "url": "https://360dialog.com/blog/embedded-signup-versions-migration/",
+              "quote": "- Business verification: Verify your business with Meta before App Review.\n\n"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      }
+    ],
+    "gotchas": [
+      {
+        "text": "Requesting unnecessary permissions is a common reason for App Review rejection, Meta says.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/solution-providers/app-review.md",
+            "quote": "To pass App Review, it is important that you ask for only the permissions your app needs; **requesting unnecessary permissions is a common reason for ..."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "Without Advanced access, whatsapp_business_management calls on WABAs your business does not own return error code 200.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/solution-providers/app-review",
+            "quote": "If your app uses this permission to access WABAs not owned by your business, you must have Advanced access. Without it, API calls return error code 20..."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "unreachable"
+      },
+      {
+        "text": "Messages outside the 24-hour customer service window need an approved template.",
+        "level": "community",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/whatsapp.md",
+            "quote": "WhatsApp has a 24-hour customer service window. Recipients only receive messages within 24 hours of their last message to you. To message outside this window, use a template message.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "Templates must be approved by WhatsApp before use.",
+        "level": "community",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/whatsapp.md",
+            "quote": "Templates must be approved by WhatsApp before they can be used. "
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      }
+    ],
+    "upcoming": [
+      {
+        "date": "October 2025",
+        "claim": {
+          "text": "A third-party site says Meta dropped the separate access verification step in October 2025.",
+          "level": "unverified",
+          "sources": [
+            {
+              "url": "https://www.infiq.in/glossary/tech-provider",
+              "quote": "- Access verification Not needed: Meta dropped this step in October 2025.\n\n"
+            },
+            {
+              "url": "https://www.twilio.com/docs/whatsapp/isv/tech-provider-program/integration-guide",
+              "quote": "Meta typically takes 5 business days to complete Access Verification.\n\n"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "downgraded"
+        }
+      }
+    ],
+    "blockers": [
+      {
+        "text": "Other businesses can only use your app after Advanced access is granted through App Review.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/solution-providers/app-review",
+            "quote": "**\n\n**If you are building an app that other businesses will be using, you must request Advanced access for any permissions your app needs.** You can r..."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      }
+    ],
+    "agent_can": [
+      {
+        "text": "An agent can fetch the WABA ID through Graph API calls with an access token.",
+        "level": "community",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/whatsapp.md",
+            "quote": "Users can find it in Meta Developers under the app's WhatsApp API Setup section, or fetch it programmatically by calling `GET /me/businesses` and then `GET /{business_id}/owned_whatsapp_business_accounts` with an access token.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "Composio tools can create a WABA under a business portfolio and create message templates through the API.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/whatsapp.md",
+            "quote": "|\n\n#### Output\n\n| Parameter | Type | Required | Description |\n|-----------|------|----------|-------------|\n| `data` | string | Yes | Data from the action execution |\n| `error` | string | No | Error if any occurred during the execution of the action |\n| `successful` | boolean | Yes | Whether or not the action execution was successful or not |\n\n### Create business account\n\n**Slug:** `WHATSAPP_CREATE_BUSINESS_ACCOUNT`\n\nCreate a WhatsApp Business Account under a business portfolio. Requires portfolio permissions and an app capable of WABA creation. "
+          },
+          {
+            "url": "https://docs.composio.dev/toolkits/whatsapp.md",
+            "quote": "|\n\n#### Output\n\n| Parameter | Type | Required | Description |\n|-----------|------|----------|-------------|\n| `data` | string | Yes | Data from the action execution |\n| `error` | string | No | Error if any occurred during the execution of the action |\n| `successful` | boolean | Yes | Whether or not the action execution was successful or not |\n\n### Create message template\n\n**Slug:** `WHATSAPP_CREATE_MESSAGE_TEMPLATE`\n\nCreate a new message template for the WhatsApp Business Account. "
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      }
+    ]
+  }
+}

@@ -1,0 +1,680 @@
+{
+  "meta": {
+    "schema_version": 1,
+    "slug": "zendesk",
+    "app": "Zendesk",
+    "toolkit": "zendesk",
+    "composio_status": "managed",
+    "badge": "agent_generated",
+    "checked_on": "2026-12-07",
+    "not_found": [
+      {
+        "section": "limited",
+        "what": "Any documented limited stage (a capped number of outside users, warnings or throttling) and how long it takes",
+        "checked": [
+          "https://developer.zendesk.com/documentation/marketplace/building-a-marketplace-app/set-up-a-global-oauth-client/",
+          "https://support.zendesk.com/hc/en-us/articles/9590471542170-Developer-update-Enhanced-security-guidelines-for-third-party-apps-integrations-and-bots"
+        ]
+      },
+      {
+        "section": "cost",
+        "what": "Any fee for the global OAuth client review, and an official turnaround time",
+        "checked": [
+          "https://developer.zendesk.com/documentation/marketplace/building-a-marketplace-app/set-up-a-global-oauth-client/",
+          "https://developer.zendesk.com/documentation/marketplace/"
+        ]
+      },
+      {
+        "section": "traction_gate",
+        "what": "Any install or customer count needed before a global OAuth client or Marketplace listing is approved",
+        "checked": [
+          "https://developer.zendesk.com/documentation/marketplace/",
+          "https://developer.zendesk.com/documentation/marketplace/building-a-marketplace-app/set-up-a-global-oauth-client/"
+        ]
+      },
+      {
+        "section": "customer_approval",
+        "what": "Whether an admin in the customer's Zendesk account must approve the app before it can connect",
+        "checked": [
+          "https://developer.zendesk.com/documentation/marketplace/building-a-marketplace-app/set-up-a-global-oauth-client/",
+          "https://support.zendesk.com/hc/en-us/articles/4408845965210-Using-OAuth-authentication-with-your-application"
+        ]
+      },
+      {
+        "section": "scopes",
+        "what": "Which scopes, if any, trigger extra review, and a scope tier classification for the default scopes",
+        "checked": [
+          "https://developer.zendesk.com/documentation/marketplace/building-a-marketplace-app/set-up-a-global-oauth-client/",
+          "https://docs.composio.dev/toolkits/zendesk.md"
+        ]
+      }
+    ],
+    "field_notes": [],
+    "official_domains": [
+      "developer.zendesk.com",
+      "support.zendesk.com",
+      "apps.zendesk.com",
+      "zendesk.com",
+      "docs.composio.dev"
+    ],
+    "run": {
+      "model": "claude-sonnet-5-5",
+      "cost_usd": 0.19581930000000003,
+      "seconds": 51.2
+    }
+  },
+  "body": {
+    "summary": {
+      "text": "Zendesk lets anyone create a local OAuth client, but an app for many customers' subdomains needs a global OAuth client that only Zendesk can create.",
+      "level": "docs",
+      "sources": [
+        {
+          "url": "https://developer.zendesk.com/documentation/marketplace/building-a-marketplace-app/set-up-a-global-oauth-client/",
+          "quote": "---\nmeta-description: Developer documentation for products at Zendesk\nmeta-generator: Gatsby 5.16.1\nmeta-og:description: Developer documentation for products at Zendesk\nmeta-og:title: Set up a global OAuth client\nmeta-og:type: website\nmeta-theme-color: #ffffff\nmeta-twitter:card: summary\nmeta-twitter:creator: @zendesk\nmeta-twitter:description: Developer documentation for products at Zendesk\nmeta-twitter:title: Set up a global OAuth client\nmeta-viewport: width=device-width, initial-scale=1, shrink-to-fit=no\nmeta-zd-site-verification: sqmumxplix7elko0w5is\ntitle: Set up a global OAuth client | Zendesk Developer Docs\n---\n\n[https://www.googletagmanager.com/ns.html?id=GTM-TTKJWLK](https://www.googletagmanager.com/ns.html?id=GTM-TTKJWLK)\n\n[zendev_horizontal](https://developer.zendesk.com/)\n\n[zendev_horizontal](https://developer.zendesk.com/)\n\n[Documentation](https://developer.zendesk.com/documentation/)[API Reference](https://developer.zendesk.com/api-reference/)\n\nSearch\n\n/\n\nMarketplaceBuilding a Marketplace app\n\n[Home](https://developer.zendesk.com/documentation/)\n\n- * ## Marketplace\n  * [Introduction](https://developer.zendesk.com/documentation/marketplace/)\n  * + ### Building a Marketplace app\n    + [Build and test your app](https://developer.zendesk.com/documentation/marketplace/building-a-marketplace-app/build-and-test-your-app/)\n    + [Migrating third-party integrations from Incremental APIs](https://developer.zendesk.com/documentation/marketplace/building-a-marketplace-app/incremental-third-party/)\n    + Set up a global OAuth client\n\n    + [Create app brand assets](https://developer.zendesk.com/documentation/marketplace/building-a-marketplace-app/create-app-brand-assets/)\n    + [Create content](https://developer.zendesk.com/documentation/marketplace/building-a-marketplace-app/create-content/)\n    + [Request header requirements for Marketplace apps](https://developer.zendesk.com/documentation/marketplace/building-a-marketplace-app/request-header-requirements-for-marketplace-apps/)\n  * + ### Building a Marketplace bot\n    + [Create bot brand assets](https://developer.zendesk.com/documentation/marketplace/building-a-marketplace-bot/create-bot-brand-assets/)\n    + [Request bot OAuth credentials](https://developer.zendesk.com/documentation/marketplace/building-a-marketplace-bot/request-bot-oauth-credentials/)\n  * + ### Building a Marketplace connector\n    + [What you need](https://developer.zendesk.com/documentation/marketplace/building-a-marketplace-connector/what-you-need/)\n    + [Set up publisher-managed OAuth](https://developer.zendesk.com/documentation/marketplace/building-a-marketplace-connector/set-up-publisher-managed-oauth/)\n    + [Build and test your connector](https://developer.zendesk.com/documentation/marketplace/building-a-marketplace-connector/build-and-test-your-connector/)\n    + [Package the connector bundle](https://developer.zendesk.com/documentation/marketplace/building-a-marketplace-connector/package-the-connector-bundle/)\n    + [Update and rotate credentials](https://developer.zendesk.com/documentation/marketplace/building-a-marketplace-connector/update-and-rotate-credentials/)\n    + [Troubleshooting](https://developer.zendesk.com/documentation/marketplace/building-a-marketplace-connector/troubleshooting/)\n    + [Security checklist](https://developer.zendesk.com/documentation/marketplace/building-a-marketplace-connector/security-checklist/)\n  * + ### Building a Marketplace theme\n    + [Build and test your theme](https://developer.zendesk.com/documentation/marketplace/building-a-marketplace-theme/build-and-test-your-theme/)\n    + [Create theme brand assets](https://developer.zendesk.com/documentation/marketplace/building-a-marketplace-theme/create-theme-brand-assets/)\n    + [Theme licenses](https://developer.zendesk.com/documentation/marketplace/building-a-marketplace-theme/theme-licenses/)\n  * + ### Publishing to the Marketplace\n    + [Set up a paid app or theme](https://developer.zendesk.com/documentation/marketplace/publishing-to-the-marketplace/set-up-paid-app-or-theme/)\n    + [Register your organization](https://developer.zendesk.com/documentation/marketplace/publishing-to-the-marketplace/register-your-organization/)\n    + [Create a Zendesk Marketplace profile](https://developer.zendesk.com/documentation/marketplace/publishing-to-the-marketplace/create-a-zendesk-marketplace-profile/)\n    + [Submit your app](https://developer.zendesk.com/documentation/marketplace/publishing-to-the-marketplace/submit-your-app/)\n    + [Submit your bot](https://developer.zendesk.com/documentation/marketplace/publishing-to-the-marketplace/submit-your-bot/)\n    + [Submit your theme](https://developer.zendesk.com/documentation/marketplace/publishing-to-the-marketplace/submit-your-theme/)\n    + [Submit your connector](https://developer.zendesk.com/documentation/marketplace/publishing-to-the-marketplace/submit-your-connector/)\n    + [Zendesk Partner media toolkit](https://developer.zendesk.com/documentation/marketplace/publishing-to-the-marketplace/zendesk-partner-media-toolkit/)\n    + [Copyright policy](https://developer.zendesk.com/documentation/marketplace/publishing-to-the-marketplace/copyright/)\n\n## On this page\n\n- [Set up a global OAuth client](https://developer.zendesk.com/documentation/marketplace/building-a-marketplace-app/set-up-a-global-oauth-client/#set-up-a-global-oauth-client)\n- [Requesting a global OAuth client](https://developer.zendesk.com/documentation/marketplace/building-a-marketplace-app/set-up-a-global-oauth-client/#requesting-a-global-oauth-client)\n- [Allowed scopes for global clients](https://developer.zendesk.com/documentation/marketplace/building-a-marketplace-app/set-up-a-global-oauth-client/#allowed-scopes-for-global-clients)\n- [Frequently asked questions](https://developer.zendesk.com/documentation/marketplace/building-a-marketplace-app/set-up-a-global-oauth-client/#frequently-asked-questions)\n\n# Set up a global OAuth client\n\n## On this page\n\n- [Set up a global OAuth client](https://developer.zendesk.com/documentation/marketplace/building-a-marketplace-app/set-up-a-global-oauth-client/#set-up-a-global-oauth-client)\n- [Requesting a global OAuth client](https://developer.zendesk.com/documentation/marketplace/building-a-marketplace-app/set-up-a-global-oauth-client/#requesting-a-global-oauth-client)\n- [Allowed scopes for global clients](https://developer.zendesk.com/documentation/marketplace/building-a-marketplace-app/set-up-a-global-oauth-client/#allowed-scopes-for-global-clients)\n- [Frequently asked questions](https://developer.zendesk.com/documentation/marketplace/building-a-marketplace-app/set-up-a-global-oauth-client/#frequently-asked-questions)\n\nCopy page\n\n## [#set-up-a-global-oauth-client](#set-up-a-global-oauth-client)Set up a global OAuth client\n\nIf you distribute a [public app or an integration app](https://developer.zendesk.com/documentation/marketplace/#what-is-the-zendesk-marketplace) to multiple Zendesk customers, you must use *global OAuth tokens* to authenticate requests. "
+        },
+        {
+          "url": "https://developer.zendesk.com/documentation/marketplace/building-a-marketplace-app/set-up-a-global-oauth-client/",
+          "quote": "You must request a global OAuth client from Zendesk to create global OAuth tokens. For security reasons, Zendesk doesn't allow developers to create their own global OAuth clients.\n\n"
+        }
+      ],
+      "checked_on": "2026-12-07",
+      "verify": "confirmed"
+    },
+    "tracks": [
+      {
+        "name": "Multi-customer app (global OAuth client)",
+        "scopes": [
+          "read",
+          "write",
+          "organizations",
+          "tickets",
+          "users",
+          "webhooks"
+        ],
+        "difficulty": "review_for_public_use",
+        "cost_to_unlimited": "unknown",
+        "stages": {
+          "own_account": {
+            "band": "minutes",
+            "time": {
+              "text": "No review: you create a local OAuth client in Admin Center yourself",
+              "level": "unverified",
+              "sources": [
+                {
+                  "url": "https://developer.zendesk.com/documentation/marketplace/building-a-marketplace-app/set-up-a-global-oauth-client/",
+                  "quote": "---\nmeta-description: Developer documentation for products at Zendesk\nmeta-generator: Gatsby 5.16.1\nmeta-og:description: Developer documentation for products at Zendesk\nmeta-og:title: Set up a global OAuth client\nmeta-og:type: website\nmeta-theme-color: #ffffff\nmeta-twitter:card: summary\nmeta-twitter:creator: @zendesk\nmeta-twitter:description: Developer documentation for products at Zendesk\nmeta-twitter:title: Set up a global OAuth client\nmeta-viewport: width=device-width, initial-scale=1, shrink-to-fit=no\nmeta-zd-site-verification: sqmumxplix7elko0w5is\ntitle: Set up a global OAuth client | Zendesk Developer Docs\n---\n\n[https://www.googletagmanager.com/ns.html?id=GTM-TTKJWLK](https://www.googletagmanager.com/ns.html?id=GTM-TTKJWLK)\n\n[zendev_horizontal](https://developer.zendesk.com/)\n\n[zendev_horizontal](https://developer.zendesk.com/)\n\n[Documentation](https://developer.zendesk.com/documentation/)[API Reference](https://developer.zendesk.com/api-reference/)\n\nSearch\n\n/\n\nMarketplaceBuilding a Marketplace app\n\n[Home](https://developer.zendesk.com/documentation/)\n\n- * ## Marketplace\n  * [Introduction](https://developer.zendesk.com/documentation/marketplace/)\n  * + ### Building a Marketplace app\n    + [Build and test your app](https://developer.zendesk.com/documentation/marketplace/building-a-marketplace-app/build-and-test-your-app/)\n    + [Migrating third-party integrations from Incremental APIs](https://developer.zendesk.com/documentation/marketplace/building-a-marketplace-app/incremental-third-party/)\n    + Set up a global OAuth client\n\n    + [Create app brand assets](https://developer.zendesk.com/documentation/marketplace/building-a-marketplace-app/create-app-brand-assets/)\n    + [Create content](https://developer.zendesk.com/documentation/marketplace/building-a-marketplace-app/create-content/)\n    + [Request header requirements for Marketplace apps](https://developer.zendesk.com/documentation/marketplace/building-a-marketplace-app/request-header-requirements-for-marketplace-apps/)\n  * + ### Building a Marketplace bot\n    + [Create bot brand assets](https://developer.zendesk.com/documentation/marketplace/building-a-marketplace-bot/create-bot-brand-assets/)\n    + [Request bot OAuth credentials](https://developer.zendesk.com/documentation/marketplace/building-a-marketplace-bot/request-bot-oauth-credentials/)\n  * + ### Building a Marketplace connector\n    + [What you need](https://developer.zendesk.com/documentation/marketplace/building-a-marketplace-connector/what-you-need/)\n    + [Set up publisher-managed OAuth](https://developer.zendesk.com/documentation/marketplace/building-a-marketplace-connector/set-up-publisher-managed-oauth/)\n    + [Build and test your connector](https://developer.zendesk.com/documentation/marketplace/building-a-marketplace-connector/build-and-test-your-connector/)\n    + [Package the connector bundle](https://developer.zendesk.com/documentation/marketplace/building-a-marketplace-connector/package-the-connector-bundle/)\n    + [Update and rotate credentials](https://developer.zendesk.com/documentation/marketplace/building-a-marketplace-connector/update-and-rotate-credentials/)\n    + [Troubleshooting](https://developer.zendesk.com/documentation/marketplace/building-a-marketplace-connector/troubleshooting/)\n    + [Security checklist](https://developer.zendesk.com/documentation/marketplace/building-a-marketplace-connector/security-checklist/)\n  * + ### Building a Marketplace theme\n    + [Build and test your theme](https://developer.zendesk.com/documentation/marketplace/building-a-marketplace-theme/build-and-test-your-theme/)\n    + [Create theme brand assets](https://developer.zendesk.com/documentation/marketplace/building-a-marketplace-theme/create-theme-brand-assets/)\n    + [Theme licenses](https://developer.zendesk.com/documentation/marketplace/building-a-marketplace-theme/theme-licenses/)\n  * + ### Publishing to the Marketplace\n    + [Set up a paid app or theme](https://developer.zendesk.com/documentation/marketplace/publishing-to-the-marketplace/set-up-paid-app-or-theme/)\n    + [Register your organization](https://developer.zendesk.com/documentation/marketplace/publishing-to-the-marketplace/register-your-organization/)\n    + [Create a Zendesk Marketplace profile](https://developer.zendesk.com/documentation/marketplace/publishing-to-the-marketplace/create-a-zendesk-marketplace-profile/)\n    + [Submit your app](https://developer.zendesk.com/documentation/marketplace/publishing-to-the-marketplace/submit-your-app/)\n    + [Submit your bot](https://developer.zendesk.com/documentation/marketplace/publishing-to-the-marketplace/submit-your-bot/)\n    + [Submit your theme](https://developer.zendesk.com/documentation/marketplace/publishing-to-the-marketplace/submit-your-theme/)\n    + [Submit your connector](https://developer.zendesk.com/documentation/marketplace/publishing-to-the-marketplace/submit-your-connector/)\n    + [Zendesk Partner media toolkit](https://developer.zendesk.com/documentation/marketplace/publishing-to-the-marketplace/zendesk-partner-media-toolkit/)\n    + [Copyright policy](https://developer.zendesk.com/documentation/marketplace/publishing-to-the-marketplace/copyright/)\n\n## On this page\n\n- [Set up a global OAuth client](https://developer.zendesk.com/documentation/marketplace/building-a-marketplace-app/set-up-a-global-oauth-client/#set-up-a-global-oauth-client)\n- [Requesting a global OAuth client](https://developer.zendesk.com/documentation/marketplace/building-a-marketplace-app/set-up-a-global-oauth-client/#requesting-a-global-oauth-client)\n- [Allowed scopes for global clients](https://developer.zendesk.com/documentation/marketplace/building-a-marketplace-app/set-up-a-global-oauth-client/#allowed-scopes-for-global-clients)\n- [Frequently asked questions](https://developer.zendesk.com/documentation/marketplace/building-a-marketplace-app/set-up-a-global-oauth-client/#frequently-asked-questions)\n\n# Set up a global OAuth client\n\n## On this page\n\n- [Set up a global OAuth client](https://developer.zendesk.com/documentation/marketplace/building-a-marketplace-app/set-up-a-global-oauth-client/#set-up-a-global-oauth-client)\n- [Requesting a global OAuth client](https://developer.zendesk.com/documentation/marketplace/building-a-marketplace-app/set-up-a-global-oauth-client/#requesting-a-global-oauth-client)\n- [Allowed scopes for global clients](https://developer.zendesk.com/documentation/marketplace/building-a-marketplace-app/set-up-a-global-oauth-client/#allowed-scopes-for-global-clients)\n- [Frequently asked questions](https://developer.zendesk.com/documentation/marketplace/building-a-marketplace-app/set-up-a-global-oauth-client/#frequently-asked-questions)\n\nCopy page\n\n## [#set-up-a-global-oauth-client](#set-up-a-global-oauth-client)Set up a global OAuth client\n\nIf you distribute a [public app or an integration app](https://developer.zendesk.com/documentation/marketplace/#what-is-the-zendesk-marketplace) to multiple Zendesk customers, you must use *global OAuth tokens* to authenticate requests. "
+                },
+                {
+                  "url": "https://developer.zendesk.com/documentation/marketplace/building-a-marketplace-app/set-up-a-global-oauth-client/",
+                  "quote": "You must request a global OAuth client from Zendesk to create global OAuth tokens. For security reasons, Zendesk doesn't allow developers to create their own global OAuth clients.\n\n"
+                },
+                {
+                  "url": "https://docs.composio.dev/toolkits/zendesk.md",
+                  "quote": "Sign in to Zendesk Admin Center at `https://<subdomain>.zendesk.com/admin/home`.\n"
+                },
+                {
+                  "url": "https://docs.composio.dev/toolkits/zendesk.md",
+                  "quote": "In the sidebar, click **Apps and integrations**, then **APIs**, and open the **OAuth clients** tab.\n"
+                },
+                {
+                  "url": "https://docs.composio.dev/toolkits/zendesk.md",
+                  "quote": "Click **Add OAuth client** and fill in the form:\n   - **Client Name**: for example, `Composio-Zendesk`.\n   "
+                }
+              ],
+              "checked_on": "2026-12-07",
+              "verify": "disputed"
+            },
+            "conditions": [
+              {
+                "text": "A local client works for a single Zendesk account",
+                "level": "docs",
+                "sources": [
+                  {
+                    "url": "https://support.zendesk.com/hc/en-us/articles/4408845965210-Using-OAuth-authentication-with-your-application",
+                    "quote": "Note: This section describes how to set up an OAuth client for users of one Zendesk account. If your application will interact not only with one Zende..."
+                  }
+                ],
+                "checked_on": "2026-12-07",
+                "verify": "confirmed"
+              }
+            ]
+          },
+          "limited": {
+            "band": "not_applicable",
+            "time": {
+              "text": "No documented limited stage for outside users on a local client",
+              "level": "unverified",
+              "sources": [
+                {
+                  "url": "https://support.zendesk.com/hc/en-us/articles/9590471542170-Developer-update-Enhanced-security-guidelines-for-third-party-apps-integrations-and-bots",
+                  "quote": "- It is not permissible for any third-party app, integration or bot (whether it’s listed on the Zendesk Marketplace or not) to use a customer’s API cr..."
+                }
+              ],
+              "checked_on": "2026-12-07",
+              "verify": "downgraded"
+            },
+            "conditions": []
+          },
+          "unlimited": {
+            "band": "weeks",
+            "time": {
+              "text": "A third-party guide says Zendesk typically reviews a global OAuth request within 1 week, after a sponsored account has been approved. It is not an official figure.",
+              "level": "community",
+              "sources": [
+                {
+                  "url": "https://docs.arcade.dev/en/references/auth-providers/zendesk",
+                  "quote": "- First, you will need to request a sponsored and wait for approval from Zendesk.\n\n"
+                },
+                {
+                  "url": "https://docs.arcade.dev/en/references/auth-providers/zendesk",
+                  "quote": "Zendesk will typically review your request within 1 week."
+                }
+              ],
+              "checked_on": "2026-12-07",
+              "verify": "confirmed"
+            },
+            "conditions": [
+              {
+                "text": "You need a sponsored developer account whose subdomain starts with d3v-",
+                "level": "docs",
+                "sources": [
+                  {
+                    "url": "https://developer.zendesk.com/documentation/marketplace/building-a-marketplace-app/set-up-a-global-oauth-client/",
+                    "quote": "Ensure the subdomain includes the prefix `d3v-`. Submissions from non-d3v- accounts aren't accepted. "
+                  },
+                  {
+                    "url": "https://developer.zendesk.com/documentation/marketplace/building-a-marketplace-app/set-up-a-global-oauth-client/",
+                    "quote": "To request a sponsored developer account, see [Getting a trial or sponsored account for development](https://developer.zendesk.com/documentation/api-basics/getting-started/getting-a-trial-or-sponsored-account-for-development/).\n\n"
+                  }
+                ],
+                "checked_on": "2026-12-07",
+                "verify": "confirmed"
+              },
+              {
+                "text": "Zendesk converts your local OAuth client to a global OAuth client if the request is approved",
+                "level": "docs",
+                "sources": [
+                  {
+                    "url": "https://developer.zendesk.com/documentation/marketplace/building-a-marketplace-app/set-up-a-global-oauth-client/",
+                    "quote": "If the request is approved, Zendesk converts your local OAuth client to a global OAuth client.\n\n"
+                  }
+                ],
+                "checked_on": "2026-12-07",
+                "verify": "confirmed"
+              }
+            ]
+          }
+        },
+        "traction_gate": []
+      }
+    ],
+    "composio": {
+      "today": {
+        "text": "Use the Composio managed OAuth app for Zendesk. Users enter their Zendesk subdomain when connecting.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/zendesk.md",
+            "quote": "---\ncanonical_url: \"https://docs.composio.dev/toolkits/zendesk\"\nmarkdown_url: \"https://docs.composio.dev/toolkits/zendesk.md\"\nproduct: \"platform\"\nversion: null\nlast_updated: null\n---\n\n# Zendesk\n\nZendesk provides customer support software with ticketing, live chat, and knowledge base features, enabling efficient helpdesk operations and customer engagement\n\n- **Category:** crm\n- **Auth:** OAUTH2\n- **Composio-managed OAuth available?** Yes\n- **Tools:** 484\n- **Triggers:** 2\n- **Slug:** `ZENDESK`\n- **Version:** 20261120_00\n\n## Frequently Asked Questions\n\n### How do I set up custom OAuth credentials for Zendesk?\n\n"
+          },
+          {
+            "url": "https://docs.composio.dev/toolkits/zendesk.md",
+            "quote": "Click **Connect Account** and enter your Zendesk subdomain, the part before `.zendesk.com` (for example `acme` in `acme.zendesk.com`).\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "downgraded"
+      },
+      "move_when": {
+        "text": "Move to your own OAuth client only after Zendesk approves your global client, if your app serves customers on many subdomains.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://developer.zendesk.com/documentation/marketplace/building-a-marketplace-app/set-up-a-global-oauth-client/",
+            "quote": "---\nmeta-description: Developer documentation for products at Zendesk\nmeta-generator: Gatsby 5.16.1\nmeta-og:description: Developer documentation for products at Zendesk\nmeta-og:title: Set up a global OAuth client\nmeta-og:type: website\nmeta-theme-color: #ffffff\nmeta-twitter:card: summary\nmeta-twitter:creator: @zendesk\nmeta-twitter:description: Developer documentation for products at Zendesk\nmeta-twitter:title: Set up a global OAuth client\nmeta-viewport: width=device-width, initial-scale=1, shrink-to-fit=no\nmeta-zd-site-verification: sqmumxplix7elko0w5is\ntitle: Set up a global OAuth client | Zendesk Developer Docs\n---\n\n[https://www.googletagmanager.com/ns.html?id=GTM-TTKJWLK](https://www.googletagmanager.com/ns.html?id=GTM-TTKJWLK)\n\n[zendev_horizontal](https://developer.zendesk.com/)\n\n[zendev_horizontal](https://developer.zendesk.com/)\n\n[Documentation](https://developer.zendesk.com/documentation/)[API Reference](https://developer.zendesk.com/api-reference/)\n\nSearch\n\n/\n\nMarketplaceBuilding a Marketplace app\n\n[Home](https://developer.zendesk.com/documentation/)\n\n- * ## Marketplace\n  * [Introduction](https://developer.zendesk.com/documentation/marketplace/)\n  * + ### Building a Marketplace app\n    + [Build and test your app](https://developer.zendesk.com/documentation/marketplace/building-a-marketplace-app/build-and-test-your-app/)\n    + [Migrating third-party integrations from Incremental APIs](https://developer.zendesk.com/documentation/marketplace/building-a-marketplace-app/incremental-third-party/)\n    + Set up a global OAuth client\n\n    + [Create app brand assets](https://developer.zendesk.com/documentation/marketplace/building-a-marketplace-app/create-app-brand-assets/)\n    + [Create content](https://developer.zendesk.com/documentation/marketplace/building-a-marketplace-app/create-content/)\n    + [Request header requirements for Marketplace apps](https://developer.zendesk.com/documentation/marketplace/building-a-marketplace-app/request-header-requirements-for-marketplace-apps/)\n  * + ### Building a Marketplace bot\n    + [Create bot brand assets](https://developer.zendesk.com/documentation/marketplace/building-a-marketplace-bot/create-bot-brand-assets/)\n    + [Request bot OAuth credentials](https://developer.zendesk.com/documentation/marketplace/building-a-marketplace-bot/request-bot-oauth-credentials/)\n  * + ### Building a Marketplace connector\n    + [What you need](https://developer.zendesk.com/documentation/marketplace/building-a-marketplace-connector/what-you-need/)\n    + [Set up publisher-managed OAuth](https://developer.zendesk.com/documentation/marketplace/building-a-marketplace-connector/set-up-publisher-managed-oauth/)\n    + [Build and test your connector](https://developer.zendesk.com/documentation/marketplace/building-a-marketplace-connector/build-and-test-your-connector/)\n    + [Package the connector bundle](https://developer.zendesk.com/documentation/marketplace/building-a-marketplace-connector/package-the-connector-bundle/)\n    + [Update and rotate credentials](https://developer.zendesk.com/documentation/marketplace/building-a-marketplace-connector/update-and-rotate-credentials/)\n    + [Troubleshooting](https://developer.zendesk.com/documentation/marketplace/building-a-marketplace-connector/troubleshooting/)\n    + [Security checklist](https://developer.zendesk.com/documentation/marketplace/building-a-marketplace-connector/security-checklist/)\n  * + ### Building a Marketplace theme\n    + [Build and test your theme](https://developer.zendesk.com/documentation/marketplace/building-a-marketplace-theme/build-and-test-your-theme/)\n    + [Create theme brand assets](https://developer.zendesk.com/documentation/marketplace/building-a-marketplace-theme/create-theme-brand-assets/)\n    + [Theme licenses](https://developer.zendesk.com/documentation/marketplace/building-a-marketplace-theme/theme-licenses/)\n  * + ### Publishing to the Marketplace\n    + [Set up a paid app or theme](https://developer.zendesk.com/documentation/marketplace/publishing-to-the-marketplace/set-up-paid-app-or-theme/)\n    + [Register your organization](https://developer.zendesk.com/documentation/marketplace/publishing-to-the-marketplace/register-your-organization/)\n    + [Create a Zendesk Marketplace profile](https://developer.zendesk.com/documentation/marketplace/publishing-to-the-marketplace/create-a-zendesk-marketplace-profile/)\n    + [Submit your app](https://developer.zendesk.com/documentation/marketplace/publishing-to-the-marketplace/submit-your-app/)\n    + [Submit your bot](https://developer.zendesk.com/documentation/marketplace/publishing-to-the-marketplace/submit-your-bot/)\n    + [Submit your theme](https://developer.zendesk.com/documentation/marketplace/publishing-to-the-marketplace/submit-your-theme/)\n    + [Submit your connector](https://developer.zendesk.com/documentation/marketplace/publishing-to-the-marketplace/submit-your-connector/)\n    + [Zendesk Partner media toolkit](https://developer.zendesk.com/documentation/marketplace/publishing-to-the-marketplace/zendesk-partner-media-toolkit/)\n    + [Copyright policy](https://developer.zendesk.com/documentation/marketplace/publishing-to-the-marketplace/copyright/)\n\n## On this page\n\n- [Set up a global OAuth client](https://developer.zendesk.com/documentation/marketplace/building-a-marketplace-app/set-up-a-global-oauth-client/#set-up-a-global-oauth-client)\n- [Requesting a global OAuth client](https://developer.zendesk.com/documentation/marketplace/building-a-marketplace-app/set-up-a-global-oauth-client/#requesting-a-global-oauth-client)\n- [Allowed scopes for global clients](https://developer.zendesk.com/documentation/marketplace/building-a-marketplace-app/set-up-a-global-oauth-client/#allowed-scopes-for-global-clients)\n- [Frequently asked questions](https://developer.zendesk.com/documentation/marketplace/building-a-marketplace-app/set-up-a-global-oauth-client/#frequently-asked-questions)\n\n# Set up a global OAuth client\n\n## On this page\n\n- [Set up a global OAuth client](https://developer.zendesk.com/documentation/marketplace/building-a-marketplace-app/set-up-a-global-oauth-client/#set-up-a-global-oauth-client)\n- [Requesting a global OAuth client](https://developer.zendesk.com/documentation/marketplace/building-a-marketplace-app/set-up-a-global-oauth-client/#requesting-a-global-oauth-client)\n- [Allowed scopes for global clients](https://developer.zendesk.com/documentation/marketplace/building-a-marketplace-app/set-up-a-global-oauth-client/#allowed-scopes-for-global-clients)\n- [Frequently asked questions](https://developer.zendesk.com/documentation/marketplace/building-a-marketplace-app/set-up-a-global-oauth-client/#frequently-asked-questions)\n\nCopy page\n\n## [#set-up-a-global-oauth-client](#set-up-a-global-oauth-client)Set up a global OAuth client\n\nIf you distribute a [public app or an integration app](https://developer.zendesk.com/documentation/marketplace/#what-is-the-zendesk-marketplace) to multiple Zendesk customers, you must use *global OAuth tokens* to authenticate requests. "
+          },
+          {
+            "url": "https://developer.zendesk.com/documentation/marketplace/building-a-marketplace-app/set-up-a-global-oauth-client/",
+            "quote": "You must request a global OAuth client from Zendesk to create global OAuth tokens. For security reasons, Zendesk doesn't allow developers to create their own global OAuth clients.\n\n"
+          },
+          {
+            "url": "https://developer.zendesk.com/documentation/marketplace/building-a-marketplace-app/set-up-a-global-oauth-client/",
+            "quote": "If the request is approved, Zendesk converts your local OAuth client to a global OAuth client.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "downgraded"
+      },
+      "own_vs_managed": {
+        "text": "Your own client is no better for multi-customer use until Zendesk approves a global client. Moving off the managed app forces every user to reconnect.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://developer.zendesk.com/documentation/marketplace/building-a-marketplace-app/set-up-a-global-oauth-client/",
+            "quote": "---\nmeta-description: Developer documentation for products at Zendesk\nmeta-generator: Gatsby 5.16.1\nmeta-og:description: Developer documentation for products at Zendesk\nmeta-og:title: Set up a global OAuth client\nmeta-og:type: website\nmeta-theme-color: #ffffff\nmeta-twitter:card: summary\nmeta-twitter:creator: @zendesk\nmeta-twitter:description: Developer documentation for products at Zendesk\nmeta-twitter:title: Set up a global OAuth client\nmeta-viewport: width=device-width, initial-scale=1, shrink-to-fit=no\nmeta-zd-site-verification: sqmumxplix7elko0w5is\ntitle: Set up a global OAuth client | Zendesk Developer Docs\n---\n\n[https://www.googletagmanager.com/ns.html?id=GTM-TTKJWLK](https://www.googletagmanager.com/ns.html?id=GTM-TTKJWLK)\n\n[zendev_horizontal](https://developer.zendesk.com/)\n\n[zendev_horizontal](https://developer.zendesk.com/)\n\n[Documentation](https://developer.zendesk.com/documentation/)[API Reference](https://developer.zendesk.com/api-reference/)\n\nSearch\n\n/\n\nMarketplaceBuilding a Marketplace app\n\n[Home](https://developer.zendesk.com/documentation/)\n\n- * ## Marketplace\n  * [Introduction](https://developer.zendesk.com/documentation/marketplace/)\n  * + ### Building a Marketplace app\n    + [Build and test your app](https://developer.zendesk.com/documentation/marketplace/building-a-marketplace-app/build-and-test-your-app/)\n    + [Migrating third-party integrations from Incremental APIs](https://developer.zendesk.com/documentation/marketplace/building-a-marketplace-app/incremental-third-party/)\n    + Set up a global OAuth client\n\n    + [Create app brand assets](https://developer.zendesk.com/documentation/marketplace/building-a-marketplace-app/create-app-brand-assets/)\n    + [Create content](https://developer.zendesk.com/documentation/marketplace/building-a-marketplace-app/create-content/)\n    + [Request header requirements for Marketplace apps](https://developer.zendesk.com/documentation/marketplace/building-a-marketplace-app/request-header-requirements-for-marketplace-apps/)\n  * + ### Building a Marketplace bot\n    + [Create bot brand assets](https://developer.zendesk.com/documentation/marketplace/building-a-marketplace-bot/create-bot-brand-assets/)\n    + [Request bot OAuth credentials](https://developer.zendesk.com/documentation/marketplace/building-a-marketplace-bot/request-bot-oauth-credentials/)\n  * + ### Building a Marketplace connector\n    + [What you need](https://developer.zendesk.com/documentation/marketplace/building-a-marketplace-connector/what-you-need/)\n    + [Set up publisher-managed OAuth](https://developer.zendesk.com/documentation/marketplace/building-a-marketplace-connector/set-up-publisher-managed-oauth/)\n    + [Build and test your connector](https://developer.zendesk.com/documentation/marketplace/building-a-marketplace-connector/build-and-test-your-connector/)\n    + [Package the connector bundle](https://developer.zendesk.com/documentation/marketplace/building-a-marketplace-connector/package-the-connector-bundle/)\n    + [Update and rotate credentials](https://developer.zendesk.com/documentation/marketplace/building-a-marketplace-connector/update-and-rotate-credentials/)\n    + [Troubleshooting](https://developer.zendesk.com/documentation/marketplace/building-a-marketplace-connector/troubleshooting/)\n    + [Security checklist](https://developer.zendesk.com/documentation/marketplace/building-a-marketplace-connector/security-checklist/)\n  * + ### Building a Marketplace theme\n    + [Build and test your theme](https://developer.zendesk.com/documentation/marketplace/building-a-marketplace-theme/build-and-test-your-theme/)\n    + [Create theme brand assets](https://developer.zendesk.com/documentation/marketplace/building-a-marketplace-theme/create-theme-brand-assets/)\n    + [Theme licenses](https://developer.zendesk.com/documentation/marketplace/building-a-marketplace-theme/theme-licenses/)\n  * + ### Publishing to the Marketplace\n    + [Set up a paid app or theme](https://developer.zendesk.com/documentation/marketplace/publishing-to-the-marketplace/set-up-paid-app-or-theme/)\n    + [Register your organization](https://developer.zendesk.com/documentation/marketplace/publishing-to-the-marketplace/register-your-organization/)\n    + [Create a Zendesk Marketplace profile](https://developer.zendesk.com/documentation/marketplace/publishing-to-the-marketplace/create-a-zendesk-marketplace-profile/)\n    + [Submit your app](https://developer.zendesk.com/documentation/marketplace/publishing-to-the-marketplace/submit-your-app/)\n    + [Submit your bot](https://developer.zendesk.com/documentation/marketplace/publishing-to-the-marketplace/submit-your-bot/)\n    + [Submit your theme](https://developer.zendesk.com/documentation/marketplace/publishing-to-the-marketplace/submit-your-theme/)\n    + [Submit your connector](https://developer.zendesk.com/documentation/marketplace/publishing-to-the-marketplace/submit-your-connector/)\n    + [Zendesk Partner media toolkit](https://developer.zendesk.com/documentation/marketplace/publishing-to-the-marketplace/zendesk-partner-media-toolkit/)\n    + [Copyright policy](https://developer.zendesk.com/documentation/marketplace/publishing-to-the-marketplace/copyright/)\n\n## On this page\n\n- [Set up a global OAuth client](https://developer.zendesk.com/documentation/marketplace/building-a-marketplace-app/set-up-a-global-oauth-client/#set-up-a-global-oauth-client)\n- [Requesting a global OAuth client](https://developer.zendesk.com/documentation/marketplace/building-a-marketplace-app/set-up-a-global-oauth-client/#requesting-a-global-oauth-client)\n- [Allowed scopes for global clients](https://developer.zendesk.com/documentation/marketplace/building-a-marketplace-app/set-up-a-global-oauth-client/#allowed-scopes-for-global-clients)\n- [Frequently asked questions](https://developer.zendesk.com/documentation/marketplace/building-a-marketplace-app/set-up-a-global-oauth-client/#frequently-asked-questions)\n\n# Set up a global OAuth client\n\n## On this page\n\n- [Set up a global OAuth client](https://developer.zendesk.com/documentation/marketplace/building-a-marketplace-app/set-up-a-global-oauth-client/#set-up-a-global-oauth-client)\n- [Requesting a global OAuth client](https://developer.zendesk.com/documentation/marketplace/building-a-marketplace-app/set-up-a-global-oauth-client/#requesting-a-global-oauth-client)\n- [Allowed scopes for global clients](https://developer.zendesk.com/documentation/marketplace/building-a-marketplace-app/set-up-a-global-oauth-client/#allowed-scopes-for-global-clients)\n- [Frequently asked questions](https://developer.zendesk.com/documentation/marketplace/building-a-marketplace-app/set-up-a-global-oauth-client/#frequently-asked-questions)\n\nCopy page\n\n## [#set-up-a-global-oauth-client](#set-up-a-global-oauth-client)Set up a global OAuth client\n\nIf you distribute a [public app or an integration app](https://developer.zendesk.com/documentation/marketplace/#what-is-the-zendesk-marketplace) to multiple Zendesk customers, you must use *global OAuth tokens* to authenticate requests. "
+          },
+          {
+            "url": "https://developer.zendesk.com/documentation/marketplace/building-a-marketplace-app/set-up-a-global-oauth-client/",
+            "quote": "For security reasons, Zendesk doesn't allow developers to create their own global OAuth clients.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "downgraded"
+      }
+    },
+    "cost": [],
+    "listing": [
+      {
+        "text": "Apps built for distribution to multiple Zendesk customers must be submitted to the Zendesk Marketplace for review and approval.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://support.zendesk.com/hc/en-us/articles/9590471542170-Developer-update-Enhanced-security-guidelines-for-third-party-apps-integrations-and-bots",
+            "quote": "- All apps and integrations built for distribution to multiple Zendesk customers must be submitted to the Zendesk Marketplace for review and approval...."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "The Marketplace listing must disclose what Zendesk data the app accesses and why.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://developer.zendesk.com/documentation/marketplace/",
+            "quote": "- Disclose in the Marketplace listing what Zendesk data the public or integration app will be accessing and for what purpose.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      }
+    ],
+    "customer_approval": [],
+    "steps": [
+      {
+        "actor": "you",
+        "stage": "own_account",
+        "time": "minutes",
+        "claim": {
+          "text": "Create a local OAuth client in Admin Center under Apps and integrations, APIs, OAuth clients.",
+          "level": "community",
+          "sources": [
+            {
+              "url": "https://docs.composio.dev/toolkits/zendesk.md",
+              "quote": "Sign in to Zendesk Admin Center at `https://<subdomain>.zendesk.com/admin/home`.\n"
+            },
+            {
+              "url": "https://docs.composio.dev/toolkits/zendesk.md",
+              "quote": "In the sidebar, click **Apps and integrations**, then **APIs**, and open the **OAuth clients** tab.\n"
+            },
+            {
+              "url": "https://docs.composio.dev/toolkits/zendesk.md",
+              "quote": "Click **Add OAuth client** and fill in the form:\n   - **Client Name**: for example, `Composio-Zendesk`.\n   "
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "actor": "agent",
+        "stage": "own_account",
+        "time": "minutes",
+        "claim": {
+          "text": "The local OAuth client can also be created through the api/v2/oauth/clients endpoint.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://support.zendesk.com/hc/en-us/articles/4408845965210-Using-OAuth-authentication-with-your-application",
+              "quote": "### Understanding client kinds\n\nWhile the kind property is not required for OAuth clients created with the api/v2/oauth/clients endpoint, Zendesk reco..."
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "unreachable"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "unlimited",
+        "time": "unknown",
+        "claim": {
+          "text": "Get a sponsored developer account whose subdomain starts with d3v-.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://developer.zendesk.com/documentation/marketplace/building-a-marketplace-app/set-up-a-global-oauth-client/",
+              "quote": "Ensure the subdomain includes the prefix `d3v-`. Submissions from non-d3v- accounts aren't accepted. "
+            },
+            {
+              "url": "https://developer.zendesk.com/documentation/marketplace/building-a-marketplace-app/set-up-a-global-oauth-client/",
+              "quote": "To request a sponsored developer account, see [Getting a trial or sponsored account for development](https://developer.zendesk.com/documentation/api-basics/getting-started/getting-a-trial-or-sponsored-account-for-development/).\n\n"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "unlimited",
+        "time": "minutes",
+        "claim": {
+          "text": "Give the local client an identifier starting with zdg- and fill in every field, including optional ones.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://developer.zendesk.com/documentation/marketplace/building-a-marketplace-app/set-up-a-global-oauth-client/",
+              "quote": "Note the following requirements when setting up your client:\n\n   - **Unique Identifier prefix**: Ensure your Unique Identifier is prefixed with the string \"zdg-\". "
+            },
+            {
+              "url": "https://developer.zendesk.com/documentation/marketplace/building-a-marketplace-app/set-up-a-global-oauth-client/",
+              "quote": "- **Complete all fields**: Make sure all fields are completed for the local client. Even if a field is labeled optional, it is required for global clients.\n\n   "
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "unlimited",
+        "time": "minutes",
+        "claim": {
+          "text": "Note the client secret and identifier first, because you lose access to the client administration page after conversion.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://developer.zendesk.com/documentation/marketplace/building-a-marketplace-app/set-up-a-global-oauth-client/",
+              "quote": "**Note**: Make sure you note down the secret and the identifier before making your request. You will lose access to the client administration page after the local client is converted to a global client.\n\n"
+            },
+            {
+              "url": "https://developer.zendesk.com/documentation/marketplace/building-a-marketplace-app/set-up-a-global-oauth-client/",
+              "quote": "It can only be edited by our Marketplace Operations Team. "
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "unlimited",
+        "time": "minutes",
+        "claim": {
+          "text": "File the request in the Marketplace portal under Global OAuth, with Request new OAuth.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://developer.zendesk.com/documentation/marketplace/building-a-marketplace-app/set-up-a-global-oauth-client/",
+              "quote": "Sign in to the [Zendesk Marketplace portal](https://apps.zendesk.com). Select **Global OAuth** from the menu on the left side, and then click the **Request new OAuth** button.\n\n   "
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "actor": "wait",
+        "stage": "unlimited",
+        "time": "1 week",
+        "claim": {
+          "text": "A third-party guide says Zendesk typically reviews the request within 1 week.",
+          "level": "community",
+          "sources": [
+            {
+              "url": "https://docs.arcade.dev/en/references/auth-providers/zendesk",
+              "quote": "- First, you will need to request a sponsored and wait for approval from Zendesk.\n\n"
+            },
+            {
+              "url": "https://docs.arcade.dev/en/references/auth-providers/zendesk",
+              "quote": "Zendesk will typically review your request within 1 week."
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      }
+    ],
+    "requirements": [
+      {
+        "item": "Sponsored developer account with d3v- subdomain",
+        "need": "required",
+        "claim": {
+          "text": "The request form needs a subdomain with the d3v- prefix, and other accounts aren't accepted.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://developer.zendesk.com/documentation/marketplace/building-a-marketplace-app/set-up-a-global-oauth-client/",
+              "quote": "Ensure the subdomain includes the prefix `d3v-`. Submissions from non-d3v- accounts aren't accepted. "
+            },
+            {
+              "url": "https://developer.zendesk.com/documentation/marketplace/building-a-marketplace-app/set-up-a-global-oauth-client/",
+              "quote": "To request a sponsored developer account, see [Getting a trial or sponsored account for development](https://developer.zendesk.com/documentation/api-basics/getting-started/getting-a-trial-or-sponsored-account-for-development/).\n\n"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "item": "Global OAuth client for multi-customer apps",
+        "need": "required",
+        "claim": {
+          "text": "Apps distributed to multiple Zendesk customers must use global OAuth tokens, requested from Zendesk.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://developer.zendesk.com/documentation/marketplace/building-a-marketplace-app/set-up-a-global-oauth-client/",
+              "quote": "---\nmeta-description: Developer documentation for products at Zendesk\nmeta-generator: Gatsby 5.16.1\nmeta-og:description: Developer documentation for products at Zendesk\nmeta-og:title: Set up a global OAuth client\nmeta-og:type: website\nmeta-theme-color: #ffffff\nmeta-twitter:card: summary\nmeta-twitter:creator: @zendesk\nmeta-twitter:description: Developer documentation for products at Zendesk\nmeta-twitter:title: Set up a global OAuth client\nmeta-viewport: width=device-width, initial-scale=1, shrink-to-fit=no\nmeta-zd-site-verification: sqmumxplix7elko0w5is\ntitle: Set up a global OAuth client | Zendesk Developer Docs\n---\n\n[https://www.googletagmanager.com/ns.html?id=GTM-TTKJWLK](https://www.googletagmanager.com/ns.html?id=GTM-TTKJWLK)\n\n[zendev_horizontal](https://developer.zendesk.com/)\n\n[zendev_horizontal](https://developer.zendesk.com/)\n\n[Documentation](https://developer.zendesk.com/documentation/)[API Reference](https://developer.zendesk.com/api-reference/)\n\nSearch\n\n/\n\nMarketplaceBuilding a Marketplace app\n\n[Home](https://developer.zendesk.com/documentation/)\n\n- * ## Marketplace\n  * [Introduction](https://developer.zendesk.com/documentation/marketplace/)\n  * + ### Building a Marketplace app\n    + [Build and test your app](https://developer.zendesk.com/documentation/marketplace/building-a-marketplace-app/build-and-test-your-app/)\n    + [Migrating third-party integrations from Incremental APIs](https://developer.zendesk.com/documentation/marketplace/building-a-marketplace-app/incremental-third-party/)\n    + Set up a global OAuth client\n\n    + [Create app brand assets](https://developer.zendesk.com/documentation/marketplace/building-a-marketplace-app/create-app-brand-assets/)\n    + [Create content](https://developer.zendesk.com/documentation/marketplace/building-a-marketplace-app/create-content/)\n    + [Request header requirements for Marketplace apps](https://developer.zendesk.com/documentation/marketplace/building-a-marketplace-app/request-header-requirements-for-marketplace-apps/)\n  * + ### Building a Marketplace bot\n    + [Create bot brand assets](https://developer.zendesk.com/documentation/marketplace/building-a-marketplace-bot/create-bot-brand-assets/)\n    + [Request bot OAuth credentials](https://developer.zendesk.com/documentation/marketplace/building-a-marketplace-bot/request-bot-oauth-credentials/)\n  * + ### Building a Marketplace connector\n    + [What you need](https://developer.zendesk.com/documentation/marketplace/building-a-marketplace-connector/what-you-need/)\n    + [Set up publisher-managed OAuth](https://developer.zendesk.com/documentation/marketplace/building-a-marketplace-connector/set-up-publisher-managed-oauth/)\n    + [Build and test your connector](https://developer.zendesk.com/documentation/marketplace/building-a-marketplace-connector/build-and-test-your-connector/)\n    + [Package the connector bundle](https://developer.zendesk.com/documentation/marketplace/building-a-marketplace-connector/package-the-connector-bundle/)\n    + [Update and rotate credentials](https://developer.zendesk.com/documentation/marketplace/building-a-marketplace-connector/update-and-rotate-credentials/)\n    + [Troubleshooting](https://developer.zendesk.com/documentation/marketplace/building-a-marketplace-connector/troubleshooting/)\n    + [Security checklist](https://developer.zendesk.com/documentation/marketplace/building-a-marketplace-connector/security-checklist/)\n  * + ### Building a Marketplace theme\n    + [Build and test your theme](https://developer.zendesk.com/documentation/marketplace/building-a-marketplace-theme/build-and-test-your-theme/)\n    + [Create theme brand assets](https://developer.zendesk.com/documentation/marketplace/building-a-marketplace-theme/create-theme-brand-assets/)\n    + [Theme licenses](https://developer.zendesk.com/documentation/marketplace/building-a-marketplace-theme/theme-licenses/)\n  * + ### Publishing to the Marketplace\n    + [Set up a paid app or theme](https://developer.zendesk.com/documentation/marketplace/publishing-to-the-marketplace/set-up-paid-app-or-theme/)\n    + [Register your organization](https://developer.zendesk.com/documentation/marketplace/publishing-to-the-marketplace/register-your-organization/)\n    + [Create a Zendesk Marketplace profile](https://developer.zendesk.com/documentation/marketplace/publishing-to-the-marketplace/create-a-zendesk-marketplace-profile/)\n    + [Submit your app](https://developer.zendesk.com/documentation/marketplace/publishing-to-the-marketplace/submit-your-app/)\n    + [Submit your bot](https://developer.zendesk.com/documentation/marketplace/publishing-to-the-marketplace/submit-your-bot/)\n    + [Submit your theme](https://developer.zendesk.com/documentation/marketplace/publishing-to-the-marketplace/submit-your-theme/)\n    + [Submit your connector](https://developer.zendesk.com/documentation/marketplace/publishing-to-the-marketplace/submit-your-connector/)\n    + [Zendesk Partner media toolkit](https://developer.zendesk.com/documentation/marketplace/publishing-to-the-marketplace/zendesk-partner-media-toolkit/)\n    + [Copyright policy](https://developer.zendesk.com/documentation/marketplace/publishing-to-the-marketplace/copyright/)\n\n## On this page\n\n- [Set up a global OAuth client](https://developer.zendesk.com/documentation/marketplace/building-a-marketplace-app/set-up-a-global-oauth-client/#set-up-a-global-oauth-client)\n- [Requesting a global OAuth client](https://developer.zendesk.com/documentation/marketplace/building-a-marketplace-app/set-up-a-global-oauth-client/#requesting-a-global-oauth-client)\n- [Allowed scopes for global clients](https://developer.zendesk.com/documentation/marketplace/building-a-marketplace-app/set-up-a-global-oauth-client/#allowed-scopes-for-global-clients)\n- [Frequently asked questions](https://developer.zendesk.com/documentation/marketplace/building-a-marketplace-app/set-up-a-global-oauth-client/#frequently-asked-questions)\n\n# Set up a global OAuth client\n\n## On this page\n\n- [Set up a global OAuth client](https://developer.zendesk.com/documentation/marketplace/building-a-marketplace-app/set-up-a-global-oauth-client/#set-up-a-global-oauth-client)\n- [Requesting a global OAuth client](https://developer.zendesk.com/documentation/marketplace/building-a-marketplace-app/set-up-a-global-oauth-client/#requesting-a-global-oauth-client)\n- [Allowed scopes for global clients](https://developer.zendesk.com/documentation/marketplace/building-a-marketplace-app/set-up-a-global-oauth-client/#allowed-scopes-for-global-clients)\n- [Frequently asked questions](https://developer.zendesk.com/documentation/marketplace/building-a-marketplace-app/set-up-a-global-oauth-client/#frequently-asked-questions)\n\nCopy page\n\n## [#set-up-a-global-oauth-client](#set-up-a-global-oauth-client)Set up a global OAuth client\n\nIf you distribute a [public app or an integration app](https://developer.zendesk.com/documentation/marketplace/#what-is-the-zendesk-marketplace) to multiple Zendesk customers, you must use *global OAuth tokens* to authenticate requests. "
+            },
+            {
+              "url": "https://developer.zendesk.com/documentation/marketplace/building-a-marketplace-app/set-up-a-global-oauth-client/",
+              "quote": "You must request a global OAuth client from Zendesk to create global OAuth tokens. For security reasons, Zendesk doesn't allow developers to create their own global OAuth clients.\n\n"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "item": "Global OAuth client for internal-use apps",
+        "need": "not_required",
+        "claim": {
+          "text": "The global-client requirement doesn't apply to applications built for internal use.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://developer.zendesk.com/documentation/marketplace/building-a-marketplace-app/set-up-a-global-oauth-client/",
+              "quote": "This requirement doesn't apply if you're developing applications or integrations for internal use.\n\n"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "item": "Custom headers on integration apps",
+        "need": "depends",
+        "claim": {
+          "text": "Integration apps must use a global OAuth client, and each API call must carry headers naming the integration, organization ID and Marketplace app ID.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://support.zendesk.com/hc/en-us/articles/9590471542170-Developer-update-Enhanced-security-guidelines-for-third-party-apps-integrations-and-bots",
+              "quote": "Integration **apps (also known as Marketing-only apps) are required to use a global OAuth client** and each API call must include custom headers that ..."
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      }
+    ],
+    "gotchas": [
+      {
+        "text": "Third-party apps may not use a customer's own OAuth client or API token to authenticate API calls.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://support.zendesk.com/hc/en-us/articles/9590471542170-Developer-update-Enhanced-security-guidelines-for-third-party-apps-integrations-and-bots",
+            "quote": "- It is not permissible for any third-party app, integration or bot (whether it’s listed on the Zendesk Marketplace or not) to use a customer’s API cr..."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "A global client may be restricted to allowed scopes. Requesting any other scope fails with a 400 invalid_scope error.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://developer.zendesk.com/documentation/marketplace/building-a-marketplace-app/set-up-a-global-oauth-client/",
+            "quote": "### [#allowed-scopes-for-global-clients](#allowed-scopes-for-global-clients)Allowed scopes for global clients\n\nWhen Zendesk approves your global OAuth client, Zendesk may configure **allowed scopes** on the client to restrict it to the scopes your app needs. "
+          },
+          {
+            "url": "https://developer.zendesk.com/documentation/marketplace/building-a-marketplace-app/set-up-a-global-oauth-client/",
+            "quote": "- If your app requests a scope that is not included in the client's allowed scopes, the authorization request fails with a `400 Bad Request` response and an `invalid_scope` error — no token is issued.\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "Composio's default scopes include read, write and resource scopes, so check them against what Zendesk allows on a global client.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/zendesk.md",
+            "quote": "The default auth config requests `read`, `write`, and resource scopes for organizations, tickets, users, and webhooks, such as `tickets:read` and `tickets:write`.\n\n"
+          },
+          {
+            "url": "https://developer.zendesk.com/documentation/marketplace/building-a-marketplace-app/set-up-a-global-oauth-client/",
+            "quote": "Allowed scopes define the maximum set of scopes your global client is permitted to request during the OAuth authorization flow. "
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "downgraded"
+      },
+      {
+        "text": "After conversion, only the Marketplace Operations Team can edit a global client.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://developer.zendesk.com/documentation/marketplace/building-a-marketplace-app/set-up-a-global-oauth-client/",
+            "quote": "**Note**: Make sure you note down the secret and the identifier before making your request. You will lose access to the client administration page after the local client is converted to a global client.\n\n"
+          },
+          {
+            "url": "https://developer.zendesk.com/documentation/marketplace/building-a-marketplace-app/set-up-a-global-oauth-client/",
+            "quote": "It can only be edited by our Marketplace Operations Team. "
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "Each customer's login is tied to a subdomain, so even a global client needs the subdomain.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://developer.zendesk.com/documentation/marketplace/building-a-marketplace-app/set-up-a-global-oauth-client/",
+            "quote": "**\n\nUnlike services like X (formerly Twitter) or Facebook that behave as global authentication systems, Zendesk maintains separate logins for each Zendesk account or subdomain. "
+          },
+          {
+            "url": "https://developer.zendesk.com/documentation/marketplace/building-a-marketplace-app/set-up-a-global-oauth-client/",
+            "quote": "When a Zendesk account owner uses OAuth to authorize your service, they're authorizing the service for their subdomain. "
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "The Zendesk Support global OAuth client does not work for Messaging bots or Zendesk Sell.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://developer.zendesk.com/documentation/marketplace/building-a-marketplace-app/set-up-a-global-oauth-client/",
+            "quote": "You cannot use a Zendesk Support global OAuth for building a bot using Messaging.\n\n"
+          },
+          {
+            "url": "https://developer.zendesk.com/documentation/marketplace/building-a-marketplace-app/set-up-a-global-oauth-client/",
+            "quote": "**\n\nNo, these instructions only apply for Zendesk Support and Chat (Agent Workspace enabled) accounts. "
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "The connecting user's Zendesk role still limits what the connection can do.",
+        "level": "community",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/zendesk.md",
+            "quote": "The user's Zendesk role (agent, admin, and so on) still limits what the connection can do, even when broader scopes are granted.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "Use the default redirect URI from the auth fields on Composio's toolkit page, and confirm the auth config form shows the same one.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/zendesk.md",
+            "quote": "- **Redirect URLs**: `https://backend.composio.dev/api/v1/auth-apps/add`. It must use `https`, have no trailing slash, and exactly match the `oauth_redirect_uri` field in your Composio auth config.\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "downgraded"
+      }
+    ],
+    "upcoming": [
+      {
+        "date": "January 31, 2026",
+        "claim": {
+          "text": "Supporting the refresh token flow is required for all global OAuth clients starting January 31, 2026.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://support.zendesk.com/hc/en-us/articles/9590471542170-Developer-update-Enhanced-security-guidelines-for-third-party-apps-integrations-and-bots",
+              "quote": "- Supporting the refresh token flow will be required for all global OAuth clients starting January 31, 2026.\n  "
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      }
+    ],
+    "blockers": [
+      {
+        "text": "Zendesk doesn't allow developers to create their own global clients, so an app for many subdomains can't go live with a self-registered client.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://developer.zendesk.com/documentation/marketplace/building-a-marketplace-app/set-up-a-global-oauth-client/",
+            "quote": "---\nmeta-description: Developer documentation for products at Zendesk\nmeta-generator: Gatsby 5.16.1\nmeta-og:description: Developer documentation for products at Zendesk\nmeta-og:title: Set up a global OAuth client\nmeta-og:type: website\nmeta-theme-color: #ffffff\nmeta-twitter:card: summary\nmeta-twitter:creator: @zendesk\nmeta-twitter:description: Developer documentation for products at Zendesk\nmeta-twitter:title: Set up a global OAuth client\nmeta-viewport: width=device-width, initial-scale=1, shrink-to-fit=no\nmeta-zd-site-verification: sqmumxplix7elko0w5is\ntitle: Set up a global OAuth client | Zendesk Developer Docs\n---\n\n[https://www.googletagmanager.com/ns.html?id=GTM-TTKJWLK](https://www.googletagmanager.com/ns.html?id=GTM-TTKJWLK)\n\n[zendev_horizontal](https://developer.zendesk.com/)\n\n[zendev_horizontal](https://developer.zendesk.com/)\n\n[Documentation](https://developer.zendesk.com/documentation/)[API Reference](https://developer.zendesk.com/api-reference/)\n\nSearch\n\n/\n\nMarketplaceBuilding a Marketplace app\n\n[Home](https://developer.zendesk.com/documentation/)\n\n- * ## Marketplace\n  * [Introduction](https://developer.zendesk.com/documentation/marketplace/)\n  * + ### Building a Marketplace app\n    + [Build and test your app](https://developer.zendesk.com/documentation/marketplace/building-a-marketplace-app/build-and-test-your-app/)\n    + [Migrating third-party integrations from Incremental APIs](https://developer.zendesk.com/documentation/marketplace/building-a-marketplace-app/incremental-third-party/)\n    + Set up a global OAuth client\n\n    + [Create app brand assets](https://developer.zendesk.com/documentation/marketplace/building-a-marketplace-app/create-app-brand-assets/)\n    + [Create content](https://developer.zendesk.com/documentation/marketplace/building-a-marketplace-app/create-content/)\n    + [Request header requirements for Marketplace apps](https://developer.zendesk.com/documentation/marketplace/building-a-marketplace-app/request-header-requirements-for-marketplace-apps/)\n  * + ### Building a Marketplace bot\n    + [Create bot brand assets](https://developer.zendesk.com/documentation/marketplace/building-a-marketplace-bot/create-bot-brand-assets/)\n    + [Request bot OAuth credentials](https://developer.zendesk.com/documentation/marketplace/building-a-marketplace-bot/request-bot-oauth-credentials/)\n  * + ### Building a Marketplace connector\n    + [What you need](https://developer.zendesk.com/documentation/marketplace/building-a-marketplace-connector/what-you-need/)\n    + [Set up publisher-managed OAuth](https://developer.zendesk.com/documentation/marketplace/building-a-marketplace-connector/set-up-publisher-managed-oauth/)\n    + [Build and test your connector](https://developer.zendesk.com/documentation/marketplace/building-a-marketplace-connector/build-and-test-your-connector/)\n    + [Package the connector bundle](https://developer.zendesk.com/documentation/marketplace/building-a-marketplace-connector/package-the-connector-bundle/)\n    + [Update and rotate credentials](https://developer.zendesk.com/documentation/marketplace/building-a-marketplace-connector/update-and-rotate-credentials/)\n    + [Troubleshooting](https://developer.zendesk.com/documentation/marketplace/building-a-marketplace-connector/troubleshooting/)\n    + [Security checklist](https://developer.zendesk.com/documentation/marketplace/building-a-marketplace-connector/security-checklist/)\n  * + ### Building a Marketplace theme\n    + [Build and test your theme](https://developer.zendesk.com/documentation/marketplace/building-a-marketplace-theme/build-and-test-your-theme/)\n    + [Create theme brand assets](https://developer.zendesk.com/documentation/marketplace/building-a-marketplace-theme/create-theme-brand-assets/)\n    + [Theme licenses](https://developer.zendesk.com/documentation/marketplace/building-a-marketplace-theme/theme-licenses/)\n  * + ### Publishing to the Marketplace\n    + [Set up a paid app or theme](https://developer.zendesk.com/documentation/marketplace/publishing-to-the-marketplace/set-up-paid-app-or-theme/)\n    + [Register your organization](https://developer.zendesk.com/documentation/marketplace/publishing-to-the-marketplace/register-your-organization/)\n    + [Create a Zendesk Marketplace profile](https://developer.zendesk.com/documentation/marketplace/publishing-to-the-marketplace/create-a-zendesk-marketplace-profile/)\n    + [Submit your app](https://developer.zendesk.com/documentation/marketplace/publishing-to-the-marketplace/submit-your-app/)\n    + [Submit your bot](https://developer.zendesk.com/documentation/marketplace/publishing-to-the-marketplace/submit-your-bot/)\n    + [Submit your theme](https://developer.zendesk.com/documentation/marketplace/publishing-to-the-marketplace/submit-your-theme/)\n    + [Submit your connector](https://developer.zendesk.com/documentation/marketplace/publishing-to-the-marketplace/submit-your-connector/)\n    + [Zendesk Partner media toolkit](https://developer.zendesk.com/documentation/marketplace/publishing-to-the-marketplace/zendesk-partner-media-toolkit/)\n    + [Copyright policy](https://developer.zendesk.com/documentation/marketplace/publishing-to-the-marketplace/copyright/)\n\n## On this page\n\n- [Set up a global OAuth client](https://developer.zendesk.com/documentation/marketplace/building-a-marketplace-app/set-up-a-global-oauth-client/#set-up-a-global-oauth-client)\n- [Requesting a global OAuth client](https://developer.zendesk.com/documentation/marketplace/building-a-marketplace-app/set-up-a-global-oauth-client/#requesting-a-global-oauth-client)\n- [Allowed scopes for global clients](https://developer.zendesk.com/documentation/marketplace/building-a-marketplace-app/set-up-a-global-oauth-client/#allowed-scopes-for-global-clients)\n- [Frequently asked questions](https://developer.zendesk.com/documentation/marketplace/building-a-marketplace-app/set-up-a-global-oauth-client/#frequently-asked-questions)\n\n# Set up a global OAuth client\n\n## On this page\n\n- [Set up a global OAuth client](https://developer.zendesk.com/documentation/marketplace/building-a-marketplace-app/set-up-a-global-oauth-client/#set-up-a-global-oauth-client)\n- [Requesting a global OAuth client](https://developer.zendesk.com/documentation/marketplace/building-a-marketplace-app/set-up-a-global-oauth-client/#requesting-a-global-oauth-client)\n- [Allowed scopes for global clients](https://developer.zendesk.com/documentation/marketplace/building-a-marketplace-app/set-up-a-global-oauth-client/#allowed-scopes-for-global-clients)\n- [Frequently asked questions](https://developer.zendesk.com/documentation/marketplace/building-a-marketplace-app/set-up-a-global-oauth-client/#frequently-asked-questions)\n\nCopy page\n\n## [#set-up-a-global-oauth-client](#set-up-a-global-oauth-client)Set up a global OAuth client\n\nIf you distribute a [public app or an integration app](https://developer.zendesk.com/documentation/marketplace/#what-is-the-zendesk-marketplace) to multiple Zendesk customers, you must use *global OAuth tokens* to authenticate requests. "
+          },
+          {
+            "url": "https://developer.zendesk.com/documentation/marketplace/building-a-marketplace-app/set-up-a-global-oauth-client/",
+            "quote": "For security reasons, Zendesk doesn't allow developers to create their own global OAuth clients.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      }
+    ],
+    "agent_can": [
+      {
+        "text": "An agent can create the local OAuth client through the api/v2/oauth/clients endpoint.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://support.zendesk.com/hc/en-us/articles/4408845965210-Using-OAuth-authentication-with-your-application",
+            "quote": "### Understanding client kinds\n\nWhile the kind property is not required for OAuth clients created with the api/v2/oauth/clients endpoint, Zendesk reco..."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "unreachable"
+      }
+    ]
+  }
+}

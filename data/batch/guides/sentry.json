@@ -1,0 +1,623 @@
+{
+  "meta": {
+    "schema_version": 1,
+    "slug": "sentry",
+    "app": "Sentry",
+    "toolkit": "sentry",
+    "composio_status": "managed",
+    "badge": "agent_generated",
+    "checked_on": "2026-12-07",
+    "not_found": [
+      {
+        "section": "limited",
+        "what": "Whether outside users can connect before publication, in a capped or warned state, is not described in the docs I read.",
+        "checked": [
+          "https://docs.sentry.io/organization/integrations/integration-platform/public-integration/",
+          "https://docs.sentry.io/organization/integrations/integration-platform/"
+        ]
+      },
+      {
+        "section": "unlimited",
+        "what": "The review turnaround time, the review criteria, and which scopes trigger review are not stated in the docs I read.",
+        "checked": [
+          "https://docs.sentry.io/organization/integrations/integration-platform/public-integration/"
+        ]
+      },
+      {
+        "section": "cost",
+        "what": "No fee for publishing or review is stated.",
+        "checked": [
+          "https://docs.sentry.io/organization/integrations/integration-platform/public-integration/"
+        ]
+      },
+      {
+        "section": "traction_gate",
+        "what": "No install-count or customer-count requirement is stated.",
+        "checked": [
+          "https://docs.sentry.io/organization/integrations/integration-platform/public-integration/"
+        ]
+      },
+      {
+        "section": "customer_approval",
+        "what": "Whether an organization admin or manager role is required to install is not stated in the docs I read.",
+        "checked": [
+          "https://docs.sentry.io/organization/integrations/integration-platform/public-integration/"
+        ]
+      },
+      {
+        "section": "requirements",
+        "what": "Domain verification, a privacy policy, business verification and a video are not mentioned as requirements.",
+        "checked": [
+          "https://docs.sentry.io/organization/integrations/integration-platform/public-integration/"
+        ]
+      },
+      {
+        "section": "composio",
+        "what": "The default scopes Composio requests for Sentry, and the tier they fall in, were not visible, because the toolkit page content I fetched was cut off before any scope list.",
+        "checked": [
+          "https://docs.composio.dev/toolkits/sentry.md"
+        ]
+      },
+      {
+        "section": "upcoming",
+        "what": "No dated upcoming changes to Sentry's OAuth app process were found.",
+        "checked": [
+          "https://docs.sentry.io/organization/integrations/integration-platform/public-integration/"
+        ]
+      }
+    ],
+    "field_notes": [],
+    "official_domains": [
+      "docs.sentry.io",
+      "sentry.io",
+      "cli.sentry.dev",
+      "docs.composio.dev"
+    ],
+    "run": {
+      "model": "claude-sonnet-5-5",
+      "cost_usd": 0.19386889999999998,
+      "seconds": 43.4
+    }
+  },
+  "body": {
+    "summary": {
+      "text": "Sentry public integrations start unpublished and need a review by Sentry before they are available to all users. The docs do not give a review time. Composio's managed app is available today.",
+      "level": "unverified",
+      "sources": [
+        {
+          "url": "https://docs.sentry.io/organization/integrations/integration-platform/",
+          "quote": "Internal integrations can only be used by your organization, whereas public integrations can be published and are available for all Sentry users.\n\n"
+        },
+        {
+          "url": "https://docs.sentry.io/organization/integrations/integration-platform/",
+          "quote": "Public integrations require an OAuth flow for tokens."
+        },
+        {
+          "url": "https://docs.sentry.io/organization/integrations/integration-platform/public-integration/",
+          "quote": "These start in an unpublished state for development purposes and can be submitted later for approval to publish. "
+        },
+        {
+          "url": "https://docs.composio.dev/toolkits/sentry.md",
+          "quote": "- **Category:** developer tools\n- **Auth:** OAUTH2\n- **Composio-managed OAuth available?** Yes\n- **Tools:** 212\n- **Triggers:** 0\n- **Slug:** `SENTRY`\n- **Version:** 20261116_00\n\n## Tools\n\n### Access project information\n\n**Slug:** `SENTRY_ACCESS_PROJECT_INFORMATION`\n\nRetrieves detailed information for a Sentry project, given its existing organization and project ID or slug.\n\n"
+        }
+      ],
+      "checked_on": "2026-12-07",
+      "verify": "downgraded"
+    },
+    "tracks": [
+      {
+        "name": "Public integration (multi-user OAuth)",
+        "scopes": [],
+        "difficulty": "review_for_public_use",
+        "cost_to_unlimited": "unknown",
+        "stages": {
+          "own_account": {
+            "band": "minutes",
+            "time": {
+              "text": "No review: you create the integration yourself in Developer Settings; Sentry says an integration should typically be consuming live data within minutes",
+              "level": "docs",
+              "sources": [
+                {
+                  "url": "https://docs.sentry.io/organization/integrations/integration-platform/",
+                  "quote": "In sentry.io, navigate to Settings > Developer Settings. From here, you can choose to create an internal or public integration. "
+                },
+                {
+                  "url": "https://docs.sentry.io/organization/integrations/integration-platform/",
+                  "quote": "Typically, the app should be safely consuming live Sentry data within minutes.\n\n"
+                }
+              ],
+              "checked_on": "2026-12-07",
+              "verify": "unreachable"
+            },
+            "conditions": [
+              {
+                "text": "An unpublished public integration can only be seen and installed by the organization that created it",
+                "level": "docs",
+                "sources": [
+                  {
+                    "url": "https://docs.sentry.io/organization/integrations/integration-platform/public-integration/",
+                    "quote": "If your integration is still in an unpublished state, the only Sentry organization that will be able to see or install it will be the organization that created the integration. "
+                  }
+                ],
+                "checked_on": "2026-12-07",
+                "verify": "confirmed"
+              }
+            ]
+          },
+          "limited": {
+            "band": "not_applicable",
+            "time": {
+              "text": "No limited stage for outside users",
+              "level": "docs",
+              "sources": [
+                {
+                  "url": "https://docs.sentry.io/organization/integrations/integration-platform/public-integration/",
+                  "quote": "If your integration is still in an unpublished state, the only Sentry organization that will be able to see or install it will be the organization that created the integration. "
+                }
+              ],
+              "checked_on": "2026-12-07",
+              "verify": "confirmed"
+            },
+            "conditions": []
+          },
+          "unlimited": {
+            "band": "unknown",
+            "time": {
+              "text": "unknown",
+              "level": "unverified",
+              "sources": [],
+              "checked_on": "2026-12-07",
+              "verify": "no_source"
+            },
+            "conditions": [
+              {
+                "text": "Public integrations start unpublished and can be submitted for approval to publish",
+                "level": "docs",
+                "sources": [
+                  {
+                    "url": "https://docs.sentry.io/organization/integrations/integration-platform/public-integration/",
+                    "quote": "These start in an unpublished state for development purposes and can be submitted later for approval to publish. "
+                  }
+                ],
+                "checked_on": "2026-12-07",
+                "verify": "confirmed"
+              }
+            ]
+          }
+        },
+        "traction_gate": []
+      },
+      {
+        "name": "Internal integration (own organization only)",
+        "scopes": [],
+        "difficulty": "self_serve",
+        "cost_to_unlimited": "unknown",
+        "stages": {
+          "own_account": {
+            "band": "minutes",
+            "time": {
+              "text": "No review: tokens are generated automatically after installation",
+              "level": "unverified",
+              "sources": [
+                {
+                  "url": "https://sentry-docs.vercel.app/product/integrations/integration-platform/",
+                  "quote": "The Internal Integration automatically generates tokens after installation. "
+                },
+                {
+                  "url": "https://sentry-docs.vercel.app/product/integrations/integration-platform/",
+                  "quote": "Internal integrations don't require an OAuth flow.\n\n"
+                },
+                {
+                  "url": "https://docs.sentry.io/organization/integrations/integration-platform/",
+                  "quote": "Internal integrations can only be used by your organization, whereas public integrations can be published and are available for all Sentry users.\n\n"
+                }
+              ],
+              "checked_on": "2026-12-07",
+              "verify": "downgraded"
+            },
+            "conditions": []
+          },
+          "limited": {
+            "band": "not_applicable",
+            "time": {
+              "text": "No stage for outside users; only the creating organization can use it",
+              "level": "unverified",
+              "sources": [
+                {
+                  "url": "https://sentry-docs.vercel.app/product/integrations/integration-platform/",
+                  "quote": "The Internal Integration automatically generates tokens after installation. "
+                },
+                {
+                  "url": "https://sentry-docs.vercel.app/product/integrations/integration-platform/",
+                  "quote": "Internal integrations don't require an OAuth flow.\n\n"
+                },
+                {
+                  "url": "https://docs.sentry.io/organization/integrations/integration-platform/",
+                  "quote": "Internal integrations can only be used by your organization, whereas public integrations can be published and are available for all Sentry users.\n\n"
+                }
+              ],
+              "checked_on": "2026-12-07",
+              "verify": "downgraded"
+            },
+            "conditions": []
+          },
+          "unlimited": {
+            "band": "not_applicable",
+            "time": {
+              "text": "Not available for other organizations",
+              "level": "docs",
+              "sources": [
+                {
+                  "url": "https://sentry-docs.vercel.app/product/integrations/integration-platform/",
+                  "quote": "The Internal Integration automatically generates tokens after installation. "
+                },
+                {
+                  "url": "https://sentry-docs.vercel.app/product/integrations/integration-platform/",
+                  "quote": "Internal integrations don't require an OAuth flow.\n\n"
+                },
+                {
+                  "url": "https://docs.sentry.io/organization/integrations/integration-platform/",
+                  "quote": "Internal integrations can only be used by your organization, whereas public integrations can be published and are available for all Sentry users.\n\n"
+                }
+              ],
+              "checked_on": "2026-12-07",
+              "verify": "confirmed"
+            },
+            "conditions": []
+          }
+        },
+        "traction_gate": []
+      }
+    ],
+    "composio": {
+      "today": {
+        "text": "Use the Composio-managed OAuth app for Sentry, which is available now.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/sentry.md",
+            "quote": "- **Category:** developer tools\n- **Auth:** OAUTH2\n- **Composio-managed OAuth available?** Yes\n- **Tools:** 212\n- **Triggers:** 0\n- **Slug:** `SENTRY`\n- **Version:** 20261116_00\n\n## Tools\n\n### Access project information\n\n**Slug:** `SENTRY_ACCESS_PROJECT_INFORMATION`\n\nRetrieves detailed information for a Sentry project, given its existing organization and project ID or slug.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      "move_when": {
+        "text": "Move to your own app only when you need your own branding or scopes that the managed app does not cover. Note that initiate() for Composio-managed OAuth starts returning 400 BadRequest on 2026-05-08 for new organizations and on 2026-07-03 for all remaining ones.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/docs/authenticating-tools",
+            "quote": "** If your auth config is Composio-managed (the default — you didn't bring your own OAuth client credentials), initiate() will start returning 400 Bad..."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      "own_vs_managed": {
+        "text": "Your own app is slower to set up than the managed app because public use needs Sentry's approval. Moving off the managed app forces every user to reconnect.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://docs.sentry.io/organization/integrations/integration-platform/public-integration/",
+            "quote": "These start in an unpublished state for development purposes and can be submitted later for approval to publish. "
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "downgraded"
+      }
+    },
+    "cost": [],
+    "listing": [
+      {
+        "text": "Published integrations appear for users on the Integrations page in sentry.io.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.sentry.io/organization/integrations/integration-platform/public-integration/",
+            "quote": "## [Installation](https://docs.sentry.io/integrations/integration-platform/public-integration.md#installation)\n\nUsers will have the option to install your integrations on the [**Integrations**](https://sentry.io/orgredirect/organizations/:orgslug/settings/integrations/) page in sentry.io. "
+          },
+          {
+            "url": "https://docs.sentry.io/organization/integrations/integration-platform/public-integration/",
+            "quote": "Once published, clicking the name of the integration will allow users to see a description of your integration and the permissions that will be granted if the user chooses to install.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "Even when unpublished, a public integration can be installed through a fixed external install URL that you can expose to users.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.sentry.io/organization/integrations/integration-platform/public-integration/",
+            "quote": "Start building your integration by implementing the redirect URL endpoint, `/setup` — typically where you exchange the grant code for a token that allows you to make API calls to Sentry:\n\n```python\nimport requests\nfrom flask import redirect, request\n\n@app.route('/setup', methods=['GET'])\ndef setup():\n    code = request.args.get('code')\n    install_id = request.args.get('installationId')\n    org_slug = request.args.get('orgSlug')\n\n    url = u'https://sentry.io/api/0/sentry-app-installations/{}/authorizations/'\n    url = url.format(install_id)\n\n    payload = {\n        'grant_type': 'authorization_code',\n        'code': code,\n        'client_id': 'your-client-id',\n        'client_secret': 'your-client-secret',\n    }\n\n    resp = requests.post(url, json=payload)\n    data = resp.json()\n\n    token = data['token']\n    refresh_token = data['refreshToken']\n    # ... Securely store the install_id, token and refresh_token in DB ...\n\n    return redirect(f'https://sentry.io/settings/{org_slug}/integrations/')\n```\n\n### [External Install URL](https://docs.sentry.io/integrations/integration-platform/public-integration.md#external-install-url)\n\nAll public integrations can be installed via a fixed external url: `https://sentry.io/sentry-apps/<your-integration-slug>/external-install/`, that you can expose to users. "
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      }
+    ],
+    "customer_approval": [
+      {
+        "text": "On install, Sentry prompts users to approve the requested permissions, and the OAuth grant code is only generated once the user has approved all of them.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.sentry.io/organization/integrations/integration-platform/",
+            "quote": "For public integrations, Sentry will prompt users to approve these permissions upon installation.\n\n"
+          },
+          {
+            "url": "https://docs.sentry.io/organization/integrations/integration-platform/public-integration/",
+            "quote": "## [OAuth Process](https://docs.sentry.io/integrations/integration-platform/public-integration.md#oauth-process)\n\nAfter installation, if your user has approved all permissions, Sentry will generate a grant code and an installation ID. "
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "A third-party guide says the connection stays pending until the user accepts and installs the integration on the Sentry Public Integrations page.",
+        "level": "community",
+        "sources": [
+          {
+            "url": "https://nango.dev/docs/integrations/all/sentry-oauth",
+            "quote": "## Useful links\n| Topic | Links |\n| --- | --- |\n|  | Authorization & OAuth Guide |\n|  | Public Integration OAuth Process |\n|  | Public Integration Pub..."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "unreachable"
+      }
+    ],
+    "steps": [
+      {
+        "actor": "you",
+        "stage": "own_account",
+        "time": "minutes",
+        "claim": {
+          "text": "Create a public integration in sentry.io under Settings > Developer Settings.",
+          "level": "unverified",
+          "sources": [
+            {
+              "url": "https://docs.sentry.io/organization/integrations/integration-platform/",
+              "quote": "In sentry.io, navigate to Settings > Developer Settings. From here, you can choose to create an internal or public integration. "
+            },
+            {
+              "url": "https://docs.sentry.io/organization/integrations/integration-platform/",
+              "quote": "In sentry.io, navigate to Settings > Developer Settings. "
+            },
+            {
+              "url": "https://docs.sentry.io/organization/integrations/integration-platform/public-integration/",
+              "quote": "## [Image Requirements](https://docs.sentry.io/integrations/integration-platform/public-integration.md#image-requirements)\n\nPublic integrations require a logo image to be uploaded. The requirements for those are:\n\n* Logo size must be between 256 × 256px and 1024 × 1024px\n* File format must be PNG\n* Background must be transparent (unless the logo takes up the entire space)\n\nIf the integration has a [UI component](https://docs.sentry.io/integrations/integration-platform/ui-components.md), you must also upload an icon that follows these requirements:\n\n* Icon size must be between 256 × 256px and 1024 × 1024px\n* File must be a PNG in RGBA format\n* All pixels must be black or transparent\n\n## [Publication](https://docs.sentry.io/integrations/integration-platform/public-integration.md#publication)\n\nWhen you're ready for the publication process, click \"Publish\" next to the integration you want to submit. "
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "disputed"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "own_account",
+        "time": "unknown",
+        "claim": {
+          "text": "Use the default redirect URI from the auth fields on Composio's toolkit page and confirm the auth config form shows the same one.",
+          "level": "unverified",
+          "sources": [],
+          "checked_on": "2026-12-07",
+          "verify": "no_source"
+        }
+      },
+      {
+        "actor": "agent",
+        "stage": "own_account",
+        "time": "unknown",
+        "claim": {
+          "text": "Token exchange, token refresh and install verification are API calls an agent can do.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://docs.sentry.io/organization/integrations/integration-platform/public-integration/",
+              "quote": "Start building your integration by implementing the redirect URL endpoint, `/setup` — typically where you exchange the grant code for a token that allows you to make API calls to Sentry:\n\n```python\nimport requests\nfrom flask import redirect, request\n\n@app.route('/setup', methods=['GET'])\ndef setup():\n    code = request.args.get('code')\n    install_id = request.args.get('installationId')\n    org_slug = request.args.get('orgSlug')\n\n    url = u'https://sentry.io/api/0/sentry-app-installations/{}/authorizations/'\n    url = url.format(install_id)\n\n    payload = {\n        'grant_type': 'authorization_code',\n        'code': code,\n        'client_id': 'your-client-id',\n        'client_secret': 'your-client-secret',\n    }\n\n    resp = requests.post(url, json=payload)\n    data = resp.json()\n\n    token = data['token']\n    refresh_token = data['refreshToken']\n    # ... Securely store the install_id, token and refresh_token in DB ...\n\n    return redirect(f'https://sentry.io/settings/{org_slug}/integrations/')\n```\n\n### [External Install URL](https://docs.sentry.io/integrations/integration-platform/public-integration.md#external-install-url)\n\nAll public integrations can be installed via a fixed external url: `https://sentry.io/sentry-apps/<your-integration-slug>/external-install/`, that you can expose to users. "
+            },
+            {
+              "url": "https://docs.sentry.io/organization/integrations/integration-platform/public-integration/",
+              "quote": "```python\ndef manual_token_refresh(install_id):\n    url = u'https://sentry.io/api/0/sentry-app-installations/{}/authorizations/'\n    url = url.format(install_id)\n    \n    now = datetime.now(timezone.utc).timestamp()\n    client_secret = \"XXXX-XXXX-XXXX\"\n    client_id = \"1234-5678-9999\"\n    iat = now\n    exp = now + 60 # 1 minute validity period\n    \n    claims = {\n\t\t    'iss': client_id,\n\t\t    'sub': client_id,\n\t\t    'iat': iat,\n\t\t    'exp': exp,\n\t\t    'jti': str(uuid.uuid4()),\n    }\n    jwt_token = jwt.encode(claims, client_secret, algorithm=\"HS256\")\n    \n    headers = {\n            'Authorization': f'Bearer {jwt_token}',\n            'Content-Type': 'application/json'\n    }\n    payload = {\n        'grant_type': 'urn:sentry:params:oauth:grant-type:jwt-bearer',\n    }\n    \n\tresp = requests.post(url, json=payload, headers=headers) \n    data = resp.json()\n\n    new_token = data['token']\n    new_refresh_token = data['refreshToken']\n    # ... Securely update the token and refresh_token in DB...\n\n    return new_token\n```\n\nThe data you can expect back for both the initial grant code exchange and subsequent token refreshes is as follows:\n\n```json\n{\n  \"id\": \"38\",\n  \"token\": \"ec48bf98637d44c294ead7566513686237e74ab67a074c64b3aaca2d93dbb8f1\",\n  \"refreshToken\": \"c866f154a65841638d44ee26364409b0a1a67bd642bd46e7a476f34f810712d6\",\n  \"dateCreated\": \"2019-08-07T20:25:09.870Z\",\n  \"expiresAt\": \"2019-08-08T04:25:09.870Z\",\n  \"state\": null,\n  \"application\": null\n}\n```\n\n### [Refreshing Tokens via Refresh Token (not recommended)](https://docs.sentry.io/integrations/integration-platform/public-integration.md#refreshing-tokens-via-refresh-token-not-recommended)\n\nWe recommend Refreshing Tokens Manually as described above. "
+            },
+            {
+              "url": "https://docs.sentry.io/organization/integrations/integration-platform/public-integration/",
+              "quote": "Once enabled, you'll need to send a request marking the installation as officially \"installed\". "
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "unlimited",
+        "time": "unknown",
+        "claim": {
+          "text": "Upload the logo and click Publish, which emails integrations-platform@sentry.io that it is ready for review.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://docs.sentry.io/organization/integrations/integration-platform/public-integration/",
+              "quote": "The requirements for those are:\n\n* Logo size must be between 256 × 256px and 1024 × 1024px\n* File format must be PNG\n* Background must be transparent (unless the logo takes up the entire space)\n\nIf the integration has a [UI component](https://docs.sentry.io/integrations/integration-platform/ui-components.md), you must also upload an icon that follows these requirements:\n\n* Icon size must be between 256 × 256px and 1024 × 1024px\n* File must be a PNG in RGBA format\n* All pixels must be black or transparent\n\n## [Publication](https://docs.sentry.io/integrations/integration-platform/public-integration.md#publication)\n\nWhen you're ready for the publication process, click \"Publish\" next to the integration you want to submit. This sends an email to <integrations-platform@sentry.io>, letting us know your integration is ready for review:\n\n---\n\nFind other pages: [Sitemap](https://docs.sentry.io/sitemap.md) lists every page with a one-line summary, and [llms.txt](https://docs.sentry.io/llms.txt) gives an overview with guidance for agents.\n"
+            },
+            {
+              "url": "https://docs.sentry.io/organization/integrations/integration-platform/",
+              "quote": "In sentry.io, navigate to Settings > Developer Settings. "
+            },
+            {
+              "url": "https://docs.sentry.io/organization/integrations/integration-platform/public-integration/",
+              "quote": "## [Image Requirements](https://docs.sentry.io/integrations/integration-platform/public-integration.md#image-requirements)\n\nPublic integrations require a logo image to be uploaded. The requirements for those are:\n\n* Logo size must be between 256 × 256px and 1024 × 1024px\n* File format must be PNG\n* Background must be transparent (unless the logo takes up the entire space)\n\nIf the integration has a [UI component](https://docs.sentry.io/integrations/integration-platform/ui-components.md), you must also upload an icon that follows these requirements:\n\n* Icon size must be between 256 × 256px and 1024 × 1024px\n* File must be a PNG in RGBA format\n* All pixels must be black or transparent\n\n## [Publication](https://docs.sentry.io/integrations/integration-platform/public-integration.md#publication)\n\nWhen you're ready for the publication process, click \"Publish\" next to the integration you want to submit. "
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "actor": "wait",
+        "stage": "unlimited",
+        "time": "unknown",
+        "claim": {
+          "text": "Wait for Sentry's approval to publish.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://docs.sentry.io/organization/integrations/integration-platform/public-integration/",
+              "quote": "These start in an unpublished state for development purposes and can be submitted later for approval to publish. "
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      }
+    ],
+    "requirements": [
+      {
+        "item": "Logo PNG",
+        "need": "required",
+        "claim": {
+          "text": "A public integration must have a logo that is a PNG between 256 × 256px and 1024 × 1024px.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://docs.sentry.io/organization/integrations/integration-platform/public-integration/",
+              "quote": "## [Image Requirements](https://docs.sentry.io/integrations/integration-platform/public-integration.md#image-requirements)\n\nPublic integrations require a logo image to be uploaded. The requirements for those are:\n\n* Logo size must be between 256 × 256px and 1024 × 1024px\n* File format must be PNG\n* Background must be transparent (unless the logo takes up the entire space)\n\nIf the integration has a [UI component](https://docs.sentry.io/integrations/integration-platform/ui-components.md), you must also upload an icon that follows these requirements:\n\n* Icon size must be between 256 × 256px and 1024 × 1024px\n* File must be a PNG in RGBA format\n* All pixels must be black or transparent\n\n## [Publication](https://docs.sentry.io/integrations/integration-platform/public-integration.md#publication)\n\nWhen you're ready for the publication process, click \"Publish\" next to the integration you want to submit. "
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "item": "UI component icon",
+        "need": "depends",
+        "claim": {
+          "text": "An integration with a UI component also needs a black-or-transparent RGBA PNG icon of 256 × 256px to 1024 × 1024px.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://docs.sentry.io/organization/integrations/integration-platform/public-integration/",
+              "quote": "The requirements for those are:\n\n* Logo size must be between 256 × 256px and 1024 × 1024px\n* File format must be PNG\n* Background must be transparent (unless the logo takes up the entire space)\n\nIf the integration has a [UI component](https://docs.sentry.io/integrations/integration-platform/ui-components.md), you must also upload an icon that follows these requirements:\n\n* Icon size must be between 256 × 256px and 1024 × 1024px\n* File must be a PNG in RGBA format\n* All pixels must be black or transparent\n\n## [Publication](https://docs.sentry.io/integrations/integration-platform/public-integration.md#publication)\n\nWhen you're ready for the publication process, click \"Publish\" next to the integration you want to submit. "
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      }
+    ],
+    "gotchas": [
+      {
+        "text": "Public integration tokens expire every eight hours and must be refreshed.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.sentry.io/organization/integrations/integration-platform/public-integration/",
+            "quote": "These tokens automatically expire every eight hours, meaning they must be refreshed manually.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "Sentry recommends refreshing manually with a JWT signed with the client secret, and says refreshing with the refresh token is not recommended.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.sentry.io/organization/integrations/integration-platform/public-integration/",
+            "quote": "```python\ndef manual_token_refresh(install_id):\n    url = u'https://sentry.io/api/0/sentry-app-installations/{}/authorizations/'\n    url = url.format(install_id)\n    \n    now = datetime.now(timezone.utc).timestamp()\n    client_secret = \"XXXX-XXXX-XXXX\"\n    client_id = \"1234-5678-9999\"\n    iat = now\n    exp = now + 60 # 1 minute validity period\n    \n    claims = {\n\t\t    'iss': client_id,\n\t\t    'sub': client_id,\n\t\t    'iat': iat,\n\t\t    'exp': exp,\n\t\t    'jti': str(uuid.uuid4()),\n    }\n    jwt_token = jwt.encode(claims, client_secret, algorithm=\"HS256\")\n    \n    headers = {\n            'Authorization': f'Bearer {jwt_token}',\n            'Content-Type': 'application/json'\n    }\n    payload = {\n        'grant_type': 'urn:sentry:params:oauth:grant-type:jwt-bearer',\n    }\n    \n\tresp = requests.post(url, json=payload, headers=headers) \n    data = resp.json()\n\n    new_token = data['token']\n    new_refresh_token = data['refreshToken']\n    # ... Securely update the token and refresh_token in DB...\n\n    return new_token\n```\n\nThe data you can expect back for both the initial grant code exchange and subsequent token refreshes is as follows:\n\n```json\n{\n  \"id\": \"38\",\n  \"token\": \"ec48bf98637d44c294ead7566513686237e74ab67a074c64b3aaca2d93dbb8f1\",\n  \"refreshToken\": \"c866f154a65841638d44ee26364409b0a1a67bd642bd46e7a476f34f810712d6\",\n  \"dateCreated\": \"2019-08-07T20:25:09.870Z\",\n  \"expiresAt\": \"2019-08-08T04:25:09.870Z\",\n  \"state\": null,\n  \"application\": null\n}\n```\n\n### [Refreshing Tokens via Refresh Token (not recommended)](https://docs.sentry.io/integrations/integration-platform/public-integration.md#refreshing-tokens-via-refresh-token-not-recommended)\n\nWe recommend Refreshing Tokens Manually as described above. "
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "Sentry recommends enabling \"Verify Install\" if you finalize the install after the redirect, and you then send a PUT request marking the installation as installed.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.sentry.io/organization/integrations/integration-platform/public-integration/",
+            "quote": "In the initial installation, you'll need the grant code given to you in either the installation webhook request or the redirect URL, in addition to your integration's client ID and client Secret:\n\n```python\nurl = u'https://sentry.io/api/0/sentry-app-installations/{}/authorizations/'\nurl = url.format(install_id)\n\npayload = {\n    'grant_type': 'authorization_code',\n    'code': code,\n    'client_id': 'your-client-id',\n    'client_secret': 'your-client-secret',\n}\n```\n\nTokens expire after eight hours, so you'll need to refresh your tokens accordingly:\n\n```python\ndef refresh_token(install_id):\n    url = u'https://sentry.io/api/0/sentry-app-installations/{}/authorizations/'\n    url = url.format(install_id)\n\n    refresh_token = retrieve_refresh_token_from_db(install_id)\n\n    payload = {\n        'grant_type': 'refresh_token',\n        'refresh_token': refresh_token,\n        'client_id': 'your-client-id',\n        'client_secret': 'your-client-secret',\n    }\n\n    resp = requests.post(url, json=payload)\n    data = resp.json()\n\n    new_token = data['token']\n    new_refresh_token = data['refreshToken']\n    # ... Securely update the token and refresh_token in DB...\n\n    return new_token\n```\n\n## [Verifying Installations](https://docs.sentry.io/integrations/integration-platform/public-integration.md#verifying-installations)\n\nTypically, if you have the redirect URL configured, there is work happening on your end to \"finalize\" the installation. If this is the case, we recommend enabling the \"Verify Install\" option for your integration. Once enabled, you'll need to send a request marking the installation as officially \"installed\". "
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "Authorized JavaScript Origins do not support wildcards.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.sentry.io/organization/integrations/integration-platform/public-integration/",
+            "quote": "Currently, you can't use any wildcard characters (for example, `*.sentry.io`), so if you have multiple subdomains, you'll need to add them individually.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "If a user belongs to several organizations, the external install URL asks them to pick one in a dropdown.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.sentry.io/organization/integrations/integration-platform/public-integration/",
+            "quote": "Note, if a user has multiple organizations, they'll be asked to choose the one they want for the installation from a dropdown menu.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "The permissions an integration requests cannot exceed the permissions of the user creating it.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.sentry.io/organization/integrations/integration-platform/",
+            "quote": "You can't create an integration or change an existing integration to have permissions greater than your own user settings.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      }
+    ],
+    "upcoming": [],
+    "blockers": [
+      {
+        "text": "Sentry's partnership-platform OAuth route requires Sentry to register your application before you implement OAuth, and gives partnership-platform@sentry.io as the contact.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.sentry.io/product/partnership-platform/oauth-integration/",
+            "quote": "## [Partner Registration](https://docs.sentry.io/product/partnership-platform/oauth-integration.md#partner-registration)\n\nBefore implementing OAuth, S..."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "unreachable"
+      }
+    ],
+    "agent_can": [
+      {
+        "text": "Token exchange, token refresh and install verification are done through API calls, so an agent can do them.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.sentry.io/organization/integrations/integration-platform/public-integration/",
+            "quote": "Start building your integration by implementing the redirect URL endpoint, `/setup` — typically where you exchange the grant code for a token that allows you to make API calls to Sentry:\n\n```python\nimport requests\nfrom flask import redirect, request\n\n@app.route('/setup', methods=['GET'])\ndef setup():\n    code = request.args.get('code')\n    install_id = request.args.get('installationId')\n    org_slug = request.args.get('orgSlug')\n\n    url = u'https://sentry.io/api/0/sentry-app-installations/{}/authorizations/'\n    url = url.format(install_id)\n\n    payload = {\n        'grant_type': 'authorization_code',\n        'code': code,\n        'client_id': 'your-client-id',\n        'client_secret': 'your-client-secret',\n    }\n\n    resp = requests.post(url, json=payload)\n    data = resp.json()\n\n    token = data['token']\n    refresh_token = data['refreshToken']\n    # ... Securely store the install_id, token and refresh_token in DB ...\n\n    return redirect(f'https://sentry.io/settings/{org_slug}/integrations/')\n```\n\n### [External Install URL](https://docs.sentry.io/integrations/integration-platform/public-integration.md#external-install-url)\n\nAll public integrations can be installed via a fixed external url: `https://sentry.io/sentry-apps/<your-integration-slug>/external-install/`, that you can expose to users. "
+          },
+          {
+            "url": "https://docs.sentry.io/organization/integrations/integration-platform/public-integration/",
+            "quote": "```python\ndef manual_token_refresh(install_id):\n    url = u'https://sentry.io/api/0/sentry-app-installations/{}/authorizations/'\n    url = url.format(install_id)\n    \n    now = datetime.now(timezone.utc).timestamp()\n    client_secret = \"XXXX-XXXX-XXXX\"\n    client_id = \"1234-5678-9999\"\n    iat = now\n    exp = now + 60 # 1 minute validity period\n    \n    claims = {\n\t\t    'iss': client_id,\n\t\t    'sub': client_id,\n\t\t    'iat': iat,\n\t\t    'exp': exp,\n\t\t    'jti': str(uuid.uuid4()),\n    }\n    jwt_token = jwt.encode(claims, client_secret, algorithm=\"HS256\")\n    \n    headers = {\n            'Authorization': f'Bearer {jwt_token}',\n            'Content-Type': 'application/json'\n    }\n    payload = {\n        'grant_type': 'urn:sentry:params:oauth:grant-type:jwt-bearer',\n    }\n    \n\tresp = requests.post(url, json=payload, headers=headers) \n    data = resp.json()\n\n    new_token = data['token']\n    new_refresh_token = data['refreshToken']\n    # ... Securely update the token and refresh_token in DB...\n\n    return new_token\n```\n\nThe data you can expect back for both the initial grant code exchange and subsequent token refreshes is as follows:\n\n```json\n{\n  \"id\": \"38\",\n  \"token\": \"ec48bf98637d44c294ead7566513686237e74ab67a074c64b3aaca2d93dbb8f1\",\n  \"refreshToken\": \"c866f154a65841638d44ee26364409b0a1a67bd642bd46e7a476f34f810712d6\",\n  \"dateCreated\": \"2019-08-07T20:25:09.870Z\",\n  \"expiresAt\": \"2019-08-08T04:25:09.870Z\",\n  \"state\": null,\n  \"application\": null\n}\n```\n\n### [Refreshing Tokens via Refresh Token (not recommended)](https://docs.sentry.io/integrations/integration-platform/public-integration.md#refreshing-tokens-via-refresh-token-not-recommended)\n\nWe recommend Refreshing Tokens Manually as described above. "
+          },
+          {
+            "url": "https://docs.sentry.io/organization/integrations/integration-platform/public-integration/",
+            "quote": "Once enabled, you'll need to send a request marking the installation as officially \"installed\". "
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      }
+    ]
+  }
+}

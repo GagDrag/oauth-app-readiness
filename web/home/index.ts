@@ -20,19 +20,20 @@ export type IndexRow = {
   difficulty: Difficulty | null;
   composio_status: Status;
   verified: { n: number; m: number } | null;
+  badge: Guide['meta']['badge'] | null; // null: on the list, no guide yet
 };
 
-/** Guides first, by app name; then list entries that have no guide yet, in priority order. */
+/** Hand-checked guides, then agent drafts, each by app name; then list entries that have no guide yet, in priority order. */
 export function mergeIndex(guides: GuideRow[], list: ListEntry[]): IndexRow[] {
   const have = new Set(guides.map((g) => g.slug));
   return [
     ...[...guides]
-      .sort((a, b) => a.app.localeCompare(b.app))
-      .map((g) => ({ slug: g.slug, app: g.app, guide: BADGE_LABEL[g.badge], difficulty: g.difficulty, composio_status: g.composio_status, verified: g.verified })),
+      .sort((a, b) => Number(b.badge === 'hand_checked') - Number(a.badge === 'hand_checked') || a.app.localeCompare(b.app))
+      .map((g) => ({ slug: g.slug, app: g.app, guide: BADGE_LABEL[g.badge], difficulty: g.difficulty, composio_status: g.composio_status, verified: g.verified, badge: g.badge })),
     ...[...list]
       .sort((a, b) => a.rank - b.rank)
       .filter((e) => !have.has(e.slug))
-      .map((e) => ({ slug: e.slug, app: e.app, guide: 'Generate on demand', difficulty: null, composio_status: e.composio_status, verified: null })),
+      .map((e) => ({ slug: e.slug, app: e.app, guide: 'Generate on demand', difficulty: null, composio_status: e.composio_status, verified: null, badge: null })),
   ];
 }
 
@@ -54,12 +55,3 @@ export function libraryMatch(rows: IndexRow[], query: string): IndexRow | undefi
   return rows.find((r) => r.verified && [r.slug, r.app.toLowerCase(), r.app.replace(/\s*\(.*\)\s*$/, '').toLowerCase()].includes(q));
 }
 
-/** Which rows start a new group, for a rule between groups. Rows are grouped by their Guide label when each label forms
- * one run (hand-checked, agent drafts, generate on demand); while guides of both badges are mixed by name, the only
- * break is between apps with a guide and apps without one. */
-export function groupStarts(rows: IndexRow[]): boolean[] {
-  const runs = rows.filter((r, i) => i === 0 || r.guide !== rows[i - 1].guide).length;
-  const byLabel = runs === new Set(rows.map((r) => r.guide)).size;
-  const key = (r: IndexRow) => (byLabel ? r.guide : r.verified !== null);
-  return rows.map((r, i) => i > 0 && key(r) !== key(rows[i - 1]));
-}

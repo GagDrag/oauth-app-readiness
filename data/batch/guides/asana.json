@@ -1,0 +1,586 @@
+{
+  "meta": {
+    "schema_version": 1,
+    "slug": "asana",
+    "app": "Asana",
+    "toolkit": "asana",
+    "composio_status": "managed",
+    "badge": "agent_generated",
+    "checked_on": "2026-12-07",
+    "not_found": [
+      {
+        "section": "scopes",
+        "what": "Which scopes trigger review, and the tier of Composio's default scopes (none are requested by default)",
+        "checked": [
+          "https://developers.asana.com/docs/publish-your-app",
+          "https://docs.composio.dev/toolkits/asana.md"
+        ]
+      },
+      {
+        "section": "customer_approval",
+        "what": "Whether a customer-organization admin must approve the app before users connect",
+        "checked": [
+          "https://developers.asana.com/docs/share-your-app",
+          "https://developers.asana.com/docs/publish-your-app"
+        ]
+      },
+      {
+        "section": "upcoming",
+        "what": "Dated upcoming changes to the OAuth app policy",
+        "checked": [
+          "https://developers.asana.com/docs/publish-your-app"
+        ]
+      },
+      {
+        "section": "agent_can",
+        "what": "An API or CLI for creating or configuring OAuth apps",
+        "checked": [
+          "https://developers.asana.com/docs/publish-your-app"
+        ]
+      }
+    ],
+    "field_notes": [],
+    "official_domains": [
+      "developers.asana.com",
+      "app.asana.com",
+      "asana.com",
+      "forum.asana.com",
+      "docs.composio.dev"
+    ],
+    "run": {
+      "model": "claude-sonnet-5-5",
+      "cost_usd": 0.16316,
+      "seconds": 39.1
+    }
+  },
+  "body": {
+    "summary": {
+      "text": "Asana lets you create an OAuth app and share it with any workspace yourself. Review is only needed to list it in the App Directory. Asana aims to respond to submissions within one week.",
+      "level": "unverified",
+      "sources": [
+        {
+          "url": "https://developers.asana.com/docs/publish-your-app",
+          "quote": "You only need to submit your app if you intend to:\n>\n> - Make your app available to users in any Asana workspace, beyond your own organization or development environment\n> - List your app publicly on the Asana [app directory](https://asana.com/apps)\n>\n> If you're building an internal tool or testing your integration, you can create and use an OAuth app without submitting it for review.\n\n"
+        },
+        {
+          "url": "https://developers.asana.com/docs/overview",
+          "quote": "All OAuth apps are created privately by default.\n\nYou will need to change the app distribution setting to either share the app with just a specific or..."
+        },
+        {
+          "url": "https://forum.asana.com/t/new-options-for-sharing-your-oauth-app/393131",
+          "quote": "**Any workspace:** Use the authorization link to share your app with any Asana workspace. Any Asana user can install your app if they have the link. "
+        },
+        {
+          "url": "https://developers.asana.com/docs/publish-your-app",
+          "quote": ">\n> You can manually enter the app installation process by navigating to `https://app.asana.com/-/install_platform_ui_app?app_id=<app_client_id>` (replacing the value of the `app_id` query parameter with the application's client ID, accessible via the [developer console](https://app.asana.com/0/my-apps))\n\n#### Entry point, lookup, modal form [](#entry-point-lookup-modal-form)\n\nDocumentation: [App components on tasks](https://developers.asana.com/docs/app-components-on-tasks)\n\n- [ ] *Entry point* text is clear with no spelling errors\n- [ ] *Entry point* dropdown can be selected, both options are clear with no spelling errors (optional)\n- [ ] *Entry point* language does not use any Asana terms (tasks, projects, workflows, automations etc)\n- [ ] *Entry point* to add object opens typeahead or lookup menu\n- [ ] *Entry point* to create a new object opens a modal form\n- [ ] *Lookup text* makes it clear what an end user needs to do to attach a resource (e.g., \"start typing\" or \"paste an ID/URL\")\n- [ ] *Lookup* with typeahead shows a dropdown menu of relevant results when adding or removing text\n- [ ] Typeahead lets users select an object from the list\n- [ ] Error message displays\n- [ ] *Modal form* spelling is correct\n- [ ] *Modal form* spacing and general UX best practices\n- [ ] *Modal form* with a drop down has a dropdown\n- [ ] Text inputs accept strings\n- [ ] Text input for fields that expect a data type like email or numbers have validation\n- [ ] Checkboxes can be checked/unchecked\n- [ ] Radio buttons can be selected/unselected\n- [ ] Missing required fields show an error\n- [ ] Can cancel the *modal form*\n\n#### Widget [](#widget)\n\nDocumentation: [App components on tasks](https://developers.asana.com/docs/app-components-on-tasks#widget)\n\n- [ ] *Widget* loads and data formatting is correct (e.g., dates look like dates, images show for people etc)\n- [ ] *Widget* can be removed from the task\n- [ ] *Widget* displays an error if it cannot load\n- [ ] When a *widget* is removed from the task, another *widget* can be added via the *entry point*\n\n#### App action [](#app-action)\n\nDocumentation: [App components on automations](https://developers.asana.com/docs/app-components-on-automations)\n\n- [ ] Automation shows in the automation builder action pane\n- [ ] Text for the automation in the action pane menu has no spelling errors and doesn’t use any Asana language (task, workflow, project, portfolio, etc)\n- [ ] *App action* form spelling is correct\n- [ ] *App action* form spacing and general UX best practices\n- [ ] *App action* form with a drop down has a dropdown\n- [ ] Text inputs accept strings\n- [ ] Text input for fields that expect a data type like email or numbers have validation\n- [ ] Checkboxes can be checked/unchecked\n- [ ] Radio buttons can be selected/unselected\n- [ ] Missing required fields show an error\n- [ ] Can cancel *app action* form\n- [ ] Created automation displays in customize menu\n\n#### Security [](#security)\n\n- [ ] The app passes all requirements in the [security checklist](https://developers.asana.com/docs/app-component-approval-checklist)\n\n## Review timelines [](#review-timelines)\n\nWe aim to provide an **initial response** on app submissions within **one week**. "
+        }
+      ],
+      "checked_on": "2026-12-07",
+      "verify": "downgraded"
+    },
+    "tracks": [
+      {
+        "name": "Multi-user app shared to any workspace",
+        "scopes": [
+          "Composio's default auth config requests no specific scopes"
+        ],
+        "difficulty": "self_serve",
+        "cost_to_unlimited": "none",
+        "stages": {
+          "own_account": {
+            "band": "minutes",
+            "time": {
+              "text": "No review: apps are private by default and open once you create the app",
+              "level": "unverified",
+              "sources": [
+                {
+                  "url": "https://developers.asana.com/docs/overview",
+                  "quote": "All OAuth apps are created privately by default.\n\nYou will need to change the app distribution setting to either share the app with just a specific or..."
+                },
+                {
+                  "url": "https://docs.composio.dev/toolkits/asana.md",
+                  "quote": "Sign in to Asana and open the [Asana developer console](https://app.asana.com/0/my-apps).\n"
+                },
+                {
+                  "url": "https://docs.composio.dev/toolkits/asana.md",
+                  "quote": "Click **+ New App** and enter an app name, such as `Composio Integration`. "
+                }
+              ],
+              "checked_on": "2026-12-07",
+              "verify": "downgraded"
+            },
+            "conditions": []
+          },
+          "limited": {
+            "band": "minutes",
+            "time": {
+              "text": "No review: you set distribution to specific workspaces yourself",
+              "level": "docs",
+              "sources": [
+                {
+                  "url": "https://developers.asana.com/docs/overview",
+                  "quote": "All OAuth apps are created privately by default.\n\nYou will need to change the app distribution setting to either share the app with just a specific or..."
+                },
+                {
+                  "url": "https://forum.asana.com/t/new-options-for-sharing-your-oauth-app/393131",
+                  "quote": "**Specific workspaces:** Share your app with workspaces you belong to. Only users who belong to a specified domain will be able to authorize the app. "
+                }
+              ],
+              "checked_on": "2026-12-07",
+              "verify": "confirmed"
+            },
+            "conditions": [
+              {
+                "text": "With Specific workspaces distribution, only users who belong to a specified domain can authorize the app.",
+                "level": "docs",
+                "sources": [
+                  {
+                    "url": "https://forum.asana.com/t/new-options-for-sharing-your-oauth-app/393131",
+                    "quote": "**Specific workspaces:** Share your app with workspaces you belong to. Only users who belong to a specified domain will be able to authorize the app. "
+                  }
+                ],
+                "checked_on": "2026-12-07",
+                "verify": "confirmed"
+              }
+            ]
+          },
+          "unlimited": {
+            "band": "minutes",
+            "time": {
+              "text": "No review: you set distribution to Any workspace and any Asana user with the authorization link can install",
+              "level": "unverified",
+              "sources": [
+                {
+                  "url": "https://developers.asana.com/docs/publish-your-app",
+                  "quote": "You only need to submit your app if you intend to:\n>\n> - Make your app available to users in any Asana workspace, beyond your own organization or development environment\n> - List your app publicly on the Asana [app directory](https://asana.com/apps)\n>\n> If you're building an internal tool or testing your integration, you can create and use an OAuth app without submitting it for review.\n\n"
+                },
+                {
+                  "url": "https://forum.asana.com/t/new-options-for-sharing-your-oauth-app/393131",
+                  "quote": "**Any workspace:** Use the authorization link to share your app with any Asana workspace. Any Asana user can install your app if they have the link. "
+                }
+              ],
+              "checked_on": "2026-12-07",
+              "verify": "downgraded"
+            },
+            "conditions": []
+          }
+        },
+        "traction_gate": []
+      },
+      {
+        "name": "App Directory listing",
+        "scopes": [],
+        "difficulty": "review_for_public_use",
+        "cost_to_unlimited": "unknown",
+        "stages": {
+          "own_account": {
+            "band": "minutes",
+            "time": {
+              "text": "No review: apps are private by default and open once you create the app",
+              "level": "unverified",
+              "sources": [
+                {
+                  "url": "https://developers.asana.com/docs/overview",
+                  "quote": "All OAuth apps are created privately by default.\n\nYou will need to change the app distribution setting to either share the app with just a specific or..."
+                },
+                {
+                  "url": "https://docs.composio.dev/toolkits/asana.md",
+                  "quote": "Sign in to Asana and open the [Asana developer console](https://app.asana.com/0/my-apps).\n"
+                },
+                {
+                  "url": "https://docs.composio.dev/toolkits/asana.md",
+                  "quote": "Click **+ New App** and enter an app name, such as `Composio Integration`. "
+                }
+              ],
+              "checked_on": "2026-12-07",
+              "verify": "downgraded"
+            },
+            "conditions": []
+          },
+          "limited": {
+            "band": "not_applicable",
+            "time": {
+              "text": "Not applicable",
+              "level": "unverified",
+              "sources": [],
+              "checked_on": "2026-12-07",
+              "verify": "no_source"
+            },
+            "conditions": []
+          },
+          "unlimited": {
+            "band": "weeks",
+            "time": {
+              "text": "Asana aims to give an initial response within one week; timeline varies with app complexity",
+              "level": "unverified",
+              "sources": [
+                {
+                  "url": "https://developers.asana.com/docs/publish-your-app",
+                  "quote": ">\n> You can manually enter the app installation process by navigating to `https://app.asana.com/-/install_platform_ui_app?app_id=<app_client_id>` (replacing the value of the `app_id` query parameter with the application's client ID, accessible via the [developer console](https://app.asana.com/0/my-apps))\n\n#### Entry point, lookup, modal form [](#entry-point-lookup-modal-form)\n\nDocumentation: [App components on tasks](https://developers.asana.com/docs/app-components-on-tasks)\n\n- [ ] *Entry point* text is clear with no spelling errors\n- [ ] *Entry point* dropdown can be selected, both options are clear with no spelling errors (optional)\n- [ ] *Entry point* language does not use any Asana terms (tasks, projects, workflows, automations etc)\n- [ ] *Entry point* to add object opens typeahead or lookup menu\n- [ ] *Entry point* to create a new object opens a modal form\n- [ ] *Lookup text* makes it clear what an end user needs to do to attach a resource (e.g., \"start typing\" or \"paste an ID/URL\")\n- [ ] *Lookup* with typeahead shows a dropdown menu of relevant results when adding or removing text\n- [ ] Typeahead lets users select an object from the list\n- [ ] Error message displays\n- [ ] *Modal form* spelling is correct\n- [ ] *Modal form* spacing and general UX best practices\n- [ ] *Modal form* with a drop down has a dropdown\n- [ ] Text inputs accept strings\n- [ ] Text input for fields that expect a data type like email or numbers have validation\n- [ ] Checkboxes can be checked/unchecked\n- [ ] Radio buttons can be selected/unselected\n- [ ] Missing required fields show an error\n- [ ] Can cancel the *modal form*\n\n#### Widget [](#widget)\n\nDocumentation: [App components on tasks](https://developers.asana.com/docs/app-components-on-tasks#widget)\n\n- [ ] *Widget* loads and data formatting is correct (e.g., dates look like dates, images show for people etc)\n- [ ] *Widget* can be removed from the task\n- [ ] *Widget* displays an error if it cannot load\n- [ ] When a *widget* is removed from the task, another *widget* can be added via the *entry point*\n\n#### App action [](#app-action)\n\nDocumentation: [App components on automations](https://developers.asana.com/docs/app-components-on-automations)\n\n- [ ] Automation shows in the automation builder action pane\n- [ ] Text for the automation in the action pane menu has no spelling errors and doesn’t use any Asana language (task, workflow, project, portfolio, etc)\n- [ ] *App action* form spelling is correct\n- [ ] *App action* form spacing and general UX best practices\n- [ ] *App action* form with a drop down has a dropdown\n- [ ] Text inputs accept strings\n- [ ] Text input for fields that expect a data type like email or numbers have validation\n- [ ] Checkboxes can be checked/unchecked\n- [ ] Radio buttons can be selected/unselected\n- [ ] Missing required fields show an error\n- [ ] Can cancel *app action* form\n- [ ] Created automation displays in customize menu\n\n#### Security [](#security)\n\n- [ ] The app passes all requirements in the [security checklist](https://developers.asana.com/docs/app-component-approval-checklist)\n\n## Review timelines [](#review-timelines)\n\nWe aim to provide an **initial response** on app submissions within **one week**. "
+                }
+              ],
+              "checked_on": "2026-12-07",
+              "verify": "downgraded"
+            },
+            "conditions": [
+              {
+                "text": "The app must be shared to Any workspace and submitted for review.",
+                "level": "docs",
+                "sources": [
+                  {
+                    "url": "https://developers.asana.com/docs/share-your-app",
+                    "quote": "# How to share your app\n\n### App directory distribution\n> All apps submitted for publication to the app directory must be shared to **Any workspace**...."
+                  }
+                ],
+                "checked_on": "2026-12-07",
+                "verify": "unreachable"
+              }
+            ]
+          }
+        },
+        "traction_gate": []
+      }
+    ],
+    "composio": {
+      "today": {
+        "text": "Composio-managed OAuth is available for Asana, so you can use it today.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/asana.md",
+            "quote": "** Yes\n- **Tools:** 247\n- **Triggers:** 6\n- **Slug:** `ASANA`\n- **Version:** 20261116_01\n\n## Frequently Asked Questions\n\n### How do I set up custom OAuth credentials for Asana?\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      "move_when": {
+        "text": "Move to your own app when you need your own client ID and secret, then paste them into a Composio auth config that uses your own developer authentication.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/asana.md",
+            "quote": "Save the app and copy the **Client ID** and **Client Secret**.\n\n   "
+          },
+          {
+            "url": "https://docs.composio.dev/toolkits/asana.md",
+            "quote": "Paste the **Client ID** and **Client Secret**, add any scopes you need, then click **Create Asana Auth Config**.\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      "own_vs_managed": {
+        "text": "Your own app is not shown to be better than the managed one for access, since Asana needs no review for any-workspace sharing. Moving off the managed app forces every user to reconnect.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://forum.asana.com/t/new-options-for-sharing-your-oauth-app/393131",
+            "quote": "**Any workspace:** Use the authorization link to share your app with any Asana workspace. Any Asana user can install your app if they have the link. "
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "downgraded"
+      }
+    },
+    "cost": [],
+    "listing": [
+      {
+        "text": "Apps published to the directory are discoverable by any Asana user.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://developers.asana.com/docs/publish-your-app",
+            "quote": "Apps published to the directory are discoverable by any Asana user. "
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "Publishing to the App Directory is optional.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://developers.asana.com/docs/overview",
+            "quote": "Publish your app (optional). "
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "Apps submitted for the app directory must be shared to Any workspace.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://developers.asana.com/docs/share-your-app",
+            "quote": "# How to share your app\n\n### App directory distribution\n> All apps submitted for publication to the app directory must be shared to **Any workspace**...."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "unreachable"
+      },
+      {
+        "text": "OAuth is required for apps that wish to be published to Asana's App Directory.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://developers.asana.com/docs/building-app-components",
+            "quote": "… **OAuth is required for apps that wish to be published to Asana's App Directory**.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      }
+    ],
+    "customer_approval": [],
+    "steps": [
+      {
+        "actor": "you",
+        "stage": "own_account",
+        "time": "5 minutes",
+        "claim": {
+          "text": "Create the app with + New App in the Asana developer console.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://docs.composio.dev/toolkits/asana.md",
+              "quote": "Sign in to Asana and open the [Asana developer console](https://app.asana.com/0/my-apps).\n"
+            },
+            {
+              "url": "https://docs.composio.dev/toolkits/asana.md",
+              "quote": "Click **+ New App** and enter an app name, such as `Composio Integration`. "
+            },
+            {
+              "url": "https://docs.composio.dev/toolkits/asana.md",
+              "quote": "In the app's OAuth settings, add the redirect URL `https://backend.composio.dev/api/v1/auth-apps/add`. "
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "own_account",
+        "time": "5 minutes",
+        "claim": {
+          "text": "Use the default redirect URI from the auth fields on Composio's toolkit page and confirm the auth config form shows the same one, then set it in the Asana app.",
+          "level": "unverified",
+          "sources": [
+            {
+              "url": "https://docs.composio.dev/toolkits/asana.md",
+              "quote": "In the app's OAuth settings, add the redirect URL `https://backend.composio.dev/api/v1/auth-apps/add`. It must exactly match the `oauth_redirect_uri` field in your Composio auth config.\n"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "downgraded"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "unlimited",
+        "time": "5 minutes",
+        "claim": {
+          "text": "Set distribution to Any workspace so any Asana user with the authorization link can install.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://forum.asana.com/t/new-options-for-sharing-your-oauth-app/393131",
+              "quote": "**Any workspace:** Use the authorization link to share your app with any Asana workspace. Any Asana user can install your app if they have the link. "
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "listing",
+        "time": "unknown",
+        "claim": {
+          "text": "To list in the App Directory, complete the pre-flight checklist and submit for review.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://developers.asana.com/docs/publish-your-app",
+              "quote": "This includes:\n\n- Adding an app icon that uniquely represents your app.\n- Setting up [OAuth](https://developers.asana.com/docs/oauth) by adding a redirect URL.\n- Adding app images that show what your app can do.\n- Adding a short description to summarize what your app can do at a glance.\n- Adding a longer description (at least 250 characters) to tell users about the features of your app.\n- Adding information about your company to build trust with users.\n- Adding a support page URL so that users can seek help.\n- Adding your app’s privacy policy URL.\n\n"
+            },
+            {
+              "url": "https://developers.asana.com/docs/overview",
+              "quote": "**Set your distribution to “any workspace”**, then follow the instructions on the Developer Console > Submit for Review page.\n\n"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "actor": "wait",
+        "stage": "listing",
+        "time": "about 1 week",
+        "claim": {
+          "text": "Asana aims for an initial response within one week.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://developers.asana.com/docs/publish-your-app",
+              "quote": ">\n> You can manually enter the app installation process by navigating to `https://app.asana.com/-/install_platform_ui_app?app_id=<app_client_id>` (replacing the value of the `app_id` query parameter with the application's client ID, accessible via the [developer console](https://app.asana.com/0/my-apps))\n\n#### Entry point, lookup, modal form [](#entry-point-lookup-modal-form)\n\nDocumentation: [App components on tasks](https://developers.asana.com/docs/app-components-on-tasks)\n\n- [ ] *Entry point* text is clear with no spelling errors\n- [ ] *Entry point* dropdown can be selected, both options are clear with no spelling errors (optional)\n- [ ] *Entry point* language does not use any Asana terms (tasks, projects, workflows, automations etc)\n- [ ] *Entry point* to add object opens typeahead or lookup menu\n- [ ] *Entry point* to create a new object opens a modal form\n- [ ] *Lookup text* makes it clear what an end user needs to do to attach a resource (e.g., \"start typing\" or \"paste an ID/URL\")\n- [ ] *Lookup* with typeahead shows a dropdown menu of relevant results when adding or removing text\n- [ ] Typeahead lets users select an object from the list\n- [ ] Error message displays\n- [ ] *Modal form* spelling is correct\n- [ ] *Modal form* spacing and general UX best practices\n- [ ] *Modal form* with a drop down has a dropdown\n- [ ] Text inputs accept strings\n- [ ] Text input for fields that expect a data type like email or numbers have validation\n- [ ] Checkboxes can be checked/unchecked\n- [ ] Radio buttons can be selected/unselected\n- [ ] Missing required fields show an error\n- [ ] Can cancel the *modal form*\n\n#### Widget [](#widget)\n\nDocumentation: [App components on tasks](https://developers.asana.com/docs/app-components-on-tasks#widget)\n\n- [ ] *Widget* loads and data formatting is correct (e.g., dates look like dates, images show for people etc)\n- [ ] *Widget* can be removed from the task\n- [ ] *Widget* displays an error if it cannot load\n- [ ] When a *widget* is removed from the task, another *widget* can be added via the *entry point*\n\n#### App action [](#app-action)\n\nDocumentation: [App components on automations](https://developers.asana.com/docs/app-components-on-automations)\n\n- [ ] Automation shows in the automation builder action pane\n- [ ] Text for the automation in the action pane menu has no spelling errors and doesn’t use any Asana language (task, workflow, project, portfolio, etc)\n- [ ] *App action* form spelling is correct\n- [ ] *App action* form spacing and general UX best practices\n- [ ] *App action* form with a drop down has a dropdown\n- [ ] Text inputs accept strings\n- [ ] Text input for fields that expect a data type like email or numbers have validation\n- [ ] Checkboxes can be checked/unchecked\n- [ ] Radio buttons can be selected/unselected\n- [ ] Missing required fields show an error\n- [ ] Can cancel *app action* form\n- [ ] Created automation displays in customize menu\n\n#### Security [](#security)\n\n- [ ] The app passes all requirements in the [security checklist](https://developers.asana.com/docs/app-component-approval-checklist)\n\n## Review timelines [](#review-timelines)\n\nWe aim to provide an **initial response** on app submissions within **one week**. "
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "listing",
+        "time": "minutes",
+        "claim": {
+          "text": "If the submission passes, select Publish app in the developer console.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://developers.asana.com/docs/publish-your-app",
+              "quote": "If your app submission passes requirements, you'll receive an email notification that your app is ready to publish. At this point, you can select the **Publish app** button in the developer console to share your app:\n\nIf your app submission does not meet requirements, you will receive an email regarding the next steps (i.e., any changes required) to get your app ready for re-review.\n\n"
+            },
+            {
+              "url": "https://developers.asana.com/docs/publish-your-app",
+              "quote": "At this point, you can select the **Publish app** button in the developer console to share your app:\n\nIf your app submission does not meet requirements, you will receive an email regarding the next steps (i.e., any changes required) to get your app ready for re-review.\n\n"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      }
+    ],
+    "requirements": [
+      {
+        "item": "App icon, OAuth redirect URL, app images, short and long description (at least 250 characters)",
+        "need": "depends",
+        "claim": {
+          "text": "The pre-flight checklist for submitting requires these items, along with company information, a support page URL and a privacy policy URL.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://developers.asana.com/docs/publish-your-app",
+              "quote": "This includes:\n\n- Adding an app icon that uniquely represents your app.\n- Setting up [OAuth](https://developers.asana.com/docs/oauth) by adding a redirect URL.\n- Adding app images that show what your app can do.\n- Adding a short description to summarize what your app can do at a glance.\n- Adding a longer description (at least 250 characters) to tell users about the features of your app.\n- Adding information about your company to build trust with users.\n- Adding a support page URL so that users can seek help.\n- Adding your app’s privacy policy URL.\n\n"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "item": "Setup instructions and screencast video link",
+        "need": "not_required",
+        "claim": {
+          "text": "The submit form also lets you add setup instructions and a screencast video link.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://developers.asana.com/docs/publish-your-app",
+              "quote": "Along with building or providing the above features, you'll be able to submit additional app details through the submit form, such as setup instructions, a screencast video link, and other listing details.\n\n"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "item": "OAuth",
+        "need": "depends",
+        "claim": {
+          "text": "OAuth is required for apps that wish to be published to Asana's App Directory.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://developers.asana.com/docs/building-app-components",
+              "quote": "… **OAuth is required for apps that wish to be published to Asana's App Directory**.\n\n"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      }
+    ],
+    "gotchas": [
+      {
+        "text": "Once an app is submitted for review, it is no longer open for further edits.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://developers.asana.com/docs/publish-your-app",
+            "quote": "---\n\n# App review process [](#app-review-process)\n\nOnce your app has been submitted on the **Submit for review** page, the review process will begin. At this point, the app will no longer be open for further edits. "
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "A published app cannot be edited. You duplicate the app and submit the edits for review again.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://developers.asana.com/docs/update-your-app",
+            "quote": "However, if your app is published, we do not permit you to edit the app. To update a published app, we recommend duplicating the app and submitting th..."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "Duplicating an app does not carry over users who completed OAuth, and it generates a new client ID and client secret.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://developers.asana.com/docs/update-your-app",
+            "quote": "# Duplicating an app\n- App credentials (i.e., a new client ID and client secret will be generated)\n- Users who have completed OAuth\n- Organizations in..."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "Granular scopes such as tasks:read, projects:read and workspaces:read must be enabled in the Asana app's OAuth settings and added to the auth config's Scopes field.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/asana.md",
+            "quote": "To request granular scopes such as `tasks:read`, `projects:read`, or `workspaces:read`, enable them in the Asana app's OAuth settings and add the same values to the auth config's **Scopes** field. "
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "The default Composio auth config does not request specific scopes.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/asana.md",
+            "quote": "### Scopes\n\nThe default auth config doesn't request specific scopes. "
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "Apps that use app components go through a security review and QA process before they are listed in the in-product app gallery.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://developers.asana.com/docs/publish-your-app",
+            "quote": "Note that if your app uses app components your submission will go through a security review and QA process before it’s listed in the in-product app gallery.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      }
+    ],
+    "upcoming": [],
+    "blockers": [],
+    "agent_can": []
+  }
+}

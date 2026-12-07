@@ -1,0 +1,751 @@
+{
+  "meta": {
+    "schema_version": 1,
+    "slug": "googledrive",
+    "app": "Google Drive",
+    "toolkit": "googledrive",
+    "composio_status": "managed_caveat",
+    "badge": "agent_generated",
+    "checked_on": "2026-12-07",
+    "not_found": [
+      {
+        "section": "traction_gate",
+        "what": "Any installs or customer count required before review is accepted",
+        "checked": [
+          "https://developers.google.com/identity/protocols/oauth2/production-readiness/overview",
+          "https://docs.composio.dev/toolkits/googledrive.md"
+        ]
+      },
+      {
+        "section": "listing",
+        "what": "Whether a marketplace listing is required (Google Workspace Marketplace)",
+        "checked": [
+          "https://developers.google.com/identity/protocols/oauth2/production-readiness/overview",
+          "https://docs.composio.dev/toolkits/googledrive.md"
+        ]
+      },
+      {
+        "section": "cost",
+        "what": "Google's official fee for verification or official CASA price (restricted-scope verification page could not be fetched)",
+        "checked": [
+          "https://developers.google.com/identity/protocols/oauth2/production-readiness/restricted-scope-verification",
+          "https://support.google.com/cloud/answer/7454865"
+        ]
+      },
+      {
+        "section": "requirements",
+        "what": "Official Google list of domain verification, privacy policy and demo video requirements",
+        "checked": [
+          "https://developers.google.com/identity/protocols/oauth2/production-readiness/restricted-scope-verification",
+          "https://developers.google.com/identity/protocols/oauth2/production-readiness/overview"
+        ]
+      },
+      {
+        "section": "agent_can",
+        "what": "Whether Google offers an API or CLI to create or verify OAuth clients",
+        "checked": [
+          "https://developers.google.com/identity/protocols/oauth2/production-readiness/overview",
+          "https://docs.composio.dev/toolkits/googledrive.md"
+        ]
+      }
+    ],
+    "field_notes": [],
+    "official_domains": [
+      "developers.google.com",
+      "support.google.com",
+      "console.cloud.google.com",
+      "docs.composio.dev"
+    ],
+    "run": {
+      "model": "claude-sonnet-5-5",
+      "cost_usd": 0.22756469999999998,
+      "seconds": 55.9
+    }
+  },
+  "body": {
+    "summary": {
+      "text": "Your own Google Drive OAuth app starts in Testing with a 100 test user cap. The default drive scope is restricted, so public use needs restricted-scope verification, which can include a security assessment.",
+      "level": "docs",
+      "sources": [
+        {
+          "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/overview",
+          "quote": "|\n| Testing           | External  | Yes                    | N/A                 | Only users explicitly added to the test user allowlist can access the app (limited to a hard cap of 100 test users). "
+        },
+        {
+          "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/overview",
+          "quote": "Users see a warning UI indicating the app is in testing, rather than the standard unverified app screen. "
+        },
+        {
+          "url": "https://docs.composio.dev/toolkits/googledrive.md",
+          "quote": "### Scopes\n\nThe default Google Drive auth config requests `https://www.googleapis.com/auth/drive` (full Drive access) and `userinfo.email`. "
+        },
+        {
+          "url": "https://docs.composio.dev/toolkits/googledrive.md",
+          "quote": "- `drive` and `drive.metadata.readonly` are restricted scopes. "
+        },
+        {
+          "url": "https://docs.composio.dev/toolkits/googledrive.md",
+          "quote": "A public app that requests them needs restricted-scope verification, which can include a security assessment if your servers store or transmit Drive data.\n"
+        }
+      ],
+      "checked_on": "2026-12-07",
+      "verify": "confirmed"
+    },
+    "tracks": [
+      {
+        "name": "Restricted scopes (default drive scope), multi-user",
+        "scopes": [
+          "drive",
+          "userinfo.email"
+        ],
+        "difficulty": "heavy_review",
+        "cost_to_unlimited": "unknown",
+        "stages": {
+          "own_account": {
+            "band": "minutes",
+            "time": {
+              "text": "No review: an Internal app for your own Workspace organization needs no verification",
+              "level": "docs",
+              "sources": [
+                {
+                  "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/overview",
+                  "quote": "| Verification Status | Notes                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |\n| ----------------- | --------- | ---------------------- | ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |\n| N/A               | Internal  | No                     | N/A                 | All users within your organization can access. Verification is not required. "
+                }
+              ],
+              "checked_on": "2026-12-07",
+              "verify": "confirmed"
+            },
+            "conditions": []
+          },
+          "limited": {
+            "band": "minutes",
+            "time": {
+              "text": "No review: an External app starts in Testing and you add test users yourself",
+              "level": "docs",
+              "sources": [
+                {
+                  "url": "https://docs.composio.dev/toolkits/googledrive.md",
+                  "quote": "An External app starts in **Testing**; add every account that will connect under **Test users**.\n\n   "
+                }
+              ],
+              "checked_on": "2026-12-07",
+              "verify": "confirmed"
+            },
+            "conditions": [
+              {
+                "text": "Testing allows only listed test users, with a hard cap of 100 test users and a testing warning screen",
+                "level": "docs",
+                "sources": [
+                  {
+                    "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/overview",
+                    "quote": "|\n| Testing           | External  | Yes                    | N/A                 | Only users explicitly added to the test user allowlist can access the app (limited to a hard cap of 100 test users). "
+                  },
+                  {
+                    "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/overview",
+                    "quote": "Users see a warning UI indicating the app is in testing, rather than the standard unverified app screen. "
+                  }
+                ],
+                "checked_on": "2026-12-07",
+                "verify": "confirmed"
+              },
+              {
+                "text": "Google generally expires test users' authorizations after seven days",
+                "level": "docs",
+                "sources": [
+                  {
+                    "url": "https://docs.composio.dev/toolkits/googledrive.md",
+                    "quote": "Google generally expires their authorizations after seven days, so they need to reconnect.\n"
+                  }
+                ],
+                "checked_on": "2026-12-07",
+                "verify": "confirmed"
+              },
+              {
+                "text": "A published but unverified app shows unverified-app warnings and a hard cap of 100 total users for restricted scopes",
+                "level": "docs",
+                "sources": [
+                  {
+                    "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/overview",
+                    "quote": "|\n| Published         | External  | No                     | Unverified          | Any Google user can access. "
+                  },
+                  {
+                    "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/overview",
+                    "quote": "Additionally, for apps requesting sensitive or restricted scopes, unverified app warnings (Danger UI) will be displayed to users, and a hard cap of 100 total users applies.                                                                                                                                                                                  "
+                  }
+                ],
+                "checked_on": "2026-12-07",
+                "verify": "confirmed"
+              }
+            ]
+          },
+          "unlimited": {
+            "band": "weeks",
+            "time": {
+              "text": "A third-party guide says restricted-scope verification takes about 6 weeks and is not guaranteed",
+              "level": "community",
+              "sources": [
+                {
+                  "url": "https://startupfortune.com/how-to-pass-google-oauth-restricted-scope-verification-before-launch-day/",
+                  "quote": "## Why Google OAuth app verification gets rejected\nGoogle estimates six weeks for restricted scope verification, against 10 business days for sensitiv..."
+                }
+              ],
+              "checked_on": "2026-12-07",
+              "verify": "unreachable"
+            },
+            "conditions": [
+              {
+                "text": "Restricted-scope verification can include a security assessment if your servers store or transmit Drive data",
+                "level": "docs",
+                "sources": [
+                  {
+                    "url": "https://docs.composio.dev/toolkits/googledrive.md",
+                    "quote": "A public app that requests them needs restricted-scope verification, which can include a security assessment if your servers store or transmit Drive data.\n"
+                  }
+                ],
+                "checked_on": "2026-12-07",
+                "verify": "confirmed"
+              },
+              {
+                "text": "Google says apps using restricted scopes must also complete an annual CASA-based security assessment by a third party",
+                "level": "docs",
+                "sources": [
+                  {
+                    "url": "https://developers.google.com/health/app-verification",
+                    "quote": "In addition to OAuth verification, **apps using restricted scopes must also complete an annual security assessment based on the Cloud App Security Ass..."
+                  },
+                  {
+                    "url": "https://developers.google.com/health/app-verification",
+                    "quote": "The CASA assessment is performed by a third party, and Google does not have control over this assessment process."
+                  }
+                ],
+                "checked_on": "2026-12-07",
+                "verify": "confirmed"
+              }
+            ]
+          }
+        },
+        "traction_gate": []
+      },
+      {
+        "name": "Drive file scope (drive.file)",
+        "scopes": [
+          "drive.file"
+        ],
+        "difficulty": "review_for_public_use",
+        "cost_to_unlimited": "unknown",
+        "stages": {
+          "own_account": {
+            "band": "minutes",
+            "time": {
+              "text": "No review: an Internal app for your own Workspace organization needs no verification",
+              "level": "docs",
+              "sources": [
+                {
+                  "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/overview",
+                  "quote": "| Verification Status | Notes                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |\n| ----------------- | --------- | ---------------------- | ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |\n| N/A               | Internal  | No                     | N/A                 | All users within your organization can access. Verification is not required. "
+                }
+              ],
+              "checked_on": "2026-12-07",
+              "verify": "confirmed"
+            },
+            "conditions": []
+          },
+          "limited": {
+            "band": "minutes",
+            "time": {
+              "text": "No review: an External app starts in Testing and you add test users yourself",
+              "level": "docs",
+              "sources": [
+                {
+                  "url": "https://docs.composio.dev/toolkits/googledrive.md",
+                  "quote": "An External app starts in **Testing**; add every account that will connect under **Test users**.\n\n   "
+                }
+              ],
+              "checked_on": "2026-12-07",
+              "verify": "confirmed"
+            },
+            "conditions": [
+              {
+                "text": "Testing allows only listed test users, with a hard cap of 100 test users",
+                "level": "docs",
+                "sources": [
+                  {
+                    "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/overview",
+                    "quote": "|\n| Testing           | External  | Yes                    | N/A                 | Only users explicitly added to the test user allowlist can access the app (limited to a hard cap of 100 test users). "
+                  },
+                  {
+                    "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/overview",
+                    "quote": "Users see a warning UI indicating the app is in testing, rather than the standard unverified app screen. "
+                  }
+                ],
+                "checked_on": "2026-12-07",
+                "verify": "confirmed"
+              }
+            ]
+          },
+          "unlimited": {
+            "band": "unknown",
+            "time": {
+              "text": "unknown",
+              "level": "unverified",
+              "sources": [],
+              "checked_on": "2026-12-07",
+              "verify": "no_source"
+            },
+            "conditions": [
+              {
+                "text": "A third-party article says drive.file is non-sensitive",
+                "level": "unverified",
+                "sources": [
+                  {
+                    "url": "https://startupfortune.com/how-to-pass-google-oauth-restricted-scope-verification-before-launch-day/",
+                    "quote": "# How to Pass Google OAuth Restricted Scope Verification Before Launch Day\n\n- Drive's drive.file scope is non-sensitive and covers files your app crea..."
+                  },
+                  {
+                    "url": "https://startupfortune.com/how-to-pass-google-oauth-restricted-scope-verification-before-launch-day/",
+                    "quote": "The broad drive and drive.readonly scopes are restricted, and so are the metadata and activity scopes.\n\n"
+                  }
+                ],
+                "checked_on": "2026-12-07",
+                "verify": "disputed"
+              }
+            ]
+          }
+        },
+        "traction_gate": []
+      }
+    ],
+    "composio": {
+      "today": {
+        "text": "Use the managed Google Drive app on Composio for now. Move to your own app when you need your own app name on the consent screen, a dedicated API quota, or scopes the managed app doesn't cover.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/googledrive.md",
+            "quote": "** Yes\n- **Tools:** 105\n- **Triggers:** 7\n- **Slug:** `GOOGLEDRIVE`\n- **Version:** 20261125_00\n\n## Frequently Asked Questions\n\n### How do I set up custom Google OAuth credentials for Google Drive?\n\nUse your own Google OAuth app when you want your app's name on Google's consent screen, a dedicated API quota, or scopes that Composio's managed app doesn't cover.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "downgraded"
+      },
+      "move_when": {
+        "text": "Move to your own app when you want your app name on Google's consent screen, a dedicated API quota, or scopes the managed app doesn't cover.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/googledrive.md",
+            "quote": "** Yes\n- **Tools:** 105\n- **Triggers:** 7\n- **Slug:** `GOOGLEDRIVE`\n- **Version:** 20261125_00\n\n## Frequently Asked Questions\n\n### How do I set up custom Google OAuth credentials for Google Drive?\n\nUse your own Google OAuth app when you want your app's name on Google's consent screen, a dedicated API quota, or scopes that Composio's managed app doesn't cover.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      "own_vs_managed": {
+        "text": "Your own app gives branding, quota and scope control, but the default drive scope needs restricted-scope verification for public use. Moving off the managed app forces every user to reconnect.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/googledrive.md",
+            "quote": "** Yes\n- **Tools:** 105\n- **Triggers:** 7\n- **Slug:** `GOOGLEDRIVE`\n- **Version:** 20261125_00\n\n## Frequently Asked Questions\n\n### How do I set up custom Google OAuth credentials for Google Drive?\n\nUse your own Google OAuth app when you want your app's name on Google's consent screen, a dedicated API quota, or scopes that Composio's managed app doesn't cover.\n\n"
+          },
+          {
+            "url": "https://docs.composio.dev/toolkits/googledrive.md",
+            "quote": "A public app that requests them needs restricted-scope verification, which can include a security assessment if your servers store or transmit Drive data.\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "downgraded"
+      }
+    },
+    "cost": [
+      {
+        "text": "A third-party blog says CASA is a paid third-party audit.",
+        "level": "community",
+        "sources": [
+          {
+            "url": "https://medium.com/@info.brightconstruct/the-real-oauth-journey-getting-a-google-workspace-add-on-verified-fc31bc4c9858",
+            "quote": "### ⚙️ Step 3 — Drive File vs Spreadsheet Scope\n- drive.readonly is a **restricted scope**, which triggers a **CASA security assessment** — a paid thi..."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "unreachable"
+      },
+      {
+        "text": "A third-party blog author reports a CASA Tier 2 assessment had not yet been billed, so cost varies by lab and case.",
+        "level": "community",
+        "sources": [
+          {
+            "url": "https://jamescui.substack.com/p/crack-googles-casa-review",
+            "quote": "However, for my app, which used Google drive restricted scopes and performing a tier 2 CASA assessment, I am not asked to pay for the assessment yet.\n..."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      }
+    ],
+    "listing": [],
+    "customer_approval": [
+      {
+        "text": "Google says Workspace administrators can always block any OAuth app, and verification does not override their settings.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/overview",
+            "quote": "- **Universal Control:** Google Workspace administrators can always **Block** any OAuth app, whether it is Internal or External, Testing or Published, or Verified or Unverified, preventing their users from authorizing it.\n"
+          },
+          {
+            "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/overview",
+            "quote": "A \"Verified\" status does **not** override the Google Workspace administrator's settings. "
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "Google says an admin can mark an app Trusted, Limited or Blocked. Trusted treats it as internal for that organization, overriding the 100-test-user cap and the 7-day token expiry.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/overview",
+            "quote": "Administrators can mark the app as **Trusted** (bypassing some admin-set scope restrictions), **Limited** (subject to service restrictions), or **Blocked**.\n\n**The \"Trusted\" Status Override:** When a Google Workspace administrator marks an app as **Trusted**, it is treated as an internal application for that organization. This status overrides certain standard OAuth limitations for the organization's users, such as the 100-test-user cap and the 7-day refresh token expiration limit for apps in the **Testing** status.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "A third-party source says admins can restrict the Drive service so only Trusted apps can use high-risk Drive scopes.",
+        "level": "community",
+        "sources": [
+          {
+            "url": "https://nhimg.org/google-drive-full-scope-guide",
+            "quote": "** API controls let administrators restrict the Drive service so only Trusted apps can use high-risk Drive scopes, while still allowing non-high-risk ..."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      }
+    ],
+    "steps": [
+      {
+        "actor": "you",
+        "stage": "own_account",
+        "time": "unknown",
+        "claim": {
+          "text": "In the Google Cloud console, enable the Drive API, configure Branding, Audience and Data Access scopes, then create a Web application OAuth client.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://docs.composio.dev/toolkits/googledrive.md",
+              "quote": "Go to **APIs & Services** → **Library**, search for **Google Drive API**, and click **Enable**. "
+            },
+            {
+              "url": "https://docs.composio.dev/toolkits/googledrive.md",
+              "quote": "Go to **Google Auth Platform** → **Branding**. "
+            },
+            {
+              "url": "https://docs.composio.dev/toolkits/googledrive.md",
+              "quote": "Under **Audience**, choose the user type. "
+            },
+            {
+              "url": "https://docs.composio.dev/toolkits/googledrive.md",
+              "quote": "Under **Data Access**, click **Add or remove scopes** and add the scopes your auth config will request (see **Scopes** below). "
+            },
+            {
+              "url": "https://docs.composio.dev/toolkits/googledrive.md",
+              "quote": "Under **Clients**, click **Create client**. Set **Application type** to **Web application**, name the client, and add this URI under **Authorized redirect URIs**:\n\n   ```\n   https://backend.composio.dev/api/v1/auth-apps/add\n   ```\n\n   It must exactly match the `oauth_redirect_uri` field of your Composio auth config.\n\n   "
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "own_account",
+        "time": "unknown",
+        "claim": {
+          "text": "Use the default redirect URI from the auth fields on Composio's toolkit page, and confirm the auth config form shows the same one.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://docs.composio.dev/toolkits/googledrive.md",
+              "quote": "Set **Application type** to **Web application**, name the client, and add this URI under **Authorized redirect URIs**:\n\n   ```\n   https://backend.composio.dev/api/v1/auth-apps/add\n   ```\n\n   It must exactly match the `oauth_redirect_uri` field of your Composio auth config.\n\n   "
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "actor": "agent",
+        "stage": "own_account",
+        "time": "unknown",
+        "claim": {
+          "text": "Create the Composio auth config with Your Own Credentials. Auth configs can be created programmatically.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://docs.composio.dev/toolkits/googledrive.md",
+              "quote": "Choose **OAuth 2.0** and **Your Own Credentials**. Paste the **Client ID** and **Client secret**, and leave **Redirect URI** set to `https://backend.composio.dev/api/v1/auth-apps/add`.\n\n   "
+            },
+            {
+              "url": "https://docs.composio.dev/toolkits/googledrive.md",
+              "quote": "Choose the scopes your tools need, matching the ones you added under **Data Access**, then click **Create Auth Config**.\n"
+            },
+            {
+              "url": "https://docs.composio.dev/toolkits/googledrive.md",
+              "quote": "If you're creating auth configs programmatically, see the [programmatic auth config guide](/docs/authentication/programmatic-auth-configs).\n\n"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "limited",
+        "time": "minutes",
+        "claim": {
+          "text": "Add every account that will connect as a test user while the app is in Testing.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://docs.composio.dev/toolkits/googledrive.md",
+              "quote": "An External app starts in **Testing**; add every account that will connect under **Test users**.\n\n   "
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "actor": "wait",
+        "stage": "unlimited",
+        "time": "about 6 weeks (third-party)",
+        "claim": {
+          "text": "Submit for restricted-scope verification and wait. A third-party guide says it takes about 6 weeks.",
+          "level": "community",
+          "sources": [
+            {
+              "url": "https://startupfortune.com/how-to-pass-google-oauth-restricted-scope-verification-before-launch-day/",
+              "quote": "## Why Google OAuth app verification gets rejected\nGoogle estimates six weeks for restricted scope verification, against 10 business days for sensitiv..."
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "unreachable"
+        }
+      },
+      {
+        "actor": "wait",
+        "stage": "unlimited",
+        "time": "unknown",
+        "claim": {
+          "text": "A third-party guide says the CASA assessment comes last, after Google's Trust and Safety team tells you to start.",
+          "level": "community",
+          "sources": [
+            {
+              "url": "https://startupfortune.com/how-to-pass-google-oauth-restricted-scope-verification-before-launch-day/",
+              "quote": "The security assessment comes last, when Google's Trust and Safety team tells you to start."
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      }
+    ],
+    "requirements": [
+      {
+        "item": "Restricted-scope verification",
+        "need": "required",
+        "claim": {
+          "text": "A public app requesting the drive scope needs restricted-scope verification.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://docs.composio.dev/toolkits/googledrive.md",
+              "quote": "A public app that requests them needs restricted-scope verification, which can include a security assessment if your servers store or transmit Drive data.\n"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "item": "CASA security assessment",
+        "need": "required",
+        "claim": {
+          "text": "Google says apps using restricted scopes must complete an annual CASA-based security assessment by a third party.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://developers.google.com/health/app-verification",
+              "quote": "In addition to OAuth verification, **apps using restricted scopes must also complete an annual security assessment based on the Cloud App Security Ass..."
+            },
+            {
+              "url": "https://developers.google.com/health/app-verification",
+              "quote": "The CASA assessment is performed by a third party, and Google does not have control over this assessment process."
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "item": "Re-verification for new scopes",
+        "need": "depends",
+        "claim": {
+          "text": "New restricted or sensitive scopes added to a verified production app must be submitted for verification before requesting them.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://developers.google.com/health/app-verification",
+              "quote": "### Add scopes to an approved app\nIf your app is already verified and you need to add new restricted or sensitive scopes to your production project, y..."
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      }
+    ],
+    "gotchas": [
+      {
+        "text": "An unverified project's 100-new-user cap covers the project's whole lifetime and can't be reset, says a third-party guide.",
+        "level": "community",
+        "sources": [
+          {
+            "url": "https://dev.to/extensionbooster/google-hasnt-verified-this-app-fix-your-chrome-extension-4ofl",
+            "quote": "** Unverified apps using those scopes are limited to 100 new users, and Google's FAQ says the cap covers the whole life of the project and can't be re..."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "Publishing the app under Audience moves it out of Testing but does not verify it, says a community claim.",
+        "level": "community",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/googledrive.md",
+            "quote": "- To let any Google account connect, publish the app under **Audience**. Publishing doesn't verify the app.\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "\"App is blocked\" appears when the client requests scopes Google hasn't verified for it, usually extra scopes beyond the defaults.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/googledrive.md",
+            "quote": "The OAuth client is requesting scopes that Google hasn't verified for that client. This usually happens when you add extra scopes beyond the defaults.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "A third-party source says Google caps refresh tokens at 100 per Google Account per OAuth client ID, and the 101st silently invalidates the oldest.",
+        "level": "community",
+        "sources": [
+          {
+            "url": "https://www.agenticfabriq.com/blog/google-oauth-verification-casa",
+            "quote": "A separate trap that bites agents specifically: Google caps refresh tokens at 100 per Google Account per OAuth client ID, and minting a 101st silently..."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "A third-party article says Google restricts Drive restricted-scope access to certain app categories such as backup and sync, productivity and education, and reporting and security.",
+        "level": "community",
+        "sources": [
+          {
+            "url": "https://startupfortune.com/how-to-pass-google-oauth-restricted-scope-verification-before-launch-day/",
+            "quote": "Drive's restricted access is limited to backup and sync, productivity and education, and reporting and security.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      }
+    ],
+    "upcoming": [
+      {
+        "date": "unspecified",
+        "claim": {
+          "text": "Google says it may upgrade the risk of certain scopes to sensitive or restricted, giving affected apps a grace period before the unverified-app screen and user cap apply.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://support.google.com/cloud/answer/7454865?hl=en",
+              "quote": "### Upcoming Policy Enforcement Notice\nGoogle is continuously re-evaluating the risk associated with user data access, and may upgrade the risk of cer..."
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      }
+    ],
+    "blockers": [
+      {
+        "text": "The default drive scope is restricted, so public use needs restricted-scope verification and a third-party security assessment.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/googledrive.md",
+            "quote": "- `drive` and `drive.metadata.readonly` are restricted scopes. "
+          },
+          {
+            "url": "https://docs.composio.dev/toolkits/googledrive.md",
+            "quote": "A public app that requests them needs restricted-scope verification, which can include a security assessment if your servers store or transmit Drive data.\n"
+          },
+          {
+            "url": "https://developers.google.com/health/app-verification",
+            "quote": "In addition to OAuth verification, **apps using restricted scopes must also complete an annual security assessment based on the Cloud App Security Ass..."
+          },
+          {
+            "url": "https://developers.google.com/health/app-verification",
+            "quote": "The CASA assessment is performed by a third party, and Google does not have control over this assessment process."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "A published but unverified External app lets any Google user in, but for sensitive or restricted scopes it shows unverified-app warnings and applies a hard cap of 100 total users.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/overview",
+            "quote": "|\n| Published         | External  | No                     | Unverified          | Any Google user can access. "
+          },
+          {
+            "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/overview",
+            "quote": "Additionally, for apps requesting sensitive or restricted scopes, unverified app warnings (Danger UI) will be displayed to users, and a hard cap of 100 total users applies.                                                                                                                                                                                  "
+          },
+          {
+            "url": "https://support.google.com/cloud/answer/7454865?hl=en",
+            "quote": "If your app remains unverified, the unverified app screen will be displayed before the consent screen, and your **app will be limited to 100 new users..."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      }
+    ],
+    "agent_can": [
+      {
+        "text": "Composio auth configs can be created programmatically.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/googledrive.md",
+            "quote": "If you're creating auth configs programmatically, see the [programmatic auth config guide](/docs/authentication/programmatic-auth-configs).\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      }
+    ]
+  }
+}

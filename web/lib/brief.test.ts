@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import long from '../guide/fixtures/long.json';
 import { Guide } from '../../shared/guide';
-import { toAgentBrief } from './brief';
+import { AGENT_DRAFT, toAgentBrief } from './brief';
 import { claim, testGuide, withBody } from './test-guide';
 
 const brief = toAgentBrief(testGuide);
@@ -65,5 +65,16 @@ describe('guide text cannot break out of its step', () => {
   it('adds no line that starts outside the brief template', () => {
     expect(out.split('\n').filter((l) => l.startsWith('Rules:'))).toHaveLength(1);
     expect(out.split('\n').filter((l) => l.startsWith('- Ignore'))).toHaveLength(0);
+  });
+});
+
+describe('toAgentBrief on an agent draft', () => {
+  it('adds one line saying it is an agent draft, and nothing else; a hand-checked brief is unchanged', () => {
+    const hand = Guide.parse({ ...testGuide, meta: { ...testGuide.meta, badge: 'hand_checked' } });
+    const draft = { ...hand, meta: { ...hand.meta, badge: 'agent_generated' as const } };
+    const handLines = toAgentBrief(hand).split('\n');
+    expect(handLines).not.toContain(AGENT_DRAFT);
+    expect(toAgentBrief(draft).split('\n')).toEqual([...handLines.slice(0, 2), AGENT_DRAFT, ...handLines.slice(2)]);
+    expect(AGENT_DRAFT).toBe("This guide is an agent draft, not hand-checked: confirm each step against the provider's docs before relying on it.");
   });
 });

@@ -1,0 +1,351 @@
+{
+  "meta": {
+    "schema_version": 1,
+    "slug": "freshsales",
+    "app": "Freshsales",
+    "toolkit": "freshsales",
+    "composio_status": "own_app_needed",
+    "badge": "agent_generated",
+    "checked_on": "2026-12-07",
+    "not_found": [
+      {
+        "section": "own_account",
+        "what": "Time and steps to get a first working OAuth app for your own account, and whether this stage is gated",
+        "checked": [
+          "https://developers.freshworks.com/docs/app-sdk/v3.0/lead/oauth-implementation-in-apps/oauth-in-external-apps/",
+          "https://developers.freshworks.com/docs/app-sdk/v3.0/lead/oauth-implementation-in-apps/"
+        ]
+      },
+      {
+        "section": "limited",
+        "what": "Whether outside users are capped, warned or throttled before marketplace approval",
+        "checked": [
+          "https://developers.freshworks.com/docs/app-sdk/v3.0/lead/oauth-implementation-in-apps/oauth-in-external-apps/"
+        ]
+      },
+      {
+        "section": "unlimited",
+        "what": "Review or verification requirements, cost and duration for the production gate (the app submission process page was not read)",
+        "checked": [
+          "https://developers.freshworks.com/docs/app-sdk/v3.0/lead/app-submission-process/external-apps/"
+        ]
+      },
+      {
+        "section": "traction_gate",
+        "what": "Any install or customer count needed before review",
+        "checked": [
+          "https://developers.freshworks.com/docs/app-sdk/v3.0/lead/app-submission-process/external-apps/"
+        ]
+      },
+      {
+        "section": "scopes",
+        "what": "Default scopes Composio requests for Freshsales and their tier (the toolkit page fetch was truncated in the tool list before any auth config section)",
+        "checked": [
+          "https://docs.composio.dev/toolkits/freshsales.md"
+        ]
+      },
+      {
+        "section": "requirements",
+        "what": "Domain verification, privacy policy, business verification or video requirements",
+        "checked": [
+          "https://developers.freshworks.com/docs/app-sdk/v3.0/lead/app-submission-process/external-apps/"
+        ]
+      }
+    ],
+    "field_notes": [],
+    "official_domains": [
+      "developers.freshworks.com",
+      "support.freshworks.com",
+      "freshworks.com",
+      "docs.composio.dev"
+    ],
+    "run": {
+      "model": "claude-sonnet-5-5",
+      "cost_usd": 0.139692,
+      "seconds": 25.6
+    }
+  },
+  "body": {
+    "summary": {
+      "text": "Composio has no managed OAuth for Freshsales, so you need your own OAuth app. The research did not find review times, caps or approval requirements, so how slow it is stays unknown.",
+      "level": "unverified",
+      "sources": [],
+      "checked_on": "2026-12-07",
+      "verify": "no_source"
+    },
+    "tracks": [
+      {
+        "name": "Freshsales OAuth app for multi-user use",
+        "scopes": [],
+        "difficulty": "review_for_public_use",
+        "cost_to_unlimited": "unknown",
+        "stages": {
+          "own_account": {
+            "band": "unknown",
+            "time": {
+              "text": "unknown",
+              "level": "unverified",
+              "sources": [],
+              "checked_on": "2026-12-07",
+              "verify": "no_source"
+            },
+            "conditions": []
+          },
+          "limited": {
+            "band": "unknown",
+            "time": {
+              "text": "unknown",
+              "level": "unverified",
+              "sources": [],
+              "checked_on": "2026-12-07",
+              "verify": "no_source"
+            },
+            "conditions": []
+          },
+          "unlimited": {
+            "band": "unknown",
+            "time": {
+              "text": "unknown",
+              "level": "unverified",
+              "sources": [],
+              "checked_on": "2026-12-07",
+              "verify": "no_source"
+            },
+            "conditions": [
+              {
+                "text": "Freshworks says to publish to the third-party marketplace, then submit the app as an External app to the Freshworks Marketplace.",
+                "level": "unverified",
+                "sources": [
+                  {
+                    "url": "https://docs.composio.dev/toolkits/freshsales.md",
+                    "quote": "---\ncanonical_url: \"https://docs.composio.dev/toolkits/freshsales\"\nmarkdown_url: \"https://docs.composio.dev/toolkits/freshsales.md\"\nproduct: \"platform\"\nversion: null\nlast_updated: null\n---\n\n# Freshsales\n\nPersonalize engagement, shorten your sales cycle, and grow your business with Freshsales\n\n- **Category:** crm\n- **Auth:** API_KEY, OAUTH2\n- **Composio-managed OAuth available?"
+                  }
+                ],
+                "checked_on": "2026-12-07",
+                "verify": "downgraded"
+              }
+            ]
+          }
+        },
+        "traction_gate": []
+      }
+    ],
+    "composio": {
+      "today": {
+        "text": "Create your own Freshsales OAuth app and bring it to Composio, since Composio-managed OAuth is not available. The API_KEY auth type is also listed.",
+        "level": "unverified",
+        "sources": [],
+        "checked_on": "2026-12-07",
+        "verify": "no_source"
+      },
+      "move_when": {
+        "text": "There is no managed app to move off. You need your own OAuth app from the start.",
+        "level": "unverified",
+        "sources": [],
+        "checked_on": "2026-12-07",
+        "verify": "no_source"
+      },
+      "own_vs_managed": {
+        "text": "Your own app is the only OAuth option here, because Composio-managed OAuth is not available for Freshsales.",
+        "level": "unverified",
+        "sources": [],
+        "checked_on": "2026-12-07",
+        "verify": "no_source"
+      }
+    },
+    "cost": [],
+    "listing": [
+      {
+        "text": "Freshworks says to publish to the third-party marketplace, then submit the app as an External app to the Freshworks Marketplace.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/freshsales.md",
+            "quote": "---\ncanonical_url: \"https://docs.composio.dev/toolkits/freshsales\"\nmarkdown_url: \"https://docs.composio.dev/toolkits/freshsales.md\"\nproduct: \"platform\"\nversion: null\nlast_updated: null\n---\n\n# Freshsales\n\nPersonalize engagement, shorten your sales cycle, and grow your business with Freshsales\n\n- **Category:** crm\n- **Auth:** API_KEY, OAUTH2\n- **Composio-managed OAuth available?"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "downgraded"
+      }
+    ],
+    "customer_approval": [
+      {
+        "text": "For an account-level Freshworks OAuth app, the account admin can authorize and install the app and make it available to all agents.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/freshsales.md",
+            "quote": "---\ncanonical_url: \"https://docs.composio.dev/toolkits/freshsales\"\nmarkdown_url: \"https://docs.composio.dev/toolkits/freshsales.md\"\nproduct: \"platform\"\nversion: null\nlast_updated: null\n---\n\n# Freshsales\n\nPersonalize engagement, shorten your sales cycle, and grow your business with Freshsales\n\n- **Category:** crm\n- **Auth:** API_KEY, OAUTH2\n- **Composio-managed OAuth available?"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "downgraded"
+      }
+    ],
+    "steps": [
+      {
+        "actor": "you",
+        "stage": "own_account",
+        "time": "unknown",
+        "claim": {
+          "text": "Create OAuth credentials in the developer portal UI using the Create OAuth Credentials button.",
+          "level": "unverified",
+          "sources": [
+            {
+              "url": "https://docs.composio.dev/toolkits/freshsales.md",
+              "quote": "---\ncanonical_url: \"https://docs.composio.dev/toolkits/freshsales\"\nmarkdown_url: \"https://docs.composio.dev/toolkits/freshsales.md\"\nproduct: \"platform\"\nversion: null\nlast_updated: null\n---\n\n# Freshsales\n\nPersonalize engagement, shorten your sales cycle, and grow your business with Freshsales\n\n- **Category:** crm\n- **Auth:** API_KEY, OAUTH2\n- **Composio-managed OAuth available?"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "downgraded"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "own_account",
+        "time": "unknown",
+        "claim": {
+          "text": "Choose scopes when creating the credentials. Scopes in the authorization request must be a subset of these.",
+          "level": "unverified",
+          "sources": [
+            {
+              "url": "https://docs.composio.dev/toolkits/freshsales.md",
+              "quote": "---\ncanonical_url: \"https://docs.composio.dev/toolkits/freshsales\"\nmarkdown_url: \"https://docs.composio.dev/toolkits/freshsales.md\"\nproduct: \"platform\"\nversion: null\nlast_updated: null\n---\n\n# Freshsales\n\nPersonalize engagement, shorten your sales cycle, and grow your business with Freshsales\n\n- **Category:** crm\n- **Auth:** API_KEY, OAUTH2\n- **Composio-managed OAuth available?"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "downgraded"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "own_account",
+        "time": "unknown",
+        "claim": {
+          "text": "Use the default redirect URI from the auth fields on Composio's toolkit page and confirm the auth config form shows the same one.",
+          "level": "unverified",
+          "sources": [],
+          "checked_on": "2026-12-07",
+          "verify": "no_source"
+        }
+      },
+      {
+        "actor": "agent",
+        "stage": "own_account",
+        "time": "unknown",
+        "claim": {
+          "text": "The OAuth flow (authorize, token exchange, refresh) can be driven from code.",
+          "level": "unverified",
+          "sources": [
+            {
+              "url": "https://docs.composio.dev/toolkits/freshsales.md",
+              "quote": "---\ncanonical_url: \"https://docs.composio.dev/toolkits/freshsales\"\nmarkdown_url: \"https://docs.composio.dev/toolkits/freshsales.md\"\nproduct: \"platform\"\nversion: null\nlast_updated: null\n---\n\n# Freshsales\n\nPersonalize engagement, shorten your sales cycle, and grow your business with Freshsales\n\n- **Category:** crm\n- **Auth:** API_KEY, OAUTH2\n- **Composio-managed OAuth available?"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "downgraded"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "listing",
+        "time": "unknown",
+        "claim": {
+          "text": "Submit the app as an External app to the Freshworks Marketplace.",
+          "level": "unverified",
+          "sources": [
+            {
+              "url": "https://docs.composio.dev/toolkits/freshsales.md",
+              "quote": "---\ncanonical_url: \"https://docs.composio.dev/toolkits/freshsales\"\nmarkdown_url: \"https://docs.composio.dev/toolkits/freshsales.md\"\nproduct: \"platform\"\nversion: null\nlast_updated: null\n---\n\n# Freshsales\n\nPersonalize engagement, shorten your sales cycle, and grow your business with Freshsales\n\n- **Category:** crm\n- **Auth:** API_KEY, OAUTH2\n- **Composio-managed OAuth available?"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "downgraded"
+        }
+      }
+    ],
+    "requirements": [],
+    "gotchas": [
+      {
+        "text": "The access token lasts 30 minutes and the refresh token lasts 365 days. After the refresh token expires, API calls fail with 401 until the user reauthorizes.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/freshsales.md",
+            "quote": "---\ncanonical_url: \"https://docs.composio.dev/toolkits/freshsales\"\nmarkdown_url: \"https://docs.composio.dev/toolkits/freshsales.md\"\nproduct: \"platform\"\nversion: null\nlast_updated: null\n---\n\n# Freshsales\n\nPersonalize engagement, shorten your sales cycle, and grow your business with Freshsales\n\n- **Category:** crm\n- **Auth:** API_KEY, OAUTH2\n- **Composio-managed OAuth available?"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "downgraded"
+      },
+      {
+        "text": "Freshworks supports only the authorization-code grant type.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/freshsales.md",
+            "quote": "---\ncanonical_url: \"https://docs.composio.dev/toolkits/freshsales\"\nmarkdown_url: \"https://docs.composio.dev/toolkits/freshsales.md\"\nproduct: \"platform\"\nversion: null\nlast_updated: null\n---\n\n# Freshsales\n\nPersonalize engagement, shorten your sales cycle, and grow your business with Freshsales\n\n- **Category:** crm\n- **Auth:** API_KEY, OAUTH2\n- **Composio-managed OAuth available?"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "downgraded"
+      },
+      {
+        "text": "The Freshsales API rate limit is 1000 API requests per hour per account.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/freshsales.md",
+            "quote": "---\ncanonical_url: \"https://docs.composio.dev/toolkits/freshsales\"\nmarkdown_url: \"https://docs.composio.dev/toolkits/freshsales.md\"\nproduct: \"platform\"\nversion: null\nlast_updated: null\n---\n\n# Freshsales\n\nPersonalize engagement, shorten your sales cycle, and grow your business with Freshsales\n\n- **Category:** crm\n- **Auth:** API_KEY, OAUTH2\n- **Composio-managed OAuth available?"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "downgraded"
+      },
+      {
+        "text": "Freshworks says OAuth for Freshworks APIs is currently available only for Freshservice, Freshsales and Freshchat APIs.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/freshsales.md",
+            "quote": "---\ncanonical_url: \"https://docs.composio.dev/toolkits/freshsales\"\nmarkdown_url: \"https://docs.composio.dev/toolkits/freshsales.md\"\nproduct: \"platform\"\nversion: null\nlast_updated: null\n---\n\n# Freshsales\n\nPersonalize engagement, shorten your sales cycle, and grow your business with Freshsales\n\n- **Category:** crm\n- **Auth:** API_KEY, OAUTH2\n- **Composio-managed OAuth available?"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "downgraded"
+      }
+    ],
+    "upcoming": [
+      {
+        "date": "July 2026",
+        "claim": {
+          "text": "The What's new page lists a change where token_type can be set to agent for one OAuth configuration in oauth_config.json.",
+          "level": "unverified",
+          "sources": [
+            {
+              "url": "https://docs.composio.dev/toolkits/freshsales.md",
+              "quote": "---\ncanonical_url: \"https://docs.composio.dev/toolkits/freshsales\"\nmarkdown_url: \"https://docs.composio.dev/toolkits/freshsales.md\"\nproduct: \"platform\"\nversion: null\nlast_updated: null\n---\n\n# Freshsales\n\nPersonalize engagement, shorten your sales cycle, and grow your business with Freshsales\n\n- **Category:** crm\n- **Auth:** API_KEY, OAUTH2\n- **Composio-managed OAuth available?"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "downgraded"
+        }
+      }
+    ],
+    "blockers": [],
+    "agent_can": [
+      {
+        "text": "The OAuth flow itself (authorize, token exchange, refresh) can be driven from code.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/freshsales.md",
+            "quote": "---\ncanonical_url: \"https://docs.composio.dev/toolkits/freshsales\"\nmarkdown_url: \"https://docs.composio.dev/toolkits/freshsales.md\"\nproduct: \"platform\"\nversion: null\nlast_updated: null\n---\n\n# Freshsales\n\nPersonalize engagement, shorten your sales cycle, and grow your business with Freshsales\n\n- **Category:** crm\n- **Auth:** API_KEY, OAUTH2\n- **Composio-managed OAuth available?"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "downgraded"
+      }
+    ]
+  }
+}

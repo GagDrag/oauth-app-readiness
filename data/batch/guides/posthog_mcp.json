@@ -1,0 +1,560 @@
+{
+  "meta": {
+    "schema_version": 1,
+    "slug": "posthog_mcp",
+    "app": "PostHog MCP",
+    "toolkit": "posthog_mcp",
+    "composio_status": "no_app",
+    "badge": "agent_generated",
+    "checked_on": "2026-12-07",
+    "not_found": [
+      {
+        "section": "composio",
+        "what": "Default scopes Composio requests for PostHog MCP, and the redirect URI it uses",
+        "checked": [
+          "https://docs.composio.dev/toolkits/posthog_mcp.md"
+        ]
+      },
+      {
+        "section": "unlimited",
+        "what": "Whether a plain CIMD or DCR client (outside the provisioning API) has any user cap or throttle, and a timeline for each stage",
+        "checked": [
+          "https://posthog.com/docs/integrate/provisioning",
+          "https://docs.composio.dev/toolkits/posthog_mcp.md"
+        ]
+      },
+      {
+        "section": "cost",
+        "what": "Fee for provisioning review or verification, and the verification turnaround time",
+        "checked": [
+          "https://posthog.com/docs/integrate/provisioning"
+        ]
+      },
+      {
+        "section": "scopes",
+        "what": "Which scopes trigger extra review, and the tier of the scopes Composio requests",
+        "checked": [
+          "https://posthog.com/docs/integrate/provisioning",
+          "https://docs.composio.dev/toolkits/posthog_mcp.md"
+        ]
+      },
+      {
+        "section": "traction_gate",
+        "what": "Any install or customer count required before review",
+        "checked": [
+          "https://posthog.com/docs/integrate/provisioning"
+        ]
+      },
+      {
+        "section": "listing",
+        "what": "Marketplace listing requirement",
+        "checked": [
+          "https://posthog.com/docs/integrate/provisioning"
+        ]
+      },
+      {
+        "section": "customer_approval",
+        "what": "Whether an organisation admin must approve the app",
+        "checked": [
+          "https://posthog.com/docs/integrate/provisioning"
+        ]
+      },
+      {
+        "section": "upcoming",
+        "what": "Dated upcoming changes to PostHog OAuth",
+        "checked": [
+          "https://posthog.com/docs/integrate/provisioning"
+        ]
+      }
+    ],
+    "field_notes": [],
+    "official_domains": [
+      "posthog.com",
+      "us.posthog.com",
+      "eu.posthog.com",
+      "app.posthog.com",
+      "docs.composio.dev"
+    ],
+    "run": {
+      "model": "claude-sonnet-5-5",
+      "cost_usd": 0.2123854,
+      "seconds": 43.6
+    }
+  },
+  "body": {
+    "summary": {
+      "text": "PostHog uses Client ID Metadata Documents (CIMD) with no signup form: you host a JSON document at an HTTPS URL on your domain, and that URL is your client_id.",
+      "level": "docs",
+      "sources": [
+        {
+          "url": "https://posthog.com/docs/integrate/provisioning",
+          "quote": "## Set up as a partner\n\n### Host a CIMD metadata document\n\nPostHog uses [Client ID Metadata Documents](https://datatracker.ietf.org/doc/draft-ietf-oauth-client-id-metadata-document/) (CIMD) for partner registration. There's no signup form to fill out – you host a JSON document at an HTTPS URL on your domain, and that URL becomes your `client_id`.\n\n"
+        }
+      ],
+      "checked_on": "2026-12-07",
+      "verify": "confirmed"
+    },
+    "tracks": [
+      {
+        "name": "CIMD partner app (multi-user)",
+        "scopes": [
+          "Scope ceiling set by com.posthog.scopes in your document; if none is declared, every scope a user can grant"
+        ],
+        "difficulty": "review_for_public_use",
+        "cost_to_unlimited": "unknown",
+        "stages": {
+          "own_account": {
+            "band": "minutes",
+            "time": {
+              "text": "No review: PostHog's docs point to OAuth or a personal API key for your own app on your own account",
+              "level": "docs",
+              "sources": [
+                {
+                  "url": "https://posthog.com/docs/integrate/provisioning",
+                  "quote": "If you're integrating your own app with your own PostHog account, you probably want [OAuth](https://posthog.com/docs/api/oauth.md) or a [personal API key](https://posthog.com/docs/api/personal-api-keys.md) instead.\n\n"
+                }
+              ],
+              "checked_on": "2026-12-07",
+              "verify": "confirmed"
+            },
+            "conditions": []
+          },
+          "limited": {
+            "band": "minutes",
+            "time": {
+              "text": "Most provisioning reviews finish within minutes; some go to PostHog staff and take longer",
+              "level": "docs",
+              "sources": [
+                {
+                  "url": "https://posthog.com/docs/integrate/provisioning",
+                  "quote": "#### How PostHog reviews your app\n\nAfter you register a client that declares `com.posthog.provisioning`, PostHog reviews it before it can provision. "
+                },
+                {
+                  "url": "https://posthog.com/docs/integrate/provisioning",
+                  "quote": "Most reviews finish within minutes. Some go to PostHog staff and take longer.\n\n"
+                }
+              ],
+              "checked_on": "2026-12-07",
+              "verify": "confirmed"
+            },
+            "conditions": [
+              {
+                "text": "Users see an \"Unverified application\" warning and are asked on first login whether to keep the app connected.",
+                "level": "docs",
+                "sources": [
+                  {
+                    "url": "https://posthog.com/docs/integrate/provisioning",
+                    "quote": "|  | Provisioning review | Verification |\n| --- | --- | --- |\n| What it decides | Whether your app can create accounts and provision resources | Whether people see your app as verified |\n| Without it | Account and provisioning requests fail | People see an **Unverified application** warning when they connect your app, and the [first time they log in](#what-the-user-gets) they're asked whether to keep it connected |\n| How it starts | Automatically, when you [register](#register-your-app) a metadata document that declares provisioning | You click **Request verification** on your app's page in PostHog, which opens a support request |\n| Who decides | An automated [review](#how-posthog-reviews-your-app), then PostHog staff when it isn't sure | PostHog staff |\n| Where you follow it | Your app's page and email, see [follow your review](#follow-your-review) | The support request. "
+                  }
+                ],
+                "checked_on": "2026-12-07",
+                "verify": "confirmed"
+              },
+              {
+                "text": "New CIMD client IDs start as unverified, not-first-party apps, according to a PostHog pull request.",
+                "level": "community",
+                "sources": [
+                  {
+                    "url": "https://github.com/PostHog/posthog/pull/107422",
+                    "quote": "- New client IDs start as unverified, not-first-party apps.\n\n"
+                  }
+                ],
+                "checked_on": "2026-12-07",
+                "verify": "confirmed"
+              }
+            ]
+          },
+          "unlimited": {
+            "band": "unknown",
+            "time": {
+              "text": "unknown",
+              "level": "unverified",
+              "sources": [],
+              "checked_on": "2026-12-07",
+              "verify": "no_source"
+            },
+            "conditions": [
+              {
+                "text": "Verification is a separate request that PostHog staff decide, opened by clicking Request verification on your app's page.",
+                "level": "docs",
+                "sources": [
+                  {
+                    "url": "https://posthog.com/docs/integrate/provisioning",
+                    "quote": "|  | Provisioning review | Verification |\n| --- | --- | --- |\n| What it decides | Whether your app can create accounts and provision resources | Whether people see your app as verified |\n| Without it | Account and provisioning requests fail | People see an **Unverified application** warning when they connect your app, and the [first time they log in](#what-the-user-gets) they're asked whether to keep it connected |\n| How it starts | Automatically, when you [register](#register-your-app) a metadata document that declares provisioning | You click **Request verification** on your app's page in PostHog, which opens a support request |\n| Who decides | An automated [review](#how-posthog-reviews-your-app), then PostHog staff when it isn't sure | PostHog staff |\n| Where you follow it | Your app's page and email, see [follow your review](#follow-your-review) | The support request. "
+                  }
+                ],
+                "checked_on": "2026-12-07",
+                "verify": "confirmed"
+              },
+              {
+                "text": "Verification changes what users see, not what the app can do.",
+                "level": "docs",
+                "sources": [
+                  {
+                    "url": "https://posthog.com/docs/integrate/provisioning",
+                    "quote": "Your app's page shows **Verified** once it's done |\n\nVerification changes what your users see, not what your app can do.\n\n"
+                  }
+                ],
+                "checked_on": "2026-12-07",
+                "verify": "confirmed"
+              }
+            ]
+          }
+        },
+        "traction_gate": []
+      }
+    ],
+    "composio": {
+      "today": {
+        "text": "PostHog has no managed auth on Composio, so you must provide your own credentials.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/docs/auth-configuration/custom-auth-configs",
+            "quote": "## When to create a custom auth config\n\n| Toolkit has no managed auth | PostHog, Tavily, Perplexity: you must provide your own credentials |\n| White-l..."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      "move_when": {
+        "text": "There is no managed app to move from; you need your own OAuth app from the start.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/docs/auth-configuration/custom-auth-configs",
+            "quote": "## When to create a custom auth config\n\n| Toolkit has no managed auth | PostHog, Tavily, Perplexity: you must provide your own credentials |\n| White-l..."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "downgraded"
+      },
+      "own_vs_managed": {
+        "text": "Your own app is the only option here because there is no managed app. Use the default redirect URI from the auth fields on Composio's toolkit page and confirm the auth config form shows the same one.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/docs/auth-configuration/custom-auth-configs",
+            "quote": "## When to create a custom auth config\n\n| Toolkit has no managed auth | PostHog, Tavily, Perplexity: you must provide your own credentials |\n| White-l..."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "downgraded"
+      }
+    },
+    "cost": [],
+    "listing": [],
+    "customer_approval": [],
+    "steps": [
+      {
+        "actor": "you",
+        "stage": "limited",
+        "time": "unknown",
+        "claim": {
+          "text": "Host the metadata document and JWKS on your app's own domain and link the app to a PostHog organization.",
+          "level": "unverified",
+          "sources": [
+            {
+              "url": "https://posthog.com/docs/integrate/provisioning",
+              "quote": "|  | Provisioning review | Verification |\n| --- | --- | --- |\n| What it decides | Whether your app can create accounts and provision resources | Whether people see your app as verified |\n| Without it | Account and provisioning requests fail | People see an **Unverified application** warning when they connect your app, and the [first time they log in](#what-the-user-gets) they're asked whether to keep it connected |\n| How it starts | Automatically, when you [register](#register-your-app) a metadata document that declares provisioning | You click **Request verification** on your app's page in PostHog, which opens a support request |\n| Who decides | An automated [review](#how-posthog-reviews-your-app), then PostHog staff when it isn't sure | PostHog staff |\n| Where you follow it | Your app's page and email, see [follow your review](#follow-your-review) | The support request. "
+            },
+            {
+              "url": "https://posthog.com/docs/integrate/provisioning",
+              "quote": "## Set up as a partner\n\n### Host a CIMD metadata document\n\nPostHog uses [Client ID Metadata Documents](https://datatracker.ietf.org/doc/draft-ietf-oauth-client-id-metadata-document/) (CIMD) for partner registration. "
+            },
+            {
+              "url": "https://posthog.com/docs/integrate/provisioning",
+              "quote": "...` | Your app isn't linked to an organization yet. [Link it](#link-your-partner-app-to-a-posthog-organization), then register again. "
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "downgraded"
+        }
+      },
+      {
+        "actor": "agent",
+        "stage": "limited",
+        "time": "minutes",
+        "claim": {
+          "text": "Register the document by calling the unauthenticated client_registration endpoint with curl, and re-check its status.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://posthog.com/docs/integrate/provisioning",
+              "quote": "This call is not authenticated, because an app that hasn't registered yet has no credential to present. "
+            },
+            {
+              "url": "https://posthog.com/docs/integrate/provisioning",
+              "quote": "```bash\ncurl -X POST https://us.posthog.com/api/agentic/provisioning/client_registration \\\n  -H \"Content-Type: application/json\" \\\n  -H \"API-Version: 0.1d\" \\\n  -d '{\"client_id\": \"https://yourapp.com/.well-known/yourapp.json\"}'\n```\n\n**Response** (HTTP 200):\n\n```json\n{\n  \"client_id\": \"https://yourapp.com/.well-known/yourapp.json\",\n  \"registered\": true,\n  \"client_type\": \"confidential\",\n  \"token_endpoint_auth_method\": \"private_key_jwt\",\n  \"jwks_uri\": \"https://yourapp.com/.well-known/jwks.json\",\n  \"scopes\": [\"insight:read\", \"project:read\"],\n  \"provisioning\": {\n    \"active\": true,\n    \"can_create_accounts\": true,\n    \"can_provision_resources\": true\n  },\n  \"capabilities\": {\n    \"account_requests\": true\n  },\n  \"checks\": [\n    { \"name\": \"metadata_document\", \"ok\": true, \"detail\": \"Fetched and validated\" },\n    { \"name\": \"provisioning_enabled\", \"ok\": true, \"detail\": \"Active\" },\n    { \"name\": \"jwks\", \"ok\": true, \"detail\": \"1 key(s) served: yourapp-example-key-1\" }\n  ]\n}\n```\n\n`scopes` is your [scope ceiling](#declare-oauth-scopes-for-your-app-optional): the scopes you declared, or every scope a user can grant if you declared none. "
+            },
+            {
+              "url": "https://posthog.com/docs/integrate/provisioning",
+              "quote": "Call this endpoint again whenever you want to re-check your setup. "
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "actor": "wait",
+        "stage": "limited",
+        "time": "minutes, longer if staff review",
+        "claim": {
+          "text": "The provisioning review is automatic and most finish within minutes; some go to PostHog staff and take longer.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://posthog.com/docs/integrate/provisioning",
+              "quote": "#### How PostHog reviews your app\n\nAfter you register a client that declares `com.posthog.provisioning`, PostHog reviews it before it can provision. "
+            },
+            {
+              "url": "https://posthog.com/docs/integrate/provisioning",
+              "quote": "Most reviews finish within minutes. Some go to PostHog staff and take longer.\n\n"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "unlimited",
+        "time": "unknown",
+        "claim": {
+          "text": "Click Request verification in the PostHog web UI, which opens a support request that PostHog staff decide.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://posthog.com/docs/integrate/provisioning",
+              "quote": "|  | Provisioning review | Verification |\n| --- | --- | --- |\n| What it decides | Whether your app can create accounts and provision resources | Whether people see your app as verified |\n| Without it | Account and provisioning requests fail | People see an **Unverified application** warning when they connect your app, and the [first time they log in](#what-the-user-gets) they're asked whether to keep it connected |\n| How it starts | Automatically, when you [register](#register-your-app) a metadata document that declares provisioning | You click **Request verification** on your app's page in PostHog, which opens a support request |\n| Who decides | An automated [review](#how-posthog-reviews-your-app), then PostHog staff when it isn't sure | PostHog staff |\n| Where you follow it | Your app's page and email, see [follow your review](#follow-your-review) | The support request. "
+            },
+            {
+              "url": "https://posthog.com/docs/integrate/provisioning",
+              "quote": "## Set up as a partner\n\n### Host a CIMD metadata document\n\nPostHog uses [Client ID Metadata Documents](https://datatracker.ietf.org/doc/draft-ietf-oauth-client-id-metadata-document/) (CIMD) for partner registration. "
+            },
+            {
+              "url": "https://posthog.com/docs/integrate/provisioning",
+              "quote": "...` | Your app isn't linked to an organization yet. [Link it](#link-your-partner-app-to-a-posthog-organization), then register again. "
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      }
+    ],
+    "requirements": [
+      {
+        "item": "Live production domain with client_name and client_uri",
+        "need": "required",
+        "claim": {
+          "text": "Host the document on your live production domain with a real client_name and a client_uri set to your homepage.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://posthog.com/docs/integrate/provisioning",
+              "quote": "To pass:\n\n-   Host the metadata document on the live production domain of your product. "
+            },
+            {
+              "url": "https://posthog.com/docs/integrate/provisioning",
+              "quote": "-   Use a real `client_name` that matches your product.\n-   Set `client_uri` to your product's homepage.\n-   Optionally, add `logo_uri`, `tos_uri`, `policy_uri`, and `contacts` on the same domain. These help the review.\n\n"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "item": "Document format",
+        "need": "required",
+        "claim": {
+          "text": "The document must be served as application/json, be under 5 KB, use HTTPS with a path, and have no query parameters or fragments.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://posthog.com/docs/integrate/provisioning",
+              "quote": "-   The document must be served with `Content-Type: application/json` and be under 5 KB. "
+            },
+            {
+              "url": "https://posthog.com/docs/integrate/provisioning",
+              "quote": "-   The URL must use HTTPS, include a path component, and must not contain query parameters or fragments.\n"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "item": "redirect_uris",
+        "need": "required",
+        "claim": {
+          "text": "redirect_uris is required and must contain at least one HTTPS URI.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://posthog.com/docs/integrate/provisioning",
+              "quote": "-   **`redirect_uris`** is required and must contain at least one HTTPS URI. "
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "item": "tos_uri, policy_uri, logo_uri, contacts",
+        "need": "not_required",
+        "claim": {
+          "text": "tos_uri, policy_uri, logo_uri and contacts are optional but help.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://posthog.com/docs/integrate/provisioning",
+              "quote": "To pass:\n\n-   Host the metadata document on the live production domain of your product. "
+            },
+            {
+              "url": "https://posthog.com/docs/integrate/provisioning",
+              "quote": "-   Use a real `client_name` that matches your product.\n-   Set `client_uri` to your product's homepage.\n-   Optionally, add `logo_uri`, `tos_uri`, `policy_uri`, and `contacts` on the same domain. These help the review.\n\n"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      }
+    ],
+    "gotchas": [
+      {
+        "text": "PostHog rejects client_ids on localhost, private IPs, tunnels such as ngrok, request bins, paste or JSON hosting services, and sites where anyone can publish content.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://posthog.com/docs/integrate/provisioning",
+            "quote": "PostHog doesn't accept a `client_id` on `localhost`, on a private or reserved IP address, or on a throwaway host such as a tunnel (for example ngrok), a request bin, or a JSON or paste hosting service. The review also won't accept a document on a site where anyone can publish content, such as a public Etherpad, a public git forge, or shared object storage. "
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "Declining or blocking an app signs out every connection it had. Only PostHog staff can block an app, and a blocked app cannot ask for another review.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://posthog.com/docs/integrate/provisioning",
+            "quote": "Declining and blocking both sign out every connection your app had. "
+          },
+          {
+            "url": "https://posthog.com/docs/integrate/provisioning",
+            "quote": "Only PostHog staff block an app, for example after reports of abuse, and a blocked app can't ask again.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "Provisioning review and verification are separate: passing one does not give you the other.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://posthog.com/docs/integrate/provisioning",
+            "quote": "### Verification and the provisioning review are separate\n\nPostHog checks a partner app in two separate ways, and you ask for each one separately. Passing one doesn't give you the other.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "US and EU are separate regions. If you use both, call the registration endpoint on both us.posthog.com and eu.posthog.com for key signing.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://posthog.com/docs/integrate/provisioning",
+            "quote": "Call the [registration endpoint](#register-your-app), on both `us.posthog.com` and `eu.posthog.com` if you use both regions. "
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "A PostHog pull request says a CIMD client_name may not contain \"PostHog\" unless the document is served from posthog.com, posthog.net or posthog.dev.",
+        "level": "community",
+        "sources": [
+          {
+            "url": "https://github.com/PostHog/posthog/pull/126473",
+            "quote": "A CIMD document or DCR request that declared only openid, profile and email\n\n/authorize now says why a CIMD document failed instead of one generic\n\nA ..."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "unreachable"
+      },
+      {
+        "text": "A third-party guide (Nango) says PostHog does not issue a client secret and uses PKCE.",
+        "level": "community",
+        "sources": [
+          {
+            "url": "https://nango.dev/docs/api-integrations/posthog-oauth/how-to-register-your-own-posthog-oauth-api-oauth-app",
+            "quote": "… **Client Secret — enter any placeholder value (e.g. placeholder); PostHog uses PKCE and does not issue a client secret**\n\n# How to register your own..."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "unreachable"
+      }
+    ],
+    "upcoming": [],
+    "blockers": [
+      {
+        "text": "A model and, if it is unsure, PostHog staff judge whether the app is a real product of the domain owner and whether the document is on your own site.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://posthog.com/docs/integrate/provisioning",
+            "quote": "The review reads your metadata document and researches your app on the web. "
+          },
+          {
+            "url": "https://posthog.com/docs/integrate/provisioning",
+            "quote": "A model then judges three things from that evidence: whether your app is a real product of the organization that owns the domain, whether it shows signs of abuse, and whether the metadata document is on your own site. "
+          },
+          {
+            "url": "https://posthog.com/docs/integrate/provisioning",
+            "quote": "When it isn't sure, PostHog staff decide.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      }
+    ],
+    "agent_can": [
+      {
+        "text": "Call the unauthenticated client_registration endpoint with curl to register the document and re-check its status.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://posthog.com/docs/integrate/provisioning",
+            "quote": "This call is not authenticated, because an app that hasn't registered yet has no credential to present. "
+          },
+          {
+            "url": "https://posthog.com/docs/integrate/provisioning",
+            "quote": "```bash\ncurl -X POST https://us.posthog.com/api/agentic/provisioning/client_registration \\\n  -H \"Content-Type: application/json\" \\\n  -H \"API-Version: 0.1d\" \\\n  -d '{\"client_id\": \"https://yourapp.com/.well-known/yourapp.json\"}'\n```\n\n**Response** (HTTP 200):\n\n```json\n{\n  \"client_id\": \"https://yourapp.com/.well-known/yourapp.json\",\n  \"registered\": true,\n  \"client_type\": \"confidential\",\n  \"token_endpoint_auth_method\": \"private_key_jwt\",\n  \"jwks_uri\": \"https://yourapp.com/.well-known/jwks.json\",\n  \"scopes\": [\"insight:read\", \"project:read\"],\n  \"provisioning\": {\n    \"active\": true,\n    \"can_create_accounts\": true,\n    \"can_provision_resources\": true\n  },\n  \"capabilities\": {\n    \"account_requests\": true\n  },\n  \"checks\": [\n    { \"name\": \"metadata_document\", \"ok\": true, \"detail\": \"Fetched and validated\" },\n    { \"name\": \"provisioning_enabled\", \"ok\": true, \"detail\": \"Active\" },\n    { \"name\": \"jwks\", \"ok\": true, \"detail\": \"1 key(s) served: yourapp-example-key-1\" }\n  ]\n}\n```\n\n`scopes` is your [scope ceiling](#declare-oauth-scopes-for-your-app-optional): the scopes you declared, or every scope a user can grant if you declared none. "
+          },
+          {
+            "url": "https://posthog.com/docs/integrate/provisioning",
+            "quote": "Call this endpoint again whenever you want to re-check your setup. "
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "Read the review status with the oauth-applications-list tool when connected to the PostHog MCP server.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://posthog.com/docs/integrate/provisioning",
+            "quote": "-   An agent connected to the [PostHog MCP server](https://posthog.com/docs/model-context-protocol.md) can read the same status with the `oauth-applications-list` tool.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      }
+    ]
+  }
+}

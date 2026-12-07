@@ -150,6 +150,7 @@ export default function Live() {
   const doneSlug = state.done?.slug;
   useEffect(() => {
     if (!doneSlug) return;
+    fetch('/api/guides', { cache: 'reload' }).catch(() => {}); // refresh this browser's cached library (max-age=60) so home lists the new guide
     fetch(`/api/guides/${encodeURIComponent(doneSlug)}`)
       .then((r) => (r.ok ? (r.json() as Promise<Guide>) : null))
       .then((g) => g && setSaved(g))

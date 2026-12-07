@@ -1,0 +1,527 @@
+{
+  "meta": {
+    "schema_version": 1,
+    "slug": "gusto",
+    "app": "Gusto",
+    "toolkit": "gusto",
+    "composio_status": "own_app_needed",
+    "badge": "agent_generated",
+    "checked_on": "2026-12-07",
+    "not_found": [
+      {
+        "section": "limited",
+        "what": "No limited stage (outside users with a cap or warning) was found; Gusto documents only demo keys and then production keys after approval.",
+        "checked": [
+          "https://docs.gusto.com/app-integrations/docs/introduction",
+          "https://docs.gusto.com/app-integrations/docs/authentication"
+        ]
+      },
+      {
+        "section": "cost",
+        "what": "No fee for the Production Pre-Approval or Security Review was found.",
+        "checked": [
+          "https://docs.gusto.com/app-integrations/docs/introduction",
+          "https://docs.gusto.com/app-integrations/docs/security-review"
+        ]
+      },
+      {
+        "section": "unlimited",
+        "what": "No stated duration for Pre-Approval, Security Review or QA was found.",
+        "checked": [
+          "https://docs.gusto.com/app-integrations/docs/introduction",
+          "https://docs.gusto.com/app-integrations/docs/security-review"
+        ]
+      },
+      {
+        "section": "composio",
+        "what": "Composio's default requested scopes and redirect URI were not in the toolkit page text I read, which listed only tools.",
+        "checked": [
+          "https://docs.composio.dev/toolkits/gusto.md"
+        ]
+      },
+      {
+        "section": "listing",
+        "what": "No marketplace listing requirement was found; the introduction only says to update your website or marketplace at launch.",
+        "checked": [
+          "https://docs.gusto.com/app-integrations/docs/introduction"
+        ]
+      },
+      {
+        "section": "agent_can",
+        "what": "No API or CLI for creating the OAuth app was found; the docs describe the Developer Portal web console.",
+        "checked": [
+          "https://docs.gusto.com/app-integrations/docs/introduction"
+        ]
+      },
+      {
+        "section": "requirements",
+        "what": "Domain verification, business verification and video requirements were not found.",
+        "checked": [
+          "https://docs.gusto.com/app-integrations/docs/security-review"
+        ]
+      },
+      {
+        "section": "upcoming",
+        "what": "No dated upcoming changes to the OAuth app process were found.",
+        "checked": [
+          "https://docs.gusto.com/app-integrations/docs/introduction"
+        ]
+      }
+    ],
+    "field_notes": [],
+    "official_domains": [
+      "docs.gusto.com",
+      "dev.gusto.com",
+      "api.gusto.com",
+      "api.gusto-demo.com",
+      "app.gusto-demo.com",
+      "gusto.com",
+      "docs.composio.dev"
+    ],
+    "run": {
+      "model": "claude-sonnet-5-5",
+      "cost_usd": 0.187948,
+      "seconds": 43.1
+    }
+  },
+  "body": {
+    "summary": {
+      "text": "Gusto restricts its API to App Integration and Embedded Payroll partners, and production access is gated.",
+      "level": "docs",
+      "sources": [
+        {
+          "url": "https://docs.gusto.com/app-integrations/docs/introduction",
+          "quote": "> 📘\n>\n> ### Please note [](#please-note)\n>\n> The Gusto API is currently restricted to [Gusto App Integration](https://gusto.com/product/integrations) and [Embedded Payroll](https://embedded.gusto.com/) partners.\n"
+        },
+        {
+          "url": "https://docs.gusto.com/app-integrations/docs/introduction",
+          "quote": "### Before you build: Production Pre-Approval [](#before-you-build-production-pre-approval)\n\n> ❗️\n>\n> ### Read this before you invest in a build [](#read-this-before-you-invest-in-a-build)\n>\n> **Production access is gated, and not all applications are approved. "
+        }
+      ],
+      "checked_on": "2026-12-07",
+      "verify": "confirmed"
+    },
+    "tracks": [
+      {
+        "name": "Multi-user partner integration",
+        "scopes": [],
+        "difficulty": "partner_gated",
+        "cost_to_unlimited": "unknown",
+        "stages": {
+          "own_account": {
+            "band": "minutes",
+            "time": {
+              "text": "Demo keys come from a Developer Portal account and organization setup, with no provider review stated.",
+              "level": "unverified",
+              "sources": [
+                {
+                  "url": "https://docs.gusto.com/app-integrations/docs/introduction",
+                  "quote": "Once you’ve created an account and completed your Organization setup, you can then create an application to obtain API credentials - or “*keys*” - to access our demo environment. "
+                },
+                {
+                  "url": "https://docs.gusto.com/app-integrations/docs/introduction",
+                  "quote": "**The API keys initially accessible from Gusto's [Developer Portal](https://dev.gusto.com) are for our sandbox environment only ([https://api.gusto-demo.com](https://api.gusto-demo.com))**. "
+                }
+              ],
+              "checked_on": "2026-12-07",
+              "verify": "downgraded"
+            },
+            "conditions": [
+              {
+                "text": "Demo keys work only in the demo environment at api.gusto-demo.com.",
+                "level": "docs",
+                "sources": [
+                  {
+                    "url": "https://docs.gusto.com/app-integrations/docs/introduction",
+                    "quote": "**The API keys initially accessible from Gusto's [Developer Portal](https://dev.gusto.com) are for our sandbox environment only ([https://api.gusto-demo.com](https://api.gusto-demo.com))**. "
+                  }
+                ],
+                "checked_on": "2026-12-07",
+                "verify": "confirmed"
+              },
+              {
+                "text": "You need at least one redirect URI, and wildcard or fragment URIs are not supported.",
+                "level": "docs",
+                "sources": [
+                  {
+                    "url": "https://docs.gusto.com/app-integrations/docs/introduction",
+                    "quote": "To create an application, you will need to provide at least one(1) redirect URI. "
+                  },
+                  {
+                    "url": "https://docs.gusto.com/app-integrations/docs/introduction",
+                    "quote": "OAuth2 does not support wildcard URIs or URIs with fragments (e.g #). "
+                  }
+                ],
+                "checked_on": "2026-12-07",
+                "verify": "confirmed"
+              }
+            ]
+          },
+          "limited": {
+            "band": "not_applicable",
+            "time": {
+              "text": "No limited stage is documented; Gusto documents only demo keys and then production keys after approval.",
+              "level": "unverified",
+              "sources": [
+                {
+                  "url": "https://docs.gusto.com/app-integrations/docs/introduction",
+                  "quote": "#### Review [](#review)\n\nGusto requires a quality review (\"QA\") and an approved **Production Pre-Approval** application for all builds using our API before we issue production keys. "
+                },
+                {
+                  "url": "https://docs.gusto.com/app-integrations/docs/introduction",
+                  "quote": "Once your integration is approved, Gusto’s Developer Relations team will issue your production keys to your developer account to access at any time.\n\n"
+                }
+              ],
+              "checked_on": "2026-12-07",
+              "verify": "downgraded"
+            },
+            "conditions": []
+          },
+          "unlimited": {
+            "band": "unknown",
+            "time": {
+              "text": "unknown",
+              "level": "unverified",
+              "sources": [],
+              "checked_on": "2026-12-07",
+              "verify": "no_source"
+            },
+            "conditions": [
+              {
+                "text": "Production keys are issued only after an approved Production Pre-Approval, Security Review and a QA review of the build.",
+                "level": "unverified",
+                "sources": [
+                  {
+                    "url": "https://docs.gusto.com/app-integrations/docs/introduction",
+                    "quote": "#### Review [](#review)\n\nGusto requires a quality review (\"QA\") and an approved **Production Pre-Approval** application for all builds using our API before we issue production keys. "
+                  },
+                  {
+                    "url": "https://docs.gusto.com/app-integrations/docs/introduction",
+                    "quote": "Once your integration is approved, Gusto’s Developer Relations team will issue your production keys to your developer account to access at any time.\n\n"
+                  }
+                ],
+                "checked_on": "2026-12-07",
+                "verify": "downgraded"
+              },
+              {
+                "text": "Additional information requests can put the Security Review on hold until you respond.",
+                "level": "docs",
+                "sources": [
+                  {
+                    "url": "https://docs.gusto.com/app-integrations/docs/security-review",
+                    "quote": "In most cases, the information collected in your [Production Pre-Approval](https://gusto.az1.qualtrics.com/jfe/form/SV_7ZGyGtL3JFlTIEe?track=build) application is all that’s needed to complete the Security Review; however, in certain cases additional information may be required. Please keep an eye out for such requests as your Security Review will be put on hold until we receive a response.\n\n"
+                  }
+                ],
+                "checked_on": "2026-12-07",
+                "verify": "confirmed"
+              }
+            ]
+          }
+        },
+        "traction_gate": [
+          {
+            "text": "Gusto says early-stage products still establishing a track record of serving small businesses are not currently supported.",
+            "level": "docs",
+            "sources": [
+              {
+                "url": "https://docs.gusto.com/app-integrations/docs/introduction",
+                "quote": "| Early-stage products still establishing a track record of serving small businesses.                      "
+              }
+            ],
+            "checked_on": "2026-12-07",
+            "verify": "confirmed"
+          }
+        ]
+      }
+    ],
+    "composio": {
+      "today": {
+        "text": "Composio-managed OAuth is not available for Gusto, so you must bring your own OAuth app. Use the default redirect URI from the auth fields on Composio's toolkit page and confirm the auth config form shows the same one.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/gusto.md",
+            "quote": "---\ncanonical_url: \"https://docs.composio.dev/toolkits/gusto\"\nmarkdown_url: \"https://docs.composio.dev/toolkits/gusto.md\"\nproduct: \"platform\"\nversion: null\nlast_updated: null\n---\n\n# Gusto\n\nModern payroll, benefits, and HR management platform for small and medium businesses\n\n- **Category:** human resources\n- **Auth:** OAUTH2\n- **Composio-managed OAuth available?** No\n- **Tools:** 192\n- **Triggers:** 0\n- **Slug:** `GUSTO`\n- **Version:** 20261101_00\n\n## Tools\n\n### Add Employees to Holiday Pay Policy\n\n**Slug:** `GUSTO_ADD_EMPLOYEES_TO_HOLIDAY_PAY_POLICY`\n\nTool to add employees to a company's holiday pay policy in Gusto. "
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "downgraded"
+      },
+      "move_when": {
+        "text": "Production keys are issued only after an approved Production Pre-Approval, Security Review and a QA review of the build.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://docs.gusto.com/app-integrations/docs/introduction",
+            "quote": "#### Review [](#review)\n\nGusto requires a quality review (\"QA\") and an approved **Production Pre-Approval** application for all builds using our API before we issue production keys. "
+          },
+          {
+            "url": "https://docs.gusto.com/app-integrations/docs/introduction",
+            "quote": "Once your integration is approved, Gusto’s Developer Relations team will issue your production keys to your developer account to access at any time.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "downgraded"
+      },
+      "own_vs_managed": {
+        "text": "There is no managed app for Gusto, so your own OAuth app is the only option and no users need to move off a managed app.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/gusto.md",
+            "quote": "---\ncanonical_url: \"https://docs.composio.dev/toolkits/gusto\"\nmarkdown_url: \"https://docs.composio.dev/toolkits/gusto.md\"\nproduct: \"platform\"\nversion: null\nlast_updated: null\n---\n\n# Gusto\n\nModern payroll, benefits, and HR management platform for small and medium businesses\n\n- **Category:** human resources\n- **Auth:** OAUTH2\n- **Composio-managed OAuth available?** No\n- **Tools:** 192\n- **Triggers:** 0\n- **Slug:** `GUSTO`\n- **Version:** 20261101_00\n\n## Tools\n\n### Add Employees to Holiday Pay Policy\n\n**Slug:** `GUSTO_ADD_EMPLOYEES_TO_HOLIDAY_PAY_POLICY`\n\nTool to add employees to a company's holiday pay policy in Gusto. "
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "downgraded"
+      }
+    },
+    "cost": [],
+    "listing": [],
+    "customer_approval": [
+      {
+        "text": "Only primary admins or full access admins on the Gusto account can enable and authenticate a new application's access.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.gusto.com/v1/basics/authentication",
+            "quote": "# Authentication\n## OAuth\n### Getting Started\nOnly primary admins or full access admins on the Gusto account can enable and authenticate a new applica..."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "unreachable"
+      }
+    ],
+    "steps": [
+      {
+        "actor": "you",
+        "stage": "own_account",
+        "time": "minutes",
+        "claim": {
+          "text": "Create a Developer Portal account and set up an organization, then create an application with at least one redirect URI.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://docs.gusto.com/app-integrations/docs/introduction",
+              "quote": "Once you’ve created an account and completed your Organization setup, you can then create an application to obtain API credentials - or “*keys*” - to access our demo environment. "
+            },
+            {
+              "url": "https://docs.gusto.com/app-integrations/docs/introduction",
+              "quote": "To create an application, you will need to provide at least one(1) redirect URI. "
+            },
+            {
+              "url": "https://docs.gusto.com/app-integrations/docs/introduction",
+              "quote": "OAuth2 does not support wildcard URIs or URIs with fragments (e.g #). "
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "own_account",
+        "time": "unknown",
+        "claim": {
+          "text": "Use a demo company to connect your application via OAuth2.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://docs.gusto.com/app-integrations/docs/introduction",
+              "quote": "**\n\nAfter you create an application you will need to create a demo company so that you can explore our product and successfully connect your application to Gusto via OAuth2 to begin making calls to the API. Demo companies are automatically generated with company info, employees, and previous payrolls so you can begin testing right away. "
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "actor": "wait",
+        "stage": "unlimited",
+        "time": "unknown",
+        "claim": {
+          "text": "The Partnerships team reviews the application, and if approved the GRC team starts the Security Review.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://docs.gusto.com/app-integrations/docs/security-review",
+              "quote": "Our Partnerships team will review your application and if approved, our GRC team will then kick off your Security Review.\n\n"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "unlimited",
+        "time": "unknown",
+        "claim": {
+          "text": "If Production Pre-Approval is approved, complete the Partner Checklist and send it to Gusto for review.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://docs.gusto.com/app-integrations/docs/introduction",
+              "quote": "If your Production Pre-Approval is approved, you'll be granted access to our Partner Checklist. Once granted, make a copy for your company and use it to scope your build and ultimately submit it to Gusto for review.\n\n"
+            },
+            {
+              "url": "https://docs.gusto.com/app-integrations/docs/introduction",
+              "quote": "The review process for an **[Integrated App](https://docs.gusto.com/reference-link/build-an-application)** requires the Partner Checklist created in the previous stage to be completed and shared with [[email protected]."
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "actor": "wait",
+        "stage": "unlimited",
+        "time": "unknown",
+        "claim": {
+          "text": "After passing QA, Gusto issues production credentials via the Developer Portal.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://docs.gusto.com/app-integrations/docs/authentication",
+              "quote": "After passing QA, Gusto will issue your production credentials via the Developer Portal. After receiving your production credentials, you can start ma..."
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      }
+    ],
+    "requirements": [
+      {
+        "item": "Security audits or controls information",
+        "need": "required",
+        "claim": {
+          "text": "The Security Review asks for audits such as SOC 2 Type 2, ISO 27001 or PCI DSS, penetration test reports, and security and privacy policies.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://docs.gusto.com/app-integrations/docs/security-review",
+              "quote": "In order to maximize the likelihood of passing Security Review, please be prepared to provide the following:\n\n- Documentation\n  * All current security related audits and supporting documentation\n    + E.g. SOC 2 Type 2, ISO 27001 + SOA, PCI DSS etc.\n  * Penetration test report(s)\n  * All other relevant security and privacy related documentation, reports, audits, certificates and policies\n    + E.g. "
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "item": "Controls information without a formal audit",
+        "need": "depends",
+        "claim": {
+          "text": "Without a formal audit, Gusto asks for information on controls including MFA, encryption, a privacy policy and incident response.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://docs.gusto.com/app-integrations/docs/security-review",
+              "quote": "Incident response, privacy, physical security and data retention/destruction policies\n- Points of Contact\n  * Security contact name, title and email address\n  * Incident Response contact name, title and email address\n- If you do not have a formal security audit (SOC 2 Type 2, ISO 27001, PCI DSS etc.), information on:\n  * Background check policies\n  * Confidentiality agreements\n  * Security awareness trainings\n  * Physical security controls\n  * Employee endpoint controls\n  * Multi-factor authentication\n  * Access control program\n  * Vulnerability avoidance\n  * Bug bounty program\n  * Privacy policy\n  * Compliance with relevant data privacy regulations\n  * Strategies for protecting the confidentiality and integrity of network communication\n  * Incident response policies and procedures\n  * Vulnerability scanning\n  * Vulnerability remediation\n  * Third party vendor management program\n  * Encryption of data at rest\n  * Encryption of data in transit\n  * Data retention and destruction policies\n  * Function level authorization\n  * Access control mechanisms\n  * Authorization mechanisms at the record level\n  * Standards for authentication, token generation, password generation and storage\n  * Brute force protections\n  * Resource and rate limiting\n  * API level protections, validations, filters and sanitation\n  * Security configuration reviews\n  * API security improvement policies\n\n# Next steps [](#next-steps)\n\nOnce you file for Production Pre-Approval, no further action is needed until you hear back from us. "
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "item": "Security and incident response contacts",
+        "need": "required",
+        "claim": {
+          "text": "You must give security and incident response contacts with name, title and email.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://docs.gusto.com/app-integrations/docs/security-review",
+              "quote": "Incident response, privacy, physical security and data retention/destruction policies\n- Points of Contact\n  * Security contact name, title and email address\n  * Incident Response contact name, title and email address\n- If you do not have a formal security audit (SOC 2 Type 2, ISO 27001, PCI DSS etc."
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      }
+    ],
+    "gotchas": [
+      {
+        "text": "Gusto cannot provide production test accounts, so all testing, before and after launch, happens in the demo environment.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.gusto.com/app-integrations/docs/authentication",
+            "quote": "### Please Note\n> Gusto is unable to provide production test accounts. All testing, both pre- and post-launch, must take place in our demo environment..."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "Gusto strongly recommends getting approval before building, because building first is at your own risk.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.gusto.com/app-integrations/docs/introduction",
+            "quote": ">\n> **We strongly recommend you apply and receive approval before you start building.** You *can* begin building beforehand, but because production access depends on approval — which is not guaranteed — building first is at your own risk.\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "Scopes are assigned per integration use-case during review and enforced in production, where calls outside the assigned scope are rejected.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.gusto.com/app-integrations/docs/introduction",
+            "quote": "During review, all applications will be assigned API scopes based on your integration use-case. These scopes must be tested in our demo environment and will be enforced in our production environment upon approval. Any API call made outside of your assigned scope in production will be rejected. "
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "Changing the redirect URI of a Production application requires contacting Gusto.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.gusto.com/app-integrations/docs/introduction",
+            "quote": "You can change your Demo Application redirects. From the Applications tab of your Developer Portal account, click “Edit” and adjust the redirect as needed for your Application. To change the redirect for your Production Application, please reach out to [[email protected]](https://docs.gusto.com/cdn-cgi/l/email-protection#0c68697a6960637c697e4c6b797f7863226f6361)\n\n**The application will generate a unique`client_id` and `secret` to be used for authentication."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      }
+    ],
+    "upcoming": [],
+    "blockers": [
+      {
+        "text": "Gusto says it cannot provide implementation support, QA review or production keys without an approved Production Pre-Approval.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.gusto.com/app-integrations/docs/introduction",
+            "quote": "Without that approval, we cannot provide implementation support, QA review, or issue production keys.\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "A Gusto customer connecting their own systems directly to their own Gusto account via the API is listed as not supported.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.gusto.com/app-integrations/docs/introduction",
+            "quote": ">\n> If you're a Gusto customer looking to connect your own company systems to your Gusto account, use the [Gusto CLI](https://gusto.com/product/integrations/gusto-cli) or [Gusto MCP server](https://gusto.com/product/integrations/gusto-mcp).\n\n"
+          },
+          {
+            "url": "https://docs.gusto.com/app-integrations/docs/introduction",
+            "quote": "| A Gusto customer connecting their own company systems directly to their own Gusto account via the API. "
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      }
+    ],
+    "agent_can": []
+  }
+}
