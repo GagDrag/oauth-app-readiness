@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { Guide } from '../shared/guide';
-import { type AppResult, bandsAgree, compareGuides, coversHandChecked, type FactVerdict, HAND_CHECKED, passTable, runSummary } from './compare';
+import { type AppResult, bandsAgree, compareGuides, coversHandChecked, type FactVerdict, HAND_CHECKED, passTable, retried, runSummary } from './compare';
 
 const github = Guide.parse(JSON.parse(readFileSync('data/guides/github.json', 'utf8')));
 const clone = (): Guide => structuredClone(github);
@@ -252,5 +252,15 @@ describe('passTable', () => {
     const apps = onThreshold();
     apps[6].seconds_to_guide = 91;
     expect(failing(apps)).toEqual(['Median time to guide on screen']);
+  });
+});
+
+describe('retried (T27)', () => {
+  const app = (research?: AppResult['research']) => ({ research }) as AppResult;
+  it('is true only when the attempt that counts, the last, ran the research retry', () => {
+    expect(retried(app(undefined))).toBe(false); // a result file from before T27
+    expect(retried(app([{ restarted: false }]))).toBe(false);
+    expect(retried(app([{ restarted: true, sources: { quote_on_fetched_page: 9 } }]))).toBe(true);
+    expect(retried(app([{ restarted: true }, { restarted: false }]))).toBe(false); // a harness retry whose agent run needed no research retry
   });
 });

@@ -1,0 +1,367 @@
+{
+  "meta": {
+    "schema_version": 1,
+    "slug": "jira",
+    "app": "Jira",
+    "toolkit": "jira",
+    "composio_status": "managed",
+    "badge": "agent_generated",
+    "checked_on": "2026-12-07",
+    "not_found": [
+      {
+        "section": "traction_gate",
+        "what": "No install-count or customer-count requirement found in the Atlassian docs I read.",
+        "checked": [
+          "https://developer.atlassian.com/cloud/confluence/oauth-2-3lo-apps/",
+          "https://developer.atlassian.com.rproxy.goskope.com/cloud/jira/software/oauth-2-3lo-apps/"
+        ]
+      },
+      {
+        "section": "cost",
+        "what": "Nothing found on a fee or a formal security review for 3LO distribution, or on how long it takes.",
+        "checked": [
+          "https://developer.atlassian.com/cloud/confluence/oauth-2-3lo-apps/"
+        ]
+      },
+      {
+        "section": "customer_approval",
+        "what": "The pages I read did not say whether a site admin must approve the app. They only say the consent screen lets the user pick a site.",
+        "checked": [
+          "https://developer.atlassian.com/cloud/confluence/oauth-2-3lo-apps/"
+        ]
+      },
+      {
+        "section": "agent_can",
+        "what": "No API or CLI for creating or configuring 3LO apps was found.",
+        "checked": [
+          "https://developer.atlassian.com/platform/forge/manage-your-apps/"
+        ]
+      }
+    ],
+    "field_notes": [],
+    "official_domains": [
+      "developer.atlassian.com",
+      "community.developer.atlassian.com",
+      "docs.composio.dev"
+    ],
+    "run": {
+      "model": "claude-sonnet-5-5",
+      "cost_usd": 0.1269886,
+      "seconds": 39.7
+    }
+  },
+  "body": {
+    "summary": {
+      "text": "Jira has a managed app on Composio today. A new Atlassian 3LO app works only for its creator until you turn on sharing, and the claims show no review time for that step.",
+      "level": "unverified",
+      "sources": [
+        {
+          "url": "https://docs.composio.dev/toolkits/jira.md",
+          "quote": "Composio-managed OAuth available?"
+        },
+        {
+          "url": "https://community.developer.atlassian.com/t/do-i-really-need-to-list-my-oauth-2-0-3lo-app-on-marketplace-to-share-with-other-people/69937",
+          "quote": "And it will only work for you, as the creator of that app."
+        },
+        {
+          "url": "https://developer.atlassian.com/cloud/confluence/oauth-2-3lo-apps/",
+          "quote": "Enable sharing using the toggle switch in the **Enable sharing** section."
+        }
+      ],
+      "checked_on": "2026-12-07",
+      "verify": "downgraded"
+    },
+    "tracks": [
+      {
+        "name": "Atlassian OAuth 2.0 (3LO) app with Composio default scopes",
+        "scopes": [
+          "read:jira-work",
+          "write:jira-work",
+          "manage:jira-project",
+          "offline_access"
+        ],
+        "difficulty": "self_serve",
+        "cost_to_unlimited": "unknown",
+        "stages": {
+          "own_account": {
+            "band": "minutes",
+            "time": {
+              "text": "No review: a new 3LO app is in developer mode and works for its creator",
+              "level": "docs",
+              "sources": [
+                {
+                  "url": "https://community.developer.atlassian.com/t/do-i-really-need-to-list-my-oauth-2-0-3lo-app-on-marketplace-to-share-with-other-people/69937",
+                  "quote": "And it will only work for you, as the creator of that app."
+                }
+              ],
+              "checked_on": "2026-12-07",
+              "verify": "confirmed"
+            },
+            "conditions": []
+          },
+          "limited": {
+            "band": "minutes",
+            "time": {
+              "text": "No review: you switch on sharing with the Enable sharing toggle",
+              "level": "docs",
+              "sources": [
+                {
+                  "url": "https://developer.atlassian.com/cloud/confluence/oauth-2-3lo-apps/",
+                  "quote": "Enable sharing using the toggle switch in the **Enable sharing** section."
+                }
+              ],
+              "checked_on": "2026-12-07",
+              "verify": "confirmed"
+            },
+            "conditions": [
+              {
+                "text": "Other users see a warning that the app has not yet been reviewed by Atlassian.",
+                "level": "community",
+                "sources": [
+                  {
+                    "url": "https://developer.atlassian.com.rproxy.goskope.com/cloud/jira/software/oauth-2-3lo-apps/",
+                    "quote": "Users trying to install an unapproved OAuth 2.0 integration are warned that the app has not yet been reviewed by Atlassian."
+                  }
+                ],
+                "checked_on": "2026-12-07",
+                "verify": "confirmed"
+              }
+            ]
+          },
+          "unlimited": {
+            "band": "unknown",
+            "time": {
+              "text": "unknown",
+              "level": "unverified",
+              "sources": [],
+              "checked_on": "2026-12-07",
+              "verify": "no_source"
+            },
+            "conditions": []
+          }
+        },
+        "traction_gate": []
+      }
+    ],
+    "composio": {
+      "today": {
+        "text": "Use the managed Jira app on Composio today. Use the default redirect URI from the auth fields on Composio's toolkit page and confirm the auth config form shows the same one if you bring your own app.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/jira.md",
+            "quote": "Composio-managed OAuth available?"
+          },
+          {
+            "url": "https://docs.composio.dev/toolkits/jira.md",
+            "quote": "Set **Callback URL** to `https://backend.composio.dev/api/v1/auth-apps/add` and click **Save changes**."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "downgraded"
+      },
+      "move_when": {
+        "text": "Move to your own Atlassian 3LO app when you want it under your own account and branding. Composio supports your own Atlassian OAuth 2.0 (3LO) app.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/jira.md",
+            "quote": "Composio-managed OAuth available?"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      "own_vs_managed": {
+        "text": "Composio offers both a managed app and your own app. The claims do not rank them. Moving off the managed app forces every user to reconnect.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/jira.md",
+            "quote": "Composio-managed OAuth available?"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "downgraded"
+      }
+    },
+    "cost": [],
+    "listing": [
+      {
+        "text": "A community post says listing on Atlassian Marketplace is not necessary to share a 3LO app, and that distribution is a separate notion from Marketplace.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://community.developer.atlassian.com/t/do-i-really-need-to-list-my-oauth-2-0-3lo-app-on-marketplace-to-share-with-other-people/69937",
+            "quote": "**It is not necessary to share it on Marketplace**."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      }
+    ],
+    "customer_approval": [],
+    "steps": [
+      {
+        "actor": "you",
+        "stage": "own_account",
+        "time": "minutes",
+        "claim": {
+          "text": "Create the app, set the callback URL, add permissions and copy the client ID and secret in the Atlassian developer console web UI.",
+          "level": "unverified",
+          "sources": [
+            {
+              "url": "https://docs.composio.dev/toolkits/jira.md",
+              "quote": "Sign in to the [Atlassian developer console](https://developer.atlassian.com/console/myapps)"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "downgraded"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "own_account",
+        "time": "minutes",
+        "claim": {
+          "text": "Add every requested scope except offline_access on the app's Permissions tab.",
+          "level": "community",
+          "sources": [
+            {
+              "url": "https://docs.composio.dev/toolkits/jira.md",
+              "quote": "If one is missing, the connection fails with a \"Something went wrong\" error."
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "limited",
+        "time": "minutes",
+        "claim": {
+          "text": "Switch on sharing under Distribution in the developer console using the Enable sharing toggle.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://developer.atlassian.com/cloud/confluence/oauth-2-3lo-apps/",
+              "quote": "Enable sharing using the toggle switch in the **Enable sharing** section."
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "limited",
+        "time": "minutes",
+        "claim": {
+          "text": "Atlassian asks for a vendor name, privacy policy URL and a personal data declaration when Distribution is set to Sharing.",
+          "level": "community",
+          "sources": [
+            {
+              "url": "https://docs.composio.dev/toolkits/jira.md",
+              "quote": "Atlassian asks for a vendor name, privacy policy URL, and a personal data declaration."
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "own_account",
+        "time": "minutes",
+        "claim": {
+          "text": "In the Composio dashboard, a human creates the auth config and the connected account by entering the Jira site subdomain.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://docs.composio.dev/toolkits/jira.md",
+              "quote": "Click **Connect Account** and enter your site's **subdomain**"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      }
+    ],
+    "requirements": [
+      {
+        "item": "Vendor name, privacy policy URL and personal data declaration",
+        "need": "required",
+        "claim": {
+          "text": "Atlassian asks for these when you set Distribution to Sharing.",
+          "level": "community",
+          "sources": [
+            {
+              "url": "https://docs.composio.dev/toolkits/jira.md",
+              "quote": "Atlassian asks for a vendor name, privacy policy URL, and a personal data declaration."
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "item": "Atlassian Marketplace listing",
+        "need": "not_required",
+        "claim": {
+          "text": "A community post says listing on Atlassian Marketplace is not necessary to share a 3LO app.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://community.developer.atlassian.com/t/do-i-really-need-to-list-my-oauth-2-0-3lo-app-on-marketplace-to-share-with-other-people/69937",
+              "quote": "**It is not necessary to share it on Marketplace**."
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      }
+    ],
+    "gotchas": [
+      {
+        "text": "Every requested scope except offline_access must also be added on the app's Permissions tab, or the connection fails with a \"Something went wrong\" error.",
+        "level": "community",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/jira.md",
+            "quote": "If one is missing, the connection fails with a \"Something went wrong\" error."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "Keep offline_access in the scopes because Atlassian only issues a refresh token when it is requested.",
+        "level": "community",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/jira.md",
+            "quote": "Atlassian only issues a refresh token when it's requested"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "The Composio callback URL set in the Atlassian app must match the auth config's oauth_redirect_uri.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/jira.md",
+            "quote": "Set **Callback URL** to `https://backend.composio.dev/api/v1/auth-apps/add` and click **Save changes**."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      }
+    ],
+    "upcoming": [],
+    "blockers": [],
+    "agent_can": []
+  }
+}

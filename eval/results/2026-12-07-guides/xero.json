@@ -1,0 +1,455 @@
+{
+  "meta": {
+    "schema_version": 1,
+    "slug": "xero",
+    "app": "Xero",
+    "toolkit": "xero",
+    "composio_status": "own_app_needed",
+    "badge": "agent_generated",
+    "checked_on": "2026-12-07",
+    "not_found": [
+      {
+        "section": "unlimited",
+        "what": "Official time to complete certification and the review turnaround, and which accounting scopes trigger the review; the connections page was JavaScript-only.",
+        "checked": [
+          "https://developer.xero.com/documentation/best-practices/managing-connections/connections/",
+          "https://developer.xero.com/faq"
+        ]
+      },
+      {
+        "section": "requirements",
+        "what": "Official domain verification, privacy policy, business verification or video requirements for certification.",
+        "checked": [
+          "https://developer.xero.com/faq",
+          "https://developer.xero.com/pricing"
+        ]
+      },
+      {
+        "section": "agent_can",
+        "what": "Whether an agent can create or configure a Xero app via API or CLI; the Composio page only describes the web console.",
+        "checked": [
+          "https://docs.composio.dev/toolkits/xero.md"
+        ]
+      },
+      {
+        "section": "scopes",
+        "what": "The official scope tier mapping for Composio's default scopes (Starter, Core or premium).",
+        "checked": [
+          "https://docs.composio.dev/toolkits/xero.md",
+          "https://developer.xero.com/faq"
+        ]
+      }
+    ],
+    "field_notes": [],
+    "official_domains": [
+      "developer.xero.com",
+      "apps.xero.com",
+      "xero.com",
+      "docs.composio.dev"
+    ],
+    "run": {
+      "model": "claude-sonnet-5-5",
+      "cost_usd": 0.2121178,
+      "seconds": 49.5
+    }
+  },
+  "body": {
+    "summary": {
+      "text": "Composio has no managed app for Xero, so you must create your own Xero app. Xero's pricing page shows a free Starter plan with 5 connections and no review. Going past the paid connection tiers needs certification, and the review time is unknown.",
+      "level": "unverified",
+      "sources": [
+        {
+          "url": "https://docs.composio.dev/toolkits/xero.md",
+          "quote": "Composio has no managed OAuth app for Xero, so you need your own Xero app."
+        },
+        {
+          "url": "https://developer.xero.com/faq",
+          "quote": "the Journals endpoint, Xero Practice Manager API, and Bulk Connections require a security assessment (initial and annual) and use case approval"
+        }
+      ],
+      "checked_on": "2026-12-07",
+      "verify": "downgraded"
+    },
+    "tracks": [
+      {
+        "name": "Multi-user app with Composio default scopes",
+        "scopes": [
+          "openid",
+          "profile",
+          "email",
+          "offline_access",
+          "accounting read/write",
+          "files read/write",
+          "projects read/write"
+        ],
+        "difficulty": "heavy_review",
+        "cost_to_unlimited": "paid",
+        "stages": {
+          "own_account": {
+            "band": "minutes",
+            "time": {
+              "text": "No review: Xero's pricing page shows Starter costs nothing with 5 connections, so you can connect your own organisations at once.",
+              "level": "unverified",
+              "sources": [],
+              "checked_on": "2026-12-07",
+              "verify": "no_source"
+            },
+            "conditions": []
+          },
+          "limited": {
+            "band": "unknown",
+            "time": {
+              "text": "unknown",
+              "level": "unverified",
+              "sources": [],
+              "checked_on": "2026-12-07",
+              "verify": "no_source"
+            },
+            "conditions": [
+              {
+                "text": "Xero's pricing page lists Starter as no charge with 5 connections, Core at $35 AUD per month with 50 connections, and Plus at $245 AUD per month with 1000 connections.",
+                "level": "unverified",
+                "sources": [],
+                "checked_on": "2026-12-07",
+                "verify": "no_source"
+              },
+              {
+                "text": "A card on file is needed to move from Starter to Core.",
+                "level": "docs",
+                "sources": [
+                  {
+                    "url": "https://developer.xero.com/pricing",
+                    "quote": "You need a card on file to move from Starter to core."
+                  }
+                ],
+                "checked_on": "2026-12-07",
+                "verify": "confirmed"
+              },
+              {
+                "text": "Xero's docs say an organisation may connect to no more than 5 uncertified apps.",
+                "level": "unverified",
+                "sources": [],
+                "checked_on": "2026-12-07",
+                "verify": "no_source"
+              },
+              {
+                "text": "Connections are counted per app and apps cannot share connection counts.",
+                "level": "docs",
+                "sources": [
+                  {
+                    "url": "https://developer.xero.com/pricing",
+                    "quote": "Apps cannot share connection counts or API volume used, even if they are from the same developer."
+                  }
+                ],
+                "checked_on": "2026-12-07",
+                "verify": "confirmed"
+              }
+            ]
+          },
+          "unlimited": {
+            "band": "unknown",
+            "time": {
+              "text": "unknown",
+              "level": "unverified",
+              "sources": [],
+              "checked_on": "2026-12-07",
+              "verify": "no_source"
+            },
+            "conditions": [
+              {
+                "text": "A third-party source says Plus and above require certification, and Xero's FAQ says premium features need a security assessment and use case approval from the Advanced plan.",
+                "level": "unverified",
+                "sources": [
+                  {
+                    "url": "https://developer.xero.com/faq",
+                    "quote": "the Journals endpoint, Xero Practice Manager API, and Bulk Connections require a security assessment (initial and annual) and use case approval"
+                  }
+                ],
+                "checked_on": "2026-12-07",
+                "verify": "downgraded"
+              },
+              {
+                "text": "Xero's FAQ describes the security assessment as an annual self assessment against the standard.",
+                "level": "docs",
+                "sources": [
+                  {
+                    "url": "https://developer.xero.com/faq",
+                    "quote": "An annual self assessment against the standard"
+                  }
+                ],
+                "checked_on": "2026-12-07",
+                "verify": "confirmed"
+              }
+            ]
+          }
+        },
+        "traction_gate": [
+          {
+            "text": "A third-party summary of Xero's older partner steps says to onboard at least 3 active customer connections within a 30-day period before certification.",
+            "level": "unverified",
+            "sources": [],
+            "checked_on": "2026-12-07",
+            "verify": "no_source"
+          }
+        ]
+      }
+    ],
+    "composio": {
+      "today": {
+        "text": "Create your own Xero app in the Xero Developer Portal and use it in a Composio auth config, because there is no managed app.",
+        "level": "community",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/xero.md",
+            "quote": "Composio has no managed OAuth app for Xero, so you need your own Xero app."
+          },
+          {
+            "url": "https://docs.composio.dev/toolkits/xero.md",
+            "quote": "Click **Generate a secret** and copy the **Client Secret**."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      "move_when": {
+        "text": "Not applicable: there is no managed Xero app to move off. Plan for a paid tier and certification once you need more than 5 connections.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/xero.md",
+            "quote": "Composio has no managed OAuth app for Xero, so you need your own Xero app."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "downgraded"
+      },
+      "own_vs_managed": {
+        "text": "Your own app is the only option for Xero on Composio, so there is no managed app to compare with or to move users off.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/xero.md",
+            "quote": "Composio has no managed OAuth app for Xero, so you need your own Xero app."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "downgraded"
+      }
+    },
+    "cost": [
+      {
+        "text": "Xero's pricing page lists Starter as no charge with 5 connections, Core at $35 AUD per month with 50 connections, and Plus at $245 AUD per month with 1000 connections.",
+        "level": "unverified",
+        "sources": [],
+        "checked_on": "2026-12-07",
+        "verify": "no_source"
+      },
+      {
+        "text": "A card on file is needed to move from Starter to Core.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://developer.xero.com/pricing",
+            "quote": "You need a card on file to move from Starter to core."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      }
+    ],
+    "listing": [
+      {
+        "text": "A third-party guide quoting Xero says App Store listing needs the Plus tier or higher; it is optional on Plus and Advanced and required on Enterprise.",
+        "level": "unverified",
+        "sources": [],
+        "checked_on": "2026-12-07",
+        "verify": "no_source"
+      },
+      {
+        "text": "A third-party guide says Xero's App Store takes a 15% referral revenue share on sales made through it, under the older model.",
+        "level": "unverified",
+        "sources": [],
+        "checked_on": "2026-12-07",
+        "verify": "no_source"
+      }
+    ],
+    "customer_approval": [
+      {
+        "text": "A third-party guide says an authorised person signs in to Xero, consents to the app's scopes and connects the organisation; no separate admin allow-list was found.",
+        "level": "unverified",
+        "sources": [],
+        "checked_on": "2026-12-07",
+        "verify": "no_source"
+      }
+    ],
+    "steps": [
+      {
+        "actor": "you",
+        "stage": "own_account",
+        "time": "minutes",
+        "claim": {
+          "text": "A human creates the app in the Xero Developer Portal web UI, then copies the client ID and generates a secret.",
+          "level": "community",
+          "sources": [
+            {
+              "url": "https://docs.composio.dev/toolkits/xero.md",
+              "quote": "Click **Generate a secret** and copy the **Client Secret**."
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "own_account",
+        "time": "minutes",
+        "claim": {
+          "text": "Use the default redirect URI from the auth fields on Composio's toolkit page and confirm the auth config form shows the same one.",
+          "level": "unverified",
+          "sources": [
+            {
+              "url": "https://docs.composio.dev/toolkits/xero.md",
+              "quote": "Set the **Redirect URI** to `https://backend.composio.dev/api/v1/auth-apps/add`."
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "downgraded"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "limited",
+        "time": "minutes",
+        "claim": {
+          "text": "Add a card on file to move from Starter to Core when you need more than 5 connections.",
+          "level": "unverified",
+          "sources": [
+            {
+              "url": "https://developer.xero.com/pricing",
+              "quote": "You need a card on file to move from Starter to core."
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "actor": "wait",
+        "stage": "unlimited",
+        "time": "unknown",
+        "claim": {
+          "text": "Plus and above require certification, and the security assessment is needed for premium features; the review time is unknown.",
+          "level": "unverified",
+          "sources": [
+            {
+              "url": "https://developer.xero.com/faq",
+              "quote": "the Journals endpoint, Xero Practice Manager API, and Bulk Connections require a security assessment (initial and annual) and use case approval"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "downgraded"
+        }
+      }
+    ],
+    "requirements": [
+      {
+        "item": "Card on file",
+        "need": "depends",
+        "claim": {
+          "text": "A card on file is needed to move from Starter to Core.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://developer.xero.com/pricing",
+              "quote": "You need a card on file to move from Starter to core."
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "item": "offline_access scope",
+        "need": "required",
+        "claim": {
+          "text": "Composio advises keeping offline_access so tokens can be refreshed without another sign-in.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://docs.composio.dev/toolkits/xero.md",
+              "quote": "Keep `offline_access` so Composio can refresh tokens without another sign-in"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      }
+    ],
+    "gotchas": [
+      {
+        "text": "Xero's docs say you should delete or revoke unused or expired connections so you only pay for active connections.",
+        "level": "unverified",
+        "sources": [],
+        "checked_on": "2026-12-07",
+        "verify": "no_source"
+      },
+      {
+        "text": "A third-party guide says the Starter tier is limited to 1,000 calls a day per organisation, against 5,000 on higher tiers.",
+        "level": "unverified",
+        "sources": [],
+        "checked_on": "2026-12-07",
+        "verify": "no_source"
+      },
+      {
+        "text": "A third-party source says apps created from 2 March 2026 use granular scopes by default.",
+        "level": "unverified",
+        "sources": [],
+        "checked_on": "2026-12-07",
+        "verify": "no_source"
+      }
+    ],
+    "upcoming": [
+      {
+        "date": "2 March 2026",
+        "claim": {
+          "text": "A third-party source says Xero's app plans and pricing took effect on 2 March 2026, replacing the old 25-connection uncertified limit.",
+          "level": "community",
+          "sources": [
+            {
+              "url": "https://wiki.licenseware.io/wiki/xero-developer-platform-plans-and-api-limits/",
+              "quote": "App plans and pricing took effect on 2 March 2026"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "date": "1 December 2026",
+        "claim": {
+          "text": "A third-party guide says Xero stops new Custom Connection apps on 1 December 2026.",
+          "level": "unverified",
+          "sources": [],
+          "checked_on": "2026-12-07",
+          "verify": "no_source"
+        }
+      }
+    ],
+    "blockers": [
+      {
+        "text": "A third-party guide says the Bank Feeds API is closed and needs Xero certification before customers can use it.",
+        "level": "community",
+        "sources": [
+          {
+            "url": "https://docs.chift.eu/connectors/accounting/xero",
+            "quote": "Xero’s Bank Feeds API is closed: it is only open to financial services partners"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      }
+    ],
+    "agent_can": []
+  }
+}
