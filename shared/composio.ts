@@ -24,7 +24,8 @@ export function findToolkit(name: string): Toolkit | undefined {
 }
 
 /** The toolkit's own page in Composio's docs (auth type, managed app, auth config fields, redirect URI); undefined when the app is not in Composio. */
-export const toolkitUrl = (slug: string) => (data.toolkits.some((t) => t.slug === slug) ? `https://docs.composio.dev/toolkits/${slug}` : undefined);
+export const TOOLKIT_DOCS = 'https://docs.composio.dev/toolkits/';
+export const toolkitUrl = (slug: string) => (data.toolkits.some((t) => t.slug === slug) ? TOOLKIT_DOCS + slug : undefined);
 
 export function composioStatus(slug: string): Status {
   const t = data.toolkits.find((t) => t.slug === slug);

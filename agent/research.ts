@@ -1,5 +1,6 @@
 // Call 1 of the live agent: research an app with web search and web fetch (spec section 6 steps 2-4).
 import type Anthropic from '@anthropic-ai/sdk';
+import { TOOLKIT_DOCS } from '../shared/composio';
 import type { ClaimRow } from '../shared/events';
 import type { Level } from '../shared/guide';
 import { BETAS, costUsd, MODELS, PRICES, RESEARCH, TOOLS, type Usage } from './config';
@@ -24,7 +25,7 @@ export type ResearchResult = {
 
 type Block = Anthropic.Beta.BetaContentBlock;
 
-export const toolkitPageUrl = (toolkit: string) => (toolkit ? `https://docs.composio.dev/toolkits/${toolkit}.md` : '');
+export const toolkitPageUrl = (toolkit: string) => (toolkit ? `${TOOLKIT_DOCS}${toolkit}.md` : '');
 
 export function userMessage(input: ResearchInput): string {
   return [

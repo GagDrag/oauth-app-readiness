@@ -11,6 +11,7 @@ export const isFootnote = (url: string) => /^#fn-[\w-]+$/.test(url);
 export const quoteText = (q: string) =>
   oneLine(
     q
+      .replace(/\)\[/g, ') [') // adjacent links stay apart ("Home Get Started", not "HomeGet Started")
       .replace(/!\[[^\]]*\]\([^)]*\)/g, ' ') // images
       .replace(/\[([^\]]*)\]\([^)\s]*\)?/g, '$1') // links keep their text, also when the quote cuts the target (twice: a link around an image)
       .replace(/\[([^\]]*)\]\([^)\s]*\)?/g, '$1')
@@ -21,8 +22,9 @@ export const quoteText = (q: string) =>
       .replace(/^[ \t]*#{1,6}[ \t]*|(^|\s)#{2,6}(?=\s)/gm, '$1') // heading marks, also inside a flattened list
       .replace(/^[ \t]*(?:-{3,}|\*{3,}|`{3,}\w*)[ \t]*$/gm, '') // rules and code fences
       .replace(/^[ \t]*[-*+][ \t]+/gm, '') // list bullets
-      .replace(/\*\*|__|`/g, '') // bold and code marks
-      .replace(/(^|[\s(])[*_](?=\S)|(?<=\S)[*_](?=[\s).,;:!?]|$)/g, '$1'), // italics
+      .replace(/\*\*|`/g, '') // bold and code marks
+      .replace(/(?<!_)__([^_\s][^_]*?)__(?!_)/g, '$1') // __bold__, not a placeholder such as client_id=___
+      .replace(/(^|[\s(])(?:\*|_(?!_))(?=\S)|(?<=\S)(?:\*|(?<!_)_)(?=[\s).,;:!?]|$)/g, '$1'), // italics
   );
 /** The line under a guide's sources; empty when the guide names no official sites. */
 export const officialSites = (domains: string[]) => (domains.length ? `Official sites for this guide: ${domains.join(', ')}` : '');

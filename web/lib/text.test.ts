@@ -20,6 +20,9 @@ describe('quoteText', () => {
     ['Click Install. ![button](img/install-app-button.png) install-app-button.png Done.', 'Click Install. Done.'],
     ['> ### Locked In [](#locked-in)\n>\n> Edit the scopes.', 'Locked In Edit the scopes.'],
     ['[Docs](https://x.io/logo.svg)](https://x.io/) Leave `redirect_uri` as is; snake_case_name stays.', 'Docs Leave redirect_uri as is; snake_case_name stays.'],
+    ['[Home](https://a.io/)[Get Started](https://a.io/s)[API](https://a.io/r)', 'Home Get Started API'],
+    ['Open /oauth/authorize?client_id=___&state=___', 'Open /oauth/authorize?client_id=___&state=___'],
+    ['A __bold__ word and _italic_ one.', 'A bold word and italic one.'],
   ])('%j -> %j', (q, shown) => expect(quoteText(q)).toBe(shown));
 
   // Display only: the stored quote is what the verifier matches on the page, so cleaning never touches it.
