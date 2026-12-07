@@ -52,6 +52,9 @@ a:hover { text-decoration-thickness: 2px; }
 :focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .muted { color: var(--muted); }
+/* Runs left today (home and /new): its lines are reserved, so the page does not move when /api/status answers. */
+.runs-line { margin: var(--s-2) 0 0; color: var(--muted); font-size: 0.9375rem; max-width: 42rem; min-height: 1lh; }
+@media (max-width: 45rem) { .runs-line { min-height: 2lh; } } /* two lines on a phone, three only under about 300 px */
 
 /* Site header: the three places, the current one marked by a bar under its word (aria-current from NavLink). */
 .site-header { border-bottom: 1px solid var(--line); }

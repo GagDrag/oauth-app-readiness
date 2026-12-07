@@ -22,9 +22,10 @@ function reserve(d: DatabaseSync, o: { slug?: string; ipHash?: string; cap?: num
 const runs = (d: DatabaseSync) => d.prepare('SELECT slug, status, cost_usd, ip_hash FROM runs ORDER BY started_at, id').all() as { slug: string; status: string; cost_usd: number; ip_hash: string }[];
 
 describe('reserving a run', () => {
-  it('lets one IP reserve 10 runs a day even when 17 arrive together', () => {
+  it('lets one IP reserve 20 runs a day even when 27 arrive together', () => {
     const d = db();
-    const results = Array.from({ length: 17 }, () => reserve(d, { cap: 100 }));
+    expect(IP_RUNS_PER_DAY).toBe(20);
+    const results = Array.from({ length: 27 }, () => reserve(d, { cap: 100 }));
     expect(results.filter((c) => c === 1)).toHaveLength(IP_RUNS_PER_DAY);
     expect(reserve(d, { ipHash: 'ip-b', cap: 100 })).toBe(1); // another IP still can
   });

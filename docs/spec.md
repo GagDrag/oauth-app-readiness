@@ -135,12 +135,12 @@ Both Sonnet calls send `fallbacks: "default"` with the server-side fallback beta
 
 | Route | Behaviour |
 |---|---|
-| `GET /api/status` | `{ok, generation: "open" | "paused", reason, turnstile_site_key}` |
+| `GET /api/status` | `{ok, generation: "open" | "paused", reason, turnstile_site_key, runs_per_day, runs_left}`. `runs_per_day` is the per-IP limit and `runs_left` what the caller's IP has left today, from the same count as `POST /api/generate`; both are absent while generation is not switched on, and `runs_left` is absent when the count fails. Never the IP or its hash; `cache-control: no-store` |
 | `GET /api/guides` | Index rows: slug, app, badge, difficulty of track 1, composio_status, verified share, unreadable (claims that could not be re-checked because their pages could not be read), checked_on |
 | `GET /api/guides/:slug` | Guide JSON, or 404 |
 | `POST /api/generate` `{query, turnstile}` | Fresh cached guide → 200 `{slug, cached: true}`. Slug running → 409 `{slug}` (client polls the guide route every 5 s). Otherwise checks, then `text/event-stream`. |
 
-Checks, in order: query valid (400) → Turnstile siteverify (403) → cache: a ready guide younger than 30 days, or any hand-checked guide → running row younger than 10 min (409) → per-IP limit: 10 new guides per IP per day (429) → daily spend cap (503). The cap is `DAILY_SPEND_CAP_USD` (default 10; the var can only lower it, and the same goes for `IP_RUNS_PER_DAY`). A run reserves 0.60 USD when it starts and records its real cost when it ends, so parallel runs cannot overshoot. Every refusal has a plain message, and cached guides always load.
+Checks, in order: query valid (400) → Turnstile siteverify (403) → cache: a ready guide younger than 30 days, or any hand-checked guide → running row younger than 10 min (409) → per-IP limit: 20 new guides per IP per UTC day (429) → daily spend cap (503). The cap is `DAILY_SPEND_CAP_USD` (default 10; the var can only lower it, and the same goes for `IP_RUNS_PER_DAY`). A run reserves 0.60 USD when it starts and records its real cost when it ends, so parallel runs cannot overshoot. Every refusal has a plain message, and cached guides always load.
 
 D1 tables:
 

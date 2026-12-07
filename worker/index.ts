@@ -13,7 +13,7 @@ export default {
     const { pathname } = new URL(request.url);
     const get = request.method === 'GET';
 
-    if (get && pathname === '/api/status') return status(env);
+    if (get && pathname === '/api/status') return status(request, env);
     if (get && pathname === '/api/guides') return listGuides(env);
     const guide = pathname.match(/^\/api\/guides\/([a-z0-9_]+)$/);
     if (get && guide) return getGuide(env, guide[1]);
@@ -61,11 +61,25 @@ async function spentToday(env: Env, day: string): Promise<number> {
   return row?.usd ?? 0;
 }
 
-async function status(env: Env): Promise<Response> {
+// The one count behind the per-IP limit, used by /api/generate and /api/status alike; runs_day_ip covers it.
+const IP_RUNS_SQL = 'SELECT count(*) AS n FROM runs WHERE day = ? AND ip_hash = ?';
+const ipHashOf = (ip: string, env: Live) => sha256(ip + env.IP_SALT);
+
+/** Per visitor (no-store): the caller's runs left today come from its IP, which is never sent back, nor its hash. */
+async function status(request: Request, env: Env): Promise<Response> {
   const base = { ok: true, turnstile_site_key: env.TURNSTILE_SITE_KEY };
   if (!configured(env)) return json({ ...base, generation: 'paused', reason: MESSAGES.not_configured });
-  const paused = (await spentToday(env, today(Date.now()))) + RESERVE_USD > capUsd(env.DAILY_SPEND_CAP_USD);
-  return json({ ...base, generation: paused ? 'paused' : 'open', reason: paused ? MESSAGES.paused : '' });
+  const day = today(Date.now());
+  const paused = (await spentToday(env, day)) + RESERVE_USD > capUsd(env.DAILY_SPEND_CAP_USD);
+  const limit = ipRunsPerDay(env.IP_RUNS_PER_DAY);
+  // A failed count only leaves runs_left out: the page then says the limit without a number.
+  const used = await env.guides_db
+    .prepare(IP_RUNS_SQL)
+    .bind(day, await ipHashOf(request.headers.get('CF-Connecting-IP') ?? '', env))
+    .first<{ n: number }>()
+    .then((r) => r?.n ?? 0, () => null);
+  const left = used === null ? {} : { runs_left: Math.max(0, limit - used) };
+  return json({ ...base, generation: paused ? 'paused' : 'open', reason: paused ? MESSAGES.paused : '', runs_per_day: limit, ...left });
 }
 
 type App = Exclude<Normalised, { error: string }>;
@@ -79,7 +93,7 @@ async function check(env: Env, slug: string, ipHash: string, now: number): Promi
   const [guide, running, ipRuns, spent] = await db.batch([
     db.prepare('SELECT badge, status, updated_at FROM guides WHERE slug = ?').bind(slug),
     db.prepare("SELECT started_at FROM runs WHERE slug = ? AND status = 'running' ORDER BY started_at DESC LIMIT 1").bind(slug),
-    db.prepare('SELECT count(*) AS n FROM runs WHERE day = ? AND ip_hash = ?').bind(day, ipHash),
+    db.prepare(IP_RUNS_SQL).bind(day, ipHash),
     db.prepare('SELECT coalesce(sum(cost_usd), 0) AS usd FROM runs WHERE day = ?').bind(day),
   ]);
   return decide({
@@ -108,7 +122,7 @@ async function generate(request: Request, env: Env): Promise<Response> {
   const ip = request.headers.get('CF-Connecting-IP') ?? '';
   const live = configured(env);
   if (live && !(await verifyTurnstile(body.turnstile, env.TURNSTILE_SECRET, ip))) return refuse('turnstile', MESSAGES.turnstile, 403);
-  return start(env, n, live ? await sha256(ip + env.IP_SALT) : '');
+  return start(env, n, live ? await ipHashOf(ip, env) : '');
 }
 
 /** Checks the limits, reserves the run and hands it to the agent function. */

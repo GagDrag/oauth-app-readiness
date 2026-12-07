@@ -89,7 +89,7 @@ If something goes wrong:
 - A second failure on two apps: say "Here's a draft the same agent wrote in the batch." Open Google Drive (the spot check found its verdict card right).
 - The bot check shows a box: click it. "The bot check did not pass. Select Try again to do it again.": press "Try again". "The bot check did not load": reload the page.
 - "Someone is generating this guide now. This page opens it as soon as it is ready.": say "Someone else asked for the same app; this page opens it when it's done." Wait.
-- "You have used today's new guides. Try again tomorrow, or browse the library.": say "This network used up its ten runs for today." Open Google Drive.
+- "You have used today's new guides. Try again tomorrow, or browse the library.": say "This network used up its 20 runs for today." Open Google Drive.
 - On the home page, "New guides are paused: ...", or after submitting, "New guides are paused for today because the daily spending cap is reached.": say "That's the daily spending cap." Open Google Drive.
 
 ## 5. The report (5:00 to 5:40)
@@ -127,7 +127,7 @@ Skip if short on time.
 
 - [ ] Generation is open: `curl -s https://oauth-app-readiness.ojassuniljoshi.workers.dev/api/status` shows `"generation":"open"`.
 - [ ] Today's spend leaves room for three runs. The cap is 10 USD a day (UTC) and a run reserves 0.60 USD to start, so three runs fit when the sum is 8.20 or less; null means no runs today. Run in Git Bash (not PowerShell), read-only: `npx wrangler d1 execute guides_db --remote --command "SELECT ROUND(SUM(cost_usd), 2) AS usd, COUNT(*) AS runs FROM runs WHERE day = '$(date -u +%F)'"`
-- [ ] Rehearse on a different day or network than the demo: each network gets 10 runs per day, failed ones included.
+- [ ] Rehearse on a different day or network than the demo: each network gets 20 runs per day, failed ones included. The line under the search box says how many are left.
 - [ ] A browser profile where the bot check passes: on the home page the bot check shows its tick without a puzzle. Do not submit the form.
 - [ ] The live agent is the hybrid of PR #42: the Vercel function was deployed from main at or after the merge of #42 (check its deployment time in the Vercel dashboard).
 - [ ] YNAB, FreshBooks, Google Classroom, Contentful and Clio Manage (slug clio_manage) still have no guide (none of them in `curl -s https://oauth-app-readiness.ojassuniljoshi.workers.dev/api/guides`).

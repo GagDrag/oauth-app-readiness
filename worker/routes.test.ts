@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto';
 import { readdirSync, readFileSync } from 'node:fs';
 import { DatabaseSync } from 'node:sqlite';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -315,5 +316,59 @@ describe('the per-IP limit from IP_RUNS_PER_DAY', () => {
     expect(await second.json()).toMatchObject({ error: 'ip_limited', message: "You have used today's new guides. Try again tomorrow, or browse the library." }); // no number: the limit is a var
     expect(runs().map((r) => r.slug)).toEqual(['slack']);
     expect(calls.filter((c) => c.url === FN_URL)).toHaveLength(1);
+  });
+});
+
+describe("GET /api/status: the caller's runs left today", () => {
+  const ip = '1.2.3.4';
+  const hash = createHash('sha256').update(ip + 'salt').digest('hex'); // what /api/generate stores for this IP
+  const day = new Date().toISOString().slice(0, 10);
+  const addRuns = (n: number, ipHash = hash) => {
+    for (let i = 0; i < n; i++) db.prepare("INSERT INTO runs (id, slug, day, ip_hash, cost_usd, status, started_at) VALUES (?, ?, ?, ?, 0.3, 'done', ?)").run(`r-${ipHash.slice(0, 4)}-${i}`, `app${i}`, day, ipHash, new Date().toISOString());
+  };
+  const status = async () => {
+    const res = await call('/api/status', { method: 'GET', headers: { 'CF-Connecting-IP': ip } });
+    return { res, text: await res.text() };
+  };
+
+  for (const [used, left] of [[0, 20], [3, 17], [19, 1], [20, 0], [25, 0]] as const)
+    it(`with ${used} runs today: limit 20, ${left} left, and nothing about the IP in the body`, async () => {
+      addRuns(used);
+      addRuns(4, 'another-ip');
+      const { res, text } = await status();
+      expect(res.headers.get('cache-control')).toBe('no-store'); // per visitor: never cached
+      expect(JSON.parse(text)).toMatchObject({ generation: 'open', runs_per_day: 20, runs_left: left });
+      expect(text).not.toContain(ip);
+      expect(text).not.toContain(hash);
+    });
+
+  it('counts the runs /api/generate made for the same IP, as it counts them', async () => {
+    expect((await generate('Slack')).status).toBe(200);
+    expect(JSON.parse((await status()).text)).toMatchObject({ runs_per_day: 20, runs_left: 19 });
+  });
+
+  it('shows a lowered limit from IP_RUNS_PER_DAY', async () => {
+    env.IP_RUNS_PER_DAY = '1';
+    expect(JSON.parse((await status()).text)).toMatchObject({ runs_per_day: 1, runs_left: 1 });
+    addRuns(1);
+    expect(JSON.parse((await status()).text)).toMatchObject({ runs_per_day: 1, runs_left: 0 });
+  });
+
+  it('leaves runs_left out, and still answers, when the count fails', async () => {
+    const real = env.guides_db as ReturnType<typeof d1>;
+    env.guides_db = { ...real, prepare: (sql: string) => (sql.includes('ip_hash') ? { bind: () => ({ first: async () => Promise.reject(new Error('D1 down')) }) } : real.prepare(sql)) };
+    const { res, text } = await status();
+    expect(res.status).toBe(200);
+    const body = JSON.parse(text);
+    expect(body).toMatchObject({ ok: true, generation: 'open', runs_per_day: 20 });
+    expect(body).not.toHaveProperty('runs_left');
+  });
+
+  it('gives no numbers while generation is not switched on', async () => {
+    env.TURNSTILE_SECRET = undefined;
+    const body = JSON.parse((await status()).text);
+    expect(body).toMatchObject({ generation: 'paused' });
+    expect(body).not.toHaveProperty('runs_per_day');
+    expect(body).not.toHaveProperty('runs_left');
   });
 });

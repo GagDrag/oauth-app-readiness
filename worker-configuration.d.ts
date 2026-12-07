@@ -5,7 +5,7 @@ interface __BaseEnv_Env {
 	guides_db: D1Database;
 	TURNSTILE_SITE_KEY: "0x4AAAAAAGjQ7P09v4PCtU66";
 	DAILY_SPEND_CAP_USD: "10";
-	IP_RUNS_PER_DAY: "10";
+	IP_RUNS_PER_DAY: "20";
 }
 declare namespace Cloudflare {
 	interface GlobalProps {
