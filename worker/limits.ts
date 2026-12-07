@@ -1,7 +1,7 @@
 // Abuse limits for POST /api/generate as one pure function over counts (spec section 7, ADR 0007). SQL stays in index.ts.
 
 export const RESERVE_USD = 0.6; // what a run reserves when it starts; replaced by its real cost when it ends
-export const IP_RUNS_PER_DAY = 10; // the default and the most the IP_RUNS_PER_DAY var may allow
+export const IP_RUNS_PER_DAY = 20; // the default and the most the IP_RUNS_PER_DAY var may allow
 const FRESH_MS = 30 * 24 * 60 * 60 * 1000;
 export const RUNNING_MS = 10 * 60 * 1000; // a run older than this was lost (closed tab) and counts as failed
 
@@ -35,7 +35,7 @@ export function capUsd(raw: string | undefined): number {
   return n >= 0 && n <= 10 ? n : 10;
 }
 
-/** IP_RUNS_PER_DAY as a whole number from 0 to 10; anything else is 10, so the var can only make the limit stricter. */
+/** IP_RUNS_PER_DAY as a whole number from 0 to 20; anything else is 20, so the var can only make the limit stricter. */
 export function ipRunsPerDay(raw: string | undefined): number {
   const t = raw?.trim() ?? '';
   return /^\d{1,2}$/.test(t) && Number(t) <= IP_RUNS_PER_DAY ? Number(t) : IP_RUNS_PER_DAY;

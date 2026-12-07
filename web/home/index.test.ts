@@ -3,7 +3,7 @@ import { readdirSync, readFileSync } from 'node:fs';
 import batch from '../../data/batch/list.json';
 import { didYouMean } from '../../shared/slug';
 import { HAND_CHECKED, KNOWN, typo } from '../../shared/known';
-import { filterIndex, knownSlug, libraryMatch, mergeIndex, scopeLine, SETUP_ATTEMPTS, verifiedNote, type GuideRow, type IndexRow, type ListEntry } from './index';
+import { filterIndex, knownSlug, libraryMatch, mergeIndex, runsLine, scopeLine, SETUP_ATTEMPTS, verifiedNote, type GuideRow, type IndexRow, type ListEntry } from './index';
 
 const guides: GuideRow[] = [
   { slug: 'github', app: 'GitHub', badge: 'hand_checked', difficulty: 'self_serve', composio_status: 'managed', verified: { n: 20, m: 28 }, checked_on: '2026-12-06' },
@@ -137,5 +137,17 @@ describe('typo ("Did you mean")', () => {
     expect(knownSlug('Gmail (Google)')).toBe('gmail');
     expect(knownSlug('Asana')).toBe('asana');
     expect(knownSlug('Aircall')).toBeUndefined();
+  });
+});
+
+describe('runsLine', () => {
+  it('says the limit and what is left today, never below 0', () => {
+    expect(runsLine({ runs_per_day: 20, runs_left: 17 })).toBe('You can start 20 new guides a day. 17 left today. Library guides are free to open.');
+    expect(runsLine({ runs_per_day: 20, runs_left: 0 })).toBe('You can start 20 new guides a day. 0 left today. Library guides are free to open.');
+    expect(runsLine({ runs_per_day: 1, runs_left: -2 })).toBe('You can start 1 new guides a day. 0 left today. Library guides are free to open.');
+  });
+  it('leaves the number out when the count failed, and says nothing while the limit is unknown', () => {
+    expect(runsLine({ runs_per_day: 20 })).toBe('You can start 20 new guides a day. Library guides are free to open.');
+    for (const s of [null, {}, { runs_left: 3 }]) expect(runsLine(s)).toBe('');
   });
 });

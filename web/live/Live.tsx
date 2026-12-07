@@ -6,7 +6,7 @@ import type { RunEvent } from '../../shared/events';
 import type { Guide } from '../../shared/guide';
 import GuideView from '../guide/GuideView';
 import { typo } from '../../shared/known';
-import { knownSlug } from '../home/index';
+import { knownSlug, runsLine, type RunsLeft } from '../home/index';
 import { labelOf, READ_FAILED_LABEL, SECTION_LABEL, shareText, STATUS_LABEL } from '../lib/labels';
 import { isHttp } from '../lib/text';
 import { applyEvent, initialState, type TimelineEvent } from './applyEvent';
@@ -108,6 +108,7 @@ export default function Live() {
   const navigate = useNavigate();
   const [token, setToken] = useState<string>((location.state as { turnstile?: string } | null)?.turnstile ?? '');
   const [siteKey, setSiteKey] = useState<string | null>(null);
+  const [runs, setRuns] = useState<RunsLeft | null>(null);
   const [state, dispatch] = useReducer(reducer, initialState);
   const [phase, setPhase] = useState<'waiting' | 'running' | 'ended'>('waiting');
   const [notice, setNotice] = useState<{ message: string; retry: boolean } | null>(null);
@@ -130,8 +131,11 @@ export default function Live() {
     // Forget the router state so a reload does not resend a spent token.
     if (location.state) navigate(location.pathname + location.search, { replace: true, state: null });
     fetch('/api/status')
-      .then((r) => (r.ok ? (r.json() as Promise<{ turnstile_site_key?: string }>) : Promise.reject(new Error(String(r.status)))))
-      .then((s) => setSiteKey(s.turnstile_site_key ?? ''))
+      .then((r) => (r.ok ? (r.json() as Promise<{ turnstile_site_key?: string } & RunsLeft>) : Promise.reject(new Error(String(r.status)))))
+      .then((s) => {
+        setSiteKey(s.turnstile_site_key ?? '');
+        setRuns(s);
+      })
       // Without the status there is no bot check, and a run would be refused with 403.
       .catch(() => setNotice({ message: 'The bot check did not load. Reload the page to try again.', retry: false }));
   }, []);
@@ -145,6 +149,15 @@ export default function Live() {
     setToken('');
     run(query, token).finally(() => setPhase('ended'));
   }, [query, ready, siteKey, token, attempt]);
+
+  // After a run ends or is refused, the runs left today change: ask again. Without an answer, say the limit without a number.
+  useEffect(() => {
+    if (phase !== 'ended') return;
+    fetch('/api/status')
+      .then((r) => (r.ok ? (r.json() as Promise<RunsLeft>) : Promise.reject(new Error(String(r.status)))))
+      .then(setRuns)
+      .catch(() => setRuns((s) => (s ? { runs_per_day: s.runs_per_day } : s)));
+  }, [phase]);
 
   // 409: poll the guide route every 5 s and open the guide when it is ready; give up after 10 minutes.
   useEffect(() => {
@@ -322,6 +335,8 @@ export default function Live() {
           )}
         </div>
       )}
+      {/* Always in the page, so nothing below moves when it fills; during a run its count is out of date, so no number. */}
+      <p className="runs-line">{runsLine(phase === 'running' ? { runs_per_day: runs?.runs_per_day } : runs)}</p>
       {guide && <GuideView guide={guide} live={!state.done && !failed} />}
       {state.timeline.length > 0 && (
         <section aria-labelledby="timeline-heading">

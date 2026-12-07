@@ -62,7 +62,7 @@ export default function Method() {
 
       <h2>Limits on this site</h2>
       <p>
-        Anyone can generate a guide without an account, and every run pays for model calls. So a bot check guards the form, each IP address can start 10 new guides a
+        Anyone can generate a guide without an account, and every run pays for model calls. So a bot check guards the form, each IP address can start 20 new guides a
         day, a guide is reused for 30 days, and generation stops for the day once spending reaches a daily spending cap. Guides that already exist always load.
       </p>
 

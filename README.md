@@ -41,7 +41,7 @@ A live run, from the e2e suite's recorded sample on a local stack, not the live 
 - A verifier that can only lower a claim's level.
 - Copy agent brief: the steps as a prompt for your own agent, with a STOP wherever a person is needed.
 - A Composio box on each guide, with the cost of leaving the managed app.
-- Spend guards: a bot check, 10 runs per IP a day, a 10 USD daily cap.
+- Spend guards: a bot check, 20 runs per IP a day, a 10 USD daily cap.
 - A red-team of 10 apps from outside every list.
 
 ## Where it stands
@@ -83,7 +83,7 @@ What reviews caught and missed, and other decisions: [docs/how-i-used-agents.md]
 - The number guard checks numbers only.
 - Pages that need JavaScript (in practice, a page with under 200 characters of text) or refuse a plain fetch count as unreadable. The verifier marks their claims "could not re-check", a label it also gives when a page loads but the quote is not on it (Xero: 25 of 62 confirmed, 30 could not be re-checked), and the research prompt tells the agent to write such a page down as not found rather than guess what it says. I use no scraping service and do not get around sites that refuse fetches. The next step would be a headless browser for JavaScript pages only.
 - Before the bot check, a typed app name that is one letter off a hand-checked guide, an app on the batch list or a Composio toolkit name asks "Did you mean …?" and offers to keep the name as typed (two letters only when both names have 12 or more letters and digits; never for names of 3 or fewer, URLs or exact names). The server asks too: it refuses such a near miss with "Did you mean …?" unless the request says the user chose Keep, so an old tab or a stray direct call cannot start a paid run for it. It guards against accidents only: any caller can send keep. Other names are taken as typed: a misspelling of an app in none of those lists (Patreon is one today, so "Patreoen") or a name typed as a URL still runs, and a direct /new?q= link for such a name starts a run once the bot check passes.
-- 10 runs per IP a day, failures included. A failed run still costs money (0.24 to 0.34 USD seen so far), and the page does not show what it cost.
+- 20 runs per IP a day, failures included. A failed run still costs money (0.24 to 0.34 USD seen so far), and the page does not show what it cost.
 - Guides are dated snapshots.
 
 ## Setup

@@ -7,7 +7,7 @@ import { normalise } from '../../shared/slug';
 import { DIFFICULTY_LABEL, STATUS_LABEL } from '../lib/labels';
 import Turnstile, { type CheckState } from '../live/Turnstile';
 import { typo } from '../../shared/known';
-import { filterIndex, libraryMatch, mergeIndex, scopeLine, verifiedNote, type GuideRow, type IndexRow, type ListEntry } from './index';
+import { filterIndex, libraryMatch, mergeIndex, runsLine, scopeLine, verifiedNote, type GuideRow, type IndexRow, type ListEntry, type RunsLeft } from './index';
 import './home.css';
 
 // The three parts of the library, in the order mergeIndex sorts them.
@@ -17,7 +17,7 @@ const GROUPS = [
   { badge: null, heading: 'Not generated yet' },
 ] as const;
 
-type SiteStatus = { generation: 'open' | 'paused'; reason: string; turnstile_site_key: string };
+type SiteStatus = { generation: 'open' | 'paused'; reason: string; turnstile_site_key: string } & RunsLeft;
 type Filter = Omit<Parameters<typeof filterIndex>[1], 'text'>;
 
 export default function Home() {
@@ -102,6 +102,7 @@ export default function Home() {
         <p id="q-help" className="help">
           A library app's exact name or URL opens its guide at once. For any other app, an agent reads the provider's docs and writes a guide while you watch.
         </p>
+        <p className="runs-line">{runsLine(site)}</p>
         <p className="hint" role="status">
           {hint || (check === 'needs-click' && !token ? 'Complete the bot check below to start a new guide.' : '')}
         </p>
