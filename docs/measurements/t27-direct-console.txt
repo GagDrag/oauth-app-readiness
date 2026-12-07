@@ -1,0 +1,19 @@
+=== direct run 1 ===
+log: research: no claim line has a citation, retrying once with quotes checked by code {"claims":11}
+log: research sources {"claims":13,"api_cited":0,"quote_on_fetched_page":11,"quote_on_search_page":0,"quote_not_on_page":1,"url_not_read":0,"quote_too_short":1,"no_quote":0,"dropped_lines":0,"own_fetches":0,"wait_ms":0}
+log: verifier {"claims":18,"judged":18,"fetched":0,"unreadable_pages":0,"split":0,"confirmed":9,"downgraded":9,"disputed":0,"unreachable":0,"pending":0,"cost_usd":0.004948200000000001}
+RESULT {"query":"Twitch","outcome":"guide","cost_usd":0.28761480000000006,"seconds":46.1,"verified":{"n":9,"m":18},"first_uncited":true,"retry_failed":false,"restarts":1,"sources":[{"claims":13,"api_cited":0,"quote_on_fetched_page":11,"quote_on_search_page":0,"quote_not_on_page":1,"url_not_read":0,"quote_too_short":1,"no_quote":0,"dropped_lines":0,"own_fetches":0,"wait_ms":0}]}
+=== direct run 2 ===
+log: research: no claim line has a citation, retrying once with quotes checked by code {"claims":18}
+log: research sources {"claims":12,"api_cited":0,"quote_on_fetched_page":3,"quote_on_search_page":6,"quote_not_on_page":3,"url_not_read":0,"quote_too_short":0,"no_quote":0,"dropped_lines":0,"own_fetches":4,"wait_ms":1096}
+log: verifier {"claims":13,"judged":13,"fetched":0,"unreadable_pages":0,"split":0,"confirmed":9,"downgraded":4,"disputed":0,"unreachable":0,"pending":0,"cost_usd":0.0036802999999999996}
+RESULT {"query":"Twitch","outcome":"guide","cost_usd":0.27103140000000003,"seconds":51.5,"verified":{"n":9,"m":13},"first_uncited":true,"retry_failed":false,"restarts":1,"sources":[{"claims":12,"api_cited":0,"quote_on_fetched_page":3,"quote_on_search_page":6,"quote_not_on_page":3,"url_not_read":0,"quote_too_short":0,"no_quote":0,"dropped_lines":0,"own_fetches":4,"wait_ms":1096}]}
+=== direct run 3 ===
+log: research: no claim line has a citation, retrying once with quotes checked by code {"claims":8}
+log: research sources {"claims":8,"api_cited":0,"quote_on_fetched_page":2,"quote_on_search_page":1,"quote_not_on_page":5,"url_not_read":0,"quote_too_short":0,"no_quote":0,"dropped_lines":0,"own_fetches":3,"wait_ms":934}
+log: writer changed a number, kept the research text {"refs":["c13"],"missing":["oauth2"],"from":"Register your own Beeminder OAuth2 app, because Composio-managed OAuth is not available for Beeminder.","to":"The Composio toolkit page says Composio-managed OAuth is not available for Beeminder, so you must register your own app."}
+log: verifier {"claims":10,"judged":10,"fetched":0,"unreadable_pages":0,"split":0,"confirmed":2,"downgraded":8,"disputed":0,"unreachable":0,"pending":0,"cost_usd":0.0029855000000000003}
+RESULT {"query":"Beeminder","outcome":"guide","cost_usd":0.1495281,"seconds":32.1,"verified":{"n":2,"m":10},"first_uncited":true,"retry_failed":false,"restarts":1,"sources":[{"claims":8,"api_cited":0,"quote_on_fetched_page":2,"quote_on_search_page":1,"quote_not_on_page":5,"url_not_read":0,"quote_too_short":0,"no_quote":0,"dropped_lines":0,"own_fetches":3,"wait_ms":934}]}
+=== direct run 4 ===
+log: verifier {"claims":11,"judged":10,"fetched":4,"unreadable_pages":1,"split":0,"confirmed":7,"downgraded":3,"disputed":0,"unreachable":1,"pending":0,"cost_usd":0.0033189000000000005}
+RESULT {"query":"Beeminder","outcome":"guide","cost_usd":0.0696711,"seconds":20.6,"verified":{"n":7,"m":11},"first_uncited":false,"retry_failed":false,"restarts":0,"sources":[]}
