@@ -5,7 +5,7 @@
 import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { parseArgs } from 'node:util';
 import { passTable, runSummary, TARGET_SECONDS } from '../eval/compare';
-import { evalRows, publishable, type Result, runEntry } from '../eval/history';
+import { type Agent, evalRows, publishable, type Result, runEntry } from '../eval/history';
 import { FieldNote } from '../shared/guide';
 import { Report } from '../shared/report';
 import { normalise } from '../shared/slug';
@@ -20,10 +20,16 @@ if (positionals.length) stop('Usage: npx tsx scripts/build-report.ts (it reads e
 const json = (path: string) => JSON.parse(readFileSync(path, 'utf8'));
 const files = (dir: string) => (existsSync(dir) ? readdirSync(dir).filter((f) => f.endsWith('.json')).map((f) => `${dir}/${f}`) : []);
 
-const { kept, skipped } = publishable(files('eval/results').map((path) => ({ path, result: json(path) as Result })));
+const AGENTS = 'eval/results/agents.json'; // which agent each result file measured; the result files themselves are never edited
+const agents = new Map((json(AGENTS) as Agent[]).map((a) => [`eval/results/${a.file}`, a]));
+const { kept, skipped } = publishable(files('eval/results').filter((p) => p !== AGENTS).map((path) => ({ path, result: json(path) as Result })));
 for (const s of skipped) console.error(`Left out ${s}`);
 if (!kept.length) stop('No real, finished run of the 13 hand-checked apps in eval/results.');
-const runs = kept.map(runEntry);
+const runs = kept.map((f) => {
+  const agent = agents.get(f.path);
+  if (!agent) stop(`${f.path} has no entry in ${AGENTS}`);
+  return runEntry(f, agent);
+});
 const latest = kept[0].result;
 
 // Field note files are named by provider (github, slack, google); the slug is the guide they belong to.

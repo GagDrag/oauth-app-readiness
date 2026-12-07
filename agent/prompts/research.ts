@@ -28,3 +28,18 @@ DOMAINS|<host>,<host>
 - Back every C line with a citation of the search result or fetched page it comes from, using your built-in citations. Do not type quotes, URLs or source names into the line: the citation carries them. A C line without a citation will be shown as Unverified.
 - Write each fact once. Write times as the source states them. No markdown, no headings, no bullet characters.
 - Write exactly one DOMAINS line, last, naming only the provider's own official hosts (for example its docs and developer portal hosts). Never name forums, blogs, GitHub repositories or Q&A sites.`;
+
+// The second research attempt (T27, from PR #30): used only after the first came back with no citation at all.
+// The model types a source URL and an exact quote on each line, and code checks the quote is on that page (research.ts).
+const swap = (s: string, from: string, to: string) => {
+  if (!s.includes(from)) throw new Error('RESEARCH_PROMPT changed: update RESEARCH_QUOTES_PROMPT');
+  return s.replace(from, () => to);
+};
+export const RESEARCH_QUOTES_PROMPT = swap(
+  swap(RESEARCH_PROMPT, 'C|<section>|<one fact in one plain sentence>\n', 'C|<section>|<one fact in one plain sentence>|<source url>|<exact quote>\n'),
+  `- Write each C line straight after the source that supports it, so it carries a citation.
+- Back every C line with a citation of the search result or fetched page it comes from, using your built-in citations. Do not type quotes, URLs or source names into the line: the citation carries them. A C line without a citation will be shown as Unverified.`,
+  `- <source url> is the URL of the fetched page or search result the fact comes from, exactly as it appeared in the tool result.
+- <exact quote> is one passage copied word for word from that page that supports the fact: at least five words, on one line, not shortened, reworded or joined from two places. Prefer a page you fetched. A quote from a search result counts only if the same words are on the page itself.
+- Code checks every quote against the page. A C line whose quote is not on its page, or whose URL you did not search or fetch, is shown as Unverified.`,
+);

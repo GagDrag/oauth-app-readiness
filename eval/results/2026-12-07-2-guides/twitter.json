@@ -1,0 +1,626 @@
+{
+  "meta": {
+    "schema_version": 1,
+    "slug": "twitter",
+    "app": "Twitter",
+    "toolkit": "twitter",
+    "composio_status": "own_app_needed",
+    "badge": "agent_generated",
+    "checked_on": "2026-12-07",
+    "not_found": [
+      {
+        "section": "own_account",
+        "what": "Official statement of how long own-account connection takes and any stage differences",
+        "checked": [
+          "https://docs.composio.dev/toolkits/twitter.md",
+          "https://docs.x.com/x-api/getting-started/pricing"
+        ]
+      },
+      {
+        "section": "traction_gate",
+        "what": "Any install or customer threshold, official review, or security assessment for outside users",
+        "checked": [
+          "https://docs.composio.dev/toolkits/twitter.md",
+          "https://docs.x.com/x-api/getting-started/pricing"
+        ]
+      },
+      {
+        "section": "listing",
+        "what": "Marketplace listing requirement",
+        "checked": [
+          "https://docs.composio.dev/toolkits/twitter.md",
+          "https://docs.x.com/x-api/getting-started/pricing"
+        ]
+      },
+      {
+        "section": "customer_approval",
+        "what": "Customer-side admin approval requirement",
+        "checked": [
+          "https://docs.composio.dev/toolkits/twitter.md"
+        ]
+      },
+      {
+        "section": "agent_can",
+        "what": "API or CLI automation of X app creation",
+        "checked": [
+          "https://docs.composio.dev/toolkits/twitter.md",
+          "https://docs.x.com/x-api/getting-started/pricing"
+        ]
+      },
+      {
+        "section": "requirements",
+        "what": "Official X docs on privacy policy, domain verification, business verification or video requirements",
+        "checked": [
+          "https://docs.composio.dev/toolkits/twitter.md",
+          "https://docs.x.com/x-api/getting-started/pricing"
+        ]
+      }
+    ],
+    "field_notes": [],
+    "official_domains": [
+      "docs.x.com",
+      "developer.x.com",
+      "console.x.com",
+      "docs.composio.dev"
+    ],
+    "run": {
+      "model": "claude-sonnet-5-5",
+      "cost_usd": 0.159563,
+      "seconds": 37.7
+    }
+  },
+  "body": {
+    "summary": {
+      "text": "Composio no longer offers managed Twitter credentials, so you need your own X app. A third-party guide says public apps need no app-specific review, but no provider page was found that confirms this. X API use is paid per request.",
+      "level": "unverified",
+      "sources": [
+        {
+          "url": "https://docs.composio.dev/toolkits/twitter.md",
+          "quote": "** No\n- **Tools:** 87\n- **Triggers:** 0\n- **Slug:** `TWITTER`\n- **Version:** 20261125_00\n\n## Frequently Asked Questions\n\n### How do I set up custom OAuth credentials for Twitter (X)?\n\n"
+        },
+        {
+          "url": "https://docs.composio.dev/toolkits/twitter.md",
+          "quote": "As of February 2026, Composio managed credentials for the Twitter toolkit have been removed. "
+        },
+        {
+          "url": "https://docs.composio.dev/toolkits/twitter.md",
+          "quote": "If you were relying on managed credentials, your Twitter integrations will stop working until you configure your own. "
+        },
+        {
+          "url": "https://grokipedia.com/page/X_API",
+          "quote": "Developers can select or switch between these models via the Developer Console.^^[4]^^[25]^^[5] Developers can obtain read-write access for public thi..."
+        },
+        {
+          "url": "https://grokipedia.com/page/X_API",
+          "quote": "No additional app-specific review or approval process is required. "
+        },
+        {
+          "url": "https://docs.x.com/x-api/getting-started/pricing",
+          "quote": "The X API uses **pay-per-usage** pricing. No subscriptions—pay only for what you use.\n\n[View pricing & purchase credits](https://developer.x.com/#pricing)\n\n***\n\n## How it works\n\n> [card] Credit-based\n>\n> Purchase credits upfront in the Developer Console. Credits are deducted as you make API requests.\n\n"
+        }
+      ],
+      "checked_on": "2026-12-07",
+      "verify": "downgraded"
+    },
+    "tracks": [
+      {
+        "name": "Multi-user X app (OAuth 2.0, Web App or Bot)",
+        "scopes": [
+          "tweet.read",
+          "users.read",
+          "tweet.write",
+          "offline.access"
+        ],
+        "difficulty": "self_serve",
+        "cost_to_unlimited": "paid",
+        "stages": {
+          "own_account": {
+            "band": "minutes",
+            "time": {
+              "text": "A third-party guide says there is no app-specific review; you create the app in the Developer Console yourself",
+              "level": "unverified",
+              "sources": [
+                {
+                  "url": "https://grokipedia.com/page/X_API",
+                  "quote": "Developers can select or switch between these models via the Developer Console.^^[4]^^[25]^^[5] Developers can obtain read-write access for public thi..."
+                },
+                {
+                  "url": "https://grokipedia.com/page/X_API",
+                  "quote": "No additional app-specific review or approval process is required. "
+                },
+                {
+                  "url": "https://docs.composio.dev/toolkits/twitter.md",
+                  "quote": "Sign in to the [X Developer Console](https://console.x.com/), open **Apps**, and click **Create App**. "
+                },
+                {
+                  "url": "https://docs.composio.dev/toolkits/twitter.md",
+                  "quote": "Open the app's **Settings** and find **User authentication settings**. "
+                },
+                {
+                  "url": "https://docs.composio.dev/toolkits/twitter.md",
+                  "quote": "Open **Keys & Tokens**. Copy the **Client ID** and **Client Secret** under **OAuth 2.0 Keys**, and the **Bearer Token** under **App-Only Authentication**.\n\n   "
+                }
+              ],
+              "checked_on": "2026-12-07",
+              "verify": "downgraded"
+            },
+            "conditions": []
+          },
+          "limited": {
+            "band": "not_applicable",
+            "time": {
+              "text": "A third-party guide says no app-specific review or approval is required for read-write access for public apps, so no limited stage is shown",
+              "level": "community",
+              "sources": [
+                {
+                  "url": "https://grokipedia.com/page/X_API",
+                  "quote": "Developers can select or switch between these models via the Developer Console.^^[4]^^[25]^^[5] Developers can obtain read-write access for public thi..."
+                },
+                {
+                  "url": "https://grokipedia.com/page/X_API",
+                  "quote": "No additional app-specific review or approval process is required. "
+                }
+              ],
+              "checked_on": "2026-12-07",
+              "verify": "confirmed"
+            },
+            "conditions": []
+          },
+          "unlimited": {
+            "band": "minutes",
+            "time": {
+              "text": "A third-party guide says read-write access for public third-party apps is self-service, with no additional review",
+              "level": "community",
+              "sources": [
+                {
+                  "url": "https://grokipedia.com/page/X_API",
+                  "quote": "Developers can select or switch between these models via the Developer Console.^^[4]^^[25]^^[5] Developers can obtain read-write access for public thi..."
+                },
+                {
+                  "url": "https://grokipedia.com/page/X_API",
+                  "quote": "No additional app-specific review or approval process is required. "
+                }
+              ],
+              "checked_on": "2026-12-07",
+              "verify": "confirmed"
+            },
+            "conditions": [
+              {
+                "text": "API requests are blocked when the credit balance is zero or negative, or when a spending limit is reached until the next billing cycle.",
+                "level": "docs",
+                "sources": [
+                  {
+                    "url": "https://docs.x.com/x-api/getting-started/pricing",
+                    "quote": "In this case, API requests will be blocked until you add credits to cover the negative balance."
+                  },
+                  {
+                    "url": "https://docs.x.com/x-api/getting-started/pricing",
+                    "quote": "When the limit is reached, API requests will be blocked until the next billing cycle.\n\n"
+                  }
+                ],
+                "checked_on": "2026-12-07",
+                "verify": "confirmed"
+              },
+              {
+                "text": "Pay-per-usage plans are capped at 3 million Post reads per monthly billing cycle, and higher volume needs an Enterprise plan.",
+                "level": "docs",
+                "sources": [
+                  {
+                    "url": "https://docs.x.com/x-api/getting-started/pricing",
+                    "quote": "| Resource | Unit cost |\n| :- | :- |\n| **Posts: Read** | \\$0.005 per resource |\n| **User: Read** | \\$0.010 per resource |\n| **DM Event: Read** | \\$0.010 per resource |\n| **Following/Followers: Read** | \\$0.010 per resource |\n| **List: Read** | \\$0.005 per resource |\n| **Space: Read** | \\$0.005 per resource |\n| **Community: Read** | \\$0.005 per resource |\n| **Note: Read** | \\$0.005 per resource |\n| **Like: Read** | \\$0.001 per resource |\n| **Mute: Read** | \\$0.001 per resource |\n| **Block: Read** | \\$0.001 per resource |\n| **Profile Update: Read** | \\$0.005 per resource |\n\n> [!NOTE]\n>\n> Pay-per-usage plans are capped at **3 million Post reads per monthly billing cycle**. If you need higher volume, upgrade to an [Enterprise plan](https://docs.x.com/forms/enterprise-api-interest.md).\n\n"
+                  }
+                ],
+                "checked_on": "2026-12-07",
+                "verify": "confirmed"
+              }
+            ]
+          }
+        },
+        "traction_gate": []
+      }
+    ],
+    "composio": {
+      "today": {
+        "text": "Create your own X app and add its Client ID, Client Secret and Bearer Token to a Composio auth config, because managed credentials are not available for Twitter.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/twitter.md",
+            "quote": "** No\n- **Tools:** 87\n- **Triggers:** 0\n- **Slug:** `TWITTER`\n- **Version:** 20261125_00\n\n## Frequently Asked Questions\n\n### How do I set up custom OAuth credentials for Twitter (X)?\n\n"
+          },
+          {
+            "url": "https://docs.composio.dev/toolkits/twitter.md",
+            "quote": "Use OAuth 2.0. Paste the **Client id** and **Client secret**, and paste the app-only Bearer Token into **Application Bearer Token**. All three values must come from the same X app. "
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      "move_when": {
+        "text": "There is no managed app to move from: integrations that relied on managed credentials stop working until custom credentials are configured.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/twitter.md",
+            "quote": "As of February 2026, Composio managed credentials for the Twitter toolkit have been removed. "
+          },
+          {
+            "url": "https://docs.composio.dev/toolkits/twitter.md",
+            "quote": "If you were relying on managed credentials, your Twitter integrations will stop working until you configure your own. "
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      "own_vs_managed": {
+        "text": "Your own app is the only option for Twitter on Composio, since managed credentials were removed as of February 2026. Anyone who connected through the managed app must reconnect.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/twitter.md",
+            "quote": "As of February 2026, Composio managed credentials for the Twitter toolkit have been removed. "
+          },
+          {
+            "url": "https://docs.composio.dev/toolkits/twitter.md",
+            "quote": "If you were relying on managed credentials, your Twitter integrations will stop working until you configure your own. "
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "downgraded"
+      }
+    },
+    "cost": [
+      {
+        "text": "X API uses pay-per-usage pricing with no subscriptions: credits are bought upfront in the Developer Console and deducted per request.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.x.com/x-api/getting-started/pricing",
+            "quote": "The X API uses **pay-per-usage** pricing. No subscriptions—pay only for what you use.\n\n[View pricing & purchase credits](https://developer.x.com/#pricing)\n\n***\n\n## How it works\n\n> [card] Credit-based\n>\n> Purchase credits upfront in the Developer Console. Credits are deducted as you make API requests.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "X's docs list Post: Create at $0.015 per request and Posts: Read at $0.005 per resource.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.x.com/x-api/getting-started/pricing",
+            "quote": "| Resource | Unit cost |\n| :- | :- |\n| **Posts: Read** | \\$0.005 per resource |\n| **User: Read** | \\$0.010 per resource |\n| **DM Event: Read** | \\$0.010 per resource |\n| **Following/Followers: Read** | \\$0.010 per resource |\n| **List: Read** | \\$0.005 per resource |\n| **Space: Read** | \\$0.005 per resource |\n| **Community: Read** | \\$0.005 per resource |\n| **Note: Read** | \\$0.005 per resource |\n| **Like: Read** | \\$0.001 per resource |\n| **Mute: Read** | \\$0.001 per resource |\n| **Block: Read** | \\$0.001 per resource |\n| **Profile Update: Read** | \\$0.005 per resource |\n\n> [!NOTE]\n>\n> Pay-per-usage plans are capped at **3 million Post reads per monthly billing cycle**. "
+          },
+          {
+            "url": "https://docs.x.com/x-api/getting-started/pricing",
+            "quote": "| Action | Unit cost |\n| :- | :- |\n| **Post: Create** | \\$0.015 per request |\n| **Post: Create (with URL)** | \\$0.200 per request |\n| **Post: Create (summoned)** | \\$0.010 per request |\n| **DM Interaction: Create** | \\$0.015 per request |\n| **User Interaction: Create** | \\$0.015 per request |\n| **Interaction: Delete** | \\$0.010 per request |\n| **Content: Manage** | \\$0.005 per request |\n| **List: Create** | \\$0.010 per request |\n| **List: Manage** | \\$0.005 per request |\n| **Bookmark** | \\$0.005 per request |\n| **Media Metadata** | \\$0.005 per request |\n| **Privacy: Update** | \\$0.010 per request |\n| **Mute: Delete** | \\$0.005 per request |\n| **Counts: Recent** | \\$0.005 per request |\n| **Counts: All** | \\$0.010 per request |\n| **Trends** | \\$0.010 per request |\n\n> [!NOTE]\n>\n> Prices are subject to change. "
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "X's docs list Post: Create with a URL at $0.200 per request.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.x.com/x-api/getting-started/pricing",
+            "quote": "| Action | Unit cost |\n| :- | :- |\n| **Post: Create** | \\$0.015 per request |\n| **Post: Create (with URL)** | \\$0.200 per request |\n| **Post: Create (summoned)** | \\$0.010 per request |\n| **DM Interaction: Create** | \\$0.015 per request |\n| **User Interaction: Create** | \\$0.015 per request |\n| **Interaction: Delete** | \\$0.010 per request |\n| **Content: Manage** | \\$0.005 per request |\n| **List: Create** | \\$0.010 per request |\n| **List: Manage** | \\$0.005 per request |\n| **Bookmark** | \\$0.005 per request |\n| **Media Metadata** | \\$0.005 per request |\n| **Privacy: Update** | \\$0.010 per request |\n| **Mute: Delete** | \\$0.005 per request |\n| **Counts: Recent** | \\$0.005 per request |\n| **Counts: All** | \\$0.010 per request |\n| **Trends** | \\$0.010 per request |\n\n> [!NOTE]\n>\n> Prices are subject to change. "
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "Owned Reads, meaning your own app reading the app owner's own data, cost $0.001 per resource.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.x.com/x-api/getting-started/pricing",
+            "quote": "*` | \\$0.005 |\n| `chat.received` | \\$0.010 |\n| `chat.sent` | Not billed |\n| `chat.conversation.join` | Not billed |\n| `dm.received` | \\$0.010 |\n| `dm.sent` | Not billed |\n| `dm.read` | Not billed |\n| `dm.indicate_typing` | Not billed |\n| `trends.new` | \\$0.005 |\n| `news.new` | \\$0.005 |\n| `spaces.start` | \\$0.005 |\n| `spaces.end` | \\$0.005 |\n\n***\n\n## Owned Reads\n\nOwned Reads are requests made by your own developer app for your own data (posts, bookmarks, followers, likes, lists, and more). These endpoints are priced at **\\$0.001 per resource** (1,000 resources for \\$1).\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      }
+    ],
+    "listing": [],
+    "customer_approval": [],
+    "steps": [
+      {
+        "actor": "you",
+        "stage": "own_account",
+        "time": "minutes",
+        "claim": {
+          "text": "Create the X app in the Developer Console under an existing project, with a public Website URL and the callback URL set.",
+          "level": "community",
+          "sources": [
+            {
+              "url": "https://docs.composio.dev/toolkits/twitter.md",
+              "quote": "Enter an **Application Name**, select at least one existing project under **Project Access**, pick the environment, and click **Create**.\n\n   "
+            },
+            {
+              "url": "https://docs.composio.dev/toolkits/twitter.md",
+              "quote": "Under **App info**, set **Callback URI / Redirect URL** to `https://backend.composio.dev/api/v1/auth-apps/add`. "
+            },
+            {
+              "url": "https://docs.composio.dev/toolkits/twitter.md",
+              "quote": "Enter your public **Website URL**, fill in any other required fields, and click **Save Changes**.\n\n   "
+            },
+            {
+              "url": "https://docs.composio.dev/toolkits/twitter.md",
+              "quote": "Sign in to the [X Developer Console](https://console.x.com/), open **Apps**, and click **Create App**. "
+            },
+            {
+              "url": "https://docs.composio.dev/toolkits/twitter.md",
+              "quote": "Open the app's **Settings** and find **User authentication settings**. "
+            },
+            {
+              "url": "https://docs.composio.dev/toolkits/twitter.md",
+              "quote": "Open **Keys & Tokens**. Copy the **Client ID** and **Client Secret** under **OAuth 2.0 Keys**, and the **Bearer Token** under **App-Only Authentication**.\n\n   "
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "own_account",
+        "time": "minutes",
+        "claim": {
+          "text": "Pick the app type Web App, Automated App or Bot, a confidential client that issues OAuth 2.0 credentials.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://docs.composio.dev/toolkits/twitter.md",
+              "quote": "For **Type of App**, select **Web App, Automated App or Bot**. This confidential client type issues OAuth 2.0 credentials.\n\n   "
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "own_account",
+        "time": "minutes",
+        "claim": {
+          "text": "Copy the Client ID, Client Secret and Bearer Token from the same X app into the Composio auth config.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://docs.composio.dev/toolkits/twitter.md",
+              "quote": "Use OAuth 2.0. Paste the **Client id** and **Client secret**, and paste the app-only Bearer Token into **Application Bearer Token**. All three values must come from the same X app. "
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "own_account",
+        "time": "minutes",
+        "claim": {
+          "text": "Trim the default scope set, which is broad, to what you need.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://docs.composio.dev/toolkits/twitter.md",
+              "quote": "### Scopes\n\nThe default auth config requests a broad set that includes DMs, likes, lists, bookmarks, and media. Remove the ones you don't need:\n\n- `tweet.read` and `users.read`: read profiles and posts.\n"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "unlimited",
+        "time": "minutes",
+        "claim": {
+          "text": "Buy credits upfront in the Developer Console so API requests are not blocked.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://docs.x.com/x-api/getting-started/pricing",
+              "quote": "The X API uses **pay-per-usage** pricing. No subscriptions—pay only for what you use.\n\n[View pricing & purchase credits](https://developer.x.com/#pricing)\n\n***\n\n## How it works\n\n> [card] Credit-based\n>\n> Purchase credits upfront in the Developer Console. Credits are deducted as you make API requests.\n\n"
+            },
+            {
+              "url": "https://docs.x.com/x-api/getting-started/pricing",
+              "quote": "In this case, API requests will be blocked until you add credits to cover the negative balance."
+            },
+            {
+              "url": "https://docs.x.com/x-api/getting-started/pricing",
+              "quote": "When the limit is reached, API requests will be blocked until the next billing cycle.\n\n"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      }
+    ],
+    "requirements": [
+      {
+        "item": "Project",
+        "need": "required",
+        "claim": {
+          "text": "The X app must be created under a selected existing project.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://docs.composio.dev/toolkits/twitter.md",
+              "quote": "Enter an **Application Name**, select at least one existing project under **Project Access**, pick the environment, and click **Create**.\n\n   "
+            },
+            {
+              "url": "https://docs.composio.dev/toolkits/twitter.md",
+              "quote": "Under **App info**, set **Callback URI / Redirect URL** to `https://backend.composio.dev/api/v1/auth-apps/add`. "
+            },
+            {
+              "url": "https://docs.composio.dev/toolkits/twitter.md",
+              "quote": "Enter your public **Website URL**, fill in any other required fields, and click **Save Changes**.\n\n   "
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "item": "Public Website URL",
+        "need": "required",
+        "claim": {
+          "text": "Composio's steps require a public Website URL and the callback URL set.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://docs.composio.dev/toolkits/twitter.md",
+              "quote": "Enter an **Application Name**, select at least one existing project under **Project Access**, pick the environment, and click **Create**.\n\n   "
+            },
+            {
+              "url": "https://docs.composio.dev/toolkits/twitter.md",
+              "quote": "Under **App info**, set **Callback URI / Redirect URL** to `https://backend.composio.dev/api/v1/auth-apps/add`. "
+            },
+            {
+              "url": "https://docs.composio.dev/toolkits/twitter.md",
+              "quote": "Enter your public **Website URL**, fill in any other required fields, and click **Save Changes**.\n\n   "
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "item": "Credits",
+        "need": "required",
+        "claim": {
+          "text": "Credits are bought upfront in the Developer Console and deducted per request.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://docs.x.com/x-api/getting-started/pricing",
+              "quote": "The X API uses **pay-per-usage** pricing. No subscriptions—pay only for what you use.\n\n[View pricing & purchase credits](https://developer.x.com/#pricing)\n\n***\n\n## How it works\n\n> [card] Credit-based\n>\n> Purchase credits upfront in the Developer Console. Credits are deducted as you make API requests.\n\n"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      }
+    ],
+    "gotchas": [
+      {
+        "text": "Composio says changing scopes does not update existing connections, so the account must be reconnected.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/twitter.md",
+            "quote": "Changing scopes doesn't update existing connections; reconnect the account to grant the new set.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "Composio says the errors client-not-enrolled and App not linked to project mean the X app is not correctly linked to a project.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/twitter.md",
+            "quote": "### `client-not-enrolled` and `App not linked to project` usually point to Twitter developer app/project setup issues\n\nThese errors usually mean the Twitter/X developer app is not correctly connected to a Twitter developer project, or the OAuth app configuration is stale after X's API model changes. "
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "Composio says credits or usage-limit errors come from X billing and usage, because OAuth scopes do not grant API access or credits.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/twitter.md",
+            "quote": "- **Credits or usage-limit errors**: check the account's X usage and billing. OAuth scopes don't grant API access or usage credits.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "Use the default redirect URI from the auth fields on Composio's toolkit page and confirm the auth config form shows the same one.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/twitter.md",
+            "quote": "Under **App info**, set **Callback URI / Redirect URL** to `https://backend.composio.dev/api/v1/auth-apps/add`. It must exactly match the `oauth_redirect_uri` field in your Composio auth config. "
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "downgraded"
+      }
+    ],
+    "upcoming": [
+      {
+        "date": "February 6, 2026",
+        "claim": {
+          "text": "A third-party source says X replaced flat tiers with pay-per-usage as the default for new developers, with Basic and Pro legacy-only.",
+          "level": "community",
+          "sources": [
+            {
+              "url": "https://www.socialcrawl.dev/blog/x-twitter-api-2026",
+              "quote": "What Changed Since 2023\n- **February 6, 2026:** X replaced the flat-tier model with **pay-per-usage (credit-based) pricing as the default for all new ..."
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "date": "April 20, 2026",
+        "claim": {
+          "text": "A third-party guide says follow, like and quote-post were removed from self-serve tiers.",
+          "level": "community",
+          "sources": [
+            {
+              "url": "https://www.blotato.com/blog/twitter-api-pricing",
+              "quote": "| Follow, like, quote-post | Removed from self-serve tiers (April 20, 2026) |\n\n- **Pro (formerly $5,000/mo, deprecated August 14, 2026):** 300,000 pos..."
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "date": "August 14, 2026",
+        "claim": {
+          "text": "A third-party guide says Pro was deprecated.",
+          "level": "community",
+          "sources": [
+            {
+              "url": "https://www.blotato.com/blog/twitter-api-pricing",
+              "quote": "| Follow, like, quote-post | Removed from self-serve tiers (April 20, 2026) |\n\n- **Pro (formerly $5,000/mo, deprecated August 14, 2026):** 300,000 pos..."
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      }
+    ],
+    "blockers": [
+      {
+        "text": "Composio removed managed credentials for the Twitter toolkit, so integrations stop working until custom credentials are configured.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/twitter.md",
+            "quote": "As of February 2026, Composio managed credentials for the Twitter toolkit have been removed. "
+          },
+          {
+            "url": "https://docs.composio.dev/toolkits/twitter.md",
+            "quote": "If you were relying on managed credentials, your Twitter integrations will stop working until you configure your own. "
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      }
+    ],
+    "agent_can": []
+  }
+}

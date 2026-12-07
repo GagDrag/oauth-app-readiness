@@ -1,0 +1,56 @@
+[
+  {
+    "file": "2026-12-06.json",
+    "agent": "T16 round 1 branch, before the writer prompt fixes",
+    "commit": "c71eb39",
+    "live": false
+  },
+  {
+    "file": "2026-12-06-2.json",
+    "agent": "T16 round 1 branch, after the writer prompt fixes (merged into main later, PR #13)",
+    "commit": "06ab6c0",
+    "live": false
+  },
+  {
+    "file": "2026-12-06-2-rejudge.json",
+    "agent": "the guides of run 2 judged again (T16 round 1 branch)",
+    "commit": "06ab6c0",
+    "live": false
+  },
+  {
+    "file": "2026-12-06-2-rejudge-2.json",
+    "agent": "the guides of run 2 judged again (T16 round 1 branch)",
+    "commit": "06ab6c0",
+    "live": false
+  },
+  {
+    "file": "2026-12-06-2-rejudge-3.json",
+    "agent": "the guides of run 2 judged again (T16 round 1 branch)",
+    "commit": "06ab6c0",
+    "live": false
+  },
+  {
+    "file": "2026-12-06-2-rejudge-4.json",
+    "agent": "the guides of run 2 judged again (T16 round 1 branch)",
+    "commit": "06ab6c0",
+    "live": false
+  },
+  {
+    "file": "2026-12-06-3.json",
+    "agent": "main's agent (merge of PR #28)",
+    "commit": "beec2c4",
+    "live": true
+  },
+  {
+    "file": "2026-12-07.json",
+    "agent": "PR #30 candidate: code-checked quotes on every research request",
+    "commit": "7e1fef3",
+    "live": false
+  },
+  {
+    "file": "2026-12-07-2.json",
+    "agent": "the hybrid: main's research request first, PR #30's quotes request only on the retry (merged as PR #42, live since 2026-12-07)",
+    "commit": "5fb9131",
+    "live": false
+  }
+]

@@ -117,3 +117,34 @@ describe('runGuide', () => {
     expect(s.events[0]).toEqual({ type: 'error', message: 'Type an app name or a URL.', retryable: false });
   });
 });
+
+describe('runGuide, second research attempt (T27)', () => {
+  const linkedin = readFileSync(new URL('./fixtures/research-linkedin-quotes.jsonl', import.meta.url), 'utf8');
+  // A first attempt whose claim lines have no citation: research() restarts with the quotes request (the LinkedIn recording, c6-c25).
+  const uncited = writerReply('').replace('"delta":{"type":"text_delta","text":""}', '"delta":{"type":"text_delta","text":"C|gotchas|F1.\\nC|gotchas|F2.\\nC|gotchas|F3.\\nC|gotchas|F4.\\nC|gotchas|F5."}');
+  const linkedinDraft = () => ({
+    ...draft(),
+    // 9 is in neither c6's text nor its proven quote, so the number guard puts back the research text
+    summary: dc('Composio requests 9 LinkedIn scopes by default.', ['c6']),
+    tracks: [{ ...draft().tracks[0], name: 'Default scopes', scopes: ['openid'], stages: { own_account: stage('minutes', ['c14']), limited: stage('minutes', ['c13']), unlimited: stage('minutes', ['c13']) }, traction_gate: [] }],
+    composio: { today: dc('Use the managed app.', ['c7']), move_when: dc('When you need your branding.', ['c8']), own_vs_managed: dc('Moving forces reconnects.', []) },
+    listing: [dc('Composio says your own app needs every scope you request.', ['c18'])],
+    gotchas: [],
+  });
+
+  it('writes, guards and verifies a guide from the claims the quotes request proved', async () => {
+    const s = setup([uncited, linkedin, writerReply(linkedinDraft())]);
+    const guide = await runGuide('linkedin', s.sink, s.deps);
+    expect(s.events.filter((e) => e.type === 'restart')).toHaveLength(1);
+    expect(s.events.at(-1)?.type).toBe('done');
+    expect(s.logs.some((l) => l.startsWith('research sources') && l.includes('"quote_on_fetched_page":9'))).toBe(true);
+    // the number guard ran on the second path's claims: c6's research text replaces the invented number
+    expect(guide.body.summary.text).toBe("Composio's default LinkedIn auth config requests openid, profile, email and w_member_social.");
+    expect(s.logs.some((l) => l.includes('number'))).toBe(true);
+    // a claim proven by a quote on the Composio page gets its level from the usual rules, and the verifier sees it
+    expect(guide.body.summary).toMatchObject({ level: 'docs' });
+    expect(guide.body.listing[0]).toMatchObject({ level: 'docs' });
+    expect(guide.body.summary.verify).toBeDefined();
+    expect(guide.body.summary.verify).not.toBe('no_source');
+  });
+});
