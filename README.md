@@ -48,11 +48,13 @@ The eval is my own bar, stricter than the brief: 9 checks against the 13 hand-ch
 
 The live agent is the hybrid from [PR #42](https://github.com/GagDrag/oauth-app-readiness/pull/42). When the first research answer has five or more claim lines and none cited, a retry asks for exact quotes that code checks against the pages read. In eval run 5 it passed 7 of 9 checks and failed on key facts (23 of 65) and stage bands (31 of 38, against 32) ([t27.md](docs/measurements/t27.md)).
 
-My merge rule for the hybrid asked for at least run 3's 27 key facts. On the same 11 apps it stated 22, so it failed my rule. I merged it anyway. The same unchanged first request on 9 apps fell from 20 to 15 key facts between two runs, so the t27 report read the gap as noise, and I agreed. The hybrid also had no run end without a guide (13 eval apps, plus 4 direct runs of Twitch and Beeminder, which failed in the red-team), 0 contradictions and 31 of 38 bands, against 28. Two limits stay: one run of each agent cannot settle a 5-fact gap, and a first answer with one cited line gets no retry, so LinkedIn's run-5 guide has 1 sourced claim of 27. Every run in full: [docs/evidence.md](docs/evidence.md).
+My merge rule for the hybrid asked for at least run 3's 27 key facts. On the same 11 apps it stated 22, so it failed my rule. I merged it anyway. The same unchanged first request on 9 apps fell from 20 to 15 key facts between two runs, so the t27 report could not tell the gap from noise, and I agreed. The hybrid also had no run end without a guide (13 eval apps, plus 4 direct runs of Twitch and Beeminder, which had failed runs in the red-team), 0 contradictions and 31 of 38 bands, against 28. Two limits stay: one run of each agent cannot settle a 5-fact gap, and a first answer with one cited line gets no retry, so LinkedIn's run-5 guide has 1 sourced claim of 27. Every run in full: [docs/evidence.md](docs/evidence.md).
 
 ## How I used agents
 
-I designed and ran this project. I chose the problem framing, the evidence levels, the eval bar and the spend limits, and I decided every product question. A team of Claude Code agents did the research, code and checks, working from written specs: I approved the product spec, the tickets and the working rules, and an orchestrating agent wrote each worker's brief from my instructions. Changes to the product, the guides or the agent got an independent reviewer agent before they merged; small test, docs and data changes were test-merged without one. The specs are in [docs/agents/specs/](docs/agents/specs/).
+I designed and ran this project. I chose the problem framing, the evidence levels, the eval bar and the spend limits, and I decided the product questions that changed the result. A team of Claude Code agents did the research, code and checks, working from written specs: I approved the product spec, the tickets and the working rules; inside those, an orchestrating agent wrote each worker's brief from my instructions and ruled on smaller questions, and one of its rulings was wrong (see [docs/how-i-used-agents.md](docs/how-i-used-agents.md)). 30 of the 48 merged pull requests had an independent reviewer agent. The other 18 were test-merged only; most were tests and docs, but they include the auth config fix to all 13 guides (#9), the writer-prompt fixes (#13), the daily-cap clamp (#31) and the 87 drafts (#44). The specs are in [docs/agents/specs/](docs/agents/specs/).
+
+> **TO FILL (owner): recount the merged pull requests before submission.** Today: 30 of 48 had a reviewer agent, 18 were test-merged only.
 
 Five calls that changed the result:
 
@@ -62,7 +64,7 @@ Five calls that changed the result:
 4. Publishing the 87 drafts labelled, the failed eval in view ([ADR 0012](docs/adr/0012-batch-runs-without-the-eval-gate.md)).
 5. The reconnect warning: leaving the managed app makes every user reconnect ([composio-auth.md](docs/research/composio-auth.md)), so start the provider's review early ([ADR 0001](docs/adr/0001-decision-guide-not-walkthrough.md)).
 
-30 of 48 merged pull requests had a reviewer agent. What reviews caught and missed, and other decisions: [docs/how-i-used-agents.md](docs/how-i-used-agents.md).
+What reviews caught and missed, and other decisions: [docs/how-i-used-agents.md](docs/how-i-used-agents.md).
 
 ## Limits
 
@@ -75,13 +77,13 @@ Five calls that changed the result:
 
 ## Setup
 
-Node 22.12 or later; no accounts needed locally.
+Node 22.12 or later; no accounts needed locally. The site and API are one Cloudflare Worker; the agent is a separate Node function, because a Worker on the free plan gets 10 ms of CPU a request and the agent needed up to 305 ms ([ADR 0011](docs/adr/0011-agent-run-on-vercel.md)).
 
 1. `npm ci`
 2. Copy `.dev.vars.example` to `.dev.vars`. To browse, use Cloudflare's Turnstile test keys (`TURNSTILE_SITE_KEY=1x00000000000000000000AA`, `TURNSTILE_SECRET=1x0000000000000000000000000000000AA`) and any text for `IP_SALT` and `RUN_SECRET`. `ANTHROPIC_API_KEY` is needed only to generate a guide.
 3. `npx wrangler d1 migrations apply guides_db --local`, then `npm run load:local`.
 4. In two terminals, `npm run dev:fn` (the agent) and `npm run dev` (the site). Open http://localhost:5173.
 
-Deploy the function prebuilt (`npm run build:fn`, then `npx vercel deploy --prebuilt --prod --yes`) so Vercel never gets `.dev.vars`. Tests: `npm test`, `npm run typecheck`, `bash scripts/secret-scan.sh`, `npm run e2e` ([docs/e2e.md](docs/e2e.md)). Cap the eval, which spends real money: `npx tsx --env-file=.dev.vars eval/run.ts --max-usd 4`.
+Deploy the function prebuilt (`npm run build:fn`, then `npx vercel deploy --prebuilt --prod --yes`) so Vercel never gets `.dev.vars`. Tests: `npm test`, `npm run typecheck`, `bash scripts/secret-scan.sh`, and `npx playwright install chromium` then `npm run e2e` ([docs/e2e.md](docs/e2e.md)). Cap the eval, which spends real money: `npx tsx --env-file=.dev.vars eval/run.ts --max-usd 4`.
 
 > **TO FILL (owner): final test table** (unit, browser, eval) from the commit that ships.
