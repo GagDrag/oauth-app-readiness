@@ -23,7 +23,7 @@ What did not work:
 - The master's rulings can be wrong, as the auth config case shows. Only the reviewer layer caught it.
 - Workers do not always hold a budget. The round 2 worker went 0.27 USD over its revised cap ([t16-round2.md](measurements/t16-round2.md), Money).
 - Tests written by agents checked too little at first. The first browser test checked 3 guides and missed 3 others with the same sideways-scroll bug at 360 px ([docs/e2e.md](e2e.md)).
-- Agents cannot sign in for me. In the GitHub setup attempt the agent registered the OAuth app, saved Composio's auth config and did the cleanup. I had to sign in to Composio, make the client secret (GitHub asked for my passkey first) and click Authorize. The seven steps took 19 minutes, waits left out. Composio's form shows the v1 redirect URI (/api/v1/auth-apps/add), and its seven default scopes include repo, which GitHub showed as full control of private repositories ([field notes](../data/field-notes/github.json)). **TO FILL (owner): Google and Slack.**
+- Agents cannot sign in for me. In the GitHub setup attempt the agent registered the OAuth app, saved Composio's auth config and did the cleanup. I had to sign in to Composio, make the client secret (GitHub asked for my passkey first) and click Authorize. The seven steps took about 25 minutes of work, plus a 35-minute wait for me to sign in. Composio's form shows the v1 redirect URI (/api/v1/auth-apps/add), and its seven default scopes include repo, which GitHub showed as full control of private repositories ([field notes](../data/field-notes/github.json)). **TO FILL (owner): Google and Slack.**
 
 ## Other decisions
 
