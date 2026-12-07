@@ -2195,6 +2195,24 @@
       "checked_on": "2026-12-07"
     },
     {
+      "slug": "gmail",
+      "claim": "Where the redirect URI and default scopes show",
+      "outcome": "corrected",
+      "before": "Read the default redirect URI and default scopes on Composio's Gmail toolkit page, and list the scopes your tools need. No login or secret is needed.",
+      "after": "In a Composio session you are signed in to, open Auth Configs, Create, Gmail, Your Own Credentials. The form shows the redirect URI and the default scopes.",
+      "source": "#fn-gmail-5",
+      "checked_on": "2026-12-08"
+    },
+    {
+      "slug": "gmail",
+      "claim": "Test connection and own consent",
+      "outcome": "confirmed",
+      "before": "Connect your own Google account and approve the consent screen (the test connection).",
+      "after": "Connect your own Google account and approve the consent screen (the test connection).",
+      "source": "#fn-gmail-10",
+      "checked_on": "2026-12-08"
+    },
+    {
       "slug": "hubspot",
       "claim": "#13 Legacy public apps can no longer be created",
       "outcome": "confirmed",
@@ -5489,6 +5507,24 @@
       "checked_on": "2026-12-07"
     },
     {
+      "slug": "slack",
+      "claim": "Where the redirect URI and default scopes show",
+      "outcome": "corrected",
+      "before": "Read the default redirect URI and default scopes from the auth fields on Composio's Slack toolkit page, and list the scopes your tools need. No login or secret is needed.",
+      "after": "In a Composio session you are signed in to, open Auth Configs, Create, Slack, Your Own Credentials. The form shows the redirect URI and the default scopes.",
+      "source": "#fn-slack-3",
+      "checked_on": "2026-12-08"
+    },
+    {
+      "slug": "slack",
+      "claim": "Test connection and own consent",
+      "outcome": "confirmed",
+      "before": "Connect your own workspace and approve the consent screen yourself.",
+      "after": "Connect your own workspace and approve the consent screen yourself.",
+      "source": "#fn-slack-7",
+      "checked_on": "2026-12-08"
+    },
+    {
       "slug": "twitter",
       "claim": "X free tier (re-check 2)",
       "outcome": "corrected",
@@ -6742,6 +6778,166 @@
       "saw": "The agent did this alone. The dialog for deleting the connected account had 'Also revoke the token at GitHub' ticked when it opened, and the agent left it ticked. Right after that delete, while the OAuth App still existed, the app was gone from the owner's Authorized OAuth Apps list. GitHub asked for no check to delete the app. At the end the app is gone from OAuth Apps, Composio lists no auth config and no connected account, and the owner confirmed it on screen.",
       "minutes": 4,
       "slug": "github"
+    },
+    {
+      "id": "gmail-1",
+      "date": "2026-12-08",
+      "did": "Opened the Google Cloud console at the New Project page, in a browser where the owner was already signed in to Google.",
+      "saw": "Before the form, Google showed a Terms of Service box with the agreement unticked and 'Agree and continue' greyed out, and a banner offering a free trial ('Start free'), which nobody clicked. Our agent does not accept terms for you (our rule); the owner reported 'done', and the box was gone. That step was not timed; the minutes are the clock from the hand-over to the owner's 'done', so they include reading the instructions.",
+      "minutes": 6,
+      "slug": "gmail"
+    },
+    {
+      "id": "gmail-2",
+      "date": "2026-12-08",
+      "did": "Created a project with no organization and enabled the Gmail API.",
+      "saw": "The agent did this alone. The form said 9 projects were left in the account's quota. Enabling the Gmail API asked for no billing account and showed no dialog.",
+      "minutes": 2,
+      "slug": "gmail"
+    },
+    {
+      "id": "gmail-3",
+      "date": "2026-12-08",
+      "did": "Ran the Google Auth Platform setup (Get started): app name, user support email, audience, contact email, and the agreement.",
+      "saw": "Internal was greyed out (the project has no organization), so the app is External, which Google says will start in testing mode, available only to test users you add. Our agent does not type your email or agree to policies for you (our rule): the owner picked the support email, typed the contact email and ticked 'I agree to the Google API Services: User Data Policy.' Afterwards the Audience page showed publishing status Testing and a cap of 100 users before verification, counted over the lifetime of the app; that page said nothing about a 7-day limit. The minutes are the agent's part only; the owner's three entries were not timed, and the clock ran 14 minutes in all, with waits.",
+      "minutes": 3,
+      "slug": "gmail"
+    },
+    {
+      "id": "gmail-4",
+      "date": "2026-12-08",
+      "did": "Added the owner's Google account as the only test user.",
+      "saw": "The agent opened the Add users box; the owner typed the address and saved it, because our agent does not type your email (our rule). The page then showed 1 user (1 test, 0 other) out of 100.",
+      "minutes": 4,
+      "slug": "gmail"
+    },
+    {
+      "id": "gmail-5",
+      "date": "2026-12-08",
+      "did": "Opened Auth Configs, Create, Gmail, Your Own Credentials in Composio, and read the form.",
+      "saw": "Gmail offers OAuth 2.0 and Server-to-Server OAuth, and Composio Managed is marked Recommended. The form shows the v1 redirect URI (/api/v1/auth-apps/add) and 11 default scopes: userinfo.profile, userinfo.email, contacts.readonly, contacts.other.readonly, profile.language.read, user.addresses.read, user.birthday.read, user.emails.read, user.phonenumbers.read, profile.emails.read and https://mail.google.com/. gmail.send is not among them.",
+      "minutes": 2,
+      "slug": "gmail"
+    },
+    {
+      "id": "gmail-6",
+      "date": "2026-12-08",
+      "did": "On the Data Access page, pasted gmail.send and Composio's 11 default scopes and saved.",
+      "saw": "The agent did this alone; saving asked for nothing more. Google listed 7 of the scopes as non-sensitive, gmail.send, contacts.readonly, contacts.other.readonly and profile.emails.read as sensitive, and https://mail.google.com/ as restricted ('Read, compose, send, and permanently delete all your email from Gmail').",
+      "minutes": 1,
+      "slug": "gmail"
+    },
+    {
+      "id": "gmail-7",
+      "date": "2026-12-08",
+      "did": "Created an OAuth client of type Web application with the Composio redirect URI and no JavaScript origins.",
+      "saw": "The agent did this alone. The form has a new box, 'Use this client for an AI-powered agent', unticked, which Google's help says is for AI agents that take actions on behalf of users and for clients that use Google MCP tools; the agent left it off. The form warns that settings may take 5 minutes to a few hours to take effect. The dialog after Create says the client secret cannot be viewed or downloaded again once it is closed, and asks you never to share or upload it to third-party services. The agent did not read the ID or the secret.",
+      "minutes": 2,
+      "slug": "gmail"
+    },
+    {
+      "id": "gmail-8",
+      "date": "2026-12-08",
+      "did": "The owner copied the client ID and secret into the Composio form and closed Google's dialog.",
+      "saw": "Our agent does not handle secrets (our rule) and did not look at either screen during this step; afterwards it checked only that both Composio fields were filled. Not timed; the minutes are the clock from the hand-over to the owner's 'done'.",
+      "minutes": 6,
+      "slug": "gmail"
+    },
+    {
+      "id": "gmail-9",
+      "date": "2026-12-08",
+      "did": "Saved the auth config with Composio's default scopes.",
+      "saw": "The agent did this alone. The auth config shows as Custom, OAuth2, Enabled.",
+      "minutes": 1,
+      "slug": "gmail"
+    },
+    {
+      "id": "gmail-10",
+      "date": "2026-12-08",
+      "did": "Started a test connection from the auth config with Connect Account.",
+      "saw": "The dashboard asked for no user ID and opened Google's account chooser in a popup. The owner reported going through Google's sign-in and consent screens and approving before the agent had read them, so the agent did not see those screens. The connected account showed Active, with a user named pg-test- plus a random ID.",
+      "minutes": 2,
+      "slug": "gmail"
+    },
+    {
+      "id": "gmail-11",
+      "date": "2026-12-08",
+      "did": "Cleanup: deleted the connected account, then the auth config, then the OAuth client, then shut down the project.",
+      "saw": "The agent did this alone. The dialog for deleting the connected account had 'Also revoke the token at Gmail' ticked when it opened, and Composio then reported 'Revoked the token at Gmail.' Before any delete, the agent searched the text of the owner's Google 'Linked apps' page and did not find the app, so this attempt shows nothing about the grant on Google's side. Deleting the OAuth client took two confirmations, the second asking to type DELETE, and the client can be restored for 30 days. Shutting down the project asked for the project ID and scheduled the deletion 30 days out. At the end Google lists no OAuth client, the project is pending deletion, Composio lists no auth config, and the owner confirmed it on screen.",
+      "minutes": 6,
+      "slug": "gmail"
+    },
+    {
+      "id": "slack-1",
+      "date": "2026-12-08",
+      "did": "Opened the Slack Developer Program page; the owner signed in and joined the program.",
+      "saw": "Our agent does not sign in for you (our rule); the owner signed in and joined. The program dashboard then said: 'Please join a paid plan workspace or provide a payment method for your developer workspace to provision a sandbox.' Not timed; the minutes are the clock from the hand-over to the owner's 'done'.",
+      "minutes": 7,
+      "slug": "slack"
+    },
+    {
+      "id": "slack-2",
+      "date": "2026-12-08",
+      "did": "Provisioned a developer sandbox: a name, password-free sign-in, an empty sandbox.",
+      "saw": "The agent did this alone, and no card was asked for, despite the dashboard text. The sandbox was listed at once as a basic sandbox that archives in 29 days; the page shows limits of 2 active sandboxes and 10 new sandboxes a month. The basic-sandbox note says that a paid plan workspace or a payment method unlocks more advanced features ('you won't be charged, it just confirms you're a human'); nobody added one.",
+      "minutes": 2,
+      "slug": "slack"
+    },
+    {
+      "id": "slack-3",
+      "date": "2026-12-08",
+      "did": "Opened Auth Configs, Create, Slack, Your Own Credentials in Composio, and read the form.",
+      "saw": "Composio lists Slack and a separate Slackbot toolkit. The Slack form shows the v1 redirect URI (/api/v1/auth-apps/add), a Verification Token field, not marked required, that it says is required to enable Slack triggers, and 47 default scopes in one list, not split into bot and user scopes, from calls:read to users:write, including chat:write, search:read and users:read.email.",
+      "minutes": 2,
+      "slug": "slack"
+    },
+    {
+      "id": "slack-4",
+      "date": "2026-12-08",
+      "did": "Tried to create the app at api.slack.com/apps, which needs a session in the sandbox.",
+      "saw": "The workspace list offered only 'Add new workspace'. The owner reported that signing in kept looping back to the sign-in page. Opening the sandbox's own address showed 'Sign in to the Slack Developer sandbox'; there the owner signed in with an emailed code, first in their own Chrome and then in the agent's browser, and the sandbox appeared in the list. The minutes run from the owner's return to the sign-in; 21 minutes before that, when the owner was away or stuck, are left out.",
+      "minutes": 12,
+      "slug": "slack"
+    },
+    {
+      "id": "slack-5",
+      "date": "2026-12-08",
+      "did": "Created the app from a pasted manifest: a name, the Composio redirect URI and Composio's 47 scopes as user token scopes, token rotation off.",
+      "saw": "The Create dialog offers templates (AI agent, Starter app), 'Paste a manifest', 'Pick features' and a prompt for a coding agent. Slack accepted all 47 scopes as user scopes. The last button is 'Create and Install': the agent's click created the app and installed it in the sandbox, and the agent saw no approval page. The owner reported clicking Allow at about that time; the agent did not see where.",
+      "minutes": 4,
+      "slug": "slack"
+    },
+    {
+      "id": "slack-6",
+      "date": "2026-12-08",
+      "did": "The owner copied the client ID and client secret from Basic Information into the Composio form.",
+      "saw": "Our agent does not handle secrets (our rule) and did not look at the screen during this step; afterwards it checked only that both fields were filled, and left the Verification Token empty. Not timed; the minutes are the clock from the hand-over to the owner's 'done'.",
+      "minutes": 3,
+      "slug": "slack"
+    },
+    {
+      "id": "slack-7",
+      "date": "2026-12-08",
+      "did": "Saved the auth config and started a test connection with Connect Account.",
+      "saw": "The agent saved it alone; it shows as Custom, OAuth2, Enabled. Connect Account asked for no user ID and opened Slack's consent popup, which the agent read before the owner clicked: it said the app was created by a member of the workspace, that it can view content and info about you, about channels and conversations and about your workspace, and perform actions as you, in channels and conversations and in your workspace, and that allowing also agrees to the app's privacy agreement and terms. Our agent does not click consent for you (our rule); the owner clicked Allow. The connected account showed Active.",
+      "minutes": 2,
+      "slug": "slack"
+    },
+    {
+      "id": "slack-8",
+      "date": "2026-12-08",
+      "did": "Opened Manage Distribution read-only and clicked nothing.",
+      "saw": "There was no checklist and no 'Activate Public Distribution' button. The page says: 'Public distribution is disabled for apps that are created in a Slack Developer Sandbox.' It offers an Add to Slack button and a URL for the sandbox workspace, and org-wide installation inside the sandbox's grid. The Slack Marketplace steps in the menu were greyed out.",
+      "minutes": 1,
+      "slug": "slack"
+    },
+    {
+      "id": "slack-9",
+      "date": "2026-12-08",
+      "did": "Cleanup: deleted the connected account, then the auth config, then the Slack app.",
+      "saw": "The agent did this alone. The dialog for deleting the connected account had 'Also revoke the token at Slack' ticked when it opened, and Composio then reported 'Revoked the token at Slack.' Slack's Delete App dialog warns that all existing tokens become invalid and that it cannot be undone. At the end Slack lists no readiness-test app, Composio lists no auth config, and the owner confirmed it on screen. The empty sandbox stays and archives on its own.",
+      "minutes": 2,
+      "slug": "slack"
     }
   ],
   "eval_run": {

@@ -565,5 +565,23 @@
     "after": "You can start on Composio's managed Gmail app today, but it shares Google's request quota with other users of that app, so limits are hit sooner.",
     "source": "https://docs.composio.dev/toolkits/gmail.md",
     "checked_on": "2026-12-07"
+  },
+  {
+    "slug": "gmail",
+    "claim": "Where the redirect URI and default scopes show",
+    "outcome": "corrected",
+    "before": "Read the default redirect URI and default scopes on Composio's Gmail toolkit page, and list the scopes your tools need. No login or secret is needed.",
+    "after": "In a Composio session you are signed in to, open Auth Configs, Create, Gmail, Your Own Credentials. The form shows the redirect URI and the default scopes.",
+    "source": "#fn-gmail-5",
+    "checked_on": "2026-12-08"
+  },
+  {
+    "slug": "gmail",
+    "claim": "Test connection and own consent",
+    "outcome": "confirmed",
+    "before": "Connect your own Google account and approve the consent screen (the test connection).",
+    "after": "Connect your own Google account and approve the consent screen (the test connection).",
+    "source": "#fn-gmail-10",
+    "checked_on": "2026-12-08"
   }
 ]
