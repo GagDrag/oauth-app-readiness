@@ -2,7 +2,7 @@
 
 Live site: https://oauth-app-readiness.ojassuniljoshi.workers.dev
 
-A developer on Composio who wants their own OAuth app at a provider needs to know how hard that is, how long it takes, what the provider will ask for, and which steps an agent can do for them. This site answers that per provider. It has 13 hand-checked guides: agents I directed researched each provider's own docs, and other agents checked the guides against those sources ([how](#how-far-to-trust-a-guide)). For any other app, a live agent tries to research it and write a guide. In the last eval run that took a median of 39.4 s, and 2 of 13 attempts produced no guide ([t16.md](docs/measurements/t16.md)). Every claim in a guide carries an evidence level, and every claim above Unverified links its source.
+A developer on Composio who wants their own OAuth app at a provider needs to know how hard that is, how long it takes, what the provider will ask for, and which steps an agent can do for them. This site answers that per provider. It has 13 hand-checked guides: agents I directed researched each provider's own docs, and other agents checked the guides against those sources ([how](#how-far-to-trust-a-guide)). For any other app, a live agent tries to research it and write a guide. In the last eval run a guide took a median of 39.4 s. In that run LinkedIn got no guide, Linear's first attempt failed and its retry passed, and the spend cap stopped the run before Twitter ([t16.md](docs/measurements/t16.md)). Every claim in a guide carries an evidence level, and every claim above Unverified links its source.
 
 What to click first:
 
@@ -155,22 +155,21 @@ What did not work:
 
 ## Dev
 
-The site and its API run as one Cloudflare Worker. The agent run is a separate Node function (ADR 0011). Locally, copy `.dev.vars.example` to `.dev.vars`, fill it in, and start both in two terminals:
+Needs Node 22.12 or later (Wrangler and Vitest require it; tested on Node 24). Running it locally needs no Cloudflare, Vercel or Anthropic account. The site and its API run as one Cloudflare Worker, and the agent run is a separate Node function (ADR 0011).
+
+1. `npm ci`
+2. Copy `.dev.vars.example` to `.dev.vars`. To browse, use Cloudflare's public Turnstile test keys, which always pass (`TURNSTILE_SITE_KEY=1x00000000000000000000AA`, `TURNSTILE_SECRET=1x0000000000000000000000000000000AA`), and any text for `IP_SALT` and `RUN_SECRET`. `ANTHROPIC_API_KEY` is needed only to generate a guide; otherwise leave it and `COMPOSIO_API_KEY` empty.
+3. `npx wrangler d1 migrations apply guides_db --local` (answer y if it asks), then `npm run load:local`.
+4. Start the two servers in two terminals:
 
 ```sh
 npm run dev:fn   # the agent function, a plain Node server on http://localhost:8788/api/run
 npm run dev      # the site and the Worker (Vite with the Cloudflare plugin), which calls RUN_FN_URL
 ```
 
-The local database needs its tables and the guides once:
+Open http://localhost:5173. The library shows the 13 hand-checked guides, then 87 apps marked "Generate on demand". The two agent-generated guides on the live site (Asana, Discord) are not in the local database. `npm run dev:fn` starts without a key and answers 404 to any request without the secret header.
 
-```sh
-npm ci
-npx wrangler d1 migrations apply guides_db --local
-npm run load:local
-```
-
-A fresh clone needs no Vercel account: `npm run dev:fn` runs the agent function locally. To deploy the function to your own Vercel project, build it first so Vercel gets only `.vercel/output` and never the source or `.dev.vars`:
+To deploy the function to your own Vercel project, build it first so Vercel gets only `.vercel/output` and never the source or `.dev.vars`:
 
 ```sh
 npm run build:fn
@@ -180,14 +179,14 @@ npx vercel deploy --prebuilt --prod --yes
 ### Tests
 
 ```sh
-npm test                      # unit tests (Vitest), no API calls
+npm test                      # 415 unit tests (Vitest), no API calls
 npm run typecheck
 bash scripts/secret-scan.sh   # no credentials in tracked files
 npx playwright install chromium
 npm run e2e                   # browser tests against the live site, at 360 x 640 and 1280 x 720
 ```
 
-The browser tests are specs 1 to 10 in [e2e/](e2e/): library, guide pages, copy buttons, keyboard, the other pages, then keyboard across the site (8), mobile at 360 px (9) and accessibility (10). The last run on the live site: 51 passed, 17 skipped, 0 failed. Specs 5, 6 and 7 need `E2E_LIVE=1` because they start real runs or need a redeploy ([docs/e2e.md](docs/e2e.md)).
+The browser tests are specs 1 to 10 in [e2e/](e2e/): library, guide pages, copy buttons, keyboard, the other pages, then keyboard across the site (8), mobile at 360 px (9) and accessibility (10). They run against the live site and need no local server, key or `.dev.vars`. The last run, from a fresh clone of main: 52 passed, 18 skipped, 0 failed. Specs 5, 6 and 7 need `E2E_LIVE=1` because they start real runs or need a redeploy ([docs/e2e.md](docs/e2e.md)).
 
 The eval spends real API money; give it a cap:
 
