@@ -1,5 +1,8 @@
 import { describe, expect, it } from 'vitest';
-import { normalise } from './slug';
+import { readdirSync, readFileSync } from 'node:fs';
+import list from '../data/batch/list.json';
+import { TOOLKIT_NAMES } from './composio';
+import { didYouMean, nearest, normalise } from './slug';
 
 describe('normalise', () => {
   it.each([
@@ -39,5 +42,60 @@ describe('normalise', () => {
   // "G:/basecamp" became the slug "g" and two paid runs (docs/redteam.md, item 9).
   it.each([['a'.repeat(101)], ['<script>'], [''], ['   '], ['G:/basecamp'], ['g'], ['7'], ['https://t.co'], ['1.2.3.4'], ['https://'], ['www.'], ['-'], ['...'], ['/']])('rejects %s', (query) => {
     expect(normalise(query)).toHaveProperty('error');
+  });
+});
+
+describe('didYouMean', () => {
+  const library = ['GitHub', 'Patreon', 'X (Twitter)', 'Twitch'];
+  it.each([
+    ['Patreoen', 'Patreon'], // the owner's typo of 7 December 2026, which ran and saved a guide under that name
+    ['Twich', 'Twitch'],
+    ['Githb', 'GitHub'],
+    ['Gtihub', 'GitHub'], // a swapped pair
+    ['  patreoen ', 'Patreon'],
+  ])('%s gives %s', (typed, name) => {
+    expect(didYouMean(typed, library)).toBe(name);
+  });
+
+  it.each([
+    ['Patreon'], // exact: the existing flow opens it
+    ['patreon'],
+    ['GITHUB'],
+    ['Zorblax'], // far from everything
+    ['https://www.patreoen.com'], // a URL is left alone
+    ['patreoen.com'],
+    ['Gma'], // three letters or fewer
+    ['Bxo'],
+    ['Google'], // an alias the Worker already maps (to Gmail)
+    ['<script>'], // text the site refuses keeps its own message
+  ])('%s gives nothing', (typed) => {
+    expect(didYouMean(typed, library)).toBeUndefined();
+  });
+
+  it('prefers the library on a tie, and guesses nothing when the tie stays', () => {
+    expect(nearest('Plaix', ['Plaid'], ['Plain'])).toBe('Plaid');
+    expect(nearest('Plaix', [], ['Plaid', 'Plain'])).toBeUndefined();
+    expect(nearest('Plaix', ['Plaid', 'Plain'], [])).toBeUndefined();
+  });
+
+  it('allows one edit up to 11 letters and two from 12', () => {
+    expect(nearest('Smartshet', [], ['Smartsheet'])).toBe('Smartsheet');
+    expect(nearest('Smartshxxt', [], ['Smartsheet'])).toBeUndefined(); // 2 edits, 10 letters
+    expect(nearest('Constnt Contat', [], ['Constant Contact'])).toBe('Constant Contact'); // 2 edits, 15 letters
+  });
+
+  // Every known name against all the others: a real app typed exactly must not look like a typo of another. The pairs
+  // left are one letter apart and both known, so typing either is an exact match and asks nothing; X (Twitter) and
+  // Twitter are one app under the library's name and the toolkit's.
+  it('known names do not suggest each other, except the defended pairs', () => {
+    const hand = readdirSync('data/guides').map((f) => (JSON.parse(readFileSync('data/guides/' + f, 'utf8')) as { meta: { app: string } }).meta.app);
+    const library = [...hand, ...list.map((e) => e.app)]; // flagged as library, as the pages pass them, so the tie-break runs
+    const names = [...new Set([...library, ...TOOLKIT_NAMES])];
+    const other = (n: string) => (o: string) => o.toLowerCase().replace(/[^a-z0-9]/g, '') !== n.toLowerCase().replace(/[^a-z0-9]/g, '');
+    const pairs = names
+      .map((n) => [n, nearest(n, library.filter(other(n)), TOOLKIT_NAMES.filter(other(n)))])
+      .filter(([, s]) => s)
+      .map(([n, s]) => n + ' -> ' + s);
+    expect(pairs.sort()).toEqual(['Canva -> Canvas', 'Canvas -> Canva', 'Frameo MCP -> Framer MCP', 'Framer MCP -> Frameo MCP', 'Plaid MCP -> Plain MCP', 'Plain MCP -> Plaid MCP', 'Search1API MCP -> SearchAPI MCP', 'SearchAPI MCP -> Search1API MCP', 'Twitter -> X (Twitter)', 'X (Twitter) -> Twitter']);
   });
 });

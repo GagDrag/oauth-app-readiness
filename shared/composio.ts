@@ -17,6 +17,9 @@ export const caveats: Caveat[] = z.array(Caveat).parse(caveatData);
 export type Toolkit = (typeof data.toolkits)[number];
 const key = (s: string) => s.toLowerCase().replace(/[^a-z0-9]/g, '');
 
+/** Every toolkit's display name, for the "Did you mean" check in slug.ts. */
+export const TOOLKIT_NAMES = data.toolkits.map((t) => t.name);
+
 /** A toolkit by slug or display name, ignoring case, spaces and punctuation. */
 export function findToolkit(name: string): Toolkit | undefined {
   const k = key(name);

@@ -1,5 +1,8 @@
 import { describe, expect, it } from 'vitest';
-import { filterIndex, libraryMatch, mergeIndex, scopeLine, SETUP_ATTEMPTS, verifiedNote, type GuideRow, type IndexRow, type ListEntry } from './index';
+import { readdirSync, readFileSync } from 'node:fs';
+import batch from '../../data/batch/list.json';
+import { didYouMean } from '../../shared/slug';
+import { filterIndex, HAND_CHECKED, KNOWN, knownSlug, libraryMatch, mergeIndex, scopeLine, SETUP_ATTEMPTS, typo, verifiedNote, type GuideRow, type IndexRow, type ListEntry } from './index';
 
 const guides: GuideRow[] = [
   { slug: 'github', app: 'GitHub', badge: 'hand_checked', difficulty: 'self_serve', composio_status: 'managed', verified: { n: 20, m: 28 }, checked_on: '2026-12-06' },
@@ -105,5 +108,33 @@ describe('verifiedNote', () => {
     expect(v(0, 28)).toBe('');
     expect(v(0, 28, null)).toBe('');
     expect(verifiedNote({ verified: null, unreadable: 3 })).toBe('');
+  });
+});
+
+describe('typo ("Did you mean")', () => {
+  it('knows the hand-checked guides in data/guides and the batch list, and nothing else from the library', () => {
+    const files = readdirSync('data/guides').map((f) => (JSON.parse(readFileSync('data/guides/' + f, 'utf8')) as { meta: { slug: string; app: string } }).meta);
+    expect(HAND_CHECKED).toEqual(expect.arrayContaining(files.map(({ slug, app }) => ({ slug, app }))));
+    expect(HAND_CHECKED).toHaveLength(files.length);
+    expect(KNOWN).toEqual([...HAND_CHECKED, ...batch.map(({ slug, app }) => ({ slug, app }))]);
+  });
+
+  // The reviewer's probe: once a run kept as "Patreoen" saves a guide, a library made of live guides would ask "Did you
+  // mean Patreoen?" of someone who typed Patreon correctly. The question never reads live guides.
+  it('a guide saved under a typo by a live run is never suggested', () => {
+    expect(didYouMean('Patreon', ['GitHub', 'Patreoen'])).toBe('Patreoen'); // what a live-guide library would do
+    const live = mergeIndex([...guides, { ...guides[2], slug: 'patreoen', app: 'Patreoen' }], list);
+    expect(live.some((r) => r.app === 'Patreoen')).toBe(true);
+    expect(typo('Patreon')).toBeUndefined();
+    expect(typo('Githb')).toBe('GitHub');
+    expect(typo('Gmial')).toBe('Gmail (Google)');
+  });
+
+  it('a suggested name opens its library guide by app name or slug, and a toolkit-only name has none', () => {
+    expect(knownSlug('GitHub')).toBe('github');
+    expect(knownSlug('Twitter')).toBe('twitter'); // the toolkit's name for X (Twitter)
+    expect(knownSlug('Gmail (Google)')).toBe('gmail');
+    expect(knownSlug('Asana')).toBe('asana');
+    expect(knownSlug('Aircall')).toBeUndefined();
   });
 });

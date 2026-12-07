@@ -5,6 +5,7 @@ import { Link, useLocation, useNavigate, useSearchParams } from 'react-router';
 import type { RunEvent } from '../../shared/events';
 import type { Guide } from '../../shared/guide';
 import GuideView from '../guide/GuideView';
+import { knownSlug, typo } from '../home/index';
 import { labelOf, READ_FAILED_LABEL, SECTION_LABEL, shareText, STATUS_LABEL } from '../lib/labels';
 import { isHttp } from '../lib/text';
 import { applyEvent, initialState, type TimelineEvent } from './applyEvent';
@@ -114,6 +115,12 @@ export default function Live() {
   const [saved, setSaved] = useState<Guide | null>(null);
   const [copied, setCopied] = useState('');
   const started = useRef('');
+  // A direct visit (/new?q=Patreoen) asks "Did you mean Patreon?" before the bot check, as home does; home has asked already.
+  const [kept, setKept] = useState(() => ((location.state as { asked?: boolean } | null)?.asked ? query : ''));
+  // The names are in the bundle, so the question needs no request and the bot check waits for nothing else.
+  const suggestion = query && kept !== query ? typo(query) : undefined;
+  const ready = !suggestion;
+  const heading = useRef<HTMLHeadingElement>(null);
 
   useEffect(() => {
     // Forget the router state so a reload does not resend a spent token.
@@ -126,14 +133,14 @@ export default function Live() {
   }, []);
 
   useEffect(() => {
-    if (!query || siteKey === null || (siteKey && !token)) return;
+    if (!query || !ready || siteKey === null || (siteKey && !token)) return;
     const key = `${query}|${attempt}`;
     if (started.current === key) return; // StrictMode runs effects twice; start each attempt once
     started.current = key;
     setPhase('running');
     setToken('');
     run(query, token).finally(() => setPhase('ended'));
-  }, [query, siteKey, token, attempt]);
+  }, [query, ready, siteKey, token, attempt]);
 
   // 409: poll the guide route every 5 s and open the guide when it is ready; give up after 10 minutes.
   useEffect(() => {
@@ -208,9 +215,18 @@ export default function Live() {
       ? 'The guide is written. Checking its sources now.'
       : state.composio
         ? `Researching ${app}. Composio: ${STATUS_LABEL[state.composio.status]}.`
-        : '';
+        : suggestion
+          ? `Did you mean ${suggestion}?`
+          : '';
   const failed = notice ?? (state.error ? { message: state.error.message, retry: state.error.retryable } : null);
   const permalink = state.done ? `/g/${state.done.slug}` : '';
+  // A library guide opens at once and costs nothing; any other name starts over with that name.
+  // Focus goes to the h1 before the buttons go, so it never falls to the page body.
+  const pick = (name: string) => {
+    const slug = knownSlug(name);
+    heading.current?.focus();
+    navigate(slug ? `/g/${slug}` : `/new?q=${encodeURIComponent(name)}`, { replace: true });
+  };
   const copyLink = async () => {
     try {
       await navigator.clipboard.writeText(new URL(permalink, window.location.href).href);
@@ -222,7 +238,11 @@ export default function Live() {
 
   return (
     <div className="live">
-      {!state.guide && <h1>{failed ? 'Guide for' : 'Generating a guide for'} {app}</h1>}
+      {!state.guide && (
+        <h1 ref={heading} tabIndex={-1}>
+          {failed || suggestion ? 'Guide for' : 'Generating a guide for'} {app}
+        </h1>
+      )}
       <p className="visually-hidden" aria-live="polite">
         {announce}
       </p>
@@ -242,7 +262,18 @@ export default function Live() {
           )}
         </div>
       )}
-      {phase === 'waiting' && siteKey && !token && (
+      {suggestion && (
+        <div className="live-actions">
+          <p>Did you mean {suggestion}?</p>
+          <button type="button" className="btn btn-primary" onClick={() => pick(suggestion)}>
+            Yes, {suggestion}
+          </button>{' '}
+          <button type="button" className="btn" onClick={() => { heading.current?.focus(); setKept(query); }}>
+            Keep “{query}”
+          </button>
+        </div>
+      )}
+      {phase === 'waiting' && ready && siteKey && !token && (
         <>
           <p>Complete the bot check to start.</p>
           <Turnstile key={attempt} siteKey={siteKey} onToken={setToken} />
