@@ -1387,12 +1387,12 @@
         "verify": "no_source"
       },
       {
-        "text": "Our agent created the project, enabled the Gmail API, added the scopes and created the OAuth client by itself in a browser where the owner was signed in to Google. The owner accepted the terms, picked or typed the email addresses, ticked the User Data Policy agreement and copied the secret.",
+        "text": "Our agent created the project, enabled the Gmail API, added the scopes and created the OAuth client by itself in a browser where the owner was signed in to Google. The owner handled the Terms of Service box, picked or typed the email addresses, ticked the User Data Policy agreement and copied the secret.",
         "level": "tested",
         "sources": [
           {
             "url": "#fn-gmail-1",
-            "quote": "Our agent does not accept terms for you (our rule)"
+            "quote": "Our agent does not accept terms for you (our rule); the owner reported 'done', and the box was gone"
           },
           {
             "url": "#fn-gmail-2",
