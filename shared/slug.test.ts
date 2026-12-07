@@ -97,5 +97,5 @@ describe('didYouMean', () => {
       .filter(([, s]) => s)
       .map(([n, s]) => n + ' -> ' + s);
     expect(pairs.sort()).toEqual(['Canva -> Canvas', 'Canvas -> Canva', 'Frameo MCP -> Framer MCP', 'Framer MCP -> Frameo MCP', 'Plaid MCP -> Plain MCP', 'Plain MCP -> Plaid MCP', 'Search1API MCP -> SearchAPI MCP', 'SearchAPI MCP -> Search1API MCP', 'Twitter -> X (Twitter)', 'X (Twitter) -> Twitter']);
-  });
+  }, 30_000); // every known name against all the others: about 2 s, more on a busy machine
 });

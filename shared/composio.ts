@@ -20,10 +20,18 @@ const key = (s: string) => s.toLowerCase().replace(/[^a-z0-9]/g, '');
 /** Every toolkit's display name, for the "Did you mean" check in slug.ts. */
 export const TOOLKIT_NAMES = data.toolkits.map((t) => t.name);
 
+// Built once: findToolkit runs on every request (twice in POST /api/generate), and keying 687 toolkits each time cost about 1 ms.
+// The first toolkit in the list wins each key, as a search in list order would.
+const BY_SLUG = new Map<string, Toolkit>();
+const BY_KEY = new Map<string, Toolkit>();
+for (const t of data.toolkits) {
+  if (!BY_SLUG.has(t.slug)) BY_SLUG.set(t.slug, t);
+  for (const k of [key(t.slug), key(t.name)]) if (!BY_KEY.has(k)) BY_KEY.set(k, t);
+}
+
 /** A toolkit by slug or display name, ignoring case, spaces and punctuation. */
 export function findToolkit(name: string): Toolkit | undefined {
-  const k = key(name);
-  return data.toolkits.find((t) => t.slug === name.toLowerCase()) ?? data.toolkits.find((t) => key(t.slug) === k || key(t.name) === k);
+  return BY_SLUG.get(name.toLowerCase()) ?? BY_KEY.get(key(name));
 }
 
 /** The toolkit's own page in Composio's docs (auth type, managed app, auth config fields, redirect URI); undefined when the app is not in Composio. */

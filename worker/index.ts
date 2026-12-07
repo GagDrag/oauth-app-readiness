@@ -99,8 +99,9 @@ async function generate(request: Request, env: Env): Promise<Response> {
   const query = typeof body.query === 'string' ? body.query : '';
   const n = normalise(query);
   if ('error' in n) return refuse('bad_query', n.error, 400);
-  // A near miss of a known name ("notionn") runs only when the user chose Keep: an old tab or a direct call skips the
-  // browser's question, so it is asked here too, before the bot check and any reserve. An older page shows its fixed 400 line.
+  // A near miss of a known name ("notionn") runs only when the request says keep, which the browser sends after Keep: an old
+  // tab or a direct call skips the browser's question, so it is asked here too, before the bot check and any reserve. An
+  // older page shows its fixed 400 line.
   const name = body.keep === true ? undefined : typo(query);
   if (name) return refuse('did_you_mean', `Did you mean ${name}? Reload the page to choose.`, 400, { name, typed: query.trim() });
 

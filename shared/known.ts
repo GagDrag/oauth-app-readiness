@@ -21,5 +21,6 @@ export const HAND_CHECKED = [
 /** The library names "Did you mean" may suggest: the hand-checked guides and the batch list, both in the bundle. Never a
  * guide from a live run: a run kept as "Patreoen" must not make a correctly typed "Patreon" look like a typo. */
 export const KNOWN = [...HAND_CHECKED, ...(batch as { slug: string; app: string }[]).map(({ slug, app }) => ({ slug, app }))];
+const APPS = KNOWN.map((k) => k.app); // one array for every call, so nearest builds its key map once
 /** "Did you mean …?" for the typed text, from KNOWN and the Composio toolkit snapshot. */
-export const typo = (q: string) => didYouMean(q, KNOWN.map((k) => k.app));
+export const typo = (q: string) => didYouMean(q, APPS);
