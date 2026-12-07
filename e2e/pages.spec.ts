@@ -6,16 +6,19 @@ import { headline, history, summarize } from '../web/report/summary';
 
 const report = Report.parse(data);
 
-test('home says live generation is not switched on yet and shows no broken widget', async ({ page }) => {
+test('home shows the generation status from /api/status and no broken widget', async ({ page, request }) => {
+  const status = (await (await request.get('/api/status')).json()) as { generation: string; reason: string; turnstile_site_key: string };
   const errors: string[] = [];
   page.on('pageerror', (e) => errors.push(e.message));
   await page.goto('/');
-  await expect(page.getByRole('status').filter({ hasText: 'not switched on yet' })).toBeVisible();
   await expect(page.locator('#library-caption')).toBeVisible();
+  const paused = page.getByRole('status').filter({ hasText: 'New guides are paused' });
+  if (status.generation === 'paused') await expect(paused).toContainText(status.reason || 'the daily spending cap is reached.');
+  else await expect(paused).toHaveCount(0);
+  // The bot check box is there exactly when the site has a key, and never shows its could-not-load message.
+  await expect(page.locator('.turnstile')).toHaveCount(status.turnstile_site_key ? 1 : 0);
+  if (!status.turnstile_site_key) await expect(page.locator('iframe')).toHaveCount(0);
   await expect(page.getByRole('alert')).toHaveCount(0);
-  // With no site key there is no bot check to render: no empty widget box, no challenge frame.
-  await expect(page.locator('.turnstile')).toHaveCount(0);
-  await expect(page.locator('iframe')).toHaveCount(0);
   expect(errors).toEqual([]);
 });
 
