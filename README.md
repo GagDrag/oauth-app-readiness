@@ -20,7 +20,7 @@ Before an agent builder's users can connect an app such as Gmail, the builder ma
 | What to do when blocked | Each guide's Blockers section, and the customer-side approvals |
 | Tested, sourced or uncertain | An evidence level on every claim, set by code; a verifier re-reads the sources ([/method](https://oauth-app-readiness.ojassuniljoshi.workers.dev/method)). No claim is "Tested by us" yet |
 | A sample checked against real sources | [/report](https://oauth-app-readiness.ojassuniljoshi.workers.dev/report): 612 logged hand-checks, 232 confirmed, 369 corrected, 11 could not be verified |
-| Agents attempting the setup | **TO FILL (owner): setup attempts at GitHub, Google and Slack.** Not done yet |
+| Agents attempting the setup | GitHub: an agent registered the OAuth app, saved Composio's auth config and deleted everything after; I signed in, made the client secret and clicked Authorize. 19 minutes of steps, waits left out ([field notes](data/field-notes/github.json)). **TO FILL (owner): Google and Slack.** |
 | Thoughtful use of agents | [How I used agents](#how-i-used-agents) |
 | A focused scope, and why | A guide for deciding, not a click-by-click walkthrough ([ADR 0001](docs/adr/0001-decision-guide-not-walkthrough.md)) |
 | Repo, short README, no credentials | This file; [scripts/secret-scan.sh](scripts/secret-scan.sh) |
@@ -52,9 +52,9 @@ My merge rule for the hybrid asked for at least run 3's 27 key facts. On the sam
 
 ## How I used agents
 
-I designed and ran this project. I chose the problem framing, the evidence levels, the eval bar and the spend limits, and I decided the product questions that changed the result. A team of Claude Code agents did the research, code and checks, working from written specs: I approved the product spec, the tickets and the working rules; inside those, an orchestrating agent wrote each worker's brief from my instructions and ruled on smaller questions, and one of its rulings was wrong (see [docs/how-i-used-agents.md](docs/how-i-used-agents.md)). 30 of the 48 merged pull requests had an independent reviewer agent. The other 18 were test-merged only; most were tests and docs, but they include the auth config fix to all 13 guides (#9), the writer-prompt fixes (#13), the daily-cap clamp (#31) and the 87 drafts (#44). The specs are in [docs/agents/specs/](docs/agents/specs/).
+I designed and ran this project. I chose the problem framing, the evidence levels, the eval bar and the spend limits, and I decided the product questions that changed the result. A team of Claude Code agents did the research, code and checks, working from written specs: I approved the product spec, the tickets and the working rules; inside those, an orchestrating agent wrote each worker's brief from my instructions and ruled on smaller questions, and one of its rulings was wrong (see [docs/how-i-used-agents.md](docs/how-i-used-agents.md)). At first, many pull requests were merged on tests alone, with no reviewer. They include the auth config fix to all 13 guides (#9), the writer-prompt fixes (#13) and the daily-cap clamp (#31). From #39 on, an independent reviewer agent checked every pull request but two: the 87 drafts (#44) and the worker specs (#54, docs only, merged by the orchestrating agent). The drafts were checked another way: the verifier ran over all 87, an independent agent spot-checked 5 of them (50 checks), each one is labelled "Agent draft, not hand-checked", and the later re-verify of 320 claims (#49) had a reviewer. The specs are in [docs/agents/specs/](docs/agents/specs/).
 
-> **TO FILL (owner): recount the merged pull requests before submission.** Today: 30 of 48 had a reviewer agent, 18 were test-merged only.
+> **TO FILL (owner): recount the merged pull requests before submission.** Today: 32 of 51 had a reviewer agent, 19 had none.
 
 Five calls that changed the result:
 
@@ -69,7 +69,7 @@ What reviews caught and missed, and other decisions: [docs/how-i-used-agents.md]
 ## Limits
 
 - 16 drafts have under half their claims confirmed; Vercel's 28 cite one page that does not hold them.
-- **TO FILL (owner): Tested by us.** No claim has it until the setup attempts are logged.
+- No claim is "Tested by us" yet. The GitHub attempt is logged ([field notes](data/field-notes/github.json)) but not loaded into its guide. **TO FILL (owner): Tested by us, after Google and Slack.**
 - The number guard checks numbers only.
 - Pages that need JavaScript or block bots are often unreadable (Xero: 25 of 62 confirmed).
 - 10 runs per IP a day, failures included. A failed run still costs money (0.24 to 0.34 USD seen so far), and the page does not show what it cost.

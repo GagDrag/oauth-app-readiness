@@ -21,9 +21,11 @@ The verifier runs after the guide is on screen ([agent/verify.ts](../agent/verif
 - Every change is logged with its before and after in [data/handcheck/](../data/handcheck/): 612 entries, 232 confirmed, 369 corrected, 11 could not verify (counted from [data/report.json](../data/report.json), shown on /report).
 - In the guide files in data/guides/, the verifier confirms 463 of 644 sourced claims across the 13 guides. Xero is lowest at 25 of 62. Xero's docs probably render with JavaScript: one fetch of two Xero pages returned only the title, and the research could read Xero pages only sometimes ([t16.md](measurements/t16.md), item 5 of the list for the master; [t16-round2.md](measurements/t16-round2.md)). Nobody measured why the other 37 claims are not confirmed.
 
-"Tested by us" comes only from real setup attempts at GitHub, Slack and Google Cloud: create the OAuth app, create the Composio auth config, make one test connection, time each step, stop before any review submission, then delete everything ([spec section 11](spec.md), [ADR 0005](adr/0005-real-setup-attempts-on-three-portals.md)). No guide has a field note yet, so no claim says "Tested by us" today.
+"Tested by us" comes only from real setup attempts at GitHub, Slack and Google Cloud: create the OAuth app, create the Composio auth config, make one test connection, time each step, stop before any review submission, then delete everything ([spec section 11](spec.md), [ADR 0005](adr/0005-real-setup-attempts-on-three-portals.md)). No field note is loaded into a guide yet, so no claim says "Tested by us" today.
 
-> **TO FILL (owner): the setup attempts at GitHub, Google and Slack, with links to their field notes.**
+The GitHub attempt is done ([field notes](../data/field-notes/github.json)): seven steps, 19 minutes, waits left out. The agent registered the OAuth app, saved the auth config and deleted the connection, the auth config and the app. I signed in to Composio, made the client secret behind a passkey and clicked Authorize. Composio's default scopes include repo, and GitHub showed the grant as full control of private repositories.
+
+> **TO FILL (owner): the setup attempts at Google and Slack, with links to their field notes.**
 
 ## The eval, runs 1 to 3 (6 Dec 2026)
 

@@ -114,7 +114,7 @@ Skip if short on time.
 
 ## Questions to expect
 
-- Why is "Tested by us" 0? **TO FILL (owner): after the setup attempts at GitHub, Google and Slack, say what they found and where the field notes are.**
+- Why is "Tested by us" 0? The GitHub attempt is done but its notes are not loaded into the guide yet. The agent registered the app and saved the auth config; I signed in, made the secret and clicked Authorize; 19 minutes of steps. Composio's default scopes ask for full control of private repositories. Notes: data/field-notes/github.json. **TO FILL (owner): Google and Slack.**
 - Why publish 87 drafts from an agent that fails your eval? The eval is my own bar, not the brief's. A labelled draft with its verified share tells a reader more than an empty row, and the failed eval stays on /report (ADR 0012).
 - Why do some drafts show "0 of 28"? The verifier could not read the page or the claim cites the wrong page; 16 drafts are under half. Vercel's 28 claims all cite one page that does not hold them.
 - What does Hand-checked mean? Agents, directed by me, read each claim against its cited sources, mostly the provider's own docs, and corrected what the sources did not support. Every change is logged in data/handcheck/. It is not Tested by us.
