@@ -1,5 +1,6 @@
 // The words the UI shows for schema values (spec sections 4, 5 and GLOSSARY.md).
-import type { Guide, Level, Status, Verify } from '../../shared/guide';
+import { claimsOf, verifiedShare, type Guide, type Level, type Status, type Verify } from '../../shared/guide';
+import { isHttp } from './text';
 
 type Track = Guide['body']['tracks'][number];
 type Step = Guide['body']['steps'][number];
@@ -82,3 +83,22 @@ export const labelOf = (labels: Record<string, string>, key: string) => labels[k
 export const BADGE_LABEL: Record<Guide['meta']['badge'], string> = { hand_checked: 'Hand-checked', agent_generated: 'Agent draft, not hand-checked' };
 export const STAGES = ['own_account', 'limited', 'unlimited'] as const;
 export const RECONNECT = 'Moving to your own OAuth app makes every connected user reconnect.';
+/** Only a managed app has connected users to move off it. */
+export const hasReconnect = (status: Status) => status === 'managed' || status === 'managed_caveat';
+/** Takes the place of the Today / Move when / Own OAuth app lines, which all read "Not found" for such an app. */
+export const NOT_IN_COMPOSIO = "This app is not in Composio's toolkit list, so there is no managed app: you need your own OAuth app and your own code to connect it.";
+/** Plain words for the codes a failed page read carries in the timeline. */
+export const READ_FAILED_LABEL: Record<string, string> = {
+  url_not_in_prior_context: 'not fetched',
+  url_not_allowed: 'not fetched',
+  url_not_accessible: 'the page did not load',
+};
+
+/** The verified share in words: "N of M claims confirmed", and how many the verifier could not re-check when there are
+ * any, so pages it could not read (docs that render with JavaScript) do not read as a bad guide. */
+export function shareText(guide: Guide): string {
+  const { n, m } = verifiedShare(guide);
+  // The same claims verifiedShare counts: those with an http(s) source.
+  const k = claimsOf(guide).filter(({ claim }) => claim.verify === 'unreachable' && claim.sources.some((s) => isHttp(s.url))).length;
+  return `${n} of ${m} claims confirmed${k ? `, ${k} could not be re-checked` : ''}`;
+}

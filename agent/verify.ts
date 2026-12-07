@@ -12,7 +12,7 @@ const MAX_FETCHES = 10;
 const PARALLEL_FETCHES = 5; // a Worker opens at most 6 connections at once
 const FETCH_TIMEOUT_MS = 8_000;
 const MAX_PAGE_BYTES = 2 * 1024 * 1024;
-const MAX_PAGE_CHARS = 300_000; // bounds the CPU of the quote check
+export const MAX_PAGE_CHARS = 300_000; // bounds the CPU of the quote check
 const MAX_REDIRECTS = 4; // docs moved twice (old forum to new, http to https to a new path) take 3
 const MAX_REQUESTS = 20; // page fetches per run, redirects included. With 3 verifier calls (up to 9 with SDK retries) and about 15 research and writer calls, a run makes about 44 of the 50 subrequests allowed
 const EXCERPT_CHARS = 1_500;
@@ -44,7 +44,7 @@ export function applyVerdict(claim: Claim, outcome: Outcome): Claim {
 }
 
 // Pages fetched as Markdown carry links and inline markup inside sentences; quotes are stored in the rendered wording.
-const flat = (s: string) =>
+export const flat = (s: string) =>
   s
     // Bounded, and the text part stops at the next "[": linear even on a page full of unmatched brackets.
     .replace(/!?\[([^[\]\n]{0,300})\]\([^()\s]{0,500}\)/g, '$1')
@@ -52,13 +52,19 @@ const flat = (s: string) =>
     .replace(/\s+/g, ' ')
     .trim();
 const WORD = /[\p{L}\p{N}]+/gu;
+const wordChar = (c: string | undefined) => !!c && /[\p{L}\p{N}]/u.test(c);
+const MAX_WIDEN = 40; // characters on each side: a match next to a long run of letters must not send it all
+/** text[i] is part of a word: a letter or digit, or an apostrophe between two of them (can't, don’t). */
+const inWord = (text: string, i: number) => wordChar(text[i]) || (/['’]/.test(text[i] ?? '') && wordChar(text[i - 1]) && wordChar(text[i + 1]));
+// "İ" lower-cases to two code units; mapping it first keeps offsets in the lower-cased text valid in the text.
+const lowerSameLength = (s: string) => s.replace(/İ/g, 'I').toLowerCase();
 
 /** A page tokenised once (words as ids into its own vocabulary), so checking many quotes against it stays cheap. */
 type Page = { text: string; lower: string; ids: Int32Array; at: number[]; end: number[]; vocab: Map<string, number> };
 
 function toPage(raw: string, chars = MAX_PAGE_CHARS): Page {
   const text = flat(raw).slice(0, chars);
-  const lower = text.toLowerCase();
+  const lower = lowerSameLength(text);
   const vocab = new Map<string, number>();
   const ids: number[] = [];
   const at: number[] = [];
@@ -80,7 +86,7 @@ function toPage(raw: string, chars = MAX_PAGE_CHARS): Page {
  */
 /** index and end: the stretch of page text that matched (the best window when the match fails). */
 function match(p: Page, quote: string): { found: boolean; index: number; end: number } {
-  const q = flat(quote).toLowerCase();
+  const q = lowerSameLength(flat(quote));
   if (!q) return { found: false, index: -1, end: -1 };
   const exact = p.lower.indexOf(q);
   if (exact >= 0) return { found: true, index: exact, end: exact + q.length };
@@ -100,6 +106,7 @@ function match(p: Page, quote: string): { found: boolean; index: number; end: nu
   let best = 0;
   let bestAt = -1;
   let bestEnd = -1;
+  let bestI = -1;
   // Sliding window over page words; overlap = shared words, counting repeats at most as often as the quote has them.
   for (let i = 0; i < p.ids.length; i++) {
     const add = p.ids[i];
@@ -112,7 +119,8 @@ function match(p: Page, quote: string): { found: boolean; index: number; end: nu
       best = overlap;
       bestAt = p.at[Math.max(0, i - qLen + 1)];
       bestEnd = p.end[i];
-    }
+      bestI = i;
+    } else if (overlap === best && bestEnd === p.end[i - 1] && i - bestI <= qLen) bestEnd = p.end[i]; // equally good next windows: keep their trailing words (a "not required"), at most qLen more on a repetitive page
   }
   return { found: best / qLen >= FUZZY_PASS, index: bestAt, end: bestEnd };
 }
@@ -134,7 +142,13 @@ function pieces(quote: string): string[] {
 export function findQuote(page: string | Page, quote: string): { found: boolean; index: number; parts: { text: string; at: number }[] } {
   const p = typeof page === 'string' ? toPage(page) : page;
   const whole = match(p, quote);
-  const onPage = (m: { index: number; end: number }) => ({ text: p.text.slice(m.index, m.end), at: m.index });
+  // Whole page words only: a match inside "unable" must not send "able".
+  const onPage = ({ index, end }: { index: number; end: number }) => {
+    const [lo, hi] = [index - MAX_WIDEN, end + MAX_WIDEN];
+    while (index > lo && inWord(p.text, index - 1)) index--;
+    while (end < hi && inWord(p.text, end)) end++;
+    return { text: p.text.slice(index, end), at: index };
+  };
   if (whole.found) return { ...whole, parts: [onPage(whole)] };
   const none = { ...whole, parts: [] };
   const parts = pieces(quote);
@@ -212,7 +226,7 @@ function site(host: string): string {
  * official: the guide's official domains; a redirect is followed only within the cited site or to one of them, so a login or parking page never stands in for the source.
  * null: the page could not be read. undefined: the request budget ran out first, so the page was never fetched in full (the claim stays "not checked").
  */
-export async function fetchText(url: string, fetch: Deps['fetch'], budget: { left: number }, official: string[] = []): Promise<string | null | undefined> {
+export async function fetchText(url: string, fetch: Deps['fetch'], budget: { left: number }, official: string[] = []): Promise<{ url: string; text: string } | null | undefined> {
   try {
     const signal = AbortSignal.timeout(FETCH_TIMEOUT_MS); // starts now, when this fetch really starts
     let res: Response | undefined;
@@ -240,7 +254,7 @@ export async function fetchText(url: string, fetch: Deps['fetch'], budget: { lef
     }
     const text = htmlToText(await readCapped(res));
     // shortcut: a near-empty page is most likely rendered by JavaScript, so it counts as unreachable; tune if real pages fall below.
-    return text.length >= 200 ? text : null;
+    return text.length >= 200 ? { url, text } : null; // url: after redirects, the page the text really comes from
   } catch {
     return null; // timeout, DNS, TLS: the page could not be re-checked
   }
@@ -321,7 +335,7 @@ export async function verifyGuide(
   const toFetch = urls.filter((u) => !read.has(u)).slice(0, fetches);
   const budget = { left: requests };
   const fetched = await pool(toFetch, PARALLEL_FETCHES, (u) => fetchText(u, deps.fetch, budget, guide.meta.official_domains));
-  const refetched = new Map(toFetch.flatMap((u, i) => (fetched[i] === undefined ? [] : [[u, fetched[i] === null ? null : toPage(fetched[i], pageChars)] as const])));
+  const refetched = new Map(toFetch.flatMap((u, i) => (fetched[i] === undefined ? [] : [[u, fetched[i] === null ? null : toPage(fetched[i].text, pageChars)] as const])));
 
   const outcome = new Map<number, Outcome>();
   const items: { id: string; claim: string; sources: { quotes: string[]; excerpt: string }[] }[] = [];
@@ -393,7 +407,7 @@ export async function verifyGuide(
   for (const { path, claim } of all) await sink({ type: 'verify', path, level: claim.level, verify: claim.verify });
   const count = (v: string) => all.filter(({ claim }) => claim.verify === v).length;
   deps.log('verifier', {
-    claims: todo.length, judged: items.length, fetched: toFetch.length, unreadable_pages: fetched.filter((t) => t === null).length,
+    claims: todo.length, judged: items.length, fetched: fetched.filter((t) => t !== undefined).length, unreadable_pages: fetched.filter((t) => t === null).length,
     split, confirmed: count('confirmed'), downgraded: count('downgraded'), disputed: count('disputed'), unreachable: count('unreachable'), pending: count('pending'), cost_usd,
   });
   return { guide: out, cost_usd, split, split_paths };

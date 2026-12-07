@@ -44,7 +44,7 @@ async function check(url: string, list: Cite[]) {
     }
   }) as typeof fetch;
   const t0 = Date.now();
-  const text = await fetchText(url, spy, { left: 20 }, [...new Set(list.flatMap((c) => c.official))]);
+  const text = (await fetchText(url, spy, { left: 20 }, [...new Set(list.flatMap((c) => c.official))]))?.text ?? null;
   const quotes = list.filter((c) => c.quote.trim());
   const found = text == null ? 0 : quotes.filter((c) => findQuote(text, c.quote).found).length;
   return { url, host: new URL(url).hostname, claims: list.length, slugs: [...new Set(list.map((c) => c.slug))], ms: Date.now() - t0, chars: text?.length ?? null, quotes: quotes.length, found, hops };

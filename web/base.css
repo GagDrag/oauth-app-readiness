@@ -1,36 +1,84 @@
-/* Shared colours and type. Page styles live next to each page. */
+/* Shared tokens, type, controls and motion. Page styles live next to each page.
+   Motion: 150 to 250 ms, ease-out, opacity and transform only, and none at all under prefers-reduced-motion. */
 :root {
   --ink: #1b1f24;
   --muted: #59636e;
   --line: #d0d7de;
   --bg: #ffffff;
+  --surface: #f6f8fa;
   --accent: #0b5cad;
+  --accent-ink: #ffffff;
+  --accent-hover: #094c8f;
   --focus: #e36209;
   --docs: #1a7f37;
   --community: #9a6700;
   --unverified: #59636e;
   --tested: #0b5cad;
+  --danger: #b3261e;
+  --success-bg: #eef8f1;
+  /* Spacing scale: 4, 8, 12, 16, 24, 32, 48 px. */
+  --s-1: 0.25rem;
+  --s-2: 0.5rem;
+  --s-3: 0.75rem;
+  --s-4: 1rem;
+  --s-5: 1.5rem;
+  --s-6: 2rem;
+  --s-7: 3rem;
+  --r-sm: 0.375rem;
+  --r-md: 0.5rem;
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --t-fast: 150ms;
+  --t-base: 200ms;
   font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   line-height: 1.5;
   color: var(--ink);
   background: var(--bg);
+  accent-color: var(--accent);
+  caret-color: var(--accent);
+  -webkit-text-size-adjust: 100%;
 }
 /* Guide data (URLs, scopes, long words) must never widen a page: any text may break where it has to.
    Tables keep normal wrapping and scroll inside their own .table-wrap instead. */
 body { margin: 0; overflow-wrap: anywhere; }
-table { overflow-wrap: normal; }
-main, .site-nav { max-width: 60rem; margin: 0 auto; padding: 0 1rem; }
-.site-nav { padding-top: 1rem; }
-/* inline-block with padding so each nav link is a tap target at least 24 px tall at any width */
-.site-nav a { margin-right: 1rem; display: inline-block; padding-block: 0.25rem; }
-a { color: var(--accent); }
+table { overflow-wrap: normal; font-variant-numeric: tabular-nums; }
+::selection { background: #cfe3fa; color: var(--ink); }
+main, .site-nav { max-width: 60rem; margin: 0 auto; padding: 0 var(--s-4); }
+main { padding-bottom: var(--s-7); }
+h1, h2, h3 { line-height: 1.25; text-wrap: balance; }
+h1 { font-size: 1.75rem; margin-block: var(--s-5) var(--s-3); letter-spacing: -0.01em; }
+@media (max-width: 30rem) { h1 { font-size: 1.5rem; } }
+a { color: var(--accent); text-underline-offset: 0.15em; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 2px; }
 :focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.muted { color: var(--muted); }
+
+/* Site header: the three places, the current one marked by a bar under its word (aria-current from NavLink). */
+.site-header { border-bottom: 1px solid var(--line); }
+.site-nav { display: flex; flex-wrap: wrap; align-items: center; gap: 0 var(--s-5); padding-block: var(--s-2); }
+/* inline-block with padding so each nav link is a tap target at least 24 px tall at any width */
+.site-nav a { display: inline-block; padding-block: var(--s-1); color: var(--ink); text-decoration: none; font-weight: 500; box-shadow: inset 0 -2px 0 transparent; transition: color var(--t-fast) var(--ease-out); }
+.site-nav a:hover { color: var(--accent); }
+.site-nav a[aria-current='page'] { box-shadow: inset 0 -2px 0 var(--accent); }
+
+/* Buttons: one outline style and one filled primary, the only filled control in any view. */
+.btn { display: inline-flex; align-items: center; gap: var(--s-2); min-block-size: 2.5rem; padding: var(--s-1) var(--s-4); font: inherit; font-weight: 500; line-height: 1.25; color: var(--ink); background: var(--bg); border: 1px solid var(--ink); border-radius: var(--r-sm); cursor: pointer; text-decoration: none; transition: background-color var(--t-fast) var(--ease-out), border-color var(--t-fast) var(--ease-out), transform 90ms var(--ease-out); }
+.btn:hover { background: var(--surface); }
+.btn-primary { color: var(--accent-ink); background: var(--accent); border-color: var(--accent); }
+.btn-primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
+.btn-quiet { border-color: var(--muted); }
+.btn svg { flex: none; width: 1rem; height: 1rem; }
+@media (prefers-reduced-motion: no-preference) {
+  .btn:active { transform: translateY(1px) scale(0.985); }
+}
+
 .level { font-size: 0.8rem; border: 1px solid currentColor; border-radius: 0.25rem; padding: 0 0.25rem; margin-right: 0.25rem; }
 .level-docs { color: var(--docs); }
 .level-community { color: var(--community); }
 .level-unverified { color: var(--unverified); }
 .level-tested { color: var(--tested); }
+
 @media print {
-  .site-nav, button { display: none; }
+  .site-header, button { display: none; }
   a[href^='http']::after { content: ' (' attr(href) ')'; font-size: 0.8em; }
 }

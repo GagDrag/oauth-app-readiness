@@ -29,7 +29,8 @@ export function normalise(query: string): Normalised {
 
   let name = q.replace(/^[a-z][a-z0-9+.-]*:\/\//i, '').split(/[/?#]/)[0].split(':')[0].replace(/^www\./i, '');
   // A local host or an IP address is never an app, and a run for it would only spend.
-  if (/^localhost$/i.test(name.trim()) || /^\d+(\.\d+){3}$/.test(name.trim())) return { error: 'Type an app name or a URL.' };
+  const host = name.trim().replace(/\.$/, ''); // "localhost." is localhost
+  if (/(^|\.)localhost(\.localdomain)?$/i.test(host) || /^\d+(\.\d+){3}$/.test(host)) return { error: 'Type an app name or a URL.' };
   // A host: keep the label before the TLD (mail.google.com -> google, freee.co.jp -> freee).
   // shortcut: two-part suffixes are matched by shape, as agent/levels.ts does (co.uk, com.au, ...); use the Public Suffix List if a real one slips through.
   const fromHost = name.includes('.') && !name.includes(' ');

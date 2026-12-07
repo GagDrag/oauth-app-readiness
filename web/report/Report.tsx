@@ -32,6 +32,9 @@ function Checks({ title, checks, corrected = false }: { title: string; checks: H
       {checks.length === 0 ? (
         <p className="muted">None.</p>
       ) : (
+        // Hundreds of checks: closed by default so the page stays short enough to scan (and to screenshot whole).
+        <details>
+          <summary>Show the {checks.length} checks</summary>
         <ul className="checks">
           {checks.map((c, i) => (
             <li key={i}>
@@ -50,6 +53,7 @@ function Checks({ title, checks, corrected = false }: { title: string; checks: H
             </li>
           ))}
         </ul>
+        </details>
       )}
     </section>
   );
@@ -68,7 +72,7 @@ export default function Report() {
       )}
       <h1>Verification report</h1>
       <p className="headline">
-        <strong>{head.verdict}</strong>
+        <strong className={head.verdict === 'Pass' ? 'verdict-true' : head.verdict === 'Fail' ? 'verdict-false' : undefined}>{head.verdict}</strong>
         {head.note && ` (${head.note})`}
         {report.eval_run ? '.' : ': no eval run is recorded yet.'} Report updated {report.updated_on}. Eval run date: {head.date}. Spent: {head.spent}. Retries:{' '}
         {head.retries}. Split votes: {head.splitVotes}. Dropped judge votes: {head.droppedVotes}.

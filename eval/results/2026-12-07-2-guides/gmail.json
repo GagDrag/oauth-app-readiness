@@ -1,0 +1,902 @@
+{
+  "meta": {
+    "schema_version": 1,
+    "slug": "gmail",
+    "app": "Gmail",
+    "toolkit": "gmail",
+    "composio_status": "managed_caveat",
+    "badge": "agent_generated",
+    "checked_on": "2026-12-07",
+    "not_found": [
+      {
+        "section": "traction_gate",
+        "what": "Any install or customer count required before review, and any marketplace listing requirement for Gmail OAuth apps",
+        "checked": [
+          "https://support.google.com/cloud/answer/13464321",
+          "https://support.google.com/cloud/answer/13463817"
+        ]
+      },
+      {
+        "section": "listing",
+        "what": "Marketplace listing requirement for Gmail OAuth apps",
+        "checked": [
+          "https://developers.google.com/workspace/gmail/api/auth/scopes",
+          "https://support.google.com/cloud/answer/13464321"
+        ]
+      },
+      {
+        "section": "upcoming",
+        "what": "Dated upcoming changes to Google's OAuth verification or CASA process",
+        "checked": [
+          "https://support.google.com/cloud/answer/13465431",
+          "https://support.google.com/cloud/answer/13463817"
+        ]
+      },
+      {
+        "section": "limited",
+        "what": "Time to move from own account to limited stage; Google documents no wait, but I found no stated time",
+        "checked": [
+          "https://support.google.com/cloud/answer/13463817",
+          "https://docs.composio.dev/toolkits/gmail.md"
+        ]
+      },
+      {
+        "section": "unlimited",
+        "what": "Google's official security assessment duration and the restricted-scope verification page, which I could not fetch",
+        "checked": [
+          "https://developers.google.com/identity/protocols/oauth2/production-readiness/restricted-scope-verification",
+          "https://support.google.com/cloud/answer/13465431"
+        ]
+      }
+    ],
+    "field_notes": [],
+    "official_domains": [
+      "developers.google.com",
+      "support.google.com",
+      "console.cloud.google.com",
+      "appdefensealliance.dev",
+      "docs.composio.dev"
+    ],
+    "run": {
+      "model": "claude-sonnet-5-5",
+      "cost_usd": 0.2899799,
+      "seconds": 67.8
+    }
+  },
+  "body": {
+    "summary": {
+      "text": "Gmail's default scopes include restricted ones, so unlimited use needs Google verification plus an annual security assessment. Google gives 6 weeks as the expected time for restricted scope verification and does not guarantee it.",
+      "level": "unverified",
+      "sources": [
+        {
+          "url": "https://developers.google.com/workspace/gmail/api/auth/scopes",
+          "quote": "|\n\n### Restricted scopes\n\n| Scope code                                               | Description                                                                                                                                                                                                                                                                            |\n| -------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |\n| `https://mail.google.com/`                               | Read, compose, send, and permanently delete all your email from Gmail.<br>**Note:** Request this scope only if your application needs to immediately and permanently delete threads and messages, bypassing the trash. "
+        },
+        {
+          "url": "https://support.google.com/cloud/answer/13463817",
+          "quote": "| Type of Verification          | Purpose                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   | Expected time of completion* |\n| ----------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------- |\n| Brand Verification            | Ensure that an app accurately represents its identity and intent per the [Google API policy](https://developers.google.com/terms/api-services-user-data-policy) by verifying the logo, display name, URLs, domain ownership, etc.                                                                                                                                                                                                                                                                                         | 2-3 Business days            |\n| Sensitive Scope Verification  | Ensure that an app’s usage of sensitive scopes is not deceptive and in alignment with the appropriate use case, limited use, and minimum scope requirements, to protect user data  per the [Google API policy](https://developers.google.com/terms/api-services-user-data-policy) and the [Additional Requirements for Specific API Scopes](https://developers.google.com/terms/api-services-user-data-policy#additional_requirements_for_specific_api_scopes).                                                           | 10 Business days             |\n| Restricted Scope Verification | Ensure that an app does not misuse user data obtained using restricted scopes per the [Google API policy](https://developers.google.com/terms/api-services-user-data-policy) and the [Additional Requirements for Specific API Scopes](https://developers.google.com/terms/api-services-user-data-policy#additional_requirements_for_specific_api_scopes). "
+        },
+        {
+          "url": "https://support.google.com/cloud/answer/13463817",
+          "quote": "| 6 weeks                      |\n\n \n\n*** Please note that these estimates are not guaranteed** and will vary based on developer responsiveness\n\n## What happens if my app gets rejected from the verification process?\n\n"
+        },
+        {
+          "url": "https://support.google.com/cloud/answer/13464321",
+          "quote": "Security Assessment ( For restricted scopes only)**\n\nApps requesting access to *restricted scopes* must meet the additional requirement of secure data handling by submitting to an annual security assessment from a Google empanelled group of security assessors. "
+        },
+        {
+          "url": "https://support.google.com/cloud/answer/13465431",
+          "quote": "**\n\nA security assessment is the final step of the restricted scopes review process. "
+        }
+      ],
+      "checked_on": "2026-12-07",
+      "verify": "downgraded"
+    },
+    "tracks": [
+      {
+        "name": "Multi-user product with Composio default scopes (restricted)",
+        "scopes": [
+          "https://mail.google.com/",
+          "userinfo.email",
+          "userinfo.profile",
+          "contacts.readonly",
+          "contacts.other.readonly",
+          "user.emails.read"
+        ],
+        "difficulty": "heavy_review",
+        "cost_to_unlimited": "unknown",
+        "stages": {
+          "own_account": {
+            "band": "minutes",
+            "time": {
+              "text": "No review: an Internal app for your own Workspace organization avoids verification",
+              "level": "docs",
+              "sources": [
+                {
+                  "url": "https://support.google.com/cloud/answer/13463817",
+                  "quote": "If your app is only for your organization or Google Workspace domain, you can mark it as internal-only in the OAuth consent screen configuration:\n\n1. "
+                },
+                {
+                  "url": "https://support.google.com/cloud/answer/13463817",
+                  "quote": "Under **User type**, select **Internal**, and then click **Save**.\n\n"
+                }
+              ],
+              "checked_on": "2026-12-07",
+              "verify": "confirmed"
+            },
+            "conditions": [
+              {
+                "text": "An Internal app limits sign-in to accounts in your own Google Workspace organization.",
+                "level": "docs",
+                "sources": [
+                  {
+                    "url": "https://docs.composio.dev/toolkits/gmail.md",
+                    "quote": "**Internal** limits sign-in to accounts in your Google Workspace organization. "
+                  }
+                ],
+                "checked_on": "2026-12-07",
+                "verify": "confirmed"
+              }
+            ]
+          },
+          "limited": {
+            "band": "minutes",
+            "time": {
+              "text": "No review: publishing an External app lets any Google account connect, but it does not verify the app",
+              "level": "community",
+              "sources": [
+                {
+                  "url": "https://docs.composio.dev/toolkits/gmail.md",
+                  "quote": "- To let any Google account connect, publish the app under **Audience**. Publishing doesn't verify the app.\n"
+                }
+              ],
+              "checked_on": "2026-12-07",
+              "verify": "confirmed"
+            },
+            "conditions": [
+              {
+                "text": "Google says unverified apps that access restricted or sensitive scopes have a 100 new-user cap.",
+                "level": "docs",
+                "sources": [
+                  {
+                    "url": "https://support.google.com/cloud/answer/13463817",
+                    "quote": "To protect users and Google systems from abuse, unverified apps that are accessing restricted or sensitive scopes have a 100 new-user cap restriction. "
+                  }
+                ],
+                "checked_on": "2026-12-07",
+                "verify": "confirmed"
+              },
+              {
+                "text": "Google says the user cap applies over the whole lifetime of the project and cannot be reset or changed.",
+                "level": "docs",
+                "sources": [
+                  {
+                    "url": "https://support.google.com/cloud/answer/13463817",
+                    "quote": "Please note the user cap applies over the entire lifetime of the project, and it cannot be reset or changed. "
+                  }
+                ],
+                "checked_on": "2026-12-07",
+                "verify": "confirmed"
+              },
+              {
+                "text": "Once the cap is exhausted, Google sign-in can be disabled for users, and unverified users see the unverified app screen.",
+                "level": "docs",
+                "sources": [
+                  {
+                    "url": "https://support.google.com/cloud/answer/13463817",
+                    "quote": "Failure to get your app verified before making requests to sensitive or restricted scopes will result in your project's 100 new-user cap eventually getting exhausted and Google sign-in being disabled for your users. "
+                  }
+                ],
+                "checked_on": "2026-12-07",
+                "verify": "confirmed"
+              }
+            ]
+          },
+          "unlimited": {
+            "band": "weeks",
+            "time": {
+              "text": "Google's FAQ gives an expected 6 weeks for restricted scope verification, not guaranteed",
+              "level": "docs",
+              "sources": [
+                {
+                  "url": "https://support.google.com/cloud/answer/13463817",
+                  "quote": "| Type of Verification          | Purpose                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   | Expected time of completion* |\n| ----------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------- |\n| Brand Verification            | Ensure that an app accurately represents its identity and intent per the [Google API policy](https://developers.google.com/terms/api-services-user-data-policy) by verifying the logo, display name, URLs, domain ownership, etc.                                                                                                                                                                                                                                                                                         | 2-3 Business days            |\n| Sensitive Scope Verification  | Ensure that an app’s usage of sensitive scopes is not deceptive and in alignment with the appropriate use case, limited use, and minimum scope requirements, to protect user data  per the [Google API policy](https://developers.google.com/terms/api-services-user-data-policy) and the [Additional Requirements for Specific API Scopes](https://developers.google.com/terms/api-services-user-data-policy#additional_requirements_for_specific_api_scopes).                                                           | 10 Business days             |\n| Restricted Scope Verification | Ensure that an app does not misuse user data obtained using restricted scopes per the [Google API policy](https://developers.google.com/terms/api-services-user-data-policy) and the [Additional Requirements for Specific API Scopes](https://developers.google.com/terms/api-services-user-data-policy#additional_requirements_for_specific_api_scopes). "
+                },
+                {
+                  "url": "https://support.google.com/cloud/answer/13463817",
+                  "quote": "| 6 weeks                      |\n\n \n\n*** Please note that these estimates are not guaranteed** and will vary based on developer responsiveness\n\n## What happens if my app gets rejected from the verification process?\n\n"
+                }
+              ],
+              "checked_on": "2026-12-07",
+              "verify": "confirmed"
+            },
+            "conditions": [
+              {
+                "text": "Restricted-scope apps must also pass an annual security assessment from a Google-empanelled assessor, and Google calls it the final step of the review.",
+                "level": "docs",
+                "sources": [
+                  {
+                    "url": "https://support.google.com/cloud/answer/13464321",
+                    "quote": "Security Assessment ( For restricted scopes only)**\n\nApps requesting access to *restricted scopes* must meet the additional requirement of secure data handling by submitting to an annual security assessment from a Google empanelled group of security assessors. "
+                  },
+                  {
+                    "url": "https://support.google.com/cloud/answer/13465431",
+                    "quote": "**\n\nA security assessment is the final step of the restricted scopes review process. "
+                  }
+                ],
+                "checked_on": "2026-12-07",
+                "verify": "confirmed"
+              },
+              {
+                "text": "A third-party guide says the whole cycle commonly takes six to twelve weeks for a first-time submitter.",
+                "level": "unverified",
+                "sources": [
+                  {
+                    "url": "https://www.explosion.com/210203/gmail-api-integration-guide-oauth-scopes-and-casa/",
+                    "quote": "For a first-time submitter the full cycle (brand verification, then the security assessment itself, then remediating whatever it flags) commonly runs ..."
+                  }
+                ],
+                "checked_on": "2026-12-07",
+                "verify": "downgraded"
+              }
+            ]
+          }
+        },
+        "traction_gate": []
+      },
+      {
+        "name": "Narrower scopes (sensitive, such as gmail.send)",
+        "scopes": [
+          "gmail.send"
+        ],
+        "difficulty": "review_for_public_use",
+        "cost_to_unlimited": "unknown",
+        "stages": {
+          "own_account": {
+            "band": "minutes",
+            "time": {
+              "text": "No review: an Internal app for your own Workspace organization avoids verification",
+              "level": "docs",
+              "sources": [
+                {
+                  "url": "https://support.google.com/cloud/answer/13463817",
+                  "quote": "If your app is only for your organization or Google Workspace domain, you can mark it as internal-only in the OAuth consent screen configuration:\n\n1. "
+                },
+                {
+                  "url": "https://support.google.com/cloud/answer/13463817",
+                  "quote": "Under **User type**, select **Internal**, and then click **Save**.\n\n"
+                }
+              ],
+              "checked_on": "2026-12-07",
+              "verify": "confirmed"
+            },
+            "conditions": []
+          },
+          "limited": {
+            "band": "minutes",
+            "time": {
+              "text": "No review: publishing an External app lets any Google account connect, but it does not verify the app",
+              "level": "community",
+              "sources": [
+                {
+                  "url": "https://docs.composio.dev/toolkits/gmail.md",
+                  "quote": "- To let any Google account connect, publish the app under **Audience**. Publishing doesn't verify the app.\n"
+                }
+              ],
+              "checked_on": "2026-12-07",
+              "verify": "confirmed"
+            },
+            "conditions": [
+              {
+                "text": "Google says unverified apps that access restricted or sensitive scopes have a 100 new-user cap.",
+                "level": "docs",
+                "sources": [
+                  {
+                    "url": "https://support.google.com/cloud/answer/13463817",
+                    "quote": "To protect users and Google systems from abuse, unverified apps that are accessing restricted or sensitive scopes have a 100 new-user cap restriction. "
+                  }
+                ],
+                "checked_on": "2026-12-07",
+                "verify": "confirmed"
+              }
+            ]
+          },
+          "unlimited": {
+            "band": "days",
+            "time": {
+              "text": "Google's FAQ gives an expected 10 business days for sensitive scope verification, not guaranteed",
+              "level": "docs",
+              "sources": [
+                {
+                  "url": "https://support.google.com/cloud/answer/13463817",
+                  "quote": "| Type of Verification          | Purpose                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   | Expected time of completion* |\n| ----------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------- |\n| Brand Verification            | Ensure that an app accurately represents its identity and intent per the [Google API policy](https://developers.google.com/terms/api-services-user-data-policy) by verifying the logo, display name, URLs, domain ownership, etc.                                                                                                                                                                                                                                                                                         | 2-3 Business days            |\n| Sensitive Scope Verification  | Ensure that an app’s usage of sensitive scopes is not deceptive and in alignment with the appropriate use case, limited use, and minimum scope requirements, to protect user data  per the [Google API policy](https://developers.google.com/terms/api-services-user-data-policy) and the [Additional Requirements for Specific API Scopes](https://developers.google.com/terms/api-services-user-data-policy#additional_requirements_for_specific_api_scopes).                                                           | 10 Business days             |\n| Restricted Scope Verification | Ensure that an app does not misuse user data obtained using restricted scopes per the [Google API policy](https://developers.google.com/terms/api-services-user-data-policy) and the [Additional Requirements for Specific API Scopes](https://developers.google.com/terms/api-services-user-data-policy#additional_requirements_for_specific_api_scopes). "
+                },
+                {
+                  "url": "https://support.google.com/cloud/answer/13463817",
+                  "quote": "| 6 weeks                      |\n\n \n\n*** Please note that these estimates are not guaranteed** and will vary based on developer responsiveness\n\n## What happens if my app gets rejected from the verification process?\n\n"
+                }
+              ],
+              "checked_on": "2026-12-07",
+              "verify": "confirmed"
+            },
+            "conditions": []
+          }
+        },
+        "traction_gate": []
+      }
+    ],
+    "composio": {
+      "today": {
+        "text": "Use the Composio managed Gmail app to start. It can show \"App is blocked\" if scopes beyond the approved ones are added, and the fix is your own verified Google OAuth app.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/gmail.md",
+            "quote": "---\ncanonical_url: \"https://docs.composio.dev/toolkits/gmail\"\nmarkdown_url: \"https://docs.composio.dev/toolkits/gmail.md\"\nproduct: \"platform\"\nversion: null\nlast_updated: null\n---\n\n# Gmail\n\nGmail is Google’s email service, featuring spam protection, search functions, and seamless integration with other G Suite apps for productivity\n\n- **Category:** email\n- **Auth:** OAUTH2, S2S_OAUTH2\n- **Composio-managed OAuth available?** Yes\n- **Tools:** 63\n- **Triggers:** 2\n- **Slug:** `GMAIL`\n- **Version:** 20261125_00\n\n## Frequently Asked Questions\n\n### How do I set up custom Google OAuth credentials for Gmail?\n\n"
+          },
+          {
+            "url": "https://docs.composio.dev/toolkits/gmail.md",
+            "quote": "Google can block consent when the OAuth client requests scopes that Google hasn't approved for that client. This can happen after you add scopes beyond the defaults.\n\n"
+          },
+          {
+            "url": "https://docs.composio.dev/toolkits/gmail.md",
+            "quote": "If a user on Composio-managed Gmail auth hits Google's \"app is blocked\" / unverified-app screen after adding `gmail.settings.basic`, use your own Google OAuth app verified for `https://www.googleapis.com/auth/gmail.settings.basic`, then reconnect.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "downgraded"
+      },
+      "move_when": {
+        "text": "Move to your own app when you need scopes beyond the managed app's approved ones, or a dedicated API quota.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/gmail.md",
+            "quote": "Google can block consent when the OAuth client requests scopes that Google hasn't approved for that client. This can happen after you add scopes beyond the defaults.\n\n"
+          },
+          {
+            "url": "https://docs.composio.dev/toolkits/gmail.md",
+            "quote": "If a user on Composio-managed Gmail auth hits Google's \"app is blocked\" / unverified-app screen after adding `gmail.settings.basic`, use your own Google OAuth app verified for `https://www.googleapis.com/auth/gmail.settings.basic`, then reconnect.\n\n"
+          },
+          {
+            "url": "https://docs.composio.dev/toolkits/gmail.md",
+            "quote": "If you're using Composio's default OAuth app, you share that quota with other users, which can cause limits to be hit faster. Use your own OAuth app credentials to get a dedicated quota, and add exponential backoff and retries to handle transient rate limits.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      "own_vs_managed": {
+        "text": "Your own app gives a dedicated quota, while the managed app shares quota with other users. Your own app needs Google verification, and moving off the managed app forces every user to reconnect.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/gmail.md",
+            "quote": "If you're using Composio's default OAuth app, you share that quota with other users, which can cause limits to be hit faster. Use your own OAuth app credentials to get a dedicated quota, and add exponential backoff and retries to handle transient rate limits.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "downgraded"
+      }
+    },
+    "cost": [
+      {
+        "text": "Google says it charges no fee for the security assessment, and the cost is agreed between the developer and an independent CASA assessor.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://support.google.com/cloud/answer/13463817",
+            "quote": "Google does not charge the developer any fees for security assessment.  \n"
+          },
+          {
+            "url": "https://support.google.com/cloud/answer/13463817",
+            "quote": "The cost for such a service is agreed on between the developer and the assessor without any involvement from Google. "
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "Google says an app in scope for the free Tier 2 assessment that chooses to use an authorized assessor must pay that assessor directly.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://support.google.com/cloud/answer/13463817",
+            "quote": "If you are in scope for the free tier 2 assessment and choose to reachout to the authorized assessors you will be required to pay the authorized assessor directly.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "A third-party blog says the assessment is paid, and another says Tier 3 costs thousands of dollars; Google does not publish a price.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://meetorbis.com/blog/how-we-passed-google-casa-tier-2-with-claude",
+            "quote": "But **gmail.readonly is a restricted scope, which triggers Tier 3**: a full penetration test that costs thousands of dollars and takes weeks.\n\n"
+          },
+          {
+            "url": "https://imisofts.com/blog/google-oauth-verification-restricted-scopes/",
+            "quote": "**Restricted scopes, which include reading a Gmail inbox, add a third-party security assessment** that you pay for, wait six weeks for, and repeat eve..."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "downgraded"
+      }
+    ],
+    "listing": [],
+    "customer_approval": [
+      {
+        "text": "Composio says a Workspace admin's app access policy can block sign-in, so a customer-side admin may need to allow the app.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/gmail.md",
+            "quote": "- If Google blocks sign-in, check the app's audience, the test user list, the requested scopes, and your Workspace admin's app access policy.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      }
+    ],
+    "steps": [
+      {
+        "actor": "you",
+        "stage": "own_account",
+        "time": "minutes",
+        "claim": {
+          "text": "Enable the Gmail API, configure Branding, Audience and Data Access scopes, and create a Web application OAuth client.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://docs.composio.dev/toolkits/gmail.md",
+              "quote": "Go to **APIs & Services** → **Library**, search for **Gmail API**, and click **Enable**. "
+            },
+            {
+              "url": "https://docs.composio.dev/toolkits/gmail.md",
+              "quote": "Go to **Google Auth Platform** → **Branding**. "
+            },
+            {
+              "url": "https://docs.composio.dev/toolkits/gmail.md",
+              "quote": "Under **Audience**, choose the user type. "
+            },
+            {
+              "url": "https://docs.composio.dev/toolkits/gmail.md",
+              "quote": "Under **Data Access**, click **Add or remove scopes** and add the scopes your auth config will request (see **Scopes** below). "
+            },
+            {
+              "url": "https://docs.composio.dev/toolkits/gmail.md",
+              "quote": "Under **Clients**, click **Create client**. "
+            },
+            {
+              "url": "https://docs.composio.dev/toolkits/gmail.md",
+              "quote": "Choose **OAuth 2.0** and **Your Own Credentials**. "
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "actor": "agent",
+        "stage": "own_account",
+        "time": "minutes",
+        "claim": {
+          "text": "Create the Composio auth config with your own credentials; Composio documents programmatic auth config creation. Use the default redirect URI from the auth fields on Composio's toolkit page and confirm the auth config form shows the same one.",
+          "level": "unverified",
+          "sources": [
+            {
+              "url": "https://docs.composio.dev/toolkits/gmail.md",
+              "quote": "Go to **APIs & Services** → **Library**, search for **Gmail API**, and click **Enable**. "
+            },
+            {
+              "url": "https://docs.composio.dev/toolkits/gmail.md",
+              "quote": "Go to **Google Auth Platform** → **Branding**. "
+            },
+            {
+              "url": "https://docs.composio.dev/toolkits/gmail.md",
+              "quote": "Under **Audience**, choose the user type. "
+            },
+            {
+              "url": "https://docs.composio.dev/toolkits/gmail.md",
+              "quote": "Under **Data Access**, click **Add or remove scopes** and add the scopes your auth config will request (see **Scopes** below). "
+            },
+            {
+              "url": "https://docs.composio.dev/toolkits/gmail.md",
+              "quote": "Under **Clients**, click **Create client**. "
+            },
+            {
+              "url": "https://docs.composio.dev/toolkits/gmail.md",
+              "quote": "Choose **OAuth 2.0** and **Your Own Credentials**. "
+            },
+            {
+              "url": "https://docs.composio.dev/toolkits/gmail.md",
+              "quote": "If you're creating auth configs programmatically, see the [programmatic auth config guide](/docs/authentication/programmatic-auth-configs).\n\n"
+            },
+            {
+              "url": "https://docs.composio.dev/toolkits/gmail.md",
+              "quote": "Share your Pub/Sub details with Composio by [updating the endpoint](/docs/setting-up-triggers/custom-oauth-webhooks#updating-an-endpoint), a `PATCH` or `composio.webhooks.endpoints.update()` in the SDKs. "
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "downgraded"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "limited",
+        "time": "minutes",
+        "claim": {
+          "text": "Publish the External app under Audience so any Google account can connect, up to the 100 new-user cap.",
+          "level": "community",
+          "sources": [
+            {
+              "url": "https://docs.composio.dev/toolkits/gmail.md",
+              "quote": "- To let any Google account connect, publish the app under **Audience**. Publishing doesn't verify the app.\n"
+            },
+            {
+              "url": "https://support.google.com/cloud/answer/13463817",
+              "quote": "To protect users and Google systems from abuse, unverified apps that are accessing restricted or sensitive scopes have a 100 new-user cap restriction. "
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "unlimited",
+        "time": "unknown",
+        "claim": {
+          "text": "Verify domain ownership in Google Search Console, and prepare the homepage, privacy policy and demo video.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://support.google.com/cloud/answer/13464321",
+              "quote": "Homepage Requirements**\n\nYour app homepage must meet the following requirements:\n\n- The homepage must be hosted on a verified domain you own\n- The homepage must accurately represent and identify your app or brand\n- The homepage must describe your app’s functionality to its users. Your homepage can not be only a login page\n- You must add the link of your privacy policy to your homepage and this link should match the link you added on your OAuth consent screen configuration\n\n#### **2. "
+            },
+            {
+              "url": "https://support.google.com/cloud/answer/13464321",
+              "quote": "Verify Domain Ownership**\n\n- You must verify that you own all domains listed in your [Authorized domains section](https://developers.google.com/identity/protocols/oauth2/production-readiness/brand-verification#authorized-domains) of the OAuth consent screen editor.\n- An account [listed as a project owner](https://support.google.com/webmasters/answer/7687615) or editor on your GCP account must verify ownership of the authorized domain using [Google Search Console](https://search.google.com/search-console/about). "
+            },
+            {
+              "url": "https://support.google.com/cloud/answer/13464321",
+              "quote": "In order to do this, we ask you to provide a link to a demonstration video of your app when submitting your app for verification. The video must meet the following requirements:\n\n- Must show the end-to-end flow of your app including the OAuth grant process\n- Must show the same application you have submitted for verification (including app name, branding)\n- Show the complete [OAuth Consent Screen](https://developers.google.com/identity/openid-connect/openid-connect#consentpageexperience)**. The consent screen must also show the same exact scopes you are requesting** (or you have already been verified for) when you submit your app for re-verification. "
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "unlimited",
+        "time": "minutes",
+        "claim": {
+          "text": "Submit for verification from the Cloud Console OAuth consent screen.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://support.google.com/cloud/answer/13463817",
+              "quote": "On the Cloud Console [OAuth consent screen](https://console.cloud.google.com/apis/credentials/consent) page, select the sensitive or restricted scopes you’re requesting access to and click Submit for Verification. "
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "actor": "wait",
+        "stage": "unlimited",
+        "time": "6 weeks expected",
+        "claim": {
+          "text": "Wait for restricted scope verification; Google's FAQ gives 6 weeks and says it is not guaranteed.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://support.google.com/cloud/answer/13463817",
+              "quote": "| Type of Verification          | Purpose                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   | Expected time of completion* |\n| ----------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------- |\n| Brand Verification            | Ensure that an app accurately represents its identity and intent per the [Google API policy](https://developers.google.com/terms/api-services-user-data-policy) by verifying the logo, display name, URLs, domain ownership, etc.                                                                                                                                                                                                                                                                                         | 2-3 Business days            |\n| Sensitive Scope Verification  | Ensure that an app’s usage of sensitive scopes is not deceptive and in alignment with the appropriate use case, limited use, and minimum scope requirements, to protect user data  per the [Google API policy](https://developers.google.com/terms/api-services-user-data-policy) and the [Additional Requirements for Specific API Scopes](https://developers.google.com/terms/api-services-user-data-policy#additional_requirements_for_specific_api_scopes).                                                           | 10 Business days             |\n| Restricted Scope Verification | Ensure that an app does not misuse user data obtained using restricted scopes per the [Google API policy](https://developers.google.com/terms/api-services-user-data-policy) and the [Additional Requirements for Specific API Scopes](https://developers.google.com/terms/api-services-user-data-policy#additional_requirements_for_specific_api_scopes). "
+            },
+            {
+              "url": "https://support.google.com/cloud/answer/13463817",
+              "quote": "| 6 weeks                      |\n\n \n\n*** Please note that these estimates are not guaranteed** and will vary based on developer responsiveness\n\n## What happens if my app gets rejected from the verification process?\n\n"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "unlimited",
+        "time": "unknown",
+        "claim": {
+          "text": "Complete the annual security assessment once Google's Trust and Safety team contacts you to start it.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://support.google.com/cloud/answer/13464321",
+              "quote": "Security Assessment ( For restricted scopes only)**\n\nApps requesting access to *restricted scopes* must meet the additional requirement of secure data handling by submitting to an annual security assessment from a Google empanelled group of security assessors. "
+            },
+            {
+              "url": "https://support.google.com/cloud/answer/13465431",
+              "quote": "**\n\nA security assessment is the final step of the restricted scopes review process. "
+            },
+            {
+              "url": "https://support.google.com/cloud/answer/13465431",
+              "quote": "If your application requires access to restricted scopes, the Google Trust and Safety team will contact you when it is time to initiate the security assessment process.\n\n"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      }
+    ],
+    "requirements": [
+      {
+        "item": "Homepage on a verified domain with a matching privacy policy link",
+        "need": "required",
+        "claim": {
+          "text": "Brand verification requires a homepage on a verified domain that is not only a login page, and the homepage must link a privacy policy that matches the one on the consent screen.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://support.google.com/cloud/answer/13464321",
+              "quote": "Homepage Requirements**\n\nYour app homepage must meet the following requirements:\n\n- The homepage must be hosted on a verified domain you own\n- The homepage must accurately represent and identify your app or brand\n- The homepage must describe your app’s functionality to its users. Your homepage can not be only a login page\n- You must add the link of your privacy policy to your homepage and this link should match the link you added on your OAuth consent screen configuration\n\n#### **2. "
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "item": "Domain ownership in Google Search Console",
+        "need": "required",
+        "claim": {
+          "text": "Google requires you to verify ownership of every authorized domain through Google Search Console, using an account that is a project owner or editor.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://support.google.com/cloud/answer/13464321",
+              "quote": "Verify Domain Ownership**\n\n- You must verify that you own all domains listed in your [Authorized domains section](https://developers.google.com/identity/protocols/oauth2/production-readiness/brand-verification#authorized-domains) of the OAuth consent screen editor.\n- An account [listed as a project owner](https://support.google.com/webmasters/answer/7687615) or editor on your GCP account must verify ownership of the authorized domain using [Google Search Console](https://search.google.com/search-console/about). "
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "item": "Demo video",
+        "need": "required",
+        "claim": {
+          "text": "Sensitive and restricted scope apps must submit a demo video showing the end-to-end flow, including the OAuth grant and the full consent screen with the exact scopes requested.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://support.google.com/cloud/answer/13464321",
+              "quote": "In order to do this, we ask you to provide a link to a demonstration video of your app when submitting your app for verification. The video must meet the following requirements:\n\n- Must show the end-to-end flow of your app including the OAuth grant process\n- Must show the same application you have submitted for verification (including app name, branding)\n- Show the complete [OAuth Consent Screen](https://developers.google.com/identity/openid-connect/openid-connect#consentpageexperience)**. The consent screen must also show the same exact scopes you are requesting** (or you have already been verified for) when you submit your app for re-verification. "
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "item": "Use-case review, Limited Use rules and scope justification",
+        "need": "required",
+        "claim": {
+          "text": "Sensitive and restricted scope apps must pass an appropriate-use-case review, follow the Limited Use rules, and justify why narrower scopes would not work.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://support.google.com/cloud/answer/13464321",
+              "quote": "Scopes access is only permitted for limited app types**\n\nApps can request access to ***sensitive*** or **restricted** scopes data only for appropriate use cases\n\nDuring an app’s review process the functionality of an app is reviewed to determine if it can be considered an appropriate use case\n\nHere are few examples, to help understand what an appropriate use case may constitute:\n\n- [**Gmail**](https://developers.google.com/gmail/api/policy#appropriate_access_to_and_use_of_googles)\n- [**Google Drive**](https://developers.google.com/drive/api/policy#appropriate_access_to_and_use_ofs)\n- [**Google Fit**](https://developers.google.com/fit/policy#appropriate_access_to_and_use_of_google_fit_apis)\n- [**Google Photos**](https://developers.google.com/photos/library/guides/acceptable-use#policies)\n\nApproved app types often use APIs for “productivity” purposes. "
+            },
+            {
+              "url": "https://support.google.com/cloud/answer/13464321",
+              "quote": "Data obtained through the API is subject to limited uses**\n\n- The raw data obtained through Google APIs, along with any data aggregated, anonymized, or derived from the raw data must be handled in accordance with the following requirements:\n  * Data must only be used to provide or improve user-facing features that are prominent in the requesting app's user interface;\n  * Transfers of data are not allowed, except:\n    + To provide or improve your appropriate access or user-facing features that are visible and prominent in the requesting app's user interface and only with the user's consent;\n    + For security purposes (for example, investigating abuse);\n    + To comply with applicable laws; or,\n    + As part of a merger, acquisition, or sale of assets of the developer after obtaining explicit prior consent from the user.\n  "
+            },
+            {
+              "url": "https://support.google.com/cloud/answer/13464321",
+              "quote": "Request narrowest scopes**\n\n- All access to Google APIs must adhere to the principle of minimum required scopes, which requires:\n  * **Do not** request access to data you do not need\n  * **Do not** request access to data based on “future enhancements” that has not been implemented yet in your app\n  * You must only request the **narrowest scope(s)** your app needs to function\n  * You must provide a detailed justification for your requested scope(s) which should include \n    + An explanation why narrower scopes would not work, including specifics on what functionality would not work as intended.\n  "
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "item": "Annual security assessment",
+        "need": "required",
+        "claim": {
+          "text": "Restricted-scope apps must also pass an annual security assessment from a Google-empanelled assessor.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://support.google.com/cloud/answer/13464321",
+              "quote": "Security Assessment ( For restricted scopes only)**\n\nApps requesting access to *restricted scopes* must meet the additional requirement of secure data handling by submitting to an annual security assessment from a Google empanelled group of security assessors. "
+            },
+            {
+              "url": "https://support.google.com/cloud/answer/13465431",
+              "quote": "**\n\nA security assessment is the final step of the restricted scopes review process. "
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      }
+    ],
+    "gotchas": [
+      {
+        "text": "Google says to request https://mail.google.com/ only if the app must permanently delete messages bypassing trash, because all other actions can use less permissive scopes.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://developers.google.com/workspace/gmail/api/auth/scopes",
+            "quote": "|\n\n### Restricted scopes\n\n| Scope code                                               | Description                                                                                                                                                                                                                                                                            |\n| -------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |\n| `https://mail.google.com/`                               | Read, compose, send, and permanently delete all your email from Gmail.<br>**Note:** Request this scope only if your application needs to immediately and permanently delete threads and messages, bypassing the trash. You can perform all other actions using less permissive scopes. "
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "If an app asks for scopes not approved in verification, users see the unverified app screen or sign-in disabled.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://support.google.com/cloud/answer/13463817",
+            "quote": "This is caused by approved apps making requests to sensitive or restricted scopes that the app has not been approved for during the verification process. "
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "Google says a rejected app loses user access to the unapproved scopes, and reapplying means resubmitting all materials.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://support.google.com/cloud/answer/13463817",
+            "quote": "If the app has been rejected for sensitive or restricted scopes, users’ access to the unapproved sensitive or restricted scopes in the app via OAuth will no longer work.\n\n"
+          },
+          {
+            "url": "https://support.google.com/cloud/answer/13463817",
+            "quote": "All required materials need to be resubmitted.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "Using IMAP or SMTP with OAuth needs https://mail.google.com/ and so restricted verification.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://support.google.com/cloud/answer/13463817",
+            "quote": "Yes, because IMAP and SMTP usage requires using https://mail.google.com/, you will need to submit your app for the restricted scope verification for this determination. "
+          },
+          {
+            "url": "https://support.google.com/cloud/answer/13463817",
+            "quote": "To use the Gmail API and continue with the verification process, you will need to migrate off SMTP protocol and use the sensitive https://www.googleapis.com/auth/gmail.send scope instead.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "Composio says gmail.metadata cannot be combined in one OAuth request with gmail.readonly, gmail.modify or mail.google.com.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/gmail.md",
+            "quote": "Gmail treats `gmail.metadata` as a restricted metadata-only scope, and it is not compatible with broader content-access scopes such as `gmail.readonly`, `gmail.modify`, or `mail.google.com` in the same OAuth request.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "Google's FAQ says Google user data must not be used to train or improve foundational or frontier models.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://support.google.com/cloud/answer/13463817",
+            "quote": "Google User Data may not be used to train or improve foundational or frontier models or be stored in conjunction with such models.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "Composio says Google's refresh token limit of about 50 per account can cause 401 errors.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/gmail.md",
+            "quote": "Common causes: the user revoked access, changed their password or 2FA, a Workspace admin policy changed, or Google's refresh token limit (~50 per account) was exceeded. "
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "Gmail push webhooks with your own app need a Pub/Sub topic, a push subscription and a Composio webhook endpoint set up once per OAuth app.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/gmail.md",
+            "quote": "Gmail delivers mailbox changes through Google Cloud Pub/Sub. Set it up once per OAuth app, in the Google Cloud project that owns your OAuth client:\n\n1. "
+          },
+          {
+            "url": "https://docs.composio.dev/toolkits/gmail.md",
+            "quote": "[Create a Gmail webhook endpoint](/docs/setting-up-triggers/custom-oauth-webhooks) with your OAuth client ID, and note its `webhook_url`.\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      }
+    ],
+    "upcoming": [],
+    "blockers": [
+      {
+        "text": "The Google-side steps (consent screen, scopes, client creation, Search Console domain verification, verification submission, demo video, assessor engagement) are described only as web console steps, so a human must do them.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/gmail.md",
+            "quote": "Go to **Google Auth Platform** → **Branding**. "
+          },
+          {
+            "url": "https://docs.composio.dev/toolkits/gmail.md",
+            "quote": "Under **Clients**, click **Create client**. "
+          },
+          {
+            "url": "https://support.google.com/cloud/answer/13464321",
+            "quote": "- An account [listed as a project owner](https://support.google.com/webmasters/answer/7687615) or editor on your GCP account must verify ownership of the authorized domain using [Google Search Console](https://search.google.com/search-console/about). "
+          },
+          {
+            "url": "https://support.google.com/cloud/answer/13463817",
+            "quote": "On the Cloud Console [OAuth consent screen](https://console.cloud.google.com/apis/credentials/consent) page, select the sensitive or restricted scopes you’re requesting access to and click Submit for Verification. "
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "downgraded"
+      },
+      {
+        "text": "Google says the 100 new-user cap on unverified apps with restricted or sensitive scopes applies over the whole lifetime of the project and cannot be reset or changed.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://support.google.com/cloud/answer/13463817",
+            "quote": "To protect users and Google systems from abuse, unverified apps that are accessing restricted or sensitive scopes have a 100 new-user cap restriction. "
+          },
+          {
+            "url": "https://support.google.com/cloud/answer/13463817",
+            "quote": "Please note the user cap applies over the entire lifetime of the project, and it cannot be reset or changed. "
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      }
+    ],
+    "agent_can": [
+      {
+        "text": "An agent could create the Composio auth config and webhook endpoint via the Composio API or SDK.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/gmail.md",
+            "quote": "If you're creating auth configs programmatically, see the [programmatic auth config guide](/docs/authentication/programmatic-auth-configs).\n\n"
+          },
+          {
+            "url": "https://docs.composio.dev/toolkits/gmail.md",
+            "quote": "Share your Pub/Sub details with Composio by [updating the endpoint](/docs/setting-up-triggers/custom-oauth-webhooks#updating-an-endpoint), a `PATCH` or `composio.webhooks.endpoints.update()` in the SDKs. "
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "downgraded"
+      }
+    ]
+  }
+}

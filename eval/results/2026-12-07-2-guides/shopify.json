@@ -1,0 +1,507 @@
+{
+  "meta": {
+    "schema_version": 1,
+    "slug": "shopify",
+    "app": "Shopify",
+    "toolkit": "shopify",
+    "composio_status": "own_app_needed",
+    "badge": "agent_generated",
+    "checked_on": "2026-12-07",
+    "not_found": [
+      {
+        "section": "traction_gate",
+        "what": "Whether Shopify requires a minimum number of installs or customers before review is accepted",
+        "checked": [
+          "https://shopify.dev/docs/apps/launch/distribution",
+          "https://docs.composio.dev/toolkits/shopify.md"
+        ]
+      },
+      {
+        "section": "unlimited",
+        "what": "Shopify's official review timeline and the list of scopes that trigger extra review, such as protected customer data and read_all_orders",
+        "checked": [
+          "https://shopify.dev/docs/apps/launch/distribution",
+          "https://docs.composio.dev/toolkits/shopify.md"
+        ]
+      },
+      {
+        "section": "agent_can",
+        "what": "Whether an agent can do any setup step through an API or CLI instead of the web console",
+        "checked": [
+          "https://docs.composio.dev/toolkits/shopify.md"
+        ]
+      },
+      {
+        "section": "upcoming",
+        "what": "Dated upcoming changes from Shopify's official docs",
+        "checked": [
+          "https://shopify.dev/docs/apps/launch/distribution"
+        ]
+      }
+    ],
+    "field_notes": [],
+    "official_domains": [
+      "shopify.dev",
+      "community.shopify.dev",
+      "shopify.com",
+      "docs.composio.dev"
+    ],
+    "run": {
+      "model": "claude-sonnet-5-5",
+      "cost_usd": 0.16907100000000003,
+      "seconds": 37.2
+    }
+  },
+  "body": {
+    "summary": {
+      "text": "For stores you don't own, Shopify needs public distribution, which means app review and registering for the Shopify App Store. A third-party guide says review can take 1–6 weeks. Custom distribution needs no review but only covers a single store, stores in one Plus organization, or development stores.",
+      "level": "community",
+      "sources": [
+        {
+          "url": "https://shopify.dev/docs/apps/launch/distribution",
+          "quote": "| Public distribution | Can be installed on multiple Shopify stores | Public | If embedded, token exchange If not embedded, the authorization code gra..."
+        },
+        {
+          "url": "https://shopify.dev/docs/apps/launch/distribution",
+          "quote": "Public distribution also requires registering for the Shopify App Store, which has a one-time fee.\n\n"
+        },
+        {
+          "url": "https://aumlytics.com/blog/shopify-app-public-vs-custom/",
+          "quote": "Requires Shopify Partner account · **Must pass Shopify’s app review (can take 1–6 weeks)** · Access to all public Shopify APIs · Billing must use Shop..."
+        }
+      ],
+      "checked_on": "2026-12-07",
+      "verify": "confirmed"
+    },
+    "tracks": [
+      {
+        "name": "Public distribution (multi-merchant)",
+        "scopes": [
+          "Read and write access to products, orders, customers, inventory, fulfillments, content, themes, discounts, draft orders, metaobjects, webhooks and more"
+        ],
+        "difficulty": "review_for_public_use",
+        "cost_to_unlimited": "paid",
+        "stages": {
+          "own_account": {
+            "band": "minutes",
+            "time": {
+              "text": "No review: custom distribution installs on a single store, Plus organization stores or development stores with no review",
+              "level": "docs",
+              "sources": [
+                {
+                  "url": "https://shopify.dev/docs/apps/launch/distribution",
+                  "quote": "| Public distribution | Can be installed on multiple Shopify stores | Public | If embedded, token exchange If not embedded, the authorization code gra..."
+                }
+              ],
+              "checked_on": "2026-12-07",
+              "verify": "confirmed"
+            },
+            "conditions": [
+              {
+                "text": "The app can't charge through Shopify's billing",
+                "level": "docs",
+                "sources": [
+                  {
+                    "url": "https://shopify.dev/docs/apps/launch/distribution",
+                    "quote": "| Public distribution | Can be installed on multiple Shopify stores | Public | If embedded, token exchange If not embedded, the authorization code gra..."
+                  }
+                ],
+                "checked_on": "2026-12-07",
+                "verify": "confirmed"
+              }
+            ]
+          },
+          "limited": {
+            "band": "unknown",
+            "time": {
+              "text": "unknown",
+              "level": "unverified",
+              "sources": [],
+              "checked_on": "2026-12-07",
+              "verify": "no_source"
+            },
+            "conditions": [
+              {
+                "text": "An unreviewed app with Public distribution can't be installed on production stores",
+                "level": "docs",
+                "sources": [
+                  {
+                    "url": "https://community.shopify.dev/t/unlisted-shopify-app-review-required-before-installation/33101",
+                    "quote": "If you are intending for multiple merchants to install your app, I can confirm that this is expected and an app review is required, as the app does ne..."
+                  }
+                ],
+                "checked_on": "2026-12-07",
+                "verify": "confirmed"
+              }
+            ]
+          },
+          "unlimited": {
+            "band": "weeks",
+            "time": {
+              "text": "A third-party guide says public app review can take 1–6 weeks",
+              "level": "community",
+              "sources": [
+                {
+                  "url": "https://aumlytics.com/blog/shopify-app-public-vs-custom/",
+                  "quote": "Requires Shopify Partner account · **Must pass Shopify’s app review (can take 1–6 weeks)** · Access to all public Shopify APIs · Billing must use Shop..."
+                }
+              ],
+              "checked_on": "2026-12-07",
+              "verify": "confirmed"
+            },
+            "conditions": [
+              {
+                "text": "Public distribution requires registering for the Shopify App Store, which has a one-time fee",
+                "level": "docs",
+                "sources": [
+                  {
+                    "url": "https://shopify.dev/docs/apps/launch/distribution",
+                    "quote": "Public distribution also requires registering for the Shopify App Store, which has a one-time fee.\n\n"
+                  }
+                ],
+                "checked_on": "2026-12-07",
+                "verify": "confirmed"
+              }
+            ]
+          }
+        },
+        "traction_gate": []
+      }
+    ],
+    "composio": {
+      "today": {
+        "text": "Use your own Shopify app from the Dev Dashboard. The default app may be under review or expired, which can cause an \"App not found\" error.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/shopify.md",
+            "quote": "Use your own app from the Shopify Dev Dashboard when you want to choose the scopes and the app name merchants see, or when the default app isn't available.\n\n"
+          },
+          {
+            "url": "https://docs.composio.dev/toolkits/shopify.md",
+            "quote": "The default Shopify OAuth app may be under review or expired. Use your own OAuth app or API authentication method until the default is restored.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      "move_when": {
+        "text": "Move to your own app when you want to pick the scopes and the app name merchants see, or when the default app isn't available.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/shopify.md",
+            "quote": "Use your own app from the Shopify Dev Dashboard when you want to choose the scopes and the app name merchants see, or when the default app isn't available.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      "own_vs_managed": {
+        "text": "Your own app lets you pick scopes and the app name merchants see, and avoids the default app's availability problems. Moving off the managed app forces every user to reconnect.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/shopify.md",
+            "quote": "Use your own app from the Shopify Dev Dashboard when you want to choose the scopes and the app name merchants see, or when the default app isn't available.\n\n"
+          },
+          {
+            "url": "https://docs.composio.dev/toolkits/shopify.md",
+            "quote": "The default Shopify OAuth app may be under review or expired. Use your own OAuth app or API authentication method until the default is restored.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "downgraded"
+      }
+    },
+    "cost": [
+      {
+        "text": "Registering for the Shopify App Store has a one-time fee.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://shopify.dev/docs/apps/launch/distribution",
+            "quote": "Public distribution also requires registering for the Shopify App Store, which has a one-time fee.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      }
+    ],
+    "listing": [
+      {
+        "text": "A community answer says you must submit as a public app and go through review, and you can then leave the app unlisted.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://community.shopify.dev/t/installing-a-custom-app-without-app-store-distribution-is-it-actually-possible/25899",
+            "quote": "You will need to go through the review process and submit as a public app (then leave as unlisted if you don’t want it visible to the public)."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      }
+    ],
+    "customer_approval": [
+      {
+        "text": "The merchant must install the app on their store and grant the permissions.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/shopify.md",
+            "quote": "Install the app on the store and grant the permissions. "
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      }
+    ],
+    "steps": [
+      {
+        "actor": "you",
+        "stage": "own_account",
+        "time": "unknown",
+        "claim": {
+          "text": "Create the app in the Dev Dashboard, set the App URL, choose scopes and set the redirect URL.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://docs.composio.dev/toolkits/shopify.md",
+              "quote": "Search for **App Development** in the admin search bar and open it, then click **Build apps in Dev Dashboard**.\n\n"
+            },
+            {
+              "url": "https://docs.composio.dev/toolkits/shopify.md",
+              "quote": "Set **App URL** to your application's URL.\n\n   "
+            },
+            {
+              "url": "https://docs.composio.dev/toolkits/shopify.md",
+              "quote": "Select the access scopes your tools need, such as `read_products`, `write_products`, `read_orders`, `write_orders`, `read_customers`, and `read_inventory`.\n\n   "
+            },
+            {
+              "url": "https://docs.composio.dev/toolkits/shopify.md",
+              "quote": "Set the redirect URL to `https://backend.composio.dev/api/v1/auth-apps/add`. "
+            },
+            {
+              "url": "https://docs.composio.dev/toolkits/shopify.md",
+              "quote": "Click **Release**, optionally add a version name and message, and click **Release** again.\n\n   "
+            },
+            {
+              "url": "https://docs.composio.dev/toolkits/shopify.md",
+              "quote": "Open **Settings** in the left sidebar and copy the **Client ID** and **Client Secret**.\n\n   "
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "own_account",
+        "time": "unknown",
+        "claim": {
+          "text": "Release a version, then copy the Client ID and Secret from Settings.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://docs.composio.dev/toolkits/shopify.md",
+              "quote": "Search for **App Development** in the admin search bar and open it, then click **Build apps in Dev Dashboard**.\n\n"
+            },
+            {
+              "url": "https://docs.composio.dev/toolkits/shopify.md",
+              "quote": "Set **App URL** to your application's URL.\n\n   "
+            },
+            {
+              "url": "https://docs.composio.dev/toolkits/shopify.md",
+              "quote": "Select the access scopes your tools need, such as `read_products`, `write_products`, `read_orders`, `write_orders`, `read_customers`, and `read_inventory`.\n\n   "
+            },
+            {
+              "url": "https://docs.composio.dev/toolkits/shopify.md",
+              "quote": "Set the redirect URL to `https://backend.composio.dev/api/v1/auth-apps/add`. "
+            },
+            {
+              "url": "https://docs.composio.dev/toolkits/shopify.md",
+              "quote": "Click **Release**, optionally add a version name and message, and click **Release** again.\n\n   "
+            },
+            {
+              "url": "https://docs.composio.dev/toolkits/shopify.md",
+              "quote": "Open **Settings** in the left sidebar and copy the **Client ID** and **Client Secret**.\n\n   "
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "limited",
+        "time": "unknown",
+        "claim": {
+          "text": "Use the default redirect URI from the auth fields on Composio's toolkit page and confirm the auth config form shows the same one.",
+          "level": "unverified",
+          "sources": [
+            {
+              "url": "https://docs.composio.dev/toolkits/shopify.md",
+              "quote": "Set the redirect URL to `https://backend.composio.dev/api/v1/auth-apps/add`. It must exactly match the auth config's `oauth_redirect_uri` field.\n\n   "
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "downgraded"
+        }
+      },
+      {
+        "actor": "wait",
+        "stage": "unlimited",
+        "time": "1–6 weeks",
+        "claim": {
+          "text": "Wait for public app review; a third-party guide says it can take 1–6 weeks.",
+          "level": "community",
+          "sources": [
+            {
+              "url": "https://aumlytics.com/blog/shopify-app-public-vs-custom/",
+              "quote": "Requires Shopify Partner account · **Must pass Shopify’s app review (can take 1–6 weeks)** · Access to all public Shopify APIs · Billing must use Shop..."
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "listing",
+        "time": "unknown",
+        "claim": {
+          "text": "Register for the Shopify App Store, which has a one-time fee.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://shopify.dev/docs/apps/launch/distribution",
+              "quote": "Public distribution also requires registering for the Shopify App Store, which has a one-time fee.\n\n"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      }
+    ],
+    "requirements": [
+      {
+        "item": "Redirect URL",
+        "need": "required",
+        "claim": {
+          "text": "The redirect URL on the Shopify app must match the auth config's oauth_redirect_uri exactly.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://docs.composio.dev/toolkits/shopify.md",
+              "quote": "Set the redirect URL to `https://backend.composio.dev/api/v1/auth-apps/add`. It must exactly match the auth config's `oauth_redirect_uri` field.\n\n   "
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "item": "Store myshopify.com subdomain",
+        "need": "required",
+        "claim": {
+          "text": "A community source says the user must enter the store's permanent myshopify.com subdomain, not a custom domain.",
+          "level": "community",
+          "sources": [
+            {
+              "url": "https://docs.composio.dev/toolkits/shopify.md",
+              "quote": "Click **Connect Account** and enter the store subdomain: the permanent `myshopify.com` name, not a custom domain. "
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "item": "Shopify billing and privacy webhooks",
+        "need": "depends",
+        "claim": {
+          "text": "A third-party guide says public apps must bill through Shopify and subscribe to the privacy webhooks.",
+          "level": "community",
+          "sources": [
+            {
+              "url": "https://ecommerce.folio3.com/ask/shopify-custom-app-private-app-public-app-differences/",
+              "quote": "Public app · Any merchant · App Store listing · App Store review required\nCustom app, custom distribution · One merchant or store you choose · Install..."
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      }
+    ],
+    "gotchas": [
+      {
+        "text": "A third-party guide says the distribution method can't be changed after you choose it, so moving from custom to public means creating a new app.",
+        "level": "community",
+        "sources": [
+          {
+            "url": "https://getstorefleet.com/blog/shopify-custom-app-vs-public-app/",
+            "quote": "Shopify’s app distribution guide states it plainly: you can’t change the distribution method after you select it.\n\n"
+          },
+          {
+            "url": "https://getstorefleet.com/blog/shopify-custom-app-vs-public-app/",
+            "quote": "Since the distribution method cannot be changed, moving from custom to public means creating a new app with public distribution. "
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "A third-party guide says Shopify closed the admin route for new custom apps on 1 January 2026, and the install link flow now runs through the Dev Dashboard.",
+        "level": "community",
+        "sources": [
+          {
+            "url": "https://www.insiteful.com.au/shopify-custom-apps-2026/",
+            "quote": "Shopify closed the admin route to new custom apps on 1 January 2026.\n\n# Custom Shopify Apps in 2026: What Changed, and How to Decide What to Build\n\n**..."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "unreachable"
+      },
+      {
+        "text": "Order reads or updates needing more than the default order scopes may need extra scopes such as read_all_orders, and a reconnect.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/shopify.md",
+            "quote": "### Shopify order update 403s can be caused by missing `read_all_orders` scope\n\nCheck the scopes on the Shopify connection. If order reads or updates require access beyond the default order scope set, reconnect with the needed order scopes such as `read_all_orders` before retrying.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "A forum post says an app worked on development stores but Shopify blocked the install on a production store and said it needed review.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://community.shopify.dev/t/installing-a-custom-app-without-app-store-distribution-is-it-actually-possible/25899",
+            "quote": "This works perfectly on development stores, but when we test on a production store Shopify blocks the install and says the app needs to be reviewed. "
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      }
+    ],
+    "upcoming": [],
+    "blockers": [
+      {
+        "text": "An unreviewed public app can't be installed on production stores.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://community.shopify.dev/t/unlisted-shopify-app-review-required-before-installation/33101",
+            "quote": "If you are intending for multiple merchants to install your app, I can confirm that this is expected and an app review is required, as the app does ne..."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      }
+    ],
+    "agent_can": []
+  }
+}

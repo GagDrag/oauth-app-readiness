@@ -1,6 +1,6 @@
 // The agent brief (ADR 0006): the guide's steps as a prompt, with a hard stop at every human or waiting step.
 import type { Guide } from '../../shared/guide';
-import { STAGE_LABEL } from './labels';
+import { shareText, STAGE_LABEL } from './labels';
 import { oneLine } from './text';
 
 const LEAD = {
@@ -17,7 +17,7 @@ export function toAgentBrief(guide: Guide): string {
   return [
     `You are helping a developer set up their own OAuth app at ${oneLine(meta.app)} and connect it to Composio.`,
     // Steps are not per track, so a track is named only when there is one.
-    `This brief comes from the guide at /g/${meta.slug} (checked ${meta.checked_on}).${body.tracks.length === 1 ? ` Track: ${oneLine(body.tracks[0].name)}.` : ''}`,
+    `This brief comes from the guide at /g/${meta.slug} (checked ${meta.checked_on}; ${shareText(guide)}).${body.tracks.length === 1 ? ` Track: ${oneLine(body.tracks[0].name)}.` : ''}`,
     ...(meta.badge === 'agent_generated' ? [AGENT_DRAFT] : []),
     '',
     'Rules:',

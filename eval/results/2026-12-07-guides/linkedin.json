@@ -1,0 +1,414 @@
+{
+  "meta": {
+    "schema_version": 1,
+    "slug": "linkedin",
+    "app": "LinkedIn",
+    "toolkit": "linkedin",
+    "composio_status": "managed",
+    "badge": "agent_generated",
+    "checked_on": "2026-12-07",
+    "not_found": [
+      {
+        "section": "own_account",
+        "what": "Official statement of how long until the app owner can connect their own account; only the self-serve Products tab flow was seen.",
+        "checked": [
+          "https://learn.microsoft.com/en-us/linkedin/shared/authentication/getting-access"
+        ]
+      },
+      {
+        "section": "limited",
+        "what": "Any limited stage (outside-user cap, warning or throttling) for open-permission apps in LinkedIn docs.",
+        "checked": [
+          "https://learn.microsoft.com/en-us/linkedin/shared/authentication/getting-access"
+        ]
+      },
+      {
+        "section": "traction_gate",
+        "what": "Any install or customer-count requirement and any marketplace listing requirement.",
+        "checked": [
+          "https://learn.microsoft.com/en-us/linkedin/shared/authentication/getting-access"
+        ]
+      },
+      {
+        "section": "customer_approval",
+        "what": "Any customer-organisation admin approval step for the app (beyond the organization role needed to post as a Page).",
+        "checked": [
+          "https://learn.microsoft.com/en-us/linkedin/shared/authentication/getting-access"
+        ]
+      },
+      {
+        "section": "cost",
+        "what": "Official cost and review duration for partner programs (Community Management API, Marketing Developer Platform). I fetched only the Getting Access search snippet, not the increasing-access page.",
+        "checked": [
+          "https://learn.microsoft.com/en-us/linkedin/shared/authentication/getting-access"
+        ]
+      },
+      {
+        "section": "requirements",
+        "what": "Official rules on domain verification, privacy policy, business verification and video, and any dated upcoming changes.",
+        "checked": [
+          "https://learn.microsoft.com/en-us/linkedin/shared/authentication/getting-access",
+          "https://learn.microsoft.com/en-us/linkedin/consumer/integrations/self-serve/share-on-linkedin"
+        ]
+      },
+      {
+        "section": "agent_can",
+        "what": "Any API or CLI for creating or configuring a LinkedIn app. The docs I read describe only web Developer Portal steps (Create app, Products tab, Auth tab).",
+        "checked": [
+          "https://docs.composio.dev/toolkits/linkedin.md",
+          "https://learn.microsoft.com/en-us/linkedin/consumer/integrations/self-serve/share-on-linkedin"
+        ]
+      }
+    ],
+    "field_notes": [],
+    "official_domains": [
+      "developer.linkedin.com",
+      "learn.microsoft.com",
+      "linkedin.com",
+      "docs.composio.dev"
+    ],
+    "run": {
+      "model": "claude-sonnet-5-5",
+      "cost_usd": 0.1741884,
+      "seconds": 37
+    }
+  },
+  "body": {
+    "summary": {
+      "text": "For Composio's default LinkedIn scopes, LinkedIn's docs put them in an open, self-serve tier that needs no approval, so your own app should open quickly.",
+      "level": "docs",
+      "sources": [
+        {
+          "url": "https://learn.microsoft.com/en-us/linkedin/shared/authentication/getting-access",
+          "quote": "Open Permissions are the only permissions that are available to all developers without special approval."
+        }
+      ],
+      "checked_on": "2026-12-07",
+      "verify": "confirmed"
+    },
+    "tracks": [
+      {
+        "name": "Default scopes (openid, profile, email, w_member_social)",
+        "scopes": [
+          "openid",
+          "profile",
+          "email",
+          "w_member_social"
+        ],
+        "difficulty": "self_serve",
+        "cost_to_unlimited": "none",
+        "stages": {
+          "own_account": {
+            "band": "minutes",
+            "time": {
+              "text": "No review: products are added self-service in the Developer Portal",
+              "level": "unverified",
+              "sources": [],
+              "checked_on": "2026-12-07",
+              "verify": "no_source"
+            },
+            "conditions": []
+          },
+          "limited": {
+            "band": "not_applicable",
+            "time": {
+              "text": "No outside-user cap or review gate for the default scopes",
+              "level": "unverified",
+              "sources": [],
+              "checked_on": "2026-12-07",
+              "verify": "no_source"
+            },
+            "conditions": []
+          },
+          "unlimited": {
+            "band": "minutes",
+            "time": {
+              "text": "No review: the default scopes need no approval",
+              "level": "docs",
+              "sources": [
+                {
+                  "url": "https://learn.microsoft.com/en-us/linkedin/shared/authentication/getting-access",
+                  "quote": "Open Permissions are the only permissions that are available to all developers without special approval."
+                }
+              ],
+              "checked_on": "2026-12-07",
+              "verify": "confirmed"
+            },
+            "conditions": []
+          }
+        },
+        "traction_gate": []
+      },
+      {
+        "name": "Partner products and other permissions",
+        "scopes": [
+          "w_organization_social",
+          "r_organization_admin"
+        ],
+        "difficulty": "review_for_public_use",
+        "cost_to_unlimited": "unknown",
+        "stages": {
+          "own_account": {
+            "band": "unknown",
+            "time": {
+              "text": "unknown",
+              "level": "unverified",
+              "sources": [],
+              "checked_on": "2026-12-07",
+              "verify": "no_source"
+            },
+            "conditions": []
+          },
+          "limited": {
+            "band": "unknown",
+            "time": {
+              "text": "unknown",
+              "level": "unverified",
+              "sources": [],
+              "checked_on": "2026-12-07",
+              "verify": "no_source"
+            },
+            "conditions": []
+          },
+          "unlimited": {
+            "band": "unknown",
+            "time": {
+              "text": "A third-party guide says these need a review with no fixed timeline",
+              "level": "community",
+              "sources": [
+                {
+                  "url": "https://bundle.social/blog/linkedin-api-permissions",
+                  "quote": "Community Management API and Marketing Developer Platform require a review with no fixed timeline"
+                }
+              ],
+              "checked_on": "2026-12-07",
+              "verify": "confirmed"
+            },
+            "conditions": []
+          }
+        },
+        "traction_gate": []
+      }
+    ],
+    "composio": {
+      "today": {
+        "text": "Use Composio's managed LinkedIn app now. Its default scopes are openid, profile, email and w_member_social.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/linkedin.md",
+            "quote": "Composio-managed OAuth available?"
+          },
+          {
+            "url": "https://docs.composio.dev/toolkits/linkedin.md",
+            "quote": "The default auth config requests `openid`, `profile`, `email`, and `w_member_social`."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      "move_when": {
+        "text": "Move to your own app for production, to avoid the shared app's rate limits and to show your own name and logo on the consent screen.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/linkedin.md",
+            "quote": "Use your own LinkedIn app for production, to avoid the shared app's rate limits and to show your own app name and logo on the consent screen."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      "own_vs_managed": {
+        "text": "Your own app is better for production: the shared app has strict rate limits that can cause 429 errors. Moving off the managed app forces every user to reconnect.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/linkedin.md",
+            "quote": "Use your own LinkedIn app for production, to avoid the shared app's rate limits and to show your own app name and logo on the consent screen."
+          },
+          {
+            "url": "https://docs.composio.dev/toolkits/linkedin.md",
+            "quote": "The default OAuth app is shared across users and has strict rate limits."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "downgraded"
+      }
+    },
+    "cost": [
+      {
+        "text": "A third-party guide says the self-serve products are free with no time limit.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://elfsight.com/blog/linkedin-api-access-and-pricing/",
+            "quote": "LinkedIn publishes no approval timeline — no official page commits to a turnaround."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "disputed"
+      }
+    ],
+    "listing": [],
+    "customer_approval": [
+      {
+        "text": "Posting as an organization needs w_organization_social plus an ADMINISTRATOR, DIRECT_SPONSORED_CONTENT_POSTER or CONTENT_ADMIN role in that organization. This is a customer-side role requirement, not an app-wide admin approval.",
+        "level": "community",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/linkedin.md",
+            "quote": "Requires w_organization_social scope and you must have ADMINISTRATOR, DIRECT_SPONSORED_CONTENT_POSTER, or CONTENT_ADMIN role for the organization."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      }
+    ],
+    "steps": [
+      {
+        "actor": "you",
+        "stage": "own_account",
+        "time": "minutes",
+        "claim": {
+          "text": "Create the LinkedIn app with an app name, your company's LinkedIn page URL, a logo and agreement to the legal terms.",
+          "level": "community",
+          "sources": [
+            {
+              "url": "https://docs.composio.dev/toolkits/linkedin.md",
+              "quote": "Enter the app name, your company's LinkedIn page URL, and the logo users see when they authorize."
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "own_account",
+        "time": "minutes",
+        "claim": {
+          "text": "Add the Share on LinkedIn product in the Developer Portal Products tab.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://learn.microsoft.com/en-us/linkedin/consumer/integrations/self-serve/share-on-linkedin",
+              "quote": "add the Share on LinkedIn product which will grant you w_member_social"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "own_account",
+        "time": "minutes",
+        "claim": {
+          "text": "Use the default redirect URI from the auth fields on Composio's toolkit page, and confirm the auth config form shows the same one.",
+          "level": "unverified",
+          "sources": [
+            {
+              "url": "https://docs.composio.dev/toolkits/linkedin.md",
+              "quote": "add the authorized redirect URL `https://backend.composio.dev/api/v1/auth-apps/add`."
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "downgraded"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "unlimited",
+        "time": "minutes",
+        "claim": {
+          "text": "The default scopes need no approval, so outside users can connect without a review.",
+          "level": "unverified",
+          "sources": [
+            {
+              "url": "https://learn.microsoft.com/en-us/linkedin/shared/authentication/getting-access",
+              "quote": "Open Permissions are the only permissions that are available to all developers without special approval."
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "downgraded"
+        }
+      }
+    ],
+    "requirements": [
+      {
+        "item": "App name, company LinkedIn page URL, logo, legal terms",
+        "need": "required",
+        "claim": {
+          "text": "Creating the LinkedIn app requires an app name, your company's LinkedIn page URL, a logo and agreeing to the legal terms.",
+          "level": "community",
+          "sources": [
+            {
+              "url": "https://docs.composio.dev/toolkits/linkedin.md",
+              "quote": "Enter the app name, your company's LinkedIn page URL, and the logo users see when they authorize."
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "item": "Company Page association",
+        "need": "depends",
+        "claim": {
+          "text": "A third-party guide says a developer app should be associated with a LinkedIn company Page.",
+          "level": "community",
+          "sources": [
+            {
+              "url": "https://www.reactin.io/blog/you-don-t-need-linkedin-api-access-use-tools-like-reactin-instead",
+              "quote": "associate it with a LinkedIn company Page, copy its Client ID and Client Secret"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      }
+    ],
+    "gotchas": [
+      {
+        "text": "Most other permissions and partner programs need explicit approval from LinkedIn.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://learn.microsoft.com/en-us/linkedin/shared/authentication/getting-access",
+            "quote": "Most permissions and partner programs require explicit approval from LinkedIn."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "LinkedIn restricts some scope combinations, for example w_member_social and r_organization_admin cannot be used together, so you may need your own app for conflicting scopes.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/linkedin.md",
+            "quote": "For example, `w_member_social` and `r_organization_admin` cannot be used together."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "A third-party guide says access tokens last 60 days.",
+        "level": "community",
+        "sources": [
+          {
+            "url": "https://www.reactin.io/blog/you-don-t-need-linkedin-api-access-use-tools-like-reactin-instead",
+            "quote": "Access tokens last 60 days."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      }
+    ],
+    "upcoming": [],
+    "blockers": [],
+    "agent_can": []
+  }
+}

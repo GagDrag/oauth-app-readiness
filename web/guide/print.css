@@ -1,6 +1,8 @@
 /* Print: no navigation or buttons, every quote shown, every link printed with its URL. */
 @media print {
-  .site-nav, .guide-actions, .track-switch { display: none; }
+  .site-header, .guide-actions, .track-switch, .toc { display: none; }
+  .guide-body, .guide-sections { display: block; max-width: none; }
+  .stage-steps { border: 0; padding: 0; }
   .verdict { break-inside: avoid; }
   .clamp { display: block; -webkit-line-clamp: none; overflow: visible; }
   .guide section { break-inside: auto; }

@@ -1,8 +1,55 @@
 .live-status { color: var(--muted); }
-.live-done { border: 2px solid var(--ink); border-radius: 0.375rem; padding: 0.5rem 0.75rem; font-weight: 600; }
-.live-actions { border: 2px solid var(--ink); border-radius: 0.375rem; padding: 0.5rem 0.75rem; margin-block: 0.75rem; }
-.live-actions p { margin: 0 0 0.5rem; }
-.live-actions button { font: inherit; padding: 0.25rem 0.75rem; border: 1px solid var(--ink); border-radius: 0.375rem; background: var(--bg); cursor: pointer; }
+
+/* The run panel: three phases, a moving bar while the agent works, the counts so far and the latest step. */
+/* The run panel and, once the run ends, the result panel share one grid cell: the cell keeps the run panel's height, so
+   the guide below stays where it is when the result appears. */
+.run-slot { display: grid; margin-block: var(--s-3) var(--s-5); }
+.run-slot > * { grid-area: 1 / 1; margin: 0; }
+.run-slot:has(.live-done) .run { visibility: hidden; }
+.run-slot:has(.live-done) .run-bar::after { animation: none; }
+.run { padding: var(--s-3) var(--s-4); border: 1px solid var(--line); border-radius: var(--r-md); background: var(--surface); }
+.phases { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-5); font-weight: 600; }
+.phase { display: flex; align-items: center; gap: var(--s-2); }
+.phase-todo { color: var(--muted); font-weight: 400; }
+.phase-mark { display: inline-grid; place-items: center; width: 1.5rem; height: 1.5rem; border-radius: 50%; border: 1px solid currentColor; font-size: 0.8125rem; font-variant-numeric: tabular-nums; }
+.phase-current .phase-mark { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.phase-done { color: var(--docs); }
+.phase-mark svg { width: 0.875rem; height: 0.875rem; }
+.run-bar { position: relative; height: 3px; margin-block: var(--s-3) var(--s-2); border-radius: 2px; background: var(--line); overflow: hidden; }
+.run-bar::after { content: ''; position: absolute; inset: 0; width: 30%; border-radius: inherit; background: var(--accent); }
+/* The bar moves only while the run is live and only when motion is welcome. Under reduced motion it never moves: it
+   stands still, filled by phase (a third per phase, from --step set in Live.tsx). */
+@media (prefers-reduced-motion: no-preference) {
+  .run-bar::after { animation: run-bar 1.4s cubic-bezier(0.65, 0, 0.35, 1) infinite; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .run-bar::after { width: calc(var(--step, 1) * 100% / 3); }
+}
+@keyframes run-bar { from { transform: translateX(-100%); } to { transform: translateX(340%); } }
+.run-counts { margin: 0; color: var(--muted); font-size: 0.9375rem; font-variant-numeric: tabular-nums; }
+.run-latest { margin: var(--s-1) 0 0; font-size: 0.9375rem; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+.run-note { margin: var(--s-1) 0 0; font-size: 0.9375rem; }
+.run-stopped .run-bar { display: none; }
+
+.live-done { display: flex; gap: var(--s-3); align-items: flex-start; padding: var(--s-3) var(--s-4); border: 2px solid var(--docs); border-radius: var(--r-md); background: var(--success-bg); }
+.live-done p { margin: 0; }
+.done-line { font-weight: 600; font-size: 1.0625rem; }
+.done-link { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-2); margin-top: var(--s-2) !important; }
+.done-mark { flex: none; display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: 50%; background: var(--docs); color: #fff; }
+.done-mark svg { width: 1.125rem; height: 1.125rem; }
+@media (prefers-reduced-motion: no-preference) {
+  .live-done { animation: done-in 250ms var(--ease-out); }
+}
+@keyframes done-in { from { opacity: 0; transform: translateY(4px); } }
+
+.live-actions { border: 2px solid var(--ink); border-radius: var(--r-sm); padding: var(--s-2) var(--s-3); margin-block: var(--s-3); }
+.live-actions p { margin: 0 0 var(--s-2); }
 .timeline { padding-inline-start: 1.5rem; font-size: 0.9375rem; }
-.timeline li { margin-block: 0.25rem; }
-.t-read_failed { font-weight: 600; }
+.timeline li { margin-block: var(--s-1); }
+/* Each new step fades in where it lands. */
+@media (prefers-reduced-motion: no-preference) {
+  .timeline li { transition: opacity var(--t-base) var(--ease-out), translate var(--t-base) var(--ease-out); }
+  @starting-style { .timeline li { opacity: 0; translate: 0 4px; } }
+}
+/* A page the agent could not read is a side note, not an alarm. */
+.t-read_failed { color: var(--muted); }

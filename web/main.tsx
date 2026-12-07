@@ -1,6 +1,6 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
-import { BrowserRouter, Link, Route, Routes } from 'react-router';
+import { BrowserRouter, Link, Route, Routes, useLocation } from 'react-router';
 import './base.css';
 import Home from './home/Home';
 import GuidePage from './guide/GuidePage';
@@ -8,13 +8,26 @@ import Live from './live/Live';
 import Method from './method/Method';
 import Report from './report/Report';
 
+/** The three places; the current one is marked (aria-current). Guide pages and new runs belong to Guides. */
+function Nav() {
+  const { pathname } = useLocation();
+  const here = (to: string) => (to === '/' ? pathname === '/' || pathname.startsWith('/g/') || pathname === '/new' : pathname === to) ? 'page' : undefined;
+  return (
+    <nav className="site-nav" aria-label="Main">
+      {[['/', 'Guides'], ['/report', 'Report'], ['/method', 'Method']].map(([to, label]) => (
+        <Link key={to} to={to} aria-current={here(to)}>
+          {label}
+        </Link>
+      ))}
+    </nav>
+  );
+}
+
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <BrowserRouter>
-      <header className="site-nav">
-        <nav aria-label="Main">
-          <Link to="/">Guides</Link> <Link to="/report">Report</Link> <Link to="/method">Method</Link>
-        </nav>
+      <header className="site-header">
+        <Nav />
       </header>
       <main>
         <Routes>
