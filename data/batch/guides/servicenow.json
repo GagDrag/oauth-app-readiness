@@ -1,0 +1,375 @@
+{
+  "meta": {
+    "schema_version": 1,
+    "slug": "servicenow",
+    "app": "ServiceNow",
+    "toolkit": "servicenow",
+    "composio_status": "own_app_needed",
+    "badge": "agent_generated",
+    "checked_on": "2026-12-07",
+    "not_found": [
+      {
+        "section": "own_account",
+        "what": "how long from the start until the first own-instance connection works, and any default scopes Composio requests (the toolkit page I read was cut off before any auth config or scope section)",
+        "checked": [
+          "https://docs.composio.dev/toolkits/servicenow.md"
+        ]
+      },
+      {
+        "section": "limited",
+        "what": "any capped, warned or throttled stage for outside users; I found no such stage in ServiceNow's OAuth docs",
+        "checked": [
+          "https://www.servicenow.com/docs/r/zurich/platform-security/authentication/t_CreateEndpointforExternalClients-d31614e61395.html"
+        ]
+      },
+      {
+        "section": "unlimited",
+        "what": "a ServiceNow-run production gate (review, verification or security assessment), its cost and its duration, and whether any scopes trigger it",
+        "checked": [
+          "https://www.servicenow.com/docs/r/zurich/platform-security/authentication/t_CreateEndpointforExternalClients-d31614e61395.html"
+        ]
+      },
+      {
+        "section": "traction_gate",
+        "what": "install or customer-count requirements",
+        "checked": [
+          "https://www.servicenow.com/docs/r/zurich/platform-security/authentication/t_CreateEndpointforExternalClients-d31614e61395.html"
+        ]
+      },
+      {
+        "section": "listing",
+        "what": "whether listing in the ServiceNow Store is required for OAuth connections",
+        "checked": [
+          "https://www.servicenow.com/docs/r/zurich/platform-security/authentication/t_CreateEndpointforExternalClients-d31614e61395.html"
+        ]
+      },
+      {
+        "section": "customer_approval",
+        "what": "whether a customer-side admin must approve or allow an app. Registration happens in the customer's own instance, so a customer admin would have to create the client record, but I found no official statement of this.",
+        "checked": [
+          "https://www.servicenow.com/docs/r/zurich/platform-security/authentication/t_CreateEndpointforExternalClients-d31614e61395.html"
+        ]
+      },
+      {
+        "section": "upcoming",
+        "what": "dated upcoming changes to OAuth app registration",
+        "checked": [
+          "https://www.servicenow.com/docs/r/zurich/platform-security/authentication/t_CreateEndpointforExternalClients-d31614e61395.html"
+        ]
+      }
+    ],
+    "field_notes": [],
+    "official_domains": [
+      "servicenow.com",
+      "docs.servicenow.com",
+      "docs.composio.dev"
+    ],
+    "run": {
+      "model": "claude-sonnet-5-5",
+      "cost_usd": 0.12509299999999998,
+      "seconds": 30.7
+    }
+  },
+  "body": {
+    "summary": {
+      "text": "ServiceNow has no central app review. Each customer registers an OAuth client in their own instance, and Composio-managed OAuth is not available, so you need your own app.",
+      "level": "unverified",
+      "sources": [
+        {
+          "url": "https://www.servicenow.com/docs/r/zurich/platform-security/authentication/t_CreateEndpointforExternalClients-d31614e61395.html",
+          "quote": "Navigate to All > System OAuth > Application Registry and then click New.\n"
+        },
+        {
+          "url": "https://www.servicenow.com/docs/r/zurich/platform-security/authentication/t_CreateEndpointforExternalClients-d31614e61395.html",
+          "quote": "On the interceptor page, click Create an OAuth API endpoint for external clients and then fill in the form. "
+        },
+        {
+          "url": "https://docs.composio.dev/toolkits/servicenow.md",
+          "quote": "- **Category:** it operations\n- **Auth:** BASIC, OAUTH2, S2S_OAUTH2\n- **Composio-managed OAuth available?** No\n- **Tools:** 171\n- **Triggers:** 0\n- **Slug:** `SERVICENOW`\n- **Version:** 20260924_00\n\n## Tools\n\n### Attach file to record\n\n**Slug:** `SERVICENOW_ATTACH_FILE_TO_RECORD`\n\nAttaches a file to a specified record in a ServiceNow table. "
+        }
+      ],
+      "checked_on": "2026-12-07",
+      "verify": "downgraded"
+    },
+    "tracks": [
+      {
+        "name": "Per-instance OAuth client (multi-customer)",
+        "scopes": [],
+        "difficulty": "self_serve",
+        "cost_to_unlimited": "unknown",
+        "stages": {
+          "own_account": {
+            "band": "minutes",
+            "time": {
+              "text": "No review: you create the OAuth client record yourself in the instance",
+              "level": "docs",
+              "sources": [
+                {
+                  "url": "https://www.servicenow.com/docs/r/zurich/platform-security/authentication/t_CreateEndpointforExternalClients-d31614e61395.html",
+                  "quote": "Navigate to All > System OAuth > Application Registry and then click New.\n"
+                },
+                {
+                  "url": "https://www.servicenow.com/docs/r/zurich/platform-security/authentication/t_CreateEndpointforExternalClients-d31614e61395.html",
+                  "quote": "On the interceptor page, click Create an OAuth API endpoint for external clients and then fill in the form. "
+                },
+                {
+                  "url": "https://www.servicenow.com/docs/r/zurich/platform-security/authentication/t_CreateEndpointforExternalClients-d31614e61395.html",
+                  "quote": "The system creates a record in the Application Registries [oauth_entity] table with of type OAuth Client."
+                }
+              ],
+              "checked_on": "2026-12-07",
+              "verify": "unreachable"
+            },
+            "conditions": []
+          },
+          "limited": {
+            "band": "not_applicable",
+            "time": {
+              "text": "No capped stage found in the sources; the client is a record in each instance",
+              "level": "docs",
+              "sources": [
+                {
+                  "url": "https://www.servicenow.com/docs/r/zurich/platform-security/authentication/t_CreateEndpointforExternalClients-d31614e61395.html",
+                  "quote": "The system creates a record in the Application Registries [oauth_entity] table with of type OAuth Client."
+                }
+              ],
+              "checked_on": "2026-12-07",
+              "verify": "unreachable"
+            },
+            "conditions": []
+          },
+          "unlimited": {
+            "band": "unknown",
+            "time": {
+              "text": "unknown",
+              "level": "unverified",
+              "sources": [],
+              "checked_on": "2026-12-07",
+              "verify": "no_source"
+            },
+            "conditions": []
+          }
+        },
+        "traction_gate": []
+      }
+    ],
+    "composio": {
+      "today": {
+        "text": "Composio lists ServiceNow with BASIC, OAUTH2 and S2S_OAUTH2 auth and says Composio-managed OAuth is not available, so create the OAuth client in the instance and use your own app.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/servicenow.md",
+            "quote": "- **Category:** it operations\n- **Auth:** BASIC, OAUTH2, S2S_OAUTH2\n- **Composio-managed OAuth available?** No\n- **Tools:** 171\n- **Triggers:** 0\n- **Slug:** `SERVICENOW`\n- **Version:** 20260924_00\n\n## Tools\n\n### Attach file to record\n\n**Slug:** `SERVICENOW_ATTACH_FILE_TO_RECORD`\n\nAttaches a file to a specified record in a ServiceNow table. "
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "downgraded"
+      },
+      "move_when": {
+        "text": "Composio-managed OAuth is not available, so there is no managed app to move from.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/servicenow.md",
+            "quote": "- **Category:** it operations\n- **Auth:** BASIC, OAUTH2, S2S_OAUTH2\n- **Composio-managed OAuth available?** No\n- **Tools:** 171\n- **Triggers:** 0\n- **Slug:** `SERVICENOW`\n- **Version:** 20260924_00\n\n## Tools\n\n### Attach file to record\n\n**Slug:** `SERVICENOW_ATTACH_FILE_TO_RECORD`\n\nAttaches a file to a specified record in a ServiceNow table. "
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      "own_vs_managed": {
+        "text": "Composio-managed OAuth is not available for ServiceNow, so your own OAuth app is the only option. Because there is no managed app, no users need to reconnect when you start.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/servicenow.md",
+            "quote": "- **Category:** it operations\n- **Auth:** BASIC, OAUTH2, S2S_OAUTH2\n- **Composio-managed OAuth available?** No\n- **Tools:** 171\n- **Triggers:** 0\n- **Slug:** `SERVICENOW`\n- **Version:** 20260924_00\n\n## Tools\n\n### Attach file to record\n\n**Slug:** `SERVICENOW_ATTACH_FILE_TO_RECORD`\n\nAttaches a file to a specified record in a ServiceNow table. "
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "downgraded"
+      }
+    },
+    "cost": [],
+    "listing": [],
+    "customer_approval": [],
+    "steps": [
+      {
+        "actor": "you",
+        "stage": "own_account",
+        "time": "minutes",
+        "claim": {
+          "text": "Register the client in the instance under System OAuth > Application Registry with the option to create an OAuth API endpoint for external clients.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://www.servicenow.com/docs/r/zurich/platform-security/authentication/t_CreateEndpointforExternalClients-d31614e61395.html",
+              "quote": "Navigate to All > System OAuth > Application Registry and then click New.\n"
+            },
+            {
+              "url": "https://www.servicenow.com/docs/r/zurich/platform-security/authentication/t_CreateEndpointforExternalClients-d31614e61395.html",
+              "quote": "On the interceptor page, click Create an OAuth API endpoint for external clients and then fill in the form. "
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "unreachable"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "own_account",
+        "time": "minutes",
+        "claim": {
+          "text": "Fill in the name, redirect URLs and Active checkbox; a blank client secret is generated by the instance.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://www.servicenow.com/docs/r/zurich/platform-security/authentication/t_CreateEndpointforExternalClients-d31614e61395.html",
+              "quote": "Field Description Name A unique name that identifies the application that you require OAuth access for. Client ID \\[Read-Only\\] The auto-generated uni..."
+            },
+            {
+              "url": "https://www.servicenow.com/docs/r/zurich/platform-security/authentication/t_CreateEndpointforExternalClients-d31614e61395.html",
+              "quote": "Client Secret \\[Required\\] The shared secret string that both the instance and the client application or website use to authorize communications with ..."
+            },
+            {
+              "url": "https://www.servicenow.com/docs/r/zurich/platform-security/authentication/t_CreateEndpointforExternalClients-d31614e61395.html",
+              "quote": "Logo URL The URL that contains an image to use as the application logo. "
+            },
+            {
+              "url": "https://www.servicenow.com/docs/r/zurich/platform-security/authentication/t_CreateEndpointforExternalClients-d31614e61395.html",
+              "quote": "Active Select the check box to make the application registry active.\n\n"
+            },
+            {
+              "url": "https://www.servicenow.com/docs/r/zurich/platform-security/authentication/t_CreateEndpointforExternalClients-d31614e61395.html",
+              "quote": "Leave this field blank to have the instance auto-generate a client secret.\n\n"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "unreachable"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "own_account",
+        "time": "minutes",
+        "claim": {
+          "text": "Use the default redirect URI from the auth fields on Composio's toolkit page and confirm the auth config form shows the same one; the redirect URL must be the full URL of the requesting client.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://docs.servicenow.com/bundle/newyork-platform-administration/page/administer/security/task/t_CreateEndpointforExternalClients.html",
+              "quote": "Enter the full URLs of the clients requesting access to the resource, appended by /oauth\\_redirect.do.\n\n"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "unreachable"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "own_account",
+        "time": "minutes",
+        "claim": {
+          "text": "Grant scopes by creating an auth scope record and a REST API Auth Scope record in the instance.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://www.servicenow.com/community/developer-blog/up-your-oauth2-0-game-inbound-client-credentials-with-washington/ba-p/2816891",
+              "quote": "- *Note: Redirect URL and Login URL are not required as they are not used by this grant type*\n\n### Granting and creating scopes\n###\n\nThe final piece o..."
+            },
+            {
+              "url": "https://www.servicenow.com/community/developer-blog/up-your-oauth2-0-game-inbound-client-credentials-with-washington/ba-p/2816891",
+              "quote": "Navigate to System Web Services -> API Auth Scopes -> REST API Auth Scope and create a new record, specifying a name, the Auth Scope you created in st..."
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      }
+    ],
+    "requirements": [
+      {
+        "item": "Redirect URL",
+        "need": "required",
+        "claim": {
+          "text": "The redirect URL must be the full URL of the requesting client.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://docs.servicenow.com/bundle/newyork-platform-administration/page/administer/security/task/t_CreateEndpointforExternalClients.html",
+              "quote": "Enter the full URLs of the clients requesting access to the resource, appended by /oauth\\_redirect.do.\n\n"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "unreachable"
+        }
+      },
+      {
+        "item": "Redirect URL for client credentials grant",
+        "need": "not_required",
+        "claim": {
+          "text": "A ServiceNow community post says redirect URL and login URL are not required for the client credentials grant.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://www.servicenow.com/community/developer-blog/up-your-oauth2-0-game-inbound-client-credentials-with-washington/ba-p/2816891",
+              "quote": "- *Note: Redirect URL and Login URL are not required as they are not used by this grant type*\n\n### Granting and creating scopes\n###\n\nThe final piece o..."
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "unreachable"
+        }
+      }
+    ],
+    "gotchas": [
+      {
+        "text": "A third-party guide says an instance may need the OAuth 2.0 plugin activated and the property com.snc.platform.security.oauth.is.active set to true.",
+        "level": "community",
+        "sources": [
+          {
+            "url": "https://developer.interactsoftware.com/docs/servicenow",
+            "quote": "By default, OAuth is active on new and upgraded instances. "
+          },
+          {
+            "url": "https://developers.apideck.com/connectors/servicenow/docs/consumer+connection",
+            "quote": "Activate the OAuth 2.0 plugin.\n"
+          },
+          {
+            "url": "https://developers.apideck.com/connectors/servicenow/docs/consumer+connection",
+            "quote": "In the sys\\_properties table, set the system property com.snc.platform.security.oauth.is.active to true.\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "A ServiceNow community post says OAuth is supported only for REST API endpoints, not for SOAP APIs.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://www.servicenow.com/community/developer-blog/oauth-2-0-with-inbound-rest/ba-p/2278926",
+            "quote": "# OAuth 2.0 with Inbound REST\n- OAuth based authentication is supported only for REST API Endpoints in ServiceNow and not for SOAP APIs\n\n**Steps for s..."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "unreachable"
+      },
+      {
+        "text": "A third-party guide says the token endpoint is /oauth_token.do and the authorization endpoint is /oauth_auth.do on the customer's instance host.",
+        "level": "community",
+        "sources": [
+          {
+            "url": "https://help.salesforce.com/s/articleView?id=001115357&language=en_US&type=1",
+            "quote": "*Note:* Replace <<servicenowInstance>> with your ServiceNow instance Service Address : https://<<servicenowInstance>>.service-now.com Consumer key : C..."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "unreachable"
+      }
+    ],
+    "upcoming": [],
+    "blockers": [],
+    "agent_can": []
+  }
+}

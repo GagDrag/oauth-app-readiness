@@ -3,9 +3,9 @@
 // Turnstile runs in managed mode: this uses real Chrome, headed. If the check asks for a click, a human clicks it in the open window.
 import { expect, test } from '@playwright/test';
 
-// Must have no guide yet, or the site serves the cached one before the limit. The slug is what shared/slug.ts makes of the name.
-const APP = process.env.E2E_APP2 ?? 'Trello';
-const SLUG = process.env.E2E_SLUG2 ?? 'trello';
+// Must have no guide yet, or the site serves the cached one before the limit; pick an app outside data/batch/list.json, whose 87 apps all have a guide since the batch. The slug is what shared/slug.ts makes of the name.
+const APP = process.env.E2E_APP2 ?? 'Harvest';
+const SLUG = process.env.E2E_SLUG2 ?? 'harvest';
 
 test.skip(!process.env.E2E_LIVE, 'needs a redeploy with IP_RUNS_PER_DAY at 1 and spec 5 first; set E2E_LIVE=1 to run it');
 test.use({ channel: 'chrome', headless: false });

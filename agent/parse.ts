@@ -118,7 +118,8 @@ export class LineParser {
         const key = c.url + '\n' + c.cited_text;
         return !seen.has(key) && seen.add(key);
       });
-      const line = text.trim().replace(/^[-*]\s+/, '');
+      // A <cite index="11-4"> tag the model typed as text is not a citation: drop the tags, keep any words between them.
+      const line = text.replace(/<\/?cite\b[^>]*>/gi, '').trim().replace(/^[-*]\s+/, '');
       const parsed = this.parse(this.quotes ? unglue(line) : line, citations);
       if (parsed === 'malformed') this.dropped++;
       else if (parsed) out.push(parsed);
@@ -132,15 +133,20 @@ export class LineParser {
     switch (tag.trim().toUpperCase()) {
       case 'C': {
         const [sec = '', ...fields] = rest;
+        const onlyIndexes = (f: string) => f.split(',').every((s) => /^\s*\d+-\d+(?::\d+)?\s*$/.test(s));
         // Quotes mode: the source is the first bare URL field followed by a quote that is not another URL; the quote may hold pipes (a table row).
         // A URL as the last field after the source is the quote itself (a redirect URI quoted from the page).
         const at = this.quotes ? fields.findIndex((f, i) => i > 0 && isHttp(f.trim()) && !!fields[i + 1]?.trim() && (!isHttp(fields[i + 1].trim()) || i + 2 === fields.length)) : -1;
         const words = at > 0 ? fields.slice(0, at) : fields;
-        const quote = at > 0 ? { url: fields[at].trim(), text: fields.slice(at + 1).join('|').trim() } : undefined;
+        const said = fields.slice(at + 1);
+        while (said.length > 1 && onlyIndexes(said[said.length - 1]) && /[.!?]\s*$/.test(said[said.length - 2])) said.pop(); // a marker typed after the quote ("|23-5") is not on the page
+        const quote = at > 0 ? { url: fields[at].trim(), text: said.join('|').trim() } : undefined;
         // A last field that is empty, or only URLs after a finished sentence, is a source typed as text (not a citation).
         // A URL after "Default redirect URI:" is the fact itself and stays. Split, not a regex: model text must not backtrack.
+        // So is a last field of only citation indexes the model typed ("|23-5,23-11", "|7-4:5"): it hides them and never cites the claim.
         const onlyUrls = (f: string) => f.split(/[\s,]+/).filter(Boolean).every(isHttp);
-        while (words.length > 1 && (!words[words.length - 1].trim() || (onlyUrls(words[words.length - 1]) && /[.!?]\s*$/.test(words[words.length - 2])))) words.pop();
+        const typed = (f: string) => onlyUrls(f) || onlyIndexes(f);
+        while (words.length > 1 && (!words[words.length - 1].trim() || (typed(words[words.length - 1]) && /[.!?]\s*$/.test(words[words.length - 2])))) words.pop();
         const text = words.join('|').trim();
         if (!sec.trim() || !text) return 'malformed';
         const row = { id: `c${++this.claims}`, section: section(sec), text, citations };

@@ -1,0 +1,615 @@
+{
+  "meta": {
+    "schema_version": 1,
+    "slug": "pagerduty",
+    "app": "PagerDuty",
+    "toolkit": "pagerduty",
+    "composio_status": "managed",
+    "badge": "agent_generated",
+    "checked_on": "2026-12-07",
+    "not_found": [
+      {
+        "section": "cost",
+        "what": "Any fee for publishing or reviewing a PagerDuty app",
+        "checked": [
+          "https://docs.pagerduty.com/developer/publish-an-app"
+        ]
+      },
+      {
+        "section": "traction_gate",
+        "what": "Any install or customer count needed before review",
+        "checked": [
+          "https://docs.pagerduty.com/developer/publish-an-app"
+        ]
+      },
+      {
+        "section": "upcoming",
+        "what": "Dated upcoming changes to PagerDuty OAuth",
+        "checked": [
+          "https://docs.pagerduty.com/developer/publish-an-app",
+          "https://docs.pagerduty.com/developer/oauth-functionality"
+        ]
+      },
+      {
+        "section": "steps",
+        "what": "An API or CLI method to register a PagerDuty OAuth app",
+        "checked": [
+          "https://docs.pagerduty.com/developer/register-an-app",
+          "https://developer.pagerduty.com/docs/register-an-app"
+        ]
+      }
+    ],
+    "field_notes": [],
+    "official_domains": [
+      "docs.pagerduty.com",
+      "developer.pagerduty.com",
+      "app.pagerduty.com",
+      "pagerduty.com",
+      "docs.composio.dev"
+    ],
+    "run": {
+      "model": "claude-sonnet-5-5",
+      "cost_usd": 0.16074699999999997,
+      "seconds": 39.1
+    }
+  },
+  "body": {
+    "summary": {
+      "text": "PagerDuty Classic User OAuth works across accounts as soon as you register it, with no review. Scoped OAuth needs a review of about 5 business days before other accounts can use it.",
+      "level": "unverified",
+      "sources": [
+        {
+          "url": "https://docs.pagerduty.com/developer/publish-an-app",
+          "quote": "Publishing is **recommended** for an app with [Classic User OAuth](https://docs.pagerduty.com/developer/oauth-functionality#classic-user-oauth) functionality. Those apps already work across accounts as soon as they are registered, but publishing adds yours to our [integrations library](https://www.pagerduty.com/integrations/).\n\n"
+        },
+        {
+          "url": "https://docs.pagerduty.com/developer/publish-an-app",
+          "quote": "Those apps already work across accounts as soon as they are registered, but publishing adds yours to our [integrations library](https://www.pagerduty.com/integrations/).\n\n"
+        },
+        {
+          "url": "https://docs.pagerduty.com/developer/publish-an-app",
+          "quote": "Until it has been submitted for review and approved, it behaves as a [private app](https://docs.pagerduty.com/developer/private-apps): it only works on the account that created it.\n\nOnce published, your app can be used on other accounts to obtain **user tokens**, by taking a user on that account through the [user token flow](https://docs.pagerduty.com/developer/oauth-functionality#obtaining-a-user-oauth-token) to get their authorization and consent. "
+        },
+        {
+          "url": "https://docs.pagerduty.com/developer/publish-an-app",
+          "quote": "## [Review Process](#review-process)\n\nWe aim to review your submission and approve or reply with feedback within 5 business days.\n\n"
+        }
+      ],
+      "checked_on": "2026-12-07",
+      "verify": "downgraded"
+    },
+    "tracks": [
+      {
+        "name": "Classic User OAuth (read and write)",
+        "scopes": [
+          "read",
+          "write"
+        ],
+        "difficulty": "self_serve",
+        "cost_to_unlimited": "unknown",
+        "stages": {
+          "own_account": {
+            "band": "minutes",
+            "time": {
+              "text": "No review: works once you register the app",
+              "level": "docs",
+              "sources": [
+                {
+                  "url": "https://docs.pagerduty.com/developer/publish-an-app",
+                  "quote": "Publishing is **recommended** for an app with [Classic User OAuth](https://docs.pagerduty.com/developer/oauth-functionality#classic-user-oauth) functionality. Those apps already work across accounts as soon as they are registered, but publishing adds yours to our [integrations library](https://www.pagerduty.com/integrations/).\n\n"
+                },
+                {
+                  "url": "https://docs.pagerduty.com/developer/publish-an-app",
+                  "quote": "Those apps already work across accounts as soon as they are registered, but publishing adds yours to our [integrations library](https://www.pagerduty.com/integrations/).\n\n"
+                }
+              ],
+              "checked_on": "2026-12-07",
+              "verify": "confirmed"
+            },
+            "conditions": []
+          },
+          "limited": {
+            "band": "not_applicable",
+            "time": {
+              "text": "No capped stage: apps work across accounts once registered",
+              "level": "docs",
+              "sources": [
+                {
+                  "url": "https://docs.pagerduty.com/developer/publish-an-app",
+                  "quote": "Publishing is **recommended** for an app with [Classic User OAuth](https://docs.pagerduty.com/developer/oauth-functionality#classic-user-oauth) functionality. Those apps already work across accounts as soon as they are registered, but publishing adds yours to our [integrations library](https://www.pagerduty.com/integrations/).\n\n"
+                },
+                {
+                  "url": "https://docs.pagerduty.com/developer/publish-an-app",
+                  "quote": "[Screenshot of the Add Integrations list in the Service Directory](https://docs.pagerduty.com/developer-docs/images/add-integrations-service-directory.png)\n\nPublishing is **required** for an app with [Scoped OAuth](https://docs.pagerduty.com/developer/oauth-functionality#scoped-oauth) functionality to work on accounts other than the one that created it. "
+                }
+              ],
+              "checked_on": "2026-12-07",
+              "verify": "confirmed"
+            },
+            "conditions": []
+          },
+          "unlimited": {
+            "band": "minutes",
+            "time": {
+              "text": "No review: reaches anyone from registration",
+              "level": "unverified",
+              "sources": [
+                {
+                  "url": "https://docs.pagerduty.com/developer/publish-an-app",
+                  "quote": "Those apps already work across accounts as soon as they are registered, but publishing adds yours to our [integrations library](https://www.pagerduty.com/integrations/).\n\n"
+                }
+              ],
+              "checked_on": "2026-12-07",
+              "verify": "downgraded"
+            },
+            "conditions": []
+          }
+        },
+        "traction_gate": []
+      },
+      {
+        "name": "Scoped OAuth (granular scopes)",
+        "scopes": [
+          "incident_workflows:write"
+        ],
+        "difficulty": "review_for_public_use",
+        "cost_to_unlimited": "unknown",
+        "stages": {
+          "own_account": {
+            "band": "minutes",
+            "time": {
+              "text": "No review: works on the creating account once registered",
+              "level": "docs",
+              "sources": [
+                {
+                  "url": "https://docs.pagerduty.com/developer/publish-an-app",
+                  "quote": "## [Scoped OAuth apps on other accounts](#scoped-oauth-apps-on-other-accounts)\n\nA [Scoped OAuth](https://docs.pagerduty.com/developer/oauth-functionality#scoped-oauth) app works on the account that created it as soon as it is registered. "
+                }
+              ],
+              "checked_on": "2026-12-07",
+              "verify": "confirmed"
+            },
+            "conditions": []
+          },
+          "limited": {
+            "band": "not_applicable",
+            "time": {
+              "text": "PagerDuty documents no capped stage for outside users",
+              "level": "unverified",
+              "sources": [
+                {
+                  "url": "https://docs.pagerduty.com/developer/publish-an-app",
+                  "quote": "[Screenshot of the Add Integrations list in the Service Directory](https://docs.pagerduty.com/developer-docs/images/add-integrations-service-directory.png)\n\nPublishing is **required** for an app with [Scoped OAuth](https://docs.pagerduty.com/developer/oauth-functionality#scoped-oauth) functionality to work on accounts other than the one that created it. "
+                }
+              ],
+              "checked_on": "2026-12-07",
+              "verify": "downgraded"
+            },
+            "conditions": []
+          },
+          "unlimited": {
+            "band": "days",
+            "time": {
+              "text": "PagerDuty aims to reply within 5 business days",
+              "level": "docs",
+              "sources": [
+                {
+                  "url": "https://docs.pagerduty.com/developer/publish-an-app",
+                  "quote": "## [Review Process](#review-process)\n\nWe aim to review your submission and approve or reply with feedback within 5 business days.\n\n"
+                }
+              ],
+              "checked_on": "2026-12-07",
+              "verify": "confirmed"
+            },
+            "conditions": [
+              {
+                "text": "The app must be set to Public with the Distribution Form completed",
+                "level": "docs",
+                "sources": [
+                  {
+                    "url": "https://docs.pagerduty.com/developer/publish-an-app",
+                    "quote": "[Screenshot of the Add Integrations list in the Service Directory](https://docs.pagerduty.com/developer-docs/images/add-integrations-service-directory.png)\n\nPublishing is **required** for an app with [Scoped OAuth](https://docs.pagerduty.com/developer/oauth-functionality#scoped-oauth) functionality to work on accounts other than the one that created it. "
+                  },
+                  {
+                    "url": "https://docs.pagerduty.com/developer/publish-an-app",
+                    "quote": "## [Manage Distribution](#manage-distribution)\n\nOn your app's configuration page, scroll down to the **App Type** section and select the Public option and click on the Distribution Form button. Before the App can be made public the Distribution Form needs to be completed.\n\n"
+                  }
+                ],
+                "checked_on": "2026-12-07",
+                "verify": "confirmed"
+              },
+              {
+                "text": "An admin on each customer account must install the app before users can authorize it",
+                "level": "docs",
+                "sources": [
+                  {
+                    "url": "https://docs.pagerduty.com/developer/publish-an-app",
+                    "quote": "### [Installation by an account admin](#installation-by-an-account-admin)\n\nBefore any user on another account can authorize your app, an admin on that account must install it. Until the app is installed, authorization requests from users on that account will not succeed.\n\n"
+                  }
+                ],
+                "checked_on": "2026-12-07",
+                "verify": "confirmed"
+              }
+            ]
+          }
+        },
+        "traction_gate": []
+      }
+    ],
+    "composio": {
+      "today": {
+        "text": "Use the managed PagerDuty app on Composio. Move to your own app only if you need your own branding or control.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://docs.pagerduty.com/developer/publish-an-app",
+            "quote": "[Screenshot of the Add Integrations list in the Service Directory](https://docs.pagerduty.com/developer-docs/images/add-integrations-service-directory.png)\n\nPublishing is **required** for an app with [Scoped OAuth](https://docs.pagerduty.com/developer/oauth-functionality#scoped-oauth) functionality to work on accounts other than the one that created it. "
+          },
+          {
+            "url": "https://docs.pagerduty.com/developer/publish-an-app",
+            "quote": "Publishing is **recommended** for an app with [Classic User OAuth](https://docs.pagerduty.com/developer/oauth-functionality#classic-user-oauth) functionality. Those apps already work across accounts as soon as they are registered, but publishing adds yours to our [integrations library](https://www.pagerduty.com/integrations/).\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "downgraded"
+      },
+      "move_when": {
+        "text": "Register your own app with Classic User OAuth to match the default read and write scopes. Use Scoped OAuth only if tools need granular scopes such as incident_workflows:write.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/pagerduty.md",
+            "quote": "On **Configure OAuth 2.0**, choose **Classic User OAuth**. It acts on behalf of the signing-in user with broad read and write access, which matches the `read` and `write` scopes the auth config requests. "
+          },
+          {
+            "url": "https://docs.composio.dev/toolkits/pagerduty.md",
+            "quote": "Requires incident_workflows:write OAuth scope.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "downgraded"
+      },
+      "own_vs_managed": {
+        "text": "Your own app matches the default scopes with no review under Classic User OAuth, but it is not clearly better than the managed app. Moving off the managed app forces every user to reconnect.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/pagerduty.md",
+            "quote": "On **Configure OAuth 2.0**, choose **Classic User OAuth**. It acts on behalf of the signing-in user with broad read and write access, which matches the `read` and `write` scopes the auth config requests. "
+          },
+          {
+            "url": "https://docs.pagerduty.com/developer/publish-an-app",
+            "quote": "Those apps already work across accounts as soon as they are registered, but publishing adds yours to our [integrations library](https://www.pagerduty.com/integrations/).\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "downgraded"
+      }
+    },
+    "cost": [],
+    "listing": [
+      {
+        "text": "Publishing adds an Events Integration app to the Add Integrations list in the Service Directory; for Classic User OAuth, it goes to the integrations library.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.pagerduty.com/developer/publish-an-app",
+            "quote": "It also enables the [Simple Install Flow](https://docs.pagerduty.com/developer/events-integration-functionality#simple-install-flow-optional-but-recommended), and adds your app to the **Add Integrations** list in the Service Directory:\n\n!"
+          },
+          {
+            "url": "https://docs.pagerduty.com/developer/publish-an-app",
+            "quote": "Those apps already work across accounts as soon as they are registered, but publishing adds yours to our [integrations library](https://www.pagerduty.com/integrations/).\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      }
+    ],
+    "customer_approval": [
+      {
+        "text": "After approval, an admin on each customer account must install a published Scoped OAuth app before any user there can authorize it.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.pagerduty.com/developer/publish-an-app",
+            "quote": "### [Installation by an account admin](#installation-by-an-account-admin)\n\nBefore any user on another account can authorize your app, an admin on that account must install it. Until the app is installed, authorization requests from users on that account will not succeed.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "Installing grants no access by itself; each user still completes the OAuth flow.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.pagerduty.com/developer/publish-an-app",
+            "quote": "[Screenshot of the app installation page an account admin sees](https://docs.pagerduty.com/developer-docs/images/public-scoped-app-install-page.png)\n\nInstalling does not by itself grant your app any access. It permits users on that account to authorize your app — each user still completes the OAuth flow individually. "
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      }
+    ],
+    "steps": [
+      {
+        "actor": "you",
+        "stage": "own_account",
+        "time": "minutes",
+        "claim": {
+          "text": "Register the app in the PagerDuty web console as Classic User OAuth; this needs the Admin or Account Owner role.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://docs.composio.dev/toolkits/pagerduty.md",
+              "quote": "On **Configure OAuth 2.0**, choose **Classic User OAuth**. It acts on behalf of the signing-in user with broad read and write access, which matches the `read` and `write` scopes the auth config requests. "
+            },
+            {
+              "url": "https://docs.composio.dev/toolkits/pagerduty.md",
+              "quote": "### Create the PagerDuty app\n\nYou need the **Admin** or **Account Owner** role in PagerDuty to see **App Registration**.\n\n"
+            },
+            {
+              "url": "https://docs.composio.dev/toolkits/pagerduty.md",
+              "quote": "In the top navigation, click **Integrations**, then under **Developer Tools** click **App Registration**. "
+            },
+            {
+              "url": "https://developer.pagerduty.com/docs/register-an-app",
+              "quote": "## Adding functionality to your app\n### Adding OAuth functionality\nIn the **Functionality** section, click **Add** on the OAuth card, then choose betw..."
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "own_account",
+        "time": "minutes",
+        "claim": {
+          "text": "Use the default redirect URI from the auth fields on Composio's toolkit page and confirm the auth config form shows the same one.",
+          "level": "unverified",
+          "sources": [],
+          "checked_on": "2026-12-07",
+          "verify": "no_source"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "own_account",
+        "time": "minutes",
+        "claim": {
+          "text": "Save the Client ID and Secret at registration, since they are shown once.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://docs.composio.dev/toolkits/pagerduty.md",
+              "quote": "PagerDuty shows the **Client ID** and **Client Secret** once, in a dialog. "
+            },
+            {
+              "url": "https://docs.composio.dev/toolkits/pagerduty.md",
+              "quote": "If you lose the secret, generate a new one and update the auth config.\n\n"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "actor": "agent",
+        "stage": "unlimited",
+        "time": "minutes",
+        "claim": {
+          "text": "Create the Composio auth config and connect an account in the Composio dashboard.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://docs.composio.dev/toolkits/pagerduty.md",
+              "quote": "In the [Composio dashboard](https://dashboard.composio.dev/~/project/auth-configs?utm_source=docs&utm_medium=content&utm_campaign=toolkits-pagerduty), go to **Auth Configs** → **Create** and select **PagerDuty** with the **OAuth2** badge.\n"
+            },
+            {
+              "url": "https://docs.composio.dev/toolkits/pagerduty.md",
+              "quote": "Choose your own credentials and paste the Client ID and Client Secret. "
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "unlimited",
+        "time": "unknown",
+        "claim": {
+          "text": "For Scoped OAuth, set the app to Public and complete the Distribution Form.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://docs.pagerduty.com/developer/publish-an-app",
+              "quote": "[Screenshot of the Add Integrations list in the Service Directory](https://docs.pagerduty.com/developer-docs/images/add-integrations-service-directory.png)\n\nPublishing is **required** for an app with [Scoped OAuth](https://docs.pagerduty.com/developer/oauth-functionality#scoped-oauth) functionality to work on accounts other than the one that created it. "
+            },
+            {
+              "url": "https://docs.pagerduty.com/developer/publish-an-app",
+              "quote": "## [Manage Distribution](#manage-distribution)\n\nOn your app's configuration page, scroll down to the **App Type** section and select the Public option and click on the Distribution Form button. Before the App can be made public the Distribution Form needs to be completed.\n\n"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "actor": "wait",
+        "stage": "unlimited",
+        "time": "5 business days",
+        "claim": {
+          "text": "Wait for PagerDuty to approve or reply with feedback.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://docs.pagerduty.com/developer/publish-an-app",
+              "quote": "## [Review Process](#review-process)\n\nWe aim to review your submission and approve or reply with feedback within 5 business days.\n\n"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      }
+    ],
+    "requirements": [
+      {
+        "item": "Admin or Account Owner role",
+        "need": "required",
+        "claim": {
+          "text": "App Registration is visible only to users with the Admin or Account Owner role, according to Composio's guide.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://docs.composio.dev/toolkits/pagerduty.md",
+              "quote": "### Create the PagerDuty app\n\nYou need the **Admin** or **Account Owner** role in PagerDuty to see **App Registration**.\n\n"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "item": "Distribution Form",
+        "need": "depends",
+        "claim": {
+          "text": "Publishing a Scoped OAuth app requires Public setting and the completed Distribution Form.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://docs.pagerduty.com/developer/publish-an-app",
+              "quote": "[Screenshot of the Add Integrations list in the Service Directory](https://docs.pagerduty.com/developer-docs/images/add-integrations-service-directory.png)\n\nPublishing is **required** for an app with [Scoped OAuth](https://docs.pagerduty.com/developer/oauth-functionality#scoped-oauth) functionality to work on accounts other than the one that created it. "
+            },
+            {
+              "url": "https://docs.pagerduty.com/developer/publish-an-app",
+              "quote": "## [Manage Distribution](#manage-distribution)\n\nOn your app's configuration page, scroll down to the **App Type** section and select the Public option and click on the Distribution Form button. Before the App can be made public the Distribution Form needs to be completed.\n\n"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "item": "Video, business verification or domain verification",
+        "need": "not_required",
+        "claim": {
+          "text": "PagerDuty asks for no video, business verification or domain verification in the publish docs read.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://docs.pagerduty.com/developer/publish-an-app",
+              "quote": "**During the review process, we will:**\n\n- Test your app's functionality\n- Review documentation for completeness and accuracy (please use this [documentation template](https://github.com/PagerDuty/app-documentation-templates/blob/master/integration-guide-template.md) to avoid change requests during review)\n- Ensure all required information is submitted and accurate for your listing (support contact, website links, etc)\n\nIf we find issues with your submission or have questions, we will contact you at the email used for your PagerDuty account. "
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "item": "PKCE",
+        "need": "required",
+        "claim": {
+          "text": "Every Scoped OAuth app must use PKCE.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://docs.pagerduty.com/developer/oauth-functionality",
+              "quote": "Every Scoped OAuth app must use PKCE.\n\n"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      }
+    ],
+    "gotchas": [
+      {
+        "text": "After you submit, the app can no longer be edited; email apps@pagerduty.com to get it back to draft.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.pagerduty.com/developer/publish-an-app",
+            "quote": "[Screenshot of app submit](https://docs.pagerduty.com/developer-docs/images/publish.png)\n\nOnce you submit, you will no longer be able to make updates to your app. If you need to make changes after you submit, please contact [apps@pagerduty.com](mailto:apps@pagerduty.com) to get your app back into an editable draft state.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "On other accounts, a Scoped OAuth app's access is the intersection of the app's scopes and the user's permissions, and app tokens are unavailable.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.pagerduty.com/developer/publish-an-app",
+            "quote": "Its access there is the intersection of the scopes granted to the app and the permissions of the authorizing user. App tokens are not available on other accounts — the [client credentials flow](https://docs.pagerduty.com/developer/private-apps#app-tokens) only works on the account that created the app.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "Scoped OAuth does not match Composio's default auth config.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/pagerduty.md",
+            "quote": "**Scoped OAuth** gives per-resource permissions but doesn't match the default auth config.\n\n   "
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "A third-party guide (Arcade) says App Registration requires a base role of Manager, Global Admin, or Account Owner.",
+        "level": "community",
+        "sources": [
+          {
+            "url": "https://docs.arcade.dev/en/home/auth-providers/pagerduty",
+            "quote": "### Create a PagerDuty app\n\nApp Registration requires a base role of Manager, Global Admin, or Account Owner.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "unreachable"
+      }
+    ],
+    "upcoming": [],
+    "blockers": [
+      {
+        "text": "Registration is only documented through the web console, so a human must do it.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/pagerduty.md",
+            "quote": "In the top navigation, click **Integrations**, then under **Developer Tools** click **App Registration**. "
+          },
+          {
+            "url": "https://developer.pagerduty.com/docs/register-an-app",
+            "quote": "## Adding functionality to your app\n### Adding OAuth functionality\nIn the **Functionality** section, click **Add** on the OAuth card, then choose betw..."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "downgraded"
+      }
+    ],
+    "agent_can": [
+      {
+        "text": "Create the Composio auth config and connect an account in the Composio dashboard once credentials exist.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/pagerduty.md",
+            "quote": "In the [Composio dashboard](https://dashboard.composio.dev/~/project/auth-configs?utm_source=docs&utm_medium=content&utm_campaign=toolkits-pagerduty), go to **Auth Configs** → **Create** and select **PagerDuty** with the **OAuth2** badge.\n"
+          },
+          {
+            "url": "https://docs.composio.dev/toolkits/pagerduty.md",
+            "quote": "Choose your own credentials and paste the Client ID and Client Secret. "
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      }
+    ]
+  }
+}

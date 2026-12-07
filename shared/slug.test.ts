@@ -17,7 +17,15 @@ describe('normalise', () => {
     expect(normalise('Acme CRM')).toEqual({ slug: 'acme_crm', app: 'Acme CRM', toolkit: '' });
   });
 
-  it.each([['a'.repeat(101)], ['<script>'], [''], ['   ']])('rejects %s', (query) => {
+  it('capitalises a name taken from a host, and only that', () => {
+    expect(normalise('https://www.etsy.com')).toEqual({ slug: 'etsy', app: 'Etsy', toolkit: '' });
+    expect(normalise('etsy.com/shop')).toMatchObject({ app: 'Etsy' });
+    expect(normalise('freee')).toMatchObject({ app: 'freee' }); // typed as a name: kept as typed
+    expect(normalise('https://vimeo.com')).toMatchObject({ app: 'Vimeo', toolkit: 'vimeo' }); // the toolkit list's name
+  });
+
+  // "G:/basecamp" became the slug "g" and two paid runs (docs/redteam.md, item 9).
+  it.each([['a'.repeat(101)], ['<script>'], [''], ['   '], ['G:/basecamp'], ['g'], ['7'], ['https://t.co'], ['1.2.3.4'], ['https://'], ['www.'], ['-'], ['...'], ['/']])('rejects %s', (query) => {
     expect(normalise(query)).toHaveProperty('error');
   });
 });

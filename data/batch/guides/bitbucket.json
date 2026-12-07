@@ -1,0 +1,303 @@
+{
+  "meta": {
+    "schema_version": 1,
+    "slug": "bitbucket",
+    "app": "Bitbucket",
+    "toolkit": "bitbucket",
+    "composio_status": "managed",
+    "badge": "agent_generated",
+    "checked_on": "2026-12-07",
+    "not_found": [
+      {
+        "section": "limited",
+        "what": "Any cap, warning or throttle for outside users of an OAuth consumer; no limited stage found in the docs I read",
+        "checked": [
+          "https://support.atlassian.com/bitbucket-cloud/docs/use-oauth-on-bitbucket-cloud/",
+          "https://developer.atlassian.com/cloud/bitbucket/oauth-2/"
+        ]
+      },
+      {
+        "section": "unlimited",
+        "what": "Any production review, verification or security assessment, its cost or duration, before outside users can connect",
+        "checked": [
+          "https://support.atlassian.com/bitbucket-cloud/docs/use-oauth-on-bitbucket-cloud/",
+          "https://developer.atlassian.com/cloud/bitbucket/oauth-2/"
+        ]
+      },
+      {
+        "section": "traction_gate",
+        "what": "Any install or customer count required, or a required marketplace listing",
+        "checked": [
+          "https://support.atlassian.com/bitbucket-cloud/docs/use-oauth-on-bitbucket-cloud/",
+          "https://developer.atlassian.com/cloud/bitbucket/modules/oauth-consumer/"
+        ]
+      },
+      {
+        "section": "customer_approval",
+        "what": "Any customer-side admin approval requirement for OAuth consumers",
+        "checked": [
+          "https://support.atlassian.com/bitbucket-cloud/docs/use-oauth-on-bitbucket-cloud/"
+        ]
+      },
+      {
+        "section": "requirements",
+        "what": "Domain verification, privacy policy, business verification or video requirements",
+        "checked": [
+          "https://support.atlassian.com/bitbucket-cloud/docs/use-oauth-on-bitbucket-cloud/"
+        ]
+      },
+      {
+        "section": "agent_can",
+        "what": "An API or CLI method to create OAuth consumers; the docs I read describe only the web console",
+        "checked": [
+          "https://support.atlassian.com/bitbucket-cloud/docs/use-oauth-on-bitbucket-cloud/",
+          "https://docs.composio.dev/toolkits/bitbucket.md"
+        ]
+      },
+      {
+        "section": "upcoming",
+        "what": "Dated upcoming changes to Bitbucket OAuth consumers",
+        "checked": [
+          "https://developer.atlassian.com/cloud/bitbucket/oauth-2/"
+        ]
+      }
+    ],
+    "field_notes": [],
+    "official_domains": [
+      "bitbucket.org",
+      "support.atlassian.com",
+      "developer.atlassian.com",
+      "id.atlassian.com",
+      "docs.composio.dev"
+    ],
+    "run": {
+      "model": "claude-sonnet-5-5",
+      "cost_usd": 0.14968979999999998,
+      "seconds": 37.1
+    }
+  },
+  "body": {
+    "summary": {
+      "text": "The sources read describe no review, verification or marketplace gate before outside users can authorize a Bitbucket OAuth consumer. You create the consumer yourself in a workspace.",
+      "level": "unverified",
+      "sources": [],
+      "checked_on": "2026-12-07",
+      "verify": "no_source"
+    },
+    "tracks": [
+      {
+        "name": "Bitbucket Cloud OAuth consumer (multi-user)",
+        "scopes": [
+          "write or admin access across account, repositories, pull requests, issues, projects, snippets, pipelines, runners, webhooks and wiki"
+        ],
+        "difficulty": "self_serve",
+        "cost_to_unlimited": "none",
+        "stages": {
+          "own_account": {
+            "band": "minutes",
+            "time": {
+              "text": "No review: you create the consumer yourself on any existing workspace",
+              "level": "unverified",
+              "sources": [
+                {
+                  "url": "https://support.atlassian.com/bitbucket-cloud/docs/use-oauth-on-bitbucket-cloud/",
+                  "quote": "### Create a consumer\nOAuth needs a key and secret, together these are know as an OAuth consumer. You can create a consumer on any existing workspace...."
+                }
+              ],
+              "checked_on": "2026-12-07",
+              "verify": "confirmed"
+            },
+            "conditions": []
+          },
+          "limited": {
+            "band": "not_applicable",
+            "time": {
+              "text": "No limited stage found in the sources read",
+              "level": "unverified",
+              "sources": [],
+              "checked_on": "2026-12-07",
+              "verify": "no_source"
+            },
+            "conditions": []
+          },
+          "unlimited": {
+            "band": "minutes",
+            "time": {
+              "text": "No review described: opens once you create the consumer",
+              "level": "unverified",
+              "sources": [],
+              "checked_on": "2026-12-07",
+              "verify": "no_source"
+            },
+            "conditions": []
+          }
+        },
+        "traction_gate": []
+      }
+    ],
+    "composio": {
+      "today": {
+        "text": "Composio offers a managed OAuth app for Bitbucket, so use it today. Move to your own consumer only if you need it.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/bitbucket.md",
+            "quote": "---\ncanonical_url: \"https://docs.composio.dev/toolkits/bitbucket\"\nmarkdown_url: \"https://docs.composio.dev/toolkits/bitbucket.md\"\nproduct: \"platform\"\nversion: null\nlast_updated: null\n---\n\n# Bitbucket\n\nBitbucket is a Git-based code hosting and collaboration platform supporting private and public repositories, enabling teams to manage and review code through pull requests and integrations\n\n- **Category:** developer tools\n- **Auth:** OAUTH2\n- **Composio-managed OAuth available?** Yes\n- **Tools:** 124\n- **Triggers:** 0\n- **Slug:** `BITBUCKET`\n- **Version:** 20261125_00\n\n## Frequently Asked Questions\n\n### How do I set up custom OAuth credentials for Bitbucket?\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "downgraded"
+      },
+      "move_when": {
+        "text": "Create your own consumer when you want your own client credentials. Use the default redirect URI from the auth fields on Composio's toolkit page and confirm the auth config form shows the same one.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/bitbucket.md",
+            "quote": "On **Authorisation**, enable **Authorisation code** and set the callback URL to `https://backend.composio.dev/api/v1/auth-apps/add`. It must exactly match the auth config's `oauth_redirect_uri` field. "
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "downgraded"
+      },
+      "own_vs_managed": {
+        "text": "Your own OAuth app is not clearly better here. Bitbucket sets permissions on the consumer, so fewer scopes in the auth config do not reduce the token's access. Moving off the managed app forces every user to reconnect.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://support.atlassian.com/bitbucket-cloud/docs/use-oauth-on-bitbucket-cloud/",
+            "quote": "When the scope parameter is provided, Bitbucket will validate that it contains no scopes that were not already present on the client/consumer and fail..."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "downgraded"
+      }
+    },
+    "cost": [],
+    "listing": [],
+    "customer_approval": [],
+    "steps": [
+      {
+        "actor": "you",
+        "stage": "own_account",
+        "time": "minutes",
+        "claim": {
+          "text": "A human creates the OAuth client in Workspace settings, enables Authorisation code with the callback URL, selects scopes, and copies the Client ID and secret.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://docs.composio.dev/toolkits/bitbucket.md",
+              "quote": "Expand **Apps and features** and select **OAuth clients** (older screens call these **OAuth consumers**). Click **Create OAuth client**.\n\n   "
+            },
+            {
+              "url": "https://docs.composio.dev/toolkits/bitbucket.md",
+              "quote": "On **Authorisation**, enable **Authorisation code** and set the callback URL to `https://backend.composio.dev/api/v1/auth-apps/add`. "
+            },
+            {
+              "url": "https://docs.composio.dev/toolkits/bitbucket.md",
+              "quote": "On **Scopes**, select the permissions your integration needs and click **Save**.\n\n   "
+            },
+            {
+              "url": "https://docs.composio.dev/toolkits/bitbucket.md",
+              "quote": "Copy the generated **Client ID** and **Client secret**. "
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "unlimited",
+        "time": "minutes",
+        "claim": {
+          "text": "In the Composio dashboard, create an auth config with Your Own Credentials, paste the client ID and secret, and click Connect Account.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://docs.composio.dev/toolkits/bitbucket.md",
+              "quote": "In the [Composio dashboard](https://dashboard.composio.dev/~/project/auth-configs?utm_source=docs&utm_medium=content&utm_campaign=toolkits-bitbucket), go to **Auth Configs** → **Create** and select **Bitbucket**.\n\n   "
+            },
+            {
+              "url": "https://docs.composio.dev/toolkits/bitbucket.md",
+              "quote": "Choose **OAuth 2.0** and **Your Own Credentials**, then paste the Client ID and Client secret. "
+            },
+            {
+              "url": "https://docs.composio.dev/toolkits/bitbucket.md",
+              "quote": "Click **Create Auth Config**, then click **Connect Account**.\n\n   "
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      }
+    ],
+    "requirements": [
+      {
+        "item": "Callback URL",
+        "need": "required",
+        "claim": {
+          "text": "You create it in the sidebar under Apps and features, OAuth consumers, then Add consumer; the callback URL is required for OAuth 2.0.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://support.atlassian.com/bitbucket-cloud/docs/use-oauth-on-bitbucket-cloud/",
+              "quote": "On the sidebar, under **Apps and features**, select **OAuth consumers**.\n\nSelect **Add consumer**.   "
+            },
+            {
+              "url": "https://support.atlassian.com/bitbucket-cloud/docs/use-oauth-on-bitbucket-cloud/",
+              "quote": "**Callback URL:** Required for OAuth 2.0 consumers.\n\n"
+            },
+            {
+              "url": "https://docs.composio.dev/toolkits/bitbucket.md",
+              "quote": "On **Authorisation**, enable **Authorisation code** and set the callback URL to `https://backend.composio.dev/api/v1/auth-apps/add`. It must exactly match the auth config's `oauth_redirect_uri` field. "
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      }
+    ],
+    "gotchas": [
+      {
+        "text": "A third-party guide says Bitbucket assigns permissions on the OAuth client, not per request, so requesting fewer scopes in the auth config does not reduce what the token can do.",
+        "level": "community",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/bitbucket.md",
+            "quote": "### Scopes\n\nBitbucket assigns permissions on the OAuth client, not per request. Requesting fewer scopes in the auth config doesn't reduce what the token can do, so change the client's **Scopes** when you need less access. "
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "If a scope parameter is sent, Bitbucket fails the request when it includes scopes not on the consumer.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://support.atlassian.com/bitbucket-cloud/docs/use-oauth-on-bitbucket-cloud/",
+            "quote": "When the scope parameter is provided, Bitbucket will validate that it contains no scopes that were not already present on the client/consumer and fail..."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "A third-party guide says Bitbucket Cloud cannot limit an OAuth consumer to specific repositories, so users of the consumer can see data from all repositories.",
+        "level": "community",
+        "sources": [
+          {
+            "url": "https://documentation.stonikbyte.com/devops-gadgets/creating-the-oauth-consumer-in-bitbucket-cloud",
+            "quote": "Bitbucket Cloud does not allow associating specific repositories to an OAuth consumer. This means that the Jira users using the DevOps Gadgets app con..."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "unreachable"
+      }
+    ],
+    "upcoming": [],
+    "blockers": [],
+    "agent_can": []
+  }
+}

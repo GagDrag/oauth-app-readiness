@@ -1,0 +1,643 @@
+{
+  "meta": {
+    "schema_version": 1,
+    "slug": "googleads",
+    "app": "Google Ads",
+    "toolkit": "googleads",
+    "composio_status": "managed_caveat",
+    "badge": "agent_generated",
+    "checked_on": "2026-12-07",
+    "not_found": [
+      {
+        "section": "listing",
+        "what": "Whether a marketplace listing is required for Google Ads OAuth apps; the pages I read describe no marketplace listing step.",
+        "checked": [
+          "https://developers.google.com/google-ads/api/docs/api-policy/access-levels",
+          "https://docs.composio.dev/toolkits/googleads.md"
+        ]
+      },
+      {
+        "section": "cost",
+        "what": "A fee for Standard access review or brand verification was not stated on the pages I read.",
+        "checked": [
+          "https://developers.google.com/google-ads/api/docs/api-policy/access-levels"
+        ]
+      },
+      {
+        "section": "agent_can",
+        "what": "Any CLI or API for applying to Explorer, Basic or Standard access, or for OAuth consent screen verification.",
+        "checked": [
+          "https://developers.google.com/google-ads/api/docs/api-policy/access-levels",
+          "https://developers.google.com/google-ads/api/docs/oauth/cloud-project"
+        ]
+      },
+      {
+        "section": "scopes",
+        "what": "Google's official scope sensitivity table listing adwords as sensitive or restricted; I did not read it, so the tier above rests on a third-party source.",
+        "checked": [
+          "https://developers.google.com/identity/protocols/oauth2/production-readiness/overview"
+        ]
+      },
+      {
+        "section": "own_account",
+        "what": "The time from start for Explorer and Basic approval was not given as a figure by Google's access-levels page.",
+        "checked": [
+          "https://developers.google.com/google-ads/api/docs/api-policy/access-levels"
+        ]
+      }
+    ],
+    "field_notes": [],
+    "official_domains": [
+      "developers.google.com",
+      "console.cloud.google.com",
+      "support.google.com",
+      "docs.composio.dev"
+    ],
+    "run": {
+      "model": "claude-sonnet-5-5",
+      "cost_usd": 0.2445557,
+      "seconds": 47
+    }
+  },
+  "body": {
+    "summary": {
+      "text": "Google Ads on Composio has a managed OAuth app, but it carries a caveat. A public app on your own OAuth client needs Standard access, which Google says involves a detailed manual audit and lists a typical review time of 10 business days.",
+      "level": "docs",
+      "sources": [
+        {
+          "url": "https://docs.composio.dev/toolkits/googleads.md",
+          "quote": "- **Category:** ads & conversion\n- **Auth:** OAUTH2\n- **Composio-managed OAuth available?** Yes\n- **Tools:** 78\n- **Triggers:** 0\n- **Slug:** `GOOGLEADS`\n- **Version:** 20261125_00\n\n## Frequently Asked Questions\n\n### How do I set up custom Google OAuth credentials for Google Ads?\n\n"
+        },
+        {
+          "url": "https://developers.google.com/google-ads/api/docs/api-policy/access-levels",
+          "quote": "The Standard access application involves a detailed manual audit of your application. Be prepared to answer questions about your tool's functionality and its target audience. "
+        },
+        {
+          "url": "https://developers.google.com/google-ads/api/docs/api-policy/access-levels",
+          "quote": "|\n| ------------ | ---------------------------- | ------------------------------------------------------------------------------------------- | -------------------------------------------------------------- | ----------------------------------- |\n| Test         | Test accounts                | 15,000 operations / day                                                                     | [Apply for Test access](#how-to-apply-for-test-account-access) |                                     |\n| Explorer     | Test and production accounts | 2,880 operations / day for production accounts<br>15,000 operations / day for test accounts | [Apply for Explorer access](#how-to-apply-for-explorer-access) |                                     |\n| Basic        | Test and production accounts | 15,000 operations / day for both test and production accounts                               | [Apply for Basic access](#how-to-apply-for-basic-access)       |                                     |\n| Standard     | Test and production accounts | Unlimited operations / day for both test and production accounts                            | [Apply for Standard access](#how-to-apply-for-standard-access) | 10 business days                    |\n\n1 \"Per day\" is based on a sliding 24 hour time period in which API requests were made with your Google Cloud project. "
+        }
+      ],
+      "checked_on": "2026-12-07",
+      "verify": "confirmed"
+    },
+    "tracks": [
+      {
+        "name": "Multi-user product (adwords scope)",
+        "scopes": [
+          "https://www.googleapis.com/auth/adwords"
+        ],
+        "difficulty": "heavy_review",
+        "cost_to_unlimited": "unknown",
+        "stages": {
+          "own_account": {
+            "band": "minutes",
+            "time": {
+              "text": "No review: a Testing or Internal app lets listed test users or your Workspace users connect once you create it",
+              "level": "unverified",
+              "sources": [
+                {
+                  "url": "https://docs.composio.dev/toolkits/googleads.md",
+                  "quote": "Choose **Internal** to limit the app to users in your Google Workspace organization, or **External** for consumer accounts and users outside it. While an external app's publishing status is **Testing**, only accounts listed under **Test users** can connect, so add every account you'll test with.\n\n   "
+                }
+              ],
+              "checked_on": "2026-12-07",
+              "verify": "downgraded"
+            },
+            "conditions": [
+              {
+                "text": "Testing external apps show an unverified-app notice and refresh tokens expire after seven days",
+                "level": "docs",
+                "sources": [
+                  {
+                    "url": "https://docs.composio.dev/toolkits/googleads.md",
+                    "quote": "### Publish and verify the app\n\nWhile an external app is in **Testing**, Google shows an unverified-app notice and refresh tokens expire after seven days, so users have to reconnect. "
+                  }
+                ],
+                "checked_on": "2026-12-07",
+                "verify": "confirmed"
+              },
+              {
+                "text": "Enabling the Google Ads API grants Test access, which only works against test accounts",
+                "level": "docs",
+                "sources": [
+                  {
+                    "url": "https://developers.google.com/google-ads/api/docs/api-policy/access-levels",
+                    "quote": "## Test access\n\nAfter you've enabled Google Ads API, your Google Cloud project is granted Test access. This means that the project can only make Google Ads API requests against test accounts.\n\n"
+                  }
+                ],
+                "checked_on": "2026-12-07",
+                "verify": "confirmed"
+              }
+            ]
+          },
+          "limited": {
+            "band": "unknown",
+            "time": {
+              "text": "unknown",
+              "level": "unverified",
+              "sources": [],
+              "checked_on": "2026-12-07",
+              "verify": "no_source"
+            },
+            "conditions": [
+              {
+                "text": "Explorer access is capped at 2,880 operations per day against production accounts",
+                "level": "docs",
+                "sources": [
+                  {
+                    "url": "https://developers.google.com/google-ads/api/docs/api-policy/access-levels",
+                    "quote": "The Explorer access level allows your Google Cloud project to execute up to 2,880 operations per day against production accounts. "
+                  },
+                  {
+                    "url": "https://developers.google.com/google-ads/api/docs/api-policy/access-levels",
+                    "quote": "The Explorer access level restricts access to the following features. "
+                  },
+                  {
+                    "url": "https://developers.google.com/google-ads/api/docs/api-policy/access-levels",
+                    "quote": "| Restricted functionality     | Restricted services and methods                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |\n| ---------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |\n| Account creation and linking | [`CustomerService.CreateCustomerClient`](https://developers.google.com/google-ads/api/reference/rpc/v26/CustomerService/CreateCustomerClient)<br>[`CustomerClientLinkService`](https://developers.google.com/google-ads/api/reference/rpc/v26/CustomerClientLinkService)<br>[`CustomerManagerLinkService`](https://developers.google.com/google-ads/api/reference/rpc/v26/CustomerManagerLinkService)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |\n| User management              | [`CustomerUserAccessInvitationService`](https://developers.google.com/google-ads/api/reference/rpc/v26/CustomerUserAccessInvitationService)<br>[`CustomerUserAccessService`](https://developers.google.com/google-ads/api/reference/rpc/v26/CustomerUserAccessService)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |\n| Planning                     | [`KeywordPlanService`](https://developers.google.com/google-ads/api/reference/rpc/v26/KeywordPlanService)<br>[`KeywordPlanIdeaService`](https://developers.google.com/google-ads/api/reference/rpc/v26/KeywordPlanIdeaService)<br>[`KeywordPlanCampaignService`](https://developers.google.com/google-ads/api/reference/rpc/v26/KeywordPlanCampaignService)<br>[`KeywordPlanCampaignKeywordService`](https://developers.google.com/google-ads/api/reference/rpc/v26/KeywordPlanCampaignKeywordService)<br>[`KeywordPlanAdGroupService`](https://developers.google.com/google-ads/api/reference/rpc/v26/KeywordPlanAdGroupService)<br>[`KeywordPlanAdGroupKeywordService`](https://developers.google.com/google-ads/api/reference/rpc/v26/KeywordPlanAdGroupKeywordService)<br>[`AudienceInsightsService`](https://developers.google.com/google-ads/api/reference/rpc/v26/AudienceInsightsService)<br>[`ReachPlanService`](https://developers.google.com/google-ads/api/reference/rpc/v26/ReachPlanService) |\n| Account billing and payment  | [`PaymentsAccountService`](https://developers.google.com/google-ads/api/reference/rpc/v26/PaymentsAccountService)<br>[`BillingSetupService`](https://developers.google.com/google-ads/api/reference/rpc/v26/BillingSetupService)<br>[`AccountBudgetProposalService`](https://developers.google.com/google-ads/api/reference/rpc/v26/AccountBudgetProposalService)<br>[`InvoiceService`](https://developers.google.com/google-ads/api/reference/rpc/v26/InvoiceService)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |\n| Multi-party approvals        | [`MultiPartyAuthReviewService`](https://developers.google.com/google-ads/api/reference/rpc/v26/MultiPartyAuthReviewService)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |\n\n### Apply for Explorer access level\n\n1. "
+                  }
+                ],
+                "checked_on": "2026-12-07",
+                "verify": "confirmed"
+              },
+              {
+                "text": "Basic access allows 15,000 operations per day against test and production accounts",
+                "level": "docs",
+                "sources": [
+                  {
+                    "url": "https://developers.google.com/google-ads/api/docs/api-policy/access-levels",
+                    "quote": "The Basic access level allows your Google Cloud project to execute up to 15,000 operations per day. "
+                  }
+                ],
+                "checked_on": "2026-12-07",
+                "verify": "confirmed"
+              },
+              {
+                "text": "A third-party source says an unverified app requesting sensitive scopes is capped at 100 new users in total",
+                "level": "community",
+                "sources": [
+                  {
+                    "url": "https://ssojet.com/blog/google-oauth-consent-screen-issues-verification-requirements",
+                    "quote": "- An unverified app requesting sensitive scopes is limited to 100 new users in total (Google Cloud Help, unverified apps).\n\n"
+                  }
+                ],
+                "checked_on": "2026-12-07",
+                "verify": "confirmed"
+              }
+            ]
+          },
+          "unlimited": {
+            "band": "days",
+            "time": {
+              "text": "Google lists 10 business days as the typical review time for Standard",
+              "level": "docs",
+              "sources": [
+                {
+                  "url": "https://developers.google.com/google-ads/api/docs/api-policy/access-levels",
+                  "quote": "|\n| ------------ | ---------------------------- | ------------------------------------------------------------------------------------------- | -------------------------------------------------------------- | ----------------------------------- |\n| Test         | Test accounts                | 15,000 operations / day                                                                     | [Apply for Test access](#how-to-apply-for-test-account-access) |                                     |\n| Explorer     | Test and production accounts | 2,880 operations / day for production accounts<br>15,000 operations / day for test accounts | [Apply for Explorer access](#how-to-apply-for-explorer-access) |                                     |\n| Basic        | Test and production accounts | 15,000 operations / day for both test and production accounts                               | [Apply for Basic access](#how-to-apply-for-basic-access)       |                                     |\n| Standard     | Test and production accounts | Unlimited operations / day for both test and production accounts                            | [Apply for Standard access](#how-to-apply-for-standard-access) | 10 business days                    |\n\n1 \"Per day\" is based on a sliding 24 hour time period in which API requests were made with your Google Cloud project. "
+                }
+              ],
+              "checked_on": "2026-12-07",
+              "verify": "confirmed"
+            },
+            "conditions": [
+              {
+                "text": "Standard needs a detailed manual audit",
+                "level": "docs",
+                "sources": [
+                  {
+                    "url": "https://developers.google.com/google-ads/api/docs/api-policy/access-levels",
+                    "quote": "The Standard access application involves a detailed manual audit of your application. Be prepared to answer questions about your tool's functionality and its target audience. "
+                  }
+                ],
+                "checked_on": "2026-12-07",
+                "verify": "confirmed"
+              },
+              {
+                "text": "Basic access requires brand verification of the Google Cloud project first",
+                "level": "docs",
+                "sources": [
+                  {
+                    "url": "https://developers.google.com/google-ads/api/docs/api-policy/access-levels",
+                    "quote": "### Apply for Basic access level\n\n**Note:** Completing brand verification for your Google Cloud project is a prerequisite to apply for Basic access level. "
+                  }
+                ],
+                "checked_on": "2026-12-07",
+                "verify": "confirmed"
+              }
+            ]
+          }
+        },
+        "traction_gate": [
+          {
+            "text": "Google's access-levels page names no install or customer count threshold for Standard",
+            "level": "community",
+            "sources": [
+              {
+                "url": "https://www.tva.sg/insights/google-ads-api-setup-authentication-read-write",
+                "quote": "It requires a separate application, available only after Basic Access, and a manual audit; Google’s access-level documentation names no spend threshol..."
+              }
+            ],
+            "checked_on": "2026-12-07",
+            "verify": "confirmed"
+          }
+        ]
+      }
+    ],
+    "composio": {
+      "today": {
+        "text": "Use the Composio-managed Google Ads app for now. It is available for this toolkit.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/googleads.md",
+            "quote": "- **Category:** ads & conversion\n- **Auth:** OAUTH2\n- **Composio-managed OAuth available?** Yes\n- **Tools:** 78\n- **Triggers:** 0\n- **Slug:** `GOOGLEADS`\n- **Version:** 20261125_00\n\n## Frequently Asked Questions\n\n### How do I set up custom Google OAuth credentials for Google Ads?\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "downgraded"
+      },
+      "move_when": {
+        "text": "Move to your own OAuth client when you need your own branding or your own Google Cloud project. Public use needs Google's Standard access and OAuth verification for the sensitive scope.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/googleads.md",
+            "quote": "A public app that requests sensitive or restricted scopes also needs Google's OAuth verification, which you start from **Verification Center**. Publishing doesn't complete verification on its own. "
+          },
+          {
+            "url": "https://developers.google.com/google-ads/api/docs/api-policy/access-levels",
+            "quote": "The Standard access level is only granted to developers who require unlimited Google Ads API operations, such as large companies or tools that serve many users.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      "own_vs_managed": {
+        "text": "Your own app means more review work than the managed app. Custom credentials alone do not give a fully white-labelled consent screen. Moving off the managed app forces every user to reconnect.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/googleads.md",
+            "quote": "For Google toolkits, creating a new authConfig with the user's OAuth app credentials is not enough for full white-label consent. They also need to route the callback through their own domain using their own redirect URI so Google displays the configured consent screen for that OAuth app.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "downgraded"
+      }
+    },
+    "cost": [
+      {
+        "text": "Google's Cloud Help FAQ says sensitive-scope verification does not need an independent third-party security assessment",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://support.google.com/cloud/answer/9110914?hl=en-GB",
+            "quote": "# OAuth API verification FAQs\n- **Apps that request sensitive scopes** must verify that they follow Google’s API Services User Data Policy and will no..."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "unreachable"
+      }
+    ],
+    "listing": [],
+    "customer_approval": [
+      {
+        "text": "The connecting user's Google Ads account role still limits what they can do, and they need a Google account that can access the Ads account",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/googleads.md",
+            "quote": "Then sign in with a Google account that can access that Ads account.\n\n   "
+          },
+          {
+            "url": "https://docs.composio.dev/toolkits/googleads.md",
+            "quote": "The user's Google Ads account role still limits what they can do. "
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      }
+    ],
+    "steps": [
+      {
+        "actor": "you",
+        "stage": "own_account",
+        "time": "unknown",
+        "claim": {
+          "text": "Enable the Google Ads API, set up Branding, Audience and Data Access, and create a Web application client in web consoles",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://docs.composio.dev/toolkits/googleads.md",
+              "quote": "Open **APIs & Services** → **Library**, search for **Google Ads API**, and select **Enable**. "
+            },
+            {
+              "url": "https://docs.composio.dev/toolkits/googleads.md",
+              "quote": "Open **Google Auth Platform** → **Branding**. "
+            },
+            {
+              "url": "https://docs.composio.dev/toolkits/googleads.md",
+              "quote": "Open **Clients** → **Create client**, choose **Web application**, and give it a name.\n\n   "
+            },
+            {
+              "url": "https://docs.composio.dev/toolkits/googleads.md",
+              "quote": "In the [Composio dashboard](https://dashboard.composio.dev/~/project/auth-configs?utm_source=docs&utm_medium=content&utm_campaign=toolkits-googleads), open **Auth Configs** → **Create** and select **Google Ads**.\n\n   "
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "own_account",
+        "time": "minutes",
+        "claim": {
+          "text": "Use the default redirect URI from the auth fields on Composio's toolkit page and confirm the auth config form shows the same one",
+          "level": "unverified",
+          "sources": [
+            {
+              "url": "https://docs.composio.dev/toolkits/googleads.md",
+              "quote": "Under **Authorized redirect URIs**, add `https://backend.composio.dev/api/v1/auth-apps/add`. It must exactly match the `oauth_redirect_uri` field on your Composio auth config.\n\n   "
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "downgraded"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "limited",
+        "time": "unknown",
+        "claim": {
+          "text": "Complete brand verification, then apply for Basic access in the Cloud Console",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://developers.google.com/google-ads/api/docs/api-policy/access-levels",
+              "quote": "If there are, [follow the instructions](https://developers.google.com/google-ads/api/docs/api-policy/brand-verification) to complete brand verification before continuing.\n"
+            },
+            {
+              "url": "https://developers.google.com/google-ads/api/docs/api-policy/access-levels",
+              "quote": "Throughout the review process, the Google Compliance team will communicate with you using your email address. "
+            },
+            {
+              "url": "https://developers.google.com/google-ads/api/docs/api-policy/access-levels",
+              "quote": "### Apply for Basic access level\n\n**Note:** Completing brand verification for your Google Cloud project is a prerequisite to apply for Basic access level. "
+            },
+            {
+              "url": "https://developers.google.com/google-ads/api/docs/api-policy/access-levels",
+              "quote": "Click the **Apply for access** button to apply for Explorer access level.\n\n"
+            },
+            {
+              "url": "https://developers.google.com/google-ads/api/docs/api-policy/access-levels",
+              "quote": "Click the **Apply for access** button to apply for Basic access level.\n\n"
+            },
+            {
+              "url": "https://developers.google.com/google-ads/api/docs/api-policy/access-levels",
+              "quote": "Click the **Start application** button to start the Standard access level application.\n\n"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "actor": "wait",
+        "stage": "unlimited",
+        "time": "10 business days",
+        "claim": {
+          "text": "Apply for Standard access and wait for the review, with a typical time of 10 business days",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://developers.google.com/google-ads/api/docs/api-policy/access-levels",
+              "quote": "|\n| ------------ | ---------------------------- | ------------------------------------------------------------------------------------------- | -------------------------------------------------------------- | ----------------------------------- |\n| Test         | Test accounts                | 15,000 operations / day                                                                     | [Apply for Test access](#how-to-apply-for-test-account-access) |                                     |\n| Explorer     | Test and production accounts | 2,880 operations / day for production accounts<br>15,000 operations / day for test accounts | [Apply for Explorer access](#how-to-apply-for-explorer-access) |                                     |\n| Basic        | Test and production accounts | 15,000 operations / day for both test and production accounts                               | [Apply for Basic access](#how-to-apply-for-basic-access)       |                                     |\n| Standard     | Test and production accounts | Unlimited operations / day for both test and production accounts                            | [Apply for Standard access](#how-to-apply-for-standard-access) | 10 business days                    |\n\n1 \"Per day\" is based on a sliding 24 hour time period in which API requests were made with your Google Cloud project. "
+            },
+            {
+              "url": "https://developers.google.com/google-ads/api/docs/api-policy/access-levels",
+              "quote": "Click the **Apply for access** button to apply for Explorer access level.\n\n"
+            },
+            {
+              "url": "https://developers.google.com/google-ads/api/docs/api-policy/access-levels",
+              "quote": "Click the **Apply for access** button to apply for Basic access level.\n\n"
+            },
+            {
+              "url": "https://developers.google.com/google-ads/api/docs/api-policy/access-levels",
+              "quote": "Click the **Start application** button to start the Standard access level application.\n\n"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "unlimited",
+        "time": "unknown",
+        "claim": {
+          "text": "Start OAuth verification from Verification Center for the sensitive scope",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://docs.composio.dev/toolkits/googleads.md",
+              "quote": "A public app that requests sensitive or restricted scopes also needs Google's OAuth verification, which you start from **Verification Center**. Publishing doesn't complete verification on its own. "
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      }
+    ],
+    "requirements": [
+      {
+        "item": "Brand verification",
+        "need": "required",
+        "claim": {
+          "text": "Brand verification of the Google Cloud project is a prerequisite to apply for Basic access",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://developers.google.com/google-ads/api/docs/api-policy/access-levels",
+              "quote": "### Apply for Basic access level\n\n**Note:** Completing brand verification for your Google Cloud project is a prerequisite to apply for Basic access level. "
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "item": "Demo sign-in access",
+        "need": "required",
+        "claim": {
+          "text": "For Standard, if external users use the tool, you must give Google demo sign-in access",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://developers.google.com/google-ads/api/docs/api-policy/access-levels",
+              "quote": "If your tool is used by external users, be prepared to provide demo sign-in access to your tool. Note that your tool must comply with the [Required Minimum Functionality](https://developers.google.com/google-ads/api/docs/rmf).\n\n"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "item": "Privacy policy",
+        "need": "required",
+        "claim": {
+          "text": "Sensitive-scope apps need a privacy policy that complies with the API Services User Data Policy",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://support.google.com/cloud/answer/9110914?hl=en-GB",
+              "quote": "If an app uses sensitive scopes, it must comply with the Google API User Data Policy or product specific User Data policy and have its OAuth consent s..."
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "unreachable"
+        }
+      },
+      {
+        "item": "OAuth verification",
+        "need": "required",
+        "claim": {
+          "text": "A public app requesting sensitive or restricted scopes needs Google's OAuth verification, and publishing alone does not complete it",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://docs.composio.dev/toolkits/googleads.md",
+              "quote": "A public app that requests sensitive or restricted scopes also needs Google's OAuth verification, which you start from **Verification Center**. Publishing doesn't complete verification on its own. "
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      }
+    ],
+    "gotchas": [
+      {
+        "text": "The Developer Token field on the Composio auth config is legacy and is no longer sent to Google",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/googleads.md",
+            "quote": "It's a legacy field kept for older auth configs, and Composio no longer sends it to Google. API access comes from the Google Cloud project that owns your OAuth client.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "The Connect Account step needs the 10-digit Google Ads Customer ID, and MCC child accounts need the login-customer-id header set to the manager ID",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/googleads.md",
+            "quote": "Open the auth config, select **Connect Account**, and enter the Customer ID of the Google Ads account or manager (MCC) account you want to use, for example `123-456-7890`. This is not your Google Cloud project ID. "
+          },
+          {
+            "url": "https://docs.composio.dev/toolkits/googleads.md",
+            "quote": "Two common Google errors are:\n\n- 403 `USER_PERMISSION_DENIED` with guidance that, when accessing a client customer, the manager customer ID must be set in the `login-customer-id` header.\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "A 429 RESOURCE_EXHAUSTED is an upstream Google Ads limit, not a Composio quota",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/googleads.md",
+            "quote": "A Google Ads 429 / `RESOURCE_EXHAUSTED` is an upstream Google Ads API limit, not a Composio billing-plan or tool-call quota. "
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "A project with Standard must apply to change its permissible use or to give clients access to the tool",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://developers.google.com/google-ads/api/docs/api-policy/access-levels",
+            "quote": "## Permissible use\n\nPermissible use only applies to Google Cloud projects with Standard access level. "
+          },
+          {
+            "url": "https://developers.google.com/google-ads/api/docs/api-policy/access-levels",
+            "quote": "|\n\n### Change permissible use\n\nIf your Google Cloud project has been approved for Standard access level, you can fill out the [application to update permissible use](https://support.google.com/adspolicy/contact/tool_change). Fill out the application if you would like to update your permissible use or grant your clients access to your tool.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      }
+    ],
+    "upcoming": [
+      {
+        "date": "September 9, 2026",
+        "claim": {
+          "text": "Google sunset Google Ads API developer tokens, and access levels are now managed per Google Cloud project",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://developers.google.com/google-ads/api/docs/api-policy/access-levels",
+              "quote": "** Developer tokens were [sunset on September 9, 2026](https://developers.google.com/google-ads/api/docs/api-policy/developer-token), and API access levels are now managed per Google Cloud project. "
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      }
+    ],
+    "blockers": [
+      {
+        "text": "Standard access is only granted to developers who need unlimited operations, such as large companies or tools that serve many users",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://developers.google.com/google-ads/api/docs/api-policy/access-levels",
+            "quote": "The Standard access level is only granted to developers who require unlimited Google Ads API operations, such as large companies or tools that serve many users.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "You cannot apply for Standard until you hold Basic, according to a third-party source",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://soku.ai/blog/google-ads-api-brand-verification",
+            "quote": "The Google Ads API access ladder showing daily operation limits per tier — Test 15,000, Explorer 2,880, Basic 15,000, Standard unlimited — with brand ..."
+          },
+          {
+            "url": "https://developers.google.com/google-ads/api/docs/api-policy/access-levels",
+            "quote": "Verify that the page displays your current access level as **Basic**.\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      }
+    ],
+    "agent_can": [
+      {
+        "text": "Enabling the Google Ads API in a project is a link-based action",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://developers.google.com/google-ads/api/docs/api-policy/access-levels",
+            "quote": "### Apply for Test access\n\n[Enable Google Ads API](https://console.cloud.google.com/flows/enableapi?apiid=googleads.googleapis.com) in your Google Cloud project to automatically be granted Test access for your project.\n\n"
+          },
+          {
+            "url": "https://developers.google.com/google-ads/api/docs/api-policy/access-levels",
+            "quote": "Navigate to the [Google Ads API Overview page](https://console.cloud.google.com/google/ads-apis/overview) in your Google Cloud project.\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      }
+    ]
+  }
+}

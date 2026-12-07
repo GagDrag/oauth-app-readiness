@@ -5,10 +5,16 @@ import { RESERVE_USD, RUNNING_MS } from './limits';
 export const INDEX_SQL = "SELECT slug, app, badge, difficulty, composio_status, n, m, checked_on FROM guides WHERE status = 'ready' ORDER BY slug";
 
 // One upsert of scripts/load-guides.ts, as literal SQL for wrangler d1 execute --file. The index columns follow from json (triggers in migrations/0003).
+// An unchanged file writes nothing, so updated_at (the 30-day clock) holds. An agent guide never replaces a hand-checked row, nor an agent
+// row checked later than it (a live run after the batch).
 const quote = (s: string) => `'${s.replaceAll("'", "''")}'`;
 export const loadGuideSql = (slug: string, json: string, badge: string, now: string) =>
   `INSERT INTO guides (slug, json, badge, status, updated_at) VALUES (${quote(slug)}, ${quote(json)}, ${quote(badge)}, 'ready', ${quote(now)}) ` +
-  `ON CONFLICT(slug) DO UPDATE SET json = excluded.json, badge = excluded.badge, status = 'ready', updated_at = excluded.updated_at;`;
+  `ON CONFLICT(slug) DO UPDATE SET json = excluded.json, badge = excluded.badge, status = 'ready', updated_at = excluded.updated_at ` +
+  'WHERE guides.json IS NOT excluded.json' +
+  (badge === 'agent_generated'
+    ? " AND guides.badge != 'hand_checked' AND coalesce(json_extract(guides.json, '$.meta.checked_on'), '') <= json_extract(excluded.json, '$.meta.checked_on');"
+    : ';');
 
 // The reserve batch (spec section 7). Every limit is re-checked inside the insert, so parallel requests cannot pass them together.
 // A run still "running" after 10 minutes was lost (closed tab, killed Worker): it becomes failed and keeps its 0.60.

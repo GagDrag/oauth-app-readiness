@@ -1,0 +1,410 @@
+{
+  "meta": {
+    "schema_version": 1,
+    "slug": "plaid_mcp",
+    "app": "Plaid MCP",
+    "toolkit": "plaid_mcp",
+    "composio_status": "no_app",
+    "badge": "agent_generated",
+    "checked_on": "2026-12-07",
+    "not_found": [
+      {
+        "section": "limited",
+        "what": "Any limited stage for outside users (caps, warnings or throttling), because Plaid's page describes no such stage",
+        "checked": [
+          "https://plaid.com/docs/resources/mcp/index.html.md"
+        ]
+      },
+      {
+        "section": "unlimited",
+        "what": "An unlimited stage or any app review, verification, security assessment, cost or turnaround time for the MCP server",
+        "checked": [
+          "https://plaid.com/docs/resources/mcp/index.html.md"
+        ]
+      },
+      {
+        "section": "traction_gate",
+        "what": "A traction gate (installs or customers) or marketplace listing requirement",
+        "checked": [
+          "https://plaid.com/docs/resources/mcp/index.html.md"
+        ]
+      },
+      {
+        "section": "requirements",
+        "what": "Domain verification, privacy policy, business verification or video requirements for the MCP server",
+        "checked": [
+          "https://plaid.com/docs/resources/mcp/index.html.md"
+        ]
+      },
+      {
+        "section": "upcoming",
+        "what": "Dated upcoming changes",
+        "checked": [
+          "https://plaid.com/docs/resources/mcp/index.html.md"
+        ]
+      },
+      {
+        "section": "composio",
+        "what": "The Composio redirect URI, auth config and default scopes for the toolkit",
+        "checked": [
+          "https://docs.composio.dev/toolkits/plaid_mcp.md"
+        ]
+      }
+    ],
+    "field_notes": [],
+    "official_domains": [
+      "plaid.com",
+      "api.dashboard.plaid.com",
+      "production.plaid.com",
+      "dashboard.plaid.com",
+      "docs.composio.dev"
+    ],
+    "run": {
+      "model": "claude-sonnet-5-5",
+      "cost_usd": 0.12929169999999998,
+      "seconds": 28.3
+    }
+  },
+  "body": {
+    "summary": {
+      "text": "Plaid does not describe registering an OAuth app for the Dashboard MCP server. A team mints a token with the client_credentials grant and the mcp:dashboard scope, but only after the team has Production access with at least one Plaid product.",
+      "level": "unverified",
+      "sources": [
+        {
+          "url": "https://plaid.com/docs/resources/mcp/index.html.md",
+          "quote": "##### Creating an OAuth token \n\nTo connect to the Dashboard MCP server, first create an OAuth token with the `mcp:dashboard` scope and the `client_credentials` grant type by calling [/oauth/token](https://plaid.com/docs/api/oauth/index.html.md#oauthtoken) .\n\n"
+        },
+        {
+          "url": "https://plaid.com/docs/resources/mcp/index.html.md",
+          "quote": "Your team must be approved for Production access with at least one Plaid product to use the MCP server.\n\n"
+        }
+      ],
+      "checked_on": "2026-12-07",
+      "verify": "downgraded"
+    },
+    "tracks": [
+      {
+        "name": "Dashboard MCP server (mcp:dashboard)",
+        "scopes": [
+          "mcp:dashboard"
+        ],
+        "difficulty": "review_for_public_use",
+        "cost_to_unlimited": "unknown",
+        "stages": {
+          "own_account": {
+            "band": "unknown",
+            "time": {
+              "text": "unknown",
+              "level": "unverified",
+              "sources": [],
+              "checked_on": "2026-12-07",
+              "verify": "no_source"
+            },
+            "conditions": [
+              {
+                "text": "The team must be approved for Production access with at least one Plaid product before it can use the MCP server.",
+                "level": "docs",
+                "sources": [
+                  {
+                    "url": "https://plaid.com/docs/resources/mcp/index.html.md",
+                    "quote": "Your team must be approved for Production access with at least one Plaid product to use the MCP server.\n\n"
+                  }
+                ],
+                "checked_on": "2026-12-07",
+                "verify": "confirmed"
+              },
+              {
+                "text": "The token request needs the team's client_id and its Production secret.",
+                "level": "docs",
+                "sources": [
+                  {
+                    "url": "https://plaid.com/docs/resources/mcp/index.html.md",
+                    "quote": "Creating an access token\n\n```bash\ncurl -X POST https://production.plaid.com/oauth/token \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"client_id\": \"${PLAID_CLIENT_ID}\",\n    \"client_secret\": \"YOUR_PRODUCTION_SECRET\",\n    \"grant_type\": \"client_credentials\",\n    \"scope\": \"mcp:dashboard\"\n  }'\n```\n\nThe response includes an `access_token` for Dashboard MCP requests and a `refresh_token` for requesting a new access token.\n\n"
+                  }
+                ],
+                "checked_on": "2026-12-07",
+                "verify": "confirmed"
+              }
+            ]
+          },
+          "limited": {
+            "band": "not_applicable",
+            "time": {
+              "text": "Plaid's docs describe no limited stage for outside users.",
+              "level": "unverified",
+              "sources": [
+                {
+                  "url": "https://plaid.com/docs/resources/mcp/index.html.md",
+                  "quote": "##### Creating an OAuth token \n\nTo connect to the Dashboard MCP server, first create an OAuth token with the `mcp:dashboard` scope and the `client_credentials` grant type by calling [/oauth/token](https://plaid.com/docs/api/oauth/index.html.md#oauthtoken) .\n\n"
+                }
+              ],
+              "checked_on": "2026-12-07",
+              "verify": "downgraded"
+            },
+            "conditions": []
+          },
+          "unlimited": {
+            "band": "unknown",
+            "time": {
+              "text": "unknown",
+              "level": "unverified",
+              "sources": [],
+              "checked_on": "2026-12-07",
+              "verify": "no_source"
+            },
+            "conditions": []
+          }
+        },
+        "traction_gate": []
+      }
+    ],
+    "composio": {
+      "today": {
+        "text": "Composio has no managed OAuth for this toolkit, and its auth is listed as DCR_OAUTH. Check the Composio setup before relying on it, because Plaid documents a client_credentials flow.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/plaid_mcp.md",
+            "quote": "- **Category:** model context protocol\n- **Auth:** DCR_OAUTH\n- **Composio-managed OAuth available?** No\n- **Tools:** 5\n- **Triggers:** 0\n- **Slug:** `PLAID_MCP`\n- **Version:** 20261018_00\n\n## Tools\n\n### Plaid debug item\n\n**Slug:** `PLAID_MCP_PLAID_DEBUG_ITEM`\n\nDiagnose a Plaid item by retrieving its state information.\n"
+          },
+          {
+            "url": "https://docs.composio.dev/toolkits/plaid_mcp.md",
+            "quote": "- **Category:** model context protocol\n- **Auth:** DCR_OAUTH\n- **Composio-managed OAuth available?"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      "move_when": {
+        "text": "There is no managed app to move off. Plaid's docs describe a client_credentials token flow rather than a registered OAuth app.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/plaid_mcp.md",
+            "quote": "- **Category:** model context protocol\n- **Auth:** DCR_OAUTH\n- **Composio-managed OAuth available?** No\n- **Tools:** 5\n- **Triggers:** 0\n- **Slug:** `PLAID_MCP`\n- **Version:** 20261018_00\n\n## Tools\n\n### Plaid debug item\n\n**Slug:** `PLAID_MCP_PLAID_DEBUG_ITEM`\n\nDiagnose a Plaid item by retrieving its state information.\n"
+          },
+          {
+            "url": "https://plaid.com/docs/resources/mcp/index.html.md",
+            "quote": "##### Creating an OAuth token \n\nTo connect to the Dashboard MCP server, first create an OAuth token with the `mcp:dashboard` scope and the `client_credentials` grant type by calling [/oauth/token](https://plaid.com/docs/api/oauth/index.html.md#oauthtoken) .\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "downgraded"
+      },
+      "own_vs_managed": {
+        "text": "Composio-managed OAuth is not available for this toolkit, so there is no managed app to compare against.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/plaid_mcp.md",
+            "quote": "- **Category:** model context protocol\n- **Auth:** DCR_OAUTH\n- **Composio-managed OAuth available?** No\n- **Tools:** 5\n- **Triggers:** 0\n- **Slug:** `PLAID_MCP`\n- **Version:** 20261018_00\n\n## Tools\n\n### Plaid debug item\n\n**Slug:** `PLAID_MCP_PLAID_DEBUG_ITEM`\n\nDiagnose a Plaid item by retrieving its state information.\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      }
+    },
+    "cost": [],
+    "listing": [],
+    "customer_approval": [
+      {
+        "text": "Each tool takes a team_id, and the plaid_list_teams tool lists the teams available to the OAuth token. This scopes access by Plaid team membership.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://plaid.com/docs/resources/mcp/index.html.md",
+            "quote": "|\n| `plaid_list_teams` | List teams available to the OAuth token. "
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "downgraded"
+      }
+    ],
+    "steps": [
+      {
+        "actor": "you",
+        "stage": "own_account",
+        "time": "unknown",
+        "claim": {
+          "text": "Get the team approved for Production access with at least one Plaid product.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://plaid.com/docs/resources/mcp/index.html.md",
+              "quote": "Your team must be approved for Production access with at least one Plaid product to use the MCP server.\n\n"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "actor": "agent",
+        "stage": "own_account",
+        "time": "minutes",
+        "claim": {
+          "text": "Mint the token with a POST to the /oauth/token API using the mcp:dashboard scope and the client_credentials grant.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://plaid.com/docs/resources/mcp/index.html.md",
+              "quote": "##### Creating an OAuth token \n\nTo connect to the Dashboard MCP server, first create an OAuth token with the `mcp:dashboard` scope and the `client_credentials` grant type by calling [/oauth/token](https://plaid.com/docs/api/oauth/index.html.md#oauthtoken) .\n\n"
+            },
+            {
+              "url": "https://plaid.com/docs/resources/mcp/index.html.md",
+              "quote": "Creating an access token\n\n```bash\ncurl -X POST https://production.plaid.com/oauth/token \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"client_id\": \"${PLAID_CLIENT_ID}\",\n    \"client_secret\": \"YOUR_PRODUCTION_SECRET\",\n    \"grant_type\": \"client_credentials\",\n    \"scope\": \"mcp:dashboard\"\n  }'\n```\n\nThe response includes an `access_token` for Dashboard MCP requests and a `refresh_token` for requesting a new access token.\n\n"
+            },
+            {
+              "url": "https://plaid.com/docs/resources/mcp/index.html.md",
+              "quote": "Refreshing an access token\n\n```bash\ncurl -X POST https://production.plaid.com/oauth/token \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"client_id\": \"${PLAID_CLIENT_ID}\",\n    \"client_secret\": \"YOUR_PRODUCTION_SECRET\",\n    \"refresh_token\": \"YOUR_REFRESH_TOKEN\",\n    \"grant_type\": \"refresh_token\"\n  }'\n```\n\n#### Dashboard MCP tools \n\nThe Dashboard MCP server currently supports the following tools:\n\n| Tool | Purpose |\n| --- | --- |\n| `plaid_debug_item` | Diagnose a Plaid Item using related metadata. "
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "actor": "agent",
+        "stage": "own_account",
+        "time": "minutes",
+        "claim": {
+          "text": "Refresh the token with the refresh_token when the access token expires.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://plaid.com/docs/resources/mcp/index.html.md",
+              "quote": "Create a new token or call [/oauth/token](https://plaid.com/docs/api/oauth/index.html.md#oauthtoken) with the `refresh_token`.\n\n"
+            },
+            {
+              "url": "https://plaid.com/docs/resources/mcp/index.html.md",
+              "quote": "##### Creating an OAuth token \n\nTo connect to the Dashboard MCP server, first create an OAuth token with the `mcp:dashboard` scope and the `client_credentials` grant type by calling [/oauth/token](https://plaid.com/docs/api/oauth/index.html.md#oauthtoken) .\n\n"
+            },
+            {
+              "url": "https://plaid.com/docs/resources/mcp/index.html.md",
+              "quote": "Refreshing an access token\n\n```bash\ncurl -X POST https://production.plaid.com/oauth/token \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"client_id\": \"${PLAID_CLIENT_ID}\",\n    \"client_secret\": \"YOUR_PRODUCTION_SECRET\",\n    \"refresh_token\": \"YOUR_REFRESH_TOKEN\",\n    \"grant_type\": \"refresh_token\"\n  }'\n```\n\n#### Dashboard MCP tools \n\nThe Dashboard MCP server currently supports the following tools:\n\n| Tool | Purpose |\n| --- | --- |\n| `plaid_debug_item` | Diagnose a Plaid Item using related metadata. "
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      }
+    ],
+    "requirements": [
+      {
+        "item": "Production access with at least one Plaid product",
+        "need": "required",
+        "claim": {
+          "text": "The docs require Production access, with at least one Plaid product, for the team that uses the MCP server.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://plaid.com/docs/resources/mcp/index.html.md",
+              "quote": "Your team must be approved for Production access with at least one Plaid product to use the MCP server.\n\n"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "item": "Production client_id and secret",
+        "need": "required",
+        "claim": {
+          "text": "The token request needs the team's client_id and its Production secret.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://plaid.com/docs/resources/mcp/index.html.md",
+              "quote": "Creating an access token\n\n```bash\ncurl -X POST https://production.plaid.com/oauth/token \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"client_id\": \"${PLAID_CLIENT_ID}\",\n    \"client_secret\": \"YOUR_PRODUCTION_SECRET\",\n    \"grant_type\": \"client_credentials\",\n    \"scope\": \"mcp:dashboard\"\n  }'\n```\n\nThe response includes an `access_token` for Dashboard MCP requests and a `refresh_token` for requesting a new access token.\n\n"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      }
+    ],
+    "gotchas": [
+      {
+        "text": "Access tokens for the MCP server expire after 15 minutes. When one expires, requests fail with a 401 status code or a provider-specific authentication error.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://plaid.com/docs/resources/mcp/index.html.md",
+            "quote": "text = getattr(part, \"text\", None) or (\n                    part.get(\"text\") if isinstance(part, dict) else None\n                )\n                if text:\n                    texts.append(text)\n            print(\"\\n\".join(texts))\n\n        else:\n            print(f\"\\n=== Unhandled output type: {item.type} ===\")\n            print(item)\n\n\nif __name__ == \"__main__\":\n    main()\n```\n\nSample output\n\n```text\n=== MCP Tools ===\n - plaid_debug_item\n - plaid_get_link_analytics\n - plaid_get_tools_introduction\n - plaid_get_usages\n - plaid_list_teams\n\n=== MCP Call ===\nTool: plaid_list_teams\nArguments:\n{}\n\n=== MCP Call ===\nTool: plaid_get_link_analytics\nArguments:\n{\n  \"from_date\": \"2025-05-01\",\n  \"team_id\": \"<team_id>\",\n  \"to_date\": \"2025-05-08\"\n}\n\n=== Assistant Message ===\nFrom 2025-05-01 through 2025-05-08:\n- Link opens: 58\n- Institution selections: 29\n- Handoffs: 18\n```\n\n##### Expired tokens \n\nAccess tokens for the MCP server expire after 15 minutes. If the access token expires, MCP requests fail with a `401` status code or a provider-specific authentication error. "
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "The Dashboard MCP server is under active development. Breaking changes may occur, and Plaid currently provides limited support.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://plaid.com/docs/resources/mcp/index.html.md",
+            "quote": "The Dashboard MCP server is under active development. Breaking changes may occur, and Plaid currently provides limited support.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "The Dashboard MCP server works with Production data only.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://plaid.com/docs/resources/mcp/index.html.md",
+            "quote": "#### Connection options \n\n##### Requirements \n\nThe Dashboard MCP server works with Production data only. "
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "A third-party guide says the tools are read-only diagnostics and analytics for the team's own integration, not end-user banking data.",
+        "level": "community",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/plaid_mcp.md",
+            "quote": "---\ncanonical_url: \"https://docs.composio.dev/toolkits/plaid_mcp\"\nmarkdown_url: \"https://docs.composio.dev/toolkits/plaid_mcp.md\"\nproduct: \"platform\"\nversion: null\nlast_updated: null\n---\n\n# Plaid MCP\n\nPlaid MCP gives authorized teams read-only Production diagnostics and analytics for Items, Link conversion, usage metrics, API volumes, and team discovery.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      }
+    ],
+    "upcoming": [],
+    "blockers": [
+      {
+        "text": "Production access approval for the team is a prerequisite and must come before using the MCP server.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://plaid.com/docs/resources/mcp/index.html.md",
+            "quote": "Your team must be approved for Production access with at least one Plaid product to use the MCP server.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      }
+    ],
+    "agent_can": [
+      {
+        "text": "An agent can mint and refresh the token through the /oauth/token API with no web console, as long as the Production client_id and secret already exist.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://plaid.com/docs/resources/mcp/index.html.md",
+            "quote": "##### Creating an OAuth token \n\nTo connect to the Dashboard MCP server, first create an OAuth token with the `mcp:dashboard` scope and the `client_credentials` grant type by calling [/oauth/token](https://plaid.com/docs/api/oauth/index.html.md#oauthtoken) .\n\n"
+          },
+          {
+            "url": "https://plaid.com/docs/resources/mcp/index.html.md",
+            "quote": "Refreshing an access token\n\n```bash\ncurl -X POST https://production.plaid.com/oauth/token \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"client_id\": \"${PLAID_CLIENT_ID}\",\n    \"client_secret\": \"YOUR_PRODUCTION_SECRET\",\n    \"refresh_token\": \"YOUR_REFRESH_TOKEN\",\n    \"grant_type\": \"refresh_token\"\n  }'\n```\n\n#### Dashboard MCP tools \n\nThe Dashboard MCP server currently supports the following tools:\n\n| Tool | Purpose |\n| --- | --- |\n| `plaid_debug_item` | Diagnose a Plaid Item using related metadata. "
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "downgraded"
+      }
+    ]
+  }
+}

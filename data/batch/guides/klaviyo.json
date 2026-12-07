@@ -1,0 +1,586 @@
+{
+  "meta": {
+    "schema_version": 1,
+    "slug": "klaviyo",
+    "app": "Klaviyo",
+    "toolkit": "klaviyo",
+    "composio_status": "own_app_needed",
+    "badge": "agent_generated",
+    "checked_on": "2026-12-07",
+    "not_found": [
+      {
+        "section": "customer_approval",
+        "what": "Whether an admin in the customer's organisation must approve the app, and which role may install it",
+        "checked": [
+          "https://developers.klaviyo.com/en/docs/set_up_oauth",
+          "https://developers.klaviyo.com/en/docs/submit_your_app_for_review"
+        ]
+      },
+      {
+        "section": "cost",
+        "what": "Any fee for registering, reviewing or listing an app",
+        "checked": [
+          "https://developers.klaviyo.com/en/docs/submit_your_app_for_review",
+          "https://developers.klaviyo.com/en/docs/klaviyo_app_listing_requirements"
+        ]
+      },
+      {
+        "section": "unlimited",
+        "what": "How long review takes after submission (the fetched page was cut off before the \"What to expect after submitting\" section)",
+        "checked": [
+          "https://developers.klaviyo.com/en/docs/submit_your_app_for_review"
+        ]
+      },
+      {
+        "section": "limited",
+        "what": "A cap or throttle on installs for unreviewed apps",
+        "checked": [
+          "https://developers.klaviyo.com/en/docs/submit_your_app_for_review"
+        ]
+      },
+      {
+        "section": "composio",
+        "what": "The default scopes Composio requests for Klaviyo OAuth, and the Composio redirect URI (the fetched toolkit page was truncated before any auth section)",
+        "checked": [
+          "https://docs.composio.dev/toolkits/klaviyo.md"
+        ]
+      },
+      {
+        "section": "requirements",
+        "what": "Domain verification or business verification requirements",
+        "checked": [
+          "https://developers.klaviyo.com/en/docs/submit_your_app_for_review"
+        ]
+      },
+      {
+        "section": "upcoming",
+        "what": "Dated upcoming changes to the OAuth app program",
+        "checked": [
+          "https://developers.klaviyo.com/en/docs/submit_your_app_for_review",
+          "https://developers.klaviyo.com/en/docs/migrate_to_oauth_from_private_key_authentication"
+        ]
+      }
+    ],
+    "field_notes": [],
+    "official_domains": [
+      "developers.klaviyo.com",
+      "klaviyo.com",
+      "a.klaviyo.com",
+      "marketplace.klaviyo.com",
+      "academy.klaviyo.com",
+      "help.klaviyo.com",
+      "docs.composio.dev"
+    ],
+    "run": {
+      "model": "claude-sonnet-5-5",
+      "cost_usd": 0.1998028,
+      "seconds": 42.6
+    }
+  },
+  "body": {
+    "summary": {
+      "text": "Klaviyo lets you create an OAuth app and share a direct install URL. Outside accounts can install before review, with a warning. Removing the warning needs a formal review that needs at least 5 active customer installs. The review time is unknown.",
+      "level": "unverified",
+      "sources": [
+        {
+          "url": "https://developers.klaviyo.com/en/docs/submit_your_app_for_review",
+          "quote": "Until your app has been reviewed and approved by our team, users will receive an OAuth installation warning that your app has not been reviewed by Klaviyo. While customers and testers can still install and use your app, having your app approved by Klaviyo will remove this warning and allow for easy discoverability within the App Marketplace.\n\n"
+        }
+      ],
+      "checked_on": "2026-12-07",
+      "verify": "downgraded"
+    },
+    "tracks": [
+      {
+        "name": "Multi-user OAuth app",
+        "scopes": [
+          "accounts:read"
+        ],
+        "difficulty": "review_for_public_use",
+        "cost_to_unlimited": "unknown",
+        "stages": {
+          "own_account": {
+            "band": "minutes",
+            "time": {
+              "text": "No review: you create the app in the Manage apps page or as a draft through the API",
+              "level": "unverified",
+              "sources": [
+                {
+                  "url": "https://developers.klaviyo.com/en/docs/submit_your_app_for_review",
+                  "quote": "Until your app has been reviewed and approved by our team, users will receive an OAuth installation warning that your app has not been reviewed by Klaviyo. While customers and testers can still install and use your app, having your app approved by Klaviyo will remove this warning and allow for easy discoverability within the App Marketplace.\n\n"
+                }
+              ],
+              "checked_on": "2026-12-07",
+              "verify": "downgraded"
+            },
+            "conditions": []
+          },
+          "limited": {
+            "band": "minutes",
+            "time": {
+              "text": "No review: users can install through a direct install URL before approval, with a warning",
+              "level": "unverified",
+              "sources": [
+                {
+                  "url": "https://developers.klaviyo.com/en/docs/submit_your_app_for_review",
+                  "quote": "Until your app has been reviewed and approved by our team, users will receive an OAuth installation warning that your app has not been reviewed by Klaviyo. While customers and testers can still install and use your app, having your app approved by Klaviyo will remove this warning and allow for easy discoverability within the App Marketplace.\n\n"
+                }
+              ],
+              "checked_on": "2026-12-07",
+              "verify": "downgraded"
+            },
+            "conditions": [
+              {
+                "text": "Users see an installation warning that the app has not been reviewed.",
+                "level": "docs",
+                "sources": [
+                  {
+                    "url": "https://developers.klaviyo.com/en/docs/submit_your_app_for_review",
+                    "quote": "Until your app has been reviewed and approved by our team, users will receive an OAuth installation warning that your app has not been reviewed by Klaviyo. While customers and testers can still install and use your app, having your app approved by Klaviyo will remove this warning and allow for easy discoverability within the App Marketplace.\n\n"
+                  }
+                ],
+                "checked_on": "2026-12-07",
+                "verify": "confirmed"
+              }
+            ]
+          },
+          "unlimited": {
+            "band": "unknown",
+            "time": {
+              "text": "unknown",
+              "level": "unverified",
+              "sources": [],
+              "checked_on": "2026-12-07",
+              "verify": "no_source"
+            },
+            "conditions": [
+              {
+                "text": "Klaviyo publishes the app after it passes review, and you cannot publish through the API.",
+                "level": "unverified",
+                "sources": [
+                  {
+                    "url": "https://developers.klaviyo.com/en/docs/submit_your_app_for_review",
+                    "quote": "Until your app has been reviewed and approved by our team, users will receive an OAuth installation warning that your app has not been reviewed by Klaviyo. While customers and testers can still install and use your app, having your app approved by Klaviyo will remove this warning and allow for easy discoverability within the App Marketplace.\n\n"
+                  }
+                ],
+                "checked_on": "2026-12-07",
+                "verify": "downgraded"
+              }
+            ]
+          }
+        },
+        "traction_gate": [
+          {
+            "text": "The app must have at least 5 active customer installs for submission, from real customer accounts with live API activity.",
+            "level": "unverified",
+            "sources": [
+              {
+                "url": "https://developers.klaviyo.com/en/docs/submit_your_app_for_review",
+                "quote": "Until your app has been reviewed and approved by our team, users will receive an OAuth installation warning that your app has not been reviewed by Klaviyo. While customers and testers can still install and use your app, having your app approved by Klaviyo will remove this warning and allow for easy discoverability within the App Marketplace.\n\n"
+              }
+            ],
+            "checked_on": "2026-12-07",
+            "verify": "downgraded"
+          },
+          {
+            "text": "Developer accounts, test accounts and other accounts tied to your company do not count toward the 5 installs.",
+            "level": "unverified",
+            "sources": [
+              {
+                "url": "https://developers.klaviyo.com/en/docs/submit_your_app_for_review",
+                "quote": "Until your app has been reviewed and approved by our team, users will receive an OAuth installation warning that your app has not been reviewed by Klaviyo. While customers and testers can still install and use your app, having your app approved by Klaviyo will remove this warning and allow for easy discoverability within the App Marketplace.\n\n"
+              }
+            ],
+            "checked_on": "2026-12-07",
+            "verify": "downgraded"
+          }
+        ]
+      }
+    ],
+    "composio": {
+      "today": {
+        "text": "Composio-managed OAuth is not available for Klaviyo, so register your own Klaviyo OAuth app. Use the default redirect URI from the auth fields on Composio's toolkit page and confirm the auth config form shows the same one.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://developers.klaviyo.com/en/docs/submit_your_app_for_review",
+            "quote": "Until your app has been reviewed and approved by our team, users will receive an OAuth installation warning that your app has not been reviewed by Klaviyo. While customers and testers can still install and use your app, having your app approved by Klaviyo will remove this warning and allow for easy discoverability within the App Marketplace.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "downgraded"
+      },
+      "move_when": {
+        "text": "Composio-managed OAuth is not available for Klaviyo, so you need your own OAuth app from the start.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://developers.klaviyo.com/en/docs/submit_your_app_for_review",
+            "quote": "Until your app has been reviewed and approved by our team, users will receive an OAuth installation warning that your app has not been reviewed by Klaviyo. While customers and testers can still install and use your app, having your app approved by Klaviyo will remove this warning and allow for easy discoverability within the App Marketplace.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "downgraded"
+      },
+      "own_vs_managed": {
+        "text": "Composio has no managed Klaviyo OAuth app, so your own app is the only OAuth option. Moving off a managed app would force every user to reconnect, but that does not apply here.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://developers.klaviyo.com/en/docs/submit_your_app_for_review",
+            "quote": "Until your app has been reviewed and approved by our team, users will receive an OAuth installation warning that your app has not been reviewed by Klaviyo. While customers and testers can still install and use your app, having your app approved by Klaviyo will remove this warning and allow for easy discoverability within the App Marketplace.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "downgraded"
+      }
+    },
+    "cost": [],
+    "listing": [
+      {
+        "text": "Listing in the App Marketplace is optional. The app can be installed unlisted, but approval removes the warning and gives discoverability.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://developers.klaviyo.com/en/docs/submit_your_app_for_review",
+            "quote": "Until your app has been reviewed and approved by our team, users will receive an OAuth installation warning that your app has not been reviewed by Klaviyo. While customers and testers can still install and use your app, having your app approved by Klaviyo will remove this warning and allow for easy discoverability within the App Marketplace.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "downgraded"
+      },
+      {
+        "text": "Klaviyo says not all submitted apps are approved and it can decline to list an app for any reason.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://developers.klaviyo.com/en/docs/submit_your_app_for_review",
+            "quote": "Until your app has been reviewed and approved by our team, users will receive an OAuth installation warning that your app has not been reviewed by Klaviyo. While customers and testers can still install and use your app, having your app approved by Klaviyo will remove this warning and allow for easy discoverability within the App Marketplace.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      }
+    ],
+    "customer_approval": [
+      {
+        "text": "Installing is done by a user logged in to the Klaviyo account, and the app is installed for that account.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://developers.klaviyo.com/en/docs/submit_your_app_for_review",
+            "quote": "Until your app has been reviewed and approved by our team, users will receive an OAuth installation warning that your app has not been reviewed by Klaviyo. While customers and testers can still install and use your app, having your app approved by Klaviyo will remove this warning and allow for easy discoverability within the App Marketplace.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "downgraded"
+      }
+    ],
+    "steps": [
+      {
+        "actor": "you",
+        "stage": "own_account",
+        "time": "minutes",
+        "claim": {
+          "text": "Create the OAuth app in the Manage apps page. Only owner, admin and manager roles can do this.",
+          "level": "unverified",
+          "sources": [
+            {
+              "url": "https://developers.klaviyo.com/en/docs/submit_your_app_for_review",
+              "quote": "Until your app has been reviewed and approved by our team, users will receive an OAuth installation warning that your app has not been reviewed by Klaviyo. While customers and testers can still install and use your app, having your app approved by Klaviyo will remove this warning and allow for easy discoverability within the App Marketplace.\n\n"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "downgraded"
+        }
+      },
+      {
+        "actor": "agent",
+        "stage": "own_account",
+        "time": "minutes",
+        "claim": {
+          "text": "An agent can create a draft app through POST /api/applications and set the callback URLs there.",
+          "level": "unverified",
+          "sources": [
+            {
+              "url": "https://developers.klaviyo.com/en/docs/submit_your_app_for_review",
+              "quote": "Until your app has been reviewed and approved by our team, users will receive an OAuth installation warning that your app has not been reviewed by Klaviyo. While customers and testers can still install and use your app, having your app approved by Klaviyo will remove this warning and allow for easy discoverability within the App Marketplace.\n\n"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "downgraded"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "own_account",
+        "time": "minutes",
+        "claim": {
+          "text": "Add the redirect URI and scopes in the app's settings in Klaviyo.",
+          "level": "unverified",
+          "sources": [
+            {
+              "url": "https://developers.klaviyo.com/en/docs/submit_your_app_for_review",
+              "quote": "Until your app has been reviewed and approved by our team, users will receive an OAuth installation warning that your app has not been reviewed by Klaviyo. While customers and testers can still install and use your app, having your app approved by Klaviyo will remove this warning and allow for easy discoverability within the App Marketplace.\n\n"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "downgraded"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "limited",
+        "time": "unknown",
+        "claim": {
+          "text": "Invite users through your direct install URL to reach the 5 active customer installs.",
+          "level": "unverified",
+          "sources": [
+            {
+              "url": "https://developers.klaviyo.com/en/docs/submit_your_app_for_review",
+              "quote": "Until your app has been reviewed and approved by our team, users will receive an OAuth installation warning that your app has not been reviewed by Klaviyo. While customers and testers can still install and use your app, having your app approved by Klaviyo will remove this warning and allow for easy discoverability within the App Marketplace.\n\n"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "downgraded"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "unlimited",
+        "time": "unknown",
+        "claim": {
+          "text": "Fill in the registration and security forms, which a human must do.",
+          "level": "unverified",
+          "sources": [
+            {
+              "url": "https://developers.klaviyo.com/en/docs/submit_your_app_for_review",
+              "quote": "Until your app has been reviewed and approved by our team, users will receive an OAuth installation warning that your app has not been reviewed by Klaviyo. While customers and testers can still install and use your app, having your app approved by Klaviyo will remove this warning and allow for easy discoverability within the App Marketplace.\n\n"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "downgraded"
+        }
+      },
+      {
+        "actor": "agent",
+        "stage": "unlimited",
+        "time": "minutes",
+        "claim": {
+          "text": "An agent can move the app from draft to submitted_for_review through the API.",
+          "level": "unverified",
+          "sources": [
+            {
+              "url": "https://developers.klaviyo.com/en/docs/submit_your_app_for_review",
+              "quote": "Until your app has been reviewed and approved by our team, users will receive an OAuth installation warning that your app has not been reviewed by Klaviyo. While customers and testers can still install and use your app, having your app approved by Klaviyo will remove this warning and allow for easy discoverability within the App Marketplace.\n\n"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "downgraded"
+        }
+      },
+      {
+        "actor": "wait",
+        "stage": "unlimited",
+        "time": "unknown",
+        "claim": {
+          "text": "Wait for the technical and security review. Klaviyo says to expect at least one round of feedback.",
+          "level": "unverified",
+          "sources": [
+            {
+              "url": "https://developers.klaviyo.com/en/docs/submit_your_app_for_review",
+              "quote": "Until your app has been reviewed and approved by our team, users will receive an OAuth installation warning that your app has not been reviewed by Klaviyo. While customers and testers can still install and use your app, having your app approved by Klaviyo will remove this warning and allow for easy discoverability within the App Marketplace.\n\n"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "downgraded"
+        }
+      }
+    ],
+    "requirements": [
+      {
+        "item": "Registration & security forms",
+        "need": "required",
+        "claim": {
+          "text": "An integration registration form (once per company) and a security form (once for each app) are needed, or the app is rejected.",
+          "level": "unverified",
+          "sources": [
+            {
+              "url": "https://developers.klaviyo.com/en/docs/submit_your_app_for_review",
+              "quote": "Until your app has been reviewed and approved by our team, users will receive an OAuth installation warning that your app has not been reviewed by Klaviyo. While customers and testers can still install and use your app, having your app approved by Klaviyo will remove this warning and allow for easy discoverability within the App Marketplace.\n\n"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "downgraded"
+        }
+      },
+      {
+        "item": "Testing instructions",
+        "need": "required",
+        "claim": {
+          "text": "Submission needs testing instructions that adapt Klaviyo's template as a Google Doc. Public-facing documentation links are not accepted.",
+          "level": "unverified",
+          "sources": [
+            {
+              "url": "https://developers.klaviyo.com/en/docs/submit_your_app_for_review",
+              "quote": "Until your app has been reviewed and approved by our team, users will receive an OAuth installation warning that your app has not been reviewed by Klaviyo. While customers and testers can still install and use your app, having your app approved by Klaviyo will remove this warning and allow for easy discoverability within the App Marketplace.\n\n"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "downgraded"
+        }
+      },
+      {
+        "item": "Privacy policy, support contact, logo, user guide, features",
+        "need": "required",
+        "claim": {
+          "text": "The listing needs a privacy policy URL, a support contact, a logo, at least one user guide and 2-6 features.",
+          "level": "unverified",
+          "sources": [
+            {
+              "url": "https://developers.klaviyo.com/en/docs/submit_your_app_for_review",
+              "quote": "Until your app has been reviewed and approved by our team, users will receive an OAuth installation warning that your app has not been reviewed by Klaviyo. While customers and testers can still install and use your app, having your app approved by Klaviyo will remove this warning and allow for easy discoverability within the App Marketplace.\n\n"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "downgraded"
+        }
+      },
+      {
+        "item": "Video",
+        "need": "not_required",
+        "claim": {
+          "text": "A video is optional. The gallery needs 4-8 images and may include a video.",
+          "level": "unverified",
+          "sources": [
+            {
+              "url": "https://developers.klaviyo.com/en/docs/submit_your_app_for_review",
+              "quote": "Until your app has been reviewed and approved by our team, users will receive an OAuth installation warning that your app has not been reviewed by Klaviyo. While customers and testers can still install and use your app, having your app approved by Klaviyo will remove this warning and allow for easy discoverability within the App Marketplace.\n\n"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "downgraded"
+        }
+      },
+      {
+        "item": "Least permissive scopes",
+        "need": "required",
+        "claim": {
+          "text": "An app that requests more scopes than it needs will be rejected, and accounts:read must stay in the scope list.",
+          "level": "unverified",
+          "sources": [
+            {
+              "url": "https://developers.klaviyo.com/en/docs/submit_your_app_for_review",
+              "quote": "Until your app has been reviewed and approved by our team, users will receive an OAuth installation warning that your app has not been reviewed by Klaviyo. While customers and testers can still install and use your app, having your app approved by Klaviyo will remove this warning and allow for easy discoverability within the App Marketplace.\n\n"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "downgraded"
+        }
+      }
+    ],
+    "gotchas": [
+      {
+        "text": "After you publish, changes to the app listing mean you must resubmit the app for review.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://developers.klaviyo.com/en/docs/submit_your_app_for_review",
+            "quote": "Until your app has been reviewed and approved by our team, users will receive an OAuth installation warning that your app has not been reviewed by Klaviyo. While customers and testers can still install and use your app, having your app approved by Klaviyo will remove this warning and allow for easy discoverability within the App Marketplace.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "downgraded"
+      },
+      {
+        "text": "Klaviyo says apps still on private-key auth will be delisted, and only OAuth apps are considered for the App Marketplace.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://developers.klaviyo.com/en/docs/submit_your_app_for_review",
+            "quote": "Until your app has been reviewed and approved by our team, users will receive an OAuth installation warning that your app has not been reviewed by Klaviyo. While customers and testers can still install and use your app, having your app approved by Klaviyo will remove this warning and allow for easy discoverability within the App Marketplace.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "downgraded"
+      },
+      {
+        "text": "Klaviyo's OAuth flow uses authorization code with PKCE (S256), and token requests must never go to www.klaviyo.com.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://developers.klaviyo.com/en/docs/submit_your_app_for_review",
+            "quote": "Until your app has been reviewed and approved by our team, users will receive an OAuth installation warning that your app has not been reviewed by Klaviyo. While customers and testers can still install and use your app, having your app approved by Klaviyo will remove this warning and allow for easy discoverability within the App Marketplace.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "downgraded"
+      },
+      {
+        "text": "Draft apps are not in the marketplace, so users need your direct install URL.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://developers.klaviyo.com/en/docs/submit_your_app_for_review",
+            "quote": "Until your app has been reviewed and approved by our team, users will receive an OAuth installation warning that your app has not been reviewed by Klaviyo. While customers and testers can still install and use your app, having your app approved by Klaviyo will remove this warning and allow for easy discoverability within the App Marketplace.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "downgraded"
+      }
+    ],
+    "upcoming": [],
+    "blockers": [
+      {
+        "text": "The app needs at least 5 active customer installs from real customer accounts before submission.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://developers.klaviyo.com/en/docs/submit_your_app_for_review",
+            "quote": "Until your app has been reviewed and approved by our team, users will receive an OAuth installation warning that your app has not been reviewed by Klaviyo. While customers and testers can still install and use your app, having your app approved by Klaviyo will remove this warning and allow for easy discoverability within the App Marketplace.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "downgraded"
+      },
+      {
+        "text": "A human must fill in the security and registration forms.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://developers.klaviyo.com/en/docs/submit_your_app_for_review",
+            "quote": "Until your app has been reviewed and approved by our team, users will receive an OAuth installation warning that your app has not been reviewed by Klaviyo. While customers and testers can still install and use your app, having your app approved by Klaviyo will remove this warning and allow for easy discoverability within the App Marketplace.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "downgraded"
+      }
+    ],
+    "agent_can": [
+      {
+        "text": "Create a draft OAuth app through POST /api/applications, which needs a client JWK (RSA public key, 2048 bits or more).",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://developers.klaviyo.com/en/docs/submit_your_app_for_review",
+            "quote": "Until your app has been reviewed and approved by our team, users will receive an OAuth installation warning that your app has not been reviewed by Klaviyo. While customers and testers can still install and use your app, having your app approved by Klaviyo will remove this warning and allow for easy discoverability within the App Marketplace.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "downgraded"
+      },
+      {
+        "text": "Move an app from draft to submitted_for_review and list the app's installs through the API.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://developers.klaviyo.com/en/docs/submit_your_app_for_review",
+            "quote": "Until your app has been reviewed and approved by our team, users will receive an OAuth installation warning that your app has not been reviewed by Klaviyo. While customers and testers can still install and use your app, having your app approved by Klaviyo will remove this warning and allow for easy discoverability within the App Marketplace.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "downgraded"
+      }
+    ]
+  }
+}

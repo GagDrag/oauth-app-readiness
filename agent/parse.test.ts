@@ -174,6 +174,47 @@ describe('LineParser', () => {
     ]);
   });
 
+  // Real lines from the mini red-team (docs/redteam.md, item 2): the model typed citation markers as text.
+  it('strips citation markers typed as text, and a typed marker is not a citation', () => {
+    const { out } = run([
+      [
+        "C|summary|Twitch's official register-app docs describe a self-serve developer console flow that issues a client ID and secret, and they mention no review step. I found no app review in the pages I read.|23-5,23-11\n" +
+          'C|steps|The app needs a name that is unique among all Twitch applications, OAuth redirect URLs for the callback, and a category.|23-13,23-14,23-16,23-17\n' +
+          'C|steps|After registering you open Manage on the app to get the client ID and generate a secret.|23-18\n' +
+          "C|requirements|Twitch's Get Started guide says you need only a Twitch account and no special developer credentials or tokens.|7-4:5\n" +
+          'C|cost|Public apps need a review before they can be used by more than 20 offices.|<cite index="11-4,12-1">\n' +
+          'C|composio|A private app is for use in specific business sites only and is limited to 5 or fewer sites.|<cite index="11-4">\n' +
+          'C|limited|Public apps can be used by <cite index="11-5">20 offices by default</cite>.\n',
+        [],
+      ],
+    ]);
+    expect(out.map((o) => (o.type === 'claim' ? [o.row.text, o.row.citations] : null))).toEqual([
+      ["Twitch's official register-app docs describe a self-serve developer console flow that issues a client ID and secret, and they mention no review step. I found no app review in the pages I read.", []],
+      ['The app needs a name that is unique among all Twitch applications, OAuth redirect URLs for the callback, and a category.', []],
+      ['After registering you open Manage on the app to get the client ID and generate a secret.', []],
+      ["Twitch's Get Started guide says you need only a Twitch account and no special developer credentials or tokens.", []],
+      ['Public apps need a review before they can be used by more than 20 offices.', []],
+      ['A private app is for use in specific business sites only and is limited to 5 or fewer sites.', []],
+      ['Public apps can be used by 20 offices by default.', []],
+    ]);
+  });
+
+  it('keeps a real citation when it strips a typed marker', () => {
+    const { out } = run([['C|steps|Generating a new secret invalidates the previous one.|23-19', [q('https://dev.twitch.tv/docs/x')]], ['\n', []]]);
+    expect(out[0]).toMatchObject({ row: { text: 'Generating a new secret invalidates the previous one.', citations: [q('https://dev.twitch.tv/docs/x')] } });
+  });
+
+  it.each([
+    ['C|cost|Plans cost 10-20 USD a month.', 'Plans cost 10-20 USD a month.'],
+    ['C|limited|Tiers:|10-20', 'Tiers:|10-20'],
+    ['C|cost|Plan | Starter | 10-20', 'Plan | Starter | 10-20'],
+    ['C|limited|Up to 5 sites.|10-20 users', 'Up to 5 sites.|10-20 users'],
+    ['C|scopes|Request read|write and 1-2 others.', 'Request read|write and 1-2 others.'],
+  ])('keeps a pipe or number range that is not a marker: %s', (line, text) => {
+    const { out } = run([[line + '\n', []]]);
+    expect(out[0]).toMatchObject({ row: { text } });
+  });
+
   it('keeps pipes inside the claim text', () => {
     const { out } = run([['C|steps|Pick scopes a|b in the form.', []]]);
     expect(out[0]).toMatchObject({ row: { text: 'Pick scopes a|b in the form.' } });
@@ -275,7 +316,32 @@ describe('LineParser', () => {
         expect(out[0]).toMatchObject({ row: { text: 'Registering is free.', citations: [q('https://acme.com/pricing', 'Registration costs nothing.')] } });
       });
     });
-  
+
+    // The red-team's real Twitch lines (docs/redteam.md, item 1), typed with markers on a quotes retry.
+    describe('typed citation markers (red-team)', () => {
+      const twitch = "Twitch's official register-app docs describe a self-serve developer console flow that issues a client ID and secret, and they mention no review step.";
+      const src = 'https://dev.twitch.tv/docs/authentication/register-app/';
+      const said = 'Register your app in the Twitch Developer Console.';
+      const claimOf = (line: string) => runQ([[line + '\n', []]]).out[0];
+
+      it.each([
+        ['before the source', `C|summary|${twitch}|23-5,23-11|${src}|${said}`],
+        ['after the quote', `C|summary|${twitch}|${src}|${said}|23-5,23-11`],
+        ['colon form, after the quote', `C|summary|${twitch}|${src}|${said}|7-4:5`],
+        ['cite tag before the source', `C|summary|${twitch}|<cite index="23-5,23-11">|${src}|${said}`],
+        ['cite tags around the fact', `C|summary|<cite index="23-5">${twitch}</cite>|${src}|${said}`],
+      ])('strips a marker %s and keeps the source and quote', (_, line) => {
+        expect(claimOf(line)).toMatchObject({ row: { text: twitch, citations: [] }, quote: { url: src, text: said } });
+      });
+
+      it('a line with a marker and no source URL has no quote, so it stays unproven', () => {
+        expect(claimOf(`C|summary|${twitch}|23-5,23-11`)).toEqual({ type: 'claim', row: { id: 'c1', section: 'summary', text: twitch, citations: [] } });
+      });
+
+      it('keeps a number range that is part of the quote', () => {
+        expect(claimOf(`C|limited|Tiers.|${src}|Tier | 10-20`)).toMatchObject({ quote: { text: 'Tier | 10-20' } });
+      });
+    });
   });
 
   it('the first attempt (no quotes mode) parses lines exactly as before: a glued line stays prose, a typed URL is dropped', () => {

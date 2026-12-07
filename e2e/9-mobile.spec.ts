@@ -5,7 +5,7 @@ import type { GuideRow } from '../web/home/index';
 
 test.beforeEach(({}, info) => test.skip(info.project.name !== 'phone-360', 'mobile checks run at 360 x 640'));
 
-const PAGES = ['/', '/g/github', 'agent-generated guide', '/report', '/method'];
+const PAGES = ['/', '/g/github', 'agent draft', '/report', '/method'];
 
 /** Tap targets on the page that are too small, as "tag \"text\" width x height"; empty when none are. */
 const smallTargets = (page: Page) =>
@@ -31,9 +31,9 @@ const smallTargets = (page: Page) =>
 for (const name of PAGES) {
   test(`${name} at 360 px`, async ({ page, request }, info) => {
     let path = name;
-    if (name === 'agent-generated guide') {
+    if (name === 'agent draft') {
       const guide = ((await (await request.get('/api/guides')).json()) as GuideRow[]).find((g) => g.badge === 'agent_generated');
-      test.skip(!guide, 'no agent-generated guide in the library yet');
+      test.skip(!guide, 'no agent draft in the library yet');
       path = '/g/' + guide!.slug;
     }
     await page.goto(path);

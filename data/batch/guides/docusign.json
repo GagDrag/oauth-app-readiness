@@ -1,0 +1,632 @@
+{
+  "meta": {
+    "schema_version": 1,
+    "slug": "docusign",
+    "app": "DocuSign",
+    "toolkit": "docusign",
+    "composio_status": "own_app_needed",
+    "badge": "agent_generated",
+    "checked_on": "2026-12-07",
+    "not_found": [
+      {
+        "section": "cost",
+        "what": "Any fee for the Go-Live review itself, beyond the paid production account requirement",
+        "checked": [
+          "https://developers.docusign.com/docs/esign-rest-api/go-live"
+        ]
+      },
+      {
+        "section": "unlimited",
+        "what": "How long Go-Live review or automatic promotion takes in time",
+        "checked": [
+          "https://developers.docusign.com/docs/esign-rest-api/go-live"
+        ]
+      },
+      {
+        "section": "scopes",
+        "what": "Which scopes trigger Go-Live review, and which tier signature and impersonation fall in",
+        "checked": [
+          "https://developers.docusign.com/docs/esign-rest-api/go-live",
+          "https://docs.composio.dev/toolkits/docusign.md"
+        ]
+      },
+      {
+        "section": "traction_gate",
+        "what": "Any install or customer-count requirement before review",
+        "checked": [
+          "https://developers.docusign.com/docs/esign-rest-api/go-live"
+        ]
+      },
+      {
+        "section": "customer_approval",
+        "what": "Customer-side admin approval for the app (impersonation consent needs admin consent in DocuSign, not checked)",
+        "checked": [
+          "https://developers.docusign.com/docs/esign-rest-api/go-live"
+        ]
+      },
+      {
+        "section": "upcoming",
+        "what": "Dated upcoming changes",
+        "checked": [
+          "https://developers.docusign.com/docs/esign-rest-api/go-live"
+        ]
+      },
+      {
+        "section": "requirements",
+        "what": "Domain verification, privacy policy, or video requirements",
+        "checked": [
+          "https://developers.docusign.com/docs/esign-rest-api/go-live"
+        ]
+      }
+    ],
+    "field_notes": [],
+    "official_domains": [
+      "developers.docusign.com",
+      "docs.docusign.com",
+      "account.docusign.com",
+      "account-d.docusign.com",
+      "admindemo.docusign.com",
+      "docs.composio.dev"
+    ],
+    "run": {
+      "model": "claude-sonnet-5-5",
+      "cost_usd": 0.1668799,
+      "seconds": 40.5
+    }
+  },
+  "body": {
+    "summary": {
+      "text": "On Composio you need your own DocuSign app. You can start in the developer environment right away. Production needs Go-Live, which may be automatic or may need a DocuSign review; the review time is unknown.",
+      "level": "community",
+      "sources": [
+        {
+          "url": "https://docs.composio.dev/toolkits/docusign.md",
+          "quote": "You need a DocuSign account with the Admin role. "
+        },
+        {
+          "url": "https://docs.composio.dev/toolkits/docusign.md",
+          "quote": "The app shows **Environment: Development** and **Go Live Status: Ready to Submit**, which is enough for the developer environment.\n\n   "
+        },
+        {
+          "url": "https://developers.docusign.com/docs/esign-rest-api/go-live",
+          "quote": "### Automatic promotion\n\nYour integration may be eligible for automatic promotion to production without a Docusign review.\n\n"
+        }
+      ],
+      "checked_on": "2026-12-07",
+      "verify": "confirmed"
+    },
+    "tracks": [
+      {
+        "name": "Multi-user product (signature and impersonation scopes)",
+        "scopes": [
+          "signature",
+          "impersonation"
+        ],
+        "difficulty": "review_for_public_use",
+        "cost_to_unlimited": "paid",
+        "stages": {
+          "own_account": {
+            "band": "minutes",
+            "time": {
+              "text": "No review: a new app in the developer environment is enough for the developer environment",
+              "level": "community",
+              "sources": [
+                {
+                  "url": "https://docs.composio.dev/toolkits/docusign.md",
+                  "quote": "You need a DocuSign account with the Admin role. "
+                },
+                {
+                  "url": "https://docs.composio.dev/toolkits/docusign.md",
+                  "quote": "The app shows **Environment: Development** and **Go Live Status: Ready to Submit**, which is enough for the developer environment.\n\n   "
+                }
+              ],
+              "checked_on": "2026-12-07",
+              "verify": "confirmed"
+            },
+            "conditions": []
+          },
+          "limited": {
+            "band": "not_applicable",
+            "time": {
+              "text": "The sources describe no capped or throttled stage for outside users",
+              "level": "unverified",
+              "sources": [
+                {
+                  "url": "https://developers.docusign.com/docs/esign-rest-api/go-live",
+                  "quote": "[Logo](https://developers.docusign.com/_fern-files/docusign.docs.buildwithfern.com/02b3a1ee031e8c7d7ec332ae5ea69a4878c9e0e0adb58f3791d180de642ad1af/assets/logo.svg)](https://developers.docusign.com/)\n\nDocumentation\n\nResources\n\nCommunity\n\n[Developer Account](https://www.docusign.com/developers/sandbox)\n\nSearch\n\n`/`\n\nAsk AI\n\n**Developer Account**\n\n[Log in](https://developers.docusign.com/api/fern-docs/oauth2/login)[Create account](https://www.docusign.com/developers/sandbox/?postActivateUrl=https://developers.docusign.com/)\n\n[My Apps & Keys](https://admindemo.docusign.com/authenticate?goTo=appsAndKeys)[Developer Console](https://devconsole.docusign.com/apps) Sign Out\n\n[APIs & SDKs](https://developers.docusign.com/docs)[Docusign Admin API](https://developers.docusign.com/docs/admin-api)[Agreement Desk API](https://developers.docusign.com/docs/agreement-desk-api)[Agreement Manager API](https://developers.docusign.com/docs/agreement-manager-api)[Click API](https://developers.docusign.com/docs/click-api)[CLM API](https://developers.docusign.com/docs/clm-api)[Connected Fields API](https://developers.docusign.com/docs/connected-fields-api)[eSignature REST API](https://developers.docusign.com/docs/esign-rest-api)[eSignature SOAP API](https://developers.docusign.com/docs/esign-soap-api)[ID Evidence API](https://developers.docusign.com/docs/idevidence-api)[Mobile SDKs](https://developers.docusign.com/docs/mobile-sdks)[Monitor API](https://developers.docusign.com/docs/monitor-api)[Notary API](https://developers.docusign.com/docs/notary-api)[Rooms API](https://developers.docusign.com/docs/rooms-api)[Docusign eSignature for Salesforce](https://developers.docusign.com/docs/salesforce)[Our SDKs](https://developers.docusign.com/docs/sdks)[Trust Records API](https://developers.docusign.com/docs/trust-records-api)[Trust Service Provider (TSP) API](https://developers.docusign.com/docs/tsp-api)[Web Forms API](https://developers.docusign.com/docs/web-forms-api)[Workflow Builder API](https://developers.docusign.com/docs/workflow-builder-api)[Workspaces API](https://developers.docusign.com/docs/workspaces-api)[Platform 101](https://developers.docusign.com/platform)[Extension Apps](https://developers.docusign.com/extension-apps)[Docusign CLI](https://developers.docusign.com/docusign-cli)[Tools](https://developers.docusign.com/tools)[Get Started](https://developers.docusign.com/get-started)[Use Cases](https://developers.docusign.com/use-cases)[Partners](https://developers.docusign.com/partner)[More](https://developers.docusign.com/choose-the-right-developer-plan)\n\n[Skip to navigation](#fern-sidebar)\n\nOn this page\n\n- [Go-Live](#go-live)\n- [Go-Live prerequisites](#go-live-prerequisites)\n- [Promoting your app](#promoting-your-app)\n- [Automatic promotion](#automatic-promotion)\n- [Go-Live review](#go-live-review)\n- [After your app is live](#after-your-app-is-live)\n- [API endpoints](#api-endpoints)\n- [Next steps](#next-steps)\n\nScroll to top\n\n# Go-Live\n\nAsk a question | Copy page |[View as Markdown](https://developers.docusign.com/docs/esign-rest-api/go-live.md \"View this page as plain text\")| More actions\n\n## Go-Live\n\nWhen you are ready to launch your app in a production environment, you will need to promote your [integration key](https://developers.docusign.com/platform/configure-app#integration-key) from your developer account to a production Docusign account. "
+                },
+                {
+                  "url": "https://developers.docusign.com/docs/esign-rest-api/go-live",
+                  "quote": "- Any user on any production Docusign account to access your app.\n\n"
+                }
+              ],
+              "checked_on": "2026-12-07",
+              "verify": "downgraded"
+            },
+            "conditions": []
+          },
+          "unlimited": {
+            "band": "unknown",
+            "time": {
+              "text": "unknown",
+              "level": "unverified",
+              "sources": [],
+              "checked_on": "2026-12-07",
+              "verify": "no_source"
+            },
+            "conditions": [
+              {
+                "text": "Go-Live needs OAuth 2.0 configured and a paid production account as the management account.",
+                "level": "docs",
+                "sources": [
+                  {
+                    "url": "https://developers.docusign.com/docs/esign-rest-api/go-live",
+                    "quote": "[The Go-Live process](https://developers.docusign.com/_fern-files/_img/4559f5d420879d971a535930c265a013d68d339cbb48b3ae23ed23658c556af1.webp)\n\n## Go-Live prerequisites\n\nBefore starting the Go-Live process, make sure that you have:\n\n- [OAuth 2.0 authentication](https://developers.docusign.com/platform/auth) configured for your app.\n- A paid production account that will serve as the management account for the app in the production environment. "
+                  }
+                ],
+                "checked_on": "2026-12-07",
+                "verify": "confirmed"
+              },
+              {
+                "text": "Some integrations are eligible for automatic promotion without a Docusign review.",
+                "level": "docs",
+                "sources": [
+                  {
+                    "url": "https://developers.docusign.com/docs/esign-rest-api/go-live",
+                    "quote": "### Automatic promotion\n\nYour integration may be eligible for automatic promotion to production without a Docusign review.\n\n"
+                  }
+                ],
+                "checked_on": "2026-12-07",
+                "verify": "confirmed"
+              },
+              {
+                "text": "If review is required, the status becomes Pending approval.",
+                "level": "docs",
+                "sources": [
+                  {
+                    "url": "https://developers.docusign.com/docs/esign-rest-api/go-live",
+                    "quote": "### Go-Live review\n\nIf you select a production account to promote to and your integration requires Docusign review, the status changes to **Pending approval**.\n\nAfter the app has passed review, you will receive an email notification and the key’s status changes to **App is live**.\n\n"
+                  }
+                ],
+                "checked_on": "2026-12-07",
+                "verify": "confirmed"
+              }
+            ]
+          }
+        },
+        "traction_gate": []
+      }
+    ],
+    "composio": {
+      "today": {
+        "text": "Create your own Integration Key and use it in a Composio auth config. Use the default redirect URI from the auth fields on Composio's toolkit page and confirm the auth config form shows the same one. Set the authorization URL to account-d for development or account for production.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/docusign.md",
+            "quote": "In the left sidebar, under **Integrations**, click **Apps and Keys**. "
+          },
+          {
+            "url": "https://docs.composio.dev/toolkits/docusign.md",
+            "quote": "Click **Add App and Integration Key**, enter an app name such as `composio-docusign-connector`, and click **Create App**. "
+          },
+          {
+            "url": "https://docs.composio.dev/toolkits/docusign.md",
+            "quote": "Under **Secret Keys**, click **+ Add Secret Key** and copy the secret right away. "
+          },
+          {
+            "url": "https://docs.composio.dev/toolkits/docusign.md",
+            "quote": "Under **Additional Settings** > **Redirect URIs**, click **+ Add URI** and enter `https://backend.composio.dev/api/v1/auth-apps/add`. "
+          },
+          {
+            "url": "https://docs.composio.dev/toolkits/docusign.md",
+            "quote": "Set the authorization URL field (`full`) to match where your app is registered: `https://account-d.docusign.com` for the developer environment, or `https://account.docusign.com` (the default) for production.\n\n   "
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "downgraded"
+      },
+      "move_when": {
+        "text": "Keep development and production separate, with a second auth config using the production Integration Key and https://account.docusign.com.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/docusign.md",
+            "quote": "### Going to production\n\nKeep development and production separate. When you go live, promote the DocuSign app to production and create a second auth config with your production Integration Key and `https://account.docusign.com`. "
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      "own_vs_managed": {
+        "text": "Composio's status says you need your own app here. Moving to your own app forces every user to reconnect.",
+        "level": "unverified",
+        "sources": [],
+        "checked_on": "2026-12-07",
+        "verify": "no_source"
+      }
+    },
+    "cost": [
+      {
+        "text": "Go-Live needs a paid production account as the management account for the app.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://developers.docusign.com/docs/esign-rest-api/go-live",
+            "quote": "[The Go-Live process](https://developers.docusign.com/_fern-files/_img/4559f5d420879d971a535930c265a013d68d339cbb48b3ae23ed23658c556af1.webp)\n\n## Go-Live prerequisites\n\nBefore starting the Go-Live process, make sure that you have:\n\n- [OAuth 2.0 authentication](https://developers.docusign.com/platform/auth) configured for your app.\n- A paid production account that will serve as the management account for the app in the production environment. "
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "ISV partners can apply for a free key management account through the partner program.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://developers.docusign.com/docs/esign-rest-api/go-live",
+            "quote": "ISV partners can apply for a free IK management account via the partner program.\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "A developer account is free, per a community source.",
+        "level": "community",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/docusign.md",
+            "quote": "Developer accounts are free at [developers.docusign.com](https://developers.docusign.com/) and use `account-d.docusign.com`; production uses `account.docusign.com`.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      }
+    ],
+    "listing": [
+      {
+        "text": "A public integration for multiple DocuSign customers requires joining the Docusign Partner Program.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://developers.docusign.com/docs/esign-rest-api/go-live",
+            "quote": "| Third-party integration key |\n   | You’re building a public integration for multiple Docusign customers, who will access it using their own Docusign accounts. They will authorize your integration to connect with their account directly.<br>As they use your integration, you’ll earn referral revenue from Docusign based on their usage.<br>**Note**: You’ll need to join the Docusign Partner Program to launch a public integration. "
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      }
+    ],
+    "customer_approval": [],
+    "steps": [
+      {
+        "actor": "you",
+        "stage": "own_account",
+        "time": "minutes",
+        "claim": {
+          "text": "Create the Integration Key in the Admin console under Apps and Keys, add a secret key and a redirect URI.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://docs.composio.dev/toolkits/docusign.md",
+              "quote": "In the left sidebar, under **Integrations**, click **Apps and Keys**. "
+            },
+            {
+              "url": "https://docs.composio.dev/toolkits/docusign.md",
+              "quote": "Click **Add App and Integration Key**, enter an app name such as `composio-docusign-connector`, and click **Create App**. "
+            },
+            {
+              "url": "https://docs.composio.dev/toolkits/docusign.md",
+              "quote": "Under **Secret Keys**, click **+ Add Secret Key** and copy the secret right away. "
+            },
+            {
+              "url": "https://docs.composio.dev/toolkits/docusign.md",
+              "quote": "Under **Additional Settings** > **Redirect URIs**, click **+ Add URI** and enter `https://backend.composio.dev/api/v1/auth-apps/add`. "
+            },
+            {
+              "url": "https://docs.composio.dev/toolkits/docusign.md",
+              "quote": "Set the authorization URL field (`full`) to match where your app is registered: `https://account-d.docusign.com` for the developer environment, or `https://account.docusign.com` (the default) for production.\n\n   "
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "own_account",
+        "time": "minutes",
+        "claim": {
+          "text": "Set the authorization URL in the Composio auth config to account-d for development.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://docs.composio.dev/toolkits/docusign.md",
+              "quote": "In the left sidebar, under **Integrations**, click **Apps and Keys**. "
+            },
+            {
+              "url": "https://docs.composio.dev/toolkits/docusign.md",
+              "quote": "Click **Add App and Integration Key**, enter an app name such as `composio-docusign-connector`, and click **Create App**. "
+            },
+            {
+              "url": "https://docs.composio.dev/toolkits/docusign.md",
+              "quote": "Under **Secret Keys**, click **+ Add Secret Key** and copy the secret right away. "
+            },
+            {
+              "url": "https://docs.composio.dev/toolkits/docusign.md",
+              "quote": "Under **Additional Settings** > **Redirect URIs**, click **+ Add URI** and enter `https://backend.composio.dev/api/v1/auth-apps/add`. "
+            },
+            {
+              "url": "https://docs.composio.dev/toolkits/docusign.md",
+              "quote": "Set the authorization URL field (`full`) to match where your app is registered: `https://account-d.docusign.com` for the developer environment, or `https://account.docusign.com` (the default) for production.\n\n   "
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "unlimited",
+        "time": "unknown",
+        "claim": {
+          "text": "Choose an integration classification at Go-Live; it affects how envelopes are billed.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://developers.docusign.com/docs/esign-rest-api/go-live",
+              "quote": "Choose a classification for your app. "
+            },
+            {
+              "url": "https://developers.docusign.com/docs/esign-rest-api/go-live",
+              "quote": "Your choice of **integration classification** at Go-Live also affects how envelopes are billed on your production account. "
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "unlimited",
+        "time": "unknown",
+        "claim": {
+          "text": "Start Go-Live in eSignature Admin through Actions then Select Go-Live account.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://developers.docusign.com/docs/esign-rest-api/go-live",
+              "quote": "Open the [Apps and Keys](https://admindemo.docusign.com/authenticate?goTo=appsAndKeys) page in your developer account.\n   "
+            },
+            {
+              "url": "https://developers.docusign.com/docs/esign-rest-api/go-live",
+              "quote": "Next to the integration key you want to promote, select **Actions > Select Go-Live account**.\n   "
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "actor": "wait",
+        "stage": "unlimited",
+        "time": "unknown",
+        "claim": {
+          "text": "If review is required, wait for Pending approval to become App is live.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://developers.docusign.com/docs/esign-rest-api/go-live",
+              "quote": "### Go-Live review\n\nIf you select a production account to promote to and your integration requires Docusign review, the status changes to **Pending approval**.\n\nAfter the app has passed review, you will receive an email notification and the key’s status changes to **App is live**.\n\n"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "unlimited",
+        "time": "minutes",
+        "claim": {
+          "text": "Add the secret and redirect URI again in production, because they are not copied.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://developers.docusign.com/docs/esign-rest-api/go-live",
+              "quote": "When your app is promoted into the production environment, its integration key is duplicated into the production environment rather than moved. The integration key’s configuration parameters such as secrets and redirect URIs are not also duplicated; you must add them in the production environment to match the settings for your app in the developer environment. "
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      }
+    ],
+    "requirements": [
+      {
+        "item": "Admin role to create the Integration Key",
+        "need": "required",
+        "claim": {
+          "text": "Creating the Integration Key requires an account with the Admin role, per a community source.",
+          "level": "community",
+          "sources": [
+            {
+              "url": "https://docs.composio.dev/toolkits/docusign.md",
+              "quote": "You need a DocuSign account with the Admin role. "
+            },
+            {
+              "url": "https://docs.composio.dev/toolkits/docusign.md",
+              "quote": "The app shows **Environment: Development** and **Go Live Status: Ready to Submit**, which is enough for the developer environment.\n\n   "
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "item": "OAuth 2.0 configured",
+        "need": "required",
+        "claim": {
+          "text": "Go-Live prerequisites include OAuth 2.0 configured for the app.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://developers.docusign.com/docs/esign-rest-api/go-live",
+              "quote": "[The Go-Live process](https://developers.docusign.com/_fern-files/_img/4559f5d420879d971a535930c265a013d68d339cbb48b3ae23ed23658c556af1.webp)\n\n## Go-Live prerequisites\n\nBefore starting the Go-Live process, make sure that you have:\n\n- [OAuth 2.0 authentication](https://developers.docusign.com/platform/auth) configured for your app.\n- A paid production account that will serve as the management account for the app in the production environment. "
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "item": "Paid production account",
+        "need": "required",
+        "claim": {
+          "text": "Go-Live needs a paid production account as the management account.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://developers.docusign.com/docs/esign-rest-api/go-live",
+              "quote": "[The Go-Live process](https://developers.docusign.com/_fern-files/_img/4559f5d420879d971a535930c265a013d68d339cbb48b3ae23ed23658c556af1.webp)\n\n## Go-Live prerequisites\n\nBefore starting the Go-Live process, make sure that you have:\n\n- [OAuth 2.0 authentication](https://developers.docusign.com/platform/auth) configured for your app.\n- A paid production account that will serve as the management account for the app in the production environment. "
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "item": "Administrator or developer access on the production account",
+        "need": "required",
+        "claim": {
+          "text": "The person promoting must be an administrator or have developer access on the selected production account.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://developers.docusign.com/docs/esign-rest-api/go-live",
+              "quote": "You must be an administrator or have [developer access](https://developers.docusign.com/platform/create-ik-developer-console#assign-developer-roles) on the production account that you select. "
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "item": "Partner Program",
+        "need": "depends",
+        "claim": {
+          "text": "A public integration for multiple DocuSign customers requires joining the Docusign Partner Program.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://developers.docusign.com/docs/esign-rest-api/go-live",
+              "quote": "| Third-party integration key |\n   | You’re building a public integration for multiple Docusign customers, who will access it using their own Docusign accounts. They will authorize your integration to connect with their account directly.<br>As they use your integration, you’ll earn referral revenue from Docusign based on their usage.<br>**Note**: You’ll need to join the Docusign Partner Program to launch a public integration. "
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      }
+    ],
+    "gotchas": [
+      {
+        "text": "Secrets and redirect URIs are not copied into production and must be added there.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://developers.docusign.com/docs/esign-rest-api/go-live",
+            "quote": "When your app is promoted into the production environment, its integration key is duplicated into the production environment rather than moved. The integration key’s configuration parameters such as secrets and redirect URIs are not also duplicated; you must add them in the production environment to match the settings for your app in the developer environment. "
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "A third-party guide says a passed review expires if you do not promote the key within 90 days.",
+        "level": "community",
+        "sources": [
+          {
+            "url": "https://fluidlabs.com/playbook/docusign-api-integration",
+            "quote": "A passed review expires if you do not promote the key within 90 days.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "A third-party guide says DocuSign requires at least 20 successful API calls in demo before Go-Live review starts.",
+        "level": "community",
+        "sources": [
+          {
+            "url": "https://docs.stackai.com/workflow-builder/apps/docusign",
+            "quote": "DocuSign requires **at least 20 successful, distinct API calls** against your integration key in demo before they will approve Go-Live.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "unreachable"
+      },
+      {
+        "text": "DocuSign calls the OAuth client ID an Integration Key.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/docusign.md",
+            "quote": "DocuSign calls the client ID an **Integration Key**.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      }
+    ],
+    "upcoming": [],
+    "blockers": [
+      {
+        "text": "If the app fails review its status becomes Declined, and DocuSign points to a Go-Live troubleshooting page.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://developers.docusign.com/docs/esign-rest-api/go-live",
+            "quote": "If your app fails the review, its status changes to **Declined**. See [Go-Live troubleshooting](https://developers.docusign.com/platform/go-live/troubleshooting) for guidance.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "Automatic promotion can show Declined with a Verification required link, meaning a one-time identity verification of the production account administrator is needed first.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://developers.docusign.com/docs/esign-rest-api/go-live",
+            "quote": "- **Declined** with a **Verification required** link. This means that a one-time identity verification process must be completed for the production account. "
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      }
+    ],
+    "agent_can": [
+      {
+        "text": "Creating the key, adding secrets and redirect URIs, and starting Go-Live are done in the Admin web console.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/docusign.md",
+            "quote": "Sign in to DocuSign and click **Admin** in the top navigation. "
+          },
+          {
+            "url": "https://docs.composio.dev/toolkits/docusign.md",
+            "quote": "In the left sidebar, under **Integrations**, click **Apps and Keys**. "
+          },
+          {
+            "url": "https://developers.docusign.com/docs/esign-rest-api/go-live",
+            "quote": "Start the Go-Live process in eSignature Admin.\n\n   "
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      }
+    ]
+  }
+}

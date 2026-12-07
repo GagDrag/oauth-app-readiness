@@ -1,0 +1,619 @@
+{
+  "meta": {
+    "schema_version": 1,
+    "slug": "microsoft_teams",
+    "app": "Microsoft Teams",
+    "toolkit": "microsoft_teams",
+    "composio_status": "managed",
+    "badge": "agent_generated",
+    "checked_on": "2026-12-07",
+    "not_found": [
+      {
+        "section": "traction_gate",
+        "what": "Any install or customer count required before publisher verification is accepted; none appears in the pages read",
+        "checked": [
+          "https://learn.microsoft.com/en-us/entra/identity-platform/publisher-verification-overview",
+          "https://learn.microsoft.com/en-us/entra/identity-platform/mark-app-as-publisher-verified"
+        ]
+      },
+      {
+        "section": "unlimited",
+        "what": "Official Microsoft statement of the calendar time from starting Partner Center enrollment to a verified account (only the \"few minutes\" figure after prerequisites exist)",
+        "checked": [
+          "https://learn.microsoft.com/en-us/partner-center/account-settings/create-account"
+        ]
+      },
+      {
+        "section": "agent_can",
+        "what": "Official statement of which Entra app-registration steps an agent could do through the Graph API or CLI (Composio's guide describes the portal only)",
+        "checked": [
+          "https://docs.composio.dev/toolkits/microsoft_teams.md"
+        ]
+      },
+      {
+        "section": "upcoming",
+        "what": "Dated upcoming changes to Microsoft consent or publisher verification policy",
+        "checked": [
+          "https://learn.microsoft.com/en-us/entra/identity-platform/publisher-verification-overview"
+        ]
+      },
+      {
+        "section": "own_account",
+        "what": "Time to set up the own-tenant stage (no duration stated by the sources)",
+        "checked": [
+          "https://docs.composio.dev/toolkits/microsoft_teams.md"
+        ]
+      }
+    ],
+    "field_notes": [],
+    "official_domains": [
+      "learn.microsoft.com",
+      "portal.azure.com",
+      "entra.microsoft.com",
+      "partner.microsoft.com",
+      "techcommunity.microsoft.com",
+      "docs.composio.dev"
+    ],
+    "run": {
+      "model": "claude-sonnet-5-5",
+      "cost_usd": 0.19988889999999995,
+      "seconds": 52.7
+    }
+  },
+  "body": {
+    "summary": {
+      "text": "Composio offers a managed Microsoft Teams app, and you can use your own Entra app registration instead. Publisher verification is free and typically takes a few minutes once the prerequisites are in place, but the claims give no calendar time for getting a verified Partner Center account.",
+      "level": "unverified",
+      "sources": [
+        {
+          "url": "https://docs.composio.dev/toolkits/microsoft_teams.md",
+          "quote": "---\ncanonical_url: \"https://docs.composio.dev/toolkits/microsoft_teams\"\nmarkdown_url: \"https://docs.composio.dev/toolkits/microsoft_teams.md\"\nproduct: \"platform\"\nversion: null\nlast_updated: null\n---\n\n# Microsoft Teams\n\nMicrosoft Teams integrates chat, video meetings, and file storage within Microsoft 365, providing virtual collaboration and communication for distributed teams\n\n- **Category:** team chat\n- **Auth:** OAUTH2, S2S_OAUTH2\n- **Composio-managed OAuth available?"
+        },
+        {
+          "url": "https://docs.composio.dev/toolkits/microsoft_teams.md",
+          "quote": "Use your own Microsoft Entra ID app registration when you want the Microsoft consent screen to show your app's name and you want to control which permissions Microsoft Teams requests.\n\n"
+        },
+        {
+          "url": "https://learn.microsoft.com/en-us/microsoft-agent-365/developer/submit-agent-partner-center",
+          "quote": "Publisher verification is free, has no license requirement, and typically takes only a few minutes once the prerequisites are in place.\n\n"
+        }
+      ],
+      "checked_on": "2026-12-07",
+      "verify": "downgraded"
+    },
+    "tracks": [
+      {
+        "name": "Multi-tenant Entra app with Composio default scopes",
+        "scopes": [
+          "Channel.Create",
+          "ChannelMessage.Read.All",
+          "ChannelMessage.ReadWrite",
+          "Chat.ReadWrite.All",
+          "Directory.ReadWrite.All",
+          "Group.ReadWrite.All",
+          "Team.Create",
+          "TeamMember.ReadWrite.All",
+          "OnlineMeetings.ReadWrite",
+          "offline_access",
+          "User.Read"
+        ],
+        "difficulty": "heavy_review",
+        "cost_to_unlimited": "none",
+        "stages": {
+          "own_account": {
+            "band": "unknown",
+            "time": {
+              "text": "unknown",
+              "level": "unverified",
+              "sources": [],
+              "checked_on": "2026-12-07",
+              "verify": "no_source"
+            },
+            "conditions": []
+          },
+          "limited": {
+            "band": "minutes",
+            "time": {
+              "text": "No review: you register the app yourself, but it shows an unverified label",
+              "level": "docs",
+              "sources": [
+                {
+                  "url": "https://docs.composio.dev/toolkits/microsoft_teams.md",
+                  "quote": "An **unverified** label is expected for a custom app without a verified publisher.\n\n   "
+                }
+              ],
+              "checked_on": "2026-12-07",
+              "verify": "confirmed"
+            },
+            "conditions": [
+              {
+                "text": "A custom app without a verified publisher shows an \"unverified\" label on the consent prompt, which Composio says is expected.",
+                "level": "docs",
+                "sources": [
+                  {
+                    "url": "https://docs.composio.dev/toolkits/microsoft_teams.md",
+                    "quote": "An **unverified** label is expected for a custom app without a verified publisher.\n\n   "
+                  }
+                ],
+                "checked_on": "2026-12-07",
+                "verify": "confirmed"
+              },
+              {
+                "text": "Microsoft's Entra blog says end users can no longer consent to new multitenant apps registered after November 8, 2020 from unverified publishers.",
+                "level": "docs",
+                "sources": [
+                  {
+                    "url": "https://techcommunity.microsoft.com/blog/microsoft-entra-blog/publisher-verification-and-app-consent-policies-are-now-generally-available/1257374",
+                    "quote": "**End users will no longer be able to consent to new multi-tenant apps registered after November 8^th, 2020 coming from unverified publishers**. "
+                  }
+                ],
+                "checked_on": "2026-12-07",
+                "verify": "confirmed"
+              },
+              {
+                "text": "A third-party guide says that without publisher verification you will likely need admin consent from Microsoft 365 organizations before users can connect.",
+                "level": "community",
+                "sources": [
+                  {
+                    "url": "https://developer.nylas.com/docs/provider-guides/microsoft/verification-guide/",
+                    "quote": "This means that if you don’t complete the verification process, **you’ll likely need admin consent from Microsoft 365 organizations before users can c..."
+                  }
+                ],
+                "checked_on": "2026-12-07",
+                "verify": "confirmed"
+              }
+            ]
+          },
+          "unlimited": {
+            "band": "unknown",
+            "time": {
+              "text": "unknown",
+              "level": "unverified",
+              "sources": [],
+              "checked_on": "2026-12-07",
+              "verify": "no_source"
+            },
+            "conditions": [
+              {
+                "text": "Microsoft says publisher verification typically takes only a few minutes once the prerequisites are in place.",
+                "level": "docs",
+                "sources": [
+                  {
+                    "url": "https://learn.microsoft.com/en-us/microsoft-agent-365/developer/submit-agent-partner-center",
+                    "quote": "Publisher verification is free, has no license requirement, and typically takes only a few minutes once the prerequisites are in place.\n\n"
+                  }
+                ],
+                "checked_on": "2026-12-07",
+                "verify": "confirmed"
+              },
+              {
+                "text": "Partner Center verification confirms the business is legally registered and active.",
+                "level": "docs",
+                "sources": [
+                  {
+                    "url": "https://learn.microsoft.com/en-us/answers/questions/6040864/can-an-individual-developer-without-a-registered-b",
+                    "quote": "Partner Center verification confirms that the business is legally registered and active at its stated address.\n\n^1^ Microsoft Store Individual account..."
+                  }
+                ],
+                "checked_on": "2026-12-07",
+                "verify": "unreachable"
+              }
+            ]
+          }
+        },
+        "traction_gate": []
+      }
+    ],
+    "composio": {
+      "today": {
+        "text": "Use the managed Composio app for Microsoft Teams today. Switch to your own Entra app registration if you want your app's name on the consent screen.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/microsoft_teams.md",
+            "quote": "---\ncanonical_url: \"https://docs.composio.dev/toolkits/microsoft_teams\"\nmarkdown_url: \"https://docs.composio.dev/toolkits/microsoft_teams.md\"\nproduct: \"platform\"\nversion: null\nlast_updated: null\n---\n\n# Microsoft Teams\n\nMicrosoft Teams integrates chat, video meetings, and file storage within Microsoft 365, providing virtual collaboration and communication for distributed teams\n\n- **Category:** team chat\n- **Auth:** OAUTH2, S2S_OAUTH2\n- **Composio-managed OAuth available?"
+          },
+          {
+            "url": "https://docs.composio.dev/toolkits/microsoft_teams.md",
+            "quote": "Use your own Microsoft Entra ID app registration when you want the Microsoft consent screen to show your app's name and you want to control which permissions Microsoft Teams requests.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "downgraded"
+      },
+      "move_when": {
+        "text": "Move to your own app when you want your name on the consent screen and control over the requested permissions. Publisher verification removes the unverified status.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/microsoft_teams.md",
+            "quote": "---\ncanonical_url: \"https://docs.composio.dev/toolkits/microsoft_teams\"\nmarkdown_url: \"https://docs.composio.dev/toolkits/microsoft_teams.md\"\nproduct: \"platform\"\nversion: null\nlast_updated: null\n---\n\n# Microsoft Teams\n\nMicrosoft Teams integrates chat, video meetings, and file storage within Microsoft 365, providing virtual collaboration and communication for distributed teams\n\n- **Category:** team chat\n- **Auth:** OAUTH2, S2S_OAUTH2\n- **Composio-managed OAuth available?"
+          },
+          {
+            "url": "https://docs.composio.dev/toolkits/microsoft_teams.md",
+            "quote": "Use your own Microsoft Entra ID app registration when you want the Microsoft consent screen to show your app's name and you want to control which permissions Microsoft Teams requests.\n\n"
+          },
+          {
+            "url": "https://learn.microsoft.com/en-us/entra/identity-platform/mark-app-as-publisher-verified",
+            "quote": "When an app registration has a verified publisher, it means that the publisher of the app has verified their identity using their Microsoft AI Cloud P..."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "downgraded"
+      },
+      "own_vs_managed": {
+        "text": "Your own registration shows your app's name on the consent screen and lets you control permissions, so it is better on branding and scope control. Moving off the managed app forces every user to reconnect.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/microsoft_teams.md",
+            "quote": "---\ncanonical_url: \"https://docs.composio.dev/toolkits/microsoft_teams\"\nmarkdown_url: \"https://docs.composio.dev/toolkits/microsoft_teams.md\"\nproduct: \"platform\"\nversion: null\nlast_updated: null\n---\n\n# Microsoft Teams\n\nMicrosoft Teams integrates chat, video meetings, and file storage within Microsoft 365, providing virtual collaboration and communication for distributed teams\n\n- **Category:** team chat\n- **Auth:** OAUTH2, S2S_OAUTH2\n- **Composio-managed OAuth available?"
+          },
+          {
+            "url": "https://docs.composio.dev/toolkits/microsoft_teams.md",
+            "quote": "Use your own Microsoft Entra ID app registration when you want the Microsoft consent screen to show your app's name and you want to control which permissions Microsoft Teams requests.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "downgraded"
+      }
+    },
+    "cost": [
+      {
+        "text": "Microsoft does not charge developers for publisher verification.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://learn.microsoft.com/en-ca/entra/identity-platform/publisher-verification-overview",
+            "quote": "Microsoft doesn't charge developers for publisher verification.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      }
+    ],
+    "listing": [
+      {
+        "text": "Publisher verification is a separate program from the Microsoft Entra application gallery, and Microsoft says to complete it independently of gallery participation.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://learn.microsoft.com/en-ca/entra/identity-platform/publisher-verification-overview",
+            "quote": "Publisher verification complements the Microsoft Entra application gallery, but it's a separate program. Developers who fit the publisher verification..."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      }
+    ],
+    "customer_approval": [
+      {
+        "text": "Customer tenants can restrict user consent so that it is allowed only for verified publishers and selected permissions, and some permissions always require admin approval.",
+        "level": "community",
+        "sources": [
+          {
+            "url": "https://www.thetechtrails.com/2024/08/user-admin-consent-microsoft-entra-id-guide.html",
+            "quote": "### Allow user consent for apps from verified publishers, for selected permissions\nIn these settings, an admin can classify which permissions users ca..."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "Where the admin consent workflow is enabled, users send an approval request that admins handle under Enterprise applications, then Admin consent requests.",
+        "level": "community",
+        "sources": [
+          {
+            "url": "https://www.thetechtrails.com/2024/08/user-admin-consent-microsoft-entra-id-guide.html",
+            "quote": "To approve the request, open the Entra Admin Portal, go to \"**Enterprise applications**,\" and select \"**Admin consent requests**.\"\n\n"
+          },
+          {
+            "url": "https://www.thetechtrails.com/2024/08/user-admin-consent-microsoft-entra-id-guide.html",
+            "quote": "Admin Consent Workflow:** The admin approval request form appears because the admin consent workflow is enabled in our tenant."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "A third-party guide says unverified multitenant apps that were newly registered and request more than basic permissions trigger risk-based step-up consent that sends users to admin approval.",
+        "level": "community",
+        "sources": [
+          {
+            "url": "https://nhimg.org/microsoft-365-app-compliance-and-publisher-verification-guide",
+            "quote": "Key takeaways: **Unverified, newly registered multitenant apps requesting more than basic permissions trigger risk-based step-up consent, which sends ..."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      }
+    ],
+    "steps": [
+      {
+        "actor": "you",
+        "stage": "own_account",
+        "time": "unknown",
+        "claim": {
+          "text": "Register the app in the Azure portal under App registrations, as single tenant or multitenant.",
+          "level": "community",
+          "sources": [
+            {
+              "url": "https://docs.composio.dev/toolkits/microsoft_teams.md",
+              "quote": "Sign in to the [Azure portal](https://portal.azure.com/), open **App registrations**, and click **New registration**.\n\n   "
+            },
+            {
+              "url": "https://docs.composio.dev/toolkits/microsoft_teams.md",
+              "quote": "Under **Supported account types**, choose an organizational option: **Accounts in this organizational directory only** (single tenant) or **Accounts in any organizational directory** (multitenant). "
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "own_account",
+        "time": "unknown",
+        "claim": {
+          "text": "Use the default redirect URI from the auth fields on Composio's toolkit page and confirm the auth config form shows the same one.",
+          "level": "unverified",
+          "sources": [],
+          "checked_on": "2026-12-07",
+          "verify": "no_source"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "limited",
+        "time": "unknown",
+        "claim": {
+          "text": "If the tenant restricts user consent, a tenant admin must click Grant admin consent on the API permissions page.",
+          "level": "community",
+          "sources": [
+            {
+              "url": "https://docs.composio.dev/toolkits/microsoft_teams.md",
+              "quote": "If your tenant restricts user consent, have a tenant admin click **Grant admin consent for** your tenant on the **API permissions** page. Adding a permission to the app registration doesn't grant consent by itself.\n\n"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "unlimited",
+        "time": "unknown",
+        "claim": {
+          "text": "Set a publisher domain by hosting a microsoft-identity-association.json file at the domain's /.well-known/ path.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://learn.microsoft.com/sr-latn-rs/entra/identity-platform/howto-configure-publisher-domain",
+              "quote": "Create a file named microsoft-identity-association.json. Copy the following JSON and paste it in the microsoft-identity-association.json file:\n\nhttps:..."
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "unlimited",
+        "time": "unknown",
+        "claim": {
+          "text": "Get a verified Cloud Partner Program account in Partner Center.",
+          "level": "unverified",
+          "sources": [
+            {
+              "url": "https://learn.microsoft.com/en-us/entra/identity-platform/publisher-verification-overview",
+              "quote": "Note The CPP account you use for publisher verification can't be your partner location Partner One ID. "
+            },
+            {
+              "url": "https://learn.microsoft.com/en-us/entra/identity-platform/mark-app-as-publisher-verified",
+              "quote": "Enter the **Partner ID** for:\n\n- A valid Cloud Partner Program account that has completed the verification process.\n  - The Partner global account (PG..."
+            },
+            {
+              "url": "https://learn.microsoft.com/en-us/answers/questions/6040864/can-an-individual-developer-without-a-registered-b",
+              "quote": "Partner Center verification confirms that the business is legally registered and active at its stated address.\n\n^1^ Microsoft Store Individual account..."
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "downgraded"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "unlimited",
+        "time": "a few minutes",
+        "claim": {
+          "text": "In the Entra portal under Branding & properties, select Add Partner ID to verify publisher.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://learn.microsoft.com/en-us/entra/identity-platform/mark-app-as-publisher-verified",
+              "quote": "Select **Add Partner ID to verify publisher** near the bottom of the page.\n\n"
+            },
+            {
+              "url": "https://learn.microsoft.com/en-us/entra/identity-platform/mark-app-as-publisher-verified",
+              "quote": "If the verification was successful, the publisher verification window closes, returning you to the **Branding & properties** blade."
+            },
+            {
+              "url": "https://learn.microsoft.com/en-us/microsoft-agent-365/developer/submit-agent-partner-center",
+              "quote": "Publisher verification is free, has no license requirement, and typically takes only a few minutes once the prerequisites are in place.\n\n"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      }
+    ],
+    "requirements": [
+      {
+        "item": "Work or school account",
+        "need": "required",
+        "claim": {
+          "text": "Teams connections need a work or school account; a personal Microsoft account cannot connect.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://docs.composio.dev/toolkits/microsoft_teams.md",
+              "quote": "Teams connections require a work or school account; a personal Microsoft account can't connect.\n"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "item": "Publisher domain",
+        "need": "required",
+        "claim": {
+          "text": "The app must be registered in a Microsoft Entra tenant with a publisher domain set, and the publisher domain cannot be *.onmicrosoft.com.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://learn.microsoft.com/en-us/entra/identity-platform/publisher-verification-overview",
+              "quote": "- The app must be registered in a Microsoft Entra tenant and have a publisher domain set.\n\n(**NOTE**\\_\\_: the app's publisher domain can't be \\*.onmic..."
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "unreachable"
+        }
+      },
+      {
+        "item": "Entra and Partner Center roles with MFA",
+        "need": "required",
+        "claim": {
+          "text": "The user who starts verification needs an Entra role of Application Administrator or Cloud Application Administrator, a Partner Center role of Microsoft AI Cloud Partner Program Admin or Accounts Admin, and must sign in with MFA.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://learn.microsoft.com/en-us/entra/identity-platform/mark-app-as-publisher-verified",
+              "quote": "Sign in using multifactor authentication to an organizational (Microsoft Entra) account authorized to make changes to the app you want to mark as Publ..."
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "item": "Verified Partner ID",
+        "need": "required",
+        "claim": {
+          "text": "The Partner ID entered must be for a verified Cloud Partner Program account, the partner global account, not a location Partner One ID.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://learn.microsoft.com/en-us/entra/identity-platform/publisher-verification-overview",
+              "quote": "Note The CPP account you use for publisher verification can't be your partner location Partner One ID. "
+            },
+            {
+              "url": "https://learn.microsoft.com/en-us/entra/identity-platform/mark-app-as-publisher-verified",
+              "quote": "Enter the **Partner ID** for:\n\n- A valid Cloud Partner Program account that has completed the verification process.\n  - The Partner global account (PG..."
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "item": "Minimal scopes",
+        "need": "depends",
+        "claim": {
+          "text": "Composio advises requesting only the scopes your workflow uses; for example, updating chat properties needs only Chat.ReadWrite.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://docs.composio.dev/toolkits/microsoft_teams.md",
+              "quote": "Request only what your workflow uses: updating chat properties, for example, needs only `Chat.ReadWrite`. "
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      }
+    ],
+    "gotchas": [
+      {
+        "text": "The client secret value is shown only once in Azure, and Composio says to rotate the secret before it expires.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/microsoft_teams.md",
+            "quote": "Rotate the secret before it expires.\n\n   "
+          },
+          {
+            "url": "https://docs.composio.dev/toolkits/microsoft_teams.md",
+            "quote": "Azure shows the full value only once; if you lose it, create a new secret.\n\n   "
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "A third-party guide says the Microsoft cloud environment setting is global by default and gcc_high for US Government GCC High, and the app registration must live in that cloud.",
+        "level": "community",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/microsoft_teams.md",
+            "quote": "Keep **Microsoft cloud environment** (`microsoft_cloud`) set to `global` for commercial Microsoft 365, or set `gcc_high` for Microsoft 365 US Government GCC High. The app registration must live in that cloud.\n\n   "
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "A Microsoft Q&A answer says a Microsoft Store Individual account does not satisfy the Partner Center verification requirements.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://learn.microsoft.com/en-us/answers/questions/6040864/can-an-individual-developer-without-a-registered-b",
+            "quote": "Partner Center verification confirms that the business is legally registered and active at its stated address.\n\n^1^ Microsoft Store Individual account..."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "unreachable"
+      },
+      {
+        "text": "A Microsoft Q&A answer says the Partner Center verification email domain must match the publisher domain or another DNS-verified custom domain in the tenant.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://learn.microsoft.com/en-us/answers/questions/6040864/can-an-individual-developer-without-a-registered-b",
+            "quote": "Eligibility and accepted evidence Microsoft’s requirements are organizational:\n\n- A publisher domain must be configured, and the Partner Center verifi..."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "unreachable"
+      },
+      {
+        "text": "A third-party guide says several default scopes, including Directory.ReadWrite.All, Group.ReadWrite.All and ChannelMessage.Read.All, need admin consent.",
+        "level": "community",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/microsoft_teams.md",
+            "quote": "Several of these, including `Directory.ReadWrite.All`, `Group.ReadWrite.All`, and `ChannelMessage.Read.All`, need admin consent. "
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      }
+    ],
+    "upcoming": [],
+    "blockers": [
+      {
+        "text": "Partner Center verification confirms the business is legally registered and active, and a Microsoft Store Individual account does not satisfy the requirements.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://learn.microsoft.com/en-us/answers/questions/6040864/can-an-individual-developer-without-a-registered-b",
+            "quote": "Partner Center verification confirms that the business is legally registered and active at its stated address.\n\n^1^ Microsoft Store Individual account..."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "unreachable"
+      }
+    ],
+    "agent_can": []
+  }
+}

@@ -1,0 +1,581 @@
+{
+  "meta": {
+    "schema_version": 1,
+    "slug": "intercom",
+    "app": "Intercom",
+    "toolkit": "intercom",
+    "composio_status": "managed",
+    "badge": "agent_generated",
+    "checked_on": "2026-12-07",
+    "not_found": [
+      {
+        "section": "composio",
+        "what": "Default scopes Composio requests for Intercom, and the tier they fall in; the fetched page was cut off in the tool list before any scope section.",
+        "checked": [
+          "https://docs.composio.dev/toolkits/intercom.md"
+        ]
+      },
+      {
+        "section": "traction_gate",
+        "what": "Any install-count or customer-count requirement before review is accepted.",
+        "checked": [
+          "https://developers.intercom.com/docs/publish-to-the-app-store/review-publish-your-app"
+        ]
+      },
+      {
+        "section": "requirements",
+        "what": "Domain verification, privacy policy or business verification requirements for the OAuth app.",
+        "checked": [
+          "https://developers.intercom.com/docs/publish-to-the-app-store/review-publish-your-app",
+          "https://developers.intercom.com/docs/build-an-integration/learn-more/authentication/oauth-scopes"
+        ]
+      },
+      {
+        "section": "upcoming",
+        "what": "Dated upcoming changes to the OAuth app or review process.",
+        "checked": [
+          "https://developers.intercom.com/docs/publish-to-the-app-store/review-publish-your-app"
+        ]
+      },
+      {
+        "section": "customer_approval",
+        "what": "Official Intercom doc stating that a customer admin must approve a public OAuth app; only the install permission was found.",
+        "checked": [
+          "https://www.intercom.com/help/en/articles/8922207-apps-and-integrations-faqs"
+        ]
+      }
+    ],
+    "field_notes": [],
+    "official_domains": [
+      "developers.intercom.com",
+      "app.intercom.com",
+      "api.intercom.io",
+      "intercom.com",
+      "docs.composio.dev"
+    ],
+    "run": {
+      "model": "claude-sonnet-5-5",
+      "cost_usd": 0.2016988,
+      "seconds": 43.3
+    }
+  },
+  "body": {
+    "summary": {
+      "text": "Intercom needs its team to review and approve any public app before customers can install it. Review can take up to seven business days, and each resubmission can take that long again.",
+      "level": "docs",
+      "sources": [
+        {
+          "url": "https://developers.intercom.com/docs/publish-to-the-app-store/review-publish-your-app",
+          "quote": "If you are building an app that can be installed and used by any customer on Intercom, and will have access to their workspace data, you are building a **public app**. This means that the Intercom team must review and approve your app before it is available to install.\n\n"
+        },
+        {
+          "url": "https://developers.intercom.com/docs/publish-to-the-app-store/review-publish-your-app",
+          "quote": "Review required for all public apps\n\nBoth unlisted and listed apps must be submitted for review.\n\n"
+        },
+        {
+          "url": "https://developers.intercom.com/docs/publish-to-the-app-store/review-publish-your-app",
+          "quote": "You will see a yellow banner at the top of the screen stating it can take up to seven business days for review.\n\n"
+        },
+        {
+          "url": "https://developers.intercom.com/docs/publish-to-the-app-store/review-publish-your-app",
+          "quote": "[#changing-a-rejected-application](#changing-a-rejected-application)\n\n### Changing a rejected application\n\nIf your app is rejected, you will need to resubmit your app after you have made the changes that our team has requested.\n\n"
+        },
+        {
+          "url": "https://developers.intercom.com/docs/publish-to-the-app-store/review-publish-your-app",
+          "quote": "[Review](https://developers.intercom.com/content-assets/78b6cea-10_-_Review-0a72d17f8684e756.png)\n\nYour application can take up to seven business days to review, so ensure everything is fixed. "
+        }
+      ],
+      "checked_on": "2026-12-07",
+      "verify": "confirmed"
+    },
+    "tracks": [
+      {
+        "name": "Public OAuth app (multi-user)",
+        "scopes": [],
+        "difficulty": "review_for_public_use",
+        "cost_to_unlimited": "none",
+        "stages": {
+          "own_account": {
+            "band": "minutes",
+            "time": {
+              "text": "No review: a free development workspace gives access to the Developer Hub, where you tick Use OAuth.",
+              "level": "unverified",
+              "sources": [
+                {
+                  "url": "https://developers.intercom.com/docs",
+                  "quote": "## For Public App Developers\n### Set up a development workspace\nTo develop a public app you will need to use a development workspace: sign up here to ..."
+                },
+                {
+                  "url": "https://developers.intercom.com/docs/build-an-integration/learn-more/authentication/setting-up-oauth",
+                  "quote": "To start, tick the **Use OAuth** option on your Authentication page in the Developer Hub.\n\n"
+                }
+              ],
+              "checked_on": "2026-12-07",
+              "verify": "downgraded"
+            },
+            "conditions": [
+              {
+                "text": "A third-party connector guide says that before review only users in the development workspace can authenticate, and users from other workspaces get an error.",
+                "level": "community",
+                "sources": [
+                  {
+                    "url": "https://docs.lansweeper.com/docs/intercom-connector",
+                    "quote": "# Intercom Connector\n## How to get your Access Token\n### OAuth 2.0\n#### App Review\n**Pre-review:** Only users within the development workspace can aut..."
+                  }
+                ],
+                "checked_on": "2026-12-07",
+                "verify": "unreachable"
+              }
+            ]
+          },
+          "limited": {
+            "band": "not_applicable",
+            "time": {
+              "text": "No limited stage was found in the docs. A third-party guide describes only two states.",
+              "level": "unverified",
+              "sources": [
+                {
+                  "url": "https://docs.lansweeper.com/docs/intercom-connector",
+                  "quote": "# Intercom Connector\n## How to get your Access Token\n### OAuth 2.0\n#### App Review\n**Pre-review:** Only users within the development workspace can aut..."
+                },
+                {
+                  "url": "https://docs.lansweeper.com/docs/intercom-connector",
+                  "quote": "**Approved:** Any Intercom user can authenticate with the integration. "
+                }
+              ],
+              "checked_on": "2026-12-07",
+              "verify": "disputed"
+            },
+            "conditions": []
+          },
+          "unlimited": {
+            "band": "days",
+            "time": {
+              "text": "Review can take up to seven business days, and each resubmission can take that long again.",
+              "level": "unverified",
+              "sources": [
+                {
+                  "url": "https://developers.intercom.com/docs/publish-to-the-app-store/review-publish-your-app",
+                  "quote": "You will see a yellow banner at the top of the screen stating it can take up to seven business days for review.\n\n"
+                },
+                {
+                  "url": "https://developers.intercom.com/docs/publish-to-the-app-store/review-publish-your-app",
+                  "quote": "[#changing-a-rejected-application](#changing-a-rejected-application)\n\n### Changing a rejected application\n\nIf your app is rejected, you will need to resubmit your app after you have made the changes that our team has requested.\n\n"
+                },
+                {
+                  "url": "https://developers.intercom.com/docs/publish-to-the-app-store/review-publish-your-app",
+                  "quote": "[Review](https://developers.intercom.com/content-assets/78b6cea-10_-_Review-0a72d17f8684e756.png)\n\nYour application can take up to seven business days to review, so ensure everything is fixed. "
+                }
+              ],
+              "checked_on": "2026-12-07",
+              "verify": "downgraded"
+            },
+            "conditions": [
+              {
+                "text": "Intercom may ask you to adjust scopes that go beyond the app's functionality and resubmit.",
+                "level": "docs",
+                "sources": [
+                  {
+                    "url": "https://developers.intercom.com/docs/publish-to-the-app-store/review-publish-your-app",
+                    "quote": "It is also to determine whether the scopes match the required functionality of the app: If you have requested scopes outside of the current functionality, you may be asked to adjust your scopes and resubmit the app.\n\n"
+                  }
+                ],
+                "checked_on": "2026-12-07",
+                "verify": "confirmed"
+              },
+              {
+                "text": "If the app needs a subscription or account, you must give Intercom test credentials or setup instructions.",
+                "level": "docs",
+                "sources": [
+                  {
+                    "url": "https://developers.intercom.com/docs/publish-to-the-app-store/review-publish-your-app",
+                    "quote": "In order to access your app we will need to test out the full functionality. This means if your app requires a subscription or account with your service, you'll need to provide us with test account credentials or set up instructions within the description.\n\n"
+                  }
+                ],
+                "checked_on": "2026-12-07",
+                "verify": "confirmed"
+              }
+            ]
+          }
+        },
+        "traction_gate": []
+      }
+    ],
+    "composio": {
+      "today": {
+        "text": "Use the Composio-managed OAuth app for Intercom, which is available. Move to your own app only if you need it.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/intercom.md",
+            "quote": "---\ncanonical_url: \"https://docs.composio.dev/toolkits/intercom\"\nmarkdown_url: \"https://docs.composio.dev/toolkits/intercom.md\"\nproduct: \"platform\"\nversion: null\nlast_updated: null\n---\n\n# Intercom\n\nIntercom provides live chat, messaging, and customer engagement tools, enabling businesses to drive conversions, handle support, and personalize communication at scale\n\n- **Category:** customer support\n- **Auth:** OAUTH2\n- **Composio-managed OAuth available?"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "downgraded"
+      },
+      "move_when": {
+        "text": "Move to your own OAuth app once you are ready to submit it for Intercom review and want customers to authorize your own app.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://developers.intercom.com/docs/publish-to-the-app-store/review-publish-your-app",
+            "quote": "If you are building an app that can be installed and used by any customer on Intercom, and will have access to their workspace data, you are building a **public app**. This means that the Intercom team must review and approve your app before it is available to install.\n\n"
+          },
+          {
+            "url": "https://developers.intercom.com/docs/publish-to-the-app-store/review-publish-your-app",
+            "quote": "Review required for all public apps\n\nBoth unlisted and listed apps must be submitted for review.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "downgraded"
+      },
+      "own_vs_managed": {
+        "text": "Your own app means you handle the Intercom review yourself, while the managed app needs none. Moving off the managed app forces every user to reconnect.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://developers.intercom.com/docs/publish-to-the-app-store/review-publish-your-app",
+            "quote": "If you are building an app that can be installed and used by any customer on Intercom, and will have access to their workspace data, you are building a **public app**. This means that the Intercom team must review and approve your app before it is available to install.\n\n"
+          },
+          {
+            "url": "https://developers.intercom.com/docs/publish-to-the-app-store/review-publish-your-app",
+            "quote": "Review required for all public apps\n\nBoth unlisted and listed apps must be submitted for review.\n\n"
+          },
+          {
+            "url": "https://docs.composio.dev/toolkits/intercom.md",
+            "quote": "---\ncanonical_url: \"https://docs.composio.dev/toolkits/intercom\"\nmarkdown_url: \"https://docs.composio.dev/toolkits/intercom.md\"\nproduct: \"platform\"\nversion: null\nlast_updated: null\n---\n\n# Intercom\n\nIntercom provides live chat, messaging, and customer engagement tools, enabling businesses to drive conversions, handle support, and personalize communication at scale\n\n- **Category:** customer support\n- **Auth:** OAUTH2\n- **Composio-managed OAuth available?"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "downgraded"
+      }
+    },
+    "cost": [],
+    "listing": [
+      {
+        "text": "Listing in the App Store is optional.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://developers.intercom.com/docs/publish-to-the-app-store/review-publish-your-app",
+            "quote": "Your public app has the option of being [listed](https://developers.intercom.com/docs/publish-to-the-app-store/review-publish-your-app#listed-apps) or [unlisted](https://developers.intercom.com/docs/publish-to-the-app-store/review-publish-your-app#unlisted-apps).\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "An unlisted public app is available to anyone, but customers must install it through your own product or website.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://developers.intercom.com/docs/publish-to-the-app-store/review-publish-your-app",
+            "quote": "[Intercom installation status section for the learn more link](https://developers.intercom.com/content-assets/app_learn_more-ff94c049454857fa.png)\n\n[#unlisted-apps](#unlisted-apps)\n\n### Unlisted apps\n\nAn unlisted app is a public app that is available for anyone to install but is **not** listed in the App Store: It must be installed via your own product or website.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "A listed app also needs the App Listing and App Partner Program pages filled in.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://developers.intercom.com/docs/publish-to-the-app-store/review-publish-your-app",
+            "quote": "This requires filling out the App Listing and App Partner Program pages in the Developer Hub and ensuring that all the requirements for each are met. "
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      }
+    ],
+    "customer_approval": [
+      {
+        "text": "Intercom's help center says teammate permissions include Can install, configure and delete apps, which is the permission needed to install an app in a workspace.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://www.intercom.com/help/en/articles/8922207-apps-and-integrations-faqs",
+            "quote": "… 'Can access Developer Hub' · '**Can install, configure and delete apps**'.\n\n"
+          },
+          {
+            "url": "https://www.intercom.com/help/en/articles/8922207-apps-and-integrations-faqs",
+            "quote": "You'll need both of the following permissions enabled under the **Apps and Integrations** tab of your teammate permissions in order to access the Deve..."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "A third-party security guide says that when this permission is restricted, teammates must request installs from an admin.",
+        "level": "community",
+        "sources": [
+          {
+            "url": "https://nhimg.org/intercom-security-guide",
+            "quote": "Restricting \"install, configure, and delete apps\" means teammates must request installs from an admin, giving you a review point.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      }
+    ],
+    "steps": [
+      {
+        "actor": "you",
+        "stage": "own_account",
+        "time": "minutes",
+        "claim": {
+          "text": "Create a free development workspace to reach the Developer Hub.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://developers.intercom.com/docs",
+              "quote": "## For Public App Developers\n### Set up a development workspace\nTo develop a public app you will need to use a development workspace: sign up here to ..."
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "unreachable"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "own_account",
+        "time": "minutes",
+        "claim": {
+          "text": "Tick Use OAuth on the Authentication page of the Developer Hub.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://developers.intercom.com/docs/build-an-integration/learn-more/authentication/setting-up-oauth",
+              "quote": "To start, tick the **Use OAuth** option on your Authentication page in the Developer Hub.\n\n"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "unlimited",
+        "time": "unknown",
+        "claim": {
+          "text": "Record an end-to-end video showing install with OAuth, the full functionality, and uninstall, with the full client_id and state parameter in the OAuth URL.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://developers.intercom.com/docs/publish-to-the-app-store/review-publish-your-app",
+              "quote": "[#end-to-end-video](#end-to-end-video)\n\n#### End-to-End Video\n\nYou are required to submit a video to the team that shows:\n\n- Installation of the app with OAuth successfully working\n- The end-to-end experience and functionality of your app\n- Uninstallation of the app with OAuth\n\nEnsure you follow the guidelines\n\nBefore you make your video, please check that you are following the guidelines outlined here:\n\n- [Canvas Kit: Messenger Best Practices](https://developers.intercom.com/build-an-integration/docs/canvas-kit-messenger-best-practices)\n- [Canvas Kit: Inbox Best Practices](https://developers.intercom.com/build-an-integration/docs/canvas-kit-inbox-best-practices)\n- [Building Successful Apps](https://developers.intercom.com/docs/build-an-integration/learn-more/building-successful-apps) guides.\n\n"
+            },
+            {
+              "url": "https://developers.intercom.com/docs/publish-to-the-app-store/review-publish-your-app",
+              "quote": "This is in addition to our [developer terms](https://developers.intercom.com/docs/publish-to-the-app-store/intercom-developer-terms) and [platform guidelines](https://developers.intercom.com/docs/publish-to-the-app-store/intercom-platform-guidelines)\n\nPlease show the full `client_id` and state parameter in the OAuth URL.\n\n"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "unlimited",
+        "time": "minutes",
+        "claim": {
+          "text": "Submit for review from the Test and publish section of the Developer Hub with an app description and the video.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://developers.intercom.com/docs/publish-to-the-app-store/review-publish-your-app",
+              "quote": "Once you've finished developing your public app and have [successfully set up OAuth](https://developers.intercom.com/docs/build-an-integration/learn-more/authentication/setting-up-oauth), you can submit your app for review and choose when to make it available for install by filling out the pages in the Test and publish section of your [Developer Hub](https://app.intercom.com/a/apps/_/developer-hub).\n\n"
+            },
+            {
+              "url": "https://developers.intercom.com/docs/publish-to-the-app-store/review-publish-your-app",
+              "quote": "[App Partner Program Info](https://developers.intercom.com/content-assets/01dba54-App_Partner_Program_Info-7010ad2be5310197.png)\n\n[#submit-for-a-review](#submit-for-a-review)\n\n### Submit for a review\n\nThe final step is to fill in the [app description](https://developers.intercom.com/docs/publish-to-the-app-store/review-publish-your-app#app-description) and [end-to-end video](https://developers.intercom.com/docs/publish-to-the-app-store/review-publish-your-app#end-to-end-video) sections on the \"Submit for a review\" page.\n\n"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "actor": "wait",
+        "stage": "unlimited",
+        "time": "up to seven business days",
+        "claim": {
+          "text": "Wait for review; feedback comes through an in-app Messenger conversation with the Intercom team.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://developers.intercom.com/docs/publish-to-the-app-store/review-publish-your-app",
+              "quote": "You will see a yellow banner at the top of the screen stating it can take up to seven business days for review.\n\n"
+            },
+            {
+              "url": "https://developers.intercom.com/docs/publish-to-the-app-store/review-publish-your-app",
+              "quote": "[#communicating-with-the-intercom-team](#communicating-with-the-intercom-team)\n\n### Communicating with the Intercom team\n\nOur team will reach back out to you in an in-app conversation in the Messenger (find it at the bottom right of any Intercom pages you visit) to let you know about any changes that need to be made to your app. "
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "listing",
+        "time": "unknown",
+        "claim": {
+          "text": "Optionally select List in App store on the listing page after approval.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://developers.intercom.com/docs/publish-to-the-app-store/review-publish-your-app",
+              "quote": "When you want to set your listing live for public installs via the App Store, you will need to select the **List in App store** option on the App Store listing page.\n\n"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      }
+    ],
+    "requirements": [
+      {
+        "item": "App description",
+        "need": "required",
+        "claim": {
+          "text": "The review submission needs an app description and an end-to-end video.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://developers.intercom.com/docs/publish-to-the-app-store/review-publish-your-app",
+              "quote": "[App Partner Program Info](https://developers.intercom.com/content-assets/01dba54-App_Partner_Program_Info-7010ad2be5310197.png)\n\n[#submit-for-a-review](#submit-for-a-review)\n\n### Submit for a review\n\nThe final step is to fill in the [app description](https://developers.intercom.com/docs/publish-to-the-app-store/review-publish-your-app#app-description) and [end-to-end video](https://developers.intercom.com/docs/publish-to-the-app-store/review-publish-your-app#end-to-end-video) sections on the \"Submit for a review\" page.\n\n"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "item": "End-to-end video",
+        "need": "required",
+        "claim": {
+          "text": "The video must show installation with OAuth working, the end-to-end functionality, and uninstallation with OAuth.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://developers.intercom.com/docs/publish-to-the-app-store/review-publish-your-app",
+              "quote": "[#end-to-end-video](#end-to-end-video)\n\n#### End-to-End Video\n\nYou are required to submit a video to the team that shows:\n\n- Installation of the app with OAuth successfully working\n- The end-to-end experience and functionality of your app\n- Uninstallation of the app with OAuth\n\nEnsure you follow the guidelines\n\nBefore you make your video, please check that you are following the guidelines outlined here:\n\n- [Canvas Kit: Messenger Best Practices](https://developers.intercom.com/build-an-integration/docs/canvas-kit-messenger-best-practices)\n- [Canvas Kit: Inbox Best Practices](https://developers.intercom.com/build-an-integration/docs/canvas-kit-inbox-best-practices)\n- [Building Successful Apps](https://developers.intercom.com/docs/build-an-integration/learn-more/building-successful-apps) guides.\n\n"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "item": "Test credentials",
+        "need": "depends",
+        "claim": {
+          "text": "If the app needs a subscription or account, you must give Intercom test credentials or setup instructions.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://developers.intercom.com/docs/publish-to-the-app-store/review-publish-your-app",
+              "quote": "In order to access your app we will need to test out the full functionality. This means if your app requires a subscription or account with your service, you'll need to provide us with test account credentials or set up instructions within the description.\n\n"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      }
+    ],
+    "gotchas": [
+      {
+        "text": "Any change to an approved app needs re-approval, but the app stays public with its current functionality until the update is approved.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://developers.intercom.com/docs/publish-to-the-app-store/review-publish-your-app",
+            "quote": "However, if you need to make any changes in the future the app will need to be re-approved by the Intercom team.\n\n"
+          },
+          {
+            "url": "https://developers.intercom.com/docs/publish-to-the-app-store/review-publish-your-app",
+            "quote": "However, in cases where an app is updated after it is approved and published, the app will remain public with the current functionality until your updates have been approved.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "Intercom recommends a separate Staging app for development so you do not edit the production app.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://developers.intercom.com/docs/publish-to-the-app-store/review-publish-your-app",
+            "quote": "We recommend [creating a new app](https://app.intercom.io/a/apps/_/developer-hub) on the Developer Hub home page if you haven't already, which can be used purely as a staging app for development purposes. "
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "The OAuth authorize URL depends on the workspace region, with separate hosts for US, EU and Australia.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://developers.intercom.com/docs/build-an-integration/learn-more/authentication/setting-up-oauth",
+            "quote": "https://app.intercom.com/oauth?client_id=___&state=___\n\n| US | https://app.intercom.com/oauth?client\\_id=\\_\\_\\_&state=\\_\\_\\_ |\n| EU | https://app.eu.i..."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "Broken or unclear installation links on a listed app cause rejection.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://developers.intercom.com/docs/publish-to-the-app-store/review-publish-your-app",
+            "quote": "Providing broken or unclear links will result in an application rejection, and you will have to resubmit for review.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      }
+    ],
+    "upcoming": [],
+    "blockers": [
+      {
+        "text": "Intercom requires its team to review and approve any public app, listed or unlisted, before customers can install it.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://developers.intercom.com/docs/publish-to-the-app-store/review-publish-your-app",
+            "quote": "If you are building an app that can be installed and used by any customer on Intercom, and will have access to their workspace data, you are building a **public app**. This means that the Intercom team must review and approve your app before it is available to install.\n\n"
+          },
+          {
+            "url": "https://developers.intercom.com/docs/publish-to-the-app-store/review-publish-your-app",
+            "quote": "Review required for all public apps\n\nBoth unlisted and listed apps must be submitted for review.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      }
+    ],
+    "agent_can": [
+      {
+        "text": "Creating the app, enabling OAuth, choosing scopes, recording the video and submitting for review are all done on web pages in the Developer Hub, so a human does them.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://developers.intercom.com/docs/publish-to-the-app-store/review-publish-your-app",
+            "quote": "Once you've finished developing your public app and have [successfully set up OAuth](https://developers.intercom.com/docs/build-an-integration/learn-more/authentication/setting-up-oauth), you can submit your app for review and choose when to make it available for install by filling out the pages in the Test and publish section of your [Developer Hub](https://app.intercom.com/a/apps/_/developer-hub).\n\n"
+          },
+          {
+            "url": "https://developers.intercom.com/docs/build-an-integration/learn-more/authentication/oauth-scopes",
+            "quote": "You select OAuth scopes when you are configuring OAuth in your Developer Hub.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "downgraded"
+      }
+    ]
+  }
+}

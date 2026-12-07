@@ -1,0 +1,525 @@
+{
+  "meta": {
+    "schema_version": 1,
+    "slug": "monday",
+    "app": "Monday",
+    "toolkit": "monday",
+    "composio_status": "managed",
+    "badge": "agent_generated",
+    "checked_on": "2026-12-07",
+    "not_found": [
+      {
+        "section": "scopes",
+        "what": "Composio's default scope list for the Monday toolkit, and which tier those scopes fall in. The toolkit page only says to use the default scope setup.",
+        "checked": [
+          "https://docs.composio.dev/toolkits/monday.md"
+        ]
+      },
+      {
+        "section": "cost",
+        "what": "Any fee for marketplace review or an exact review duration (only a third-party figure was found)",
+        "checked": [
+          "https://developer.monday.com/apps/docs/submit-your-app",
+          "https://developer.monday.com/apps/docs/app-review-checklist"
+        ]
+      },
+      {
+        "section": "agent_can",
+        "what": "Whether an API or CLI can do the setup steps. The docs I read describe the Developer Center web console, and a third-party source mentions a mapps CLI for building apps.",
+        "checked": [
+          "https://developer.monday.com/apps/docs/the-developer-center"
+        ]
+      },
+      {
+        "section": "requirements",
+        "what": "Whether a demo video or business verification is required",
+        "checked": [
+          "https://developer.monday.com/apps/docs/app-review-checklist"
+        ]
+      }
+    ],
+    "field_notes": [],
+    "official_domains": [
+      "developer.monday.com",
+      "monday.com",
+      "auth.monday.com",
+      "support.monday.com",
+      "api.monday.com",
+      "docs.composio.dev"
+    ],
+    "run": {
+      "model": "claude-sonnet-5-5",
+      "cost_usd": 0.1616444,
+      "seconds": 35.3
+    }
+  },
+  "body": {
+    "summary": {
+      "text": "Monday lets you create a public app and share its install URL with no provider review, but outside users see a banner saying the app is not vetted. Marketplace listing is optional and has a review with no duration given in the docs.",
+      "level": "unverified",
+      "sources": [
+        {
+          "url": "https://developer.monday.com/apps/docs/install-and-share-your-apps",
+          "quote": "You can still share your app publicly to reach new users if you don't want to list it in the marketplace! "
+        },
+        {
+          "url": "https://developer.monday.com/apps/docs/install-and-share-your-apps",
+          "quote": "From there, you can share the URL with anyone so they can install the app. "
+        },
+        {
+          "url": "https://developer.monday.com/apps/docs/install-and-share-your-apps",
+          "quote": "**Please note** that applications without monday approval will show a banner to indicate that the monday.com team hasn't vetted them (see below)."
+        }
+      ],
+      "checked_on": "2026-12-07",
+      "verify": "downgraded"
+    },
+    "tracks": [
+      {
+        "name": "Public app for multi-user product",
+        "scopes": [],
+        "difficulty": "review_for_public_use",
+        "cost_to_unlimited": "unknown",
+        "stages": {
+          "own_account": {
+            "band": "minutes",
+            "time": {
+              "text": "No review: you install the app on your own account for testing",
+              "level": "docs",
+              "sources": [
+                {
+                  "url": "https://developer.monday.com/apps/docs/install-and-share-your-apps",
+                  "quote": "# Install your app\nYou can install the app on your **own account** for testing or so other account members can use it in their workflows. The app will..."
+                }
+              ],
+              "checked_on": "2026-12-07",
+              "verify": "confirmed"
+            },
+            "conditions": [
+              {
+                "text": "A developer account includes up to 10 seats and up to 1,000 items per product.",
+                "level": "docs",
+                "sources": [
+                  {
+                    "url": "https://developer.monday.com/apps/docs/intro",
+                    "quote": "## What’s included in a developer account?\n- Access to all monday.com products\n- Up to 10 seats\n- Up to 1,000 items per product\n- Unlimited boards, da..."
+                  }
+                ],
+                "checked_on": "2026-12-07",
+                "verify": "unreachable"
+              }
+            ]
+          },
+          "limited": {
+            "band": "minutes",
+            "time": {
+              "text": "No review: share the public app by its URL and anyone can install it",
+              "level": "docs",
+              "sources": [
+                {
+                  "url": "https://developer.monday.com/apps/docs/install-and-share-your-apps",
+                  "quote": "You can still share your app publicly to reach new users if you don't want to list it in the marketplace! "
+                },
+                {
+                  "url": "https://developer.monday.com/apps/docs/install-and-share-your-apps",
+                  "quote": "From there, you can share the URL with anyone so they can install the app. "
+                }
+              ],
+              "checked_on": "2026-12-07",
+              "verify": "confirmed"
+            },
+            "conditions": [
+              {
+                "text": "Apps that monday hasn't approved show a banner saying the monday.com team hasn't vetted them.",
+                "level": "docs",
+                "sources": [
+                  {
+                    "url": "https://developer.monday.com/apps/docs/install-and-share-your-apps",
+                    "quote": "**Please note** that applications without monday approval will show a banner to indicate that the monday.com team hasn't vetted them (see below)."
+                  }
+                ],
+                "checked_on": "2026-12-07",
+                "verify": "confirmed"
+              }
+            ]
+          },
+          "unlimited": {
+            "band": "unknown",
+            "time": {
+              "text": "unknown",
+              "level": "unverified",
+              "sources": [],
+              "checked_on": "2026-12-07",
+              "verify": "no_source"
+            },
+            "conditions": [
+              {
+                "text": "The review checklist has seven categories: app listing page, documentation and support, legal, partnership, privacy and security, product, and UI/UX.",
+                "level": "docs",
+                "sources": [
+                  {
+                    "url": "https://developer.monday.com/apps/docs/app-review-checklist",
+                    "quote": "# Categories\nThe checklist is comprised of seven different categories that we will use to evaluate your app. You can find the relevant requirements fo..."
+                  }
+                ],
+                "checked_on": "2026-12-07",
+                "verify": "confirmed"
+              },
+              {
+                "text": "A third-party guide says the review aims to give a first answer within 72 business hours.",
+                "level": "community",
+                "sources": [
+                  {
+                    "url": "https://www.taskrhino.ca/monday-com/custom-integrations/",
+                    "quote": "The review covers product, engineering, security, privacy, content, assets, support, documentation and legal, and monday.com aims to answer first with..."
+                  }
+                ],
+                "checked_on": "2026-12-07",
+                "verify": "confirmed"
+              }
+            ]
+          }
+        },
+        "traction_gate": []
+      }
+    ],
+    "composio": {
+      "today": {
+        "text": "Use the Composio managed OAuth app for Monday. A workspace admin installs it once per workspace using the install link Composio gives.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/monday.md",
+            "quote": "** Yes\n- **Tools:** 126\n- **Triggers:** 17\n- **Slug:** `MONDAY`\n- **Version:** 20261101_00\n\n## Frequently Asked Questions\n\n### Why do I see \"App is not installed\" when connecting Monday?\n\n"
+          },
+          {
+            "url": "https://docs.composio.dev/toolkits/monday.md",
+            "quote": "](/images/kb/toolkits/monday/monday-app-not-installed.png)\n\nA Monday workspace admin only needs to install the app once per workspace. "
+          },
+          {
+            "url": "https://docs.composio.dev/toolkits/monday.md",
+            "quote": "If you are using the Composio-managed Monday app, ask a Monday workspace admin to install it with this link: `https://auth.monday.com/oauth2/authorize?client_id=96b038435fc029e045f9ba800e66fefa&response_type=install`.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "downgraded"
+      },
+      "move_when": {
+        "text": "Move to your own app when you need your own branding or control of scopes in Monday. Confirm the default redirect URI from the auth fields on Composio's toolkit page matches the auth config form, and add it in the Monday app settings.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/monday.md",
+            "quote": "For a custom Monday OAuth app, add the Composio redirect URL/callback URL to the Monday app settings. "
+          },
+          {
+            "url": "https://docs.composio.dev/toolkits/monday.md",
+            "quote": "Monday scopes are configured on the Monday OAuth app and picked up during authorization. "
+          },
+          {
+            "url": "https://docs.composio.dev/toolkits/monday.md",
+            "quote": "If you are creating your own Monday OAuth app, configure the scopes you need in Monday. "
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "downgraded"
+      },
+      "own_vs_managed": {
+        "text": "Your own app lets you configure scopes in Monday, but the not-vetted banner shows until monday approves it. Moving off the managed app forces every user to reconnect.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/monday.md",
+            "quote": "Monday scopes are configured on the Monday OAuth app and picked up during authorization. "
+          },
+          {
+            "url": "https://docs.composio.dev/toolkits/monday.md",
+            "quote": "If you are creating your own Monday OAuth app, configure the scopes you need in Monday. "
+          },
+          {
+            "url": "https://developer.monday.com/apps/docs/install-and-share-your-apps",
+            "quote": "**Please note** that applications without monday approval will show a banner to indicate that the monday.com team hasn't vetted them (see below)."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "downgraded"
+      }
+    },
+    "cost": [],
+    "listing": [
+      {
+        "text": "Marketplace listing is optional, because an app can be shared publicly without being listed.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://developer.monday.com/apps/docs/install-and-share-your-apps",
+            "quote": "You can still share your app publicly to reach new users if you don't want to list it in the marketplace! "
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "The Developer Center has a \"Submit to marketplace\" tab so that all monday.com users can access the app.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://developer.monday.com/apps/docs/the-developer-center",
+            "quote": "| Read more here |\n\n## Distribute\n| Tab name | Description | Documentation link |\n| --- | --- | --- |\n| Submit to marketplace | Submit your app to the..."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "unreachable"
+      }
+    ],
+    "customer_approval": [
+      {
+        "text": "Only account admins can install monday apps. A non-admin can use \"Request to add\" to ask an admin to install one.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://support.monday.com/hc/en-us/articles/360017126139-Understanding-monday-marketplace-security",
+            "quote": "# Who can install external apps\nOnly account admins can install monday apps. "
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "unreachable"
+      },
+      {
+        "text": "When an admin installs an app, they see the permissions it requests and can approve or cancel the installation.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://support.monday.com/hc/en-us/articles/360017126139-Understanding-monday-marketplace-security",
+            "quote": "When an admin installs an app, they will see a list of the permissions that the desired app is requesting and be able to approve (or cancel) the insta..."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "unreachable"
+      }
+    ],
+    "steps": [
+      {
+        "actor": "you",
+        "stage": "own_account",
+        "time": "minutes",
+        "claim": {
+          "text": "Create the app and install it on your own account for testing.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://developer.monday.com/apps/docs/install-and-share-your-apps",
+              "quote": "# Install your app\nYou can install the app on your **own account** for testing or so other account members can use it in their workflows. The app will..."
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "own_account",
+        "time": "minutes",
+        "claim": {
+          "text": "Set the scopes and redirect URLs in the OAuth tab of the Developer Center.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://developer.monday.com/apps/docs/oauth",
+              "quote": "Once your app has been created, set the scopes and redirect URLs in the OAuth tab in the *Developer Center*.\n\n"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "unreachable"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "limited",
+        "time": "minutes",
+        "claim": {
+          "text": "Share the install link from Share your app with others.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://developer.monday.com/apps/docs/product",
+              "quote": "You can find your installation link under **Developers** > **Your app** > **Share** > **Share your app with others."
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "unlimited",
+        "time": "unknown",
+        "claim": {
+          "text": "Submit to marketplace from the Developer Center to reach all monday.com users.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://developer.monday.com/apps/docs/the-developer-center",
+              "quote": "| Read more here |\n\n## Distribute\n| Tab name | Description | Documentation link |\n| --- | --- | --- |\n| Submit to marketplace | Submit your app to the..."
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "unreachable"
+        }
+      },
+      {
+        "actor": "wait",
+        "stage": "unlimited",
+        "time": "unknown",
+        "claim": {
+          "text": "The monday team reviews the app and works with you on a shared board to resolve issues.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://developer.monday.com/apps/docs/app-review-checklist",
+              "quote": "Your app will undergo the app review process. "
+            },
+            {
+              "url": "https://developer.monday.com/apps/docs/app-review-checklist",
+              "quote": "You will work collaboratively with them on a shared board to address any issues in your submission.\n"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      }
+    ],
+    "requirements": [
+      {
+        "item": "Domain ownership",
+        "need": "required",
+        "claim": {
+          "text": "You must own the domain you use for the app, privacy policy, support and landing page URLs, or have the domain owner's permission.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://support.monday.com/hc/en-us/articles/360017126139-Understanding-monday-marketplace-security",
+              "quote": "- You must own the domain name that you use for your app, app’s privacy policy, support, and landing page URLs, or get the appropriate permission from..."
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "unreachable"
+        }
+      },
+      {
+        "item": "Security standards",
+        "need": "required",
+        "claim": {
+          "text": "Marketplace security standards include TLS 1.2 or higher and HSTS with a minimum age of one year.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://support.monday.com/hc/en-us/articles/360017126139-Understanding-monday-marketplace-security",
+              "quote": "# Review the security standards of our apps marketplace\n\n- Your app must store API tokens securely.\n\n- Request only the OAuth scopes needed for the do..."
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "unreachable"
+        }
+      },
+      {
+        "item": "Minimal OAuth scopes",
+        "need": "required",
+        "claim": {
+          "text": "Marketplace security standards say to request only the OAuth scopes needed for the documented use of the app.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://support.monday.com/hc/en-us/articles/360017126139-Understanding-monday-marketplace-security",
+              "quote": "- Request only the OAuth scopes needed for the documented use of the app.\n\n"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "unreachable"
+        }
+      },
+      {
+        "item": "Code-built app feature",
+        "need": "required",
+        "claim": {
+          "text": "To be approved, the app must have at least one app feature created with code in the Developer Center.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://developer.monday.com/apps/docs/product",
+              "quote": "To receive approval for the app marketplace, your app must meet the following product requirements: **Create at least one app feature with code in the..."
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      }
+    ],
+    "gotchas": [
+      {
+        "text": "New apps built mainly with no-code platforms or AI-generated \"vibe code\" are not eligible for marketplace approval.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://developer.monday.com/apps/docs/monday-app-development-process",
+            "quote": "Moving forward, the app review team will no longer accept submissions that duplicate existing ecosystem functionality or integrations.\n\n"
+          },
+          {
+            "url": "https://developer.monday.com/apps/docs/monday-app-development-process",
+            "quote": "**Goal:** Design your app's technical architecture and plan implementation details\n\n> New apps built primarily using no-code platforms or AI-generated..."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "downgraded"
+      },
+      {
+        "text": "Submissions that don't show clear, unique value, or that largely replicate existing marketplace apps, may be declined.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://developer.monday.com/apps/docs/submit-your-app",
+            "quote": "Please note that submissions that do not demonstrate clear, unique value to monday.com users or significantly replicate the functionality of existing ..."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      }
+    ],
+    "upcoming": [
+      {
+        "date": "unknown",
+        "claim": {
+          "text": "The new OAuth 2.1 flow uses expiring tokens, whereas previously tokens were valid until the user uninstalled the app.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://developer.monday.com/apps/docs/migrating-to-the-new-oauth-flow",
+              "quote": "Previously, tokens were valid until the user uninstalled your app.\n\n"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "pending"
+        }
+      }
+    ],
+    "blockers": [
+      {
+        "text": "New apps built mainly with no-code platforms or AI-generated \"vibe code\" are not eligible for marketplace approval.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://developer.monday.com/apps/docs/monday-app-development-process",
+            "quote": "Moving forward, the app review team will no longer accept submissions that duplicate existing ecosystem functionality or integrations.\n\n"
+          },
+          {
+            "url": "https://developer.monday.com/apps/docs/monday-app-development-process",
+            "quote": "**Goal:** Design your app's technical architecture and plan implementation details\n\n> New apps built primarily using no-code platforms or AI-generated..."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "downgraded"
+      }
+    ],
+    "agent_can": []
+  }
+}

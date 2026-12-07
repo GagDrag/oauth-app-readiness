@@ -1,0 +1,417 @@
+{
+  "meta": {
+    "schema_version": 1,
+    "slug": "reddit",
+    "app": "Reddit",
+    "toolkit": "reddit",
+    "composio_status": "managed",
+    "badge": "agent_generated",
+    "checked_on": "2026-12-07",
+    "not_found": [
+      {
+        "section": "scopes",
+        "what": "The full list of scopes Composio requests by default, and the tier those scopes fall in, was not in the part of the toolkit page I could read, because the fetched page was cut off.",
+        "checked": [
+          "https://docs.composio.dev/toolkits/reddit.md"
+        ]
+      },
+      {
+        "section": "composio",
+        "what": "Composio's auth config details and redirect URI for Reddit were not in the part of the toolkit page I could read.",
+        "checked": [
+          "https://docs.composio.dev/toolkits/reddit.md"
+        ]
+      },
+      {
+        "section": "limited",
+        "what": "Whether Reddit has a limited stage for outside users, such as caps, warnings or throttling before approval, was not stated in the sources I could read.",
+        "checked": [
+          "https://support.reddithelp.com/hc/en-us/articles/42728983564564-Responsible-Builder-Policy"
+        ]
+      },
+      {
+        "section": "listing",
+        "what": "Whether listing in a marketplace is required was not found. Reddit's Developer Platform apps have a separate registration and label process that I could not read.",
+        "checked": [
+          "https://developers.reddit.com/app-registration"
+        ]
+      },
+      {
+        "section": "customer_approval",
+        "what": "Any customer-side admin approval was not found. Reddit user accounts consent through the OAuth screen, and no organisation admin step was found in the sources.",
+        "checked": [
+          "https://support.reddithelp.com/hc/en-us/articles/42728983564564-Responsible-Builder-Policy"
+        ]
+      },
+      {
+        "section": "agent_can",
+        "what": "Which setup steps an agent could do through an API or CLI was not found in official docs. The sources describe only a web registration page and a manual request form.",
+        "checked": [
+          "https://support.reddithelp.com/hc/en-us/articles/42728983564564-Responsible-Builder-Policy"
+        ]
+      },
+      {
+        "section": "requirements",
+        "what": "Official requirements for a privacy policy, domain verification, business verification or a video were not found. I could not fetch the Reddit help-center pages directly, so I relied on search snippets.",
+        "checked": [
+          "https://support.reddithelp.com/hc/en-us/articles/16160319875092-Reddit-Data-API-Wiki"
+        ]
+      }
+    ],
+    "field_notes": [],
+    "official_domains": [
+      "support.reddithelp.com",
+      "redditinc.com",
+      "docs.composio.dev"
+    ],
+    "run": {
+      "model": "claude-sonnet-5-5",
+      "cost_usd": 0.1639308,
+      "seconds": 34.2
+    }
+  },
+  "body": {
+    "summary": {
+      "text": "Reddit says you must request access and get explicit approval before using its API data. A third-party guide says review takes 2–4 weeks, and another says days to weeks. Reddit offers a Composio-managed app today.",
+      "level": "unverified",
+      "sources": [
+        {
+          "url": "https://support.reddithelp.com/hc/en-us/articles/42728983564564-Responsible-Builder-Policy",
+          "quote": "To start, remember that all access to Reddit data is subject to key restrictions:\n\n- Approval is required: You must request access and get explicit ap..."
+        },
+        {
+          "url": "https://prowlo.com/blog/reddit-data-api",
+          "quote": "# Reddit Data API Terms & Commercial Use (2026): Rate Limits, Pricing, Approval\n\n- **Since June 5, 2026, every developer needs explicit approval** bef..."
+        },
+        {
+          "url": "https://data365.co/blog/reddit-oauth-api-documentation",
+          "quote": "New OAuth tokens also need approval under Reddit's Responsible Builder Policy, which can take days to weeks."
+        },
+        {
+          "url": "https://docs.composio.dev/toolkits/reddit.md",
+          "quote": "---\ncanonical_url: \"https://docs.composio.dev/toolkits/reddit\"\nmarkdown_url: \"https://docs.composio.dev/toolkits/reddit.md\"\nproduct: \"platform\"\nversion: null\nlast_updated: null\n---\n\n# Reddit\n\nReddit is a social news platform with user-driven communities (subreddits), offering content sharing, discussions, and viral marketing opportunities for brands\n\n- **Category:** social media accounts\n- **Auth:** OAUTH2\n- **Composio-managed OAuth available?"
+        }
+      ],
+      "checked_on": "2026-12-07",
+      "verify": "downgraded"
+    },
+    "tracks": [
+      {
+        "name": "Multi-user app (default Composio scopes)",
+        "scopes": [],
+        "difficulty": "review_for_public_use",
+        "cost_to_unlimited": "unknown",
+        "stages": {
+          "own_account": {
+            "band": "unknown",
+            "time": {
+              "text": "unknown",
+              "level": "unverified",
+              "sources": [],
+              "checked_on": "2026-12-07",
+              "verify": "no_source"
+            },
+            "conditions": [
+              {
+                "text": "A third-party guide says a new app or token needs Reddit's approval before it works.",
+                "level": "community",
+                "sources": [
+                  {
+                    "url": "https://mentio.dev/blog/reddit-api-pricing/",
+                    "quote": "- A Reddit API key is a client ID and secret from reddit.com/prefs/apps, but since November 2025 a new app or token needs Reddit’s approval before it ..."
+                  }
+                ],
+                "checked_on": "2026-12-07",
+                "verify": "unreachable"
+              }
+            ]
+          },
+          "limited": {
+            "band": "unknown",
+            "time": {
+              "text": "unknown",
+              "level": "unverified",
+              "sources": [],
+              "checked_on": "2026-12-07",
+              "verify": "no_source"
+            },
+            "conditions": []
+          },
+          "unlimited": {
+            "band": "weeks",
+            "time": {
+              "text": "A third-party guide says the review takes 2–4 weeks.",
+              "level": "community",
+              "sources": [
+                {
+                  "url": "https://prowlo.com/blog/reddit-data-api",
+                  "quote": "# Reddit Data API Terms & Commercial Use (2026): Rate Limits, Pricing, Approval\n\n- **Since June 5, 2026, every developer needs explicit approval** bef..."
+                }
+              ],
+              "checked_on": "2026-12-07",
+              "verify": "unreachable"
+            },
+            "conditions": [
+              {
+                "text": "A third-party guide says there is no published response time and a real chance of rejection.",
+                "level": "community",
+                "sources": [
+                  {
+                    "url": "https://snitchfeed.com/blog/reddit-api-pricing",
+                    "quote": "Since Reddit's Responsible Builder Policy closed self-service registration in late 2025, every new OAuth client goes through a manual ticket with no p..."
+                  }
+                ],
+                "checked_on": "2026-12-07",
+                "verify": "confirmed"
+              }
+            ]
+          }
+        },
+        "traction_gate": [
+          {
+            "text": "A third-party guide says approvals favor established, commercial or clearly-scoped use cases.",
+            "level": "community",
+            "sources": [
+              {
+                "url": "https://www.redditapis.com/blogs/how-to-get-reddit-api-key-2026",
+                "quote": "** Creating the app no longer grants scaled access; a manual form gates every new OAuth token.\n\n"
+              },
+              {
+                "url": "https://www.redditapis.com/blogs/how-to-get-reddit-api-key-2026",
+                "quote": "Since late 2025 Reddit routes new OAuth token requests through a manual approval form tied to its Responsible Builder Policy, and approvals favor esta..."
+              }
+            ],
+            "checked_on": "2026-12-07",
+            "verify": "confirmed"
+          }
+        ]
+      }
+    ],
+    "composio": {
+      "today": {
+        "text": "Use the Composio-managed Reddit OAuth app today. It uses OAUTH2 and the toolkit exposes 50 tools.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/reddit.md",
+            "quote": "---\ncanonical_url: \"https://docs.composio.dev/toolkits/reddit\"\nmarkdown_url: \"https://docs.composio.dev/toolkits/reddit.md\"\nproduct: \"platform\"\nversion: null\nlast_updated: null\n---\n\n# Reddit\n\nReddit is a social news platform with user-driven communities (subreddits), offering content sharing, discussions, and viral marketing opportunities for brands\n\n- **Category:** social media accounts\n- **Auth:** OAUTH2\n- **Composio-managed OAuth available?"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      "move_when": {
+        "text": "Move to your own OAuth app only once Reddit has approved your request for access.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://support.reddithelp.com/hc/en-us/articles/42728983564564-Responsible-Builder-Policy",
+            "quote": "To start, remember that all access to Reddit data is subject to key restrictions:\n\n- Approval is required: You must request access and get explicit ap..."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "unreachable"
+      },
+      "own_vs_managed": {
+        "text": "The managed app avoids Reddit's approval wait. Moving to your own app forces every user to reconnect.",
+        "level": "unverified",
+        "sources": [],
+        "checked_on": "2026-12-07",
+        "verify": "no_source"
+      }
+    },
+    "cost": [
+      {
+        "text": "A third-party guide says non-commercial use within the rate limit is free, and commercial use needs written approval and a negotiated license.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://mentio.dev/blog/reddit-api-pricing/",
+            "quote": "**: For non-commercial use within the rate limit, yes: 100 requests a minute per registered OAuth app, 10 a minute without OAuth.\n\n"
+          },
+          {
+            "url": "https://prowlo.com/blog/reddit-data-api",
+            "quote": "The free tier allows 100 queries per minute; commercial use requires written approval and a negotiated license."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "downgraded"
+      }
+    ],
+    "listing": [],
+    "customer_approval": [],
+    "steps": [
+      {
+        "actor": "you",
+        "stage": "own_account",
+        "time": "unknown",
+        "claim": {
+          "text": "Register an app at reddit.com/prefs/apps, according to a third-party guide. It says a new app or token needs Reddit's approval before it works.",
+          "level": "community",
+          "sources": [
+            {
+              "url": "https://mentio.dev/blog/reddit-api-pricing/",
+              "quote": "- A Reddit API key is a client ID and secret from reddit.com/prefs/apps, but since November 2025 a new app or token needs Reddit’s approval before it ..."
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "unreachable"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "unlimited",
+        "time": "unknown",
+        "claim": {
+          "text": "Submit the access request describing your use case, data needed, subreddits and expected request volume, according to a third-party guide.",
+          "level": "community",
+          "sources": [
+            {
+              "url": "https://molehill.io/blog/reddit_killed_self-service_api_keys_your_options_for_automated_reddit_integration",
+              "quote": "You are meant to start by reviewing the Responsible Builder Policy and submitting an application that describes your use case, the data you need, whic..."
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "actor": "wait",
+        "stage": "unlimited",
+        "time": "2–4 weeks",
+        "claim": {
+          "text": "A third-party guide says the review takes 2–4 weeks.",
+          "level": "community",
+          "sources": [
+            {
+              "url": "https://prowlo.com/blog/reddit-data-api",
+              "quote": "# Reddit Data API Terms & Commercial Use (2026): Rate Limits, Pricing, Approval\n\n- **Since June 5, 2026, every developer needs explicit approval** bef..."
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "unreachable"
+        }
+      }
+    ],
+    "requirements": [
+      {
+        "item": "Use case description, data needed, subreddits, expected request volume",
+        "need": "required",
+        "claim": {
+          "text": "A third-party guide says you apply by describing your use case, the data you need, which subreddits you will interact with, and your expected request volume.",
+          "level": "community",
+          "sources": [
+            {
+              "url": "https://molehill.io/blog/reddit_killed_self-service_api_keys_your_options_for_automated_reddit_integration",
+              "quote": "You are meant to start by reviewing the Responsible Builder Policy and submitting an application that describes your use case, the data you need, whic..."
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "item": "Written approval for commercial use",
+        "need": "required",
+        "claim": {
+          "text": "A third-party summary of Reddit's policy page says commercial use needs explicit written approval.",
+          "level": "community",
+          "sources": [
+            {
+              "url": "https://noobclaw.com/blog/reddit-app-registration-who-needs-to-register-2026/",
+              "quote": "Commercial use needs \"explicit written approval,\" and using Reddit data \"to train machine learning or AI models\" without approval is prohibited. "
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "unreachable"
+        }
+      }
+    ],
+    "gotchas": [
+      {
+        "text": "A third-party guide says Reddit can deny a request with no stated reason or appeal.",
+        "level": "community",
+        "sources": [
+          {
+            "url": "https://www.redditapis.com/answers/how-to-get-reddit-api-access",
+            "quote": "The official path is to register an app on Reddit and pass a manual approval review under the Responsible Builder Policy, which Reddit introduced on r..."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "The modflair and mysubreddits scopes are not granted by default in Composio.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/reddit.md",
+            "quote": "Requires the `modflair` OAuth scope (not granted by default) and moderator permissions on the subreddit. "
+          },
+          {
+            "url": "https://docs.composio.dev/toolkits/reddit.md",
+            "quote": "Requires the `mysubreddits` OAuth scope, which is not granted by default. Reconnect with it if you get a 403.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "A third-party guide says the Responsible Builder Policy prohibits registering multiple accounts or submitting multiple requests for the same use case.",
+        "level": "community",
+        "sources": [
+          {
+            "url": "https://www.painpointmap.com/blog/reddit-api-pricing",
+            "quote": "** The Responsible Builder Policy prohibits registering multiple accounts or submitting multiple requests for the same use case.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "A third-party summary of the Reddit Data API Wiki gives a limit of 100 queries per minute per OAuth client ID, averaged over 10 minutes.",
+        "level": "community",
+        "sources": [
+          {
+            "url": "https://www.painpointmap.com/blog/reddit-api-rate-limits-guide",
+            "quote": "| Data API Wiki | support.reddithelp.com | \"Updated 6 months ago\" | Rate limit, headers, User-Agent, deletion, chat limits |\n| Data API Terms | reddit..."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "pending"
+      }
+    ],
+    "upcoming": [
+      {
+        "date": "September 30, 2026",
+        "claim": {
+          "text": "A third-party guide says existing apps have until September 30, 2026 to register for the Developer Platform.",
+          "level": "community",
+          "sources": [
+            {
+              "url": "https://mentio.dev/blog/reddit-api-pricing/",
+              "quote": "- Since November 2025 new apps and tokens need Reddit’s approval (the Responsible Builder Policy); approved apps keep working, and existing apps have ..."
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "unreachable"
+        }
+      }
+    ],
+    "blockers": [
+      {
+        "text": "Reddit says you must request access and get explicit approval before accessing any Reddit data through the API.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://support.reddithelp.com/hc/en-us/articles/42728983564564-Responsible-Builder-Policy",
+            "quote": "To start, remember that all access to Reddit data is subject to key restrictions:\n\n- Approval is required: You must request access and get explicit ap..."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "unreachable"
+      }
+    ],
+    "agent_can": []
+  }
+}

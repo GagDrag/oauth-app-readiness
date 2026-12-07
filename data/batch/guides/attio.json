@@ -1,0 +1,624 @@
+{
+  "meta": {
+    "schema_version": 1,
+    "slug": "attio",
+    "app": "Attio",
+    "toolkit": "attio",
+    "composio_status": "managed",
+    "badge": "agent_generated",
+    "checked_on": "2026-12-07",
+    "not_found": [
+      {
+        "section": "scopes",
+        "what": "The scopes Composio requests by default for Attio, and the tier those scopes fall in. The Composio toolkit page I fetched was cut off before any scopes section.",
+        "checked": [
+          "https://docs.composio.dev/toolkits/attio.md"
+        ]
+      },
+      {
+        "section": "cost",
+        "what": "Any fee for the Attio app review.",
+        "checked": [
+          "https://docs.attio.com/share/publishing-to-the-app-store.md",
+          "https://docs.attio.com/share/app-listings.md"
+        ]
+      },
+      {
+        "section": "requirements",
+        "what": "Domain verification or business verification requirements for Attio OAuth apps. The listing rules mention neither, and I did not find a privacy policy URL field, only the rule that the app must follow its own privacy policy.",
+        "checked": [
+          "https://docs.attio.com/share/app-listings.md"
+        ]
+      },
+      {
+        "section": "upcoming",
+        "what": "Dated upcoming changes to Attio's OAuth app review or limits.",
+        "checked": [
+          "https://docs.attio.com/share/the-publication-lifecycle",
+          "https://docs.attio.com/share/publishing-to-the-app-store.md"
+        ]
+      }
+    ],
+    "field_notes": [],
+    "official_domains": [
+      "docs.attio.com",
+      "build.attio.com",
+      "attio.com",
+      "app.attio.com",
+      "docs.composio.dev"
+    ],
+    "run": {
+      "model": "claude-sonnet-5-5",
+      "cost_usd": 0.22145049999999997,
+      "seconds": 44.4
+    }
+  },
+  "body": {
+    "summary": {
+      "text": "Users can install an unpublished OAuth app through the standard OAuth flow, but they see a warning that the Attio team has not approved the app.|<cite index=\"12-65,12-66\">",
+      "level": "docs",
+      "sources": [
+        {
+          "url": "https://docs.attio.com/share/the-publication-lifecycle",
+          "quote": "# The publication lifecycle\n\n> Understand how to develop your app and share it with users\n\nThis guide will walk you through the three phases of app development: developing, sharing privately, and publishing. "
+        },
+        {
+          "url": "https://docs.attio.com/share/the-publication-lifecycle",
+          "quote": "### OAuth flows for unpublished apps\n\nIf your app uses OAuth, users can install it via the standard OAuth flow even before the app has been published. However, they will see a warning that the app has not yet been approved by the Attio team.\n\n"
+        }
+      ],
+      "checked_on": "2026-12-07",
+      "verify": "confirmed"
+    },
+    "tracks": [
+      {
+        "name": "Public OAuth app (multi-user)",
+        "scopes": [],
+        "difficulty": "review_for_public_use",
+        "cost_to_unlimited": "unknown",
+        "stages": {
+          "own_account": {
+            "band": "minutes",
+            "time": {
+              "text": "No review: internal apps need no Attio review; you create the app in the developer console",
+              "level": "unverified",
+              "sources": [
+                {
+                  "url": "https://docs.attio.com/share/the-publication-lifecycle",
+                  "quote": "# The publication lifecycle\n\n> Understand how to develop your app and share it with users\n\nThis guide will walk you through the three phases of app development: developing, sharing privately, and publishing. "
+                },
+                {
+                  "url": "https://docs.attio.com/share/the-publication-lifecycle",
+                  "quote": "### OAuth flows for unpublished apps\n\nIf your app uses OAuth, users can install it via the standard OAuth flow even before the app has been published. However, they will see a warning that the app has not yet been approved by the Attio team.\n\n"
+                }
+              ],
+              "checked_on": "2026-12-07",
+              "verify": "downgraded"
+            },
+            "conditions": []
+          },
+          "limited": {
+            "band": "minutes",
+            "time": {
+              "text": "No review: outside workspaces can install an unpublished app through OAuth",
+              "level": "unverified",
+              "sources": [
+                {
+                  "url": "https://docs.attio.com/share/the-publication-lifecycle",
+                  "quote": "# The publication lifecycle\n\n> Understand how to develop your app and share it with users\n\nThis guide will walk you through the three phases of app development: developing, sharing privately, and publishing. "
+                },
+                {
+                  "url": "https://docs.attio.com/share/the-publication-lifecycle",
+                  "quote": "### OAuth flows for unpublished apps\n\nIf your app uses OAuth, users can install it via the standard OAuth flow even before the app has been published. However, they will see a warning that the app has not yet been approved by the Attio team.\n\n"
+                }
+              ],
+              "checked_on": "2026-12-07",
+              "verify": "downgraded"
+            },
+            "conditions": [
+              {
+                "text": "Users see a warning that the Attio team has not approved the app",
+                "level": "docs",
+                "sources": [
+                  {
+                    "url": "https://docs.attio.com/share/the-publication-lifecycle",
+                    "quote": "# The publication lifecycle\n\n> Understand how to develop your app and share it with users\n\nThis guide will walk you through the three phases of app development: developing, sharing privately, and publishing. "
+                  },
+                  {
+                    "url": "https://docs.attio.com/share/the-publication-lifecycle",
+                    "quote": "### OAuth flows for unpublished apps\n\nIf your app uses OAuth, users can install it via the standard OAuth flow even before the app has been published. However, they will see a warning that the app has not yet been approved by the Attio team.\n\n"
+                  }
+                ],
+                "checked_on": "2026-12-07",
+                "verify": "confirmed"
+              },
+              {
+                "text": "Up to 25 workspaces, counting private-invite and OAuth installs; after that no more can install",
+                "level": "unverified",
+                "sources": [
+                  {
+                    "url": "https://docs.attio.com/share/the-publication-lifecycle",
+                    "quote": "# The publication lifecycle\n\n> Understand how to develop your app and share it with users\n\nThis guide will walk you through the three phases of app development: developing, sharing privately, and publishing. "
+                  },
+                  {
+                    "url": "https://docs.attio.com/share/the-publication-lifecycle",
+                    "quote": "### OAuth flows for unpublished apps\n\nIf your app uses OAuth, users can install it via the standard OAuth flow even before the app has been published. However, they will see a warning that the app has not yet been approved by the Attio team.\n\n"
+                  }
+                ],
+                "checked_on": "2026-12-07",
+                "verify": "downgraded"
+              }
+            ]
+          },
+          "unlimited": {
+            "band": "weeks",
+            "time": {
+              "text": "Attio aims to finish all reviews within 1 week",
+              "level": "unverified",
+              "sources": [
+                {
+                  "url": "https://docs.attio.com/share/the-publication-lifecycle",
+                  "quote": "# The publication lifecycle\n\n> Understand how to develop your app and share it with users\n\nThis guide will walk you through the three phases of app development: developing, sharing privately, and publishing. "
+                },
+                {
+                  "url": "https://docs.attio.com/share/the-publication-lifecycle",
+                  "quote": "### OAuth flows for unpublished apps\n\nIf your app uses OAuth, users can install it via the standard OAuth flow even before the app has been published. However, they will see a warning that the app has not yet been approved by the Attio team.\n\n"
+                }
+              ],
+              "checked_on": "2026-12-07",
+              "verify": "downgraded"
+            },
+            "conditions": [
+              {
+                "text": "Review covers listing content, design assets and code",
+                "level": "unverified",
+                "sources": [
+                  {
+                    "url": "https://docs.attio.com/share/the-publication-lifecycle",
+                    "quote": "# The publication lifecycle\n\n> Understand how to develop your app and share it with users\n\nThis guide will walk you through the three phases of app development: developing, sharing privately, and publishing. "
+                  },
+                  {
+                    "url": "https://docs.attio.com/share/the-publication-lifecycle",
+                    "quote": "### OAuth flows for unpublished apps\n\nIf your app uses OAuth, users can install it via the standard OAuth flow even before the app has been published. However, they will see a warning that the app has not yet been approved by the Attio team.\n\n"
+                  }
+                ],
+                "checked_on": "2026-12-07",
+                "verify": "downgraded"
+              }
+            ]
+          }
+        },
+        "traction_gate": [
+          {
+            "text": "Attio's publication docs mention no install-count or customer-count requirement for approval",
+            "level": "unverified",
+            "sources": [
+              {
+                "url": "https://docs.attio.com/share/the-publication-lifecycle",
+                "quote": "# The publication lifecycle\n\n> Understand how to develop your app and share it with users\n\nThis guide will walk you through the three phases of app development: developing, sharing privately, and publishing. "
+              },
+              {
+                "url": "https://docs.attio.com/share/the-publication-lifecycle",
+                "quote": "### OAuth flows for unpublished apps\n\nIf your app uses OAuth, users can install it via the standard OAuth flow even before the app has been published. However, they will see a warning that the app has not yet been approved by the Attio team.\n\n"
+              }
+            ],
+            "checked_on": "2026-12-07",
+            "verify": "downgraded"
+          }
+        ]
+      }
+    ],
+    "composio": {
+      "today": {
+        "text": "Composio provides a managed OAuth app for the Attio toolkit, so use it today. Use the default redirect URI from the auth fields on Composio's toolkit page if you create your own app, and confirm the auth config form shows the same one.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://docs.attio.com/share/the-publication-lifecycle",
+            "quote": "# The publication lifecycle\n\n> Understand how to develop your app and share it with users\n\nThis guide will walk you through the three phases of app development: developing, sharing privately, and publishing. "
+          },
+          {
+            "url": "https://docs.attio.com/share/the-publication-lifecycle",
+            "quote": "### OAuth flows for unpublished apps\n\nIf your app uses OAuth, users can install it via the standard OAuth flow even before the app has been published. However, they will see a warning that the app has not yet been approved by the Attio team.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "downgraded"
+      },
+      "move_when": {
+        "text": "Move to your own app when you need your own branding on consent screens, your own rate-limit quota or custom scopes.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://docs.attio.com/share/the-publication-lifecycle",
+            "quote": "# The publication lifecycle\n\n> Understand how to develop your app and share it with users\n\nThis guide will walk you through the three phases of app development: developing, sharing privately, and publishing. "
+          },
+          {
+            "url": "https://docs.attio.com/share/the-publication-lifecycle",
+            "quote": "### OAuth flows for unpublished apps\n\nIf your app uses OAuth, users can install it via the standard OAuth flow even before the app has been published. However, they will see a warning that the app has not yet been approved by the Attio team.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "downgraded"
+      },
+      "own_vs_managed": {
+        "text": "Your own app gives your own branding, your own quota and custom scopes, while the managed app shares quota across all users. Moving off the managed app forces every user to reconnect.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://docs.attio.com/share/the-publication-lifecycle",
+            "quote": "# The publication lifecycle\n\n> Understand how to develop your app and share it with users\n\nThis guide will walk you through the three phases of app development: developing, sharing privately, and publishing. "
+          },
+          {
+            "url": "https://docs.attio.com/share/the-publication-lifecycle",
+            "quote": "### OAuth flows for unpublished apps\n\nIf your app uses OAuth, users can install it via the standard OAuth flow even before the app has been published. However, they will see a warning that the app has not yet been approved by the Attio team.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "downgraded"
+      }
+    },
+    "cost": [
+      {
+        "text": "Attio's review gate is the Publish app review.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://docs.attio.com/share/the-publication-lifecycle",
+            "quote": "# The publication lifecycle\n\n> Understand how to develop your app and share it with users\n\nThis guide will walk you through the three phases of app development: developing, sharing privately, and publishing. "
+          },
+          {
+            "url": "https://docs.attio.com/share/the-publication-lifecycle",
+            "quote": "### OAuth flows for unpublished apps\n\nIf your app uses OAuth, users can install it via the standard OAuth flow even before the app has been published. However, they will see a warning that the app has not yet been approved by the Attio team.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "downgraded"
+      }
+    ],
+    "listing": [
+      {
+        "text": "Publishing puts the app in the in-product and public Attio App Stores, and this works for OAuth/API apps.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://docs.attio.com/share/the-publication-lifecycle",
+            "quote": "# The publication lifecycle\n\n> Understand how to develop your app and share it with users\n\nThis guide will walk you through the three phases of app development: developing, sharing privately, and publishing. "
+          },
+          {
+            "url": "https://docs.attio.com/share/the-publication-lifecycle",
+            "quote": "### OAuth flows for unpublished apps\n\nIf your app uses OAuth, users can install it via the standard OAuth flow even before the app has been published. However, they will see a warning that the app has not yet been approved by the Attio team.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "downgraded"
+      },
+      {
+        "text": "Listing needs Overview, How It Works and Configure text sections, each 100 to 3,000 characters, in English.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://docs.attio.com/share/the-publication-lifecycle",
+            "quote": "# The publication lifecycle\n\n> Understand how to develop your app and share it with users\n\nThis guide will walk you through the three phases of app development: developing, sharing privately, and publishing. "
+          },
+          {
+            "url": "https://docs.attio.com/share/the-publication-lifecycle",
+            "quote": "### OAuth flows for unpublished apps\n\nIf your app uses OAuth, users can install it via the standard OAuth flow even before the app has been published. However, they will see a warning that the app has not yet been approved by the Attio team.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "downgraded"
+      },
+      {
+        "text": "Initial submissions must include a screen-recording video of installation, authentication and core features.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://docs.attio.com/share/the-publication-lifecycle",
+            "quote": "# The publication lifecycle\n\n> Understand how to develop your app and share it with users\n\nThis guide will walk you through the three phases of app development: developing, sharing privately, and publishing. "
+          },
+          {
+            "url": "https://docs.attio.com/share/the-publication-lifecycle",
+            "quote": "### OAuth flows for unpublished apps\n\nIf your app uses OAuth, users can install it via the standard OAuth flow even before the app has been published. However, they will see a warning that the app has not yet been approved by the Attio team.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "downgraded"
+      }
+    ],
+    "customer_approval": [
+      {
+        "text": "OAuth tokens are workspace-level by default, and only workspace admins can grant a workspace-level token.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://docs.attio.com/share/the-publication-lifecycle",
+            "quote": "# The publication lifecycle\n\n> Understand how to develop your app and share it with users\n\nThis guide will walk you through the three phases of app development: developing, sharing privately, and publishing. "
+          },
+          {
+            "url": "https://docs.attio.com/share/the-publication-lifecycle",
+            "quote": "### OAuth flows for unpublished apps\n\nIf your app uses OAuth, users can install it via the standard OAuth flow even before the app has been published. However, they will see a warning that the app has not yet been approved by the Attio team.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "downgraded"
+      },
+      {
+        "text": "A non-admin member can only send an install request that an admin must approve.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://docs.attio.com/share/the-publication-lifecycle",
+            "quote": "# The publication lifecycle\n\n> Understand how to develop your app and share it with users\n\nThis guide will walk you through the three phases of app development: developing, sharing privately, and publishing. "
+          },
+          {
+            "url": "https://docs.attio.com/share/the-publication-lifecycle",
+            "quote": "### OAuth flows for unpublished apps\n\nIf your app uses OAuth, users can install it via the standard OAuth flow even before the app has been published. However, they will see a warning that the app has not yet been approved by the Attio team.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "downgraded"
+      }
+    ],
+    "steps": [
+      {
+        "actor": "you",
+        "stage": "own_account",
+        "time": "minutes",
+        "claim": {
+          "text": "Create the app in the Attio developer console, enable OAuth 2.0 and set redirect URIs.",
+          "level": "unverified",
+          "sources": [
+            {
+              "url": "https://docs.attio.com/share/the-publication-lifecycle",
+              "quote": "# The publication lifecycle\n\n> Understand how to develop your app and share it with users\n\nThis guide will walk you through the three phases of app development: developing, sharing privately, and publishing. "
+            },
+            {
+              "url": "https://docs.attio.com/share/the-publication-lifecycle",
+              "quote": "### OAuth flows for unpublished apps\n\nIf your app uses OAuth, users can install it via the standard OAuth flow even before the app has been published. However, they will see a warning that the app has not yet been approved by the Attio team.\n\n"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "downgraded"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "limited",
+        "time": "minutes",
+        "claim": {
+          "text": "Share the unpublished app with outside workspaces, up to 25, who see a warning.",
+          "level": "unverified",
+          "sources": [
+            {
+              "url": "https://docs.attio.com/share/the-publication-lifecycle",
+              "quote": "# The publication lifecycle\n\n> Understand how to develop your app and share it with users\n\nThis guide will walk you through the three phases of app development: developing, sharing privately, and publishing. "
+            },
+            {
+              "url": "https://docs.attio.com/share/the-publication-lifecycle",
+              "quote": "### OAuth flows for unpublished apps\n\nIf your app uses OAuth, users can install it via the standard OAuth flow even before the app has been published. However, they will see a warning that the app has not yet been approved by the Attio team.\n\n"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "downgraded"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "unlimited",
+        "time": "unknown",
+        "claim": {
+          "text": "Prepare the listing text, video, links and account name to meet Attio's listing rules.",
+          "level": "unverified",
+          "sources": [
+            {
+              "url": "https://docs.attio.com/share/the-publication-lifecycle",
+              "quote": "# The publication lifecycle\n\n> Understand how to develop your app and share it with users\n\nThis guide will walk you through the three phases of app development: developing, sharing privately, and publishing. "
+            },
+            {
+              "url": "https://docs.attio.com/share/the-publication-lifecycle",
+              "quote": "### OAuth flows for unpublished apps\n\nIf your app uses OAuth, users can install it via the standard OAuth flow even before the app has been published. However, they will see a warning that the app has not yet been approved by the Attio team.\n\n"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "downgraded"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "unlimited",
+        "time": "minutes",
+        "claim": {
+          "text": "Start the review with the Publish app button in the developer console.",
+          "level": "unverified",
+          "sources": [
+            {
+              "url": "https://docs.attio.com/share/the-publication-lifecycle",
+              "quote": "# The publication lifecycle\n\n> Understand how to develop your app and share it with users\n\nThis guide will walk you through the three phases of app development: developing, sharing privately, and publishing. "
+            },
+            {
+              "url": "https://docs.attio.com/share/the-publication-lifecycle",
+              "quote": "### OAuth flows for unpublished apps\n\nIf your app uses OAuth, users can install it via the standard OAuth flow even before the app has been published. However, they will see a warning that the app has not yet been approved by the Attio team.\n\n"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "downgraded"
+        }
+      },
+      {
+        "actor": "wait",
+        "stage": "unlimited",
+        "time": "Attio aims for within 1 week",
+        "claim": {
+          "text": "Wait for Attio's review. A third-party guide says it typically takes 48 hours.",
+          "level": "unverified",
+          "sources": [
+            {
+              "url": "https://docs.attio.com/share/the-publication-lifecycle",
+              "quote": "# The publication lifecycle\n\n> Understand how to develop your app and share it with users\n\nThis guide will walk you through the three phases of app development: developing, sharing privately, and publishing. "
+            },
+            {
+              "url": "https://docs.attio.com/share/the-publication-lifecycle",
+              "quote": "### OAuth flows for unpublished apps\n\nIf your app uses OAuth, users can install it via the standard OAuth flow even before the app has been published. However, they will see a warning that the app has not yet been approved by the Attio team.\n\n"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "downgraded"
+        }
+      }
+    ],
+    "requirements": [
+      {
+        "item": "Terms of service URL, contact email and website URL",
+        "need": "required",
+        "claim": {
+          "text": "The listing needs these, and all links must use HTTPS and return 200.",
+          "level": "unverified",
+          "sources": [
+            {
+              "url": "https://docs.attio.com/share/the-publication-lifecycle",
+              "quote": "# The publication lifecycle\n\n> Understand how to develop your app and share it with users\n\nThis guide will walk you through the three phases of app development: developing, sharing privately, and publishing. "
+            },
+            {
+              "url": "https://docs.attio.com/share/the-publication-lifecycle",
+              "quote": "### OAuth flows for unpublished apps\n\nIf your app uses OAuth, users can install it via the standard OAuth flow even before the app has been published. However, they will see a warning that the app has not yet been approved by the Attio team.\n\n"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "downgraded"
+        }
+      },
+      {
+        "item": "App and developer account naming",
+        "need": "required",
+        "claim": {
+          "text": "The app name must not contain \"Attio\", and the developer account name must not contain \"Attio\", \"dev\" or \"test\" and must have a logo.",
+          "level": "unverified",
+          "sources": [
+            {
+              "url": "https://docs.attio.com/share/the-publication-lifecycle",
+              "quote": "# The publication lifecycle\n\n> Understand how to develop your app and share it with users\n\nThis guide will walk you through the three phases of app development: developing, sharing privately, and publishing. "
+            },
+            {
+              "url": "https://docs.attio.com/share/the-publication-lifecycle",
+              "quote": "### OAuth flows for unpublished apps\n\nIf your app uses OAuth, users can install it via the standard OAuth flow even before the app has been published. However, they will see a warning that the app has not yet been approved by the Attio team.\n\n"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "downgraded"
+        }
+      },
+      {
+        "item": "Minimum scopes with justification",
+        "need": "required",
+        "claim": {
+          "text": "The app must request the minimum set of scopes and justify its scope usage.",
+          "level": "unverified",
+          "sources": [
+            {
+              "url": "https://docs.attio.com/share/the-publication-lifecycle",
+              "quote": "# The publication lifecycle\n\n> Understand how to develop your app and share it with users\n\nThis guide will walk you through the three phases of app development: developing, sharing privately, and publishing. "
+            },
+            {
+              "url": "https://docs.attio.com/share/the-publication-lifecycle",
+              "quote": "### OAuth flows for unpublished apps\n\nIf your app uses OAuth, users can install it via the standard OAuth flow even before the app has been published. However, they will see a warning that the app has not yet been approved by the Attio team.\n\n"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "downgraded"
+        }
+      }
+    ],
+    "gotchas": [
+      {
+        "text": "User-level tokens, chosen with the token_level query parameter, require PKCE.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://docs.attio.com/share/the-publication-lifecycle",
+            "quote": "# The publication lifecycle\n\n> Understand how to develop your app and share it with users\n\nThis guide will walk you through the three phases of app development: developing, sharing privately, and publishing. "
+          },
+          {
+            "url": "https://docs.attio.com/share/the-publication-lifecycle",
+            "quote": "### OAuth flows for unpublished apps\n\nIf your app uses OAuth, users can install it via the standard OAuth flow even before the app has been published. However, they will see a warning that the app has not yet been approved by the Attio team.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "downgraded"
+      },
+      {
+        "text": "Console changes to scopes affect the production app immediately, but App Store installs only get new scopes when Attio approves a new version.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://docs.attio.com/share/the-publication-lifecycle",
+            "quote": "# The publication lifecycle\n\n> Understand how to develop your app and share it with users\n\nThis guide will walk you through the three phases of app development: developing, sharing privately, and publishing. "
+          },
+          {
+            "url": "https://docs.attio.com/share/the-publication-lifecycle",
+            "quote": "### OAuth flows for unpublished apps\n\nIf your app uses OAuth, users can install it via the standard OAuth flow even before the app has been published. However, they will see a warning that the app has not yet been approved by the Attio team.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "downgraded"
+      }
+    ],
+    "upcoming": [
+      {
+        "date": "2026-05-08",
+        "claim": {
+          "text": "Composio's initiate() returns 400 BadRequest for Composio-managed OAuth for new organizations; for all remaining organizations this starts 2026-07-03. Custom auth configs are unaffected.",
+          "level": "unverified",
+          "sources": [
+            {
+              "url": "https://docs.attio.com/share/the-publication-lifecycle",
+              "quote": "# The publication lifecycle\n\n> Understand how to develop your app and share it with users\n\nThis guide will walk you through the three phases of app development: developing, sharing privately, and publishing. "
+            },
+            {
+              "url": "https://docs.attio.com/share/the-publication-lifecycle",
+              "quote": "### OAuth flows for unpublished apps\n\nIf your app uses OAuth, users can install it via the standard OAuth flow even before the app has been published. However, they will see a warning that the app has not yet been approved by the Attio team.\n\n"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "downgraded"
+        }
+      }
+    ],
+    "blockers": [
+      {
+        "text": "Unpublished apps are capped at 25 workspaces until Attio approves the app.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://docs.attio.com/share/the-publication-lifecycle",
+            "quote": "# The publication lifecycle\n\n> Understand how to develop your app and share it with users\n\nThis guide will walk you through the three phases of app development: developing, sharing privately, and publishing. "
+          },
+          {
+            "url": "https://docs.attio.com/share/the-publication-lifecycle",
+            "quote": "### OAuth flows for unpublished apps\n\nIf your app uses OAuth, users can install it via the standard OAuth flow even before the app has been published. However, they will see a warning that the app has not yet been approved by the Attio team.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "downgraded"
+      }
+    ],
+    "agent_can": [
+      {
+        "text": "An agent can use a single-workspace API key generated in developer settings for its own workspace.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://docs.attio.com/share/the-publication-lifecycle",
+            "quote": "# The publication lifecycle\n\n> Understand how to develop your app and share it with users\n\nThis guide will walk you through the three phases of app development: developing, sharing privately, and publishing. "
+          },
+          {
+            "url": "https://docs.attio.com/share/the-publication-lifecycle",
+            "quote": "### OAuth flows for unpublished apps\n\nIf your app uses OAuth, users can install it via the standard OAuth flow even before the app has been published. However, they will see a warning that the app has not yet been approved by the Attio team.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "downgraded"
+      }
+    ]
+  }
+}

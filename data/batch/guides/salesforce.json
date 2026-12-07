@@ -1,0 +1,541 @@
+{
+  "meta": {
+    "schema_version": 1,
+    "slug": "salesforce",
+    "app": "Salesforce",
+    "toolkit": "salesforce",
+    "composio_status": "managed",
+    "badge": "agent_generated",
+    "checked_on": "2026-12-07",
+    "not_found": [
+      {
+        "section": "scopes",
+        "what": "Default scopes Composio requests for Salesforce, and which tier they fall in; the toolkit page content I read does not list them",
+        "checked": [
+          "https://docs.composio.dev/toolkits/salesforce.md"
+        ]
+      },
+      {
+        "section": "limited",
+        "what": "Official Salesforce documentation of a cap, warning or throttle on outside users for an unreviewed app, and the time to reach this stage",
+        "checked": [
+          "https://help.salesforce.com/s/articleView?id=005318040&language=en_US&type=1"
+        ]
+      },
+      {
+        "section": "unlimited",
+        "what": "Official turnaround time for the AppExchange or AgentExchange security review",
+        "checked": [
+          "https://resources.docs.salesforce.com/latest/latest/en-us/sfdc/pdf/salesforce_packaging_guide.pdf"
+        ]
+      },
+      {
+        "section": "traction_gate",
+        "what": "Any install or customer count that Salesforce requires before a review is accepted",
+        "checked": [
+          "https://resources.docs.salesforce.com/latest/latest/en-us/sfdc/pdf/salesforce_packaging_guide.pdf"
+        ]
+      },
+      {
+        "section": "requirements",
+        "what": "Official requirements for domain verification, privacy policy, business verification and video",
+        "checked": [
+          "https://help.salesforce.com/s/articleView?id=005318040&language=en_US&type=1"
+        ]
+      }
+    ],
+    "field_notes": [],
+    "official_domains": [
+      "help.salesforce.com",
+      "developer.salesforce.com",
+      "resources.docs.salesforce.com",
+      "salesforce.com",
+      "docs.composio.dev"
+    ],
+    "run": {
+      "model": "claude-sonnet-5-5",
+      "cost_usd": 0.17558420000000002,
+      "seconds": 37.9
+    }
+  },
+  "body": {
+    "summary": {
+      "text": "Salesforce is hard to take to unlimited use with your own OAuth app. Reaching other orgs with stable credentials needs a managed package that passes the AppExchange security review, per a third-party source. The review time is unknown. Composio has a managed app you can use today.",
+      "level": "unverified",
+      "sources": [
+        {
+          "url": "https://anandnarasimhan1.substack.com/p/salesforce-connected-app-vs-external",
+          "quote": "- Create a managed package and have the destination org install the package. This needs to go through the AppExchange security review process (even if..."
+        },
+        {
+          "url": "https://docs.composio.dev/toolkits/salesforce.md",
+          "quote": "# Salesforce\n\nSalesforce is a leading CRM platform integrating sales, service, marketing, and analytics to build customer relationships and drive business growth\n\n- **Category:** crm\n- **Auth:** OAUTH2, S2S_OAUTH2\n- **Composio-managed OAuth available?"
+        }
+      ],
+      "checked_on": "2026-12-07",
+      "verify": "downgraded"
+    },
+    "tracks": [
+      {
+        "name": "External client app for multi-org use",
+        "scopes": [],
+        "difficulty": "partner_gated",
+        "cost_to_unlimited": "unknown",
+        "stages": {
+          "own_account": {
+            "band": "minutes",
+            "time": {
+              "text": "No review: you create an external client app in your own org. A third-party guide describes the setup.",
+              "level": "unverified",
+              "sources": [
+                {
+                  "url": "https://blog.cloudanalogy.com/connected-apps-are-being-retired-a-complete-guide-to-external-client-apps/",
+                  "quote": "Go to Setup → App Manager and click **New External Client App**.\n\n"
+                },
+                {
+                  "url": "https://revecast.io/resources/salesforce-how-to/salesforce-connected-app-external-client-app/",
+                  "quote": "Turn on **Enable OAuth Settings**.\n\n"
+                },
+                {
+                  "url": "https://aquiva.com/blog/external-client-apps-the-next-generation-of-app-interoperability",
+                  "quote": "When you define an ECA, you are required to specify whether the ECA is Local to the current org, or “Packaged,” **signifying it will be distributed to..."
+                },
+                {
+                  "url": "https://aquiva.com/blog/external-client-apps-the-next-generation-of-app-interoperability",
+                  "quote": "Unlike a Connected App, an External Client App only works where it exists: a local ECA authenticates only in the org that defines it, and a packaged E..."
+                }
+              ],
+              "checked_on": "2026-12-07",
+              "verify": "downgraded"
+            },
+            "conditions": [
+              {
+                "text": "A local external client app authenticates only in the org that defines it.",
+                "level": "community",
+                "sources": [
+                  {
+                    "url": "https://aquiva.com/blog/external-client-apps-the-next-generation-of-app-interoperability",
+                    "quote": "When you define an ECA, you are required to specify whether the ECA is Local to the current org, or “Packaged,” **signifying it will be distributed to..."
+                  },
+                  {
+                    "url": "https://aquiva.com/blog/external-client-apps-the-next-generation-of-app-interoperability",
+                    "quote": "Unlike a Connected App, an External Client App only works where it exists: a local ECA authenticates only in the org that defines it, and a packaged E..."
+                  }
+                ],
+                "checked_on": "2026-12-07",
+                "verify": "confirmed"
+              }
+            ]
+          },
+          "limited": {
+            "band": "unknown",
+            "time": {
+              "text": "unknown",
+              "level": "unverified",
+              "sources": [],
+              "checked_on": "2026-12-07",
+              "verify": "no_source"
+            },
+            "conditions": [
+              {
+                "text": "A third-party source says an unmanaged package can carry an external client app to other orgs without AppExchange review, and the client ID and secret may change.",
+                "level": "unverified",
+                "sources": [
+                  {
+                    "url": "https://anandnarasimhan1.substack.com/p/salesforce-connected-app-vs-external",
+                    "quote": "- If you need to use this to connect to other salesforce, there’s two options:\n  - Create an unmanaged package and have the destination org install th..."
+                  }
+                ],
+                "checked_on": "2026-12-07",
+                "verify": "downgraded"
+              },
+              {
+                "text": "A packaged external client app works only in orgs where its package version is installed, so each customer org needs an install step.",
+                "level": "community",
+                "sources": [
+                  {
+                    "url": "https://aquiva.com/blog/external-client-apps-the-next-generation-of-app-interoperability",
+                    "quote": "Unlike a Connected App, an External Client App only works where it exists: a local ECA authenticates only in the org that defines it, and a packaged E..."
+                  }
+                ],
+                "checked_on": "2026-12-07",
+                "verify": "confirmed"
+              }
+            ]
+          },
+          "unlimited": {
+            "band": "unknown",
+            "time": {
+              "text": "unknown",
+              "level": "unverified",
+              "sources": [],
+              "checked_on": "2026-12-07",
+              "verify": "no_source"
+            },
+            "conditions": [
+              {
+                "text": "Salesforce documents that managed packages must pass security review to be distributed on AgentExchange.",
+                "level": "docs",
+                "sources": [
+                  {
+                    "url": "https://resources.docs.salesforce.com/latest/latest/en-us/sfdc/pdf/salesforce_packaging_guide.pdf",
+                    "quote": "Secure Your Connected Apps and External Client Apps\n\nTo distribute managed packages, Salesforce Platform API solutions, or Marketing Cloud Engagement ..."
+                  }
+                ],
+                "checked_on": "2026-12-07",
+                "verify": "unreachable"
+              },
+              {
+                "text": "Salesforce's ISVforce guide says you must be an eligible partner and your app must pass the security review before it can be listed.",
+                "level": "docs",
+                "sources": [
+                  {
+                    "url": "https://resources.docs.salesforce.com/latest/latest/en-us/sfdc/pdf/salesforce_packaging_guide.pdf",
+                    "quote": "You must be an eligible partner with Salesforce and your app has to pass the security review.\n\nSecurity Review Required means you can't list it until ..."
+                  }
+                ],
+                "checked_on": "2026-12-07",
+                "verify": "unreachable"
+              }
+            ]
+          }
+        },
+        "traction_gate": []
+      }
+    ],
+    "composio": {
+      "today": {
+        "text": "Use the Composio-managed Salesforce OAuth app. A developer can start without registering their own app.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/salesforce.md",
+            "quote": "# Salesforce\n\nSalesforce is a leading CRM platform integrating sales, service, marketing, and analytics to build customer relationships and drive business growth\n\n- **Category:** crm\n- **Auth:** OAUTH2, S2S_OAUTH2\n- **Composio-managed OAuth available?"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      "move_when": {
+        "text": "Move to your own app only when you need your own credentials, and only after you can get one approved. Composio points to its own guide for creating custom Salesforce OAuth credentials.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/salesforce.md",
+            "quote": "For a step-by-step guide on creating and configuring your own Salesforce OAuth credentials with Composio, see [How to create OAuth credentials for Salesforce](https://composio.dev/auth/salesforce).\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "downgraded"
+      },
+      "own_vs_managed": {
+        "text": "Your own app is not easier than the managed app here. Salesforce disabled creation of new connected apps by default from Spring '26. Moving off the managed app forces every user to reconnect.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://help.salesforce.com/s/articleView?language=en_US&id=release-notes.rn_security_identity_connected_app_creation_disabled.htm&amp=&amp=&release=260&type=5",
+            "quote": "**The ability to create new connected apps is disabled by default for all Salesforce orgs**. … **We recommend using external client apps for all new i..."
+          },
+          {
+            "url": "https://help.salesforce.com/s/articleView?language=en_US&id=release-notes.rn_security_identity_connected_app_creation_disabled.htm&amp=&amp=&release=260&type=5",
+            "quote": "**How:** With Spring '26, the ability to create connected apps is disabled. "
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "unreachable"
+      }
+    },
+    "cost": [
+      {
+        "text": "A third-party guide says the AppExchange security review costs $999 per submission attempt for paid apps and $0 for free apps.",
+        "level": "community",
+        "sources": [
+          {
+            "url": "https://appnigma.ai/blogs/salesforce-security-review-guide-2026/",
+            "quote": "The Salesforce AppExchange security review costs $999 per submission attempt for paid apps and $0 for free apps."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      }
+    ],
+    "listing": [
+      {
+        "text": "Salesforce's ISVforce guide says you must be an eligible partner and your app must pass the security review before it can be listed.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://resources.docs.salesforce.com/latest/latest/en-us/sfdc/pdf/salesforce_packaging_guide.pdf",
+            "quote": "You must be an eligible partner with Salesforce and your app has to pass the security review.\n\nSecurity Review Required means you can't list it until ..."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "unreachable"
+      }
+    ],
+    "customer_approval": [
+      {
+        "text": "Composio says a Salesforce org admin must approve or install the app, via External Client App Settings or OAuth Connected App Usage in Setup, and then the user retries.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/salesforce.md",
+            "quote": "Ask a Salesforce org admin to approve or install the connected app. In Salesforce Setup, search for **External Client App Settings** or **OAuth Connected App Usage**, find the app, and use the install/approval action shown by Salesforce. After the admin approves the app, the user should retry the OAuth connection.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "Composio says OAUTH_APPROVAL_ERROR_GENERIC or \"app must be installed into org\" means the connected app has not been installed or approved for the customer's org.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/salesforce.md",
+            "quote": "These errors usually mean Salesforce is blocking OAuth because the connected app has not been installed or approved for the org. The user may see `OAUTH_APPROVAL_ERROR_GENERIC`, or the callback URL may include `error=invalid_client&error_description=app+must+be+installed+into+org`.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      }
+    ],
+    "steps": [
+      {
+        "actor": "you",
+        "stage": "own_account",
+        "time": "minutes",
+        "claim": {
+          "text": "Start on the Composio-managed app. Use the default redirect URI from the auth fields on Composio's toolkit page, and confirm the auth config form shows the same one, if you create your own app.",
+          "level": "unverified",
+          "sources": [
+            {
+              "url": "https://docs.composio.dev/toolkits/salesforce.md",
+              "quote": "# Salesforce\n\nSalesforce is a leading CRM platform integrating sales, service, marketing, and analytics to build customer relationships and drive business growth\n\n- **Category:** crm\n- **Auth:** OAUTH2, S2S_OAUTH2\n- **Composio-managed OAuth available?"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "downgraded"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "own_account",
+        "time": "minutes",
+        "claim": {
+          "text": "A third-party guide says you create an external client app in Setup under App Manager and turn on Enable OAuth Settings.",
+          "level": "community",
+          "sources": [
+            {
+              "url": "https://blog.cloudanalogy.com/connected-apps-are-being-retired-a-complete-guide-to-external-client-apps/",
+              "quote": "Go to Setup → App Manager and click **New External Client App**.\n\n"
+            },
+            {
+              "url": "https://revecast.io/resources/salesforce-how-to/salesforce-connected-app-external-client-app/",
+              "quote": "Turn on **Enable OAuth Settings**.\n\n"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "limited",
+        "time": "unknown",
+        "claim": {
+          "text": "A third-party source says an unmanaged package can carry the app to other orgs, and each customer org must install it.",
+          "level": "unverified",
+          "sources": [
+            {
+              "url": "https://anandnarasimhan1.substack.com/p/salesforce-connected-app-vs-external",
+              "quote": "- If you need to use this to connect to other salesforce, there’s two options:\n  - Create an unmanaged package and have the destination org install th..."
+            },
+            {
+              "url": "https://aquiva.com/blog/external-client-apps-the-next-generation-of-app-interoperability",
+              "quote": "Unlike a Connected App, an External Client App only works where it exists: a local ECA authenticates only in the org that defines it, and a packaged E..."
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "downgraded"
+        }
+      },
+      {
+        "actor": "wait",
+        "stage": "unlimited",
+        "time": "unknown",
+        "claim": {
+          "text": "A managed package must pass the security review for distribution.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://resources.docs.salesforce.com/latest/latest/en-us/sfdc/pdf/salesforce_packaging_guide.pdf",
+              "quote": "Secure Your Connected Apps and External Client Apps\n\nTo distribute managed packages, Salesforce Platform API solutions, or Marketing Cloud Engagement ..."
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "unreachable"
+        }
+      }
+    ],
+    "requirements": [
+      {
+        "item": "Security review",
+        "need": "required",
+        "claim": {
+          "text": "Managed packages must pass security review to be distributed on AgentExchange.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://resources.docs.salesforce.com/latest/latest/en-us/sfdc/pdf/salesforce_packaging_guide.pdf",
+              "quote": "Secure Your Connected Apps and External Client Apps\n\nTo distribute managed packages, Salesforce Platform API solutions, or Marketing Cloud Engagement ..."
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "unreachable"
+        }
+      },
+      {
+        "item": "Eligible partner status",
+        "need": "required",
+        "claim": {
+          "text": "You must be an eligible partner before you can list.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://resources.docs.salesforce.com/latest/latest/en-us/sfdc/pdf/salesforce_packaging_guide.pdf",
+              "quote": "You must be an eligible partner with Salesforce and your app has to pass the security review.\n\nSecurity Review Required means you can't list it until ..."
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "unreachable"
+        }
+      }
+    ],
+    "gotchas": [
+      {
+        "text": "Salesforce allows only five active refresh tokens per user per connected app, so a sixth connection by the same user can revoke the oldest token.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/salesforce.md",
+            "quote": "](/images/kb/toolkits/salesforce/salesforce-external-client-app-settings.png)\n\n### Salesforce allows only five active refresh tokens per user per app\n\nSalesforce allows only five active refresh tokens per user per connected app. When the same Salesforce user connects a sixth time, Salesforce can revoke the oldest refresh token, which makes older Composio connected accounts fail with token errors. "
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "downgraded"
+      },
+      {
+        "text": "Composio says URL_NOT_RESET can occur when the My Domain subdomain was left at the default \"login\"; pass the org's correct subdomain.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/salesforce.md",
+            "quote": "### `URL_NOT_RESET` usually means Salesforce subdomain was not configured and defaulted to `login`\n\n`URL_NOT_RESET` can happen when the Salesforce org requires a specific My Domain value but the connection is using the generic `login` default or an incomplete subdomain. The default `login` value is fine for most Salesforce flows, but for org-specific failures recheck the Salesforce domain/subdomain values on the connection, pass the correct My Domain subdomain, and retry on the latest toolkit version if the issue was seen on an older pinned version.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "Composio's connection needs a Salesforce subdomain and the instance endpoint /services/data/v61.0.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/salesforce.md",
+            "quote": "You need your subdomain (e.g., `your-company.my`) and instance endpoint `/services/data/v61.0`. "
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      }
+    ],
+    "upcoming": [
+      {
+        "date": "2026-05-11",
+        "claim": {
+          "text": "A third-party guide says Salesforce set a May 11, 2026 deadline for four mandatory security controls on apps AppExchange partners ship, with enforcement beginning June 25, 2026.",
+          "level": "community",
+          "sources": [
+            {
+              "url": "https://aquiva.com/blog/mandatory-security-requirements-for-connected-apps-and-external-client-apps",
+              "quote": "# Mandatory Security Requirements for Connected Apps and External Client Apps Required by May 11, 2026\n\nSalesforce has set a firm May 11, 2026 deadlin..."
+            },
+            {
+              "url": "https://aquiva.com/blog/mandatory-security-requirements-for-connected-apps-and-external-client-apps",
+              "quote": "All four were due on every Connected App and External Client App an AppExchange partner ships by May 11, 2026, and Salesforce began enforcing on June ..."
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "date": "2026-11-30",
+        "claim": {
+          "text": "A third-party guide says the OAuth device flow is limited to local external client apps from 30 Nov 2026.",
+          "level": "community",
+          "sources": [
+            {
+              "url": "https://www.getclientell.com/salesforce-blogs/salesforce-connected-app-changes-spring-26",
+              "quote": "| 30 Nov 2026 | The OAuth device flow is limited to local External Client Apps.\n\n"
+            },
+            {
+              "url": "https://salesforcedictionary.com/blogs/salesforce-external-client-apps-migration-2026",
+              "quote": "**Winter '27** enforces the release update that retires the OAuth 2.0 Username-Password flow.\n\n"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      }
+    ],
+    "blockers": [
+      {
+        "text": "Salesforce Help says creating new connected apps is disabled by default for all orgs from Spring '26, and recommends external client apps.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://help.salesforce.com/s/articleView?language=en_US&id=release-notes.rn_security_identity_connected_app_creation_disabled.htm&amp=&amp=&release=260&type=5",
+            "quote": "**The ability to create new connected apps is disabled by default for all Salesforce orgs**. … **We recommend using external client apps for all new i..."
+          },
+          {
+            "url": "https://help.salesforce.com/s/articleView?language=en_US&id=release-notes.rn_security_identity_connected_app_creation_disabled.htm&amp=&amp=&release=260&type=5",
+            "quote": "**How:** With Spring '26, the ability to create connected apps is disabled. "
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "unreachable"
+      },
+      {
+        "text": "Salesforce Help says that in future releases Support will not be able to enable creation of new connected apps.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://help.salesforce.com/s/articleView?id=005228017&language=en_US&type=1",
+            "quote": "In future releases, Salesforce Support won’t be able to enable the creation of new connected apps.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "pending"
+      }
+    ],
+    "agent_can": [
+      {
+        "text": "A third-party guide says external client app credentials can be read through a REST endpoint under /services/data/v68.0/apps/oauth/credentials/{appId}.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://revecast.io/resources/salesforce-how-to/salesforce-connected-app-external-client-app/",
+            "quote": "An External Client App is several metadata types.\n\n"
+          },
+          {
+            "url": "https://revecast.io/resources/salesforce-how-to/salesforce-connected-app-external-client-app/",
+            "quote": "GET /services/data/v68.0/apps/oauth/credentials/{appId}\n\nGET /services/data/v68.0/apps/oauth/credentials/{appId}/{consumerId}?part=keyandsecret"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "downgraded"
+      }
+    ]
+  }
+}

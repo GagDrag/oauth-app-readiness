@@ -1,0 +1,458 @@
+{
+  "meta": {
+    "schema_version": 1,
+    "slug": "mailchimp",
+    "app": "Mailchimp",
+    "toolkit": "mailchimp",
+    "composio_status": "managed",
+    "badge": "agent_generated",
+    "checked_on": "2026-12-07",
+    "not_found": [
+      {
+        "section": "scopes",
+        "what": "Default scopes Composio requests, and the tier they fall in. The toolkit page was truncated before any auth or scope section, and Mailchimp OAuth reportedly has no scopes.",
+        "checked": [
+          "https://docs.composio.dev/toolkits/mailchimp.md"
+        ]
+      },
+      {
+        "section": "limited",
+        "what": "A limited stage with caps, warnings or throttling for outside users, and its timing.",
+        "checked": [
+          "https://mailchimp.com/developer/marketing/build/start-developing/set-up-an-oauth-app",
+          "https://mailchimp.com/developer/guides/how-to-use-oauth2/"
+        ]
+      },
+      {
+        "section": "unlimited",
+        "what": "How long it takes from the start to unlimited access, since no review was found. The docs show only instant self-service registration.",
+        "checked": [
+          "https://mailchimp.com/developer/marketing/build/start-developing/set-up-an-oauth-app"
+        ]
+      },
+      {
+        "section": "traction_gate",
+        "what": "A production review, verification or security assessment, its cost and duration, and any install or customer traction requirement.",
+        "checked": [
+          "https://mailchimp.com/developer/marketing/build/start-developing/set-up-an-oauth-app"
+        ]
+      },
+      {
+        "section": "listing",
+        "what": "Whether listing in a marketplace is required. The Integration Partner Program page was not read.",
+        "checked": [
+          "https://mailchimp.com/developer/integration-partner-program"
+        ]
+      },
+      {
+        "section": "customer_approval",
+        "what": "A customer-side admin approval requirement.",
+        "checked": [
+          "https://mailchimp.com/developer/marketing/build/start-developing/set-up-an-oauth-app"
+        ]
+      },
+      {
+        "section": "upcoming",
+        "what": "Dated upcoming changes to Mailchimp OAuth.",
+        "checked": [
+          "https://mailchimp.com/developer/release-notes"
+        ]
+      },
+      {
+        "section": "requirements",
+        "what": "Domain verification, business verification, privacy policy and video requirements in the official docs.",
+        "checked": [
+          "https://mailchimp.com/developer/marketing/build/start-developing/set-up-an-oauth-app"
+        ]
+      }
+    ],
+    "field_notes": [],
+    "official_domains": [
+      "mailchimp.com",
+      "login.mailchimp.com",
+      "admin.mailchimp.com",
+      "us1.admin.mailchimp.com",
+      "docs.composio.dev"
+    ],
+    "run": {
+      "model": "claude-sonnet-5-5",
+      "cost_usd": 0.1497575,
+      "seconds": 29.3
+    }
+  },
+  "body": {
+    "summary": {
+      "text": "Mailchimp's docs describe self-service OAuth app registration, and the pages read show no review step before other Mailchimp users can authorize an app. Composio's managed app is available today.",
+      "level": "unverified",
+      "sources": [
+        {
+          "url": "https://mailchimp.com/developer/marketing/build/start-developing/set-up-an-oauth-app",
+          "quote": "Search\n\n`/`\n\n[Tools](https://mailchimp.com/developer/tools)[Release Notes](https://mailchimp.com/developer/release-notes)[Sign Up](https://login.mailchimp.com/signup/)\n\n[Overview](https://mailchimp.com/developer/marketing)[Mailchimp core concepts](https://mailchimp.com/developer/marketing/concepts/how-mailchimp-works)[API core concepts](https://mailchimp.com/developer/marketing/api-concepts/api-structure)[Building with Mailchimp](https://mailchimp.com/developer/marketing/build/get-started/create-an-account)[API Reference](https://mailchimp.com/developer/marketing/api/root/list)\n\n[Skip to navigation](#fern-sidebar)\n\nOn this page\n\n- [What you’ll need](#what-youll-need)\n- [Register your application](#register-your-application)\n- [Implement the flow on your server](#implement-the-flow-on-your-server)\n- [Rotate a client secret](#rotate-a-client-secret)\n- [Next steps](#next-steps)\n\nScroll to top\n\n[Start developing](https://mailchimp.com/developer/marketing/build/start-developing/client-libraries-and-sdks)\n\n# Set up an OAuth app\n\nCopy page\n\nThis page walks through implementing OAuth 2 so your application can access the Marketing API on behalf of other Mailchimp users. "
+        },
+        {
+          "url": "https://mailchimp.com/developer/marketing/build/start-developing/set-up-an-oauth-app",
+          "quote": "Navigate to the [**Registered Apps page**](https://us1.admin.mailchimp.com/account/oauth2/) in your Mailchimp account\n2. "
+        }
+      ],
+      "checked_on": "2026-12-07",
+      "verify": "downgraded"
+    },
+    "tracks": [
+      {
+        "name": "Mailchimp OAuth app (Marketing API)",
+        "scopes": [],
+        "difficulty": "self_serve",
+        "cost_to_unlimited": "unknown",
+        "stages": {
+          "own_account": {
+            "band": "minutes",
+            "time": {
+              "text": "No review: opens once you register the app with a Mailchimp account",
+              "level": "unverified",
+              "sources": [
+                {
+                  "url": "https://mailchimp.com/developer/marketing/build/start-developing/set-up-an-oauth-app",
+                  "quote": "Search\n\n`/`\n\n[Tools](https://mailchimp.com/developer/tools)[Release Notes](https://mailchimp.com/developer/release-notes)[Sign Up](https://login.mailchimp.com/signup/)\n\n[Overview](https://mailchimp.com/developer/marketing)[Mailchimp core concepts](https://mailchimp.com/developer/marketing/concepts/how-mailchimp-works)[API core concepts](https://mailchimp.com/developer/marketing/api-concepts/api-structure)[Building with Mailchimp](https://mailchimp.com/developer/marketing/build/get-started/create-an-account)[API Reference](https://mailchimp.com/developer/marketing/api/root/list)\n\n[Skip to navigation](#fern-sidebar)\n\nOn this page\n\n- [What you’ll need](#what-youll-need)\n- [Register your application](#register-your-application)\n- [Implement the flow on your server](#implement-the-flow-on-your-server)\n- [Rotate a client secret](#rotate-a-client-secret)\n- [Next steps](#next-steps)\n\nScroll to top\n\n[Start developing](https://mailchimp.com/developer/marketing/build/start-developing/client-libraries-and-sdks)\n\n# Set up an OAuth app\n\nCopy page\n\nThis page walks through implementing OAuth 2 so your application can access the Marketing API on behalf of other Mailchimp users. "
+                },
+                {
+                  "url": "https://mailchimp.com/developer/marketing/build/start-developing/set-up-an-oauth-app",
+                  "quote": "Navigate to the [**Registered Apps page**](https://us1.admin.mailchimp.com/account/oauth2/) in your Mailchimp account\n2. "
+                }
+              ],
+              "checked_on": "2026-12-07",
+              "verify": "downgraded"
+            },
+            "conditions": []
+          },
+          "limited": {
+            "band": "not_applicable",
+            "time": {
+              "text": "No review step is listed between your own account and other Mailchimp users, so there is no limited stage",
+              "level": "unverified",
+              "sources": [
+                {
+                  "url": "https://mailchimp.com/developer/marketing/build/start-developing/set-up-an-oauth-app",
+                  "quote": "Search\n\n`/`\n\n[Tools](https://mailchimp.com/developer/tools)[Release Notes](https://mailchimp.com/developer/release-notes)[Sign Up](https://login.mailchimp.com/signup/)\n\n[Overview](https://mailchimp.com/developer/marketing)[Mailchimp core concepts](https://mailchimp.com/developer/marketing/concepts/how-mailchimp-works)[API core concepts](https://mailchimp.com/developer/marketing/api-concepts/api-structure)[Building with Mailchimp](https://mailchimp.com/developer/marketing/build/get-started/create-an-account)[API Reference](https://mailchimp.com/developer/marketing/api/root/list)\n\n[Skip to navigation](#fern-sidebar)\n\nOn this page\n\n- [What you’ll need](#what-youll-need)\n- [Register your application](#register-your-application)\n- [Implement the flow on your server](#implement-the-flow-on-your-server)\n- [Rotate a client secret](#rotate-a-client-secret)\n- [Next steps](#next-steps)\n\nScroll to top\n\n[Start developing](https://mailchimp.com/developer/marketing/build/start-developing/client-libraries-and-sdks)\n\n# Set up an OAuth app\n\nCopy page\n\nThis page walks through implementing OAuth 2 so your application can access the Marketing API on behalf of other Mailchimp users. "
+                },
+                {
+                  "url": "https://mailchimp.com/developer/marketing/build/start-developing/set-up-an-oauth-app",
+                  "quote": "Navigate to the [**Registered Apps page**](https://us1.admin.mailchimp.com/account/oauth2/) in your Mailchimp account\n2. "
+                }
+              ],
+              "checked_on": "2026-12-07",
+              "verify": "downgraded"
+            },
+            "conditions": []
+          },
+          "unlimited": {
+            "band": "minutes",
+            "time": {
+              "text": "No review: the official guide lists no review step before the app acts for other Mailchimp users",
+              "level": "unverified",
+              "sources": [
+                {
+                  "url": "https://mailchimp.com/developer/marketing/build/start-developing/set-up-an-oauth-app",
+                  "quote": "Search\n\n`/`\n\n[Tools](https://mailchimp.com/developer/tools)[Release Notes](https://mailchimp.com/developer/release-notes)[Sign Up](https://login.mailchimp.com/signup/)\n\n[Overview](https://mailchimp.com/developer/marketing)[Mailchimp core concepts](https://mailchimp.com/developer/marketing/concepts/how-mailchimp-works)[API core concepts](https://mailchimp.com/developer/marketing/api-concepts/api-structure)[Building with Mailchimp](https://mailchimp.com/developer/marketing/build/get-started/create-an-account)[API Reference](https://mailchimp.com/developer/marketing/api/root/list)\n\n[Skip to navigation](#fern-sidebar)\n\nOn this page\n\n- [What you’ll need](#what-youll-need)\n- [Register your application](#register-your-application)\n- [Implement the flow on your server](#implement-the-flow-on-your-server)\n- [Rotate a client secret](#rotate-a-client-secret)\n- [Next steps](#next-steps)\n\nScroll to top\n\n[Start developing](https://mailchimp.com/developer/marketing/build/start-developing/client-libraries-and-sdks)\n\n# Set up an OAuth app\n\nCopy page\n\nThis page walks through implementing OAuth 2 so your application can access the Marketing API on behalf of other Mailchimp users. "
+                },
+                {
+                  "url": "https://mailchimp.com/developer/marketing/build/start-developing/set-up-an-oauth-app",
+                  "quote": "Navigate to the [**Registered Apps page**](https://us1.admin.mailchimp.com/account/oauth2/) in your Mailchimp account\n2. "
+                }
+              ],
+              "checked_on": "2026-12-07",
+              "verify": "downgraded"
+            },
+            "conditions": []
+          }
+        },
+        "traction_gate": []
+      }
+    ],
+    "composio": {
+      "today": {
+        "text": "Use Composio's managed OAuth app for Mailchimp today. Composio lists it as available.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://mailchimp.com/developer/marketing/build/start-developing/set-up-an-oauth-app",
+            "quote": "Search\n\n`/`\n\n[Tools](https://mailchimp.com/developer/tools)[Release Notes](https://mailchimp.com/developer/release-notes)[Sign Up](https://login.mailchimp.com/signup/)\n\n[Overview](https://mailchimp.com/developer/marketing)[Mailchimp core concepts](https://mailchimp.com/developer/marketing/concepts/how-mailchimp-works)[API core concepts](https://mailchimp.com/developer/marketing/api-concepts/api-structure)[Building with Mailchimp](https://mailchimp.com/developer/marketing/build/get-started/create-an-account)[API Reference](https://mailchimp.com/developer/marketing/api/root/list)\n\n[Skip to navigation](#fern-sidebar)\n\nOn this page\n\n- [What you’ll need](#what-youll-need)\n- [Register your application](#register-your-application)\n- [Implement the flow on your server](#implement-the-flow-on-your-server)\n- [Rotate a client secret](#rotate-a-client-secret)\n- [Next steps](#next-steps)\n\nScroll to top\n\n[Start developing](https://mailchimp.com/developer/marketing/build/start-developing/client-libraries-and-sdks)\n\n# Set up an OAuth app\n\nCopy page\n\nThis page walks through implementing OAuth 2 so your application can access the Marketing API on behalf of other Mailchimp users. "
+          },
+          {
+            "url": "https://mailchimp.com/developer/marketing/build/start-developing/set-up-an-oauth-app",
+            "quote": "Navigate to the [**Registered Apps page**](https://us1.admin.mailchimp.com/account/oauth2/) in your Mailchimp account\n2. "
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "downgraded"
+      },
+      "move_when": {
+        "text": "Register your own app when you want your own app name and client credentials. Registration needs only a Mailchimp account.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://mailchimp.com/developer/marketing/build/start-developing/set-up-an-oauth-app",
+            "quote": "Search\n\n`/`\n\n[Tools](https://mailchimp.com/developer/tools)[Release Notes](https://mailchimp.com/developer/release-notes)[Sign Up](https://login.mailchimp.com/signup/)\n\n[Overview](https://mailchimp.com/developer/marketing)[Mailchimp core concepts](https://mailchimp.com/developer/marketing/concepts/how-mailchimp-works)[API core concepts](https://mailchimp.com/developer/marketing/api-concepts/api-structure)[Building with Mailchimp](https://mailchimp.com/developer/marketing/build/get-started/create-an-account)[API Reference](https://mailchimp.com/developer/marketing/api/root/list)\n\n[Skip to navigation](#fern-sidebar)\n\nOn this page\n\n- [What you’ll need](#what-youll-need)\n- [Register your application](#register-your-application)\n- [Implement the flow on your server](#implement-the-flow-on-your-server)\n- [Rotate a client secret](#rotate-a-client-secret)\n- [Next steps](#next-steps)\n\nScroll to top\n\n[Start developing](https://mailchimp.com/developer/marketing/build/start-developing/client-libraries-and-sdks)\n\n# Set up an OAuth app\n\nCopy page\n\nThis page walks through implementing OAuth 2 so your application can access the Marketing API on behalf of other Mailchimp users. "
+          },
+          {
+            "url": "https://mailchimp.com/developer/marketing/build/start-developing/set-up-an-oauth-app",
+            "quote": "Navigate to the [**Registered Apps page**](https://us1.admin.mailchimp.com/account/oauth2/) in your Mailchimp account\n2. "
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      "own_vs_managed": {
+        "text": "Your own app is not shown to be faster or less limited than the managed app, since registration is instant either way. Moving off the managed app forces every user to reconnect.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://mailchimp.com/developer/marketing/build/start-developing/set-up-an-oauth-app",
+            "quote": "Search\n\n`/`\n\n[Tools](https://mailchimp.com/developer/tools)[Release Notes](https://mailchimp.com/developer/release-notes)[Sign Up](https://login.mailchimp.com/signup/)\n\n[Overview](https://mailchimp.com/developer/marketing)[Mailchimp core concepts](https://mailchimp.com/developer/marketing/concepts/how-mailchimp-works)[API core concepts](https://mailchimp.com/developer/marketing/api-concepts/api-structure)[Building with Mailchimp](https://mailchimp.com/developer/marketing/build/get-started/create-an-account)[API Reference](https://mailchimp.com/developer/marketing/api/root/list)\n\n[Skip to navigation](#fern-sidebar)\n\nOn this page\n\n- [What you’ll need](#what-youll-need)\n- [Register your application](#register-your-application)\n- [Implement the flow on your server](#implement-the-flow-on-your-server)\n- [Rotate a client secret](#rotate-a-client-secret)\n- [Next steps](#next-steps)\n\nScroll to top\n\n[Start developing](https://mailchimp.com/developer/marketing/build/start-developing/client-libraries-and-sdks)\n\n# Set up an OAuth app\n\nCopy page\n\nThis page walks through implementing OAuth 2 so your application can access the Marketing API on behalf of other Mailchimp users. "
+          },
+          {
+            "url": "https://mailchimp.com/developer/marketing/build/start-developing/set-up-an-oauth-app",
+            "quote": "Navigate to the [**Registered Apps page**](https://us1.admin.mailchimp.com/account/oauth2/) in your Mailchimp account\n2. "
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "downgraded"
+      }
+    },
+    "cost": [],
+    "listing": [],
+    "customer_approval": [],
+    "steps": [
+      {
+        "actor": "you",
+        "stage": "own_account",
+        "time": "minutes",
+        "claim": {
+          "text": "Open the Registered Apps page, click Register An App, fill out the form and click Create.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://mailchimp.com/developer/marketing/build/start-developing/set-up-an-oauth-app",
+              "quote": "Search\n\n`/`\n\n[Tools](https://mailchimp.com/developer/tools)[Release Notes](https://mailchimp.com/developer/release-notes)[Sign Up](https://login.mailchimp.com/signup/)\n\n[Overview](https://mailchimp.com/developer/marketing)[Mailchimp core concepts](https://mailchimp.com/developer/marketing/concepts/how-mailchimp-works)[API core concepts](https://mailchimp.com/developer/marketing/api-concepts/api-structure)[Building with Mailchimp](https://mailchimp.com/developer/marketing/build/get-started/create-an-account)[API Reference](https://mailchimp.com/developer/marketing/api/root/list)\n\n[Skip to navigation](#fern-sidebar)\n\nOn this page\n\n- [What you’ll need](#what-youll-need)\n- [Register your application](#register-your-application)\n- [Implement the flow on your server](#implement-the-flow-on-your-server)\n- [Rotate a client secret](#rotate-a-client-secret)\n- [Next steps](#next-steps)\n\nScroll to top\n\n[Start developing](https://mailchimp.com/developer/marketing/build/start-developing/client-libraries-and-sdks)\n\n# Set up an OAuth app\n\nCopy page\n\nThis page walks through implementing OAuth 2 so your application can access the Marketing API on behalf of other Mailchimp users. "
+            },
+            {
+              "url": "https://mailchimp.com/developer/marketing/build/start-developing/set-up-an-oauth-app",
+              "quote": "Navigate to the [**Registered Apps page**](https://us1.admin.mailchimp.com/account/oauth2/) in your Mailchimp account\n2. "
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "own_account",
+        "time": "minutes",
+        "claim": {
+          "text": "Copy the client_id and client_secret after Create. The client_secret is shown only once.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://mailchimp.com/developer/marketing/build/start-developing/set-up-an-oauth-app",
+              "quote": "Search\n\n`/`\n\n[Tools](https://mailchimp.com/developer/tools)[Release Notes](https://mailchimp.com/developer/release-notes)[Sign Up](https://login.mailchimp.com/signup/)\n\n[Overview](https://mailchimp.com/developer/marketing)[Mailchimp core concepts](https://mailchimp.com/developer/marketing/concepts/how-mailchimp-works)[API core concepts](https://mailchimp.com/developer/marketing/api-concepts/api-structure)[Building with Mailchimp](https://mailchimp.com/developer/marketing/build/get-started/create-an-account)[API Reference](https://mailchimp.com/developer/marketing/api/root/list)\n\n[Skip to navigation](#fern-sidebar)\n\nOn this page\n\n- [What you’ll need](#what-youll-need)\n- [Register your application](#register-your-application)\n- [Implement the flow on your server](#implement-the-flow-on-your-server)\n- [Rotate a client secret](#rotate-a-client-secret)\n- [Next steps](#next-steps)\n\nScroll to top\n\n[Start developing](https://mailchimp.com/developer/marketing/build/start-developing/client-libraries-and-sdks)\n\n# Set up an OAuth app\n\nCopy page\n\nThis page walks through implementing OAuth 2 so your application can access the Marketing API on behalf of other Mailchimp users. "
+            },
+            {
+              "url": "https://mailchimp.com/developer/marketing/build/start-developing/set-up-an-oauth-app",
+              "quote": "Navigate to the [**Registered Apps page**](https://us1.admin.mailchimp.com/account/oauth2/) in your Mailchimp account\n2. "
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "own_account",
+        "time": "minutes",
+        "claim": {
+          "text": "A redirect URI is required and must be reachable by the user's browser. Use the default redirect URI from the auth fields on Composio's toolkit page and confirm the auth config form shows the same one.",
+          "level": "unverified",
+          "sources": [
+            {
+              "url": "https://mailchimp.com/developer/marketing/build/start-developing/set-up-an-oauth-app",
+              "quote": "Search\n\n`/`\n\n[Tools](https://mailchimp.com/developer/tools)[Release Notes](https://mailchimp.com/developer/release-notes)[Sign Up](https://login.mailchimp.com/signup/)\n\n[Overview](https://mailchimp.com/developer/marketing)[Mailchimp core concepts](https://mailchimp.com/developer/marketing/concepts/how-mailchimp-works)[API core concepts](https://mailchimp.com/developer/marketing/api-concepts/api-structure)[Building with Mailchimp](https://mailchimp.com/developer/marketing/build/get-started/create-an-account)[API Reference](https://mailchimp.com/developer/marketing/api/root/list)\n\n[Skip to navigation](#fern-sidebar)\n\nOn this page\n\n- [What you’ll need](#what-youll-need)\n- [Register your application](#register-your-application)\n- [Implement the flow on your server](#implement-the-flow-on-your-server)\n- [Rotate a client secret](#rotate-a-client-secret)\n- [Next steps](#next-steps)\n\nScroll to top\n\n[Start developing](https://mailchimp.com/developer/marketing/build/start-developing/client-libraries-and-sdks)\n\n# Set up an OAuth app\n\nCopy page\n\nThis page walks through implementing OAuth 2 so your application can access the Marketing API on behalf of other Mailchimp users. "
+            },
+            {
+              "url": "https://mailchimp.com/developer/marketing/build/start-developing/set-up-an-oauth-app",
+              "quote": "Navigate to the [**Registered Apps page**](https://us1.admin.mailchimp.com/account/oauth2/) in your Mailchimp account\n2. "
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "downgraded"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "unlimited",
+        "time": "minutes",
+        "claim": {
+          "text": "The official guide lists no review step before the app can access the Marketing API for other Mailchimp users.",
+          "level": "unverified",
+          "sources": [
+            {
+              "url": "https://mailchimp.com/developer/marketing/build/start-developing/set-up-an-oauth-app",
+              "quote": "Search\n\n`/`\n\n[Tools](https://mailchimp.com/developer/tools)[Release Notes](https://mailchimp.com/developer/release-notes)[Sign Up](https://login.mailchimp.com/signup/)\n\n[Overview](https://mailchimp.com/developer/marketing)[Mailchimp core concepts](https://mailchimp.com/developer/marketing/concepts/how-mailchimp-works)[API core concepts](https://mailchimp.com/developer/marketing/api-concepts/api-structure)[Building with Mailchimp](https://mailchimp.com/developer/marketing/build/get-started/create-an-account)[API Reference](https://mailchimp.com/developer/marketing/api/root/list)\n\n[Skip to navigation](#fern-sidebar)\n\nOn this page\n\n- [What you’ll need](#what-youll-need)\n- [Register your application](#register-your-application)\n- [Implement the flow on your server](#implement-the-flow-on-your-server)\n- [Rotate a client secret](#rotate-a-client-secret)\n- [Next steps](#next-steps)\n\nScroll to top\n\n[Start developing](https://mailchimp.com/developer/marketing/build/start-developing/client-libraries-and-sdks)\n\n# Set up an OAuth app\n\nCopy page\n\nThis page walks through implementing OAuth 2 so your application can access the Marketing API on behalf of other Mailchimp users. "
+            },
+            {
+              "url": "https://mailchimp.com/developer/marketing/build/start-developing/set-up-an-oauth-app",
+              "quote": "Navigate to the [**Registered Apps page**](https://us1.admin.mailchimp.com/account/oauth2/) in your Mailchimp account\n2. "
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "downgraded"
+        }
+      }
+    ],
+    "requirements": [
+      {
+        "item": "Mailchimp account",
+        "need": "required",
+        "claim": {
+          "text": "Registering an app needs only a Mailchimp account.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://mailchimp.com/developer/marketing/build/start-developing/set-up-an-oauth-app",
+              "quote": "Search\n\n`/`\n\n[Tools](https://mailchimp.com/developer/tools)[Release Notes](https://mailchimp.com/developer/release-notes)[Sign Up](https://login.mailchimp.com/signup/)\n\n[Overview](https://mailchimp.com/developer/marketing)[Mailchimp core concepts](https://mailchimp.com/developer/marketing/concepts/how-mailchimp-works)[API core concepts](https://mailchimp.com/developer/marketing/api-concepts/api-structure)[Building with Mailchimp](https://mailchimp.com/developer/marketing/build/get-started/create-an-account)[API Reference](https://mailchimp.com/developer/marketing/api/root/list)\n\n[Skip to navigation](#fern-sidebar)\n\nOn this page\n\n- [What you’ll need](#what-youll-need)\n- [Register your application](#register-your-application)\n- [Implement the flow on your server](#implement-the-flow-on-your-server)\n- [Rotate a client secret](#rotate-a-client-secret)\n- [Next steps](#next-steps)\n\nScroll to top\n\n[Start developing](https://mailchimp.com/developer/marketing/build/start-developing/client-libraries-and-sdks)\n\n# Set up an OAuth app\n\nCopy page\n\nThis page walks through implementing OAuth 2 so your application can access the Marketing API on behalf of other Mailchimp users. "
+            },
+            {
+              "url": "https://mailchimp.com/developer/marketing/build/start-developing/set-up-an-oauth-app",
+              "quote": "Navigate to the [**Registered Apps page**](https://us1.admin.mailchimp.com/account/oauth2/) in your Mailchimp account\n2. "
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "item": "Redirect URI",
+        "need": "required",
+        "claim": {
+          "text": "A redirect URI is required.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://mailchimp.com/developer/marketing/build/start-developing/set-up-an-oauth-app",
+              "quote": "Search\n\n`/`\n\n[Tools](https://mailchimp.com/developer/tools)[Release Notes](https://mailchimp.com/developer/release-notes)[Sign Up](https://login.mailchimp.com/signup/)\n\n[Overview](https://mailchimp.com/developer/marketing)[Mailchimp core concepts](https://mailchimp.com/developer/marketing/concepts/how-mailchimp-works)[API core concepts](https://mailchimp.com/developer/marketing/api-concepts/api-structure)[Building with Mailchimp](https://mailchimp.com/developer/marketing/build/get-started/create-an-account)[API Reference](https://mailchimp.com/developer/marketing/api/root/list)\n\n[Skip to navigation](#fern-sidebar)\n\nOn this page\n\n- [What you’ll need](#what-youll-need)\n- [Register your application](#register-your-application)\n- [Implement the flow on your server](#implement-the-flow-on-your-server)\n- [Rotate a client secret](#rotate-a-client-secret)\n- [Next steps](#next-steps)\n\nScroll to top\n\n[Start developing](https://mailchimp.com/developer/marketing/build/start-developing/client-libraries-and-sdks)\n\n# Set up an OAuth app\n\nCopy page\n\nThis page walks through implementing OAuth 2 so your application can access the Marketing API on behalf of other Mailchimp users. "
+            },
+            {
+              "url": "https://mailchimp.com/developer/marketing/build/start-developing/set-up-an-oauth-app",
+              "quote": "Navigate to the [**Registered Apps page**](https://us1.admin.mailchimp.com/account/oauth2/) in your Mailchimp account\n2. "
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "item": "App name, description and website",
+        "need": "depends",
+        "claim": {
+          "text": "A third-party guide (Alloy) says the form asks for an app name, description and website, and requires agreeing to Mailchimp's API Use Policy.",
+          "level": "unverified",
+          "sources": [
+            {
+              "url": "https://mailchimp.com/developer/marketing/build/start-developing/set-up-an-oauth-app",
+              "quote": "Search\n\n`/`\n\n[Tools](https://mailchimp.com/developer/tools)[Release Notes](https://mailchimp.com/developer/release-notes)[Sign Up](https://login.mailchimp.com/signup/)\n\n[Overview](https://mailchimp.com/developer/marketing)[Mailchimp core concepts](https://mailchimp.com/developer/marketing/concepts/how-mailchimp-works)[API core concepts](https://mailchimp.com/developer/marketing/api-concepts/api-structure)[Building with Mailchimp](https://mailchimp.com/developer/marketing/build/get-started/create-an-account)[API Reference](https://mailchimp.com/developer/marketing/api/root/list)\n\n[Skip to navigation](#fern-sidebar)\n\nOn this page\n\n- [What you’ll need](#what-youll-need)\n- [Register your application](#register-your-application)\n- [Implement the flow on your server](#implement-the-flow-on-your-server)\n- [Rotate a client secret](#rotate-a-client-secret)\n- [Next steps](#next-steps)\n\nScroll to top\n\n[Start developing](https://mailchimp.com/developer/marketing/build/start-developing/client-libraries-and-sdks)\n\n# Set up an OAuth app\n\nCopy page\n\nThis page walks through implementing OAuth 2 so your application can access the Marketing API on behalf of other Mailchimp users. "
+            },
+            {
+              "url": "https://mailchimp.com/developer/marketing/build/start-developing/set-up-an-oauth-app",
+              "quote": "Navigate to the [**Registered Apps page**](https://us1.admin.mailchimp.com/account/oauth2/) in your Mailchimp account\n2. "
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "downgraded"
+        }
+      }
+    ],
+    "gotchas": [
+      {
+        "text": "The client_secret is shown only once after you create the app.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://mailchimp.com/developer/marketing/build/start-developing/set-up-an-oauth-app",
+            "quote": "Search\n\n`/`\n\n[Tools](https://mailchimp.com/developer/tools)[Release Notes](https://mailchimp.com/developer/release-notes)[Sign Up](https://login.mailchimp.com/signup/)\n\n[Overview](https://mailchimp.com/developer/marketing)[Mailchimp core concepts](https://mailchimp.com/developer/marketing/concepts/how-mailchimp-works)[API core concepts](https://mailchimp.com/developer/marketing/api-concepts/api-structure)[Building with Mailchimp](https://mailchimp.com/developer/marketing/build/get-started/create-an-account)[API Reference](https://mailchimp.com/developer/marketing/api/root/list)\n\n[Skip to navigation](#fern-sidebar)\n\nOn this page\n\n- [What you’ll need](#what-youll-need)\n- [Register your application](#register-your-application)\n- [Implement the flow on your server](#implement-the-flow-on-your-server)\n- [Rotate a client secret](#rotate-a-client-secret)\n- [Next steps](#next-steps)\n\nScroll to top\n\n[Start developing](https://mailchimp.com/developer/marketing/build/start-developing/client-libraries-and-sdks)\n\n# Set up an OAuth app\n\nCopy page\n\nThis page walks through implementing OAuth 2 so your application can access the Marketing API on behalf of other Mailchimp users. "
+          },
+          {
+            "url": "https://mailchimp.com/developer/marketing/build/start-developing/set-up-an-oauth-app",
+            "quote": "Navigate to the [**Registered Apps page**](https://us1.admin.mailchimp.com/account/oauth2/) in your Mailchimp account\n2. "
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "After a client secret is rotated, requests signed with the old secret fail with a 401.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://mailchimp.com/developer/marketing/build/start-developing/set-up-an-oauth-app",
+            "quote": "Search\n\n`/`\n\n[Tools](https://mailchimp.com/developer/tools)[Release Notes](https://mailchimp.com/developer/release-notes)[Sign Up](https://login.mailchimp.com/signup/)\n\n[Overview](https://mailchimp.com/developer/marketing)[Mailchimp core concepts](https://mailchimp.com/developer/marketing/concepts/how-mailchimp-works)[API core concepts](https://mailchimp.com/developer/marketing/api-concepts/api-structure)[Building with Mailchimp](https://mailchimp.com/developer/marketing/build/get-started/create-an-account)[API Reference](https://mailchimp.com/developer/marketing/api/root/list)\n\n[Skip to navigation](#fern-sidebar)\n\nOn this page\n\n- [What you’ll need](#what-youll-need)\n- [Register your application](#register-your-application)\n- [Implement the flow on your server](#implement-the-flow-on-your-server)\n- [Rotate a client secret](#rotate-a-client-secret)\n- [Next steps](#next-steps)\n\nScroll to top\n\n[Start developing](https://mailchimp.com/developer/marketing/build/start-developing/client-libraries-and-sdks)\n\n# Set up an OAuth app\n\nCopy page\n\nThis page walks through implementing OAuth 2 so your application can access the Marketing API on behalf of other Mailchimp users. "
+          },
+          {
+            "url": "https://mailchimp.com/developer/marketing/build/start-developing/set-up-an-oauth-app",
+            "quote": "Navigate to the [**Registered Apps page**](https://us1.admin.mailchimp.com/account/oauth2/) in your Mailchimp account\n2. "
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "downgraded"
+      },
+      {
+        "text": "A third-party guide (Alloy) says Mailchimp has no traditional scopes, so OAuth apps get full account access.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://mailchimp.com/developer/marketing/build/start-developing/set-up-an-oauth-app",
+            "quote": "Search\n\n`/`\n\n[Tools](https://mailchimp.com/developer/tools)[Release Notes](https://mailchimp.com/developer/release-notes)[Sign Up](https://login.mailchimp.com/signup/)\n\n[Overview](https://mailchimp.com/developer/marketing)[Mailchimp core concepts](https://mailchimp.com/developer/marketing/concepts/how-mailchimp-works)[API core concepts](https://mailchimp.com/developer/marketing/api-concepts/api-structure)[Building with Mailchimp](https://mailchimp.com/developer/marketing/build/get-started/create-an-account)[API Reference](https://mailchimp.com/developer/marketing/api/root/list)\n\n[Skip to navigation](#fern-sidebar)\n\nOn this page\n\n- [What you’ll need](#what-youll-need)\n- [Register your application](#register-your-application)\n- [Implement the flow on your server](#implement-the-flow-on-your-server)\n- [Rotate a client secret](#rotate-a-client-secret)\n- [Next steps](#next-steps)\n\nScroll to top\n\n[Start developing](https://mailchimp.com/developer/marketing/build/start-developing/client-libraries-and-sdks)\n\n# Set up an OAuth app\n\nCopy page\n\nThis page walks through implementing OAuth 2 so your application can access the Marketing API on behalf of other Mailchimp users. "
+          },
+          {
+            "url": "https://mailchimp.com/developer/marketing/build/start-developing/set-up-an-oauth-app",
+            "quote": "Navigate to the [**Registered Apps page**](https://us1.admin.mailchimp.com/account/oauth2/) in your Mailchimp account\n2. "
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "downgraded"
+      },
+      {
+        "text": "The Composio toolkit page says some Mailchimp tools need at least the Mailchimp Essentials plan, and a free account may not be enough.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://mailchimp.com/developer/marketing/build/start-developing/set-up-an-oauth-app",
+            "quote": "Search\n\n`/`\n\n[Tools](https://mailchimp.com/developer/tools)[Release Notes](https://mailchimp.com/developer/release-notes)[Sign Up](https://login.mailchimp.com/signup/)\n\n[Overview](https://mailchimp.com/developer/marketing)[Mailchimp core concepts](https://mailchimp.com/developer/marketing/concepts/how-mailchimp-works)[API core concepts](https://mailchimp.com/developer/marketing/api-concepts/api-structure)[Building with Mailchimp](https://mailchimp.com/developer/marketing/build/get-started/create-an-account)[API Reference](https://mailchimp.com/developer/marketing/api/root/list)\n\n[Skip to navigation](#fern-sidebar)\n\nOn this page\n\n- [What you’ll need](#what-youll-need)\n- [Register your application](#register-your-application)\n- [Implement the flow on your server](#implement-the-flow-on-your-server)\n- [Rotate a client secret](#rotate-a-client-secret)\n- [Next steps](#next-steps)\n\nScroll to top\n\n[Start developing](https://mailchimp.com/developer/marketing/build/start-developing/client-libraries-and-sdks)\n\n# Set up an OAuth app\n\nCopy page\n\nThis page walks through implementing OAuth 2 so your application can access the Marketing API on behalf of other Mailchimp users. "
+          },
+          {
+            "url": "https://mailchimp.com/developer/marketing/build/start-developing/set-up-an-oauth-app",
+            "quote": "Navigate to the [**Registered Apps page**](https://us1.admin.mailchimp.com/account/oauth2/) in your Mailchimp account\n2. "
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "downgraded"
+      },
+      {
+        "text": "Mailchimp uses datacenter-specific API endpoints.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://mailchimp.com/developer/marketing/build/start-developing/set-up-an-oauth-app",
+            "quote": "Search\n\n`/`\n\n[Tools](https://mailchimp.com/developer/tools)[Release Notes](https://mailchimp.com/developer/release-notes)[Sign Up](https://login.mailchimp.com/signup/)\n\n[Overview](https://mailchimp.com/developer/marketing)[Mailchimp core concepts](https://mailchimp.com/developer/marketing/concepts/how-mailchimp-works)[API core concepts](https://mailchimp.com/developer/marketing/api-concepts/api-structure)[Building with Mailchimp](https://mailchimp.com/developer/marketing/build/get-started/create-an-account)[API Reference](https://mailchimp.com/developer/marketing/api/root/list)\n\n[Skip to navigation](#fern-sidebar)\n\nOn this page\n\n- [What you’ll need](#what-youll-need)\n- [Register your application](#register-your-application)\n- [Implement the flow on your server](#implement-the-flow-on-your-server)\n- [Rotate a client secret](#rotate-a-client-secret)\n- [Next steps](#next-steps)\n\nScroll to top\n\n[Start developing](https://mailchimp.com/developer/marketing/build/start-developing/client-libraries-and-sdks)\n\n# Set up an OAuth app\n\nCopy page\n\nThis page walks through implementing OAuth 2 so your application can access the Marketing API on behalf of other Mailchimp users. "
+          },
+          {
+            "url": "https://mailchimp.com/developer/marketing/build/start-developing/set-up-an-oauth-app",
+            "quote": "Navigate to the [**Registered Apps page**](https://us1.admin.mailchimp.com/account/oauth2/) in your Mailchimp account\n2. "
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "downgraded"
+      }
+    ],
+    "upcoming": [],
+    "blockers": [],
+    "agent_can": []
+  }
+}
