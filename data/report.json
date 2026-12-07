@@ -1551,8 +1551,17 @@
       "claim": "Own-account time for an OAuth App",
       "outcome": "corrected",
       "before": "About 5 to 20 minutes: fill one form, copy the client ID, generate a secret and paste both into Composio. GitHub has no wait.",
-      "after": "About 5 to 20 minutes: fill one form, copy the client ID, generate a secret and paste both into Composio. GitHub has no wait. Our attempt took 14 minutes from the Composio form to an active test connection.",
+      "after": "Our attempt took about 14 minutes from the Composio form to an active test connection: reading the form, registering the app, the secret, the auth config and the test connection.",
       "source": "#fn-github-2",
+      "checked_on": "2026-12-07"
+    },
+    {
+      "slug": "github",
+      "claim": "Sign in to Composio is your step",
+      "outcome": "corrected",
+      "before": "(not in the guide)",
+      "after": "Sign in to the Composio dashboard yourself. Our agent could not do this step.",
+      "source": "#fn-github-1",
       "checked_on": "2026-12-07"
     },
     {
@@ -1560,44 +1569,44 @@
       "claim": "Where the redirect URI and default scopes show",
       "outcome": "corrected",
       "before": "Read the default redirect URI and default scopes on Composio's GitHub toolkit page, and list the scopes your tools need. No login or secret is needed.",
-      "after": "Sign in to Composio and open Auth Configs, Create, GitHub, Your Own Credentials: the form shows the redirect URI and the default scopes. List the scopes your tools need.",
+      "after": "In a Composio session you are signed in to, switch from the consumer view to the Platform view, open your project, close the upsell pop-up, then open Auth Configs, Create, GitHub, OAuth 2.0, Your Own Credentials. The form shows the redirect URI and the default scopes.",
       "source": "#fn-github-2",
       "checked_on": "2026-12-07"
     },
     {
       "slug": "github",
       "claim": "Create the OAuth App form",
-      "outcome": "confirmed",
+      "outcome": "corrected",
       "before": "In Developer settings, create a new OAuth App with a name, homepage URL and the default redirect URI as the callback URL. You can add up to 10 callback URLs.",
-      "after": "In Developer settings, create a new OAuth App with a name, homepage URL and the default redirect URI as the callback URL. You can add up to 10 callback URLs.",
+      "after": "Open github.com/settings/applications/new and register a new OAuth App with an application name, a homepage URL and the redirect URI from the Composio form. The form takes several redirect URIs and has an \"Allow wildcard matching\" box.",
       "source": "#fn-github-3",
       "checked_on": "2026-12-07"
     },
     {
       "slug": "github",
-      "claim": "Expire user access tokens on by default",
-      "outcome": "confirmed",
+      "claim": "Expire user access tokens on",
+      "outcome": "corrected",
       "before": "Leave \"Expire user access tokens\" on. It is on by default when available.",
-      "after": "Leave \"Expire user access tokens\" on. It is on by default when available.",
+      "after": "Leave \"Expire user access tokens\" on. It was already ticked when the form opened.",
       "source": "#fn-github-3",
       "checked_on": "2026-12-07"
     },
     {
       "slug": "github",
       "claim": "Sudo check before the client secret",
-      "outcome": "confirmed",
+      "outcome": "corrected",
       "before": "Generate a client secret. GitHub asks you to confirm your password, passkey or 2FA first (sudo mode).",
-      "after": "Generate a client secret. GitHub asks you to confirm your password, passkey or 2FA first (sudo mode).",
+      "after": "Generate a client secret. GitHub asked for a passkey sign-in before making it, so this is your step.",
       "source": "#fn-github-4",
       "checked_on": "2026-12-07"
     },
     {
       "slug": "github",
       "claim": "Auth config with your own credentials",
-      "outcome": "confirmed",
+      "outcome": "corrected",
       "before": "In Composio, create a GitHub auth config with your own client ID and secret. Check that the redirect URI the form shows is the callback URL in the GitHub app, and remove the default scopes your tools do not need.",
-      "after": "In Composio, create a GitHub auth config with your own client ID and secret. Check that the redirect URI the form shows is the callback URL in the GitHub app, and remove the default scopes your tools do not need.",
-      "source": "#fn-github-2",
+      "after": "Paste the client ID and secret into the Composio auth config form, then save it. Ours showed as Custom, OAuth2, Enabled.",
+      "source": "#fn-github-4",
       "checked_on": "2026-12-07"
     },
     {
@@ -1611,56 +1620,65 @@
     },
     {
       "slug": "github",
-      "claim": "Agent fills the form in a signed-in browser",
+      "claim": "Composio dashboard shows the v1 redirect URI",
       "outcome": "corrected",
-      "before": "No API creates an OAuth App, so an agent needs a logged-in browser for the form (1 GitHub staff reply, 2019).",
-      "after": "No API creates an OAuth App (1 GitHub staff reply, 2019), but an agent can fill the form in a browser where you are already signed in. Ours registered the app with no prompt.",
-      "source": "#fn-github-3",
-      "checked_on": "2026-12-07"
-    },
-    {
-      "slug": "github",
-      "claim": "Sudo check needs a human",
-      "outcome": "confirmed",
-      "before": "Generating a client secret needs sudo mode, so a human may have to confirm a password, passkey or 2FA prompt.",
-      "after": "Generating a client secret needs sudo mode, so a human may have to confirm a password, passkey or 2FA prompt.",
-      "source": "#fn-github-4",
-      "checked_on": "2026-12-07"
-    },
-    {
-      "slug": "github",
-      "claim": "Composio dashboard still shows the v1 redirect URI",
-      "outcome": "corrected",
-      "before": "Register the redirect URI your Composio auth config shows, and make sure it matches oauth_redirect_uri exactly. Composio's docs name /api/v3/toolkits/auth/callback and call /api/v1/auth-apps/add a supported legacy callback.",
-      "after": "Register the redirect URI your Composio auth config shows, and make sure it matches oauth_redirect_uri exactly. Composio's docs name /api/v3/toolkits/auth/callback and call /api/v1/auth-apps/add a supported legacy callback. On 2026-12-07 the dashboard's GitHub form still showed /api/v1/auth-apps/add.",
+      "before": "(not in the guide)",
+      "after": "On 2026-12-07 Composio's dashboard form for GitHub showed the v1 redirect URI, /api/v1/auth-apps/add.",
       "source": "#fn-github-2",
       "checked_on": "2026-12-07"
     },
     {
       "slug": "github",
-      "claim": "Default scopes and what GitHub grants for them",
-      "outcome": "confirmed",
-      "before": "Composio's default GitHub scopes are repo, user, gist, notifications, project, workflow and codespace. GitHub's grant for them reads: full control of private repositories, codespaces and projects, update all user data and GitHub Actions workflows, create gists and access notifications. Remove the ones your tools do not need.",
-      "after": "Composio's default GitHub scopes are repo, user, gist, notifications, project, workflow and codespace. GitHub's grant for them reads: full control of private repositories, codespaces and projects, update all user data and GitHub Actions workflows, create gists and access notifications. Remove the ones your tools do not need.",
+      "claim": "Default scopes and the grant GitHub lists for them",
+      "outcome": "corrected",
+      "before": "(not in the guide)",
+      "after": "Composio's default GitHub scopes are repo, user, gist, notifications, project, workflow and codespace. After the test connection, GitHub's Authorized OAuth Apps page listed the grant as full control of private repositories, codespaces and projects, update all user data and Actions workflows, create gists and access notifications.",
       "source": "#fn-github-2",
       "checked_on": "2026-12-07"
     },
     {
       "slug": "github",
       "claim": "Connect Account asks no user ID",
-      "outcome": "confirmed",
-      "before": "The dashboard's Connect Account asks for no user ID: it opens GitHub's consent popup at once and stores the account under a generated user ID that starts with pg-test-.",
-      "after": "The dashboard's Connect Account asks for no user ID: it opens GitHub's consent popup at once and stores the account under a generated user ID that starts with pg-test-.",
+      "outcome": "corrected",
+      "before": "(not in the guide)",
+      "after": "Connect Account in the Composio dashboard asks for no user ID: it opens GitHub's Authorize popup at once and names the user pg-test- plus a random ID.",
       "source": "#fn-github-6",
       "checked_on": "2026-12-07"
     },
     {
       "slug": "github",
       "claim": "Delete revokes the token at GitHub",
-      "outcome": "confirmed",
-      "before": "Deleting a connected account in Composio offers \"Also revoke the token at GitHub\", ticked by default. With it ticked, the app left the user's Authorized OAuth Apps list at GitHub.",
-      "after": "Deleting a connected account in Composio offers \"Also revoke the token at GitHub\", ticked by default. With it ticked, the app left the user's Authorized OAuth Apps list at GitHub.",
+      "outcome": "corrected",
+      "before": "(not in the guide)",
+      "after": "Deleting a connected account in Composio offers \"Also revoke the token at GitHub\", ticked when the dialog opens. With it ticked, the app left the user's Authorized OAuth Apps list at GitHub while the OAuth App still existed.",
       "source": "#fn-github-7",
+      "checked_on": "2026-12-07"
+    },
+    {
+      "slug": "github",
+      "claim": "Agent registers the app in a signed-in browser",
+      "outcome": "corrected",
+      "before": "(not in the guide)",
+      "after": "Our agent registered the OAuth App by itself in a browser where the owner was already signed in to GitHub; nothing asked for a check.",
+      "source": "#fn-github-3",
+      "checked_on": "2026-12-07"
+    },
+    {
+      "slug": "github",
+      "claim": "Up to 10 callback URLs",
+      "outcome": "corrected",
+      "before": "In Developer settings, create a new OAuth App with a name, homepage URL and the default redirect URI as the callback URL. You can add up to 10 callback URLs.",
+      "after": "A GitHub OAuth App can have up to 10 callback URLs.",
+      "source": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/creating-an-oauth-app",
+      "checked_on": "2026-12-07"
+    },
+    {
+      "slug": "github",
+      "claim": "Remove the scopes you do not need",
+      "outcome": "corrected",
+      "before": "In Composio, create a GitHub auth config with your own client ID and secret. Check that the redirect URI the form shows is the callback URL in the GitHub app, and remove the default scopes your tools do not need.",
+      "after": "Composio's GitHub docs say to remove the default scopes your tools don't need.",
+      "source": "https://docs.composio.dev/toolkits/github.md",
       "checked_on": "2026-12-07"
     },
     {
@@ -6742,8 +6760,8 @@
     {
       "id": "github-3",
       "date": "2026-12-07",
-      "did": "Registered a new GitHub OAuth App with the Composio redirect URI, Device Flow off, expiring tokens on.",
-      "saw": "The agent did this alone: the owner was already signed in to GitHub and nothing asked for a check. The form now takes several redirect URIs and has an 'Allow wildcard matching' box.",
+      "did": "Opened github.com/settings/applications/new and registered a new GitHub OAuth App with an application name, a homepage URL and the Composio redirect URI, Device Flow off.",
+      "saw": "The agent did this alone: the owner was already signed in to GitHub and nothing asked for a check. 'Expire user access tokens' was already ticked when the form opened, and the agent left it on. The form now takes several redirect URIs and has an 'Allow wildcard matching' box.",
       "minutes": 2,
       "slug": "github"
     },
@@ -6751,7 +6769,7 @@
       "id": "github-4",
       "date": "2026-12-07",
       "did": "The owner generated the client secret and pasted the client ID and secret into the Composio form.",
-      "saw": "The agent could not do this alone: GitHub asked the owner to sign in again (a passkey) before making the secret, and the secret on screen is for the owner to copy. The secret is shown once. About 5 minutes; the clock also ran while the owner asked questions, which is left out.",
+      "saw": "The agent could not do this alone and did not look at the screen during it. The owner reported that GitHub asked for a passkey sign-in before making the secret, and the secret on screen is for the owner to copy. The minutes are an estimate: the clock ran 12 minutes, most of it the owner asking the agent questions, which is left out.",
       "minutes": 5,
       "slug": "github"
     },
@@ -6767,15 +6785,15 @@
       "id": "github-6",
       "date": "2026-12-07",
       "did": "Started a test connection from the auth config page with Connect Account.",
-      "saw": "The dashboard asked for no user ID: it opened GitHub's Authorize popup at once and named the user pg-test- plus a random ID. The agent could not do the consent click; the owner clicked Authorize. The connected account showed Active. GitHub listed the grant as full control of private repositories, codespaces and projects, update all user data and Actions workflows, create gists and access notifications.",
+      "saw": "The dashboard asked for no user ID: it opened GitHub's Authorize popup at once and named the user pg-test- plus a random ID. The agent could not do the consent click; the owner clicked Authorize. The connected account showed Active. Afterwards GitHub's Authorized OAuth Apps page listed the grant as full control of private repositories, codespaces and projects, update all user data and Actions workflows, create gists and access notifications.",
       "minutes": 3,
       "slug": "github"
     },
     {
       "id": "github-7",
       "date": "2026-12-07",
-      "did": "Cleanup: deleted the connected account (with 'Also revoke the token at GitHub' ticked), then the auth config, then the GitHub OAuth App.",
-      "saw": "The agent did this alone; GitHub asked for no check to delete the app. The app is gone from OAuth Apps and from Authorized OAuth Apps, Composio lists no auth config and no connected account, and the owner confirmed it on screen.",
+      "did": "Cleanup: deleted the connected account, then the auth config, then the GitHub OAuth App.",
+      "saw": "The agent did this alone. The dialog for deleting the connected account had 'Also revoke the token at GitHub' ticked when it opened, and the agent left it ticked. Right after that delete, while the OAuth App still existed, the app was gone from the owner's Authorized OAuth Apps list. GitHub asked for no check to delete the app. At the end the app is gone from OAuth Apps, Composio lists no auth config and no connected account, and the owner confirmed it on screen.",
       "minutes": 4,
       "slug": "github"
     }
