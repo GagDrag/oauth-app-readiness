@@ -3,7 +3,7 @@ import * as z from 'zod';
 import { claimsOf, type Claim, type Guide } from '../shared/guide';
 import { MODELS, costUsd } from './config';
 import { htmlToText } from './html';
-import { isPublicSuffix, officialDomains, under } from './levels';
+import { SHARED_HOSTING, isPublicSuffix, officialDomains, under } from './levels';
 import type { Deps, Sink } from './run';
 
 export type Outcome = 'supports' | 'partial' | 'contradicts' | 'unrelated' | 'unreachable';
@@ -54,7 +54,7 @@ export const flat = (s: string) =>
 const WORD = /[\p{L}\p{N}]+/gu;
 
 /** A page tokenised once (words as ids into its own vocabulary), so checking many quotes against it stays cheap. */
-type Page = { text: string; lower: string; ids: Int32Array; at: number[]; vocab: Map<string, number> };
+type Page = { text: string; lower: string; ids: Int32Array; at: number[]; end: number[]; vocab: Map<string, number> };
 
 function toPage(raw: string, chars = MAX_PAGE_CHARS): Page {
   const text = flat(raw).slice(0, chars);
@@ -62,13 +62,15 @@ function toPage(raw: string, chars = MAX_PAGE_CHARS): Page {
   const vocab = new Map<string, number>();
   const ids: number[] = [];
   const at: number[] = [];
+  const end: number[] = [];
   for (const m of lower.matchAll(WORD)) {
     let id = vocab.get(m[0]);
     if (id === undefined) vocab.set(m[0], (id = vocab.size));
     ids.push(id);
     at.push(m.index);
+    end.push(m.index + m[0].length);
   }
-  return { text, lower, ids: Int32Array.from(ids), at, vocab };
+  return { text, lower, ids: Int32Array.from(ids), at, end, vocab };
 }
 
 /**
@@ -76,11 +78,12 @@ function toPage(raw: string, chars = MAX_PAGE_CHARS): Page {
  * Fuzzy = the best window of the page, as many words long as the quote, holding at least 90% of the quote's words.
  * index is where the best match starts in the page text (-1 when there is no word in common), used to cut the excerpt.
  */
-function match(p: Page, quote: string): { found: boolean; index: number } {
+/** index and end: the stretch of page text that matched (the best window when the match fails). */
+function match(p: Page, quote: string): { found: boolean; index: number; end: number } {
   const q = flat(quote).toLowerCase();
-  if (!q) return { found: false, index: -1 };
+  if (!q) return { found: false, index: -1, end: -1 };
   const exact = p.lower.indexOf(q);
-  if (exact >= 0) return { found: true, index: exact };
+  if (exact >= 0) return { found: true, index: exact, end: exact + q.length };
 
   const need = new Int32Array(p.vocab.size);
   let qLen = 0;
@@ -91,11 +94,12 @@ function match(p: Page, quote: string): { found: boolean; index: number } {
     if (id !== undefined) need[id]++, present++;
   }
   // Cheap rejection: if under 90% of the quote's words are anywhere on the page, no window can hold them.
-  if (!qLen || present / qLen < FUZZY_PASS) return { found: false, index: -1 };
+  if (!qLen || present / qLen < FUZZY_PASS) return { found: false, index: -1, end: -1 };
   const have = new Int32Array(p.vocab.size);
   let overlap = 0;
   let best = 0;
   let bestAt = -1;
+  let bestEnd = -1;
   // Sliding window over page words; overlap = shared words, counting repeats at most as often as the quote has them.
   for (let i = 0; i < p.ids.length; i++) {
     const add = p.ids[i];
@@ -107,9 +111,10 @@ function match(p: Page, quote: string): { found: boolean; index: number } {
     if (overlap > best) {
       best = overlap;
       bestAt = p.at[Math.max(0, i - qLen + 1)];
+      bestEnd = p.end[i];
     }
   }
-  return { found: best / qLen >= FUZZY_PASS, index: bestAt };
+  return { found: best / qLen >= FUZZY_PASS, index: bestAt, end: bestEnd };
 }
 
 /** A search result quotes a page as Markdown blocks and "..." cuts joined together. Its pieces, without the word cut at each "...". */
@@ -123,12 +128,14 @@ function pieces(quote: string): string[] {
 
 /**
  * findQuote on the whole quote; failing that, on the pieces of a quote stitched from several passages.
- * parts: the text that was matched and where it starts, for the excerpts; the model is shown only these, never the whole stitched quote.
+ * parts: the page text that matched and where it starts, for the excerpts. The model is shown only these, never the agent's wording:
+ * a 90% fuzzy match can carry a word (a "not") that the page does not have.
  */
 export function findQuote(page: string | Page, quote: string): { found: boolean; index: number; parts: { text: string; at: number }[] } {
   const p = typeof page === 'string' ? toPage(page) : page;
   const whole = match(p, quote);
-  if (whole.found) return { ...whole, parts: [{ text: quote, at: whole.index }] };
+  const onPage = (m: { index: number; end: number }) => ({ text: p.text.slice(m.index, m.end), at: m.index });
+  if (whole.found) return { ...whole, parts: [onPage(whole)] };
   const none = { ...whole, parts: [] };
   const parts = pieces(quote);
   if (!parts.length || (parts.length === 1 && parts[0] === quote.trim())) return none;
@@ -136,7 +143,7 @@ export function findQuote(page: string | Page, quote: string): { found: boolean;
   const words = (s: string) => s.match(WORD)?.length ?? 0;
   // Every piece of MIN_PIECE_WORDS or more is on the page, in page order, and those pieces hold at least two thirds of the quote's words (shorter pieces are not checked).
   const ok = found.every((m, i) => m.found && (i === 0 || m.index > found[i - 1].index)) && 3 * found.reduce((n, m) => n + words(m.text), 0) >= 2 * words(quote);
-  return ok ? { found: true, index: found[0].index, parts: found.map(({ text, index }) => ({ text, at: index })) } : none;
+  return ok ? { found: true, index: found[0].index, parts: found.map(onPage) } : none;
 }
 
 /** Where the excerpt around a match starts and ends in the page text. */
@@ -193,26 +200,33 @@ async function readCapped(res: Response): Promise<string> {
 
 /** The registrable domain of a host, by shape (docs.a.example -> a.example, b.co.uk -> b.co.uk). */
 function site(host: string): string {
-  const labels = host.toLowerCase().split('.');
+  const h = host.toLowerCase().replace(/\.$/, ''); // "docs.a.example." is docs.a.example
+  const shared = SHARED_HOSTING.find((d) => h.endsWith('.' + d)); // each good.vercel.app has its own owner
+  if (shared) return h.slice(0, -shared.length - 1).split('.').pop() + '.' + shared;
+  const labels = h.split('.');
   const two = labels.slice(-2).join('.');
   return isPublicSuffix(two) ? labels.slice(-3).join('.') : two;
 }
 
-/** official: the guide's official domains; a redirect is followed only within the cited site or to one of them, so a login or parking page never stands in for the source. */
-export async function fetchText(url: string, fetch: Deps['fetch'], budget: { left: number }, official: string[] = []): Promise<{ url: string; text: string } | null> {
+/**
+ * official: the guide's official domains; a redirect is followed only within the cited site or to one of them, so a login or parking page never stands in for the source.
+ * null: the page could not be read. undefined: the request budget ran out first, so the page was never fetched in full (the claim stays "not checked").
+ */
+export async function fetchText(url: string, fetch: Deps['fetch'], budget: { left: number }, official: string[] = []): Promise<{ url: string; text: string } | null | undefined> {
   try {
     const signal = AbortSignal.timeout(FETCH_TIMEOUT_MS); // starts now, when this fetch really starts
     let res: Response | undefined;
     url = url.replace(/^http:/i, 'https:'); // a source cited over http is fetched over https, never in the clear
     for (let hop = 0; hop <= MAX_REDIRECTS; hop++) {
-      if (!fetchable(url) || budget.left <= 0) return null;
+      if (!fetchable(url)) return null;
+      if (budget.left <= 0) return undefined;
       budget.left--;
       res = await fetch(url, { headers: { 'user-agent': USER_AGENT, accept: 'text/html,text/plain', 'accept-language': 'en' }, redirect: 'manual', signal });
       const next = res.status >= 300 && res.status < 400 && res.headers.get('location');
       if (!next) break;
       await res.body?.cancel().catch(() => {}); // free the connection
       const to = new URL(next, url);
-      if (site(to.hostname) !== site(new URL(url).hostname) && !officialDomains(official).some((d) => under(to.hostname.toLowerCase(), d))) return null;
+      if (site(to.hostname) !== site(new URL(url).hostname) && !officialDomains(official).some((d) => under(to.hostname.toLowerCase().replace(/\.$/, ''), d))) return null;
       url = to.href;
       res = undefined;
     }
@@ -307,7 +321,7 @@ export async function verifyGuide(
   const toFetch = urls.filter((u) => !read.has(u)).slice(0, fetches);
   const budget = { left: requests };
   const fetched = await pool(toFetch, PARALLEL_FETCHES, (u) => fetchText(u, deps.fetch, budget, guide.meta.official_domains));
-  const refetched = new Map(toFetch.map((u, i) => [u, fetched[i] === null ? null : toPage(fetched[i].text, pageChars)]));
+  const refetched = new Map(toFetch.flatMap((u, i) => (fetched[i] === undefined ? [] : [[u, fetched[i] === null ? null : toPage(fetched[i].text, pageChars)] as const])));
 
   const outcome = new Map<number, Outcome>();
   const items: { id: string; claim: string; sources: { quotes: string[]; excerpt: string }[] }[] = [];

@@ -139,7 +139,7 @@
                   }
                 ],
                 "checked_on": "2026-12-07",
-                "verify": "unreachable"
+                "verify": "confirmed"
               }
             ]
           },
@@ -325,7 +325,7 @@
             }
           ],
           "checked_on": "2026-12-07",
-          "verify": "unreachable"
+          "verify": "downgraded"
         }
       },
       {
@@ -410,7 +410,7 @@
             }
           ],
           "checked_on": "2026-12-07",
-          "verify": "unreachable"
+          "verify": "confirmed"
         }
       },
       {
@@ -458,7 +458,7 @@
             }
           ],
           "checked_on": "2026-12-07",
-          "verify": "unreachable"
+          "verify": "confirmed"
         }
       },
       {
@@ -489,7 +489,7 @@
           }
         ],
         "checked_on": "2026-12-07",
-        "verify": "unreachable"
+        "verify": "confirmed"
       },
       {
         "text": "Adding scopes needs an App Update submission that lists the new scopes.",
@@ -501,7 +501,7 @@
           }
         ],
         "checked_on": "2026-12-07",
-        "verify": "unreachable"
+        "verify": "confirmed"
       },
       {
         "text": "If a new version changes the required scopes, users are prompted to re-authenticate.",
@@ -545,7 +545,7 @@
           }
         ],
         "checked_on": "2026-12-07",
-        "verify": "unreachable"
+        "verify": "confirmed"
       },
       {
         "text": "The SDK OAuth helpers always use the US hosts, so for EU workspaces you build the authorization URL and request the access token yourself.",
@@ -561,7 +561,7 @@
           }
         ],
         "checked_on": "2026-12-07",
-        "verify": "unreachable"
+        "verify": "confirmed"
       },
       {
         "text": "Private apps are not a substitute for pre-launch testing.",

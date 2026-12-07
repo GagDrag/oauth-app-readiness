@@ -277,7 +277,7 @@
             }
           ],
           "checked_on": "2026-12-07",
-          "verify": "unreachable"
+          "verify": "confirmed"
         }
       },
       {
@@ -394,7 +394,7 @@
             }
           ],
           "checked_on": "2026-12-07",
-          "verify": "unreachable"
+          "verify": "confirmed"
         }
       },
       {
@@ -417,7 +417,7 @@
     "gotchas": [
       {
         "text": "Wix warns that a duplicated site gets a new app instance without the consent flow, so users must reinstall to trigger consent and generate a refresh token.",
-        "level": "docs",
+        "level": "unverified",
         "sources": [
           {
             "url": "https://dev.wix.com/docs/build-apps/develop-your-app/auth/app-instances/about-app-instances",
@@ -425,7 +425,7 @@
           }
         ],
         "checked_on": "2026-12-07",
-        "verify": "unreachable"
+        "verify": "downgraded"
       },
       {
         "text": "Wix says it may audit app changes retroactively and also reviews live apps as it deems relevant.",
