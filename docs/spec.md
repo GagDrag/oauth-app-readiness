@@ -140,7 +140,7 @@ Both Sonnet calls send `fallbacks: "default"` with the server-side fallback beta
 | `GET /api/guides/:slug` | Guide JSON, or 404 |
 | `POST /api/generate` `{query, turnstile}` | Fresh cached guide → 200 `{slug, cached: true}`. Slug running → 409 `{slug}` (client polls the guide route every 5 s). Otherwise checks, then `text/event-stream`. |
 
-Checks, in order: query valid (400) → Turnstile siteverify (403) → cache: a ready guide younger than 30 days, or any hand-checked guide → running row younger than 10 min (409) → per-IP limit: 10 new guides per IP per day (429) → daily spend cap (503). The cap is `DAILY_SPEND_CAP_USD` (default 10). A run reserves 0.60 USD when it starts and records its real cost when it ends, so parallel runs cannot overshoot. Every refusal has a plain message, and cached guides always load.
+Checks, in order: query valid (400) → Turnstile siteverify (403) → cache: a ready guide younger than 30 days, or any hand-checked guide → running row younger than 10 min (409) → per-IP limit: 10 new guides per IP per day (429) → daily spend cap (503). The cap is `DAILY_SPEND_CAP_USD` (default 10; the var can only lower it, and the same goes for `IP_RUNS_PER_DAY`). A run reserves 0.60 USD when it starts and records its real cost when it ends, so parallel runs cannot overshoot. Every refusal has a plain message, and cached guides always load.
 
 D1 tables:
 

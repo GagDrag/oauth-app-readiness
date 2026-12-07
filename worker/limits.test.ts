@@ -52,8 +52,14 @@ describe('capUsd', () => {
     expect(capUsd('')).toBe(10);
     expect(capUsd('lots')).toBe(10);
   });
-  it('reads the env var', () => {
+  it('reads the env var from 0 to 10', () => {
     expect(capUsd('0.01')).toBe(0.01);
+    expect(capUsd('5')).toBe(5);
+    expect(capUsd('0')).toBe(0);
+    expect(capUsd('10')).toBe(10);
+  });
+  it('falls back to 10 for anything else, so the var can only make the cap stricter', () => {
+    for (const raw of ['11', '1000', '-1', 'abc', '', 'Infinity']) expect(capUsd(raw)).toBe(10);
   });
 });
 

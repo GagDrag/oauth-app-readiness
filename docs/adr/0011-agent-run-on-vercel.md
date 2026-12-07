@@ -1,6 +1,6 @@
 # The agent run moves to one free Vercel function; the Worker stays the front door
 
-Workers Free allows 10 ms of CPU per request. The agent run measured 70 to 305 ms per request on the deployed Worker (docs/measurements/cpu.md), and splitting it into one request per step (research, write, verify) still left every step 3 to 30 times over. Cloudflare did not kill those requests, but nothing above 10 ms is promised. The owner refused Workers Paid.
+Workers Free allows 10 ms of CPU per request. The agent run measured 29 to 305 ms per request on the deployed Worker (docs/measurements/cpu.md), and splitting it into one request per step (research, write, verify) still left every step 3 to 30 times over. Cloudflare did not kill those requests, but nothing above 10 ms is promised. The owner refused Workers Paid.
 
 So the run moves to one Node function on Vercel's Hobby plan (free, max duration 240 s of the 300 s Hobby allows). Everything else stays on Cloudflare: the browser still talks only to the Worker, which checks Turnstile, the per-IP limit, the daily cap and the reserve, then calls the function with a shared secret and pipes its event stream back without reading it. At the end of the run the function posts the result to an internal Worker route with the same secret, and sends done only after the Worker has saved it. D1 checks that guide (valid JSON, the run's slug, agent-made) so the Worker parses nothing.
 

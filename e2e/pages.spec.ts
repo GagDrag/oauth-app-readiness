@@ -6,16 +6,19 @@ import { headline, history, summarize } from '../web/report/summary';
 
 const report = Report.parse(data);
 
-test('home says live generation is not switched on yet and shows no broken widget', async ({ page }) => {
+test('home shows the generation status from /api/status and no broken widget', async ({ page, request }) => {
+  const status = (await (await request.get('/api/status')).json()) as { generation: string; reason: string; turnstile_site_key: string };
   const errors: string[] = [];
   page.on('pageerror', (e) => errors.push(e.message));
   await page.goto('/');
-  await expect(page.getByRole('status').filter({ hasText: 'not switched on yet' })).toBeVisible();
   await expect(page.locator('#library-caption')).toBeVisible();
+  const paused = page.getByRole('status').filter({ hasText: 'New guides are paused' });
+  if (status.generation === 'paused') await expect(paused).toContainText(status.reason || 'the daily spending cap is reached.');
+  else await expect(paused).toHaveCount(0);
+  // The bot check box is there exactly when the site has a key, and never shows its could-not-load message.
+  await expect(page.locator('.turnstile')).toHaveCount(status.turnstile_site_key ? 1 : 0);
+  if (!status.turnstile_site_key) await expect(page.locator('iframe')).toHaveCount(0);
   await expect(page.getByRole('alert')).toHaveCount(0);
-  // With no site key there is no bot check to render: no empty widget box, no challenge frame.
-  await expect(page.locator('.turnstile')).toHaveCount(0);
-  await expect(page.locator('iframe')).toHaveCount(0);
   expect(errors).toEqual([]);
 });
 
@@ -77,6 +80,10 @@ test('/method loads', async ({ page }) => {
   await page.goto('/method');
   await expect(page.getByRole('heading', { level: 1, name: 'How these guides are made' })).toBeVisible();
   await expect(page.getByRole('heading', { level: 2, name: 'Evidence levels' })).toBeVisible();
+  // The badge every guide carries is explained, and Hand-checked is kept apart from Tested by us.
+  await expect(page.getByRole('heading', { level: 2, name: 'Guide badges' })).toBeVisible();
+  await expect(page.getByRole('listitem').filter({ hasText: 'Hand-checked: agents, directed by a person' })).toContainText('not the same as Tested by us');
+  await expect(page.getByRole('listitem').filter({ hasText: 'Agent-generated:' })).toContainText('no person checked it against the sources');
 });
 
 test('an unknown guide shows the not-found message', async ({ page }) => {
