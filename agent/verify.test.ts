@@ -88,9 +88,9 @@ describe('findQuote', () => {
     expect(m.found).toBe(true);
     // A piece under 4 words ("App directory distribution") is not checked; the checked pieces come back with where they start.
     expect(m.parts).toEqual([
-      { text: '# How to share your app', at: 0 },
-      { text: '> All apps submitted for publication to the app directory must be shared to **Any workspace**', at: doc.indexOf('All apps') },
-    ]);
+      { text: 'How to share your app', at: 0 },
+      { text: 'All apps submitted for publication to the app directory must be shared to Any workspace', at: doc.indexOf('All apps') },
+    ]); // the page's own text, not the quote's Markdown
     const cut = 'Some text in between that the search result left ... publication to the app directory must be sha...';
     expect(findQuote(doc, cut).parts.map((p) => p.at)).toEqual([doc.indexOf('Some text'), doc.indexOf('publication')]); // the word cut at each "..." is dropped
   });
@@ -338,8 +338,11 @@ describe('verifyGuide', () => {
       const n = (url.match(/\/r/g) ?? []).length;
       return n >= 2 ? html(PAGE) : new Response(null, { status: 302, headers: { location: url + '/r' } });
     }) as typeof globalThis.fetch;
-    await verifyGuide(guideWith(urls), {}, () => {}, deps(fakeAnthropic(judge('supports')).anthropic, fetch3));
+    const { guide: out } = await verifyGuide(guideWith(urls), {}, () => {}, deps(fakeAnthropic(judge('supports')).anthropic, fetch3));
     expect(calls).toBe(20);
+    // A URL the request budget cut off was never fetched in full: its claim is "not checked", never "could not re-check".
+    expect(gotchas(out)).not.toContain('unreachable');
+    expect(gotchas(out)).toContain('pending');
   });
 
   it('keeps at most 5 page fetches in flight', async () => {
@@ -441,16 +444,30 @@ describe('verifyGuide', () => {
       if (url === 'https://docs.b.example/p') return to('https://login.other.example/signin'); // another site
       if (url === 'https://b.co.uk/p') return to('https://c.co.uk/p'); // same public suffix is not the same site
       if (url === 'https://old.d.example/p') return to('https://developer.official.example/p'); // the guide's official domain
+      if (url === 'https://good.vercel.app/p') return to('https://evil.vercel.app/p'); // shared hosting: another owner
+      if (url === 'https://docs.e.example./p') return to('https://evil.example./p'); // a trailing dot is the same host
       return html(PAGE);
     }) as typeof globalThis.fetch;
-    const g = guideWith(['https://docs.a.example/p', 'https://docs.b.example/p', 'https://b.co.uk/p', 'https://old.d.example/p']);
+    const g = guideWith(['https://docs.a.example/p', 'https://docs.b.example/p', 'https://b.co.uk/p', 'https://old.d.example/p', 'https://good.vercel.app/p', 'https://docs.e.example./p']);
     g.meta.official_domains = ['official.example'];
     const { guide: out } = await verifyGuide(g, {}, () => {}, deps(fakeAnthropic(judge('supports')).anthropic, fetch));
     expect(fetched).not.toContain('https://login.other.example/signin');
     expect(fetched).not.toContain('https://c.co.uk/p');
+    expect(fetched).not.toContain('https://evil.vercel.app/p');
+    expect(fetched).not.toContain('https://evil.example./p');
     expect(fetched).toContain('https://www.a.example/docs/p');
     expect(fetched).toContain('https://developer.official.example/p');
-    expect(gotchas(out)).toEqual(['confirmed', 'unreachable', 'unreachable', 'confirmed']);
+    expect(gotchas(out)).toEqual(['confirmed', 'unreachable', 'unreachable', 'confirmed', 'unreachable', 'unreachable']);
+  });
+
+  it('shows the model the page text that matched, not the agent wording (a fuzzy match can carry a "not" the page lacks)', async () => {
+    const page = '<p>' + 'Filler text about other things. '.repeat(20) + 'Apps listed in the public directory do require a review from our team before launch. ' + 'More filler text here. '.repeat(20) + '</p>';
+    const fetch = (async () => html(page)) as typeof globalThis.fetch;
+    const { anthropic, calls } = fakeAnthropic(judge('contradicts'));
+    await verifyGuide(guideWith(['https://a.example/1'], 'Apps listed in the public directory do not require a review from our team'), {}, () => {}, deps(anthropic, fetch));
+    const [quote] = calls[0][0].sources[0].quotes;
+    expect(quote).toContain('Apps listed in the public directory do require a review from our team');
+    expect(quote).not.toMatch(/\bnot\b/);
   });
 
   it('merges overlapping excerpts from the same page into one source', async () => {
