@@ -2,7 +2,7 @@
 // stubbed fetch, so no run starts and nothing is spent. Checks the progress panel shows at once, the finished state,
 // and that motion stays inside 150 to 250 ms and stops under prefers-reduced-motion.
 import { readFileSync } from 'node:fs';
-import { expect, test, type Page } from '@playwright/test';
+import { expect, test, type Locator, type Page } from '@playwright/test';
 
 const events = readFileSync('shared/fixtures/run-events.sample.jsonl', 'utf8')
   .split('\n')
@@ -111,8 +111,8 @@ test('a page the agent did not fetch reads in plain words, with its URL', async 
 });
 
 /** WCAG contrast of an element's text against the first background behind it that is not transparent. */
-const contrast = (page: Page, selector: string) =>
-  page.locator(selector).evaluate((el) => {
+const contrast = (target: Locator) =>
+  target.evaluate((el) => {
     const rgb = (c: string) => (c.match(/[\d.]+/g) ?? []).map(Number);
     const lum = (c: string) => {
       const [r, g, b] = rgb(c).slice(0, 3).map((v) => (v /= 255) <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4);
@@ -140,7 +140,7 @@ test('a run that found no sources offers Try again with readable text', async ({
   await expect(page.getByRole('alert')).toContainText('The research found no sources this time.');
   const button = page.getByRole('button', { name: 'Try again' });
   await expect(button).toBeVisible();
-  expect(await contrast(page, '.live-actions .btn')).toBeGreaterThanOrEqual(4.5);
+  expect(await contrast(button)).toBeGreaterThanOrEqual(4.5);
 });
 
 // Owner, before merge: under reduced motion the progress bar must not move. It stands still and fills a third per phase,
