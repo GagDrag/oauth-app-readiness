@@ -62,7 +62,7 @@ My merge rule for the hybrid asked for at least run 3's 27 key facts. On the sam
 
 ## How I used agents
 
-I designed and ran this project. I chose the problem framing, the evidence levels, the eval bar and the spend limits, and I decided the product questions that changed the result. A team of Claude Code agents did the research, code and checks, working from written specs: I approved the product spec, the tickets and the working rules; inside those, an orchestrating agent wrote each worker's brief from my instructions and ruled on smaller questions, and one of its rulings was wrong (see [docs/how-i-used-agents.md](docs/how-i-used-agents.md)). Pull requests #1 to #8 each had an independent reviewer agent. From #9 to #38, 17 of 29 went in on tests alone, among them the auth config fix to all 13 guides (#9), the agent brief rules (#10, #11), the writer-prompt fixes (#13), the 360 px layout fix (#14), worker changes (#17, #23, #25) and the daily-cap clamp (#31). From #39 on, every pull request had a reviewer except the 87 drafts (#44) and five docs-only ones: the worker specs (#54, #59, #63), the fresh-clone record (#61) and a docs cleanup (#66), the last two merged on my word. In all, 23 of the 66 merged pull requests had no reviewer and 43 had one. The drafts were checked another way. The verifier ran over all 87, and each is labelled "Agent draft, not hand-checked". A separate agent spot-checked 5 of them, 50 checks: 28 supported, 8 partly, 12 not supported and 2 contradicted. The later re-verify of 320 claims (#49) had a reviewer. The specs are in [docs/agents/specs/](docs/agents/specs/).
+I designed and ran this project. I chose the problem framing, the evidence levels, the eval bar and the spend limits, and I decided the product questions that changed the result. A team of Claude Code agents did the research, code and checks, working from written specs: I approved the product spec, the tickets and the working rules; inside those, an orchestrating agent wrote each worker's brief from my instructions and ruled on smaller questions, and one of its rulings was wrong (see [docs/how-i-used-agents.md](docs/how-i-used-agents.md)). Pull requests #1 to #8 each had an independent reviewer agent. From #9 to #38, 17 of 29 went in on tests alone, among them the auth config fix to all 13 guides (#9), the agent brief rules (#10, #11), the writer-prompt fixes (#13), the 360 px layout fix (#14), worker changes (#17, #23, #25) and the daily-cap clamp (#31). From #39 on, every pull request had a reviewer except the 87 drafts (#44) and five docs-only ones: the worker specs (#54, #59, #63), the fresh-clone record (#61) and a docs cleanup (#66), the last two merged on my word. In all, 23 of the 66 merged pull requests had no reviewer and 43 had one. The drafts were checked another way. The verifier ran over all 87, and each is labelled "Agent draft, not hand-checked". A separate agent spot-checked 5 of them, 50 checks: 28 supported, 8 partly, 12 not supported and 2 contradicted. The later re-verify of 320 claims (#49) had a reviewer. The agent briefs and tickets are kept out of the repo for length and are available on request.
 
 > **TO FILL (owner): recount the merged pull requests before submission.** Today: 66 merged, 43 reviewed, 23 test-merged only, not counting this pull request.
 
@@ -99,6 +99,36 @@ Tested on Node 24.22.3 only (both fresh-clone passes); `package.json` sets no mi
 Without an Anthropic key you can browse every guide, /report and /method. Only a new guide needs `ANTHROPIC_API_KEY`. `dev:fn` answers 404 to anything but a POST with the `RUN_SECRET` header, so port 8788 in a browser shows "Not found."
 
 Deploy the function prebuilt (`npm run build:fn`, then `npx vercel deploy --prebuilt --prod --yes`) so Vercel never gets `.dev.vars`. Tests: `npm test`, `npm run typecheck`, `bash scripts/secret-scan.sh`, and `npx playwright install chromium` then `npm run e2e`, which tests the live site; `BASE_URL=<the Local address> npm run e2e` tests your local one ([docs/e2e.md](docs/e2e.md)). Cap the eval, which spends real money: `npx tsx --env-file=.dev.vars eval/run.ts --max-usd 4`.
+
+## Where things are
+
+| Path | What it holds |
+|---|---|
+| README.md | This page |
+| GLOSSARY.md | The words the guides use, and what each means |
+| docs/spec.md | The product spec I approved |
+| docs/problem.md | The developer's problem, in one screen |
+| docs/TASK.md | Composio's brief, word for word, with my notes |
+| docs/how-i-used-agents.md | How I ran the agents and what reviews caught, in full |
+| docs/evidence.md | The evidence rules, the verifier, the hand-check and every eval run |
+| docs/demo.md | My demo script, about six minutes |
+| docs/redteam.md | 10 unfamiliar apps through the live flow |
+| docs/e2e.md | The browser tests and each run's result |
+| docs/fresh-clone.md | Two fresh-clone tests and the full-history secret scan |
+| docs/adr/ | 12 decision records |
+| docs/measurements/ | Measured runs: the first spike, the evals, the batch, CPU time |
+| docs/research/ | Research on the providers and on Composio's auth |
+| docs/runbooks/ | The runbook for the setup attempts |
+| data/ | The 13 hand-checked guides, field notes from the setup attempts, the hand-check logs, the batch list and its drafts, and the data behind /report |
+| worker/ | The Cloudflare Worker: the API, Turnstile, the limits and the database queries |
+| agent/ | The live agent: research call, writer call, verifier and prompts |
+| shared/ | The guide schema, run events and code the Worker, agent and site share |
+| web/ | The site's pages |
+| fn/ | The Node function that runs the agent |
+| eval/ | The eval harness, the judge and every result |
+| scripts/ | The batch, the report build, the secret scan and other one-off scripts |
+| e2e/ | Playwright tests against the site |
+| migrations/ | The database schema |
 
 ## Tests and checks
 

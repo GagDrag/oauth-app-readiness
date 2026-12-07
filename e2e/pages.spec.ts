@@ -209,7 +209,7 @@ test('/method loads', async ({ page }) => {
   );
   // Who built this, in the owner's words, and the verifier section the done banner links to.
   await expect(page.locator('h2:has-text("Who built this") + p')).toContainText('I designed and ran this project.');
-  await expect(page.locator('h2:has-text("Who built this") + p')).toContainText('The specs are in docs/agents/specs/.');
+  await expect(page.locator('h2:has-text("Who built this") + p')).toContainText('The agent briefs and tickets are kept out of the repo for length and are available on request.');
   await expect(page.locator('h2:has-text("Who built this") + p + p + ul > li')).toHaveCount(5);
   await expect(page.locator('#verifier')).toHaveText('The verifier');
 });
