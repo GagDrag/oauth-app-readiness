@@ -30,7 +30,7 @@ Run 1: 39.7 s to done, 0.164 USD, 17 of 26 claims verified. Run 2: 30.5 s, 0.182
 
 ## Conclusion
 
-Before, the agent cost the Worker 70 to 305 ms of CPU per request against a 10 ms limit.
+Before, the agent cost the Worker 29 to 305 ms of CPU per request against a 10 ms limit.
 After, each Worker request costs 2 to 4 ms; this is two runs, not a load test.
 
 ## Decision
