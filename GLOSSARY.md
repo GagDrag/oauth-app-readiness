@@ -111,7 +111,7 @@ How many of a guide's claims the verifier confirmed against the cited source, sh
 _Avoid_: Confidence, accuracy score, percentage without the counts
 
 **Verifier**:
-The second agent pass that re-fetches each cited page and checks that it supports the claim. It can only downgrade an evidence level.
+The second agent pass that re-fetches each cited page and checks that it supports the claim. It can only downgrade an evidence level. "Could not re-check" (verify value `unreachable`): the page did not load, or it no longer shows the quote; the level stays as it was.
 _Avoid_: Fact-checker, reviewer (collides with provider review)
 
 **Agent brief**:
