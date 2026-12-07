@@ -301,7 +301,7 @@
             }
           ],
           "checked_on": "2026-12-07",
-          "verify": "unreachable"
+          "verify": "confirmed"
         }
       }
     ],
@@ -337,7 +337,7 @@
     "agent_can": [
       {
         "text": "GitLab's docs list the Applications API for creating and managing OAuth 2 applications, so an agent could register the app through the API.",
-        "level": "docs",
+        "level": "unverified",
         "sources": [
           {
             "url": "https://docs.gitlab.com/integration/oauth_provider",
@@ -345,7 +345,7 @@
           }
         ],
         "checked_on": "2026-12-07",
-        "verify": "unreachable"
+        "verify": "downgraded"
       }
     ]
   }

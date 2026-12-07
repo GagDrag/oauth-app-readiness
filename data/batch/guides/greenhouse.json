@@ -456,7 +456,7 @@
         "date": "August 31, 2026",
         "claim": {
           "text": "Third-party sources say Greenhouse removed Harvest v1/v2 and their API keys on this date, so new builds need Harvest v3 OAuth.",
-          "level": "community",
+          "level": "unverified",
           "sources": [
             {
               "url": "https://www.scalekit.com/blog/greenhouse-mcp-vs-api",
@@ -464,7 +464,7 @@
             }
           ],
           "checked_on": "2026-12-07",
-          "verify": "unreachable"
+          "verify": "downgraded"
         }
       }
     ],

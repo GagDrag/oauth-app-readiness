@@ -263,7 +263,7 @@
                   }
                 ],
                 "checked_on": "2026-12-07",
-                "verify": "unreachable"
+                "verify": "confirmed"
               }
             ]
           }
@@ -566,7 +566,7 @@
       },
       {
         "text": "Avoid requesting a new sensitive scope before it is approved, because users then see the unverified app screen and the 100-user cap applies.",
-        "level": "docs",
+        "level": "unverified",
         "sources": [
           {
             "url": "https://support.google.com/cloud/answer/15549135?hl=en",
@@ -574,7 +574,7 @@
           }
         ],
         "checked_on": "2026-12-07",
-        "verify": "unreachable"
+        "verify": "downgraded"
       },
       {
         "text": "The \"App is blocked\" error usually happens when extra scopes beyond the defaults are added to the Composio-managed client.",
