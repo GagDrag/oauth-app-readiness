@@ -15,7 +15,7 @@ So the batch runs the 87 apps of `data/batch/list.json` in rank order, most-requ
 
 ## Why
 
-The brief asks for a library of about 100 guides. The eval gate was our own bar, added so we would not publish guides from an agent we had not measured. The agent is now measured, and the measurement is public. A labelled draft with its verified share tells the reader how far to trust it; an empty row tells them nothing.
+The brief asks for a library of about 100 guides. The eval gate was our own bar, added so we would not publish guides from an agent we had not measured. The agent is now measured, and the measurement is public. A labelled draft with its verified share tells the reader how many of the stated claims were confirmed against their sources, not how complete the guide is (the eval found 27 of 65 key facts stated); an empty row tells them nothing.
 
 ## Trade-offs
 

@@ -1,4 +1,4 @@
-# The library is 13 hand-checked guides plus 87 agent-generated ones, and the batch runs only after evals pass
+# The library is 13 hand-checked guides plus 87 agent-generated ones, and the batch runs only after evals pass (superseded in part by ADR 0012)
 
 _Superseded in part by ADR 0012 (2026-12-07): the batch runs although the eval failed, and its guides are labelled "Agent draft, not hand-checked". The rest stands._
 

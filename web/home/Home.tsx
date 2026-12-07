@@ -127,7 +127,7 @@ export default function Home() {
               <tbody key={heading}>
                 <tr>
                   <th scope="rowgroup" colSpan={5}>
-                    {heading}
+                    <span>{heading}</span>
                   </th>
                 </tr>
                 {group.map((r) => (

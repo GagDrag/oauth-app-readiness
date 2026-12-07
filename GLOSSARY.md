@@ -103,7 +103,7 @@ Says who stands behind a guide as a whole: Hand-checked (a person-directed pass 
 _Avoid_: Tier, quality label
 
 **Agent draft**:
-A guide with the Agent draft badge: the live agent wrote it and the verifier checked it, and no person checked it against the sources. Shown as "Agent draft, not hand-checked" (ADR 0012).
+A guide with the Agent draft badge: the live agent wrote it, the verifier re-checked the claims it could, and no person checked it against the sources. Shown as "Agent draft, not hand-checked" (ADR 0012).
 _Avoid_: Agent-generated guide (in user-facing text), generated guide, unverified guide (Unverified is an evidence level)
 
 **Verified share**:

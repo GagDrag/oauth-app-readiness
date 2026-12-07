@@ -1,6 +1,6 @@
 # T17: Batch generation
 
-**Lane:** none. **Depends on:** T16 passed; the master confirms the console limit and what is left. **Branch:** `t17-batch`.
+**Lane:** none. **Depends on:** T16 passed (since ADR 0012: T16 run; the owner decided on 2026-12-07 that the batch runs although the eval failed); the master confirms the console limit and what is left. **Branch:** `t17-batch`.
 
 ## Goal
 
@@ -30,7 +30,7 @@ claude-api.
 
 ## Must not
 
-Run before T16 passes. Cross the cap. Edit agent-generated guides by hand.
+Run before T16 passes (superseded by ADR 0012: run on the master's "go"). Cross the cap. Edit agent-generated guides by hand.
 
 ## Ground rules (every ticket)
 
