@@ -134,7 +134,8 @@
                 }
               ],
               "checked_on": "2026-12-07",
-              "verify": "no_source"
+              "verify": "no_source",
+              "card": "Our attempt took about 14 minutes to an active test connection."
             },
             "conditions": [
               {
@@ -153,7 +154,8 @@
               "level": "unverified",
               "sources": [],
               "checked_on": "2026-12-06",
-              "verify": "no_source"
+              "verify": "no_source",
+              "card": "GitHub has no user cap, no test-user list and no review for OAuth Apps."
             },
             "conditions": []
           },
@@ -164,7 +166,8 @@
               "level": "unverified",
               "sources": [],
               "checked_on": "2026-12-06",
-              "verify": "no_source"
+              "verify": "no_source",
+              "card": "Any GitHub user can authorize the app as soon as it exists."
             },
             "conditions": [
               {
@@ -201,7 +204,8 @@
               "level": "unverified",
               "sources": [],
               "checked_on": "2026-12-06",
-              "verify": "no_source"
+              "verify": "no_source",
+              "card": "About 10 to 30 minutes: register the app, choose permissions, generate a secret."
             },
             "conditions": []
           },
@@ -779,7 +783,7 @@
           }
         ],
         "checked_on": "2026-12-07",
-        "verify": "pending"
+        "verify": "confirmed"
       },
       {
         "text": "Composio's GitHub docs say to remove the default scopes your tools don't need.",
@@ -791,7 +795,7 @@
           }
         ],
         "checked_on": "2026-12-07",
-        "verify": "pending"
+        "verify": "confirmed"
       }
     ],
     "upcoming": [

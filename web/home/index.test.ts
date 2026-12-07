@@ -81,9 +81,10 @@ describe('scopeLine', () => {
     const more = mergeIndex([...guides, { ...guides[2], slug: 'asana', app: 'Asana' }], list);
     expect(scopeLine(more, [])).toMatch(/^4 apps: 2 hand-checked guides, 2 agent drafts,/);
   });
-  it('names setup attempts only once the constant lists them, and lists none today', () => {
-    expect(SETUP_ATTEMPTS).toEqual([]);
-    expect(scopeLine(rows)).not.toContain('setup attempts');
+  it('names the setup attempts the constant lists: GitHub today', () => {
+    expect(SETUP_ATTEMPTS).toEqual(['GitHub']);
+    expect(scopeLine(rows)).toBe('3 apps: 2 hand-checked guides, 1 agent drafts, a live agent for any other app, and a real setup attempt on GitHub.');
+    expect(scopeLine(rows, [])).not.toContain('setup attempt');
     expect(scopeLine(rows, ['GitHub', 'Google', 'Slack'])).toBe(
       '3 apps: 2 hand-checked guides, 1 agent drafts, a live agent for any other app, and real setup attempts on GitHub, Google and Slack.',
     );

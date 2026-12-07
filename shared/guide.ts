@@ -14,8 +14,9 @@ export const DraftClaim = z.strictObject({ text: z.string(), refs: z.array(z.str
 
 // Body is defined once over the claim shape. Keep it free of optional, nullable, recursive and length-limited fields:
 // bodyOf(DraftClaim) is sent to Claude as a structured-output schema (a test checks the emitted JSON Schema).
-export function bodyOf<C extends z.ZodType>(claim: C) {
-  const stage = z.strictObject({ band: Band, time: claim, conditions: z.array(claim) });
+// A stage's time can take its own claim shape (the stored Guide adds an optional card sentence; the writer's draft does not).
+export function bodyOf<C extends z.ZodType, T extends z.ZodType = C>(claim: C, time?: T) {
+  const stage = z.strictObject({ band: Band, time: (time ?? claim) as T, conditions: z.array(claim) });
   const track = z.strictObject({
     name: z.string(),
     scopes: z.array(z.string()),
@@ -84,10 +85,57 @@ export function claimsOf(guide: { body: unknown }): Found[] {
   return walk(guide.body, '/body');
 }
 
-export const Guide = z.strictObject({ meta: Meta, body: bodyOf(Claim) }).superRefine((g, ctx) => {
+const words = (s: string) => s.toLowerCase().match(/[\p{L}\p{N}'’+-]+/gu) ?? [];
+// A number or a negation belongs to the words after it ("not guaranteed", "10 weeks"), and a number also to a "to" before it ("2 to 3").
+const BINDS = /\d|^(?:not|no|never|without|none|nor)$|n['’]t$/;
+const JOINS = /^(?:to|and|or|than)$/;
+
+/**
+ * True when a card sentence is a cut of the claim text: every word of the card is in the text, in the same order, and no
+ * number or "not" is cut out of a phrase whose other words the card keeps ("not guaranteed" may not become "guaranteed").
+ * A kept number also keeps the word after it, its unit ("10 business days" may not become "10 days").
+ * Case and punctuation are ignored. Any way of lining the words up that keeps the rule will do.
+ */
+export function isCut(card: string, text: string): boolean {
+  const c = words(card);
+  const t = words(text);
+  const seen = new Map<string, boolean>();
+  // t[from..to) are dropped; t[from - 1] is kept when kept > 0, and t[to] is kept unless the card is used up.
+  const dropOk = (from: number, to: number, kept: number) => {
+    for (let k = from; k < to; k++) {
+      if (!BINDS.test(t[k])) continue;
+      if (k === to - 1 && kept < c.length) return false;
+      if (k === from && kept > 0 && JOINS.test(t[k - 1]) && /\d/.test(t[k])) return false;
+    }
+    return true;
+  };
+  // unit: t[j - 1] was a kept number, so t[j] must be kept next.
+  const go = (i: number, j: number, unit: boolean): boolean => {
+    const key = i + ',' + j + ',' + unit;
+    if (seen.has(key)) return seen.get(key)!;
+    let ok = false;
+    if (i === c.length) ok = !(unit && j < t.length) && dropOk(j, t.length, i);
+    else for (let p = j; p < (unit ? j + 1 : t.length) && !ok; p++) ok = t[p] === c[i] && dropOk(j, p, i) && go(i + 1, p + 1, /\d/.test(t[p]));
+    seen.set(key, ok);
+    return ok;
+  };
+  return c.length > 0 && go(0, 0, false);
+}
+
+/** A stage's time on a stored guide: a claim, plus on a hand-checked guide an optional card sentence, a cut of the claim (isCut) the verdict card shows on its own. */
+export const StageTime = Claim.extend({ card: z.string().trim().min(1).max(80).optional() });
+
+export const Guide = z.strictObject({ meta: Meta, body: bodyOf(Claim, StageTime) }).superRefine((g, ctx) => {
   const fail = (message: string) => ctx.addIssue({ code: 'custom', message });
   const notes = new Set(g.meta.field_notes.map((n) => n.id));
   if (g.body.tracks.length < 1 || g.body.tracks.length > 4) fail('a guide has 1 to 4 tracks');
+  for (const t of g.body.tracks)
+    for (const [k, s] of Object.entries(t.stages)) {
+      const card = s.time.card;
+      if (card === undefined) continue;
+      if (g.meta.badge !== 'hand_checked') fail(`${t.name} ${k}: only a hand-checked guide may hold a card sentence`);
+      if (!isCut(card, s.time.text)) fail(`${t.name} ${k}: the card sentence "${card}" must be a cut of the claim text`);
+    }
   for (const nf of g.meta.not_found) {
     if (nf.checked.length === 0 || !nf.checked.every(isHttp)) fail(`not_found "${nf.what}" must name at least one checked http(s) URL`);
   }

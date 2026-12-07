@@ -1,6 +1,6 @@
 // The words the UI shows for schema values (spec sections 4, 5 and GLOSSARY.md).
 import { claimsOf, verifiedShare, type Claim, type Guide, type Level, type Status, type Verify } from '../../shared/guide';
-import { isHttp } from './text';
+import { isHttp, oneLine } from './text';
 
 type Track = Guide['body']['tracks'][number];
 type Step = Guide['body']['steps'][number];
@@ -41,6 +41,26 @@ export const BAND_LABEL: Record<Track['stages']['own_account']['band'], string> 
   unknown: 'Unknown',
   not_applicable: 'No such stage',
 };
+type Band = Track['stages']['own_account']['band'];
+// A time that says nothing: the bare word "unknown", the "Not found." the assemble step stores for a blank, "n/a", "tbd".
+const SAYS_NOTHING = /^(?:unknown|not (?:known|found|stated|given|published)|n\/a|tbd|\?)?$/i;
+/** True when a stage's time text says nothing beyond its band (also when it only repeats the band's own word). */
+export const saysNothing = (text: string, band: Band) => {
+  const t = oneLine(text).replace(/[.!]+$/, '').toLowerCase();
+  return SAYS_NOTHING.test(t) || t === BAND_LABEL[band].toLowerCase();
+};
+/** What every view (card, stage list, Markdown) prints after a stage's band, so a band is never followed by "unknown" again. */
+export const NO_TIME = 'No source says how long this takes.';
+export const NO_CLOSER_TIME = 'No source gives a closer time.';
+/** A stage's time text as printed after its band: the text, or when it says nothing beyond the band, what is missing in plain
+ * words; '' for a stage that does not exist (the band "No such stage" says it all). */
+export const stageTime = (band: Band, text: string) => {
+  if (saysNothing(text, band)) return band === 'unknown' ? NO_TIME : band === 'not_applicable' ? '' : NO_CLOSER_TIME;
+  // A text that opens with the bare word ("unknown. A forum poster says ...") keeps only the rest.
+  return oneLine(text).replace(/^unknown\s*[:.;,-]\s+(\S)/i, (_, c: string) => c.toUpperCase());
+};
+/** A step's time as printed: '' when it says nothing, so no step reads "You must do unknown". */
+export const stepTime = (time: string) => (SAYS_NOTHING.test(oneLine(time).replace(/[.!]+$/, '')) ? '' : oneLine(time));
 export const STAGE_LABEL: Record<Step['stage'], string> = {
   own_account: 'Your own account',
   limited: 'Limited outside use',

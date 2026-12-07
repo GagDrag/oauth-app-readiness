@@ -10,6 +10,8 @@ const generated = (cost: number): Guide => {
   g.meta = { ...g.meta, badge: 'agent_generated', run: { model: 'm', cost_usd: cost, seconds: 1 } };
   // An agent guide never holds tested (ADR 0004): drop the field-note claims the hand-checked guide has.
   for (const { claim } of claimsOf(g)) if (claim.level === 'tested') Object.assign(claim, { level: 'unverified', sources: [], verify: 'no_source' });
+  // Nor a card sentence: only hand-checked guides carry one.
+  for (const t of g.body.tracks) for (const s of Object.values(t.stages)) delete s.time.card;
   return g;
 };
 const facts = [{ fact: 'f', why_it_matters: '', source: 'https://example.com' }];

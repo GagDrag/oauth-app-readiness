@@ -13,11 +13,13 @@ const SECTIONS = ['Verdict in full', 'Composio', 'Steps', 'Sources'];
 const measure = (page: Page) =>
   page.evaluate(() => {
     const card = document.querySelector('section.verdict')!.getBoundingClientRect();
+    const main = document.querySelector('section.verdict .verdict-main')!.getBoundingClientRect();
     const texts = (sel: string) => [...document.querySelectorAll(sel)].map((e) => (e.textContent ?? '').trim());
     const hrefs = (sel: string) => [...document.querySelectorAll(sel)].map((a) => a.getAttribute('href') ?? '');
     return {
       scrollY: window.scrollY,
       card: { left: card.left, top: card.top, right: card.right, bottom: card.bottom },
+      mainBottom: main.bottom,
       scrollWidth: document.documentElement.scrollWidth,
       clientWidth: document.documentElement.clientWidth,
       headings: texts('article.guide h2'),
@@ -39,7 +41,10 @@ function problems(m: Awaited<ReturnType<typeof measure>>, vp: { width: number; h
   const out: string[] = [];
   const px = (n: number) => `${Math.round(n)} px`;
   if (m.scrollY !== 0) out.push(`page opened scrolled to ${px(m.scrollY)}`);
-  const { left, top, right, bottom } = m.card;
+  const { left, top, right } = m.card;
+  // Part 2 gave every stage a short sentence on the card (the owner's request), so on a 640 px tall phone the Composio box may
+  // run past the fold; the answer itself (headline, difficulty, the three stages) must not. Taller screens show the whole card.
+  const bottom = vp.height < 700 ? m.mainBottom : m.card.bottom;
   if (left < 0 || top < 0 || right > vp.width || bottom > vp.height)
     out.push(`verdict card outside the first screen: left ${px(left)}, top ${px(top)}, right ${px(right)} of ${vp.width}, bottom ${px(bottom)} of ${vp.height}`);
   if (m.scrollWidth > m.clientWidth) out.push(`sideways scroll: page ${m.scrollWidth} px wide in a ${m.clientWidth} px viewport`);
@@ -105,6 +110,7 @@ test('a guide not in Composio, with an Unknown stage and unreadable sources, say
   g.meta.composio_status = 'not_in_composio';
   g.body.tracks[0].stages.own_account.band = 'unknown';
   g.body.tracks[0].stages.own_account.time.text = 'unknown';
+  delete (g.body.tracks[0].stages.own_account.time as { card?: string }).card; // a card sentence is a cut of the text it replaces
   const sourced = claimsOf(g as never).filter(({ claim }) => claim.sources.some((s) => s.url.startsWith('http')));
   sourced.forEach(({ claim }, i) => (claim.verify = i === 0 ? 'confirmed' : 'unreachable'));
   await page.route('**/api/guides/not_in_composio_e2e', (r) => r.fulfill({ json: g }));
@@ -116,10 +122,10 @@ test('a guide not in Composio, with an Unknown stage and unreadable sources, say
   await expect(page.getByText(sentence)).toHaveCount(2);
   await expect(card.locator('dl')).toHaveCount(0);
   await expect(page.getByText('Moving to your own OAuth app makes every connected user reconnect.')).toHaveCount(0);
-  // Item 6: the Unknown stage shows its band once, with no "unknown" under it.
+  // Item 6: the Unknown stage shows its band once, and says what is missing instead of "unknown".
   const own = card.locator('.stage').first();
   await expect(own.locator('.band')).toHaveText('Unknown');
-  await expect(own.locator('.stage-time')).toHaveCount(0);
+  await expect(own.locator('.stage-time')).toHaveText('No source says how long this takes.');
 });
 
 test('a managed app keeps its reconnect line in the card and the Composio section', async ({ page }) => {

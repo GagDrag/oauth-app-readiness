@@ -95,11 +95,10 @@ test('the line under the title counts the guides GET /api/guides returns, and fo
   // web/home/index.ts cannot load here (it reaches a JSON import without an attribute), so the line is spelled out.
   const line = (g: GuideRow[]) => {
     const hand = g.filter((r) => r.badge === 'hand_checked').length;
-    return `${g.length} apps: ${hand} hand-checked guides, ${g.length - hand} agent drafts, and a live agent for any other app.`;
+    return `${g.length} apps: ${hand} hand-checked guides, ${g.length - hand} agent drafts, a live agent for any other app, and a real setup attempt on GitHub.`;
   };
   await expect(page.locator('.scope')).toHaveText(line(guides));
   await expect(page.locator('.scope')).toContainText(`${guides.length} apps: ${guides.filter((g) => g.badge === 'hand_checked').length} hand-checked guides`);
-  await expect(page.locator('.scope')).not.toContainText('setup attempts');
   // One more agent draft from a live run: one more in the line.
   const extra = { ...guides[0], slug: 'scope_e2e', app: 'Scope e2e', badge: 'agent_generated' as const };
   await page.route('**/api/guides', (r) => r.fulfill({ json: [...guides, extra] }));

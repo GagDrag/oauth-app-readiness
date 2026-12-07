@@ -1,6 +1,7 @@
 // The guide page body (spec section 8): the verdict card on top, then every section with its evidence.
 // All guide text is rendered as React text (never HTML); only http(s) and #fn- URLs become links.
 import { createContext, Fragment, useContext, useEffect, useRef, useState } from 'react';
+import { toolkitUrl } from '../../shared/composio';
 import type { Claim, Guide } from '../../shared/guide';
 import { toAgentBrief } from '../lib/brief';
 import {
@@ -15,10 +16,13 @@ import {
   NEED_LABEL,
   NOT_IN_COMPOSIO,
   RECONNECT,
+  saysNothing,
   shareText,
   STAGE_LABEL,
   STAGES,
+  stageTime,
   STATUS_LABEL,
+  stepTime,
   SUMMARY_LABEL,
   VERIFY_LABEL,
 } from '../lib/labels';
@@ -27,22 +31,23 @@ import { firstSentence, hostOf, isFootnote, isHttp, officialSites, oneLine, quot
 import './guide.css';
 import './print.css';
 
+type Band = Guide['body']['tracks'][number]['stages']['own_account']['band'];
 const linkText = (url: string) => (isFootnote(url) ? `field note ${url.slice(4)}` : hostOf(url));
 const NBSP = String.fromCharCode(160);
-/** A stage's time text adds something unless it only repeats the band ("Unknown" over "unknown"). */
-const addsToBand = (text: string, band: string) => !['', band.toLowerCase()].includes(text.trim().replace(/\.$/, '').toLowerCase());
 /** The longest first sentence the verdict card shows, per field; a longer one is left to the section below, so the card
  * stays on the first screen at 360 x 640 without cutting a sentence. */
 const CARD_MAX = { summary: 250, composio: 120, stage: 80 };
 /**
  * A text on the verdict card: its first sentence when that is short enough, and a link to the section whenever the card does
  * not show the whole text, so no warning drops off without a cue. With `band`, a sentence that only repeats the band is left out.
+ * `short` is a hand-written cut of the text (a stage's card sentence), shown in place of the first sentence.
  */
-function CardText({ text, max, href, band = '' }: { text: string; max: number; href: string; band?: string }) {
+function CardText({ text, max, href, band, short }: { text: string; max: number; href: string; band?: Band; short?: string }) {
   const full = oneLine(text);
-  const first = firstSentence(full, max);
-  const shown = addsToBand(first, band) ? first : '';
-  const more = shown !== full && addsToBand(full, band);
+  const adds = (s: string) => (band ? !saysNothing(s, band) : s !== '');
+  const first = short ?? firstSentence(full, max);
+  const shown = adds(first) ? first : '';
+  const more = shown !== full && adds(full);
   return (
     <>
       {shown}
@@ -166,6 +171,15 @@ function Actions({ guide }: { guide: Guide }) {
       <button type="button" className="btn btn-quiet print" onClick={() => window.print()}>
         Print
       </button>
+      {/* Closed by default, one line high, so it does not push the guide down on a phone. */}
+      <details className="brief-help">
+        <summary>How to use the agent brief</summary>
+        <ol>
+          <li>Paste it as the first message to a coding agent, such as Claude Code or Codex.</li>
+          <li>The agent does the steps it can alone, in a browser or terminal you are already signed in to.</li>
+          <li>It stops and asks you at every sign-in, secret and review step, and waits until you say it is done.</li>
+        </ol>
+      </details>
       <span role="status" className="copy-status">
         {message}
       </span>
@@ -179,6 +193,8 @@ export default function GuideView({ guide, live = false }: { guide: Guide; live?
   const track = body.tracks[Math.min(trackIndex, body.tracks.length - 1)];
   const sources = [...new Set(collectUrls(guide))];
   const official = officialSites(meta.official_domains);
+  // Only an app you can connect through Composio today gets the link; a no-app toolkit needs no app of yours to start.
+  const start = ['managed', 'managed_caveat', 'own_app_needed'].includes(meta.composio_status) ? toolkitUrl(meta.toolkit) : undefined;
   const article = useRef<HTMLElement>(null);
   // "On this page": the sections this guide has, in page order (Miller: a long guide read in named chunks).
   const toc = (
@@ -253,9 +269,9 @@ export default function GuideView({ guide, live = false }: { guide: Guide; live?
               <li key={k} className={`stage band-${track.stages[k].band}`}>
                 <span className="stage-name">{STAGE_LABEL[k]}</span>
                 <strong className="band">{BAND_LABEL[track.stages[k].band]}</strong>
-                {addsToBand(track.stages[k].time.text, BAND_LABEL[track.stages[k].band]) && (
+                {stageTime(track.stages[k].band, track.stages[k].time.text) && (
                   <span className="stage-time">
-                    <CardText text={track.stages[k].time.text} max={CARD_MAX.stage} href="#sec-verdict" band={BAND_LABEL[track.stages[k].band]} />
+                    <CardText text={stageTime(track.stages[k].band, track.stages[k].time.text)} max={CARD_MAX.stage} href="#sec-verdict" band={track.stages[k].band} short={track.stages[k].time.card} />
                   </span>
                 )}
               </li>
@@ -283,6 +299,13 @@ export default function GuideView({ guide, live = false }: { guide: Guide; live?
               <CardLine claim={body.composio.own_vs_managed} draft={meta.badge !== 'hand_checked'} />
             </dd>
           </dl>
+          )}
+          {start && (
+            <p className="start">
+              <a href={start} rel="noopener noreferrer">
+                Start today on Composio<span className="visually-hidden">: the {meta.app} toolkit page</span>
+              </a>
+            </p>
           )}
           {meta.composio_status !== 'not_in_composio' && (
             <p className="narrow-only">
@@ -327,12 +350,14 @@ export default function GuideView({ guide, live = false }: { guide: Guide; live?
               {t.scopes.length > 0 && <> · Scopes: {t.scopes.join(', ')}</>}
             </p>
             <ul className="claims">
-              {STAGES.map((k) => (
+              {STAGES.map((k) => {
+                const text = stageTime(t.stages[k].band, t.stages[k].time.text);
+                return (
                 <li key={k}>
                   <strong>
-                    {STAGE_LABEL[k]} ({BAND_LABEL[t.stages[k].band]}):
+                    {STAGE_LABEL[k]} ({BAND_LABEL[t.stages[k].band]}){text ? ':' : '.'}
                   </strong>{' '}
-                  <ClaimView claim={t.stages[k].time} />
+                  {text && <ClaimView claim={{ ...t.stages[k].time, text }} />}
                   {t.stages[k].conditions.length > 0 && (
                     <ul className="claims">
                       {t.stages[k].conditions.map((c, j) => (
@@ -343,7 +368,8 @@ export default function GuideView({ guide, live = false }: { guide: Guide; live?
                     </ul>
                   )}
                 </li>
-              ))}
+                );
+              })}
               {t.traction_gate.map((c, j) => (
                 <li key={`t${j}`}>
                   <strong>Traction gate:</strong> <ClaimView claim={c} />
@@ -395,7 +421,7 @@ export default function GuideView({ guide, live = false }: { guide: Guide; live?
                   {steps.map((s, i) => (
                     <li key={i}>
                       <span className="step-head">
-                        <span className={`chip actor actor-${s.actor}`}>{ACTOR_LABEL[s.actor]}</span> <span className="time">{s.time}</span>
+                        <span className={`chip actor actor-${s.actor}`}>{ACTOR_LABEL[s.actor]}</span> <span className="time">{stepTime(s.time)}</span>
                       </span>{' '}
                       <span className="step-text">
                         <ClaimView claim={s.claim} />

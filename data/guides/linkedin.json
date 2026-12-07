@@ -105,7 +105,8 @@
                 }
               ],
               "checked_on": "2026-12-06",
-              "verify": "confirmed"
+              "verify": "confirmed",
+              "card": "Both products are Open Permissions: you add them yourself, with no review."
             },
             "conditions": [
               {
@@ -133,7 +134,8 @@
               "level": "unverified",
               "sources": [],
               "checked_on": "2026-12-06",
-              "verify": "no_source"
+              "verify": "no_source",
+              "card": "No user cap, test-user list or warning screen was found for these products."
             },
             "conditions": []
           },
@@ -244,7 +246,8 @@
                 }
               ],
               "checked_on": "2026-12-06",
-              "verify": "downgraded"
+              "verify": "downgraded",
+              "card": "No call works until LinkedIn approves the Development tier."
             },
             "conditions": [
               {

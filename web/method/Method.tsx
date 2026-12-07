@@ -90,7 +90,7 @@ export default function Method() {
         </li>
         {/* Source of 87: data/batch/list.json and docs/measurements/t17.md (87 of 87 written). */}
         <li>
-          The 87 agent drafts went up labelled "Agent draft, not hand-checked", although the agent does not yet meet my eval bar (<a href={`${DOCS_URL}adr/0012-batch-runs-without-the-eval-gate.md`}>ADR 0012</a>).
+          The 87 drafts from the batch went up labelled "Agent draft, not hand-checked", although the agent does not yet meet my eval bar (<a href={`${DOCS_URL}adr/0012-batch-runs-without-the-eval-gate.md`}>ADR 0012</a>).
         </li>
         <li>
           Every guide with a managed app warns that moving to your own OAuth app makes every connected user reconnect: the decision is{' '}

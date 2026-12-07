@@ -40,16 +40,16 @@ export function mergeIndex(guides: GuideRow[], list: ListEntry[]): IndexRow[] {
   ];
 }
 
-/** Providers where a real, logged setup attempt is done; the home line names them only once this list has any.
- * Switch one on by adding its name here, e.g. 'GitHub', 'Google', 'Slack' (none is done yet, so the clause stays off). */
-export const SETUP_ATTEMPTS: string[] = [];
+/** Providers where a real, logged setup attempt is done (data/field-notes); the home line names them only once this list has any.
+ * Add a provider here when its attempt is merged (Google and Slack are not done yet). */
+export const SETUP_ATTEMPTS: string[] = ['GitHub'];
 
 /** The line under the home title: the library's scope, counted from the guides GET /api/guides returned, so it grows with every run. */
 export function scopeLine(rows: IndexRow[], attempts: string[] = SETUP_ATTEMPTS): string {
   const hand = rows.filter((r) => r.badge === 'hand_checked').length;
   const drafts = rows.filter((r) => r.badge === 'agent_generated').length;
   const and = (xs: string[]) => (xs.length > 1 ? `${xs.slice(0, -1).join(', ')} and ${xs.at(-1)}` : xs.join(''));
-  const parts = [`${hand} hand-checked guides`, `${drafts} agent drafts`, 'a live agent for any other app', ...(attempts.length ? [`real setup attempts on ${and(attempts)}`] : [])];
+  const parts = [`${hand} hand-checked guides`, `${drafts} agent drafts`, 'a live agent for any other app', ...(attempts.length ? [`${attempts.length === 1 ? 'a real setup attempt' : 'real setup attempts'} on ${and(attempts)}`] : [])];
   return `${hand + drafts} apps: ${parts.slice(0, -1).join(', ')}, and ${parts.at(-1)}.`;
 }
 

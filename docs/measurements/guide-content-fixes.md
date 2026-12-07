@@ -67,3 +67,22 @@ The review of pull request #53 found that the new own_account rule let silence c
 - Verifier: TikTok Ads 11 of 23 confirmed (7 downgraded, 5 could not re-check, 2 pages unreadable); Webex 16 of 24 confirmed (7 downgraded, 1 could not re-check).
 - Composio steps: TikTok Ads and Webex are managed, so the toolkit-page redirect step stays, as it should.
 - Cost and time: TikTok Ads 0.172 USD, 38.2 s; Webex 0.272 USD, 62.1 s (more fetches than its earlier run). Follow-up spend 0.444 USD, out of the 0.48 USD left. Total for this pull request about 1.47 USD of 1.50.
+
+## Part 2 (7 Dec): one rule for times that say nothing, card sentences, the two pending GitHub claims
+
+What ran, all local with the key from the main checkout, nothing remote:
+
+| Run | What | Result | USD | Seconds |
+|---|---|---|---|---|
+| `scripts/verify-guide.ts data/guides/github.json --write --pending --all` (new flag `--pending`: only claims at verify "pending" are judged) | gotchas 11 (up to 10 callback URLs) and 12 (remove default scopes) | both confirmed | 0.0007 | 4.9 |
+| `scripts/run-guide.ts Withings` (not in Composio, not in the library) | research, writer, verifier on the part 1 and part 2 code | 16 of 20 confirmed; see below | 0.347 | 69.2 |
+
+Total 0.348 USD of the 0.60 USD allowed. A second live run would have passed the limit, so there is one.
+
+Withings, fresh agent output (claude-sonnet-5-5): bands minutes / minutes / unknown; time texts "Opens once you create the application in the developer dashboard; Withings says there are no prerequisites.", "A third-party CLI project says a free app is limited to 10 users until Withings reviews it.", "No time is given for the Withings app review."; step times minutes, minutes, minutes, "" (a wait with no known time); no step names Composio, a toolkit page, an auth config or a managed app. No stage time is a bare "unknown", and no step time either, so the page, the Markdown and the brief print no "unknown" after a band or an actor.
+
+Confirmed share of the hand-checked guides (data/guides, claims with an http(s) source): 459 of 641 before, 461 of 641 after (GitHub 26 of 33 before, 28 of 33 after). `npx tsx scripts/build-report.ts` gives the same data/report.json (621 hand checks; the report holds no verifier counts).
+
+Stored guides, read only: the 100 files in data/guides and data/batch/guides, agent/fixtures/guide-procore-live.json and the live Procore guide (GET /api/guides/procore on the live site, 200). Before: 93 stage times are the bare word "unknown" under an Unknown band, 2 under No such stage (paypal), 191 step times are "unknown" and 2 "not published". With the shared rule (web/lib/labels.ts `stageTime`, `stepTime`) none of them prints a band or an actor followed by "unknown" on the page, in the Markdown or in the brief: a test over every stored file checks it (web/guide/GuideView.test.ts), and it passed once with the live Procore JSON added.
+
+Composio toolkit pages: GET https://docs.composio.dev/toolkits/<toolkit> for the 92 library guides whose status is managed, managed with a caveat or own OAuth app needed: 92 of 92 returned 200. The other 8 are no-app toolkits and get no link. The first review of #53 found /toolkits/procore is 404.

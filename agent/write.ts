@@ -80,7 +80,9 @@ export function plainUnknowns(draft: GuideDraft): GuideDraft {
   type Stage = GuideDraft['tracks'][number]['stages']['own_account'];
   const stage = (s: Stage): Stage => {
     if (s.band === 'not_applicable') return s;
-    const text = BARE_UNKNOWN.test(s.time.text) || (s.band === 'unknown' && !s.time.text.trim()) ? 'unknown' : s.time.text.replace(/^\s*unknown\s*[:.;,-]\s+(\S)/i, (_, c: string) => c.toUpperCase());
+    // Only an unknown band gets the word; any other band's blank is stored as "Not found." (assemble), and the page says what is missing.
+    const bare = BARE_UNKNOWN.test(s.time.text) || !s.time.text.trim();
+    const text = bare ? (s.band === 'unknown' ? 'unknown' : '') : s.time.text.replace(/^\s*unknown\s*[:.;,-]\s+(\S)/i, (_, c: string) => c.toUpperCase());
     return { ...s, time: { ...s.time, text } };
   };
   return {
@@ -101,7 +103,8 @@ const RULED_OUT: Record<Status, RegExp | undefined> = {
   not_in_composio: /composio|toolkit page|auth config|managed (oauth )?app/i,
 };
 // Saying there is none is not naming one: "Composio has no managed OAuth app, so create your own".
-const NEGATED = /\b(?:no|not|without)\s+(?:(?:a|an|any|the)\s+)?(?:composio[- ]?)?managed(?:\s+oauth)?(?:\s+app)?\b|\bnot (?:in|on) composio\b/gi;
+const NEGATED =
+  /\b(?:no|not|without|lacks?|(?:does|do|did)(?: not|n['’]t)(?:\s+(?:offer|provide|have|ship|include))?)\s+(?:(?:a|an|any|the)\s+)?(?:composio[- ]?)?managed(?:\s+oauth)?(?:\s+app)?\b|\b(?:composio[- ]?)?managed(?:\s+oauth)?\s+app\s+(?:is|are)(?:\s+not|n['’]t)\s+(?:available|offered|provided)\b|\bnot (?:in|on) composio\b/gi;
 
 /**
  * Drops every step that names what the app's Composio status rules out. The whole step goes: its other sentences can
