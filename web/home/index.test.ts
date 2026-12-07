@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { filterIndex, mergeIndex, type GuideRow, type ListEntry } from './index';
+import { filterIndex, libraryMatch, mergeIndex, type GuideRow, type IndexRow, type ListEntry } from './index';
 
 const guides: GuideRow[] = [
   { slug: 'github', app: 'GitHub', badge: 'hand_checked', difficulty: 'self_serve', composio_status: 'managed', verified: { n: 20, m: 28 }, checked_on: '2026-12-06' },
@@ -37,8 +37,40 @@ describe('filterIndex', () => {
     expect(filterIndex(rows, { difficulty: '', status: 'own_app_needed' }).map((r) => r.slug)).toEqual(['airtable', 'attio']);
   });
 
+  it('narrows by the text typed in the search box, in the app name or the slug', () => {
+    expect(filterIndex(rows, { difficulty: '', status: '', text: ' GIT ' }).map((r) => r.slug)).toEqual(['github']);
+    expect(filterIndex(rows, { difficulty: '', status: '', text: 'a' }).map((r) => r.slug)).toEqual(['gmail', 'airtable', 'asana', 'attio']);
+    expect(filterIndex(rows, { difficulty: '', status: '', text: 'pipedrive' })).toEqual([]);
+  });
+
+  it('shows the app a URL or alias stands for, as the Worker reads it', () => {
+    expect(filterIndex(rows, { difficulty: '', status: '', text: 'https://mail.google.com/mail' }).map((r) => r.slug)).toEqual(['gmail']);
+    expect(filterIndex(rows, { difficulty: '', status: '', text: 'google' }).map((r) => r.slug)).toEqual(['gmail']);
+    expect(filterIndex(rows, { difficulty: '', status: '', text: 'asana.com' }).map((r) => r.slug)).toEqual(['asana']);
+  });
+
   it('combines both filters', () => {
     expect(filterIndex(rows, { difficulty: 'heavy_review', status: 'managed_caveat' }).map((r) => r.slug)).toEqual(['gmail']);
     expect(filterIndex(rows, { difficulty: 'heavy_review', status: 'managed' })).toEqual([]);
   });
 });
+
+describe('libraryMatch', () => {
+  const named = mergeIndex([{ ...guides[1], app: 'Gmail (Google)' }, guides[0]], list);
+  it('finds a guide by slug, app name or the app name without its bracket, ignoring case and spaces', () => {
+    expect(libraryMatch(named, ' gmail ')?.slug).toBe('gmail');
+    expect(libraryMatch(named, 'Gmail (Google)')?.slug).toBe('gmail');
+    expect(libraryMatch(named, 'GITHUB')?.slug).toBe('github');
+  });
+  it('opens the guide for a URL or alias of a library app, exactly as the Worker maps it', () => {
+    for (const q of ['https://gmail.com', 'gmail.com', 'google', 'www.github.com/settings']) expect(libraryMatch(named, q)?.slug, q).toBe(`${q.includes('git') ? 'github' : 'gmail'}`);
+    expect(libraryMatch(named, 'asana.com')).toBeUndefined(); // on the list, no guide yet
+  });
+  it('never matches a part of a name, an app without a guide, or an empty box', () => {
+    expect(libraryMatch(named, 'git')).toBeUndefined();
+    expect(libraryMatch(named, 'gmai')).toBeUndefined();
+    expect(libraryMatch(named, 'asana')).toBeUndefined();
+    expect(libraryMatch(named, '  ')).toBeUndefined();
+  });
+});
+

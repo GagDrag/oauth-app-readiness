@@ -1,5 +1,6 @@
 // The library index: guides from GET /api/guides merged with the batch list (spec section 9).
 import type { Guide, Status } from '../../shared/guide';
+import { normalise } from '../../shared/slug';
 import { BADGE_LABEL } from '../lib/labels';
 
 type Difficulty = Guide['body']['tracks'][number]['difficulty'];
@@ -37,6 +38,31 @@ export function mergeIndex(guides: GuideRow[], list: ListEntry[]): IndexRow[] {
   ];
 }
 
-export function filterIndex(rows: IndexRow[], f: { difficulty: Difficulty | ''; status: Status | '' }): IndexRow[] {
-  return rows.filter((r) => (!f.difficulty || r.difficulty === f.difficulty) && (!f.status || r.composio_status === f.status));
+/** The slug the Worker would give the typed text (a URL or alias such as gmail.com or google), or '' for text it refuses. */
+const slugOf = (text: string) => {
+  const n = normalise(text);
+  return 'slug' in n ? n.slug : '';
+};
+
+/** The two filters, and the text typed in the search box: a row matches when its app name or slug contains it, or when
+ * the text is a URL or alias of the row's app. */
+export function filterIndex(rows: IndexRow[], f: { difficulty: Difficulty | ''; status: Status | ''; text?: string }): IndexRow[] {
+  const text = (f.text ?? '').trim().toLowerCase();
+  const slug = text && slugOf(text);
+  return rows.filter(
+    (r) =>
+      (!f.difficulty || r.difficulty === f.difficulty) &&
+      (!f.status || r.composio_status === f.status) &&
+      (!text || r.app.toLowerCase().includes(text) || r.slug.includes(text) || r.slug === slug),
+  );
 }
+
+/** The library guide the search box names exactly (slug, app name, app name without its bracket, or a URL or alias the
+ * Worker maps to its slug), so it opens at once. A part of a name never matches. */
+export function libraryMatch(rows: IndexRow[], query: string): IndexRow | undefined {
+  const q = query.trim().toLowerCase();
+  if (!q) return undefined;
+  const slug = slugOf(q);
+  return rows.find((r) => r.verified && (r.slug === slug || [r.slug, r.app.toLowerCase(), r.app.replace(/\s*\(.*\)\s*$/, '').toLowerCase()].includes(q)));
+}
+
