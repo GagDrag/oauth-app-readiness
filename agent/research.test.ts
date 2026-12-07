@@ -250,23 +250,33 @@ describe('research, crafted turns', () => {
       for await (const _ of s);
       await s.finalMessage();
     };
-    const time = async (f: () => Promise<unknown>) => {
-      let best = Infinity;
-      for (let i = 0; i < 4; i++) {
-        const t0 = performance.now();
-        await f();
-        best = Math.min(best, performance.now() - t0);
-      }
-      return best;
+    // CPU time of the process (user + system), not wall time: other test suites running at once stretch the clock but not the
+    // CPU a parse needs, and the replay has no real I/O to wait for. The CPU clock ticks in steps of about 15 ms on Windows, so
+    // each reading covers a block of several runs and is divided by their number. Each side keeps the best of three blocks, so
+    // a block a busy machine disturbed (or a garbage collection landed in) drops out.
+    const RUNS = 4;
+    const cpuMs = async (f: () => Promise<unknown>) => {
+      const before = process.cpuUsage();
+      for (let i = 0; i < RUNS; i++) await f();
+      const used = process.cpuUsage(before);
+      return (used.user + used.system) / 1000 / RUNS;
     };
-    const sdkMs = await time(sdkOnly);
-    const ourMs = await time(() => run([body], 'acme', ''));
+    await sdkOnly(); // warm up: JIT and module loading
+    await run([body], 'acme', '');
+    let sdkMs = Infinity;
+    let ourMs = Infinity;
+    for (let i = 0; i < 3; i++) {
+      sdkMs = Math.min(sdkMs, await cpuMs(sdkOnly));
+      ourMs = Math.min(ourMs, await cpuMs(() => run([body], 'acme', '')));
+    }
     const { result } = await run([body], 'acme', '');
     expect(result.claims).toHaveLength(300);
     expect(result.claims[7].citations[0].url).toBe('https://docs.acme.com/p7');
-    // Measured: SDK about 30 ms, ours about 15 ms more. The old page-search lookup added about 500 ms.
-    expect(ourMs - sdkMs).toBeLessThan(60);
-  });
+    // Bound: ours may cost at most 100 ms of CPU more per run than the SDK alone. Measured: 0 to 35 ms more, on an idle and on a busy
+    // machine. The old page-search lookup added about 500 ms, and a per-claim rescan of the pages (300 claims, 8 pages of 25 KB)
+    // added about 430 ms, so a real slowdown lands well above the bound and noise well below it.
+    expect(ourMs - sdkMs).toBeLessThan(100);
+  }, 30_000);
 
   it('puts the JSON-encoded query and the toolkit page in the user message', async () => {
     const { calls } = await run([turn([], 'end_turn')], 'slack', 'slack');

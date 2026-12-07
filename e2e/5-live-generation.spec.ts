@@ -2,7 +2,7 @@
 // Turnstile runs in managed mode: this uses real Chrome, headed. If the check asks for a click, a human clicks it in the open window.
 import { expect, test } from '@playwright/test';
 
-const APP = process.env.E2E_APP ?? 'Pipedrive'; // must have no guide yet, or the site serves the cached one
+const APP = process.env.E2E_APP ?? 'Basecamp'; // must have no guide yet, or the site serves the cached one; all 87 apps on data/batch/list.json have one since the batch, so pick an app outside the list
 const GUIDE_TARGET_MS = 90_000; // the latency target from docs/measurements/t00.md and spec section 10
 const FINAL = /^(confirmed|downgraded|disputed|could not re-check)$/;
 
