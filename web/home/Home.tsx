@@ -6,7 +6,8 @@ import type { Status } from '../../shared/guide';
 import { normalise } from '../../shared/slug';
 import { DIFFICULTY_LABEL, STATUS_LABEL } from '../lib/labels';
 import Turnstile, { type CheckState } from '../live/Turnstile';
-import { filterIndex, libraryMatch, mergeIndex, scopeLine, typo, verifiedNote, type GuideRow, type IndexRow, type ListEntry } from './index';
+import { typo } from '../../shared/known';
+import { filterIndex, libraryMatch, mergeIndex, scopeLine, verifiedNote, type GuideRow, type IndexRow, type ListEntry } from './index';
 import './home.css';
 
 // The three parts of the library, in the order mergeIndex sorts them.
@@ -71,7 +72,7 @@ export default function Home() {
     if (!site) return setHint('Wait a moment for the page to finish loading, then try again.');
     // A failed check or one that needs a click already says so below; only a check still running asks for a moment.
     if (site?.turnstile_site_key && !token) return setHint(check === 'pending' ? 'Wait a moment for the bot check to finish, then try again.' : '');
-    navigate(`/new?q=${encodeURIComponent(q)}`, { state: { turnstile: token, asked: true } });
+    navigate(`/new?q=${encodeURIComponent(q)}`, { state: { turnstile: token, kept: keep } });
   };
 
   const shown = rows ? filterIndex(rows, { ...filter, text: query }) : [];

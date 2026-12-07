@@ -2,7 +2,8 @@ import { describe, expect, it } from 'vitest';
 import { readdirSync, readFileSync } from 'node:fs';
 import batch from '../../data/batch/list.json';
 import { didYouMean } from '../../shared/slug';
-import { filterIndex, HAND_CHECKED, KNOWN, knownSlug, libraryMatch, mergeIndex, scopeLine, SETUP_ATTEMPTS, typo, verifiedNote, type GuideRow, type IndexRow, type ListEntry } from './index';
+import { HAND_CHECKED, KNOWN, typo } from '../../shared/known';
+import { filterIndex, knownSlug, libraryMatch, mergeIndex, scopeLine, SETUP_ATTEMPTS, verifiedNote, type GuideRow, type IndexRow, type ListEntry } from './index';
 
 const guides: GuideRow[] = [
   { slug: 'github', app: 'GitHub', badge: 'hand_checked', difficulty: 'self_serve', composio_status: 'managed', verified: { n: 20, m: 28 }, checked_on: '2026-12-06' },

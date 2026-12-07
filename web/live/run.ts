@@ -5,20 +5,26 @@ export type RunOutcome =
   | { kind: 'cached'; slug: string } // the guide is already in the library
   | { kind: 'busy'; slug: string | null } // 409: someone else is generating it
   | { kind: 'refused'; status: number }
+  | { kind: 'did_you_mean'; name: string } // 400: a near miss of a known name, sent without keep
   | { kind: 'offline' }
   | { kind: 'finished' } // the stream sent done or error
   | { kind: 'stopped' }; // the stream ended or broke before done or error
 
-export async function startRun(fetchImpl: typeof fetch, query: string, turnstile: string, onEvent: (e: RunEvent) => void): Promise<RunOutcome> {
+/** keep: the user chose to keep the name as typed after "Did you mean"; the Worker refuses a near miss without it. */
+export async function startRun(fetchImpl: typeof fetch, query: string, turnstile: string, onEvent: (e: RunEvent) => void, keep = false): Promise<RunOutcome> {
   let res: Response;
   try {
-    res = await fetchImpl('/api/generate', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ query, turnstile }) });
+    res = await fetchImpl('/api/generate', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ query, turnstile, keep }) });
   } catch {
     return { kind: 'offline' };
   }
   if (res.status === 409) {
     const body = (await res.json().catch(() => null)) as { slug?: unknown } | null;
     return { kind: 'busy', slug: typeof body?.slug === 'string' && body.slug ? body.slug : null };
+  }
+  if (res.status === 400) {
+    const body = (await res.json().catch(() => null)) as { error?: unknown; name?: unknown } | null;
+    if (body?.error === 'did_you_mean' && typeof body.name === 'string' && body.name) return { kind: 'did_you_mean', name: body.name };
   }
   const stream = (res.headers.get('content-type') ?? '').includes('text/event-stream');
   if (res.ok && !stream) {
