@@ -1,6 +1,6 @@
 # Demo, about six minutes
 
-About six minutes: roughly three and a half minutes of speech plus about 25 clicks. I speak the lines in quote blocks. "Do" lines are what I click. Comments in `<!-- -->` hold the source of each number and are not read aloud. Lines marked "skip if short on time" can go. Live site: https://oauth-app-readiness.ojassuniljoshi.workers.dev
+About six minutes: 564 spoken words (about four minutes at 150 words a minute, less with the "skip if short on time" lines cut) plus about 25 clicks. I speak the lines in quote blocks. "Do" lines are what I click. Comments in `<!-- -->` hold the source of each number and are not read aloud. Lines marked "skip if short on time" can go. Live site: https://oauth-app-readiness.ojassuniljoshi.workers.dev
 
 ## 1. Open (0:00 to 0:30)
 
@@ -8,9 +8,9 @@ Do: start on the home page.
 
 > You're building an agent, and your users want to click "Connect Gmail". Behind that button sits an OAuth app at Google, and nobody tells you whether approval takes an hour or months. Composio's managed app lets you start today. This site tells you what your own app will take.
 >
-> The 13 guides in the library are hand-checked: agents I directed read each claim against its sources and corrected what the sources didn't support.
+> The library has 100 apps. 13 are hand-checked against their sources. The other 87 are agent drafts, labelled as such, each showing how many of its claims the verifier confirmed.
 
-<!-- docs/problem.md, first paragraphs; Hand-checked as defined on /method (web/method/Method.tsx) -->
+<!-- docs/problem.md, first paragraphs; Hand-checked as defined on /method (web/method/Method.tsx); 13 + 87 and the label: docs/measurements/t17.md, ADR 0012, GLOSSARY.md "Agent draft" -->
 
 ## 2. Three guides (0:30 to 2:45)
 
@@ -63,12 +63,12 @@ Do: press "Copy agent brief" and paste it into the open text editor. Point at th
 
 ## 4. Live generation (3:15 to 5:00)
 
-> Now name any app that isn't in the library. Before you do: in my eval this agent got the difficulty right on 11 of 13 apps and missed about half the specific facts. In the last run one app, LinkedIn, got no guide, one run failed and passed on its retry, and the spend cap stopped the run before Twitter.
-<!-- README on main, "The eval"; docs/measurements/t16.md run 3: "LinkedIn ended with no guide and Twitter never ran", Linear used the run's one retry; 27 of 55 judged facts stated -->
+> Now name any app that isn't in the library. Before you do: in my last eval this agent got the difficulty right on 12 of 13 apps, every app got a guide, and it stated about a third of the specific facts a hand-checked guide has.
+<!-- docs/measurements/t27.md, run 5 (the hybrid agent of PR #42): 13 of 13 guides, difficulty 12 of 13, 23 of 65 key facts stated. True only once PR #42 is merged and deployed; before that the live agent is run 3's (t16.md: 11 of 13, 27 of 65, LinkedIn no guide) -->
 
-Do: type the app into "App name or URL" and press "Get the guide". If the reviewer has none, offer Salesforce (a CRM with a Composio managed app), PayPal or DocuSign (both with no managed app, so you need your own from the first user).
+Do: type the app into "App name or URL" and press "Get the guide". If the reviewer has none, offer one of these, in this order: YNAB, FreshBooks, Google Classroom, Contentful (all four have a Composio managed app), or Clio (no managed app, so you need your own from the first user).
 
-<!-- data/batch/list.json: salesforce managed, paypal and docusign own_app_needed; none in live /api/guides. Not Pipedrive or Trello: browser specs 5 and 7 need them to have no guide -->
+<!-- Composio status from docs/research/composio-toolkits.json: ynab, freshbooks, google_classroom, contentful managed true; clio_manage managed false. None is in data/batch/list.json, data/guides, docs/redteam.md, or the apps run live or kept for tests (Procore, Basecamp, Harvest, Twitch, Patreon, Coinbase); none was in live /api/guides on 2026-12-07 -->
 
 > It shows Composio's status, then its searches, the pages it reads and each claim it finds.
 
@@ -78,46 +78,49 @@ Skip if short on time.
 
 > After about forty seconds the guide appears, and the verifier re-reads the cited pages. Chips change from checking to confirmed or downgraded; it never raises a level. At the end: the cost, about twenty cents, and how many claims were confirmed.
 
-<!-- median 39.4 s and 0.197 USD in run 3 (t16.md); agent/levels.ts; agent/verify.ts. The step list "What the agent did" sits at the bottom, below the guide once it appears -->
+<!-- median 40.5 s and 0.199 USD in run 5 (t27.md), 39.4 s and 0.197 USD in run 3 (t16.md); agent/levels.ts; agent/verify.ts. The step list "What the agent did" sits at the bottom, below the guide once it appears -->
 
 If something goes wrong:
 
 - "The sources did not come through. Researching again." (an italic line under "What the agent did"): say "The research came back without citations, so it starts over." Wait.
-- "The research found no sources this time. Try again in a minute.": say "That's the failure my eval measured: LinkedIn's research came back uncited twice. I'll try once more." Press "Try again" once.
+- "The research found no sources this time. Try again in a minute.": say "The research came back without citations twice, and I'd rather show nothing than an unsourced guide. I'll try once more." Press "Try again" once. If it fails again, type the next app on the list.
+- Slow: no guide after 90 seconds, but the step list still grows: say "Most guides land in about forty seconds; this one is reading more pages." Keep talking through the steps. If nothing new appears for a minute, switch to the Google Drive tab and come back later: the run keeps going after you look away, and its guide is saved.
 - "The run stopped before it finished. Try again.": say "The connection dropped. I'll try once more." Press "Try again" once.
-- A second failure: say "Here's a guide the same agent wrote in an earlier live run." Open Asana (Discord is the second choice).
+- A second failure on two apps: say "Here's a draft the same agent wrote in the batch." Open Google Drive (the spot check found its verdict card right).
 - The bot check shows a box: click it. "The bot check did not pass. Select Try again to do it again.": press "Try again". "The bot check did not load": reload the page.
 - "Someone is generating this guide now. This page opens it as soon as it is ready.": say "Someone else asked for the same app; this page opens it when it's done." Wait.
-- "You have used today's new guides. Try again tomorrow, or browse the library.": say "This network used up its ten runs for today in rehearsal." Open Asana.
-- On the home page, "New guides are paused: ...", or after submitting, "New guides are paused for today because the daily spending cap is reached.": say "That's the daily spending cap." Open Asana.
+- "You have used today's new guides. Try again tomorrow, or browse the library.": say "This network used up its ten runs for today." Open Google Drive.
+- On the home page, "New guides are paused: ...", or after submitting, "New guides are paused for today because the daily spending cap is reached.": say "That's the daily spending cap." Open Google Drive.
 
 ## 5. The report (5:00 to 5:40)
 
-Do: open /report. Point at the "Pass criteria" row "Key facts stated".
+Do: open /report. Point at the hand-check log first, then at the "Pass criteria" row "Key facts stated".
 
-> This is the eval, and it fails. I publish every run, failures included, so you know how far to trust an agent-generated guide. Key facts: 27 of 65 stated, against 46 needed. 10 were never judged, because LinkedIn had no guide and Twitter never ran.
+> First, the checked sample: 612 hand-checks on the 13 guides. 232 confirmed, 369 corrected, 11 I could not verify.
+>
+> Then my eval of the agent, a bar stricter than the brief. It fails: 23 of 65 key facts stated, against 46 needed. I publish every run, failures included.
 
 Skip if short on time.
 
-> The research reads too few pages. Round 2 found more facts but lost its citations more often. Round 3 cost about fifty cents a guide for no clear gain. I shipped neither.
+> One run is noisy: the same request on the same nine apps went from 20 facts to 15 between two runs. So I judge an agent on several runs, not one.
 
-<!-- /report Pass criteria: "27 of 65 stated; 14 partial, 12 missing, 2 contradicted, 10 not judged", need 46 (data/report.json); t16-round2.md: 3 to 7 of 15, 2 of 5 requests uncited; t16-round3.md: 0.42 and 0.56 USD, 3 to 4 stated -->
+<!-- hand-check log: data/handcheck/ (612 entries: 232 confirmed, 369 corrected, 11 could_not_verify), shown on /report. Run 5 numbers (23 of 65, need 46) and the 20 to 15 swing: docs/measurements/t27.md; they are the /report headline only once PR #42 lands. Before that the headline is run 3: "27 of 65 stated", need 46 (data/report.json) -->
 
 ## 6. Close (5:40 to 6:00)
 
-> Next, I'd make every citation checkable in code: a short exact quote, kept only when code finds it on a page the run read, so a lost citation is caught in code. I'd measure that on these same apps. The batch of 87 guides runs only after this eval passes.
+> Next, I'd run each agent several times on the same apps before choosing between them, and send a first answer with only a few citations, like LinkedIn's, to the quotes retry. And I'd hand-check the drafts with the lowest verified share first.
 
-<!-- README on main, "Limits and what I would do next"; PR #30 is open; ADR 0003 -->
+<!-- t27.md: "Deciding on a gap this size needs several runs of each agent on the same apps"; "Open finding: a near-uncited first attempt ships"; drafts under half: t17.md -->
 
 ## Questions to expect
 
-- Why is "Tested by us" 0? Only my own setup attempts can produce it, and none is done yet; they are planned for 7 Dec 2026.
-- Why does the eval fail, and why publish it? The research reads too few pages, so it states 27 of 65 key facts against 46 needed. A reader of an agent-generated guide should know that.
-- Why 15 guides, not 100? The batch of 87 waits for a passing eval. 13 are hand-checked, and Asana and Discord came from earlier live runs.
+- Why is "Tested by us" 0? **TO FILL (owner): after the setup attempts at GitHub, Google and Slack, say what they found and where the field notes are.**
+- Why publish 87 drafts from an agent that fails your eval? The eval is my own bar, not the brief's. A labelled draft with its verified share tells a reader more than an empty row, and the failed eval stays on /report (ADR 0012).
+- Why do some drafts show "0 of 28"? The verifier could not read the page or the claim cites the wrong page; 16 drafts are under half. Vercel's 28 claims all cite one page that does not hold them.
 - What does Hand-checked mean? Agents, directed by me, read each claim against its cited sources, mostly the provider's own docs, and corrected what the sources did not support. Every change is logged in data/handcheck/. It is not Tested by us.
-- What did it cost? The three eval runs cost 9.42 USD by their result files, and a new-app run costs about 0.20 USD. The full total is on the Anthropic console, not in the repo.
+- What did it cost? The batch of 87 drafts cost 16.11 USD, and a new-app run costs about 0.20 USD. The full total is on the Anthropic console, not in the repo.
 
-<!-- README on main ("Not done yet", "Where it stands"); /method; ADR 0003; eval/results/2026-12-06.json, -2.json, -3.json -->
+<!-- ADR 0012; docs/measurements/t17.md (16.111 USD, 16 drafts under half after the re-verify, vercel 0 of 28); t27.md (run 5 median 0.199 USD); /method -->
 
 ## Before the demo
 
@@ -125,7 +128,8 @@ Skip if short on time.
 - [ ] Today's spend leaves room for three runs. The cap is 10 USD a day (UTC) and a run reserves 0.60 USD to start, so three runs fit when the sum is 8.20 or less; null means no runs today. Run in Git Bash (not PowerShell), read-only: `npx wrangler d1 execute guides_db --remote --command "SELECT ROUND(SUM(cost_usd), 2) AS usd, COUNT(*) AS runs FROM runs WHERE day = '$(date -u +%F)'"`
 - [ ] Rehearse on a different day or network than the demo: each network gets 10 runs per day, failed ones included.
 - [ ] A browser profile where the bot check passes: on the home page the bot check shows its tick without a puzzle. Do not submit the form.
-- [ ] Salesforce, PayPal and DocuSign still have no guide (none of them in `curl -s https://oauth-app-readiness.ojassuniljoshi.workers.dev/api/guides`). Do not test-run them: a run caches the guide and spends money.
-- [ ] Three tabs open: the home page, [/report](https://oauth-app-readiness.ojassuniljoshi.workers.dev/report), and [/g/asana](https://oauth-app-readiness.ojassuniljoshi.workers.dev/g/asana) as the fallback. Plus an empty text editor for the agent brief.
+- [ ] YNAB, FreshBooks, Google Classroom, Contentful and Clio still have no guide (none of them in `curl -s https://oauth-app-readiness.ojassuniljoshi.workers.dev/api/guides`).
+- [ ] Never run a demo input before the demo, not even to rehearse. A run stores the guide, and the next visit opens the stored page instead of a live run. Rehearse with an app that is not on the list.
+- [ ] Three tabs open: the home page, [/report](https://oauth-app-readiness.ojassuniljoshi.workers.dev/report), and [/g/googledrive](https://oauth-app-readiness.ojassuniljoshi.workers.dev/g/googledrive) as the fallback. Plus an empty text editor for the agent brief.
 
 <!-- cap and reserve: wrangler.jsonc, worker/limits.ts, worker/index.ts (spent + reserve > cap pauses); per-IP limit counts runs started (worker/index.ts) -->
