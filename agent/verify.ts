@@ -52,13 +52,16 @@ const flat = (s: string) =>
     .replace(/\s+/g, ' ')
     .trim();
 const WORD = /[\p{L}\p{N}]+/gu;
+const wordChar = (c: string | undefined) => !!c && /[\p{L}\p{N}]/u.test(c);
+// "İ" lower-cases to two code units; mapping it first keeps offsets in the lower-cased text valid in the text.
+const lowerSameLength = (s: string) => s.replace(/İ/g, 'I').toLowerCase();
 
 /** A page tokenised once (words as ids into its own vocabulary), so checking many quotes against it stays cheap. */
 type Page = { text: string; lower: string; ids: Int32Array; at: number[]; end: number[]; vocab: Map<string, number> };
 
 function toPage(raw: string, chars = MAX_PAGE_CHARS): Page {
   const text = flat(raw).slice(0, chars);
-  const lower = text.toLowerCase();
+  const lower = lowerSameLength(text);
   const vocab = new Map<string, number>();
   const ids: number[] = [];
   const at: number[] = [];
@@ -80,7 +83,7 @@ function toPage(raw: string, chars = MAX_PAGE_CHARS): Page {
  */
 /** index and end: the stretch of page text that matched (the best window when the match fails). */
 function match(p: Page, quote: string): { found: boolean; index: number; end: number } {
-  const q = flat(quote).toLowerCase();
+  const q = lowerSameLength(flat(quote));
   if (!q) return { found: false, index: -1, end: -1 };
   const exact = p.lower.indexOf(q);
   if (exact >= 0) return { found: true, index: exact, end: exact + q.length };
@@ -112,7 +115,7 @@ function match(p: Page, quote: string): { found: boolean; index: number; end: nu
       best = overlap;
       bestAt = p.at[Math.max(0, i - qLen + 1)];
       bestEnd = p.end[i];
-    }
+    } else if (overlap === best && bestEnd === p.end[i - 1]) bestEnd = p.end[i]; // equally good next windows: keep their trailing words (a "not required")
   }
   return { found: best / qLen >= FUZZY_PASS, index: bestAt, end: bestEnd };
 }
@@ -134,7 +137,12 @@ function pieces(quote: string): string[] {
 export function findQuote(page: string | Page, quote: string): { found: boolean; index: number; parts: { text: string; at: number }[] } {
   const p = typeof page === 'string' ? toPage(page) : page;
   const whole = match(p, quote);
-  const onPage = (m: { index: number; end: number }) => ({ text: p.text.slice(m.index, m.end), at: m.index });
+  // Whole page words only: a match inside "unable" must not send "able".
+  const onPage = ({ index, end }: { index: number; end: number }) => {
+    while (wordChar(p.text[index - 1])) index--;
+    while (wordChar(p.text[end])) end++;
+    return { text: p.text.slice(index, end), at: index };
+  };
   if (whole.found) return { ...whole, parts: [onPage(whole)] };
   const none = { ...whole, parts: [] };
   const parts = pieces(quote);
@@ -393,7 +401,7 @@ export async function verifyGuide(
   for (const { path, claim } of all) await sink({ type: 'verify', path, level: claim.level, verify: claim.verify });
   const count = (v: string) => all.filter(({ claim }) => claim.verify === v).length;
   deps.log('verifier', {
-    claims: todo.length, judged: items.length, fetched: toFetch.length, unreadable_pages: fetched.filter((t) => t === null).length,
+    claims: todo.length, judged: items.length, fetched: fetched.filter((t) => t !== undefined).length, unreadable_pages: fetched.filter((t) => t === null).length,
     split, confirmed: count('confirmed'), downgraded: count('downgraded'), disputed: count('disputed'), unreachable: count('unreachable'), pending: count('pending'), cost_usd,
   });
   return { guide: out, cost_usd, split, split_paths };
