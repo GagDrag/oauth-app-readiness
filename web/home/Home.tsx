@@ -3,9 +3,11 @@ import { useEffect, useState, type FormEvent } from 'react';
 import { Link, useNavigate } from 'react-router';
 import list from '../../data/batch/list.json';
 import type { Status } from '../../shared/guide';
+import { normalise } from '../../shared/slug';
 import { DIFFICULTY_LABEL, STATUS_LABEL } from '../lib/labels';
-import Turnstile from '../live/Turnstile';
-import { filterIndex, mergeIndex, type GuideRow, type IndexRow, type ListEntry } from './index';
+import Turnstile, { type CheckState } from '../live/Turnstile';
+import { filterIndex, libraryMatch, mergeIndex, type GuideRow, type IndexRow, type ListEntry } from './index';
+import './home.css';
 
 // The three parts of the library, in the order mergeIndex sorts them.
 const GROUPS = [
@@ -13,10 +15,9 @@ const GROUPS = [
   { badge: 'agent_generated', heading: 'Agent drafts, not hand-checked' },
   { badge: null, heading: 'Not generated yet' },
 ] as const;
-import './home.css';
 
 type SiteStatus = { generation: 'open' | 'paused'; reason: string; turnstile_site_key: string };
-type Filter = Parameters<typeof filterIndex>[1];
+type Filter = Omit<Parameters<typeof filterIndex>[1], 'text'>;
 
 export default function Home() {
   const navigate = useNavigate();
@@ -27,6 +28,7 @@ export default function Home() {
   const [query, setQuery] = useState('');
   const [token, setToken] = useState('');
   const [hint, setHint] = useState('');
+  const [check, setCheck] = useState<CheckState>('pending');
   const [filter, setFilter] = useState<Filter>({ difficulty: '', status: '' });
 
   useEffect(() => {
@@ -48,13 +50,20 @@ export default function Home() {
     e.preventDefault();
     const q = query.trim();
     if (!q) return setHint('Type an app name or URL.');
+    // A guide already in the library opens at once: no bot check, no run.
+    const match = rows && libraryMatch(rows, q);
+    if (match) return navigate(`/g/${match.slug}`);
+    // Text the Worker would refuse (one letter, symbols) gets its plain message here, before any bot check or run.
+    const named = normalise(q);
+    if ('error' in named) return setHint(named.error);
     if (statusFailed) return setHint('The bot check did not load, so new guides cannot start. Reload the page to try again.');
     if (!site) return setHint('Wait a moment for the page to finish loading, then try again.');
-    if (site?.turnstile_site_key && !token) return setHint('Wait a moment for the bot check below to finish, then try again.');
+    // A failed check or one that needs a click already says so below; only a check still running asks for a moment.
+    if (site?.turnstile_site_key && !token) return setHint(check === 'pending' ? 'Wait a moment for the bot check to finish, then try again.' : '');
     navigate(`/new?q=${encodeURIComponent(q)}`, { state: { turnstile: token } });
   };
 
-  const shown = rows ? filterIndex(rows, filter) : [];
+  const shown = rows ? filterIndex(rows, { ...filter, text: query }) : [];
   return (
     <>
       <h1>OAuth app readiness guides</h1>
@@ -68,13 +77,33 @@ export default function Home() {
       <form className="ask" role="search" onSubmit={submit}>
         <label htmlFor="q">App name or URL</label>
         <div className="ask-row">
-          <input id="q" name="q" type="text" maxLength={100} autoComplete="off" spellCheck={false} value={query} onChange={(e) => setQuery(e.target.value)} />
-          <button type="submit">Get the guide</button>
+          <input id="q" name="q" type="text" maxLength={100} autoComplete="off" spellCheck={false} aria-describedby="q-help" value={query} onChange={(e) => { setQuery(e.target.value); setHint(''); }} />
+          <button type="submit" className="btn btn-primary">
+            Get the guide
+          </button>
         </div>
-        <p className="hint" role="status">
-          {hint}
+        <p id="q-help" className="help">
+          A library app's exact name or URL opens its guide at once. For any other app, an agent reads the provider's docs and writes a guide while you watch.
         </p>
-        {site?.turnstile_site_key && <Turnstile siteKey={site.turnstile_site_key} onToken={setToken} />}
+        <p className="hint" role="status">
+          {hint || (check === 'needs-click' && !token ? 'Complete the bot check below to start a new guide.' : '')}
+        </p>
+        {check === 'failed' && (
+          <p className="hint" role="alert">
+            The bot check failed, so a new guide cannot start. Reload the page to try again. Library guides still open.
+          </p>
+        )}
+        {site?.turnstile_site_key && (
+          <Turnstile
+            siteKey={site.turnstile_site_key}
+            onToken={setToken}
+            interactionOnly
+            onState={(s) => {
+              setCheck(s);
+              setHint('');
+            }}
+          />
+        )}
       </form>
 
       <section aria-labelledby="library-heading">
@@ -126,14 +155,14 @@ export default function Home() {
                 return group.length === 0 ? null : (
               <tbody key={heading}>
                 <tr>
-                  <th scope="rowgroup" colSpan={5}>
+                  <th scope="rowgroup" colSpan={5} className={badge ? `group-${badge}` : undefined}>
                     <span>{heading}</span>
                   </th>
                 </tr>
                 {group.map((r) => (
-                  <tr key={r.slug}>
+                  <tr key={r.slug} className={r.verified ? undefined : 'on-demand'}>
                     <th scope="row">{r.verified ? <Link to={`/g/${r.slug}`}>{r.app}</Link> : r.app}</th>
-                    <td>{r.verified ? r.guide : <Link to={`/new?q=${encodeURIComponent(r.app)}`}>
+                    <td>{r.verified ? <span className={`chip badge badge-${r.badge}`}>{r.guide}</span> : <Link to={`/new?q=${encodeURIComponent(r.app)}`}>
                           {r.guide}
                           <span className="visually-hidden"> for {r.app}</span>
                         </Link>}</td>
@@ -147,6 +176,13 @@ export default function Home() {
               })}
             </table>
           </div>
+        )}
+        {rows && shown.length === 0 && query.trim() && (
+          <p className="empty">
+            {filter.difficulty || filter.status
+              ? `No app matches “${query.trim()}” with these filters. Set both filters to Any to search every app.`
+              : `No app in the library matches “${query.trim()}”. Select Get the guide and an agent writes one.`}
+          </p>
         )}
       </section>
     </>

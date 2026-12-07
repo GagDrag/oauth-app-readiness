@@ -1,18 +1,33 @@
 .report .muted { color: var(--muted); }
-.report .headline { font-size: 1.125rem; border: 2px solid var(--ink); border-radius: 0.375rem; padding: 0.5rem 0.75rem; }
+.report .headline { font-size: 1.0625rem; border: 2px solid var(--ink); border-radius: var(--r-md); padding: var(--s-3) var(--s-4); max-width: 46rem; }
+.report h2 { font-size: 1.25rem; margin-block: var(--s-6) var(--s-2); }
+.report h3 { font-size: 1.0625rem; }
+.report th, .report td { background: var(--bg); }
 .report .table-wrap { overflow-x: auto; margin-bottom: 1rem; }
 .report table { border-collapse: collapse; font-size: 0.9375rem; }
 .report caption { text-align: start; color: var(--muted); padding-bottom: 0.25rem; }
 .report th, .report td { text-align: start; padding: 0.3rem 0.5rem; border-bottom: 1px solid var(--line); }
 .report thead th { border-bottom: 2px solid var(--ink); white-space: nowrap; }
 .report tfoot th, .report tfoot td { border-top: 2px solid var(--ink); font-weight: 600; }
-.report td { white-space: nowrap; }
+/* Cells wrap at spaces, so a long result ("10 not judged (10 no guide)") stays inside the table at 1280. */
+.report .table-wrap td { white-space: normal; }
+/* On a phone the tables scroll in their own region anyway; a floor on cell width keeps wrapped text readable. */
+@media (max-width: 40rem) { .report .table-wrap td { min-width: 7rem; } }
+/* The field-by-app grid, 13 columns of short marks: each mark on one line, the header labels wrap, a smaller size and
+   tighter cells, so the whole grid fits 1280 with nothing cut off. On a phone it scrolls sideways in its region. */
+.report [aria-labelledby='agree-caption'] table { font-size: 0.8125rem; }
+.report [aria-labelledby='agree-caption'] :is(th, td) { min-width: 0; padding-inline: 0.3rem; vertical-align: bottom; }
+/* The one long mark, "– no expected value", may wrap; the others stay on one line. */
+.report [aria-labelledby='agree-caption'] td:not([colspan], .o-unscored) { white-space: nowrap; }
+.report [aria-labelledby='agree-caption'] thead th { white-space: normal; }
+/* Earlier runs: only the note wraps; the date, verdict, count and spend stay on one line. */
+.report [aria-labelledby='history-caption'] td:not(:nth-child(2)) { white-space: nowrap; min-width: 0; }
 .verdict-true, .o-agree { color: var(--docs); font-weight: 600; }
-.verdict-false, .o-disagree { color: #b3261e; font-weight: 600; }
+.verdict-false, .o-disagree { color: var(--danger); font-weight: 600; }
 .o-partial, .o-unscored { color: var(--muted); }
-.fake-run { border: 2px solid #b3261e; border-radius: 0.25rem; padding: 0.5rem 0.75rem; font-weight: 600; color: #b3261e; }
+.fake-run { border: 2px solid var(--danger); border-radius: 0.25rem; padding: 0.5rem 0.75rem; font-weight: 600; color: var(--danger); }
+.report summary { cursor: pointer; color: var(--accent); min-block-size: 1.5rem; }
 .checks li { margin-block: 0.375rem; }
-.checks del { color: #b3261e; }
+.checks del { color: var(--danger); }
 .checks ins { text-decoration: none; font-weight: 600; }
 .guide-links { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; padding: 0; list-style: none; }
-.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }

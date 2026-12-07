@@ -22,6 +22,28 @@ test('home shows the generation status from /api/status and no broken widget', a
   expect(errors).toEqual([]);
 });
 
+// The bot check is out of sight on home unless it needs the user. Cloudflare's test site keys force each state; the form
+// is never submitted, so nothing reaches /api/generate.
+const checkStates = [
+  ['passes', '1x00000000000000000000AA', ''],
+  ['fails', '2x00000000000000000000AB', 'The bot check failed, so a new guide cannot start. Reload the page to try again.'],
+  ['needs a click', '3x00000000000000000000FF', 'Complete the bot check below to start a new guide.'],
+] as const;
+for (const [name, key, line] of checkStates)
+  test(`home says what to do when the bot check ${name}`, async ({ page }) => {
+    await page.route('**/api/status', (r) => r.fulfill({ json: { ok: true, turnstile_site_key: key, generation: 'open', reason: '' } }));
+    await page.goto('/');
+    await expect(page.locator('#library-caption')).toBeVisible();
+    const form = page.locator('form');
+    if (line) await expect(form.getByText(line)).toBeVisible({ timeout: 30_000 });
+    else {
+      await page.waitForTimeout(3000); // time for the widget to pass
+      await expect(form.getByRole('alert')).toHaveCount(0);
+      await expect(form.locator('.hint')).toHaveText(''); // the status line only, and empty
+    }
+    await expect(page.getByText('Wait a moment')).toHaveCount(0);
+  });
+
 /** Every number the report data holds, also rounded to 2 places as the page shows USD, and every count and share the page
  * derives from its rows (through the page's own summary functions, so the test types no number of its own). */
 const allowedNumbers = () => {
@@ -74,6 +96,50 @@ test('/report shows the report data, or "No data", and no made-up number', async
   }
 
   expect(madeUpNumbers(await page.locator('main').innerText()), 'numbers on /report that the report data does not hold').toEqual([]);
+});
+
+// A one-letter search is refused on home with the plain message: no bot check wait, no run, no request to /api/generate.
+test('home refuses a one-letter search with a plain message and starts nothing', async ({ page }) => {
+  const runs: string[] = [];
+  await page.route('**/api/generate', (r) => (runs.push(r.request().url()), r.abort()));
+  await page.goto('/');
+  await expect(page.locator('#library-caption')).toBeVisible();
+  await page.getByLabel('App name or URL').fill('g');
+  await page.getByLabel('App name or URL').press('Enter');
+  await expect(page.locator('form').getByRole('status')).toHaveText('Type an app name or a URL.');
+  expect(new URL(page.url()).pathname).toBe('/');
+  expect(runs).toEqual([]);
+});
+
+// Owner, before merge: "on /report at 1280 the Result column is cut off on the right". Every table on /report, with the real
+// report data: no cell clips its text, the page does not scroll sideways, and at 1280 every table fits its container.
+test('/report tables show every cell whole', async ({ page }) => {
+  await page.goto('/report');
+  await expect(page.locator('.report table').first()).toBeVisible();
+  await page.locator('.report details').evaluateAll((ds) => ds.forEach((d) => ((d as HTMLDetailsElement).open = true)));
+  const wide = page.viewportSize()!.width >= 1024;
+  const m = await page.evaluate(() => ({
+    page: { scroll: document.documentElement.scrollWidth, client: document.documentElement.clientWidth },
+    tables: [...document.querySelectorAll('.report table')].map((t) => {
+      const wrap = t.closest('.table-wrap') ?? t.parentElement!;
+      return {
+        caption: (t.querySelector('caption')?.textContent ?? '').trim().slice(0, 40),
+        right: t.getBoundingClientRect().right,
+        wrapRight: wrap.getBoundingClientRect().right,
+        width: (t as HTMLElement).offsetWidth,
+        wrapScroll: wrap.scrollWidth,
+        clipped: [...t.querySelectorAll('th, td')].filter((c) => c.scrollWidth > c.clientWidth + 1).map((c) => (c.textContent ?? '').trim().slice(0, 60)),
+      };
+    }),
+  }));
+  expect(m.page.scroll, 'page scrolls sideways').toBeLessThanOrEqual(m.page.client);
+  for (const t of m.tables) {
+    expect(t.clipped, t.caption).toEqual([]);
+    // At 1280 a table sits inside its container; on a phone it may scroll, but only inside its own region.
+    if (wide) expect(t.right, t.caption).toBeLessThanOrEqual(t.wrapRight + 0.5);
+    else expect(t.width, t.caption).toBeLessThanOrEqual(t.wrapScroll);
+  }
+  await expect(page.getByRole('cell', { name: '27 of 65 stated; 14 partial, 12 missing, 2 contradicted, 10 not judged (10 no guide)' })).toBeVisible();
 });
 
 test('/method loads', async ({ page }) => {

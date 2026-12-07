@@ -1,6 +1,8 @@
 // Spec 2, guide page, on every guide in the library (GET /api/guides): verdict card above the fold, no sideways scroll,
 // chips, safe links, no "checking" on a finished guide. One page load per guide, and one list of every failure at the end.
 import { expect, test, type Page } from '@playwright/test';
+import github from '../data/guides/github.json' with { type: 'json' };
+import { claimsOf } from '../shared/guide';
 import type { GuideRow } from '../web/home/index';
 
 const LEVELS = ['Tested by us', 'Docs say', 'Community reports', 'Unverified'];
@@ -22,7 +24,7 @@ const measure = (page: Page) =>
       levels: texts('.chip.level'),
       verifies: texts('.chip.verify'),
       sources: hrefs('ol.sources a'),
-      links: hrefs('article.guide a'),
+      links: hrefs('article.guide a:not(.toc a)'), // the "On this page" list is built in code, not from guide data
     };
   });
 
@@ -84,4 +86,56 @@ test('an agent draft shows its badge, verified count and both copy buttons', asy
   await expect(card).toContainText(`${guide!.verified.n} of ${guide!.verified.m} claims confirmed`);
   await expect(page.getByRole('button', { name: 'Copy as Markdown' })).toBeVisible();
   await expect(page.getByRole('button', { name: 'Copy agent brief' })).toBeVisible();
+});
+
+// Red-team items 3, 6 and 7 on one built guide (GitHub's, changed), served by a stubbed API: an app not in Composio, a
+// stage the guide gives as Unknown, and a verifier that could re-check only one claim.
+test('a guide not in Composio, with an Unknown stage and unreadable sources, says so plainly', async ({ page }) => {
+  const g = structuredClone(github) as typeof github & { meta: { composio_status: string } };
+  g.meta.slug = 'not_in_composio_e2e';
+  g.meta.composio_status = 'not_in_composio';
+  g.body.tracks[0].stages.own_account.band = 'unknown';
+  g.body.tracks[0].stages.own_account.time.text = 'unknown';
+  const sourced = claimsOf(g as never).filter(({ claim }) => claim.sources.some((s) => s.url.startsWith('http')));
+  sourced.forEach(({ claim }, i) => (claim.verify = i === 0 ? 'confirmed' : 'unreachable'));
+  await page.route('**/api/guides/not_in_composio_e2e', (r) => r.fulfill({ json: g }));
+  await page.goto('/g/not_in_composio_e2e');
+  const card = page.locator('section.verdict');
+  await expect(card).toContainText(`1 of ${sourced.length} claims confirmed, ${sourced.length - 1} could not be re-checked`);
+  // Item 7: one sentence in place of three "Not found" lines, and no reconnect line, in the card and the full section.
+  const sentence = "This app is not in Composio's toolkit list, so there is no managed app: you need your own OAuth app and your own code to connect it.";
+  await expect(page.getByText(sentence)).toHaveCount(2);
+  await expect(card.locator('dl')).toHaveCount(0);
+  await expect(page.getByText('Moving to your own OAuth app makes every connected user reconnect.')).toHaveCount(0);
+  // Item 6: the Unknown stage shows its band once, with no "unknown" under it.
+  const own = card.locator('.stage').first();
+  await expect(own.locator('.band')).toHaveText('Unknown');
+  await expect(own.locator('.stage-time')).toHaveCount(0);
+});
+
+test('a managed app keeps its reconnect line in the card and the Composio section', async ({ page }) => {
+  await page.goto('/g/github'); // managed in the library
+  await expect(page.getByText('Moving to your own OAuth app makes every connected user reconnect.')).toHaveCount(2);
+});
+
+// Prose lines stay near 75 characters (impeccable flagged about 100); the "On this page" column stays to the right.
+test('guide prose is about 75 characters a line, beside the "On this page" column', async ({ page }) => {
+  test.skip(page.viewportSize()!.width < 1024, 'the side column and the long lines exist only on wide screens');
+  await page.goto('/g/gmail');
+  await expect(page.locator('#sec-sources')).toBeVisible();
+  const m = await page.evaluate(() => {
+    // Characters a full line holds: the element's width over the mean width of its own text's characters, in its own font.
+    const ctx = document.createElement('canvas').getContext('2d')!;
+    const perLine = [...document.querySelectorAll('.guide-sections :is(p, li)')].map((el) => {
+      ctx.font = getComputedStyle(el).font;
+      const text = (el.textContent ?? '').replace(/\s+/g, ' ');
+      return el.clientWidth / (ctx.measureText(text).width / text.length);
+    });
+    const toc = document.querySelector('.toc')!.getBoundingClientRect();
+    const body = document.querySelector('.guide-sections')!.getBoundingClientRect();
+    return { median: perLine.sort((x, y) => x - y)[perLine.length >> 1], toc: { left: toc.left, right: toc.right }, bodyRight: body.right, width: innerWidth };
+  });
+  expect(m.median).toBeLessThanOrEqual(80); // about 100 without the cap
+  expect(m.toc.left).toBeGreaterThan(m.bodyRight);
+  expect(m.toc.right).toBeLessThanOrEqual(m.width);
 });
