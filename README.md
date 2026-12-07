@@ -11,13 +11,13 @@ Before an agent builder's users can connect an app such as Gmail, the builder ma
 The home page. A note beside a low verified count says why, as on Xero.
 
 ![GitHub's verdict card: Self-serve, three stages with one short sentence each, and the Composio box with a Start today link](docs/screenshots/github-card-1280.png)
-GitHub's verdict card. "About 14 minutes" comes from our own setup attempt and is "Tested by us" further down the page ([at 390 px](docs/screenshots/github-card-390.png)).
+GitHub's verdict card. "Our attempt took about 14 minutes to an active test connection" comes from our own setup attempt and is "Tested by us" further down the page ([at 390 px](docs/screenshots/github-card-390.png)).
 
-![The top of /report: "In short" with 7 of 9 checks passing, then what checking the guides changed](docs/screenshots/report-top-1280.png)
-The top of /report: the eval fails 2 of 9 checks, and the hand-checks changed 376 claims.
+![The top of /report: the box that starts "The bar is our own", with 7 of 9 checks passing, then what checking the guides changed](docs/screenshots/report-top-1280.png)
+The top of /report: the eval fails 2 of 9 checks, and the hand-checks logged 376 corrections.
 
 ![A run in progress: three phases, the counts, and the guide already on screen while its sources are checked](docs/screenshots/live-checking-1280.png)
-A live run, from the e2e suite's recorded sample on a local stack, not the live site. The guide shows while the sources are checked. When the run ends a banner gives the time, the cost and the confirmed count ([done banner](docs/screenshots/live-done-1280.png)).
+A live run, from the e2e suite's recorded sample on a local stack, not the live site (sample numbers). The guide shows while the sources are checked. When the run ends a banner gives the time, the cost and the confirmed count ([done banner](docs/screenshots/live-done-1280.png)).
 
 ## What you asked, and where it is
 
@@ -48,7 +48,7 @@ A live run, from the e2e suite's recorded sample on a local stack, not the live 
 
 Agents I directed checked the 13 hand-checked guides against their sources; the verifier confirms 461 of their 641 sourced claims.
 
-The 87 drafts came from one batch run of main's agent as of eval run 3, unedited: 87 of 87 written for 16.11 USD, a median of 0.17 USD and 39 s each to the end of the verifier ([t17.md](docs/measurements/t17.md)). After a fix to its quote check, the verifier re-checked the 320 claims it had marked "could not re-check": 1,437 of the drafts' 2,218 sourced claims are now confirmed, a median of 70.4% per draft, with 16 drafts under half. A low share often means a page the verifier cannot read, or a claim citing the wrong page.
+The 87 drafts came from one batch run of main's agent as of eval run 3, unedited: 87 of 87 written for 16.11 USD, a median of 0.17 USD and 39 s each to the end of the verifier ([t17.md](docs/measurements/t17.md)). After a fix to its quote check, the verifier re-checked the 320 claims it had marked "could not re-check": 1,437 of the drafts' 2,218 sourced claims are now confirmed, a median of 70.4% per draft, with 16 drafts under half. With the one live-run guide, Procore, /report counts 88 drafts: 1,446 of 2,252 confirmed, 17 under half. A low share often means a page the verifier cannot read, or a claim citing the wrong page.
 
 In the red-team, 8 of 10 unlisted apps got a guide at the first try, 9 after one retry ([docs/redteam.md](docs/redteam.md)).
 
@@ -102,7 +102,7 @@ Deploy the function prebuilt (`npm run build:fn`, then `npx vercel deploy --preb
 |---|---|---|
 | Unit tests | 785 passed, 43 files | `npm test` at main d747bd0 |
 | Typecheck and build | Clean; build passes | `npm run typecheck`, `npm run build` at d747bd0 |
-| Browser suite, deployed site | 86 passed, 20 skipped, 0 failed (5.9 min). The 20 skipped are the live-generation specs, which need a person to click the bot check | `npm run e2e` from d747bd0 against the live site |
+| Browser suite, deployed site | 86 passed, 20 skipped, 0 failed (5.9 min). 20 skipped: 14 tests that run at one viewport only, and the 3 specs that spend money or need a redeploy (5, 6, 7, which need `E2E_LIVE=1`) | `npm run e2e` from d747bd0 against the live site ([docs/e2e.md](docs/e2e.md)) |
 | Eval, newest run (run 5, the live agent) | Fail: 7 of 9 checks pass. Stage bands 31 of 38 (need 32), key facts 23 of 65 (need 46). The agent does not meet my own bar | [/report](https://oauth-app-readiness.ojassuniljoshi.workers.dev/report), [data/report.json](data/report.json) |
 | Red-team, 10 apps from outside every list | 8 of 10 got a guide at the first try, 9 after one "Try again" | [docs/redteam.md](docs/redteam.md) |
 | Fresh clone | Pass: clone to a running site in about 2.2 minutes, at 5133a56. To be re-run from the final commit | [docs/fresh-clone.md](docs/fresh-clone.md) |

@@ -94,7 +94,7 @@ If something goes wrong:
 
 ## 5. The report (5:00 to 5:40)
 
-Do: open /report. Point at the "In short" box first, then at "What checking the guides changed" below it.
+Do: open /report. Point at the box at the top ("The bar is our own") first, then at "What checking the guides changed" below it.
 
 > First, my eval of the agent, a bar stricter than the brief. It fails: 7 of 9 checks pass, and it states 23 of 65 key facts, against 46 needed. I publish every run, failures included.
 >
@@ -104,7 +104,7 @@ Skip if short on time.
 
 > One run is noisy: the same request on the same nine apps went from 20 facts to 15 between two runs. So one run can't settle a gap that size.
 
-<!-- hand-check log: data/handcheck/ (621 entries: 234 confirmed, 376 corrected, 11 could_not_verify), shown on /report. Run 5 numbers (23 of 65, need 46) and the 20 to 15 swing: docs/measurements/t27.md; /report's "In short" box gives run 5 (7 of 9 checks, 23 of 65 stated, need 46; data/report.json) -->
+<!-- hand-check log: data/handcheck/ (621 entries: 234 confirmed, 376 corrected, 11 could_not_verify), shown on /report. Run 5 numbers (23 of 65, need 46) and the 20 to 15 swing: docs/measurements/t27.md; the box at the top of /report ("The bar is our own"; its heading "In short" is visually hidden) gives run 5 (7 of 9 checks, 23 of 65 stated, need 46; data/report.json) -->
 
 ## 6. Close (5:40 to 6:00)
 
