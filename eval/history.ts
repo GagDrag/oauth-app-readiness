@@ -22,6 +22,8 @@ export type Result = {
   apps: AppResult[];
 };
 export type ResultFile = { path: string; result: Result };
+/** One entry of eval/results/agents.json: the agent a result file measured. live: it was main's agent (the one the site runs) when the run was made. */
+export type Agent = { file: string; agent: string; commit: string; live: boolean };
 
 /**
  * The real, finished runs that hold each of the 13 hand-checked apps once (failed apps included: that run is a FAIL and is shown),
@@ -61,13 +63,14 @@ export function evalRows(r: Result): EvalRow[] {
 }
 
 /** One row of the report's run history. A re-judge's spend is its judge calls only; the run it re-judges has its own row. */
-export function runEntry({ path, result }: ResultFile): RunEntry {
+export function runEntry({ path, result }: ResultFile, agent?: Agent): RunEntry {
   const checks = result.pass ?? passTable(result.apps); // the saved table, so a later rule change never rewrites an old run
   return {
     run_at: result.run_at,
     ...(result.judged_at ? { judged_at: result.judged_at } : {}),
     source: path,
     note: [
+      agent && `agent: ${agent.agent} at ${agent.commit}, ${agent.live ? "main's (live) agent at the time" : 'not on main'}`,
       result.note,
       result.rejudge_of && `re-judge of ${result.rejudge_of} by ${result.judge_model ?? 'claude-haiku-5-5'}`,
       result.completed,

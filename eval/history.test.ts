@@ -81,6 +81,12 @@ describe('runEntry', () => {
     expect(e.judged_at).toBeUndefined();
   });
 
+  it('names the agent the run measured first, from eval/results/agents.json', () => {
+    const agent = { file: 'a.json', agent: 'PR #42 candidate', commit: 'c1f2e21', live: false };
+    expect(runEntry(file('a.json', { note: 'hybrid' }), agent).note).toBe('agent: PR #42 candidate at c1f2e21, not on main; hybrid');
+    expect(runEntry(file('b.json', {}), { ...agent, agent: "main's agent", live: true }).note).toBe("agent: main's agent at c1f2e21, main's (live) agent at the time");
+  });
+
   it('takes the pass table saved in the result file when there is one', () => {
     const pass = [{ check: 'Difficulty exact', need: 'at least 10 of 13', got: '11 of 13', pass: true }];
     expect(runEntry(file('p.json', { pass }))).toMatchObject({ checks: pass, passed: true });
