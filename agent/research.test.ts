@@ -228,7 +228,7 @@ describe('research, crafted turns', () => {
     expect(result.domains).toEqual(['slack.com', 'docs.composio.dev']);
   });
 
-  it('parses a large run quickly (Workers Free has 10 ms of CPU per request)', async () => {
+  it('parses a large run without a pathological slowdown (a per-claim rescan of the pages)', async () => {
     const page = 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. '.repeat(450); // about 25 KB
     const blocks: any[] = [];
     for (let i = 0; i < 8; i++) {
@@ -273,8 +273,9 @@ describe('research, crafted turns', () => {
     expect(result.claims).toHaveLength(300);
     expect(result.claims[7].citations[0].url).toBe('https://docs.acme.com/p7');
     // Bound: ours may cost at most 100 ms of CPU more per run than the SDK alone. Measured: 0 to 35 ms more, on an idle and on a busy
-    // machine. The old page-search lookup added about 500 ms, and a per-claim rescan of the pages (300 claims, 8 pages of 25 KB)
-    // added about 430 ms, so a real slowdown lands well above the bound and noise well below it.
+    // machine. This catches quadratic regressions: the old page-search lookup added about 500 ms, and a per-claim rescan of the pages
+    // (300 claims, 8 pages of 25 KB) about 430 ms. It is no speed gauge: a uniform slowdown fails only from about 5x of the whole run,
+    // and a parser that is 5x slower is a few ms of the run and passes.
     expect(ourMs - sdkMs).toBeLessThan(100);
   }, 30_000);
 

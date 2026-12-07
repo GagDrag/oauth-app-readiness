@@ -9,9 +9,14 @@ const FINAL = /^(confirmed|downgraded|disputed|could not re-check)$/;
 test.skip(!process.env.E2E_LIVE, 'live generation costs money; set E2E_LIVE=1 to run it');
 test.use({ channel: 'chrome', headless: false });
 
-test(`live generation of ${APP}`, async ({ page }, info) => {
+test(`live generation of ${APP}`, async ({ page, request }, info) => {
   test.skip(info.project.name !== 'desktop-1280', 'run once, at 1280 x 720');
   test.setTimeout(10 * 60_000);
+  // An app with a guide is served from the cache and no run starts, so the progress checks below would fail with no clear reason.
+  const slug = APP.toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_+|_+$/g, '');
+  const guides = (await (await request.get('/api/guides')).json()) as { slug: string; app: string }[];
+  const exists = guides.some((g) => g.slug === slug || g.app.toLowerCase() === APP.toLowerCase());
+  test.skip(exists, `${APP} already has a guide, so no run would start; set E2E_APP to an app with no guide`);
   await page.goto('/');
   await page.getByLabel('App name or URL').fill(APP);
   // Submit until the bot check has a token; a challenge that needs a click waits up to 2 minutes for a human.
