@@ -1,0 +1,452 @@
+{
+  "meta": {
+    "schema_version": 1,
+    "slug": "twilio",
+    "app": "Twilio",
+    "toolkit": "twilio",
+    "composio_status": "own_app_needed",
+    "badge": "agent_generated",
+    "checked_on": "2026-12-07",
+    "not_found": [
+      {
+        "section": "scopes",
+        "what": "Default scopes that Composio requests for Twilio. The toolkit page I read lists no OAuth scopes, and the fetched part of it was cut off.",
+        "checked": [
+          "https://docs.composio.dev/toolkits/twilio.md"
+        ]
+      },
+      {
+        "section": "unlimited",
+        "what": "Any review, verification, security assessment, fee or review time before arbitrary outside users can connect.",
+        "checked": [
+          "https://www.twilio.com/docs/iam/oauth-apps/overview",
+          "https://www.twilio.com/docs/iam/connect"
+        ]
+      },
+      {
+        "section": "traction_gate",
+        "what": "Install or customer-count requirements before a review is accepted.",
+        "checked": [
+          "https://www.twilio.com/docs/iam/oauth-apps/overview",
+          "https://www.twilio.com/docs/iam/connect"
+        ]
+      },
+      {
+        "section": "listing",
+        "what": "A marketplace listing for OAuth apps or Connect Apps, and whether listing is required.",
+        "checked": [
+          "https://www.twilio.com/docs/iam/oauth-apps/overview",
+          "https://www.twilio.com/docs/iam/connect"
+        ]
+      },
+      {
+        "section": "requirements",
+        "what": "Domain verification, privacy policy, business verification or video requirements for OAuth apps.",
+        "checked": [
+          "https://www.twilio.com/docs/iam/oauth-apps/overview",
+          "https://www.twilio.com/docs/iam/connect"
+        ]
+      },
+      {
+        "section": "upcoming",
+        "what": "Dated upcoming changes to Twilio OAuth apps.",
+        "checked": [
+          "https://www.twilio.com/docs/iam/oauth-apps/overview"
+        ]
+      },
+      {
+        "section": "cost",
+        "what": "The cost of registering an OAuth app or Connect App.",
+        "checked": [
+          "https://www.twilio.com/docs/iam/oauth-apps/overview",
+          "https://www.twilio.com/docs/iam/connect"
+        ]
+      }
+    ],
+    "field_notes": [],
+    "official_domains": [
+      "twilio.com",
+      "oauth.twilio.com",
+      "docs.composio.dev"
+    ],
+    "run": {
+      "model": "claude-sonnet-5-5",
+      "cost_usd": 0.17374019999999998,
+      "seconds": 39.8
+    }
+  },
+  "body": {
+    "summary": {
+      "text": "Composio has no managed OAuth app for Twilio, so you need your own. Twilio's docs describe creating an OAuth app in the console, and they show no review step. No review time for outside users was found.",
+      "level": "unverified",
+      "sources": [
+        {
+          "url": "https://docs.composio.dev/toolkits/twilio.md",
+          "quote": "- **Category:** communication\n- **Auth:** API_KEY, BASIC, S2S_OAUTH2\n- **Composio-managed OAuth available?** No\n- **Tools:** 454\n- **Triggers:** 45\n- **Slug:** `TWILIO`\n- **Version:** 00000000_00\n\n## Tools\n\n### Create Configuration Address\n\n**Slug:** `TWILIO_CONVERSATIONS_CREATE_CONFIGURATION_ADDRESS`\n\nCreate a new address configuration\n\n#### Input Parameters\n\n| Parameter | Type | Required | Description |\n|-----------|------|----------|-------------|\n| `type` | string (\"sms\" | \"whatsapp\" | \"messenger\" | \"gbm\" | \"email\" | \"rcs\" | \"apple\" | \"chat\") | Yes | Type of Address, value can be `whatsapp` or `sms`. "
+        },
+        {
+          "url": "https://www.twilio.com/docs/iam/oauth-apps/overview",
+          "quote": "Create an OAuth app in the Twilio Console. Twilio generates a Client ID and Client Secret.\n"
+        }
+      ],
+      "checked_on": "2026-12-07",
+      "verify": "downgraded"
+    },
+    "tracks": [
+      {
+        "name": "OAuth app (Authorization Code)",
+        "scopes": [],
+        "difficulty": "self_serve",
+        "cost_to_unlimited": "unknown",
+        "stages": {
+          "own_account": {
+            "band": "minutes",
+            "time": {
+              "text": "No review: you create the OAuth app in the Twilio Console and Twilio generates a Client ID and Client Secret",
+              "level": "docs",
+              "sources": [
+                {
+                  "url": "https://www.twilio.com/docs/iam/oauth-apps/overview",
+                  "quote": "Create an OAuth app in the Twilio Console. Twilio generates a Client ID and Client Secret.\n"
+                }
+              ],
+              "checked_on": "2026-12-07",
+              "verify": "confirmed"
+            },
+            "conditions": []
+          },
+          "limited": {
+            "band": "unknown",
+            "time": {
+              "text": "unknown",
+              "level": "unverified",
+              "sources": [],
+              "checked_on": "2026-12-07",
+              "verify": "no_source"
+            },
+            "conditions": []
+          },
+          "unlimited": {
+            "band": "unknown",
+            "time": {
+              "text": "unknown",
+              "level": "unverified",
+              "sources": [],
+              "checked_on": "2026-12-07",
+              "verify": "no_source"
+            },
+            "conditions": []
+          }
+        },
+        "traction_gate": []
+      },
+      {
+        "name": "Twilio Connect App",
+        "scopes": [
+          "Charge account for usage",
+          "Read all account data"
+        ],
+        "difficulty": "self_serve",
+        "cost_to_unlimited": "unknown",
+        "stages": {
+          "own_account": {
+            "band": "minutes",
+            "time": {
+              "text": "No review: you create the Connect App in the console",
+              "level": "docs",
+              "sources": [
+                {
+                  "url": "https://www.twilio.com/docs/iam/connect/quickstart/csharp",
+                  "quote": "Go to **Settings** > **Account settings** > **Connect applications**.\n"
+                },
+                {
+                  "url": "https://www.twilio.com/docs/iam/connect/quickstart/csharp",
+                  "quote": "Click **Create a new connect app**.\n"
+                }
+              ],
+              "checked_on": "2026-12-07",
+              "verify": "confirmed"
+            },
+            "conditions": []
+          },
+          "limited": {
+            "band": "minutes",
+            "time": {
+              "text": "Customers' Twilio accounts can authorize a Connect App, and no cap, warning or throttle was found in the docs read",
+              "level": "unverified",
+              "sources": [
+                {
+                  "url": "https://www.twilio.com/docs/iam",
+                  "quote": "Twilio Connect allows you to obtain authorization to perform API functions on behalf of another Twilio account holder.\n\n"
+                }
+              ],
+              "checked_on": "2026-12-07",
+              "verify": "downgraded"
+            },
+            "conditions": []
+          },
+          "unlimited": {
+            "band": "unknown",
+            "time": {
+              "text": "unknown",
+              "level": "unverified",
+              "sources": [],
+              "checked_on": "2026-12-07",
+              "verify": "no_source"
+            },
+            "conditions": []
+          }
+        },
+        "traction_gate": []
+      }
+    ],
+    "composio": {
+      "today": {
+        "text": "Composio has no managed OAuth app for Twilio. The listed auth types are API_KEY, BASIC and S2S_OAUTH2, so use one of those today.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/twilio.md",
+            "quote": "- **Category:** communication\n- **Auth:** API_KEY, BASIC, S2S_OAUTH2\n- **Composio-managed OAuth available?** No\n- **Tools:** 454\n- **Triggers:** 45\n- **Slug:** `TWILIO`\n- **Version:** 00000000_00\n\n## Tools\n\n### Create Configuration Address\n\n**Slug:** `TWILIO_CONVERSATIONS_CREATE_CONFIGURATION_ADDRESS`\n\nCreate a new address configuration\n\n#### Input Parameters\n\n| Parameter | Type | Required | Description |\n|-----------|------|----------|-------------|\n| `type` | string (\"sms\" | \"whatsapp\" | \"messenger\" | \"gbm\" | \"email\" | \"rcs\" | \"apple\" | \"chat\") | Yes | Type of Address, value can be `whatsapp` or `sms`. "
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      "move_when": {
+        "text": "Composio recommends shared API_KEY credentials for production account REST calls and all 45 triggers.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/twilio.md",
+            "quote": "---\ncanonical_url: \"https://docs.composio.dev/toolkits/twilio\"\nmarkdown_url: \"https://docs.composio.dev/toolkits/twilio.md\"\nproduct: \"platform\"\nversion: null\nlast_updated: null\n---\n\n# Twilio\n\nUse shared API_KEY credentials for production account REST and all 45 triggers; per-connection BASIC for account administration and cross-account tools; or account S2S OAuth for mapped actions.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      "own_vs_managed": {
+        "text": "There is no managed OAuth app for Twilio, so your own OAuth app is the only OAuth option. Moving users onto it forces every user to reconnect.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/twilio.md",
+            "quote": "- **Category:** communication\n- **Auth:** API_KEY, BASIC, S2S_OAUTH2\n- **Composio-managed OAuth available?** No\n- **Tools:** 454\n- **Triggers:** 45\n- **Slug:** `TWILIO`\n- **Version:** 00000000_00\n\n## Tools\n\n### Create Configuration Address\n\n**Slug:** `TWILIO_CONVERSATIONS_CREATE_CONFIGURATION_ADDRESS`\n\nCreate a new address configuration\n\n#### Input Parameters\n\n| Parameter | Type | Required | Description |\n|-----------|------|----------|-------------|\n| `type` | string (\"sms\" | \"whatsapp\" | \"messenger\" | \"gbm\" | \"email\" | \"rcs\" | \"apple\" | \"chat\") | Yes | Type of Address, value can be `whatsapp` or `sms`. "
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "downgraded"
+      }
+    },
+    "cost": [],
+    "listing": [],
+    "customer_approval": [
+      {
+        "text": "To authorize your Connect App, the customer must have previously created and upgraded a Twilio account.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://www.twilio.com/docs/iam/connect",
+            "quote": "In order for a customer to authorize your Connect App **they must have previously created and upgraded Twilio account**. "
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "A third-party guide says the authorizing user for organization-level OAuth needs the Organization Owner or Organization Admin role and non-SSO email credentials.",
+        "level": "community",
+        "sources": [
+          {
+            "url": "https://help.vanta.com/en/articles/15364630-connecting-vanta-twilio",
+            "quote": "- You have a Twilio account with Organization Owner or Organization Admin role.\n\n- The account you will use to authorize the connection has Twilio ema..."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "unreachable"
+      }
+    ],
+    "steps": [
+      {
+        "actor": "you",
+        "stage": "own_account",
+        "time": "minutes",
+        "claim": {
+          "text": "Create the OAuth app in the Twilio Console, at account or organization level.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://www.twilio.com/docs/iam/oauth-apps/overview",
+              "quote": "Create an OAuth app in the Twilio Console. Twilio generates a Client ID and Client Secret.\n"
+            },
+            {
+              "url": "https://www.twilio.com/docs/iam/oauth-apps/overview",
+              "quote": "OAuth apps can be created at both the account level and the organization level. "
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "own_account",
+        "time": "minutes",
+        "claim": {
+          "text": "Choose the scopes and permissions for the app in the console.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://www.twilio.com/docs/iam/oauth-apps/org-oauth-apps",
+              "quote": "Select the **Scopes & permission** you want to include in the OAuth application.\n\n"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "own_account",
+        "time": "minutes",
+        "claim": {
+          "text": "Use the default redirect URI from the auth fields on Composio's toolkit page, and confirm the auth config form shows the same one.",
+          "level": "unverified",
+          "sources": [],
+          "checked_on": "2026-12-07",
+          "verify": "no_source"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "limited",
+        "time": "unknown",
+        "claim": {
+          "text": "Users are redirected to Twilio to sign in and approve access.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://www.twilio.com/docs/iam/oauth-apps/overview",
+              "quote": "Create an OAuth app with type Authorization Code to generate a Client ID, Client Secret, and Authorization URL.\n2. Paste the Authorization URL into your application, which redirects the user to Twilio to sign in and approve access.\n"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      }
+    ],
+    "requirements": [
+      {
+        "item": "Organization Owner or Organization Admin role",
+        "need": "depends",
+        "claim": {
+          "text": "Organization-level OAuth apps need an Organization Owner or Organization Admin to create and authorize them.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://www.twilio.com/docs/iam/scim/oauth-setup",
+              "quote": "## Prerequisites\nYou must be an Organization Owner or Organization Admin to create and authorize OAuth applications.\n\n"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "item": "Authorize URL for Connect App",
+        "need": "required",
+        "claim": {
+          "text": "A Connect App needs an Authorize URL where Twilio redirects the browser after authorization.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://www.twilio.com/docs/iam/connect/quickstart/csharp",
+              "quote": "After the end user authorizes your application to access their Twilio account, Twilio redirects the end user's browser to this URL.\n\n"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      }
+    ],
+    "gotchas": [
+      {
+        "text": "The SCIM OAuth authorization page does not support SSO login. Use an organization admin user whose SSO is deactivated.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://www.twilio.com/docs/iam/scim/oauth-setup",
+            "quote": "(information) Info The authorization page doesn't support SSO login. Use an organization admin user whose SSO is deactivated.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "Connect App permissions have only two options: Charge account for usage and Read all account data.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://www.twilio.com/docs/iam/connect",
+            "quote": "You select both **Charge account for usage** and **Read all account data** when setting up your Connect App or select one at the start and add the sec..."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "downgraded"
+      },
+      {
+        "text": "After a permission change, you cannot use the new permission until the user reauthorizes your Connect App.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://www.twilio.com/docs/iam/connect",
+            "quote": "However, if you change your Connect App permissions, you will not be able to use any new permission until the user reauthorizes your Connect App.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "Connect App requests authenticate with the customer's Account SID and your own Auth Token, not an OAuth token.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://www.twilio.com/docs/iam/connect",
+            "quote": "You authenticate Connect requests made by your app with that Account SID and your own Auth Token.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      }
+    ],
+    "upcoming": [],
+    "blockers": [
+      {
+        "text": "The docs read do not mention an API or CLI for creating Authorization Code apps, so app creation is a console step.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://www.twilio.com/docs/iam/oauth-apps/overview",
+            "quote": "Create an OAuth app in the Twilio Console. "
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "downgraded"
+      }
+    ],
+    "agent_can": [
+      {
+        "text": "A REST API exists for Connect Apps; its ConnectApps list resource shows the Connect Apps you have created in your account.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://static1.twilio.com/docs/iam/connect-apps/api",
+            "quote": "# REST API: Connect Apps\nThe ConnectApps list resource shows all of the Connect Apps that you have created within your Twilio account. "
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      }
+    ]
+  }
+}

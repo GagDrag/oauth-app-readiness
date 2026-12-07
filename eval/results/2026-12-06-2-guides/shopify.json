@@ -1,0 +1,583 @@
+{
+  "meta": {
+    "schema_version": 1,
+    "slug": "shopify",
+    "app": "Shopify",
+    "toolkit": "shopify",
+    "composio_status": "own_app_needed",
+    "badge": "agent_generated",
+    "checked_on": "2026-12-06",
+    "not_found": [
+      {
+        "section": "cost",
+        "what": "Official fee or price for app review or the protected customer data review",
+        "checked": [
+          "https://docs.composio.dev/toolkits/shopify.md"
+        ]
+      },
+      {
+        "section": "traction_gate",
+        "what": "Any install or customer count needed before review",
+        "checked": [
+          "https://docs.composio.dev/toolkits/shopify.md"
+        ]
+      },
+      {
+        "section": "listing",
+        "what": "Official statement on whether App Store listing is required (shopify.dev pages were not fetchable)",
+        "checked": [
+          "https://shopify.dev/docs/apps/launch/distribution",
+          "https://shopify.dev/docs/apps/launch/protected-customer-data"
+        ]
+      },
+      {
+        "section": "agent_can",
+        "what": "Official statement of which steps an agent can do via CLI or API",
+        "checked": [
+          "https://shopify.dev/docs/apps/launch/distribution"
+        ]
+      }
+    ],
+    "field_notes": [],
+    "official_domains": [
+      "shopify.dev",
+      "community.shopify.dev",
+      "shopify.com",
+      "apps.shopify.com",
+      "docs.composio.dev"
+    ],
+    "run": {
+      "model": "claude-sonnet-5-5",
+      "cost_usd": 0.2529245,
+      "seconds": 60.2
+    }
+  },
+  "body": {
+    "summary": {
+      "text": "Composio has no managed Shopify OAuth app, so you need your own. A custom app on your own store opens with no Shopify review. Public use needs Shopify approval, and one blog says App Store review takes 2-8 weeks per submission.",
+      "level": "unverified",
+      "sources": [
+        {
+          "url": "https://docs.composio.dev/toolkits/shopify.md",
+          "quote": "** No\n- **Tools:** 478\n- **Triggers:** 45\n- **Slug:** `SHOPIFY`\n- **Version:** 20261203_00\n\n## Frequently Asked Questions\n\n### How do I set up custom OAuth credentials for Shopify?\n\n"
+        },
+        {
+          "url": "https://community.shopify.dev/t/enable-protected-customer-data-access-for-a-custom-app-created-in-the-dev-dashboard-no-ui-option-available/35445",
+          "quote": "- App: **Simon Uploader**\n\nTo start, a custom app installed on your own store within your own organization already has protected customer data access ..."
+        },
+        {
+          "url": "https://getstorefleet.com/blog/shopify-custom-app-vs-public-app/",
+          "quote": "**Public distribution.** The app can be installed on many Shopify stores. It needs Shopify’s approval, has a listing on the Shopify App Store, and mus..."
+        },
+        {
+          "url": "https://dev.to/sapotacorp/custom-app-vs-public-app-vs-app-store-shopify-decision-9g3",
+          "quote": "- **Data security**: the merchant controls where the app is hosted, who maintains it, what logs are kept\n\n## When Shopify App Store fits\nThe review cy..."
+        }
+      ],
+      "checked_on": "2026-12-06",
+      "verify": "downgraded"
+    },
+    "tracks": [
+      {
+        "name": "Default scopes: products, orders, customers, inventory and more",
+        "scopes": [
+          "read_products",
+          "write_products",
+          "read_orders",
+          "write_orders",
+          "read_customers",
+          "read_inventory"
+        ],
+        "difficulty": "review_for_public_use",
+        "cost_to_unlimited": "unknown",
+        "stages": {
+          "own_account": {
+            "band": "minutes",
+            "time": {
+              "text": "You create a custom app in the Shopify Dev Dashboard and install it on your own store.",
+              "level": "community",
+              "sources": [
+                {
+                  "url": "https://docs.composio.dev/toolkits/shopify.md",
+                  "quote": "Search for **App Development** in the admin search bar and open it, then click **Build apps in Dev Dashboard**.\n\n"
+                },
+                {
+                  "url": "https://docs.composio.dev/toolkits/shopify.md",
+                  "quote": "Click **Create App**, enter an app name, and click **Create**. "
+                },
+                {
+                  "url": "https://www.codersy.com/glossary/custom-app",
+                  "quote": "- A custom app is built for one store, or for stores in one Shopify Plus organization.\n- Custom apps install from a developer link and do not go throu..."
+                }
+              ],
+              "checked_on": "2026-12-06",
+              "verify": "confirmed"
+            },
+            "conditions": [
+              {
+                "text": "A custom app on your own store gets protected customer data Level 1 and Level 2 access by default.",
+                "level": "docs",
+                "sources": [
+                  {
+                    "url": "https://community.shopify.dev/t/enable-protected-customer-data-access-for-a-custom-app-created-in-the-dev-dashboard-no-ui-option-available/35445",
+                    "quote": "- App: **Simon Uploader**\n\nTo start, a custom app installed on your own store within your own organization already has protected customer data access ..."
+                  }
+                ],
+                "checked_on": "2026-12-06",
+                "verify": "unreachable"
+              },
+              {
+                "text": "Level 2 protected customer data access for an admin-created custom app varies by plan.",
+                "level": "community",
+                "sources": [
+                  {
+                    "url": "https://shopify.ecom-store.pro/faq/what-customer-data-can-a-shopify-app-access/",
+                    "quote": "Across app types, Shopify's protected customer data table gives Level 2 as \"**Requires review\" for a public app, \"Always available\" for a custom app a..."
+                  }
+                ],
+                "checked_on": "2026-12-06",
+                "verify": "confirmed"
+              }
+            ]
+          },
+          "limited": {
+            "band": "unknown",
+            "time": {
+              "text": "unknown",
+              "level": "unverified",
+              "sources": [],
+              "checked_on": "2026-12-06",
+              "verify": "no_source"
+            },
+            "conditions": [
+              {
+                "text": "Sources conflict on whether an unlisted public app needs Shopify review.",
+                "level": "unverified",
+                "sources": [
+                  {
+                    "url": "https://dev.to/sapotacorp/custom-app-vs-public-app-vs-app-store-shopify-decision-9g3",
+                    "quote": "No Shopify review required. Good for small-scale ISV distribution or niche tools.\n\n"
+                  },
+                  {
+                    "url": "https://www.codersy.com/glossary/custom-app",
+                    "quote": "## Custom app vs public app\n|  | Custom app | Public app |\n\n| Shopify review | No | Yes, listed or unlisted |\n\n### What is the difference between a pu..."
+                  },
+                  {
+                    "url": "https://www.codersy.com/glossary/custom-app",
+                    "quote": "The exceptions: custom apps that contain Shopify Functions need Plus, and custom apps using Level 2 protected customer data need Grow or higher.^[7]^[..."
+                  }
+                ],
+                "checked_on": "2026-12-06",
+                "verify": "disputed"
+              }
+            ]
+          },
+          "unlimited": {
+            "band": "weeks",
+            "time": {
+              "text": "One blog says App Store review takes 2-8 weeks per submission.",
+              "level": "community",
+              "sources": [
+                {
+                  "url": "https://dev.to/sapotacorp/custom-app-vs-public-app-vs-app-store-shopify-decision-9g3",
+                  "quote": "- **Data security**: the merchant controls where the app is hosted, who maintains it, what logs are kept\n\n## When Shopify App Store fits\nThe review cy..."
+                }
+              ],
+              "checked_on": "2026-12-06",
+              "verify": "unreachable"
+            },
+            "conditions": [
+              {
+                "text": "Public distribution needs Shopify's approval and must meet the App Store requirements.",
+                "level": "community",
+                "sources": [
+                  {
+                    "url": "https://getstorefleet.com/blog/shopify-custom-app-vs-public-app/",
+                    "quote": "**Public distribution.** The app can be installed on many Shopify stores. It needs Shopify’s approval, has a listing on the Shopify App Store, and mus..."
+                  }
+                ],
+                "checked_on": "2026-12-06",
+                "verify": "confirmed"
+              },
+              {
+                "text": "Fields returning a customer's personal data need a separate approval if the app is public.",
+                "level": "docs",
+                "sources": [
+                  {
+                    "url": "https://shopify.dev/docs/apps/build/authentication-authorization",
+                    "quote": "- **Approval to use protected customer data**: Fields that return a customer's personal data need a separate approval if your app is public. A custom ..."
+                  }
+                ],
+                "checked_on": "2026-12-06",
+                "verify": "confirmed"
+              }
+            ]
+          }
+        },
+        "traction_gate": []
+      }
+    ],
+    "composio": {
+      "today": {
+        "text": "Composio-managed OAuth is not available for Shopify. Use your own OAuth app or API authentication.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/shopify.md",
+            "quote": "** No\n- **Tools:** 478\n- **Triggers:** 45\n- **Slug:** `SHOPIFY`\n- **Version:** 20261203_00\n\n## Frequently Asked Questions\n\n### How do I set up custom OAuth credentials for Shopify?\n\n"
+          },
+          {
+            "url": "https://docs.composio.dev/toolkits/shopify.md",
+            "quote": "The default Shopify OAuth app may be under review or expired. Use your own OAuth app or API authentication method until the default is restored.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-06",
+        "verify": "confirmed"
+      },
+      "move_when": {
+        "text": "Composio's page says the default Shopify OAuth app may be under review or expired, so create your own app now rather than waiting.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/shopify.md",
+            "quote": "The default Shopify OAuth app may be under review or expired. Use your own OAuth app or API authentication method until the default is restored.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-06",
+        "verify": "downgraded"
+      },
+      "own_vs_managed": {
+        "text": "Composio lists no managed Shopify app, so your own app is the only OAuth option. If a managed app is later offered and you move off it, every user must reconnect.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/shopify.md",
+            "quote": "** No\n- **Tools:** 478\n- **Triggers:** 45\n- **Slug:** `SHOPIFY`\n- **Version:** 20261203_00\n\n## Frequently Asked Questions\n\n### How do I set up custom OAuth credentials for Shopify?\n\n"
+          }
+        ],
+        "checked_on": "2026-12-06",
+        "verify": "downgraded"
+      }
+    },
+    "cost": [
+      {
+        "text": "One source reports Shopify does not require a penetration test at any tier.",
+        "level": "community",
+        "sources": [
+          {
+            "url": "https://cybersecify.com/blog/shopify-partner-governance-security-requirements/",
+            "quote": "**Shopify does not require a penetration test at any tier.** Not to list a public app, not to reach Level 2 protected customer data, not to keep a lis..."
+          }
+        ],
+        "checked_on": "2026-12-06",
+        "verify": "unreachable"
+      }
+    ],
+    "listing": [],
+    "customer_approval": [
+      {
+        "text": "The merchant installs the app on their store and grants the permissions.",
+        "level": "community",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/shopify.md",
+            "quote": "Install the app on the store and grant the permissions. "
+          }
+        ],
+        "checked_on": "2026-12-06",
+        "verify": "confirmed"
+      }
+    ],
+    "steps": [
+      {
+        "actor": "you",
+        "stage": "own_account",
+        "time": "minutes",
+        "claim": {
+          "text": "Create the app in the Shopify Dev Dashboard and enter a name.",
+          "level": "community",
+          "sources": [
+            {
+              "url": "https://docs.composio.dev/toolkits/shopify.md",
+              "quote": "Search for **App Development** in the admin search bar and open it, then click **Build apps in Dev Dashboard**.\n\n"
+            },
+            {
+              "url": "https://docs.composio.dev/toolkits/shopify.md",
+              "quote": "Click **Create App**, enter an app name, and click **Create**. "
+            }
+          ],
+          "checked_on": "2026-12-06",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "own_account",
+        "time": "minutes",
+        "claim": {
+          "text": "Release a version and copy the Client ID and Client Secret from Settings.",
+          "level": "community",
+          "sources": [
+            {
+              "url": "https://docs.composio.dev/toolkits/shopify.md",
+              "quote": "Click **Release**, optionally add a version name and message, and click **Release** again.\n\n   "
+            },
+            {
+              "url": "https://docs.composio.dev/toolkits/shopify.md",
+              "quote": "Open **Settings** in the left sidebar and copy the **Client ID** and **Client Secret**.\n\n   "
+            }
+          ],
+          "checked_on": "2026-12-06",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "own_account",
+        "time": "minutes",
+        "claim": {
+          "text": "Register the redirect URI that your Composio auth config shows, and it must exactly match the auth config's oauth_redirect_uri.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://docs.composio.dev/toolkits/shopify.md",
+              "quote": "Set the redirect URL to `https://backend.composio.dev/api/v1/auth-apps/add`. It must exactly match the auth config's `oauth_redirect_uri` field.\n\n   "
+            }
+          ],
+          "checked_on": "2026-12-06",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "own_account",
+        "time": "minutes",
+        "claim": {
+          "text": "The user enters the permanent myshopify.com store subdomain and installs the app on the store.",
+          "level": "community",
+          "sources": [
+            {
+              "url": "https://docs.composio.dev/toolkits/shopify.md",
+              "quote": "Click **Connect Account** and enter the store subdomain: the permanent `myshopify.com` name, not a custom domain. "
+            },
+            {
+              "url": "https://docs.composio.dev/toolkits/shopify.md",
+              "quote": "Install the app on the store and grant the permissions. "
+            }
+          ],
+          "checked_on": "2026-12-06",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "unlimited",
+        "time": "unknown",
+        "claim": {
+          "text": "For many stores, distribution cannot be changed, so you create a new public app and install it again on each store.",
+          "level": "community",
+          "sources": [
+            {
+              "url": "https://getstorefleet.com/blog/shopify-custom-app-vs-public-app/",
+              "quote": "Since the distribution method cannot be changed, moving from custom to public means creating a new app with public distribution. "
+            }
+          ],
+          "checked_on": "2026-12-06",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "actor": "wait",
+        "stage": "unlimited",
+        "time": "2-8 weeks",
+        "claim": {
+          "text": "Wait for App Store review, which one blog says takes 2-8 weeks per submission.",
+          "level": "community",
+          "sources": [
+            {
+              "url": "https://dev.to/sapotacorp/custom-app-vs-public-app-vs-app-store-shopify-decision-9g3",
+              "quote": "- **Data security**: the merchant controls where the app is hosted, who maintains it, what logs are kept\n\n## When Shopify App Store fits\nThe review cy..."
+            }
+          ],
+          "checked_on": "2026-12-06",
+          "verify": "unreachable"
+        }
+      }
+    ],
+    "requirements": [
+      {
+        "item": "Shopify billing",
+        "need": "depends",
+        "claim": {
+          "text": "Public apps generally must charge through Shopify billing.",
+          "level": "community",
+          "sources": [
+            {
+              "url": "https://www.imaddhin.com/blog/shopify-app-development-ai-features",
+              "quote": "### Public apps\n\nIt goes through Shopify's review, generally must charge merchants through Shopify's billing system, and must implement the mandatory ..."
+            }
+          ],
+          "checked_on": "2026-12-06",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "item": "Mandatory privacy webhooks",
+        "need": "depends",
+        "claim": {
+          "text": "Public apps generally must implement the mandatory privacy webhooks for customer data requests and redaction.",
+          "level": "community",
+          "sources": [
+            {
+              "url": "https://www.imaddhin.com/blog/shopify-app-development-ai-features",
+              "quote": "### Public apps\n\nIt goes through Shopify's review, generally must charge merchants through Shopify's billing system, and must implement the mandatory ..."
+            }
+          ],
+          "checked_on": "2026-12-06",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "item": "Protected customer data review",
+        "need": "depends",
+        "claim": {
+          "text": "Level 2 protected customer data requires review for a public app and is always available for a custom app.",
+          "level": "unverified",
+          "sources": [
+            {
+              "url": "https://shopify.ecom-store.pro/faq/what-customer-data-can-a-shopify-app-access/",
+              "quote": "Across app types, Shopify's protected customer data table gives Level 2 as \"**Requires review\" for a public app, \"Always available\" for a custom app a..."
+            }
+          ],
+          "checked_on": "2026-12-06",
+          "verify": "downgraded"
+        }
+      }
+    ],
+    "gotchas": [
+      {
+        "text": "Client credentials grant cannot be used for a public or custom-distributed app installed on an unrelated merchant's store.",
+        "level": "community",
+        "sources": [
+          {
+            "url": "https://cartcoders.com/blog/shopify-apps/shopify-custom-apps-after-january-1year-dev-dashboard-and-legacy-app-guide/",
+            "quote": "Client credentials cannot be used for a public or custom-distributed app installed on an unrelated merchant’s store.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-06",
+        "verify": "confirmed"
+      },
+      {
+        "text": "Order reads or updates beyond the default order scope set can return 403 and need scopes such as read_all_orders.",
+        "level": "community",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/shopify.md",
+            "quote": "### Shopify order update 403s can be caused by missing `read_all_orders` scope\n\nCheck the scopes on the Shopify connection. If order reads or updates require access beyond the default order scope set, reconnect with the needed order scopes such as `read_all_orders` before retrying.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-06",
+        "verify": "confirmed"
+      },
+      {
+        "text": "Some Composio tools use the legacy REST Admin API and require protected customer data access.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/shopify.md",
+            "quote": "Uses the legacy Shopify REST Admin API and requires protected customer data access.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-06",
+        "verify": "confirmed"
+      },
+      {
+        "text": "Forum posts report no UI option for requesting protected customer data in the new Dev Dashboard for custom apps.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://community.shopify.dev/t/enable-protected-customer-data-access-for-a-custom-app-created-in-the-dev-dashboard-no-ui-option-available/35445",
+            "quote": "In the new Dev Dashboard the app only exposes Monitoring / Logs / Versions / Configuration — there is **no “API access requests” or “Protected custome..."
+          }
+        ],
+        "checked_on": "2026-12-06",
+        "verify": "confirmed"
+      },
+      {
+        "text": "Since December 1, 2026, new custom apps must use expiring offline access tokens.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://shopify.dev/changelog/blog/app-security-updates-new-protections-on-the-way",
+            "quote": "**Expiring tokens are now enforced for new custom apps:** Since December 1, 2026, new custom apps must use expiring offline access tokens. Deployments..."
+          }
+        ],
+        "checked_on": "2026-12-06",
+        "verify": "confirmed"
+      }
+    ],
+    "upcoming": [
+      {
+        "date": "December 8, 2026",
+        "claim": {
+          "text": "The first network access deadline for public and custom apps moved from December 1 to December 8, 2026.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://shopify.dev/changelog/blog/app-security-updates-new-protections-on-the-way",
+              "quote": "## Anchor to Action required Action required\n**Network access: You now have until December 8:** We’ve moved the first network access deadline from Dec..."
+            }
+          ],
+          "checked_on": "2026-12-06",
+          "verify": "unreachable"
+        }
+      },
+      {
+        "date": "January 1, 2027",
+        "claim": {
+          "text": "Public apps not meeting the January 1, 2027 requirements will be delisted and blocked from new installs.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://shopify.dev/changelog/blog/app-security-updates-new-protections-on-the-way",
+              "quote": "The next deadline is January 1, 2027. "
+            },
+            {
+              "url": "https://shopify.dev/changelog/blog/app-security-updates-new-protections-on-the-way",
+              "quote": "**January 1, 2027 deadlines for public apps**: Apps that don’t meet these requirements will be delisted from the Shopify App Store and blocked from ne..."
+            }
+          ],
+          "checked_on": "2026-12-06",
+          "verify": "confirmed"
+        }
+      }
+    ],
+    "blockers": [
+      {
+        "text": "Custom Level 2 PII apps require the Grow plan or higher, and downgrading a store to Basic removes that access.",
+        "level": "community",
+        "sources": [
+          {
+            "url": "https://www.charleagency.com/articles/shopify-custom-apps/",
+            "quote": "Shopify's Help Center states that Custom Level 2 PII apps require the Grow plan or higher, and that downgrading a Shopify store to Basic removes that ..."
+          }
+        ],
+        "checked_on": "2026-12-06",
+        "verify": "pending"
+      },
+      {
+        "text": "Custom apps that contain Shopify Functions need Shopify Plus.",
+        "level": "community",
+        "sources": [
+          {
+            "url": "https://www.codersy.com/glossary/custom-app",
+            "quote": "The exceptions: custom apps that contain Shopify Functions need Plus, and custom apps using Level 2 protected customer data need Grow or higher.^[7]^[..."
+          }
+        ],
+        "checked_on": "2026-12-06",
+        "verify": "confirmed"
+      }
+    ],
+    "agent_can": []
+  }
+}

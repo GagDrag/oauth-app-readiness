@@ -1,0 +1,27 @@
+[
+  {
+    "fact": "Composio has no managed OAuth app for Xero, so you must register your own Xero web app (auth code flow) before the first connection.",
+    "why_it_matters": "There is no quick start on a shared app; the developer portal step comes first.",
+    "source": "https://docs.composio.dev/toolkits/xero.md"
+  },
+  {
+    "fact": "An uncertified Xero app is capped at 5 connections on the free Starter plan and 50 on Core, which costs A$35 a month.",
+    "why_it_matters": "The connection cap, not a review, is what limits early growth, and it costs money past 5 customers.",
+    "source": "https://developer.xero.com/pricing"
+  },
+  {
+    "fact": "Going past 50 connections needs the Plus plan (A$245 a month) and certification, which requires ten active customer connections first.",
+    "why_it_matters": "You cannot certify before you have real customers, so plan the first 10 on the capped plans.",
+    "source": "https://developer.xero.com/documentation/xero-app-store/app-partner-guides/building-and-growing-your-app/"
+  },
+  {
+    "fact": "Each customer Xero organisation can connect at most five uncertified apps.",
+    "why_it_matters": "A customer already at five uncertified apps cannot connect yours until you certify or they disconnect one.",
+    "source": "https://developer.xero.com/documentation/guides/oauth2/limits/"
+  },
+  {
+    "fact": "Xero's developer terms ban using API data to train or fine-tune AI models.",
+    "why_it_matters": "Agent builders must keep Xero data out of any model training or fine-tuning pipeline.",
+    "source": "https://developer.xero.com/xero-developer-platform-terms-conditions/"
+  }
+]

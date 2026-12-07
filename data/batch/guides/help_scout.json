@@ -1,0 +1,333 @@
+{
+  "meta": {
+    "schema_version": 1,
+    "slug": "help_scout",
+    "app": "Help Scout",
+    "toolkit": "help_scout",
+    "composio_status": "own_app_needed",
+    "badge": "agent_generated",
+    "checked_on": "2026-12-07",
+    "not_found": [
+      {
+        "section": "scopes",
+        "what": "Default scopes Composio requests, and the tier they fall in: the toolkit page text I received was cut off and showed no scopes section",
+        "checked": [
+          "https://docs.composio.dev/toolkits/help_scout.md"
+        ]
+      },
+      {
+        "section": "limited",
+        "what": "A limited stage (outside-user caps, warnings or throttling) for Help Scout OAuth apps",
+        "checked": [
+          "https://developer.helpscout.com/mailbox-api/overview/authentication/",
+          "https://developer.helpscout.com/mailbox-api/"
+        ]
+      },
+      {
+        "section": "traction_gate",
+        "what": "Production gate, review or verification, cost and timeline; install or customer thresholds",
+        "checked": [
+          "https://developer.helpscout.com/mailbox-api/overview/authentication/",
+          "https://developer.helpscout.com/mailbox-api/"
+        ]
+      },
+      {
+        "section": "listing",
+        "what": "Marketplace listing requirements for OAuth apps",
+        "checked": [
+          "https://developer.helpscout.com/mailbox-api/overview/authentication/"
+        ]
+      },
+      {
+        "section": "customer_approval",
+        "what": "Whether an admin in the customer's Help Scout account must approve the app",
+        "checked": [
+          "https://developer.helpscout.com/mailbox-api/overview/authentication/"
+        ]
+      },
+      {
+        "section": "requirements",
+        "what": "Domain verification, privacy policy, business verification or video requirements",
+        "checked": [
+          "https://developer.helpscout.com/mailbox-api/overview/authentication/"
+        ]
+      },
+      {
+        "section": "upcoming",
+        "what": "Dated upcoming changes to Help Scout OAuth",
+        "checked": [
+          "https://developer.helpscout.com/mailbox-api/overview/authentication/",
+          "https://developer.helpscout.com/llms.txt"
+        ]
+      }
+    ],
+    "field_notes": [],
+    "official_domains": [
+      "developer.helpscout.com",
+      "secure.helpscout.net",
+      "api.helpscout.net",
+      "docsapi.helpscout.net",
+      "docs.composio.dev"
+    ],
+    "run": {
+      "model": "claude-sonnet-5-5",
+      "cost_usd": 0.1484988,
+      "seconds": 27.1
+    }
+  },
+  "body": {
+    "summary": {
+      "text": "Help Scout's docs say you must create an OAuth2 application before using the API. A third-party guide describes no review step for apps that other accounts install, but the research found no provider statement on a review or a cap.",
+      "level": "unverified",
+      "sources": [
+        {
+          "url": "https://developer.helpscout.com/mailbox-api/overview/authentication/",
+          "quote": "https://api.helpscout.net/v2/users/me\n\n# Authentication\n\nYou need to create an OAuth2 application before you can use the API. "
+        },
+        {
+          "url": "https://developer.helpscout.com/mailbox-api/overview/authentication/",
+          "quote": "A redirection URL is necessary when using the **Authorization Code** flow.\n\n"
+        },
+        {
+          "url": "https://www.scalekit.com/blog/helpscout-mcp-vs-api",
+          "quote": "…(formerly Mailbox API 2.0) at ^https://api.helpscout.net/v2/ **offers OAuth 2.0 ^Authorization Code for apps other Help Scout accounts install**, and..."
+        }
+      ],
+      "checked_on": "2026-12-07",
+      "verify": "downgraded"
+    },
+    "tracks": [
+      {
+        "name": "Authorization Code app for multi-user product",
+        "scopes": [],
+        "difficulty": "self_serve",
+        "cost_to_unlimited": "unknown",
+        "stages": {
+          "own_account": {
+            "band": "minutes",
+            "time": {
+              "text": "No review: you create the app in the web UI under My apps",
+              "level": "unverified",
+              "sources": [
+                {
+                  "url": "https://developer.helpscout.com/mailbox-api/overview/authentication/",
+                  "quote": "Create one by navigating to Your Profile > My apps and click Create My App. "
+                }
+              ],
+              "checked_on": "2026-12-07",
+              "verify": "downgraded"
+            },
+            "conditions": []
+          },
+          "limited": {
+            "band": "unknown",
+            "time": {
+              "text": "unknown",
+              "level": "unverified",
+              "sources": [],
+              "checked_on": "2026-12-07",
+              "verify": "no_source"
+            },
+            "conditions": []
+          },
+          "unlimited": {
+            "band": "unknown",
+            "time": {
+              "text": "unknown",
+              "level": "unverified",
+              "sources": [],
+              "checked_on": "2026-12-07",
+              "verify": "no_source"
+            },
+            "conditions": [
+              {
+                "text": "A third-party guide says Authorization Code is the flow for apps that other Help Scout accounts install, and it describes no review step.",
+                "level": "community",
+                "sources": [
+                  {
+                    "url": "https://www.scalekit.com/blog/helpscout-mcp-vs-api",
+                    "quote": "…(formerly Mailbox API 2.0) at ^https://api.helpscout.net/v2/ **offers OAuth 2.0 ^Authorization Code for apps other Help Scout accounts install**, and..."
+                  }
+                ],
+                "checked_on": "2026-12-07",
+                "verify": "unreachable"
+              }
+            ]
+          }
+        },
+        "traction_gate": []
+      }
+    ],
+    "composio": {
+      "today": {
+        "text": "Create your own Help Scout OAuth app and use it in a Composio auth config, since the status says an own app is needed.",
+        "level": "unverified",
+        "sources": [],
+        "checked_on": "2026-12-07",
+        "verify": "no_source"
+      },
+      "move_when": {
+        "text": "Not applicable: the status already requires your own app.",
+        "level": "unverified",
+        "sources": [],
+        "checked_on": "2026-12-07",
+        "verify": "no_source"
+      },
+      "own_vs_managed": {
+        "text": "Your own OAuth app is needed here, as no managed app is available. If you later switch apps, every user must reconnect.",
+        "level": "unverified",
+        "sources": [],
+        "checked_on": "2026-12-07",
+        "verify": "no_source"
+      }
+    },
+    "cost": [],
+    "listing": [],
+    "customer_approval": [],
+    "steps": [
+      {
+        "actor": "you",
+        "stage": "own_account",
+        "time": "minutes",
+        "claim": {
+          "text": "Create the app in the web UI under Your Profile > My apps by clicking Create My App.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://developer.helpscout.com/mailbox-api/overview/authentication/",
+              "quote": "Create one by navigating to Your Profile > My apps and click Create My App. "
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "own_account",
+        "time": "minutes",
+        "claim": {
+          "text": "Set the Redirection URL to the default redirect URI from the auth fields on Composio's toolkit page, and confirm the auth config form shows the same one.",
+          "level": "unverified",
+          "sources": [
+            {
+              "url": "https://developer.helpscout.com/mailbox-api/overview/authentication/",
+              "quote": "https://api.helpscout.net/v2/users/me\n\n# Authentication\n\nYou need to create an OAuth2 application before you can use the API. "
+            },
+            {
+              "url": "https://developer.helpscout.com/mailbox-api/overview/authentication/",
+              "quote": "A redirection URL is necessary when using the **Authorization Code** flow.\n\n"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "downgraded"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "unlimited",
+        "time": "unknown",
+        "claim": {
+          "text": "Help Scout redirects users back to the Redirection URL defined in My Apps after they authorize.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://developer.helpscout.com/mailbox-api/overview/authentication/",
+              "quote": "https://secure.helpscout.net/authentication/authorizeClientApplication?client_id={application_id}&state={your_secret}\n\nAfter the user authorizes your ..."
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "unreachable"
+        }
+      }
+    ],
+    "requirements": [
+      {
+        "item": "Redirection URL",
+        "need": "required",
+        "claim": {
+          "text": "The Authorization Code flow requires a redirection URL.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://developer.helpscout.com/mailbox-api/overview/authentication/",
+              "quote": "https://api.helpscout.net/v2/users/me\n\n# Authentication\n\nYou need to create an OAuth2 application before you can use the API. "
+            },
+            {
+              "url": "https://developer.helpscout.com/mailbox-api/overview/authentication/",
+              "quote": "A redirection URL is necessary when using the **Authorization Code** flow.\n\n"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      }
+    ],
+    "gotchas": [
+      {
+        "text": "A third-party source says the Mailbox API has no scope system and access depends on the connected user's permissions.",
+        "level": "community",
+        "sources": [
+          {
+            "url": "https://veryfront.mintlify.app/cloud/integrations/help-scout",
+            "quote": "- The Mailbox API has no scope system - the connected user’s permissions determine which mailboxes and conversations are visible."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "unreachable"
+      },
+      {
+        "text": "A third-party source says access tokens expire after 2 days and the refresh token from the Authorization Code flow is used to renew them.",
+        "level": "community",
+        "sources": [
+          {
+            "url": "https://veryfront.mintlify.app/cloud/integrations/help-scout",
+            "quote": "- Access tokens expire after 2 days (172,800 seconds); the refresh token returned by the Authorization Code flow is used to obtain new ones automatica..."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "unreachable"
+      },
+      {
+        "text": "Help Scout's llms.txt lists rate limits of 200 requests per minute per account and a burst limit of 12 write requests per 5 seconds.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://developer.helpscout.com/llms.txt",
+            "quote": "## Inbox API 2.0 (Primary API)\n\n**Base URL:** https://api.helpscout.net/v2\n**Authentication:** OAuth 2.0 (Authorization Code & Client Credentials flow..."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "A third-party guide says Client Credentials gives a token for the app's owner and that every credential must be tied to an active, invited user.",
+        "level": "community",
+        "sources": [
+          {
+            "url": "https://www.scalekit.com/blog/helpscout-mcp-vs-api",
+            "quote": "^Client Credentials gives you a token for the app's owner, and Help Scout requires every credential to be \"associated with an active, invited user.\"\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "unreachable"
+      }
+    ],
+    "upcoming": [],
+    "blockers": [
+      {
+        "text": "The app is created in the web UI (My apps), and no API or CLI for creating it was found, so a human must do this step.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://developer.helpscout.com/mailbox-api/overview/authentication/",
+            "quote": "Create one by navigating to Your Profile > My apps and click Create My App. "
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "downgraded"
+      }
+    ],
+    "agent_can": []
+  }
+}

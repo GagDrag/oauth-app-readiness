@@ -1,0 +1,729 @@
+{
+  "meta": {
+    "schema_version": 1,
+    "slug": "shopify",
+    "app": "Shopify",
+    "toolkit": "shopify",
+    "composio_status": "own_app_needed",
+    "badge": "agent_generated",
+    "checked_on": "2026-12-06",
+    "not_found": [
+      {
+        "section": "limited",
+        "what": "Whether Shopify has any capped or warned limited stage for outside users, and how long each stage takes",
+        "checked": [
+          "https://shopify.dev/docs/apps/launch/distribution",
+          "https://shopify.dev/docs/apps/launch/distribution/select-distribution-method"
+        ]
+      },
+      {
+        "section": "cost",
+        "what": "The amount of the App Store registration fee, and an official review duration",
+        "checked": [
+          "https://shopify.dev/docs/apps/launch/distribution"
+        ]
+      },
+      {
+        "section": "agent_can",
+        "what": "Whether any app creation, release or review submission step can be done by API or CLI. Composio's page describes only web-console steps",
+        "checked": [
+          "https://docs.composio.dev/toolkits/shopify.md"
+        ]
+      },
+      {
+        "section": "requirements",
+        "what": "Official pages on domain verification, business verification and video requirements were not fetched. Shopify's official review pages were not readable in these results",
+        "checked": [
+          "https://shopify.dev/docs/apps/launch/app-requirements-checklist"
+        ]
+      }
+    ],
+    "field_notes": [],
+    "official_domains": [
+      "shopify.dev",
+      "apps.shopify.com",
+      "partners.shopify.com",
+      "docs.composio.dev"
+    ],
+    "run": {
+      "model": "claude-sonnet-5-5",
+      "cost_usd": 0.23175289999999998,
+      "seconds": 56.3
+    }
+  },
+  "body": {
+    "summary": {
+      "text": "Shopify has no Composio-managed OAuth, so you need your own app. Custom distribution opens in minutes with no review but fits one merchant or one Plus organization. Public distribution needs App Store review, and Shopify publishes no review time.",
+      "level": "unverified",
+      "sources": [
+        {
+          "url": "https://docs.composio.dev/toolkits/shopify.md",
+          "quote": "This toolkit is GraphQL-first for new Admin API automations while retaining legacy REST compatibility actions for older workflows and numeric-ID interoperability\n\n- **Category:** ecommerce\n- **Auth:** OAUTH2, S2S_OAUTH2\n- **Composio-managed OAuth available?** No\n- **Tools:** 478\n- **Triggers:** 45\n- **Slug:** `SHOPIFY`\n- **Version:** 20261203_00\n\n## Frequently Asked Questions\n\n### How do I set up custom OAuth credentials for Shopify?\n\n"
+        },
+        {
+          "url": "https://shopify.dev/docs/apps/launch/distribution",
+          "quote": "| Public distribution | Can be installed on multiple Shopify stores | Public | If embedded, token exchange If not embedded, the authorization code gra..."
+        },
+        {
+          "url": "https://shopify.dev/docs/apps/launch/distribution",
+          "quote": "Public distribution also requires registering for the Shopify App Store, which has a one-time fee.\n\n| Public distribution | Can be installed on multip..."
+        },
+        {
+          "url": "https://luseri.com/shopify-app-review-process",
+          "quote": "As of November 30, 2026, Shopify's review and submission pages give no number of days, only a warning that errors, beta versions and incomplete submis..."
+        }
+      ],
+      "checked_on": "2026-12-06",
+      "verify": "downgraded"
+    },
+    "tracks": [
+      {
+        "name": "Public distribution (many merchants)",
+        "scopes": [
+          "Read and write access to products, orders, customers, inventory, fulfillments, content, themes, discounts, draft orders, metaobjects, webhooks, and more"
+        ],
+        "difficulty": "review_for_public_use",
+        "cost_to_unlimited": "paid",
+        "stages": {
+          "own_account": {
+            "band": "minutes",
+            "time": {
+              "text": "No review: custom distribution needs no review and you send an install link yourself",
+              "level": "unverified",
+              "sources": [
+                {
+                  "url": "https://shopify.dev/docs/apps/launch/distribution",
+                  "quote": "| Public distribution | Can be installed on multiple Shopify stores | Public | If embedded, token exchange If not embedded, the authorization code gra..."
+                },
+                {
+                  "url": "https://shopify.dev/docs/apps/launch/distribution/select-distribution-method",
+                  "quote": "If you selected **Custom distribution**, then generate an install link and send it to the store owner.\n\n"
+                }
+              ],
+              "checked_on": "2026-12-06",
+              "verify": "downgraded"
+            },
+            "conditions": [
+              {
+                "text": "Custom distribution can be installed on a single store, on multiple stores in the same Plus organization, or on development stores",
+                "level": "docs",
+                "sources": [
+                  {
+                    "url": "https://shopify.dev/docs/apps/launch/distribution",
+                    "quote": "| Public distribution | Can be installed on multiple Shopify stores | Public | If embedded, token exchange If not embedded, the authorization code gra..."
+                  }
+                ],
+                "checked_on": "2026-12-06",
+                "verify": "confirmed"
+              }
+            ]
+          },
+          "limited": {
+            "band": "unknown",
+            "time": {
+              "text": "unknown",
+              "level": "unverified",
+              "sources": [],
+              "checked_on": "2026-12-06",
+              "verify": "no_source"
+            },
+            "conditions": []
+          },
+          "unlimited": {
+            "band": "weeks",
+            "time": {
+              "text": "Third-party sources differ: one says 2-8 weeks per submission, one says 1-6 weeks, and another reports an approval after 15 hours",
+              "level": "community",
+              "sources": [
+                {
+                  "url": "https://dev.to/sapotacorp/custom-app-vs-public-app-vs-app-store-shopify-decision-9g3",
+                  "quote": "## When public (unlisted) fits\n\n- Pre-launch version of a future App Store app\n\n## When Shopify App Store fits\nThe review cycle takes 2-8 weeks per su..."
+                }
+              ],
+              "checked_on": "2026-12-06",
+              "verify": "unreachable"
+            },
+            "conditions": [
+              {
+                "text": "Public distribution requires review and registration for the Shopify App Store, which has a one-time fee",
+                "level": "docs",
+                "sources": [
+                  {
+                    "url": "https://shopify.dev/docs/apps/launch/distribution",
+                    "quote": "Public distribution also requires registering for the Shopify App Store, which has a one-time fee.\n\n| Public distribution | Can be installed on multip..."
+                  }
+                ],
+                "checked_on": "2026-12-06",
+                "verify": "unreachable"
+              },
+              {
+                "text": "A third-party source says an app must subscribe to three mandatory privacy webhooks or it is rejected",
+                "level": "community",
+                "sources": [
+                  {
+                    "url": "https://www.codersy.com/blog/shopify-api-development-best-practices/shopify-app-store-guidelines-key-requirements",
+                    "quote": "# Shopify App Store Guidelines: Full 2026 Requirements Checklist\n## Shopify App Store requirements at a glance\n| Area | What Shopify requires | Requir..."
+                  }
+                ],
+                "checked_on": "2026-12-06",
+                "verify": "unreachable"
+              }
+            ]
+          }
+        },
+        "traction_gate": [
+          {
+            "text": "A third-party source says every app you already have published needs at least 10 installs on stores with a paid Shopify plan before you can submit a new app, and only one new app can be in review at a time",
+            "level": "community",
+            "sources": [
+              {
+                "url": "https://stellar-soft.com/blog/shopify-app-store-submission-limits",
+                "quote": "# Shopify App Store submission limits: what the new rules mean for your next app\n\nBefore you submit a new app, every app you already have published ne..."
+              }
+            ],
+            "checked_on": "2026-12-06",
+            "verify": "unreachable"
+          },
+          {
+            "text": "A third-party source says development stores and free trials do not count toward the 10 installs",
+            "level": "community",
+            "sources": [
+              {
+                "url": "https://brandbrand.nl/en/knowledge-base/submitting-app-shopify-app-store",
+                "quote": "Development stores and free trials do not count.\n\n"
+              }
+            ],
+            "checked_on": "2026-12-06",
+            "verify": "confirmed"
+          }
+        ]
+      },
+      {
+        "name": "Custom distribution (one merchant)",
+        "scopes": [
+          "Same default Composio scopes"
+        ],
+        "difficulty": "self_serve",
+        "cost_to_unlimited": "none",
+        "stages": {
+          "own_account": {
+            "band": "minutes",
+            "time": {
+              "text": "No review: you create the app and send an install link to the store owner",
+              "level": "docs",
+              "sources": [
+                {
+                  "url": "https://shopify.dev/docs/apps/launch/distribution",
+                  "quote": "| Public distribution | Can be installed on multiple Shopify stores | Public | If embedded, token exchange If not embedded, the authorization code gra..."
+                },
+                {
+                  "url": "https://shopify.dev/docs/apps/launch/distribution/select-distribution-method",
+                  "quote": "If you selected **Custom distribution**, then generate an install link and send it to the store owner.\n\n"
+                }
+              ],
+              "checked_on": "2026-12-06",
+              "verify": "confirmed"
+            },
+            "conditions": []
+          },
+          "limited": {
+            "band": "not_applicable",
+            "time": {
+              "text": "No limited stage is described for custom distribution",
+              "level": "unverified",
+              "sources": [],
+              "checked_on": "2026-12-06",
+              "verify": "no_source"
+            },
+            "conditions": []
+          },
+          "unlimited": {
+            "band": "not_applicable",
+            "time": {
+              "text": "Custom distribution can't serve many unrelated stores at scale",
+              "level": "docs",
+              "sources": [
+                {
+                  "url": "https://community.shopify.dev/t/self-serve-installation-for-custom-non-public-shopify-apps/28011",
+                  "quote": "If you want to install your app on many unrelated stores at scale, you should use **public distribution**.\n\n"
+                }
+              ],
+              "checked_on": "2026-12-06",
+              "verify": "confirmed"
+            },
+            "conditions": []
+          }
+        },
+        "traction_gate": []
+      }
+    ],
+    "composio": {
+      "today": {
+        "text": "Composio-managed OAuth is not available for Shopify, so create your own app in the Shopify Dev Dashboard and add its Client ID and Secret to a Composio auth config.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/shopify.md",
+            "quote": "This toolkit is GraphQL-first for new Admin API automations while retaining legacy REST compatibility actions for older workflows and numeric-ID interoperability\n\n- **Category:** ecommerce\n- **Auth:** OAUTH2, S2S_OAUTH2\n- **Composio-managed OAuth available?** No\n- **Tools:** 478\n- **Triggers:** 45\n- **Slug:** `SHOPIFY`\n- **Version:** 20261203_00\n\n## Frequently Asked Questions\n\n### How do I set up custom OAuth credentials for Shopify?\n\n"
+          },
+          {
+            "url": "https://docs.composio.dev/toolkits/shopify.md",
+            "quote": "Use your own app from the Shopify Dev Dashboard when you want to choose the scopes and the app name merchants see, or when the default app isn't available.\n\n"
+          },
+          {
+            "url": "https://docs.composio.dev/toolkits/shopify.md",
+            "quote": "Search for **App Development** in the admin search bar and open it, then click **Build apps in Dev Dashboard**.\n\n"
+          },
+          {
+            "url": "https://docs.composio.dev/toolkits/shopify.md",
+            "quote": "Set **App URL** to your application's URL.\n\n   "
+          },
+          {
+            "url": "https://docs.composio.dev/toolkits/shopify.md",
+            "quote": "Click **Release**, optionally add a version name and message, and click **Release** again.\n\n   "
+          },
+          {
+            "url": "https://docs.composio.dev/toolkits/shopify.md",
+            "quote": "Open **Settings** in the left sidebar and copy the **Client ID** and **Client Secret**.\n\n   "
+          }
+        ],
+        "checked_on": "2026-12-06",
+        "verify": "confirmed"
+      },
+      "move_when": {
+        "text": "Use custom distribution for one merchant now; create a new app with public distribution when you need many unrelated stores, since the distribution method can't be changed later.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://community.shopify.dev/t/self-serve-installation-for-custom-non-public-shopify-apps/28011",
+            "quote": "If you want to install your app on many unrelated stores at scale, you should use **public distribution**.\n\n"
+          },
+          {
+            "url": "https://getstorefleet.com/blog/shopify-custom-app-vs-public-app/",
+            "quote": "Shopify’s app distribution guide states it plainly: you can’t change the distribution method after you select it.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-06",
+        "verify": "downgraded"
+      },
+      "own_vs_managed": {
+        "text": "Your own app is the only option here because no managed app is available. It lets you choose the scopes and the app name merchants see.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/shopify.md",
+            "quote": "This toolkit is GraphQL-first for new Admin API automations while retaining legacy REST compatibility actions for older workflows and numeric-ID interoperability\n\n- **Category:** ecommerce\n- **Auth:** OAUTH2, S2S_OAUTH2\n- **Composio-managed OAuth available?** No\n- **Tools:** 478\n- **Triggers:** 45\n- **Slug:** `SHOPIFY`\n- **Version:** 20261203_00\n\n## Frequently Asked Questions\n\n### How do I set up custom OAuth credentials for Shopify?\n\n"
+          },
+          {
+            "url": "https://docs.composio.dev/toolkits/shopify.md",
+            "quote": "Use your own app from the Shopify Dev Dashboard when you want to choose the scopes and the app name merchants see, or when the default app isn't available.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-06",
+        "verify": "downgraded"
+      }
+    },
+    "cost": [
+      {
+        "text": "Registering for the Shopify App Store carries a one-time fee.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://shopify.dev/docs/apps/launch/distribution",
+            "quote": "Public distribution also requires registering for the Shopify App Store, which has a one-time fee.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-06",
+        "verify": "confirmed"
+      },
+      {
+        "text": "Custom distribution can't charge merchants through Shopify's app billing.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://shopify.dev/docs/apps/launch/distribution",
+            "quote": "| Public distribution | Can be installed on multiple Shopify stores | Public | If embedded, token exchange If not embedded, the authorization code gra..."
+          }
+        ],
+        "checked_on": "2026-12-06",
+        "verify": "confirmed"
+      }
+    ],
+    "listing": [
+      {
+        "text": "After selecting Public distribution, you create a listing and submit the app for review when it's ready.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://shopify.dev/docs/apps/launch/distribution/select-distribution-method",
+            "quote": "If you selected **Public distribution**, then you can start creating your Shopify App Store listing, and submit your app for review when it's ready. "
+          }
+        ],
+        "checked_on": "2026-12-06",
+        "verify": "confirmed"
+      },
+      {
+        "text": "A third-party source says an unlisted public app still requires review.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://getstorefleet.com/blog/shopify-custom-app-vs-public-app/",
+            "quote": "Public distribution lets many stores install it, **through Shopify’s review** and, if you want, a listing on the Shopify App Store. "
+          }
+        ],
+        "checked_on": "2026-12-06",
+        "verify": "disputed"
+      }
+    ],
+    "customer_approval": [
+      {
+        "text": "The merchant, not Composio, must install the app on their store and approve the permissions.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://shopify.dev/docs/apps/launch/distribution/select-distribution-method",
+            "quote": "If you selected **Custom distribution**, then generate an install link and send it to the store owner.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-06",
+        "verify": "downgraded"
+      },
+      {
+        "text": "On the custom path the store owner opens the install link.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://shopify.dev/docs/apps/launch/distribution/select-distribution-method",
+            "quote": "If you selected **Custom distribution**, then generate an install link and send it to the store owner.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-06",
+        "verify": "confirmed"
+      }
+    ],
+    "steps": [
+      {
+        "actor": "you",
+        "stage": "own_account",
+        "time": "minutes",
+        "claim": {
+          "text": "Create the app in the Dev Dashboard and pick a distribution method",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://shopify.dev/docs/apps/launch/distribution/select-distribution-method",
+              "quote": "# Select a distribution method\n## Anchor to Select a distribution method Select a distribution method\nDistribution card availability\n\nOpen your app in..."
+            },
+            {
+              "url": "https://docs.composio.dev/toolkits/shopify.md",
+              "quote": "Search for **App Development** in the admin search bar and open it, then click **Build apps in Dev Dashboard**.\n\n"
+            },
+            {
+              "url": "https://docs.composio.dev/toolkits/shopify.md",
+              "quote": "Set **App URL** to your application's URL.\n\n   "
+            },
+            {
+              "url": "https://docs.composio.dev/toolkits/shopify.md",
+              "quote": "Click **Release**, optionally add a version name and message, and click **Release** again.\n\n   "
+            },
+            {
+              "url": "https://docs.composio.dev/toolkits/shopify.md",
+              "quote": "Open **Settings** in the left sidebar and copy the **Client ID** and **Client Secret**.\n\n   "
+            }
+          ],
+          "checked_on": "2026-12-06",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "own_account",
+        "time": "minutes",
+        "claim": {
+          "text": "Set the App URL, scopes and redirect URL, then click Release. Use the default redirect URI from the auth fields on Composio's Shopify toolkit page and confirm the auth config form shows the same one.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://docs.composio.dev/toolkits/shopify.md",
+              "quote": "Search for **App Development** in the admin search bar and open it, then click **Build apps in Dev Dashboard**.\n\n"
+            },
+            {
+              "url": "https://docs.composio.dev/toolkits/shopify.md",
+              "quote": "Set **App URL** to your application's URL.\n\n   "
+            },
+            {
+              "url": "https://docs.composio.dev/toolkits/shopify.md",
+              "quote": "Click **Release**, optionally add a version name and message, and click **Release** again.\n\n   "
+            },
+            {
+              "url": "https://docs.composio.dev/toolkits/shopify.md",
+              "quote": "Open **Settings** in the left sidebar and copy the **Client ID** and **Client Secret**.\n\n   "
+            },
+            {
+              "url": "https://docs.composio.dev/toolkits/shopify.md",
+              "quote": "Set the redirect URL to `https://backend.composio.dev/api/v1/auth-apps/add`. It must exactly match the auth config's `oauth_redirect_uri` field.\n\n   "
+            }
+          ],
+          "checked_on": "2026-12-06",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "own_account",
+        "time": "minutes",
+        "claim": {
+          "text": "Copy the Client ID and Secret and create the auth config in the Composio dashboard",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://docs.composio.dev/toolkits/shopify.md",
+              "quote": "Search for **App Development** in the admin search bar and open it, then click **Build apps in Dev Dashboard**.\n\n"
+            },
+            {
+              "url": "https://docs.composio.dev/toolkits/shopify.md",
+              "quote": "Set **App URL** to your application's URL.\n\n   "
+            },
+            {
+              "url": "https://docs.composio.dev/toolkits/shopify.md",
+              "quote": "Click **Release**, optionally add a version name and message, and click **Release** again.\n\n   "
+            },
+            {
+              "url": "https://docs.composio.dev/toolkits/shopify.md",
+              "quote": "Open **Settings** in the left sidebar and copy the **Client ID** and **Client Secret**.\n\n   "
+            }
+          ],
+          "checked_on": "2026-12-06",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "own_account",
+        "time": "minutes",
+        "claim": {
+          "text": "Generate an install link in the Dev Dashboard and send it to the store owner",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://shopify.dev/docs/apps/launch/distribution/select-distribution-method",
+              "quote": "If you selected **Custom distribution**, then generate an install link and send it to the store owner.\n\n"
+            }
+          ],
+          "checked_on": "2026-12-06",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "unlimited",
+        "time": "unknown",
+        "claim": {
+          "text": "For many merchants, create a public distribution app, create a listing and submit it for review",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://shopify.dev/docs/apps/launch/distribution/select-distribution-method",
+              "quote": "If you selected **Public distribution**, then you can start creating your Shopify App Store listing, and submit your app for review when it's ready. "
+            }
+          ],
+          "checked_on": "2026-12-06",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "actor": "wait",
+        "stage": "unlimited",
+        "time": "unknown",
+        "claim": {
+          "text": "Wait for App Store review; third-party sources give differing times",
+          "level": "community",
+          "sources": [
+            {
+              "url": "https://dev.to/sapotacorp/custom-app-vs-public-app-vs-app-store-shopify-decision-9g3",
+              "quote": "## When public (unlisted) fits\n\n- Pre-launch version of a future App Store app\n\n## When Shopify App Store fits\nThe review cycle takes 2-8 weeks per su..."
+            }
+          ],
+          "checked_on": "2026-12-06",
+          "verify": "unreachable"
+        }
+      }
+    ],
+    "requirements": [
+      {
+        "item": "Privacy webhooks",
+        "need": "required",
+        "claim": {
+          "text": "A third-party source says every App Store app must subscribe to customers/data_request, customers/redact and shop/redact",
+          "level": "community",
+          "sources": [
+            {
+              "url": "https://www.codersy.com/blog/shopify-api-development-best-practices/shopify-app-store-guidelines-key-requirements",
+              "quote": "# Shopify App Store Guidelines: Full 2026 Requirements Checklist\n## Shopify App Store requirements at a glance\n| Area | What Shopify requires | Requir..."
+            }
+          ],
+          "checked_on": "2026-12-06",
+          "verify": "unreachable"
+        }
+      },
+      {
+        "item": "Screencast and test credentials",
+        "need": "required",
+        "claim": {
+          "text": "A third-party source says review needs an English screencast and working test credentials",
+          "level": "community",
+          "sources": [
+            {
+              "url": "https://luseri.com/shopify-app-review-process",
+              "quote": "| Review material | A screencast in English, or with English subtitles, showing setup and the main features, plus test credentials that work and open ..."
+            }
+          ],
+          "checked_on": "2026-12-06",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "item": "Shopify billing",
+        "need": "required",
+        "claim": {
+          "text": "A third-party source says App Store apps must bill through Shopify App Pricing or the Billing API",
+          "level": "community",
+          "sources": [
+            {
+              "url": "https://getstorefleet.com/blog/shopify-custom-app-vs-public-app/",
+              "quote": "The App Store requirements say the app must use Shopify App Pricing or the Shopify Billing API for all app charges.\n\n"
+            }
+          ],
+          "checked_on": "2026-12-06",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "item": "Protected customer data approval",
+        "need": "depends",
+        "claim": {
+          "text": "Shopify's docs say public apps request protected customer data access through the Dev Dashboard, and select a distribution method before submitting for review.",
+          "level": "unverified",
+          "sources": [
+            {
+              "url": "https://shopify.dev/docs/apps/launch/protected-customer-data",
+              "quote": "## Anchor to Request access to protected customer data Request access to protected customer data\nSelect a distribution method before you submit your a..."
+            },
+            {
+              "url": "https://shopify.dev/docs/apps/launch/protected-customer-data",
+              "quote": "# Work with protected customer data\n\n| 1 | Customer data excluding name, address, phone, and email fields | Request access to protected customer data ..."
+            }
+          ],
+          "checked_on": "2026-12-06",
+          "verify": "downgraded"
+        }
+      }
+    ],
+    "gotchas": [
+      {
+        "text": "Connecting needs the store's permanent myshopify.com subdomain, not a custom domain.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/shopify.md",
+            "quote": "Click **Connect Account** and enter the store subdomain: the permanent `myshopify.com` name, not a custom domain. "
+          },
+          {
+            "url": "https://docs.composio.dev/toolkits/shopify.md",
+            "quote": "Install the app on the store and grant the permissions. "
+          }
+        ],
+        "checked_on": "2026-12-06",
+        "verify": "confirmed"
+      },
+      {
+        "text": "You can't change the distribution method after selecting it, so going public means a new app.",
+        "level": "community",
+        "sources": [
+          {
+            "url": "https://getstorefleet.com/blog/shopify-custom-app-vs-public-app/",
+            "quote": "Shopify’s app distribution guide states it plainly: you can’t change the distribution method after you select it.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-06",
+        "verify": "confirmed"
+      },
+      {
+        "text": "A third-party source says protected customer data must be requested before submitting, and its approval is a separate gate that took about 10 days in one post.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://luseri.com/shopify-app-review-process",
+            "quote": "| Customer data | If the app uses protected customer data, request access before submitting: it cannot be requested while the app is in review.\n\n"
+          },
+          {
+            "url": "https://community.shopify.com/t/shipped-my-first-shopify-app-after-3-months-what-app-store-review-actually-checks-for-and-5-things-id-do-differently/623050",
+            "quote": "Protected Customer Data (PCD) approval is a separate gate from app approval and **takes \\~10 days**. "
+          },
+          {
+            "url": "https://community.shopify.com/t/shipped-my-first-shopify-app-after-3-months-what-app-store-review-actually-checks-for-and-5-things-id-do-differently/623050",
+            "quote": "We only need name + email from orders/\\* webhooks for assignment context — they still made us submit a written justification per field.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-06",
+        "verify": "downgraded"
+      },
+      {
+        "text": "Orders needing more than the default scopes may need read_all_orders, and a missing one can cause 403s.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/shopify.md",
+            "quote": "### Shopify order update 403s can be caused by missing `read_all_orders` scope\n\nCheck the scopes on the Shopify connection. If order reads or updates require access beyond the default order scope set, reconnect with the needed order scopes such as `read_all_orders` before retrying.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-06",
+        "verify": "confirmed"
+      },
+      {
+        "text": "Shopify's API terms say custom apps must not be made available to more than one merchant.",
+        "level": "community",
+        "sources": [
+          {
+            "url": "https://getstorefleet.com/blog/shopify-custom-app-vs-public-app/",
+            "quote": "|  | Custom app | Public app (fully visible or limited) |\n\nShopify’s API terms say developers must not make custom applications available to or for us..."
+          }
+        ],
+        "checked_on": "2026-12-06",
+        "verify": "unreachable"
+      }
+    ],
+    "upcoming": [
+      {
+        "date": "2026-11-20",
+        "claim": {
+          "text": "A custom app needs an IP allowlist before you can install it on a store outside your organization.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://shopify.dev/docs/apps/launch/distribution/select-distribution-method",
+              "quote": "Starting November 20, 2026, a custom app needs an IP allowlist before you can install it on a store outside your organization.\n\n"
+            }
+          ],
+          "checked_on": "2026-12-06",
+          "verify": "confirmed"
+        }
+      }
+    ],
+    "blockers": [
+      {
+        "text": "Custom distribution can't serve many unrelated stores at scale; staff say to use public distribution for that.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://community.shopify.dev/t/self-serve-installation-for-custom-non-public-shopify-apps/28011",
+            "quote": "If you want to install your app on many unrelated stores at scale, you should use **public distribution**.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-06",
+        "verify": "confirmed"
+      }
+    ],
+    "agent_can": []
+  }
+}

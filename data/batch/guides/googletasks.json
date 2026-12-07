@@ -1,0 +1,646 @@
+{
+  "meta": {
+    "schema_version": 1,
+    "slug": "googletasks",
+    "app": "Google Tasks",
+    "toolkit": "googletasks",
+    "composio_status": "managed",
+    "badge": "agent_generated",
+    "checked_on": "2026-12-07",
+    "not_found": [
+      {
+        "section": "scopes",
+        "what": "Google's own statement of which tier (non-sensitive, sensitive or restricted) the tasks and tasks.readonly scopes fall in. The pages I read do not label them, and the Cloud Console Data Access page shows the tier for each scope.",
+        "checked": [
+          "https://developers.google.com/workspace/tasks/auth",
+          "https://developers.google.com/identity/protocols/oauth2/scopes"
+        ]
+      },
+      {
+        "section": "unlimited",
+        "what": "A statement from Google that tasks or tasks.readonly are sensitive scopes and therefore need verification for unlimited use.",
+        "checked": [
+          "https://developers.google.com/workspace/tasks/auth",
+          "https://developers.google.com/identity/protocols/oauth2/scopes"
+        ]
+      },
+      {
+        "section": "traction_gate",
+        "what": "Any installs or customer count that Google requires before accepting a review. I found none on the pages I read.",
+        "checked": [
+          "https://developers.google.com/identity/protocols/oauth2/production-readiness/sensitive-scope-verification",
+          "https://support.google.com/cloud/answer/13464321"
+        ]
+      },
+      {
+        "section": "cost",
+        "what": "A fee for Google's sensitive scope verification. The pages I read do not state one. A security assessment applies only to restricted scopes, and I found no cost for it.",
+        "checked": [
+          "https://developers.google.com/identity/protocols/oauth2/production-readiness/sensitive-scope-verification",
+          "https://developers.google.com/identity/protocols/oauth2/production-readiness/restricted-scope-verification"
+        ]
+      },
+      {
+        "section": "listing",
+        "what": "Whether listing in a marketplace is required for Google Tasks OAuth apps. I found no such requirement on the pages I read.",
+        "checked": [
+          "https://developers.google.com/identity/protocols/oauth2/production-readiness/sensitive-scope-verification",
+          "https://developers.google.com/workspace/tasks/auth"
+        ]
+      },
+      {
+        "section": "agent_can",
+        "what": "Any Google API or CLI for creating OAuth consent screen settings or submitting verification. The pages I read describe only console steps.",
+        "checked": [
+          "https://docs.composio.dev/toolkits/googletasks.md",
+          "https://developers.google.com/identity/protocols/oauth2/production-readiness/sensitive-scope-verification"
+        ]
+      },
+      {
+        "section": "upcoming",
+        "what": "Dated upcoming changes to Google Tasks OAuth or verification policy. None were found.",
+        "checked": [
+          "https://developers.google.com/workspace/tasks/auth",
+          "https://support.google.com/cloud/answer/7454865"
+        ]
+      }
+    ],
+    "field_notes": [],
+    "official_domains": [
+      "developers.google.com",
+      "support.google.com",
+      "console.cloud.google.com",
+      "docs.composio.dev"
+    ],
+    "run": {
+      "model": "claude-sonnet-5-5",
+      "cost_usd": 0.2477388,
+      "seconds": 56.5
+    }
+  },
+  "body": {
+    "summary": {
+      "text": "Composio offers a managed Google Tasks app, so you can start now without your own. Your own app starts in Testing with named test users. Outside that, Google caps an unverified app that uses a sensitive scope at 100 new users, and verification can take up to 10 days.",
+      "level": "unverified",
+      "sources": [
+        {
+          "url": "https://docs.composio.dev/toolkits/googletasks.md",
+          "quote": "---\ncanonical_url: \"https://docs.composio.dev/toolkits/googletasks\"\nmarkdown_url: \"https://docs.composio.dev/toolkits/googletasks.md\"\nproduct: \"platform\"\nversion: null\nlast_updated: null\n---\n\n# Google Tasks\n\nGoogle Tasks provides a simple to-do list and task management system integrated into Gmail and Google Calendar for quick and easy tracking\n\n- **Category:** task management\n- **Auth:** OAUTH2\n- **Composio-managed OAuth available?** Yes\n- **Tools:** 18\n- **Triggers:** 5\n- **Slug:** `GOOGLETASKS`\n- **Version:** 20261116_00\n\n## Frequently Asked Questions\n\n### How do I set up custom Google OAuth credentials for Google Tasks?\n\n"
+        },
+        {
+          "url": "https://docs.composio.dev/toolkits/googletasks.md",
+          "quote": "Use your own Google OAuth app when you want your app's name on Google's consent screen, a dedicated API quota, or scopes that Composio's managed app doesn't cover.\n\n"
+        },
+        {
+          "url": "https://docs.composio.dev/toolkits/googletasks.md",
+          "quote": "An External app starts in **Testing**; add every account that will connect under **Test users**.\n\n   "
+        },
+        {
+          "url": "https://support.google.com/cloud/answer/7454865?hl=en",
+          "quote": "If your app remains unverified, the unverified app screen will be displayed before the consent screen, and your app will be **limited to 100 new users..."
+        },
+        {
+          "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/sensitive-scope-verification",
+          "quote": "The sensitive scope verification process can take up to 10 days to complete. "
+        }
+      ],
+      "checked_on": "2026-12-07",
+      "verify": "downgraded"
+    },
+    "tracks": [
+      {
+        "name": "Google Tasks full tasks scope, multi-user",
+        "scopes": [
+          "https://www.googleapis.com/auth/tasks"
+        ],
+        "difficulty": "review_for_public_use",
+        "cost_to_unlimited": "unknown",
+        "stages": {
+          "own_account": {
+            "band": "minutes",
+            "time": {
+              "text": "No review: you set up the Cloud console project yourself, and Composio gives no time estimate for it",
+              "level": "unverified",
+              "sources": [
+                {
+                  "url": "https://docs.composio.dev/toolkits/googletasks.md",
+                  "quote": "Go to **APIs & Services** → **Library**, search for **Google Tasks API**, and click **Enable**. "
+                },
+                {
+                  "url": "https://docs.composio.dev/toolkits/googletasks.md",
+                  "quote": "Go to **Google Auth Platform** → **Branding**. "
+                },
+                {
+                  "url": "https://docs.composio.dev/toolkits/googletasks.md",
+                  "quote": "Under **Audience**, choose the user type. "
+                },
+                {
+                  "url": "https://docs.composio.dev/toolkits/googletasks.md",
+                  "quote": "Under **Data Access**, click **Add or remove scopes** and add the scopes your auth config will request (see **Scopes** below). "
+                },
+                {
+                  "url": "https://docs.composio.dev/toolkits/googletasks.md",
+                  "quote": "Under **Clients**, click **Create client**. Set **Application type** to **Web application**, name the client, and add this URI under **Authorized redirect URIs**:\n\n   ```\n   https://backend.composio.dev/api/v1/auth-apps/add\n   ```\n\n   It must exactly match the `oauth_redirect_uri` field of your Composio auth config.\n\n   "
+                }
+              ],
+              "checked_on": "2026-12-07",
+              "verify": "downgraded"
+            },
+            "conditions": [
+              {
+                "text": "An External app starts in Testing and every account must be added under Test users",
+                "level": "docs",
+                "sources": [
+                  {
+                    "url": "https://docs.composio.dev/toolkits/googletasks.md",
+                    "quote": "An External app starts in **Testing**; add every account that will connect under **Test users**.\n\n   "
+                  }
+                ],
+                "checked_on": "2026-12-07",
+                "verify": "confirmed"
+              }
+            ]
+          },
+          "limited": {
+            "band": "minutes",
+            "time": {
+              "text": "No review: publishing under Audience lets any Google account connect, but it does not verify the app",
+              "level": "community",
+              "sources": [
+                {
+                  "url": "https://docs.composio.dev/toolkits/googletasks.md",
+                  "quote": "- To let any Google account connect, publish the app under **Audience**. Publishing doesn't verify the app.\n"
+                }
+              ],
+              "checked_on": "2026-12-07",
+              "verify": "confirmed"
+            },
+            "conditions": [
+              {
+                "text": "An unverified app that requests a sensitive or restricted scope shows the unverified app screen and is limited to 100 new users",
+                "level": "docs",
+                "sources": [
+                  {
+                    "url": "https://support.google.com/cloud/answer/7454865?hl=en",
+                    "quote": "If your app remains unverified, the unverified app screen will be displayed before the consent screen, and your app will be **limited to 100 new users..."
+                  }
+                ],
+                "checked_on": "2026-12-07",
+                "verify": "confirmed"
+              },
+              {
+                "text": "Once the 100-user cap is exhausted, Google sign-in is disabled for the project's users",
+                "level": "docs",
+                "sources": [
+                  {
+                    "url": "https://support.google.com/cloud/answer/13463817",
+                    "quote": "Failure to get your app verified before making requests to sensitive or restricted scopes will result in your project's 100 new-user cap eventually ge..."
+                  }
+                ],
+                "checked_on": "2026-12-07",
+                "verify": "confirmed"
+              },
+              {
+                "text": "Third-party guides say the 100-user cap is permanent and cannot be reset; this is not stated on the Google pages read",
+                "level": "community",
+                "sources": [
+                  {
+                    "url": "https://singhamandeep.com/google-oauth-unverified-app-warning/",
+                    "quote": "#### ⚠️ The 100-User Cap Is Permanent and Cannot Be Reset\nThe 100 new-user limit applies across the entire lifetime of the Google Cloud project.\n\n"
+                  }
+                ],
+                "checked_on": "2026-12-07",
+                "verify": "unreachable"
+              },
+              {
+                "text": "In Testing mode, Google generally expires authorizations after seven days, so users must reconnect",
+                "level": "docs",
+                "sources": [
+                  {
+                    "url": "https://docs.composio.dev/toolkits/googletasks.md",
+                    "quote": "Google generally expires their authorizations after seven days, so they need to reconnect.\n"
+                  }
+                ],
+                "checked_on": "2026-12-07",
+                "verify": "confirmed"
+              }
+            ]
+          },
+          "unlimited": {
+            "band": "days",
+            "time": {
+              "text": "Google says sensitive scope verification can take up to 10 days",
+              "level": "docs",
+              "sources": [
+                {
+                  "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/sensitive-scope-verification",
+                  "quote": "The sensitive scope verification process can take up to 10 days to complete. "
+                }
+              ],
+              "checked_on": "2026-12-07",
+              "verify": "confirmed"
+            },
+            "conditions": [
+              {
+                "text": "Public apps that request sensitive or restricted scopes generally need Google's OAuth verification",
+                "level": "docs",
+                "sources": [
+                  {
+                    "url": "https://docs.composio.dev/toolkits/googletasks.md",
+                    "quote": "- Public apps that request sensitive or restricted scopes generally need Google's OAuth verification. Check **Google Auth Platform** → **Verification Center**. "
+                  }
+                ],
+                "checked_on": "2026-12-07",
+                "verify": "confirmed"
+              },
+              {
+                "text": "Google says restricted scope verification can take several weeks, because it may add a security assessment",
+                "level": "docs",
+                "sources": [
+                  {
+                    "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/restricted-scope-verification",
+                    "quote": "### Understand your scope use\nOne of these additional requirements occurs if the app accesses or has the capability to access Google user data from or..."
+                  }
+                ],
+                "checked_on": "2026-12-07",
+                "verify": "unreachable"
+              }
+            ]
+          }
+        },
+        "traction_gate": []
+      }
+    ],
+    "composio": {
+      "today": {
+        "text": "Use the Composio-managed Google Tasks app today. It can be used without registering your own app.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/googletasks.md",
+            "quote": "Use your own Google OAuth app when you want your app's name on Google's consent screen, a dedicated API quota, or scopes that Composio's managed app doesn't cover.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "downgraded"
+      },
+      "move_when": {
+        "text": "Move to your own app when you need your own branding, a dedicated quota, or scopes outside the managed app.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/googletasks.md",
+            "quote": "Use your own Google OAuth app when you want your app's name on Google's consent screen, a dedicated API quota, or scopes that Composio's managed app doesn't cover.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      "own_vs_managed": {
+        "text": "Your own app gives your own name and logo on the consent screen and a dedicated quota, while the managed app shows Composio and shares quota. Moving off the managed app means scopes or credentials change, so users must reconnect.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/googletasks.md",
+            "quote": "By default, the consent screen uses Composio's OAuth app. To show your own app name and logo, create your own OAuth app and set a custom redirect URL. "
+          },
+          {
+            "url": "https://docs.composio.dev/toolkits/googletasks.md",
+            "quote": "If you're using Composio's default OAuth app, you share that quota with other users, which can cause limits to be hit faster. Use your own OAuth app credentials to get a dedicated quota, and add exponential backoff and retries to handle transient rate limits.\n\n"
+          },
+          {
+            "url": "https://docs.composio.dev/toolkits/googletasks.md",
+            "quote": "If you change the scopes later, reconnect the account so the user grants the new access.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "downgraded"
+      }
+    },
+    "cost": [],
+    "listing": [],
+    "customer_approval": [
+      {
+        "text": "Google says sensitive scopes might be restricted by Google Workspace organization administrators.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/sensitive-scope-verification",
+            "quote": "- Sensitive scopes require review by Google before a Google Account can grant access and might be restricted by Google Workspace organization administ..."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "Composio says that if Google blocks sign-in, check the Workspace admin's app access policy.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/googletasks.md",
+            "quote": "- If Google blocks sign-in, check the app's audience, the test user list, the requested scopes, and your Workspace admin's app access policy.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      }
+    ],
+    "steps": [
+      {
+        "actor": "you",
+        "stage": "own_account",
+        "time": "unknown",
+        "claim": {
+          "text": "Enable the Tasks API, set up Branding, choose the audience, add scopes under Data Access and create a Web application client in the Cloud console.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://docs.composio.dev/toolkits/googletasks.md",
+              "quote": "Go to **APIs & Services** → **Library**, search for **Google Tasks API**, and click **Enable**. "
+            },
+            {
+              "url": "https://docs.composio.dev/toolkits/googletasks.md",
+              "quote": "Go to **Google Auth Platform** → **Branding**. "
+            },
+            {
+              "url": "https://docs.composio.dev/toolkits/googletasks.md",
+              "quote": "Under **Audience**, choose the user type. "
+            },
+            {
+              "url": "https://docs.composio.dev/toolkits/googletasks.md",
+              "quote": "Under **Data Access**, click **Add or remove scopes** and add the scopes your auth config will request (see **Scopes** below). "
+            },
+            {
+              "url": "https://docs.composio.dev/toolkits/googletasks.md",
+              "quote": "Under **Clients**, click **Create client**. Set **Application type** to **Web application**, name the client, and add this URI under **Authorized redirect URIs**:\n\n   ```\n   https://backend.composio.dev/api/v1/auth-apps/add\n   ```\n\n   It must exactly match the `oauth_redirect_uri` field of your Composio auth config.\n\n   "
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "own_account",
+        "time": "minutes",
+        "claim": {
+          "text": "Use the default redirect URI from the auth fields on Composio's toolkit page, and confirm the auth config form shows the same one.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://docs.composio.dev/toolkits/googletasks.md",
+              "quote": "Set **Application type** to **Web application**, name the client, and add this URI under **Authorized redirect URIs**:\n\n   ```\n   https://backend.composio.dev/api/v1/auth-apps/add\n   ```\n\n   It must exactly match the `oauth_redirect_uri` field of your Composio auth config.\n\n   "
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "actor": "agent",
+        "stage": "own_account",
+        "time": "minutes",
+        "claim": {
+          "text": "Create the Composio auth config with your own credentials; auth configs can be created programmatically.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://docs.composio.dev/toolkits/googletasks.md",
+              "quote": "In the [Composio dashboard](https://dashboard.composio.dev/~/project/auth-configs?utm_source=docs&utm_medium=content&utm_campaign=toolkits-googletasks), go to **Auth Configs** → **Create** and select **Google Tasks**.\n"
+            },
+            {
+              "url": "https://docs.composio.dev/toolkits/googletasks.md",
+              "quote": "Choose **OAuth 2.0** and **Your Own Credentials**. Paste the **Client ID** and **Client secret**, and leave **Redirect URI** set to `https://backend.composio.dev/api/v1/auth-apps/add`.\n"
+            },
+            {
+              "url": "https://docs.composio.dev/toolkits/googletasks.md",
+              "quote": "Choose the scopes your tools need, matching the ones you added under **Data Access**, then click **Create Auth Config**.\n"
+            },
+            {
+              "url": "https://docs.composio.dev/toolkits/googletasks.md",
+              "quote": "Click **Connect Account**, sign in with a Google account that can use the app (a test user while the app is in **Testing**), and approve the consent screen. "
+            },
+            {
+              "url": "https://docs.composio.dev/toolkits/googletasks.md",
+              "quote": "If you're creating auth configs programmatically, see the [programmatic auth config guide](/docs/authentication/programmatic-auth-configs).\n\n"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "limited",
+        "time": "minutes",
+        "claim": {
+          "text": "Add each connecting account under Test users while the app is in Testing.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://docs.composio.dev/toolkits/googletasks.md",
+              "quote": "An External app starts in **Testing**; add every account that will connect under **Test users**.\n\n   "
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "unlimited",
+        "time": "unknown",
+        "claim": {
+          "text": "Submit verification with scope justification and a demo video if the Data Access page shows a sensitive scope, and track it in the Verification Center.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/sensitive-scope-verification",
+              "quote": "- Submitting your app for verification involves confirming policy compliance, keeping contact information current, using the Cloud Console Verificatio..."
+            },
+            {
+              "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/sensitive-scope-verification",
+              "quote": "## How to submit your app for brand verification\n\nIf your app also requires verification for sensitive or restricted scopes, navigate to the OAuth Ver..."
+            },
+            {
+              "url": "https://docs.composio.dev/toolkits/googletasks.md",
+              "quote": "### Scopes\n\nThe default Google Tasks auth config requests `https://www.googleapis.com/auth/tasks`. "
+            },
+            {
+              "url": "https://docs.composio.dev/toolkits/googletasks.md",
+              "quote": "- **Data Access** shows which of your scopes Google treats as sensitive or restricted.\n"
+            },
+            {
+              "url": "https://developers.google.com/workspace/tasks/auth",
+              "quote": "If your public application uses scopes that permit access to certain user data, it must complete a verification process. "
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "actor": "wait",
+        "stage": "unlimited",
+        "time": "up to 10 days",
+        "claim": {
+          "text": "Wait for Google's sensitive scope verification, which can take up to 10 days.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/sensitive-scope-verification",
+              "quote": "The sensitive scope verification process can take up to 10 days to complete. "
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      }
+    ],
+    "requirements": [
+      {
+        "item": "Scope justification and demo video",
+        "need": "required",
+        "claim": {
+          "text": "For sensitive scopes, Google requires scope justification and a demo video.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/sensitive-scope-verification",
+              "quote": "- Submitting your app for verification involves confirming policy compliance, keeping contact information current, using the Cloud Console Verificatio..."
+            },
+            {
+              "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/sensitive-scope-verification",
+              "quote": "## How to submit your app for brand verification\n\nIf your app also requires verification for sensitive or restricted scopes, navigate to the OAuth Ver..."
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "item": "Demo video content",
+        "need": "required",
+        "claim": {
+          "text": "The demo video must show the end-to-end app flow including the OAuth grant, with the same app name and branding that was submitted.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://support.google.com/cloud/answer/13464321?hl=en",
+              "quote": "The video must meet the following requirements:\n\n- Must show the end-to-end flow of your app including the OAuth grant process\n- Must show the same ap..."
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "item": "Privacy policy and brand and domain validation",
+        "need": "depends",
+        "claim": {
+          "text": "An older Google blog post says sensitive scope verification involves brand and domain validation and a privacy policy available from the app home page.",
+          "level": "community",
+          "sources": [
+            {
+              "url": "https://developers.googleblog.com/get-smart-about-preparing-your-app-for-oauth-verification/",
+              "quote": "Sensitive scope verification involves brand and domain validation, checking that the privacy policy is prominently available from your application hom..."
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      }
+    ],
+    "gotchas": [
+      {
+        "text": "If you change your app's name, logo, redirect URI, homepage link or privacy policy link, the app must complete brand verification again.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://support.google.com/cloud/answer/13464018?hl=en",
+            "quote": "*\n\n- If you make any modifications to your app's name, logo/icon, redirect URI, homepage link, or privacy policy link displayed on your OAuth consent ..."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "Avoid requesting a new sensitive scope before it is approved, because users then see the unverified app screen and the 100-user cap applies.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://support.google.com/cloud/answer/15549135?hl=en",
+            "quote": "# Manage App Data Access\n\n### Add a New Scope\n**Note** : If a new sensitive or restricted scope is added to a list of verified scopes, do not immediat..."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "unreachable"
+      },
+      {
+        "text": "The \"App is blocked\" error usually happens when extra scopes beyond the defaults are added to the Composio-managed client.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/googletasks.md",
+            "quote": "The OAuth client is requesting scopes that Google hasn't verified for that client. This usually happens when you add extra scopes beyond the defaults.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "The Google Tasks API must be enabled in the project that owns your credentials, or calls fail with a \"has not been used in project\" error.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/googletasks.md",
+            "quote": "When using custom OAuth credentials, the Google Tasks API must be enabled in the Google Cloud project that owns those credentials. "
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "If tools only read tasks, tasks.readonly can be used instead, but it cannot create, complete, change or delete tasks.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/googletasks.md",
+            "quote": "If your tools only read task lists and tasks, use `tasks.readonly` instead; it can't create, complete, change, or delete tasks. "
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      }
+    ],
+    "upcoming": [],
+    "blockers": [
+      {
+        "text": "The 100-new-user cap applies to an unverified app that requests a sensitive or restricted scope, until it is verified.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://support.google.com/cloud/answer/7454865?hl=en",
+            "quote": "If your app remains unverified, the unverified app screen will be displayed before the consent screen, and your app will be **limited to 100 new users..."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      }
+    ],
+    "agent_can": [
+      {
+        "text": "Composio auth configs can be created programmatically.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/googletasks.md",
+            "quote": "If you're creating auth configs programmatically, see the [programmatic auth config guide](/docs/authentication/programmatic-auth-configs).\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      }
+    ]
+  }
+}

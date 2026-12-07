@@ -1,0 +1,391 @@
+{
+  "meta": {
+    "schema_version": 1,
+    "slug": "snowflake",
+    "app": "Snowflake",
+    "toolkit": "snowflake",
+    "composio_status": "own_app_needed",
+    "badge": "agent_generated",
+    "checked_on": "2026-12-07",
+    "not_found": [
+      {
+        "section": "scopes",
+        "what": "Default scopes requested by the Composio Snowflake toolkit, and a scope tier. The toolkit page lists none.",
+        "checked": [
+          "https://docs.composio.dev/toolkits/snowflake.md"
+        ]
+      },
+      {
+        "section": "unlimited",
+        "what": "Any provider review, verification, security assessment, fee, install threshold or marketplace listing for Snowflake OAuth. I found none in the pages I read, and the model appears to be per-account custom integrations.",
+        "checked": [
+          "https://docs.snowflake.com/en/user-guide/oauth-custom",
+          "https://docs.snowflake.com/en/sql-reference/sql/create-security-integration-oauth-snowflake"
+        ]
+      },
+      {
+        "section": "limited",
+        "what": "A limited stage with caps or warnings for outside users.",
+        "checked": [
+          "https://docs.snowflake.com/en/user-guide/oauth-custom"
+        ]
+      },
+      {
+        "section": "upcoming",
+        "what": "Dated upcoming changes to Snowflake OAuth.",
+        "checked": [
+          "https://docs.snowflake.com/en/user-guide/oauth-custom"
+        ]
+      }
+    ],
+    "field_notes": [],
+    "official_domains": [
+      "docs.snowflake.com",
+      "snowflake.com",
+      "docs.composio.dev"
+    ],
+    "run": {
+      "model": "claude-sonnet-5-5",
+      "cost_usd": 0.11903129999999999,
+      "seconds": 27.9
+    }
+  },
+  "body": {
+    "summary": {
+      "text": "Snowflake has no central OAuth review. Each customer's own Snowflake account holds the security integration that acts as the OAuth app, and Composio has no managed app for Snowflake, so you must bring your own credentials.",
+      "level": "unverified",
+      "sources": [
+        {
+          "url": "https://docs.composio.dev/toolkits/snowflake.md",
+          "quote": "---\ncanonical_url: \"https://docs.composio.dev/toolkits/snowflake\"\nmarkdown_url: \"https://docs.composio.dev/toolkits/snowflake.md\"\nproduct: \"platform\"\nversion: null\nlast_updated: null\n---\n\n# Snowflake\n\nSnowflake is a cloud-based data warehouse offering elastic scaling, secure data sharing, and SQL analytics across multiple cloud environments\n\n- **Category:** databases\n- **Auth:** OAUTH2\n- **Composio-managed OAuth available?** No\n- **Tools:** 17\n- **Triggers:** 0\n- **Slug:** `SNOWFLAKE`\n- **Version:** 20261101_00\n\n## Frequently Asked Questions\n\n### How do I set up custom OAuth credentials for Snowflake?\n\n"
+        }
+      ],
+      "checked_on": "2026-12-07",
+      "verify": "confirmed"
+    },
+    "tracks": [
+      {
+        "name": "Per-account custom OAuth integration",
+        "scopes": [],
+        "difficulty": "self_serve",
+        "cost_to_unlimited": "unknown",
+        "stages": {
+          "own_account": {
+            "band": "minutes",
+            "time": {
+              "text": "No central review: an account admin creates the security integration in that account",
+              "level": "unverified",
+              "sources": [
+                {
+                  "url": "https://docs.snowflake.com/en/user-guide/oauth-custom",
+                  "quote": "**CREATE SECURITY INTEGRATION** oauth_kp_int TYPE = OAUTH ENABLED = TRUE OAUTH_CLIENT = CUSTOM OAUTH_CLIENT_TYPE = 'CONFIDENTIAL' OAUTH_REDIRECT_URI =..."
+                }
+              ],
+              "checked_on": "2026-12-07",
+              "verify": "downgraded"
+            },
+            "conditions": [
+              {
+                "text": "Only ACCOUNTADMIN or a role with the global CREATE INTEGRATION privilege can run the command",
+                "level": "docs",
+                "sources": [
+                  {
+                    "url": "https://docs.snowflake.com/en/user-guide/oauth-custom",
+                    "quote": "Only account administrators (users with the ACCOUNTADMIN role) or a role with the global CREATE INTEGRATION privilege can execute this SQL command.\n\n"
+                  }
+                ],
+                "checked_on": "2026-12-07",
+                "verify": "confirmed"
+              }
+            ]
+          },
+          "limited": {
+            "band": "not_applicable",
+            "time": {
+              "text": "No limited stage found",
+              "level": "unverified",
+              "sources": [],
+              "checked_on": "2026-12-07",
+              "verify": "no_source"
+            },
+            "conditions": []
+          },
+          "unlimited": {
+            "band": "unknown",
+            "time": {
+              "text": "unknown",
+              "level": "unverified",
+              "sources": [],
+              "checked_on": "2026-12-07",
+              "verify": "no_source"
+            },
+            "conditions": [
+              {
+                "text": "Each customer's Snowflake administrator must create the integration and hand over the client ID and secret",
+                "level": "docs",
+                "sources": [
+                  {
+                    "url": "https://www.snowflake.com/en/blog/using-oauth-2-0-with-snowflake/",
+                    "quote": "Only the ACCOUNTADMIN role can create and manage integrations, so an administrator must assume that role when creating a security integration for OAut..."
+                  },
+                  {
+                    "url": "https://www.snowflake.com/en/blog/using-oauth-2-0-with-snowflake/",
+                    "quote": "ALTER SECURITY INTEGRATION my_oauth_integration SET ENABLED=FALSE;\n\nAfter an administrator creates the security integration, as the ACCOUNTADMIN user,..."
+                  }
+                ],
+                "checked_on": "2026-12-07",
+                "verify": "unreachable"
+              }
+            ]
+          }
+        },
+        "traction_gate": []
+      }
+    ],
+    "composio": {
+      "today": {
+        "text": "Create a security integration in the Snowflake account, then create a Composio auth config with its client credentials. Composio-managed OAuth is not available for Snowflake.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/snowflake.md",
+            "quote": "---\ncanonical_url: \"https://docs.composio.dev/toolkits/snowflake\"\nmarkdown_url: \"https://docs.composio.dev/toolkits/snowflake.md\"\nproduct: \"platform\"\nversion: null\nlast_updated: null\n---\n\n# Snowflake\n\nSnowflake is a cloud-based data warehouse offering elastic scaling, secure data sharing, and SQL analytics across multiple cloud environments\n\n- **Category:** databases\n- **Auth:** OAUTH2\n- **Composio-managed OAuth available?** No\n- **Tools:** 17\n- **Triggers:** 0\n- **Slug:** `SNOWFLAKE`\n- **Version:** 20261101_00\n\n## Frequently Asked Questions\n\n### How do I set up custom OAuth credentials for Snowflake?\n\n"
+          },
+          {
+            "url": "https://docs.composio.dev/toolkits/snowflake.md",
+            "quote": "For a production integration, each Snowflake user should bring the OAuth client credentials from the security integration configured in their own Snowflake account. Create a Composio auth config with those credentials, then let the user connect with the account identifier and permissions for that Snowflake account. "
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      "move_when": {
+        "text": "There is no managed app to move from. Each Snowflake user brings client credentials from their own account's security integration.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/snowflake.md",
+            "quote": "---\ncanonical_url: \"https://docs.composio.dev/toolkits/snowflake\"\nmarkdown_url: \"https://docs.composio.dev/toolkits/snowflake.md\"\nproduct: \"platform\"\nversion: null\nlast_updated: null\n---\n\n# Snowflake\n\nSnowflake is a cloud-based data warehouse offering elastic scaling, secure data sharing, and SQL analytics across multiple cloud environments\n\n- **Category:** databases\n- **Auth:** OAUTH2\n- **Composio-managed OAuth available?** No\n- **Tools:** 17\n- **Triggers:** 0\n- **Slug:** `SNOWFLAKE`\n- **Version:** 20261101_00\n\n## Frequently Asked Questions\n\n### How do I set up custom OAuth credentials for Snowflake?\n\n"
+          },
+          {
+            "url": "https://docs.composio.dev/toolkits/snowflake.md",
+            "quote": "For a production integration, each Snowflake user should bring the OAuth client credentials from the security integration configured in their own Snowflake account. Create a Composio auth config with those credentials, then let the user connect with the account identifier and permissions for that Snowflake account. "
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      "own_vs_managed": {
+        "text": "Your own app is the only option for Snowflake, because Composio says no single generic app can safely cover every account, role setup, redirect URI and security policy. Moving off a managed app would force every user to reconnect, but none exists here.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/snowflake.md",
+            "quote": "---\ncanonical_url: \"https://docs.composio.dev/toolkits/snowflake\"\nmarkdown_url: \"https://docs.composio.dev/toolkits/snowflake.md\"\nproduct: \"platform\"\nversion: null\nlast_updated: null\n---\n\n# Snowflake\n\nSnowflake is a cloud-based data warehouse offering elastic scaling, secure data sharing, and SQL analytics across multiple cloud environments\n\n- **Category:** databases\n- **Auth:** OAUTH2\n- **Composio-managed OAuth available?** No\n- **Tools:** 17\n- **Triggers:** 0\n- **Slug:** `SNOWFLAKE`\n- **Version:** 20261101_00\n\n## Frequently Asked Questions\n\n### How do I set up custom OAuth credentials for Snowflake?\n\n"
+          },
+          {
+            "url": "https://docs.composio.dev/toolkits/snowflake.md",
+            "quote": "There is not a single generic Snowflake OAuth app that can safely cover every account, role setup, redirect URI, and security policy.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "downgraded"
+      }
+    },
+    "cost": [],
+    "listing": [],
+    "customer_approval": [
+      {
+        "text": "The customer's Snowflake administrator must create the integration, because only ACCOUNTADMIN can create and manage integrations.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://www.snowflake.com/en/blog/using-oauth-2-0-with-snowflake/",
+            "quote": "Only the ACCOUNTADMIN role can create and manage integrations, so an administrator must assume that role when creating a security integration for OAut..."
+          },
+          {
+            "url": "https://www.snowflake.com/en/blog/using-oauth-2-0-with-snowflake/",
+            "quote": "ALTER SECURITY INTEGRATION my_oauth_integration SET ENABLED=FALSE;\n\nAfter an administrator creates the security integration, as the ACCOUNTADMIN user,..."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "unreachable"
+      }
+    ],
+    "steps": [
+      {
+        "actor": "you",
+        "stage": "own_account",
+        "time": "minutes",
+        "claim": {
+          "text": "Have an ACCOUNTADMIN, or a role with the global CREATE INTEGRATION privilege, run CREATE SECURITY INTEGRATION with OAUTH_CLIENT = CUSTOM",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://docs.snowflake.com/en/user-guide/oauth-custom",
+              "quote": "**CREATE SECURITY INTEGRATION** oauth_kp_int TYPE = OAUTH ENABLED = TRUE OAUTH_CLIENT = CUSTOM OAUTH_CLIENT_TYPE = 'CONFIDENTIAL' OAUTH_REDIRECT_URI =..."
+            },
+            {
+              "url": "https://docs.snowflake.com/en/user-guide/oauth-custom",
+              "quote": "Only account administrators (users with the ACCOUNTADMIN role) or a role with the global CREATE INTEGRATION privilege can execute this SQL command.\n\n"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "own_account",
+        "time": "minutes",
+        "claim": {
+          "text": "Use the default redirect URI from the auth fields on Composio's toolkit page, and confirm the auth config form shows the same one, when setting the integration's redirect URI",
+          "level": "unverified",
+          "sources": [
+            {
+              "url": "https://docs.composio.dev/toolkits/snowflake.md",
+              "quote": "Example Snowflake SQL to create a security integration for OAuth:\n\n```sql\nCREATE SECURITY INTEGRATION oauth_custom_all_roles\n  TYPE = oauth\n  ENABLED = true\n  OAUTH_CLIENT_TYPE = 'CONFIDENTIAL'\n  OAUTH_REDIRECT_URI = 'https://your-app.com/oauth/callback'\n  OAUTH_REFRESH_TOKEN_VALIDITY = 7776000;\n```\n\n### How do I configure roles and permissions for Snowflake?\n\n"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "downgraded"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "own_account",
+        "time": "minutes",
+        "claim": {
+          "text": "Take the client ID and secret from the integration and create a Composio auth config with them",
+          "level": "unverified",
+          "sources": [
+            {
+              "url": "https://docs.composio.dev/toolkits/snowflake.md",
+              "quote": "For a production integration, each Snowflake user should bring the OAuth client credentials from the security integration configured in their own Snowflake account. Create a Composio auth config with those credentials, then let the user connect with the account identifier and permissions for that Snowflake account. "
+            },
+            {
+              "url": "https://www.snowflake.com/en/blog/using-oauth-2-0-with-snowflake/",
+              "quote": "Only the ACCOUNTADMIN role can create and manage integrations, so an administrator must assume that role when creating a security integration for OAut..."
+            },
+            {
+              "url": "https://www.snowflake.com/en/blog/using-oauth-2-0-with-snowflake/",
+              "quote": "ALTER SECURITY INTEGRATION my_oauth_integration SET ENABLED=FALSE;\n\nAfter an administrator creates the security integration, as the ACCOUNTADMIN user,..."
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "downgraded"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "unlimited",
+        "time": "unknown",
+        "claim": {
+          "text": "Each customer's administrator repeats the integration step in their own account",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://www.snowflake.com/en/blog/using-oauth-2-0-with-snowflake/",
+              "quote": "Only the ACCOUNTADMIN role can create and manage integrations, so an administrator must assume that role when creating a security integration for OAut..."
+            },
+            {
+              "url": "https://www.snowflake.com/en/blog/using-oauth-2-0-with-snowflake/",
+              "quote": "ALTER SECURITY INTEGRATION my_oauth_integration SET ENABLED=FALSE;\n\nAfter an administrator creates the security integration, as the ACCOUNTADMIN user,..."
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "unreachable"
+        }
+      }
+    ],
+    "requirements": [
+      {
+        "item": "ACCOUNTADMIN or global CREATE INTEGRATION privilege",
+        "need": "required",
+        "claim": {
+          "text": "Only ACCOUNTADMIN or a role with the global CREATE INTEGRATION privilege can create the integration",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://docs.snowflake.com/en/user-guide/oauth-custom",
+              "quote": "Only account administrators (users with the ACCOUNTADMIN role) or a role with the global CREATE INTEGRATION privilege can execute this SQL command.\n\n"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "item": "Network policy on the integration",
+        "need": "depends",
+        "claim": {
+          "text": "A third-party Databricks guide says Snowflake supports network policies at the security integration level",
+          "level": "community",
+          "sources": [
+            {
+              "url": "https://docs.databricks.com/gcp/en/query-federation/snowflake",
+              "quote": "Snowflake supports configuring network policies at the security integration level, which allows for a separate network policy that enables direct conn..."
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      }
+    ],
+    "gotchas": [
+      {
+        "text": "Snowflake OAuth sessions are single-role by default, and USE ROLE is blocked unless OAUTH_ANY_ROLE_MODE is enabled on the integration.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.snowflake.com/en/user-guide/oauth-custom",
+            "quote": "Snowflake OAuth sessions are single-role by default: USE ROLE is blocked unless you enable role switching on the integration. Set OAUTH_ANY_ROLE_MODE ..."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "Setting OAUTH_ENABLE_ROLE_SELECTION to TRUE lets the user pick the session role or roles during authorization.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.snowflake.com/en/user-guide/oauth-custom",
+            "quote": "To let the user pick the session role(s) during the OAuth authorization flow, set the OAUTH_ENABLE_ROLE_SELECTION parameter to TRUE when you create th..."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      }
+    ],
+    "upcoming": [],
+    "blockers": [
+      {
+        "text": "Composio-managed OAuth is not available for the Snowflake toolkit.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/snowflake.md",
+            "quote": "---\ncanonical_url: \"https://docs.composio.dev/toolkits/snowflake\"\nmarkdown_url: \"https://docs.composio.dev/toolkits/snowflake.md\"\nproduct: \"platform\"\nversion: null\nlast_updated: null\n---\n\n# Snowflake\n\nSnowflake is a cloud-based data warehouse offering elastic scaling, secure data sharing, and SQL analytics across multiple cloud environments\n\n- **Category:** databases\n- **Auth:** OAUTH2\n- **Composio-managed OAuth available?** No\n- **Tools:** 17\n- **Triggers:** 0\n- **Slug:** `SNOWFLAKE`\n- **Version:** 20261101_00\n\n## Frequently Asked Questions\n\n### How do I set up custom OAuth credentials for Snowflake?\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      }
+    ],
+    "agent_can": [
+      {
+        "text": "A third-party guide says creating the integration is plain SQL, so an agent with an admin-role session could run it, and SYSTEM$SHOW_OAUTH_CLIENT_SECRETS can read the client ID and secret.",
+        "level": "community",
+        "sources": [
+          {
+            "url": "https://docs.databricks.com/gcp/en/query-federation/snowflake",
+            "quote": "CREATE SECURITY INTEGRATION <integration-name>\nTYPE = oauth\n\nOAUTH_CLIENT = custom\n\nOAUTH_REDIRECT_URI = 'https://<workspace-url>/login/oauth/snowflak..."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "unreachable"
+      }
+    ]
+  }
+}

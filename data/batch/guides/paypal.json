@@ -1,0 +1,687 @@
+{
+  "meta": {
+    "schema_version": 1,
+    "slug": "paypal",
+    "app": "Paypal",
+    "toolkit": "paypal",
+    "composio_status": "own_app_needed",
+    "badge": "agent_generated",
+    "checked_on": "2026-12-07",
+    "not_found": [
+      {
+        "section": "scopes",
+        "what": "Default scopes Composio requests for PayPal, and the tier they fall in. The toolkit page I read was cut off before any auth config section, and S2S_OAUTH2 is a client-credentials flow.",
+        "checked": [
+          "https://docs.composio.dev/toolkits/paypal.md"
+        ]
+      },
+      {
+        "section": "cost",
+        "what": "Fee for PayPal app review or going live.",
+        "checked": [
+          "https://developer.paypal.com/api/rest/production/"
+        ]
+      },
+      {
+        "section": "limited",
+        "what": "A limited stage with capped or warned outside users. No such stage appears in the docs I read.",
+        "checked": [
+          "https://developer.paypal.com/api/rest/production/",
+          "https://developer.paypal.com/api/rest"
+        ]
+      },
+      {
+        "section": "traction_gate",
+        "what": "Install or customer count needed before approval, and any marketplace listing requirement.",
+        "checked": [
+          "https://developer.paypal.com/api/rest/production/"
+        ]
+      },
+      {
+        "section": "agent_can",
+        "what": "Whether an API or CLI can create the live app or submit the review. The pages I read describe only the web dashboard.",
+        "checked": [
+          "https://developer.paypal.com/api/rest",
+          "https://developer.paypal.com/api/rest/production/"
+        ]
+      },
+      {
+        "section": "upcoming",
+        "what": "Dated upcoming changes to PayPal app review or OAuth.",
+        "checked": [
+          "https://developer.paypal.com/api/rest/production/"
+        ]
+      }
+    ],
+    "field_notes": [],
+    "official_domains": [
+      "developer.paypal.com",
+      "paypal.com",
+      "api-m.paypal.com",
+      "docs.composio.dev"
+    ],
+    "run": {
+      "model": "claude-sonnet-5-5",
+      "cost_usd": 0.1583854,
+      "seconds": 36.9
+    }
+  },
+  "body": {
+    "summary": {
+      "text": "Composio has no managed PayPal app, so you must bring your own credentials. You can create an app in the PayPal developer dashboard yourself. Going live needs a verified Premier or Business account and registering the app, which PayPal reviews within 24–72 hours of submission.",
+      "level": "unverified",
+      "sources": [
+        {
+          "url": "https://docs.composio.dev/toolkits/paypal.md",
+          "quote": "---\ncanonical_url: \"https://docs.composio.dev/toolkits/paypal\"\nmarkdown_url: \"https://docs.composio.dev/toolkits/paypal.md\"\nproduct: \"platform\"\nversion: null\nlast_updated: null\n---\n\n# Paypal\n\nOnline payment system that allows money transfers and serves as an electronic alternative to traditional payment methods\n\n- **Category:** payment processing\n- **Auth:** S2S_OAUTH2\n- **Composio-managed OAuth available?** No\n- **Tools:** 81\n- **Triggers:** 0\n- **Slug:** `PAYPAL`\n- **Version:** 20261113_00\n\n## Tools\n\n### Activate billing plan\n\n**Slug:** `PAYPAL_ACTIVATE_PLAN`\n\nActivates a PayPal billing plan to make it available for subscription signups. "
+        },
+        {
+          "url": "https://developer.paypal.com/api/rest",
+          "quote": "Get client ID and client secret\nHere's how to get your client ID and client secret:\n\n1. Select Log in to Dashboard and log in or sign up.\n"
+        },
+        {
+          "url": "https://developer.paypal.com/api/rest",
+          "quote": "Select **Apps & Credentials**.\n"
+        },
+        {
+          "url": "https://developer.paypal.com/api/rest",
+          "quote": "New accounts come with a **Default Application** in the **REST API apps** section. To create a new project, select **Create App**.\n"
+        },
+        {
+          "url": "https://developer.paypal.com/api/rest/production/",
+          "quote": "**Tip:** To obtain live PayPal credentials, you must have a verified Premier or verified Business PayPal account.\n\n"
+        },
+        {
+          "url": "https://developer.paypal.com/api/rest/production/",
+          "quote": "Click **My Apps & Credentials** and toggle to the **Live** tab.\n\n"
+        },
+        {
+          "url": "https://developer.paypal.com/api/rest/production/",
+          "quote": "### [Review applications with Merchant API calls](#review-applications-with-merchant-api-calls)\n\nIf your application makes calls to the PayPal Merchant APIs (such as Express Checkout), you can begin making production calls using the credentials assigned to your PayPal account as soon as you register your application. PayPal reviews your application within 24 – 72 hours of your submission to ensure it complies with all requirements. "
+        }
+      ],
+      "checked_on": "2026-12-07",
+      "verify": "downgraded"
+    },
+    "tracks": [
+      {
+        "name": "Merchant API app (live)",
+        "scopes": [],
+        "difficulty": "review_for_public_use",
+        "cost_to_unlimited": "unknown",
+        "stages": {
+          "own_account": {
+            "band": "minutes",
+            "time": {
+              "text": "No review: you create the app in the developer dashboard yourself",
+              "level": "unverified",
+              "sources": [
+                {
+                  "url": "https://developer.paypal.com/api/rest",
+                  "quote": "Get client ID and client secret\nHere's how to get your client ID and client secret:\n\n1. Select Log in to Dashboard and log in or sign up.\n"
+                },
+                {
+                  "url": "https://developer.paypal.com/api/rest",
+                  "quote": "Select **Apps & Credentials**.\n"
+                },
+                {
+                  "url": "https://developer.paypal.com/api/rest",
+                  "quote": "New accounts come with a **Default Application** in the **REST API apps** section. To create a new project, select **Create App**.\n"
+                },
+                {
+                  "url": "https://www.paypal.com/us/cshelp/article/how-do-i-create-paypal-rest-api-credentials-ts1949",
+                  "quote": "Log in to the PayPal Developer Portal using the same credentials you use for PayPal.\n"
+                },
+                {
+                  "url": "https://www.paypal.com/us/cshelp/article/how-do-i-create-paypal-rest-api-credentials-ts1949",
+                  "quote": "On the Apps & Credentials page, click **Live** or **Sandbox** depending on whether you need an app for testing (Sandbox) or going live (Live).\n"
+                },
+                {
+                  "url": "https://www.paypal.com/us/cshelp/article/how-do-i-create-paypal-rest-api-credentials-ts1949",
+                  "quote": "Click **Create App** in the upper right corner.\n\n"
+                }
+              ],
+              "checked_on": "2026-12-07",
+              "verify": "downgraded"
+            },
+            "conditions": []
+          },
+          "limited": {
+            "band": "not_applicable",
+            "time": {
+              "text": "unknown",
+              "level": "unverified",
+              "sources": [],
+              "checked_on": "2026-12-07",
+              "verify": "no_source"
+            },
+            "conditions": []
+          },
+          "unlimited": {
+            "band": "days",
+            "time": {
+              "text": "PayPal reviews the app within 24–72 hours of submission",
+              "level": "docs",
+              "sources": [
+                {
+                  "url": "https://developer.paypal.com/api/rest/production/",
+                  "quote": "### [Review applications with Merchant API calls](#review-applications-with-merchant-api-calls)\n\nIf your application makes calls to the PayPal Merchant APIs (such as Express Checkout), you can begin making production calls using the credentials assigned to your PayPal account as soon as you register your application. PayPal reviews your application within 24 – 72 hours of your submission to ensure it complies with all requirements. "
+                }
+              ],
+              "checked_on": "2026-12-07",
+              "verify": "confirmed"
+            },
+            "conditions": [
+              {
+                "text": "You need a verified Premier or verified Business PayPal account to get live credentials.",
+                "level": "docs",
+                "sources": [
+                  {
+                    "url": "https://developer.paypal.com/api/rest/production/",
+                    "quote": "**Tip:** To obtain live PayPal credentials, you must have a verified Premier or verified Business PayPal account.\n\n"
+                  },
+                  {
+                    "url": "https://developer.paypal.com/api/rest/production/",
+                    "quote": "Click **My Apps & Credentials** and toggle to the **Live** tab.\n\n"
+                  }
+                ],
+                "checked_on": "2026-12-07",
+                "verify": "confirmed"
+              },
+              {
+                "text": "If PayPal raises questions, you must answer them before you can continue making production calls.",
+                "level": "docs",
+                "sources": [
+                  {
+                    "url": "https://developer.paypal.com/api/rest/production/",
+                    "quote": "If you do not hear from PayPal, either during or after the review period, you can assume your application was reviewed without concern and you may continue using the credentials assigned to you. If the review process does surface questions, these must be addressed before you can continue making production calls from your application.\n\n"
+                  }
+                ],
+                "checked_on": "2026-12-07",
+                "verify": "confirmed"
+              },
+              {
+                "text": "There is no expedited review, and review time depends on the APIs you use and how complex your business model is.",
+                "level": "docs",
+                "sources": [
+                  {
+                    "url": "https://developer.paypal.com/api/rest/production/",
+                    "quote": "All reviews are performed on a first-come, first-serve basis and there is no expedited review process available. "
+                  },
+                  {
+                    "url": "https://developer.paypal.com/api/rest/production/",
+                    "quote": "The amount of time it takes to review your application depends on a number of factors, including the different PayPal APIs in your application, the uniqueness and complexity of your business model, and whether you are submitting a PayPal application or are applying for Business Payments. "
+                  }
+                ],
+                "checked_on": "2026-12-07",
+                "verify": "confirmed"
+              }
+            ]
+          }
+        },
+        "traction_gate": []
+      },
+      {
+        "name": "Platform or partner app (calls on behalf of third parties)",
+        "scopes": [],
+        "difficulty": "partner_gated",
+        "cost_to_unlimited": "unknown",
+        "stages": {
+          "own_account": {
+            "band": "minutes",
+            "time": {
+              "text": "No review: you create the app in the developer dashboard yourself",
+              "level": "unverified",
+              "sources": [
+                {
+                  "url": "https://developer.paypal.com/api/rest",
+                  "quote": "Get client ID and client secret\nHere's how to get your client ID and client secret:\n\n1. Select Log in to Dashboard and log in or sign up.\n"
+                },
+                {
+                  "url": "https://developer.paypal.com/api/rest",
+                  "quote": "Select **Apps & Credentials**.\n"
+                },
+                {
+                  "url": "https://developer.paypal.com/api/rest",
+                  "quote": "New accounts come with a **Default Application** in the **REST API apps** section. To create a new project, select **Create App**.\n"
+                },
+                {
+                  "url": "https://www.paypal.com/us/cshelp/article/how-do-i-create-paypal-rest-api-credentials-ts1949",
+                  "quote": "Log in to the PayPal Developer Portal using the same credentials you use for PayPal.\n"
+                },
+                {
+                  "url": "https://www.paypal.com/us/cshelp/article/how-do-i-create-paypal-rest-api-credentials-ts1949",
+                  "quote": "On the Apps & Credentials page, click **Live** or **Sandbox** depending on whether you need an app for testing (Sandbox) or going live (Live).\n"
+                },
+                {
+                  "url": "https://www.paypal.com/us/cshelp/article/how-do-i-create-paypal-rest-api-credentials-ts1949",
+                  "quote": "Click **Create App** in the upper right corner.\n\n"
+                }
+              ],
+              "checked_on": "2026-12-07",
+              "verify": "downgraded"
+            },
+            "conditions": []
+          },
+          "limited": {
+            "band": "not_applicable",
+            "time": {
+              "text": "unknown",
+              "level": "unverified",
+              "sources": [],
+              "checked_on": "2026-12-07",
+              "verify": "no_source"
+            },
+            "conditions": []
+          },
+          "unlimited": {
+            "band": "unknown",
+            "time": {
+              "text": "unknown",
+              "level": "unverified",
+              "sources": [],
+              "checked_on": "2026-12-07",
+              "verify": "no_source"
+            },
+            "conditions": [
+              {
+                "text": "Platform and partner apps that make calls on behalf of third parties must be an approved partner to go live.",
+                "level": "docs",
+                "sources": [
+                  {
+                    "url": "https://developer.paypal.com/docs/multiparty/create-account/",
+                    "quote": "You **need to be an approved** partner to go live.\n\n"
+                  },
+                  {
+                    "url": "https://developer.paypal.com/docs/multiparty/create-account/",
+                    "quote": "## Create a live account\n\n**Note**: After retrieving your live Client ID (from **Apps & Credentials**), share it with your PayPal account manager to c..."
+                  }
+                ],
+                "checked_on": "2026-12-07",
+                "verify": "confirmed"
+              }
+            ]
+          }
+        },
+        "traction_gate": []
+      }
+    ],
+    "composio": {
+      "today": {
+        "text": "Create your own PayPal app and bring its client ID and secret to Composio, because managed OAuth is not available for PayPal.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/paypal.md",
+            "quote": "---\ncanonical_url: \"https://docs.composio.dev/toolkits/paypal\"\nmarkdown_url: \"https://docs.composio.dev/toolkits/paypal.md\"\nproduct: \"platform\"\nversion: null\nlast_updated: null\n---\n\n# Paypal\n\nOnline payment system that allows money transfers and serves as an electronic alternative to traditional payment methods\n\n- **Category:** payment processing\n- **Auth:** S2S_OAUTH2\n- **Composio-managed OAuth available?** No\n- **Tools:** 81\n- **Triggers:** 0\n- **Slug:** `PAYPAL`\n- **Version:** 20261113_00\n\n## Tools\n\n### Activate billing plan\n\n**Slug:** `PAYPAL_ACTIVATE_PLAN`\n\nActivates a PayPal billing plan to make it available for subscription signups. "
+          },
+          {
+            "url": "https://developer.paypal.com/api/rest",
+            "quote": "Get client ID and client secret\nHere's how to get your client ID and client secret:\n\n1. Select Log in to Dashboard and log in or sign up.\n"
+          },
+          {
+            "url": "https://developer.paypal.com/api/rest",
+            "quote": "Select **Apps & Credentials**.\n"
+          },
+          {
+            "url": "https://developer.paypal.com/api/rest",
+            "quote": "New accounts come with a **Default Application** in the **REST API apps** section. To create a new project, select **Create App**.\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "downgraded"
+      },
+      "move_when": {
+        "text": "There is no managed app to move from. You need your own app from the start.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/paypal.md",
+            "quote": "---\ncanonical_url: \"https://docs.composio.dev/toolkits/paypal\"\nmarkdown_url: \"https://docs.composio.dev/toolkits/paypal.md\"\nproduct: \"platform\"\nversion: null\nlast_updated: null\n---\n\n# Paypal\n\nOnline payment system that allows money transfers and serves as an electronic alternative to traditional payment methods\n\n- **Category:** payment processing\n- **Auth:** S2S_OAUTH2\n- **Composio-managed OAuth available?** No\n- **Tools:** 81\n- **Triggers:** 0\n- **Slug:** `PAYPAL`\n- **Version:** 20261113_00\n\n## Tools\n\n### Activate billing plan\n\n**Slug:** `PAYPAL_ACTIVATE_PLAN`\n\nActivates a PayPal billing plan to make it available for subscription signups. "
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "downgraded"
+      },
+      "own_vs_managed": {
+        "text": "Your own app is the only option for PayPal, so there is no managed app to compare with and no reconnect from switching.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/paypal.md",
+            "quote": "---\ncanonical_url: \"https://docs.composio.dev/toolkits/paypal\"\nmarkdown_url: \"https://docs.composio.dev/toolkits/paypal.md\"\nproduct: \"platform\"\nversion: null\nlast_updated: null\n---\n\n# Paypal\n\nOnline payment system that allows money transfers and serves as an electronic alternative to traditional payment methods\n\n- **Category:** payment processing\n- **Auth:** S2S_OAUTH2\n- **Composio-managed OAuth available?** No\n- **Tools:** 81\n- **Triggers:** 0\n- **Slug:** `PAYPAL`\n- **Version:** 20261113_00\n\n## Tools\n\n### Activate billing plan\n\n**Slug:** `PAYPAL_ACTIVATE_PLAN`\n\nActivates a PayPal billing plan to make it available for subscription signups. "
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "downgraded"
+      }
+    },
+    "cost": [],
+    "listing": [],
+    "customer_approval": [
+      {
+        "text": "Platform and partner apps that make calls on behalf of third parties must be an approved partner to go live.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://developer.paypal.com/docs/multiparty/create-account/",
+            "quote": "You **need to be an approved** partner to go live.\n\n"
+          },
+          {
+            "url": "https://developer.paypal.com/docs/multiparty/create-account/",
+            "quote": "## Create a live account\n\n**Note**: After retrieving your live Client ID (from **Apps & Credentials**), share it with your PayPal account manager to c..."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "After you get your live client ID, you share it with your PayPal account manager to configure production.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://developer.paypal.com/docs/multiparty/create-account/",
+            "quote": "You **need to be an approved** partner to go live.\n\n"
+          },
+          {
+            "url": "https://developer.paypal.com/docs/multiparty/create-account/",
+            "quote": "## Create a live account\n\n**Note**: After retrieving your live Client ID (from **Apps & Credentials**), share it with your PayPal account manager to c..."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "downgraded"
+      }
+    ],
+    "steps": [
+      {
+        "actor": "you",
+        "stage": "own_account",
+        "time": "minutes",
+        "claim": {
+          "text": "Log in to the PayPal developer dashboard, open Apps & Credentials and create an app with a name, a type of Merchant or Platform, and a sandbox business account.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://developer.paypal.com/api/rest",
+              "quote": "Get client ID and client secret\nHere's how to get your client ID and client secret:\n\n1. Select Log in to Dashboard and log in or sign up.\n"
+            },
+            {
+              "url": "https://developer.paypal.com/api/rest",
+              "quote": "Select **Apps & Credentials**.\n"
+            },
+            {
+              "url": "https://developer.paypal.com/api/rest",
+              "quote": "New accounts come with a **Default Application** in the **REST API apps** section. To create a new project, select **Create App**.\n"
+            },
+            {
+              "url": "https://www.paypal.com/us/cshelp/article/how-do-i-create-paypal-rest-api-credentials-ts1949",
+              "quote": "Enter the name of your REST API app in the **App Name** field, select **Merchant** or **Platform** as the type of application, and select a **Sandbox ..."
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "own_account",
+        "time": "minutes",
+        "claim": {
+          "text": "Use the default redirect URI from the auth fields on Composio's toolkit page and confirm the auth config form shows the same one.",
+          "level": "unverified",
+          "sources": [],
+          "checked_on": "2026-12-07",
+          "verify": "no_source"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "unlimited",
+        "time": "unknown",
+        "claim": {
+          "text": "Get a verified Premier or verified Business PayPal account, then create the live app from the Live tab.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://developer.paypal.com/api/rest/production/",
+              "quote": "**Tip:** To obtain live PayPal credentials, you must have a verified Premier or verified Business PayPal account.\n\n"
+            },
+            {
+              "url": "https://developer.paypal.com/api/rest/production/",
+              "quote": "Click **My Apps & Credentials** and toggle to the **Live** tab.\n\n"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "unlimited",
+        "time": "minutes",
+        "claim": {
+          "text": "Register the app and submit it for review on the Developer Dashboard web UI.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://developer.paypal.com/api/rest/production/",
+              "quote": "As part of this process, PayPal requires that you register your apps before you can go live and access the PayPal production servers.\n\n"
+            },
+            {
+              "url": "https://www.paypal.com/us/cshelp/article/how-do-i-create-paypal-rest-api-credentials-ts1949",
+              "quote": "Log in to the PayPal Developer Portal using the same credentials you use for PayPal.\n"
+            },
+            {
+              "url": "https://www.paypal.com/us/cshelp/article/how-do-i-create-paypal-rest-api-credentials-ts1949",
+              "quote": "On the Apps & Credentials page, click **Live** or **Sandbox** depending on whether you need an app for testing (Sandbox) or going live (Live).\n"
+            },
+            {
+              "url": "https://www.paypal.com/us/cshelp/article/how-do-i-create-paypal-rest-api-credentials-ts1949",
+              "quote": "Click **Create App** in the upper right corner.\n\n"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "actor": "wait",
+        "stage": "unlimited",
+        "time": "24–72 hours",
+        "claim": {
+          "text": "Wait for PayPal to review the app within 24–72 hours of submission.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://developer.paypal.com/api/rest/production/",
+              "quote": "### [Review applications with Merchant API calls](#review-applications-with-merchant-api-calls)\n\nIf your application makes calls to the PayPal Merchant APIs (such as Express Checkout), you can begin making production calls using the credentials assigned to your PayPal account as soon as you register your application. PayPal reviews your application within 24 – 72 hours of your submission to ensure it complies with all requirements. "
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "unlimited",
+        "time": "unknown",
+        "claim": {
+          "text": "Answer any questions PayPal raises before you continue making production calls.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://developer.paypal.com/api/rest/production/",
+              "quote": "If you do not hear from PayPal, either during or after the review period, you can assume your application was reviewed without concern and you may continue using the credentials assigned to you. If the review process does surface questions, these must be addressed before you can continue making production calls from your application.\n\n"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      }
+    ],
+    "requirements": [
+      {
+        "item": "Verified Premier or Business PayPal account",
+        "need": "required",
+        "claim": {
+          "text": "You must have a verified Premier or verified Business PayPal account to get live credentials.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://developer.paypal.com/api/rest/production/",
+              "quote": "**Tip:** To obtain live PayPal credentials, you must have a verified Premier or verified Business PayPal account.\n\n"
+            },
+            {
+              "url": "https://developer.paypal.com/api/rest/production/",
+              "quote": "Click **My Apps & Credentials** and toggle to the **Live** tab.\n\n"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "item": "Sandbox business account",
+        "need": "required",
+        "claim": {
+          "text": "Creating an app needs an associated sandbox business account.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://www.paypal.com/us/cshelp/article/how-do-i-create-paypal-rest-api-credentials-ts1949",
+              "quote": "Enter the name of your REST API app in the **App Name** field, select **Merchant** or **Platform** as the type of application, and select a **Sandbox ..."
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "item": "Compliance with PayPal policies",
+        "need": "required",
+        "claim": {
+          "text": "The app must follow the PayPal Application Policies and Guidelines and the PayPal Developer Agreement.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://developer.paypal.com/api/rest/production/",
+              "quote": "Ensure your application adheres to the [PayPal Application Policies and Guidelines](https://developer.paypal.com/api/rest/reference/policies-and-guidelines/).\n"
+            },
+            {
+              "url": "https://developer.paypal.com/api/rest/production/",
+              "quote": "The PayPal Developer agreement highlights all the points with which your application must comply. "
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "item": "Approved partner status",
+        "need": "depends",
+        "claim": {
+          "text": "Platform and partner apps that call on behalf of third parties must be an approved partner to go live.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://developer.paypal.com/docs/multiparty/create-account/",
+              "quote": "You **need to be an approved** partner to go live.\n\n"
+            },
+            {
+              "url": "https://developer.paypal.com/docs/multiparty/create-account/",
+              "quote": "## Create a live account\n\n**Note**: After retrieving your live Client ID (from **Apps & Credentials**), share it with your PayPal account manager to c..."
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      }
+    ],
+    "gotchas": [
+      {
+        "text": "Reviews are first-come, first-served and there is no expedited review.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://developer.paypal.com/api/rest/production/",
+            "quote": "All reviews are performed on a first-come, first-serve basis and there is no expedited review process available. "
+          },
+          {
+            "url": "https://developer.paypal.com/api/rest/production/",
+            "quote": "The amount of time it takes to review your application depends on a number of factors, including the different PayPal APIs in your application, the uniqueness and complexity of your business model, and whether you are submitting a PayPal application or are applying for Business Payments. "
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "Apps that use the Mass Pay operation must be allowlisted before they move to the live environment.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://developer.paypal.com/api/rest/production/",
+            "quote": "### [Review applications with Mass Pay API calls](#review-applications-with-mass-pay-api-calls)\n\nIf your application uses the Mass Pay operation, you must allowlist your application before you can move it to the live environment. "
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "Sandbox credentials do not work against the production API host.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://developer.paypal.com/api/rest/production/",
+            "quote": "## [Use the PayPal production host](#use-the-paypal-production-host)\n\nTrade out the sandbox host you've been using for the live host: `https://api-m.paypal.com`.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "Permissions for REST API features such as Invoicing and Subscriptions are requested on the app.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://www.paypal.com/us/cshelp/article/how-do-i-create-paypal-rest-api-credentials-ts1949",
+            "quote": "Request permissions for REST API features that apply to your integration, such as:\n  - Invoicing API\n  - PayPal Here\n  - Subscriptions\n\n7. "
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      }
+    ],
+    "upcoming": [],
+    "blockers": [
+      {
+        "text": "Composio-managed OAuth is not available for PayPal, so you must bring your own PayPal app credentials.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/paypal.md",
+            "quote": "---\ncanonical_url: \"https://docs.composio.dev/toolkits/paypal\"\nmarkdown_url: \"https://docs.composio.dev/toolkits/paypal.md\"\nproduct: \"platform\"\nversion: null\nlast_updated: null\n---\n\n# Paypal\n\nOnline payment system that allows money transfers and serves as an electronic alternative to traditional payment methods\n\n- **Category:** payment processing\n- **Auth:** S2S_OAUTH2\n- **Composio-managed OAuth available?** No\n- **Tools:** 81\n- **Triggers:** 0\n- **Slug:** `PAYPAL`\n- **Version:** 20261113_00\n\n## Tools\n\n### Activate billing plan\n\n**Slug:** `PAYPAL_ACTIVATE_PLAN`\n\nActivates a PayPal billing plan to make it available for subscription signups. "
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "downgraded"
+      },
+      {
+        "text": "Platform and partner apps must be an approved partner to go live.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://developer.paypal.com/docs/multiparty/create-account/",
+            "quote": "You **need to be an approved** partner to go live.\n\n"
+          },
+          {
+            "url": "https://developer.paypal.com/docs/multiparty/create-account/",
+            "quote": "## Create a live account\n\n**Note**: After retrieving your live Client ID (from **Apps & Credentials**), share it with your PayPal account manager to c..."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      }
+    ],
+    "agent_can": []
+  }
+}

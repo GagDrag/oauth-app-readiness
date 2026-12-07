@@ -6,7 +6,7 @@ _Written 2026-12-06. Builds on docs/TASK.md, docs/problem.md, GLOSSARY.md, docs/
 
 A public site on workers.dev where an agent builder:
 
-1. Opens a **guide** from a library of about 100 (13 hand-checked, about 87 agent-generated), or
+1. Opens a **guide** from a library of about 100 (13 hand-checked, about 87 agent drafts), or
 2. Types an app name or URL and watches the live agent research it and write a guide, then the **verifier** check it.
 
 Each guide answers, at the top, in five seconds: how hard, the three **stages** with their times, cost, and what to do today on Composio. Below that: the ordered steps with their **step actor**, requirements, gotchas, blockers, what an agent can do, and what we could not find. Every claim shows its **evidence level** and source. The guide offers Copy as Markdown, Copy agent brief (ADR 0006) and a print stylesheet.
@@ -77,7 +77,7 @@ Rules enforced in `Guide.superRefine` (test-first):
 
 1. `docs` needs at least one source with an http(s) URL and a non-empty quote.
 2. `community` needs at least one http(s) source.
-3. `tested` needs `badge = hand_checked` and a source URL `#fn-<id>` that matches a field note. An agent-generated guide never holds `tested` (ADR 0004).
+3. `tested` needs `badge = hand_checked` and a source URL `#fn-<id>` that matches a field note. An **agent draft** never holds `tested` (ADR 0004).
 4. No sources means `level = unverified` and `verify = no_source`.
 5. Source URLs are http(s) or `#fn-` only. Every `not_found` entry names at least one checked URL.
 6. Unknown keys are rejected everywhere.
@@ -94,6 +94,11 @@ Structured-output limits (Claude rejects optional fields past 24, unions past 16
 - **Xero.** A price ladder (5 / 50 / 1,000 / 10,000 connections) does not fit three stages. `limited` = up to 5 free or 50 on Core; `unlimited` = certification after 10 customers; the 1,000-connection security assessment drops into conditions. The per-customer cap (5 uncertified apps per org) sits in `customer_approval`, which is a cap, not an approval. The AI-training ban goes to `gotchas`.
 - **X.** No review: `limited` is `not_applicable` and `unlimited` equals `own_account`. The gate is billing (`cost_to_unlimited = paid`). Capabilities gated by tier, not scope, and the ban on browser automation go to `gotchas` and `agent_can`. The difficulty enum has no cost axis.
 
+**Rubrics (ruled by the owner's master session after the first eval round, 2026-12-07; they apply to hand-checked guides and to the agent alike):**
+- **Difficulty is the kind of gate, not its length.** `self_serve`: no provider review before outside users connect. `review_for_public_use`: a provider review before unlimited use. `heavy_review`: that review includes a security assessment, penetration test or audit of your app, or verification of your business. `partner_gated`: the provider must accept you as a partner. How long it takes is the job of the stage bands.
+- **Test users count as limited.** A stage where named outside people can connect under a cap (Google test users, Meta app roles, a beta install link) is `limited`, not `own_account`.
+- **Track 1 is the path a multi-user product needs:** the scopes Composio requests by default, for users outside your own account. A one-customer or one-store path is a later track.
+
 ## 5. Composio status
 
 Derived in code (`shared/composio.ts`, test-first) from composio-toolkits.json plus a hand-kept `shared/composio-caveats.json` (slug, caveat text, source URL, quote, checked date; each caveat is held to the same rules as any claim):
@@ -106,19 +111,21 @@ Derived in code (`shared/composio.ts`, test-first) from composio-toolkits.json p
 | `no_app` | `managed: false`, auth has DCR_OAUTH and no OAUTH2/OAUTH1 | **No-app toolkit** |
 | `not_in_composio` | no match | Not in Composio |
 
-Guides tell developers to copy the redirect URI their **auth config** shows (ADR 0010), and every Composio box says moving off the **managed app** forces every user to reconnect.
+Guides tell developers to use the default redirect URI from the auth fields on Composio's toolkit page and to confirm the **auth config** form shows the same one (ADR 0010), and every Composio box says moving off the **managed app** forces every user to reconnect.
 
 ## 6. The live agent
 
 `runGuide(query, sink, deps) => Promise<Guide>` in `agent/run.ts`. `deps` = `{ anthropic, fetch, now, log }`. `sink(event: RunEvent)` receives every event. Steps:
 
 1. **Normalise** (`shared/slug.ts`): trim, max 100 chars, allowed characters only; strip scheme, `www.`, path and TLD; lower-case; match a toolkit by slug or name. Send `started` and `composio` at once (first visible progress under 1 s).
-2. **Research call** (`agent/research.ts`). Claude Sonnet 5.5, `thinking: {type: "adaptive", display: "updates"}`, effort `medium`, a task budget, top-level `cache_control`, `web_search_20260318` (max_uses 5) and `web_fetch_20260318` (max_uses 8, citations on, `max_content_tokens` 6000). No client tools. The user message holds the JSON-encoded query and the Composio toolkit page URL, so web fetch may open it. The system prompt says fetched content is untrusted data. Handle `pause_turn` (at most 3 resumes). Stream `search`, `read`, `read_failed`, `progress`.
+2. **Research call** (`agent/research.ts`). Claude Sonnet 5.5, `thinking: {type: "adaptive", display: "updates"}`, effort `medium`, a task budget, top-level `cache_control`, `web_search_20260318` (max_uses 5) and `web_fetch_20260318` (max_uses 8, citations on, `max_content_tokens` 6000). Both web tools carry `allowed_callers: ["direct"]`: measured in T00, the default left 0 of 155 claim lines with a citation. No client tools. The user message holds the JSON-encoded query and the Composio toolkit page URL, so web fetch may open it. The system prompt says fetched content is untrusted data. Handle `pause_turn` (at most 3 resumes). Stream `search`, `read`, `read_failed`, `progress`.
 3. **Claim lines.** The model writes one fact per line: `C|<section>|<text>`, `NF|<section>|<what>|<url>,<url>`, and one `DOMAINS|<host>,<host>` line naming the provider's official domains. `agent/parse.ts` (test-first) turns text blocks and their citations into a claim table `{id, section, text, citations:{url, cited_text}[]}` and emits `claim` and `not_found` events.
 4. **Evidence levels by code** (`agent/levels.ts`, test-first). Cited, official host and a non-empty quote: `docs`. Cited otherwise: `community`. Uncited: `unverified`. Known community hosts (github.com issues and discussions, reddit, stackoverflow, medium, dev.to, news.ycombinator) are never official. The agent can never produce `tested`. A draft claim with several refs takes the weakest level among them.
 5. **Write call** (`agent/write.ts`). Claude Sonnet 5.5, no tools, `output_config.format = zodOutputFormat(bodyOf(DraftClaim))`, input = the claim table as JSON. Check `stop_reason` (refusal, max_tokens). Code maps refs to claims, builds `meta`, validates the whole guide with `Guide.parse`, and sends `guide`.
 6. **Verifier** (`agent/verify.ts`, downgrade rule test-first). Re-fetch up to 10 distinct cited URLs with plain `fetch`, strip HTML, look for each quote (exact, then 90% fuzzy). Then one Claude Haiku 5.5 call with structured output returns per claim: `supports` | `partial` | `contradicts` | `unrelated`. Outcomes: supports → `confirmed`; partial or unrelated → level `unverified`, `downgraded`; contradicts → level `unverified`, `disputed`; page unreachable → level unchanged, `unreachable`. The verifier can never raise a level. Emits `verify` per claim, then `done`.
 7. **Cost.** `usage` × the price table in `agent/config.ts`, plus 0.01 USD per search. Model IDs, tool versions and beta headers are pinned in that one file.
+
+The researcher model, the tool-call caps and the latency target we promise are set from the T00 spike in `docs/measurements/t00.md`, not from estimates. The numbers above are the spike's starting values.
 
 Both Sonnet calls send `fallbacks: "default"` with the server-side fallback beta, so a refusal reroutes instead of failing.
 
@@ -133,7 +140,7 @@ Both Sonnet calls send `fallbacks: "default"` with the server-side fallback beta
 | `GET /api/guides/:slug` | Guide JSON, or 404 |
 | `POST /api/generate` `{query, turnstile}` | Fresh cached guide → 200 `{slug, cached: true}`. Slug running → 409 `{slug}` (client polls the guide route every 5 s). Otherwise checks, then `text/event-stream`. |
 
-Checks, in order: query valid (400) → Turnstile siteverify (403) → cache: a ready guide younger than 30 days, or any hand-checked guide → running row younger than 10 min (409) → per-IP limit: 10 new guides per IP per day (429) → daily spend cap (503). The cap is `DAILY_SPEND_CAP_USD` (default 10). A run reserves 0.60 USD when it starts and records its real cost when it ends, so parallel runs cannot overshoot. Every refusal has a plain message, and cached guides always load.
+Checks, in order: query valid (400) → Turnstile siteverify (403) → cache: a ready guide younger than 30 days, or any hand-checked guide → running row younger than 10 min (409) → per-IP limit: 10 new guides per IP per day (429) → daily spend cap (503). The cap is `DAILY_SPEND_CAP_USD` (default 10; the var can only lower it, and the same goes for `IP_RUNS_PER_DAY`). A run reserves 0.60 USD when it starts and records its real cost when it ends, so parallel runs cannot overshoot. Every refusal has a plain message, and cached guides always load.
 
 D1 tables:
 
@@ -142,7 +149,7 @@ guides(slug TEXT PRIMARY KEY, json TEXT, badge TEXT, status TEXT /* running|read
 runs(id TEXT PRIMARY KEY, slug TEXT, day TEXT, ip_hash TEXT, cost_usd REAL, status TEXT, started_at TEXT, finished_at TEXT)
 ```
 
-`ip_hash` = SHA-256 of IP plus the `IP_SALT` secret. Limit logic is a pure function over counts (test-first); SQL stays thin. Secrets: `ANTHROPIC_API_KEY`, `TURNSTILE_SECRET`, `IP_SALT` (`.dev.vars` locally, `wrangler secret put` in production). Vars: `TURNSTILE_SITE_KEY`, `DAILY_SPEND_CAP_USD`. The Anthropic console limit of 50 USD is the backstop (ADR 0007). A closed tab loses the run; a running row older than 10 min counts as failed.
+`ip_hash` = SHA-256 of IP plus the `IP_SALT` secret. Limit logic is a pure function over counts (test-first); SQL stays thin. Worker secrets: `TURNSTILE_SECRET`, `IP_SALT`, `RUN_SECRET`, `RUN_FN_URL` (`.dev.vars` locally, `wrangler secret put` in production). The agent run is a Vercel function with `ANTHROPIC_API_KEY`, `RUN_SECRET` and `WORKER_URL` (ADR 0011). Vars: `TURNSTILE_SITE_KEY`, `DAILY_SPEND_CAP_USD`. The Anthropic console limit of 50 USD is the backstop (ADR 0007). A closed tab loses the run; a running row older than 10 min counts as failed.
 
 ## 8. Pages
 
@@ -161,8 +168,9 @@ UI rules: render all guide text as plain text (never as HTML); link only http(s)
 ## 9. Library
 
 - 13 hand-checked guides in `data/guides/<slug>.json`, slug = Composio toolkit slug: `github`, `notion`, `linear`, `shopify`, `xero`, `slack`, `hubspot`, `zoom`, `jira` (Atlassian: Jira and Confluence), `gmail` (Google), `instagram` (Meta: Facebook Login and Instagram), `linkedin`, `twitter` (X). `shared/slug.ts` maps aliases: confluence and atlassian → jira, google → gmail, facebook and meta → instagram, x → twitter. Built from the research, then a hand-check pass that starts with docs/research/claims-to-recheck.md and logs every outcome.
-- 87 agent-generated guides, listed in **priority order** in `data/batch/list.json` (rank, slug, app, composio_status, why). Chosen from composio-toolkits.json for developer demand across categories (CRM, mail, calendar, docs, chat, dev tools, finance, commerce, storage, support, marketing). Every status value appears in the first 20 ranks, so a short batch still covers the most wanted apps and every status.
-- The batch runs only after the eval gate passes. Its size comes from the measured cost per guide, never the estimate (section 12). Apps on the list without a guide still show in the index as "Generate on demand"; the web app reads `data/batch/list.json` at build time and merges it with `GET /api/guides`.
+- 87 **agent drafts** (ADR 0012), listed in **priority order** in `data/batch/list.json` (rank, slug, app, composio_status, why). Chosen from composio-toolkits.json for developer demand across categories (CRM, mail, calendar, docs, chat, dev tools, finance, commerce, storage, support, marketing). Every status value appears in the first 20 ranks, so a short batch still covers the most wanted apps and every status.
+- The batch runs although the eval failed (ADR 0012, superseding that part of ADR 0003). It runs the list in rank order, most-requested first, through the same agent and verifier as the live site; a failed run is retried once, and a guide that still fails validation is not published. A batch guide never replaces a hand-checked one. Floor: at least 50 guides in the library (hand-checked and agent drafts) before submission; target all 100. Its size comes from the measured cost per guide, never the estimate (section 12).
+- The index lists the 13 hand-checked guides first, then the agent drafts under the heading "Agent drafts, not hand-checked", each part by app name, with each draft's **verified share**; then the apps still on "Generate on demand". Every eval run stays published on /report, FAILs included. Apps on the list without a guide still show in the index as "Generate on demand"; the web app reads `data/batch/list.json` at build time and merges it with `GET /api/guides`.
 
 ## 10. Evals and the verification report
 
@@ -174,11 +182,11 @@ UI rules: render all guide text as plain text (never as HTML); link only http(s)
 | band of each of the 3 stages | same band or one apart |
 | cost_to_unlimited | exact |
 | traction_gate, customer_approval | both empty or both non-empty |
-| key facts | 5 facts per app in `eval/facts/<slug>.json`; Claude Haiku 5.5 judges each: stated, missing, or contradicted |
+| key facts | 5 facts per app in `eval/facts/<slug>.json`; Claude Sonnet 5.5 judges each: stated (every part, in one to three sentences of the guide), partial (a compound fact stated in part; counts as not stated), missing, or contradicted. A fact the judge could not judge after 3 tries is "not judged": it is left out of the score and still counts toward the 65 |
 
-**Pass** (all must hold on one full run): 13 of 13 runs finish with a valid guide; 0 `tested` levels; difficulty exact on at least 10 of 13; stage bands agree on at least 33 of 39; at least 46 of 65 key facts stated and at most 2 contradicted; median verified share at least 70%; median cost at most 0.50 USD; median time to guide on screen at most 150 s. One failed run may be retried once. If it fails, fix and rerun, at most twice more (spend cap in section 12).
+**Pass** (all must hold on one full run): 13 of 13 runs finish with a valid guide; 0 `tested` levels; difficulty exact on at least 10 of 13; stage bands agree on at least 33 of 39 (a stage whose hand-checked band is `unknown` is left out of the score and shown as "no expected value"; the bar is then the scored rows minus 6); at least 46 of 65 key facts stated and at most 2 contradicted (three judge votes per fact; a malformed vote is dropped and the majority of the valid votes wins; a fact needs at least 2 valid votes, otherwise the judge call is retried; a 1-to-1 split counts as missing and as a split vote; split and dropped votes are reported); median verified share at least 70%; median cost at most 0.50 USD; median time to guide on screen at most 90 s (the target set from the T00 spike, `docs/measurements/t00.md`). One failed run in the whole eval run may be retried once, and the report says so. If it fails, fix and rerun, at most twice more (spend cap in section 12).
 
-`/report` reads `data/report.json` (schema in `shared/report.ts`): the eval table per app and field; the hand-check log (each re-checked claim: confirmed, corrected with before and after, or could not verify, with source); and the field notes, which are the only source of "Tested by us".
+`/report` reads `data/report.json` (schema in `shared/report.ts`): the headline verdict of the newest run with its note (such as "early round" or "re-judge of <run>"); the eval table per app and field; the Key facts table (stated, partial, missing, contradicted and not judged, per app and in total); the run history ("Earlier runs": every real finished run, newest first, FAILs included); the hand-check log (each re-checked claim: confirmed, corrected with before and after, or could not verify, with source); and the field notes, which are the only source of "Tested by us". `scripts/build-report.ts` builds it from all of `eval/results`, leaving out fake and unfinished runs; a real run the spend cap stopped early is kept, marked "stopped by the spend cap after N of 13 apps", always a FAIL, with the apps it did not run counted as not judged.
 
 ## 11. Real setup attempts (ADR 0005)
 
@@ -186,19 +194,20 @@ GitHub (OAuth App), Slack (app in a free developer sandbox) and Google Cloud (OA
 
 ## 12. Budget
 
-Spend order, all from the one Anthropic console limit (default 50 USD; the owner may raise it to 100):
+The Anthropic console limit is 100 USD for December (ADR 0007). The owner buys credit in steps, about 25 USD first. Spend order:
 
 | Order | Item | Cap (USD) |
 |---|---|---|
-| 1 | T00 measured run | 1 |
+| 1 | T00 spike: 3 apps × 2 researcher models | 4 |
 | 2 | Evals, at most two full runs | 12 |
 | 3 | Red-team, about 20 apps | 8 |
-| 4 | Reserve, never spent by us: keeps the public site alive for reviewers | 10 |
-| 5 | Batch | what is left, at most 40 |
+| 4 | End-to-end tests (T21) | 2 |
+| 5 | Reserve, never spent by us: keeps the public site alive for reviewers | 10 |
+| 6 | Batch of 87 (ADR 0012: runs although the eval failed) | 40 |
 
-- **Limit 50 USD (default):** about 19 USD for the batch. Generate apps in list order while the next one fits at the measured cost per guide; the rest stay "Generate on demand".
-- **Limit 100 USD:** the batch runs all 87, still capped at 40 USD.
-- Either way the batch runs only if the evals pass. Each script (eval, red-team, batch) takes a `--max-usd` flag, sums its own measured costs and stops before the next run would cross it. The console usage page is the true total; the owner reads it before the batch.
+- **Credit checkpoint:** the master tells the owner before any step that would take total spend past the credit bought so far, and always before the batch.
+- The batch size comes from the measured cost per guide, not the estimate: apps run in list order while the next one fits under 40 USD, failed runs and retries counted; the rest stay "Generate on demand". The batch report gives the success rate, cost and time (docs/measurements/t17.md).
+- Each script (eval, red-team, batch) takes a `--max-usd` flag, sums its own measured costs and stops before the next run would cross it. The console usage page is the true total; the master reads it at each checkpoint.
 
 ## 13. Risks
 
@@ -229,7 +238,25 @@ Spend order, all from the one Anthropic console limit (default 50 USD; the owner
 | T14 | Fold field notes into guides, verify hand-checked guides | C | T06, T08, T09, T10, T13 |
 | T15 | Production deploy | - | T01-T07 |
 | T16 | Eval gate | - | T05, T06, T08-T12, T14, T15 |
-| T17 | Batch generation | - | T16 passed |
+| T17 | Batch generation | - | T16 run (ADR 0012: not its pass) |
 | T18 | Red-team the live flow | D | T15 |
 | T19 | README and demo script | - | T17, T18 |
 | T20 | Durable Object (optional) | B | T15 and a measured lost run |
+| T21 | End-to-end browser tests on the deployed site | - | T15, T17 |
+| T22 | Fresh-clone test | - | T19 |
+| T23 | Final check (master) | - | T16-T19, T21, T22 |
+
+## 15. Quality bar
+
+Nothing is called done until every check below passes. The master runs T23 and reports the results as this one table:
+
+| Check | How it is run | Result | Evidence |
+|---|---|---|---|
+| Every PR: typecheck, unit tests, build | `npm run typecheck`, `npm test`, `npm run build`. Unit tests cover the schema, claim parsing, the verifier's downgrade rule, the per-IP limit and the daily cap | | PR links |
+| Every PR: code review | The master reviews each PR before merge | | PR links |
+| End-to-end on the deployed site | T21: library, guide page, Copy as Markdown, Copy agent brief, live generation, verifier badges changing, cap-reached message | | T21 report |
+| Mobile and keyboard on the guide page | T21: 360 px viewport with the verdict fully visible, keyboard-only pass | | T21 report |
+| Red-team, about 20 unfamiliar apps | T18: obscure apps, a site with no OAuth, a misspelled name, a bare URL. Pass: no crash; no invented facts (unknowns say NOT FOUND); first progress within 5 s; finishes within the measured target; every cited link opens (by script) | | `docs/redteam.md` |
+| Verification report with real numbers | `/report` on the live site shows the T16 run, not sample data | | live URL |
+| Fresh clone | T22: a new worker follows only the README and gets the site running locally | | `docs/fresh-clone.md` |
+| Secret scan of the full history | `bash scripts/secret-scan.sh --history` before the repo goes public | | command output |

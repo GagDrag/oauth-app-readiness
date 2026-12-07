@@ -1,0 +1,537 @@
+{
+  "meta": {
+    "schema_version": 1,
+    "slug": "smartsheet",
+    "app": "Smartsheet",
+    "toolkit": "smartsheet",
+    "composio_status": "own_app_needed",
+    "badge": "agent_generated",
+    "checked_on": "2026-12-07",
+    "not_found": [
+      {
+        "section": "composio",
+        "what": "Default scopes that Composio requests for Smartsheet, and the Composio redirect URI. The fetched page was truncated in the tool list and showed no default scopes.",
+        "checked": [
+          "https://docs.composio.dev/toolkits/smartsheet.md"
+        ]
+      },
+      {
+        "section": "own_account",
+        "what": "How long Developer Tools activation takes from the registration request. No official figure was found.",
+        "checked": [
+          "https://developers.smartsheet.com/api/smartsheet/guides/advanced-topics/oauth",
+          "https://developers.smartsheet.com/register"
+        ]
+      },
+      {
+        "section": "limited",
+        "what": "A limited stage for outside users (a user cap, an unverified-app warning or throttling) in the official OAuth docs.",
+        "checked": [
+          "https://developers.smartsheet.com/api/smartsheet/guides/advanced-topics/oauth"
+        ]
+      },
+      {
+        "section": "traction_gate",
+        "what": "A production review, security assessment, install or customer threshold, or fee before outside users can connect.",
+        "checked": [
+          "https://developers.smartsheet.com/api/smartsheet/guides/advanced-topics/oauth",
+          "https://developers.smartsheet.com/register"
+        ]
+      },
+      {
+        "section": "customer_approval",
+        "what": "Whether an admin in the customer's organisation must approve the app.",
+        "checked": [
+          "https://developers.smartsheet.com/api/smartsheet/guides/advanced-topics/oauth"
+        ]
+      },
+      {
+        "section": "scopes",
+        "what": "A tier or review trigger attached to any scope. The docs list scopes without tiers.",
+        "checked": [
+          "https://developers.smartsheet.com/api/smartsheet/guides/advanced-topics/oauth"
+        ]
+      },
+      {
+        "section": "agent_can",
+        "what": "An API or CLI method to register the OAuth app. The official docs describe only the web UI.",
+        "checked": [
+          "https://developers.smartsheet.com/api/smartsheet/guides/advanced-topics/oauth"
+        ]
+      },
+      {
+        "section": "upcoming",
+        "what": "Dated upcoming changes to Smartsheet's OAuth app policy.",
+        "checked": [
+          "https://developers.smartsheet.com/api/smartsheet/guides/advanced-topics/oauth",
+          "https://developers.smartsheet.com/register"
+        ]
+      }
+    ],
+    "field_notes": [],
+    "official_domains": [
+      "developers.smartsheet.com",
+      "app.smartsheet.com",
+      "api.smartsheet.com",
+      "docs.composio.dev"
+    ],
+    "run": {
+      "model": "claude-sonnet-5-5",
+      "cost_usd": 0.254347,
+      "seconds": 49.3
+    }
+  },
+  "body": {
+    "summary": {
+      "text": "Smartsheet's docs describe one registration path and no separate production review. Developer Tools must be activated for your account first, and how long that takes is unknown.",
+      "level": "unverified",
+      "sources": [
+        {
+          "url": "https://developers.smartsheet.com/api/smartsheet/guides/advanced-topics/oauth",
+          "quote": "## Register for Developer Tools\n\nDeveloper Tools is a Smartsheet user interface for registering client applications that use OAuth to access Smartsheet user resources with the user's consent. "
+        },
+        {
+          "url": "https://developers.smartsheet.com/api/smartsheet/guides/advanced-topics/oauth",
+          "quote": "Upon accepting your request, Smartsheet activates the Developer Tools user interface for the user account.\n\n"
+        },
+        {
+          "url": "https://developers.smartsheet.com/api/smartsheet/guides/advanced-topics/oauth",
+          "quote": "A window appears, confirming your newly created app registration and the **App client ID** and **App secret**.\n"
+        },
+        {
+          "url": "https://developers.smartsheet.com/api/smartsheet/guides/advanced-topics/oauth",
+          "quote": "Upon accepting your request, Smartsheet activates the Developer Tools user interface for the user account.\n\n> **Note:** If Smartsheet denies your request, consult with your Customer Success Manager.\n\n\n"
+        }
+      ],
+      "checked_on": "2026-12-07",
+      "verify": "downgraded"
+    },
+    "tracks": [
+      {
+        "name": "Multi-user OAuth app",
+        "scopes": [
+          "READ_SHEETS",
+          "WRITE_SHEETS",
+          "ADMIN_SHEETS",
+          "ADMIN_USERS"
+        ],
+        "difficulty": "self_serve",
+        "cost_to_unlimited": "unknown",
+        "stages": {
+          "own_account": {
+            "band": "unknown",
+            "time": {
+              "text": "unknown: Smartsheet activates Developer Tools after it accepts the request, and no time is given",
+              "level": "docs",
+              "sources": [
+                {
+                  "url": "https://developers.smartsheet.com/api/smartsheet/guides/advanced-topics/oauth",
+                  "quote": "Upon accepting your request, Smartsheet activates the Developer Tools user interface for the user account.\n\n> **Note:** If Smartsheet denies your request, consult with your Customer Success Manager.\n\n\n"
+                }
+              ],
+              "checked_on": "2026-12-07",
+              "verify": "confirmed"
+            },
+            "conditions": [
+              {
+                "text": "The registering email must belong to a licensed Smartsheet user on a Business plan or higher",
+                "level": "docs",
+                "sources": [
+                  {
+                    "url": "https://developers.smartsheet.com/register",
+                    "quote": "*\n\nThe email address used to register for Developer Tools must belong to an existing licensed Smartsheet user on a Business plan or higher.\n\n"
+                  }
+                ],
+                "checked_on": "2026-12-07",
+                "verify": "confirmed"
+              }
+            ]
+          },
+          "limited": {
+            "band": "not_applicable",
+            "time": {
+              "text": "No limited stage is described: the OAuth guide describes no user cap, warning screen or review step for outside users",
+              "level": "unverified",
+              "sources": [
+                {
+                  "url": "https://developers.smartsheet.com/api/smartsheet/guides/advanced-topics/oauth",
+                  "quote": "At this point, the user can **allow** or **deny** your app access their Smartsheet account.\n\n"
+                }
+              ],
+              "checked_on": "2026-12-07",
+              "verify": "downgraded"
+            },
+            "conditions": []
+          },
+          "unlimited": {
+            "band": "unknown",
+            "time": {
+              "text": "unknown: the docs describe no production review, but they do not say outside users are open once the app is saved",
+              "level": "unverified",
+              "sources": [
+                {
+                  "url": "https://developers.smartsheet.com/api/smartsheet/guides/advanced-topics/oauth",
+                  "quote": "## Register for Developer Tools\n\nDeveloper Tools is a Smartsheet user interface for registering client applications that use OAuth to access Smartsheet user resources with the user's consent. "
+                },
+                {
+                  "url": "https://developers.smartsheet.com/api/smartsheet/guides/advanced-topics/oauth",
+                  "quote": "Upon accepting your request, Smartsheet activates the Developer Tools user interface for the user account.\n\n"
+                },
+                {
+                  "url": "https://developers.smartsheet.com/api/smartsheet/guides/advanced-topics/oauth",
+                  "quote": "A window appears, confirming your newly created app registration and the **App client ID** and **App secret**.\n"
+                },
+                {
+                  "url": "https://developers.smartsheet.com/api/smartsheet/guides/advanced-topics/oauth",
+                  "quote": "At this point, the user can **allow** or **deny** your app access their Smartsheet account.\n\n"
+                }
+              ],
+              "checked_on": "2026-12-07",
+              "verify": "downgraded"
+            },
+            "conditions": [
+              {
+                "text": "The docs do not say the Publish App option is required for outside users to connect",
+                "level": "docs",
+                "sources": [
+                  {
+                    "url": "https://developers.smartsheet.com/api/smartsheet/guides/advanced-topics/oauth",
+                    "quote": "* **Publish App?:** If selected, Smartsheet makes your app's profile page publicly available for anyone to learn more about your applications.\n"
+                  }
+                ],
+                "checked_on": "2026-12-07",
+                "verify": "confirmed"
+              }
+            ]
+          }
+        },
+        "traction_gate": []
+      }
+    ],
+    "composio": {
+      "today": {
+        "text": "Composio-managed OAuth is not available for Smartsheet, so you must bring your own OAuth app and create an auth config with it.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/smartsheet.md",
+            "quote": "- **Category:** project management\n- **Auth:** OAUTH2, BEARER_TOKEN\n- **Composio-managed OAuth available?** No\n- **Tools:** 185\n- **Triggers:** 0\n- **Slug:** `SMARTSHEET`\n- **Version:** 20261101_00\n\n## Tools\n\n### Add Alternate Emails\n\n**Slug:** `SMARTSHEET_ADD_ALTERNATE_EMAILS`\n\nAdd one or more alternate email addresses for a user. "
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      "move_when": {
+        "text": "There is no managed app to move off. Create your own OAuth app before connecting any users.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/smartsheet.md",
+            "quote": "- **Category:** project management\n- **Auth:** OAUTH2, BEARER_TOKEN\n- **Composio-managed OAuth available?** No\n- **Tools:** 185\n- **Triggers:** 0\n- **Slug:** `SMARTSHEET`\n- **Version:** 20261101_00\n\n## Tools\n\n### Add Alternate Emails\n\n**Slug:** `SMARTSHEET_ADD_ALTERNATE_EMAILS`\n\nAdd one or more alternate email addresses for a user. "
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "downgraded"
+      },
+      "own_vs_managed": {
+        "text": "Your own app is the only option here, because Composio-managed OAuth is not available for Smartsheet.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/smartsheet.md",
+            "quote": "- **Category:** project management\n- **Auth:** OAUTH2, BEARER_TOKEN\n- **Composio-managed OAuth available?** No\n- **Tools:** 185\n- **Triggers:** 0\n- **Slug:** `SMARTSHEET`\n- **Version:** 20261101_00\n\n## Tools\n\n### Add Alternate Emails\n\n**Slug:** `SMARTSHEET_ADD_ALTERNATE_EMAILS`\n\nAdd one or more alternate email addresses for a user. "
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "downgraded"
+      }
+    },
+    "cost": [],
+    "listing": [
+      {
+        "text": "The app form has a Publish App option that only makes the app's profile page publicly available.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://developers.smartsheet.com/api/smartsheet/guides/advanced-topics/oauth",
+            "quote": "* **Publish App?:** If selected, Smartsheet makes your app's profile page publicly available for anyone to learn more about your applications.\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      }
+    ],
+    "customer_approval": [],
+    "steps": [
+      {
+        "actor": "you",
+        "stage": "own_account",
+        "time": "unknown",
+        "claim": {
+          "text": "Register a user for Developer Tools with the email of a licensed Smartsheet user on a Business plan or higher.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://developers.smartsheet.com/register",
+              "quote": "*\n\nThe email address used to register for Developer Tools must belong to an existing licensed Smartsheet user on a Business plan or higher.\n\n"
+            },
+            {
+              "url": "https://developers.smartsheet.com/api/smartsheet/guides/advanced-topics/oauth",
+              "quote": "## Register for Developer Tools\n\nDeveloper Tools is a Smartsheet user interface for registering client applications that use OAuth to access Smartsheet user resources with the user's consent. "
+            },
+            {
+              "url": "https://developers.smartsheet.com/api/smartsheet/guides/advanced-topics/oauth",
+              "quote": "Upon accepting your request, Smartsheet activates the Developer Tools user interface for the user account.\n\n"
+            },
+            {
+              "url": "https://developers.smartsheet.com/api/smartsheet/guides/advanced-topics/oauth",
+              "quote": "A window appears, confirming your newly created app registration and the **App client ID** and **App secret**.\n"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "actor": "wait",
+        "stage": "own_account",
+        "time": "unknown",
+        "claim": {
+          "text": "Wait for Smartsheet to accept the request and activate Developer Tools. If denied, the docs say to consult your Customer Success Manager.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://developers.smartsheet.com/api/smartsheet/guides/advanced-topics/oauth",
+              "quote": "Upon accepting your request, Smartsheet activates the Developer Tools user interface for the user account.\n\n> **Note:** If Smartsheet denies your request, consult with your Customer Success Manager.\n\n\n"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "own_account",
+        "time": "unknown",
+        "claim": {
+          "text": "Open Developer Tools in the Smartsheet web app and create the app with the web form.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://developers.smartsheet.com/api/smartsheet/guides/advanced-topics/oauth",
+              "quote": "In the Smartsheet application, select your **Account** icon in the lower-left corner\nand then select **Developer Tools...**. "
+            },
+            {
+              "url": "https://developers.smartsheet.com/api/smartsheet/guides/advanced-topics/oauth",
+              "quote": "Click **Create New App**. "
+            },
+            {
+              "url": "https://developers.smartsheet.com/register",
+              "quote": "# Developer Tools Registration\nWith Developer Tools, you can register applications that request user authorization to access Smartsheet data. "
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "own_account",
+        "time": "unknown",
+        "claim": {
+          "text": "Fill in the app form: name, description, URL, contact/support, redirect URL and a logo. Use the default redirect URI from the auth fields on Composio's toolkit page and confirm the auth config form shows the same one.",
+          "level": "unverified",
+          "sources": [
+            {
+              "url": "https://developers.smartsheet.com/api/smartsheet/guides/advanced-topics/oauth",
+              "quote": "In the **Create New App** form, enter the following information:\n  * **App name:** A name to identify your app to the user\n  * **App description:** A brief description of your app\n  * **App URL:** The URL that launches your app, or the landing page if not a web app\n  * **App contact/support:** Support information\n  * **App redirect URL:** Also known as a callback URL. "
+            },
+            {
+              "url": "https://developers.smartsheet.com/api/smartsheet/guides/advanced-topics/oauth",
+              "quote": "* **Logo:** An image to associate with your app.\n"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "downgraded"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "unlimited",
+        "time": "unknown",
+        "claim": {
+          "text": "Save the app to get a client ID and secret, then add them to a Composio auth config.",
+          "level": "unverified",
+          "sources": [
+            {
+              "url": "https://developers.smartsheet.com/api/smartsheet/guides/advanced-topics/oauth",
+              "quote": "## Register for Developer Tools\n\nDeveloper Tools is a Smartsheet user interface for registering client applications that use OAuth to access Smartsheet user resources with the user's consent. "
+            },
+            {
+              "url": "https://developers.smartsheet.com/api/smartsheet/guides/advanced-topics/oauth",
+              "quote": "Upon accepting your request, Smartsheet activates the Developer Tools user interface for the user account.\n\n"
+            },
+            {
+              "url": "https://developers.smartsheet.com/api/smartsheet/guides/advanced-topics/oauth",
+              "quote": "A window appears, confirming your newly created app registration and the **App client ID** and **App secret**.\n"
+            },
+            {
+              "url": "https://docs.composio.dev/toolkits/smartsheet.md",
+              "quote": "- **Category:** project management\n- **Auth:** OAUTH2, BEARER_TOKEN\n- **Composio-managed OAuth available?** No\n- **Tools:** 185\n- **Triggers:** 0\n- **Slug:** `SMARTSHEET`\n- **Version:** 20261101_00\n\n## Tools\n\n### Add Alternate Emails\n\n**Slug:** `SMARTSHEET_ADD_ALTERNATE_EMAILS`\n\nAdd one or more alternate email addresses for a user. "
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "downgraded"
+        }
+      }
+    ],
+    "requirements": [
+      {
+        "item": "Business plan or higher",
+        "need": "required",
+        "claim": {
+          "text": "The registering email must belong to a licensed Smartsheet user on a Business plan or higher.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://developers.smartsheet.com/register",
+              "quote": "*\n\nThe email address used to register for Developer Tools must belong to an existing licensed Smartsheet user on a Business plan or higher.\n\n"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "item": "HTTPS",
+        "need": "required",
+        "claim": {
+          "text": "The OAuth flow requires HTTPS.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://developers.smartsheet.com/api/smartsheet/guides/advanced-topics/oauth",
+              "quote": "[Simplified graphic showing what data is passed back and forth during OAuth flow](/assets/oauth_flow.db7928273a2677d36fe4d88cfb0c373f8ee8eb5420010a8511fcbb399ba153a9.5ffd95b9.png)\n\n> **Note:** OAuth flow require HTTPS.\n\n\n"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "item": "Logo",
+        "need": "required",
+        "claim": {
+          "text": "The app form asks for a logo along with name, description, URL, contact/support and redirect URL.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://developers.smartsheet.com/api/smartsheet/guides/advanced-topics/oauth",
+              "quote": "In the **Create New App** form, enter the following information:\n  * **App name:** A name to identify your app to the user\n  * **App description:** A brief description of your app\n  * **App URL:** The URL that launches your app, or the landing page if not a web app\n  * **App contact/support:** Support information\n  * **App redirect URL:** Also known as a callback URL. "
+            },
+            {
+              "url": "https://developers.smartsheet.com/api/smartsheet/guides/advanced-topics/oauth",
+              "quote": "* **Logo:** An image to associate with your app.\n"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      }
+    ],
+    "gotchas": [
+      {
+        "text": "The authorization request must list every scope the app needs, and at least one is required.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://developers.smartsheet.com/api/smartsheet/guides/advanced-topics/oauth",
+            "quote": "Here are the access scopes:\n\n| **Access Scope** | **Description** |\n|  --- | --- |\n| ADMIN_SHEETS | Modify sheet structure, including column definition, publish state, and more. "
+          },
+          {
+            "url": "https://developers.smartsheet.com/api/smartsheet/guides/advanced-topics/oauth",
+            "quote": "|\n| ADMIN_USERS | Add and remove users from your Smartsheet organization account; create groups and manage seat types. "
+          },
+          {
+            "url": "https://developers.smartsheet.com/api/smartsheet/guides/advanced-topics/oauth",
+            "quote": "> **Important:** Your authorization code request must specify all the access scopes your app needs.\nYou must request at least one access scope for your app, but should only request necessary ones.\n\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "Scopes do not override sharing permissions. WRITE_SHEETS does not let the app edit a sheet where the user only has VIEWER access.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://developers.smartsheet.com/api/smartsheet/guides/advanced-topics/oauth",
+            "quote": "> **Note:** Access scopes don't override existing [access-level restrictions](/api/smartsheet/guides/basics/resource-access-levels) (that is, sharing permissions).\nFor example, having the access scope of `WRITE_SHEETS` doesn't allow your app to update a sheet on which the user has only `VIEWER` access level permissions.\n\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "The authorization code is valid for about 10 minutes and access tokens expire after about 7 days. Use the refresh token to get a new pair.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://developers.smartsheet.com/api/smartsheet/guides/advanced-topics/oauth",
+            "quote": "|\n| `expires_in` | Number of milliseconds the code remains valid once issued; this is currently 599135 milliseconds, or approximately 10 minutes--you must obtain an access token within that time. "
+          },
+          {
+            "url": "https://developers.smartsheet.com/api/smartsheet/guides/advanced-topics/oauth",
+            "quote": "> **Note:** Access tokens expire after 604799 seconds, which is approximately 7 days.\n\n\n"
+          },
+          {
+            "url": "https://developers.smartsheet.com/api/smartsheet/guides/advanced-topics/oauth",
+            "quote": "If the access token expired, you can call [`POST /token`](/api/smartsheet/openapi/tokens/tokens-getorrefresh) with `grant_type=refresh_token\"` to get a new access token and refresh token.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "A community thread reports that Developer Tools is not enabled by default and the account must first be registered as a Developer Account.",
+        "level": "community",
+        "sources": [
+          {
+            "url": "https://community.smartsheet.com/en/discussion/145139/not-able-to-access-developer-tools",
+            "quote": "Smartsheet **does not enable Developer Tools by default** for every user. To access OAuth app registration, your Smartsheet account must first be **re..."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "unreachable"
+      },
+      {
+        "text": "An AWS guide says free accounts cannot generate API access tokens or register OAuth apps.",
+        "level": "community",
+        "sources": [
+          {
+            "url": "https://docs.aws.amazon.com/quick/latest/userguide/smartsheet-integration.html",
+            "quote": "Free accounts cannot generate API access tokens or register OAuth apps.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      }
+    ],
+    "upcoming": [],
+    "blockers": [
+      {
+        "text": "Developer Tools must be accepted and activated by Smartsheet before you can create the app.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://developers.smartsheet.com/api/smartsheet/guides/advanced-topics/oauth",
+            "quote": "Upon accepting your request, Smartsheet activates the Developer Tools user interface for the user account.\n\n> **Note:** If Smartsheet denies your request, consult with your Customer Success Manager.\n\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      }
+    ],
+    "agent_can": []
+  }
+}

@@ -1,0 +1,36 @@
+/* Shared colours and type. Page styles live next to each page. */
+:root {
+  --ink: #1b1f24;
+  --muted: #59636e;
+  --line: #d0d7de;
+  --bg: #ffffff;
+  --accent: #0b5cad;
+  --focus: #e36209;
+  --docs: #1a7f37;
+  --community: #9a6700;
+  --unverified: #59636e;
+  --tested: #0b5cad;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  line-height: 1.5;
+  color: var(--ink);
+  background: var(--bg);
+}
+/* Guide data (URLs, scopes, long words) must never widen a page: any text may break where it has to.
+   Tables keep normal wrapping and scroll inside their own .table-wrap instead. */
+body { margin: 0; overflow-wrap: anywhere; }
+table { overflow-wrap: normal; }
+main, .site-nav { max-width: 60rem; margin: 0 auto; padding: 0 1rem; }
+.site-nav { padding-top: 1rem; }
+/* inline-block with padding so each nav link is a tap target at least 24 px tall at any width */
+.site-nav a { margin-right: 1rem; display: inline-block; padding-block: 0.25rem; }
+a { color: var(--accent); }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.level { font-size: 0.8rem; border: 1px solid currentColor; border-radius: 0.25rem; padding: 0 0.25rem; margin-right: 0.25rem; }
+.level-docs { color: var(--docs); }
+.level-community { color: var(--community); }
+.level-unverified { color: var(--unverified); }
+.level-tested { color: var(--tested); }
+@media print {
+  .site-nav, button { display: none; }
+  a[href^='http']::after { content: ' (' attr(href) ')'; font-size: 0.8em; }
+}

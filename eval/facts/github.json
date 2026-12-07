@@ -1,0 +1,27 @@
+[
+  {
+    "fact": "Composio has a managed app for GitHub, so users can connect today, but moving to your own OAuth app later forces every existing user to reconnect.",
+    "why_it_matters": "The earlier a developer moves to their own OAuth app, the fewer users have to reconnect.",
+    "source": "https://docs.composio.dev/docs/migration-guide/managed-to-own-app.md"
+  },
+  {
+    "fact": "GitHub has no app review for plain use; the gate is each customer organization, whose owner must approve an OAuth App when OAuth app access restrictions are on.",
+    "why_it_matters": "Members of a restricted organization cannot give the app access to that organization until an owner approves it, so the wait depends on the customer.",
+    "source": "https://docs.github.com/en/organizations/managing-oauth-access-to-your-organizations-data/about-oauth-app-access-restrictions"
+  },
+  {
+    "fact": "Composio's default GitHub auth config requests the repo, user, gist, notifications, project, workflow and codespace scopes, and Composio says to remove the ones your tools don't need.",
+    "why_it_matters": "The repo scope alone grants full access to private repositories, which makes users and organization owners hesitate.",
+    "source": "https://docs.composio.dev/toolkits/github.md"
+  },
+  {
+    "fact": "For a GitHub App, Composio does not hand users the install link, and the app reaches an organization only after it is installed on that organization.",
+    "why_it_matters": "A developer must send the install link and get an organization owner to install the app, or tool calls on organization repositories fail.",
+    "source": "https://docs.composio.dev/toolkits/github.md"
+  },
+  {
+    "fact": "From January 5, 2027, newly registered GitHub Apps and OAuth apps support only expiring user access tokens.",
+    "why_it_matters": "User tokens then expire after eight hours and refresh tokens are single-use, so token refresh must run in one place.",
+    "source": "https://github.blog/changelog/2026-12-04-require-expiring-user-tokens-for-new-github-apps-and-oauth-apps-ga-ga/"
+  }
+]

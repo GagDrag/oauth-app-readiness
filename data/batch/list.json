@@ -1,0 +1,698 @@
+[
+  {
+    "rank": 1,
+    "slug": "googlecalendar",
+    "app": "Google Calendar",
+    "category": "calendar",
+    "composio_status": "managed",
+    "why": "Most used calendar; the first thing agents schedule into"
+  },
+  {
+    "rank": 2,
+    "slug": "googledrive",
+    "app": "Google Drive",
+    "category": "storage",
+    "composio_status": "managed_caveat",
+    "why": "Most used cloud drive; managed app carries a caveat"
+  },
+  {
+    "rank": 3,
+    "slug": "outlook",
+    "app": "Outlook",
+    "category": "mail",
+    "composio_status": "managed_caveat",
+    "why": "Mail and calendar for Microsoft 365 shops; managed app has a caveat"
+  },
+  {
+    "rank": 4,
+    "slug": "googlesheets",
+    "app": "Google Sheets",
+    "category": "docs",
+    "composio_status": "managed",
+    "why": "Most common spreadsheet agents read and write"
+  },
+  {
+    "rank": 5,
+    "slug": "salesforce",
+    "app": "Salesforce",
+    "category": "CRM",
+    "composio_status": "managed",
+    "why": "Largest CRM"
+  },
+  {
+    "rank": 6,
+    "slug": "googledocs",
+    "app": "Google Docs",
+    "category": "docs",
+    "composio_status": "managed",
+    "why": "Most used online docs editor"
+  },
+  {
+    "rank": 7,
+    "slug": "microsoft_teams",
+    "app": "Microsoft Teams",
+    "category": "chat",
+    "composio_status": "managed",
+    "why": "Work chat for Microsoft 365 companies"
+  },
+  {
+    "rank": 8,
+    "slug": "asana",
+    "app": "Asana",
+    "category": "project management",
+    "composio_status": "managed",
+    "why": "Widely used project management tool"
+  },
+  {
+    "rank": 9,
+    "slug": "pipedrive",
+    "app": "Pipedrive",
+    "category": "CRM",
+    "composio_status": "own_app_needed",
+    "why": "Popular sales CRM that needs your own OAuth app"
+  },
+  {
+    "rank": 10,
+    "slug": "discord",
+    "app": "Discord",
+    "category": "chat",
+    "composio_status": "managed",
+    "why": "Community chat; bots are a common agent target"
+  },
+  {
+    "rank": 11,
+    "slug": "airtable",
+    "app": "Airtable",
+    "category": "docs",
+    "composio_status": "managed",
+    "why": "Spreadsheet-database many agents use as a store"
+  },
+  {
+    "rank": 12,
+    "slug": "trello",
+    "app": "Trello",
+    "category": "project management",
+    "composio_status": "managed",
+    "why": "Simple boards, a frequent agent action target"
+  },
+  {
+    "rank": 13,
+    "slug": "stripe",
+    "app": "Stripe",
+    "category": "finance",
+    "composio_status": "managed",
+    "why": "Most used payments API"
+  },
+  {
+    "rank": 14,
+    "slug": "dropbox",
+    "app": "Dropbox",
+    "category": "storage",
+    "composio_status": "managed",
+    "why": "Second best known file storage"
+  },
+  {
+    "rank": 15,
+    "slug": "zendesk",
+    "app": "Zendesk",
+    "category": "support",
+    "composio_status": "managed",
+    "why": "Most used support desk"
+  },
+  {
+    "rank": 16,
+    "slug": "quickbooks",
+    "app": "QuickBooks",
+    "category": "finance",
+    "composio_status": "managed",
+    "why": "Most used small-business accounting"
+  },
+  {
+    "rank": 17,
+    "slug": "docusign",
+    "app": "DocuSign",
+    "category": "docs",
+    "composio_status": "own_app_needed",
+    "why": "Leading e-signature; needs your own OAuth app"
+  },
+  {
+    "rank": 18,
+    "slug": "googleads",
+    "app": "Google Ads",
+    "category": "marketing",
+    "composio_status": "managed_caveat",
+    "why": "Ad platform with a managed app that carries a caveat"
+  },
+  {
+    "rank": 19,
+    "slug": "intercom",
+    "app": "Intercom",
+    "category": "support",
+    "composio_status": "managed",
+    "why": "Support chat and inbox for SaaS companies"
+  },
+  {
+    "rank": 20,
+    "slug": "posthog_mcp",
+    "app": "PostHog MCP",
+    "category": "analytics",
+    "composio_status": "no_app",
+    "why": "Product analytics through a no-app toolkit"
+  },
+  {
+    "rank": 21,
+    "slug": "clickup",
+    "app": "ClickUp",
+    "category": "project management",
+    "composio_status": "managed",
+    "why": "All-in-one tasks and docs tool"
+  },
+  {
+    "rank": 22,
+    "slug": "monday",
+    "app": "Monday",
+    "category": "project management",
+    "composio_status": "managed",
+    "why": "Popular work management boards"
+  },
+  {
+    "rank": 23,
+    "slug": "gitlab",
+    "app": "GitLab",
+    "category": "dev tools",
+    "composio_status": "managed",
+    "why": "Second largest code host"
+  },
+  {
+    "rank": 24,
+    "slug": "one_drive",
+    "app": "OneDrive",
+    "category": "storage",
+    "composio_status": "managed",
+    "why": "Microsoft file storage"
+  },
+  {
+    "rank": 25,
+    "slug": "calendly",
+    "app": "Calendly",
+    "category": "calendar",
+    "composio_status": "managed",
+    "why": "Most used scheduling links"
+  },
+  {
+    "rank": 26,
+    "slug": "sentry",
+    "app": "Sentry",
+    "category": "dev tools",
+    "composio_status": "managed",
+    "why": "Error tracking agents triage from"
+  },
+  {
+    "rank": 27,
+    "slug": "mailchimp",
+    "app": "Mailchimp",
+    "category": "marketing",
+    "composio_status": "managed",
+    "why": "Best known email marketing tool"
+  },
+  {
+    "rank": 28,
+    "slug": "share_point",
+    "app": "SharePoint",
+    "category": "docs",
+    "composio_status": "managed",
+    "why": "Microsoft intranet and document libraries"
+  },
+  {
+    "rank": 29,
+    "slug": "figma",
+    "app": "Figma",
+    "category": "docs",
+    "composio_status": "managed",
+    "why": "Design files agents read for handoff"
+  },
+  {
+    "rank": 30,
+    "slug": "excel",
+    "app": "Excel",
+    "category": "docs",
+    "composio_status": "managed",
+    "why": "Microsoft spreadsheets in OneDrive"
+  },
+  {
+    "rank": 31,
+    "slug": "zoho",
+    "app": "Zoho",
+    "category": "CRM",
+    "composio_status": "managed",
+    "why": "Zoho CRM, big with small businesses"
+  },
+  {
+    "rank": 32,
+    "slug": "typeform",
+    "app": "Typeform",
+    "category": "docs",
+    "composio_status": "managed",
+    "why": "Forms and surveys whose answers agents act on"
+  },
+  {
+    "rank": 33,
+    "slug": "box",
+    "app": "Box",
+    "category": "storage",
+    "composio_status": "managed",
+    "why": "Enterprise file storage"
+  },
+  {
+    "rank": 34,
+    "slug": "attio",
+    "app": "Attio",
+    "category": "CRM",
+    "composio_status": "managed",
+    "why": "Fast-growing CRM popular with startups"
+  },
+  {
+    "rank": 35,
+    "slug": "freshsales",
+    "app": "Freshsales",
+    "category": "CRM",
+    "composio_status": "own_app_needed",
+    "why": "Freshworks CRM; needs your own OAuth app"
+  },
+  {
+    "rank": 36,
+    "slug": "help_scout",
+    "app": "Help Scout",
+    "category": "support",
+    "composio_status": "own_app_needed",
+    "why": "Shared inbox support desk; own OAuth app needed"
+  },
+  {
+    "rank": 37,
+    "slug": "front",
+    "app": "Front",
+    "category": "support",
+    "composio_status": "own_app_needed",
+    "why": "Shared inbox for teams; own OAuth app needed"
+  },
+  {
+    "rank": 38,
+    "slug": "bitbucket",
+    "app": "Bitbucket",
+    "category": "dev tools",
+    "composio_status": "managed",
+    "why": "Atlassian code host"
+  },
+  {
+    "rank": 39,
+    "slug": "youtube",
+    "app": "YouTube",
+    "category": "social",
+    "composio_status": "managed",
+    "why": "Largest video platform"
+  },
+  {
+    "rank": 40,
+    "slug": "google_analytics",
+    "app": "Google Analytics",
+    "category": "analytics",
+    "composio_status": "managed",
+    "why": "Most used web analytics"
+  },
+  {
+    "rank": 41,
+    "slug": "klaviyo",
+    "app": "Klaviyo",
+    "category": "marketing",
+    "composio_status": "own_app_needed",
+    "why": "Email and SMS marketing for online stores"
+  },
+  {
+    "rank": 42,
+    "slug": "mixpanel_mcp",
+    "app": "Mixpanel MCP",
+    "category": "analytics",
+    "composio_status": "no_app",
+    "why": "Product analytics through a no-app toolkit"
+  },
+  {
+    "rank": 43,
+    "slug": "todoist",
+    "app": "Todoist",
+    "category": "project management",
+    "composio_status": "managed",
+    "why": "Popular personal task list"
+  },
+  {
+    "rank": 44,
+    "slug": "apollo_mcp",
+    "app": "Apollo MCP",
+    "category": "CRM",
+    "composio_status": "no_app",
+    "why": "Sales leads data through a no-app toolkit"
+  },
+  {
+    "rank": 45,
+    "slug": "googletasks",
+    "app": "Google Tasks",
+    "category": "project management",
+    "composio_status": "managed",
+    "why": "Google to-do list"
+  },
+  {
+    "rank": 46,
+    "slug": "dynamics365",
+    "app": "Dynamics 365",
+    "category": "CRM",
+    "composio_status": "managed",
+    "why": "Microsoft CRM and ERP"
+  },
+  {
+    "rank": 47,
+    "slug": "servicenow",
+    "app": "ServiceNow",
+    "category": "support",
+    "composio_status": "own_app_needed",
+    "why": "Enterprise IT service desk"
+  },
+  {
+    "rank": 48,
+    "slug": "azure_devops",
+    "app": "Azure DevOps",
+    "category": "dev tools",
+    "composio_status": "own_app_needed",
+    "why": "Microsoft code, boards and pipelines"
+  },
+  {
+    "rank": 49,
+    "slug": "vercel",
+    "app": "Vercel",
+    "category": "dev tools",
+    "composio_status": "own_app_needed",
+    "why": "Popular hosting for web apps"
+  },
+  {
+    "rank": 50,
+    "slug": "pagerduty",
+    "app": "PagerDuty",
+    "category": "dev tools",
+    "composio_status": "managed",
+    "why": "On-call and incident alerts"
+  },
+  {
+    "rank": 51,
+    "slug": "miro",
+    "app": "Miro",
+    "category": "docs",
+    "composio_status": "managed",
+    "why": "Online whiteboard"
+  },
+  {
+    "rank": 52,
+    "slug": "canva",
+    "app": "Canva",
+    "category": "docs",
+    "composio_status": "managed",
+    "why": "Design tool agents create assets in"
+  },
+  {
+    "rank": 53,
+    "slug": "square",
+    "app": "Square",
+    "category": "finance",
+    "composio_status": "managed",
+    "why": "Payments and point of sale"
+  },
+  {
+    "rank": 54,
+    "slug": "paypal",
+    "app": "PayPal",
+    "category": "finance",
+    "composio_status": "own_app_needed",
+    "why": "Widely used payments; own OAuth app needed"
+  },
+  {
+    "rank": 55,
+    "slug": "googleforms",
+    "app": "Google Forms",
+    "category": "docs",
+    "composio_status": "own_app_needed",
+    "why": "Surprise: Forms needs your own app while Docs is managed"
+  },
+  {
+    "rank": 56,
+    "slug": "google_chat",
+    "app": "Google Chat",
+    "category": "chat",
+    "composio_status": "own_app_needed",
+    "why": "Surprise: Google Chat needs your own app"
+  },
+  {
+    "rank": 57,
+    "slug": "googlecontacts",
+    "app": "Google Contacts",
+    "category": "mail",
+    "composio_status": "own_app_needed",
+    "why": "Address book agents look people up in"
+  },
+  {
+    "rank": 58,
+    "slug": "googlemeet",
+    "app": "Google Meet",
+    "category": "calendar",
+    "composio_status": "managed",
+    "why": "Google video meetings"
+  },
+  {
+    "rank": 59,
+    "slug": "amplitude_mcp",
+    "app": "Amplitude MCP",
+    "category": "analytics",
+    "composio_status": "no_app",
+    "why": "Product analytics through a no-app toolkit"
+  },
+  {
+    "rank": 60,
+    "slug": "whatsapp",
+    "app": "WhatsApp",
+    "category": "chat",
+    "composio_status": "managed",
+    "why": "Most used messaging app worldwide"
+  },
+  {
+    "rank": 61,
+    "slug": "reddit",
+    "app": "Reddit",
+    "category": "social",
+    "composio_status": "managed",
+    "why": "Large forum agents read and post to"
+  },
+  {
+    "rank": 62,
+    "slug": "webflow",
+    "app": "Webflow",
+    "category": "commerce",
+    "composio_status": "own_app_needed",
+    "why": "Website builder with a CMS"
+  },
+  {
+    "rank": 63,
+    "slug": "wix",
+    "app": "Wix",
+    "category": "commerce",
+    "composio_status": "own_app_needed",
+    "why": "Popular website builder"
+  },
+  {
+    "rank": 64,
+    "slug": "bigcommerce",
+    "app": "BigCommerce",
+    "category": "commerce",
+    "composio_status": "own_app_needed",
+    "why": "Online store platform after Shopify"
+  },
+  {
+    "rank": 65,
+    "slug": "gong",
+    "app": "Gong",
+    "category": "CRM",
+    "composio_status": "managed",
+    "why": "Sales call recordings and insights"
+  },
+  {
+    "rank": 66,
+    "slug": "wrike",
+    "app": "Wrike",
+    "category": "project management",
+    "composio_status": "managed",
+    "why": "Project management for larger teams"
+  },
+  {
+    "rank": 67,
+    "slug": "smartsheet",
+    "app": "Smartsheet",
+    "category": "project management",
+    "composio_status": "own_app_needed",
+    "why": "Spreadsheet-style project tracking"
+  },
+  {
+    "rank": 68,
+    "slug": "netsuite",
+    "app": "NetSuite",
+    "category": "finance",
+    "composio_status": "own_app_needed",
+    "why": "Most used mid-market ERP"
+  },
+  {
+    "rank": 69,
+    "slug": "brex",
+    "app": "Brex",
+    "category": "finance",
+    "composio_status": "own_app_needed",
+    "why": "Corporate cards and spend"
+  },
+  {
+    "rank": 70,
+    "slug": "ramp",
+    "app": "Ramp",
+    "category": "finance",
+    "composio_status": "own_app_needed",
+    "why": "Corporate cards and spend management"
+  },
+  {
+    "rank": 71,
+    "slug": "gusto",
+    "app": "Gusto",
+    "category": "HR",
+    "composio_status": "own_app_needed",
+    "why": "Payroll for small businesses"
+  },
+  {
+    "rank": 72,
+    "slug": "bamboohr",
+    "app": "BambooHR",
+    "category": "HR",
+    "composio_status": "own_app_needed",
+    "why": "HR system for small and mid-size companies"
+  },
+  {
+    "rank": 73,
+    "slug": "greenhouse",
+    "app": "Greenhouse",
+    "category": "HR",
+    "composio_status": "managed",
+    "why": "Popular applicant tracking system"
+  },
+  {
+    "rank": 74,
+    "slug": "plaid_mcp",
+    "app": "Plaid MCP",
+    "category": "finance",
+    "composio_status": "no_app",
+    "why": "Bank data through a no-app toolkit"
+  },
+  {
+    "rank": 75,
+    "slug": "supabase",
+    "app": "Supabase",
+    "category": "dev tools",
+    "composio_status": "managed",
+    "why": "Postgres backend many agent apps run on"
+  },
+  {
+    "rank": 76,
+    "slug": "datadog",
+    "app": "Datadog",
+    "category": "dev tools",
+    "composio_status": "own_app_needed",
+    "why": "Monitoring and logs"
+  },
+  {
+    "rank": 77,
+    "slug": "snowflake",
+    "app": "Snowflake",
+    "category": "dev tools",
+    "composio_status": "own_app_needed",
+    "why": "Cloud data warehouse"
+  },
+  {
+    "rank": 78,
+    "slug": "constant_contact",
+    "app": "Constant Contact",
+    "category": "marketing",
+    "composio_status": "own_app_needed",
+    "why": "Email marketing for small businesses"
+  },
+  {
+    "rank": 79,
+    "slug": "survey_monkey",
+    "app": "SurveyMonkey",
+    "category": "docs",
+    "composio_status": "own_app_needed",
+    "why": "Best known survey tool"
+  },
+  {
+    "rank": 80,
+    "slug": "cloudflare_mcp",
+    "app": "Cloudflare MCP",
+    "category": "dev tools",
+    "composio_status": "no_app",
+    "why": "Cloudflare account through a no-app toolkit"
+  },
+  {
+    "rank": 81,
+    "slug": "spotify",
+    "app": "Spotify",
+    "category": "social",
+    "composio_status": "own_app_needed",
+    "why": "Music app; own OAuth app needed"
+  },
+  {
+    "rank": 82,
+    "slug": "tiktok",
+    "app": "TikTok",
+    "category": "social",
+    "composio_status": "own_app_needed",
+    "why": "Short video platform; own OAuth app needed"
+  },
+  {
+    "rank": 83,
+    "slug": "ebay",
+    "app": "eBay",
+    "category": "commerce",
+    "composio_status": "own_app_needed",
+    "why": "Marketplace sellers automate listings on"
+  },
+  {
+    "rank": 84,
+    "slug": "eventbrite",
+    "app": "Eventbrite",
+    "category": "commerce",
+    "composio_status": "managed",
+    "why": "Event ticketing"
+  },
+  {
+    "rank": 85,
+    "slug": "granola_mcp",
+    "app": "Granola MCP",
+    "category": "docs",
+    "composio_status": "no_app",
+    "why": "Meeting notes through a no-app toolkit"
+  },
+  {
+    "rank": 86,
+    "slug": "close_mcp",
+    "app": "Close MCP",
+    "category": "CRM",
+    "composio_status": "no_app",
+    "why": "Close CRM through a no-app toolkit"
+  },
+  {
+    "rank": 87,
+    "slug": "twilio",
+    "app": "Twilio",
+    "category": "chat",
+    "composio_status": "own_app_needed",
+    "why": "SMS and voice API; own OAuth app needed"
+  }
+]

@@ -6,4 +6,4 @@ The schema also gained: a traction prerequisite before review (Slack 10 installs
 
 ## Consequences
 
-Guides tell developers to copy the redirect URI their auth config shows, because Composio's own pages disagree (v1 and v3 both appear), and they flag providers that demand a redirect domain you own (Google verification, Zoom).
+Guides tell developers to use the default redirect URI from the auth fields on Composio's toolkit page and to confirm the auth config form shows the same one, because Composio's own pages disagree (v1 and v3 both appear), and they flag providers that demand a redirect domain you own (Google verification, Zoom).

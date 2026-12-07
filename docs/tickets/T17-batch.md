@@ -1,6 +1,6 @@
 # T17: Batch generation
 
-**Lane:** none. **Depends on:** T16 passed; the master confirms the console limit and what is left. **Branch:** `t17-batch`.
+**Lane:** none. **Depends on:** T16 passed (since ADR 0012: T16 run; the owner decided on 2026-12-07 that the batch runs although the eval failed); the master confirms the console limit and what is left. **Branch:** `t17-batch`.
 
 ## Goal
 
@@ -30,7 +30,7 @@ claude-api.
 
 ## Must not
 
-Run before T16 passes. Cross the cap. Edit agent-generated guides by hand.
+Run before T16 passes (superseded by ADR 0012: run on the master's "go"). Cross the cap. Edit agent-generated guides by hand.
 
 ## Ground rules (every ticket)
 
@@ -38,6 +38,6 @@ Run before T16 passes. Cross the cap. Edit agent-generated guides by hand.
 - Branch `t17-batch` from the latest `main`. Open a pull request to `main` with `gh pr create`. The master reviews and merges.
 - Commit with the repo's existing git identity (GagDrag). No "Co-Authored-By" line and no "Generated with" line in commits or the PR body.
 - Touch only the paths listed under "May touch". Need a change anywhere else, especially `shared/`? Ask the master; do not make it.
-- Before every push: `npm test`, `npm run typecheck`, `bash scripts/secret-scan.sh`. Never commit `.dev.vars`, a key, a client secret or a token.
+- Before every push: `npm test`, `npm run typecheck`, `npm run build`, `bash scripts/secret-scan.sh`. Never commit `.dev.vars`, a key, a client secret or a token.
 - Smallest change that fully does the job. No abstraction, option or page the spec does not ask for. Plain words in any text a user sees.
 - Done means the evidence below is pasted into the PR body.

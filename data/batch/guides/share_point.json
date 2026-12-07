@@ -1,0 +1,646 @@
+{
+  "meta": {
+    "schema_version": 1,
+    "slug": "share_point",
+    "app": "SharePoint",
+    "toolkit": "share_point",
+    "composio_status": "managed",
+    "badge": "agent_generated",
+    "checked_on": "2026-12-07",
+    "not_found": [
+      {
+        "section": "own_account",
+        "what": "How long it takes from the start to a working own-account connection, in official Microsoft wording.",
+        "checked": [
+          "https://docs.composio.dev/toolkits/share_point.md",
+          "https://learn.microsoft.com/en-ca/entra/identity-platform/publisher-verification-overview"
+        ]
+      },
+      {
+        "section": "unlimited",
+        "what": "How long publisher verification takes. I also didn't find the exact list of scopes that trigger step-up consent.",
+        "checked": [
+          "https://learn.microsoft.com/en-ca/entra/identity-platform/publisher-verification-overview",
+          "https://learn.microsoft.com/en-us/entra/identity-platform/application-consent-experience"
+        ]
+      },
+      {
+        "section": "traction_gate",
+        "what": "Any install or customer-count requirement, and any marketplace listing requirement.",
+        "checked": [
+          "https://learn.microsoft.com/en-ca/entra/identity-platform/publisher-verification-overview"
+        ]
+      },
+      {
+        "section": "agent_can",
+        "what": "Whether an API or CLI can do the setup steps, such as app registration through Microsoft Graph or the Azure CLI. I didn't read any page that covers this.",
+        "checked": [
+          "https://docs.composio.dev/toolkits/share_point.md"
+        ]
+      },
+      {
+        "section": "upcoming",
+        "what": "Dated upcoming changes.",
+        "checked": [
+          "https://learn.microsoft.com/en-ca/entra/identity-platform/publisher-verification-overview"
+        ]
+      }
+    ],
+    "field_notes": [],
+    "official_domains": [
+      "learn.microsoft.com",
+      "portal.azure.com",
+      "myapps.microsoft.com",
+      "docs.composio.dev"
+    ],
+    "run": {
+      "model": "claude-sonnet-5-5",
+      "cost_usd": 0.1421908,
+      "seconds": 37.5
+    }
+  },
+  "body": {
+    "summary": {
+      "text": "Composio's managed SharePoint app works today. Your own Entra ID app needs no provider review to start, but outside tenants may hit admin consent until the app is publisher verified. Publisher verification time is unknown.",
+      "level": "unverified",
+      "sources": [
+        {
+          "url": "https://docs.composio.dev/toolkits/share_point.md",
+          "quote": "---\ncanonical_url: \"https://docs.composio.dev/toolkits/share_point\"\nmarkdown_url: \"https://docs.composio.dev/toolkits/share_point.md\"\nproduct: \"platform\"\nversion: null\nlast_updated: null\n---\n\n# SharePoint\n\nSharePoint is a Microsoft platform for document management and intranets, enabling teams to collaborate, store, and organize content securely and effectively\n\n- **Category:** documents\n- **Auth:** OAUTH2, S2S_OAUTH2\n- **Composio-managed OAuth available?** Yes\n- **Tools:** 153\n- **Triggers:** 0\n- **Slug:** `SHARE_POINT`\n- **Version:** 20261116_00\n\n## Frequently Asked Questions\n\n### How do I set up custom OAuth credentials for SharePoint?\n\n"
+        },
+        {
+          "url": "https://learn.microsoft.com/en-ca/entra/identity-platform/publisher-verification-overview",
+          "quote": "Beginning November 2020, if risk-based step-up consent is enabled, users can't consent to most newly registered multitenant apps that aren't publisher..."
+        },
+        {
+          "url": "https://learn.microsoft.com/en-us/answers/questions/2278332/need-admin-approval-while-authorizing-using-oauth2",
+          "quote": "To avoid this, the **app needs to be publisher verified so that users across all tenants can sign in without admin consent prompts**. "
+        }
+      ],
+      "checked_on": "2026-12-07",
+      "verify": "downgraded"
+    },
+    "tracks": [
+      {
+        "name": "Multi-tenant Entra ID app (default .default scope)",
+        "scopes": [
+          "https://<tenant>.sharepoint.com/.default",
+          "offline_access"
+        ],
+        "difficulty": "review_for_public_use",
+        "cost_to_unlimited": "none",
+        "stages": {
+          "own_account": {
+            "band": "minutes",
+            "time": {
+              "text": "No review: you register the app in the Azure portal yourself",
+              "level": "docs",
+              "sources": [
+                {
+                  "url": "https://docs.composio.dev/toolkits/share_point.md",
+                  "quote": "Sign in to the [Azure portal](https://portal.azure.com/), open **App registrations**, and click **New registration**.\n"
+                },
+                {
+                  "url": "https://docs.composio.dev/toolkits/share_point.md",
+                  "quote": "On the app's **Overview** page, copy the **Application (client) ID**.\n\n   "
+                },
+                {
+                  "url": "https://docs.composio.dev/toolkits/share_point.md",
+                  "quote": "Open **Certificates & secrets** and click **New client secret**. "
+                },
+                {
+                  "url": "https://docs.composio.dev/toolkits/share_point.md",
+                  "quote": "Open **API permissions**, click **Add a permission**, select **SharePoint** (not Microsoft Graph), and choose **Delegated permissions**. "
+                },
+                {
+                  "url": "https://docs.composio.dev/toolkits/share_point.md",
+                  "quote": "In the Composio dashboard, go to **Auth Configs**, click **Create**, and select **SharePoint**. "
+                }
+              ],
+              "checked_on": "2026-12-07",
+              "verify": "confirmed"
+            },
+            "conditions": [
+              {
+                "text": "A single-tenant app is limited to your own organizational directory.",
+                "level": "docs",
+                "sources": [
+                  {
+                    "url": "https://docs.composio.dev/toolkits/share_point.md",
+                    "quote": "Under **Supported account types**, choose an organizational option: **Accounts in this organizational directory only** (single tenant) or **Accounts in any organizational directory** (multitenant). "
+                  }
+                ],
+                "checked_on": "2026-12-07",
+                "verify": "confirmed"
+              },
+              {
+                "text": "A third-party guide says a tenant admin must click Grant admin consent if the tenant restricts user consent.",
+                "level": "community",
+                "sources": [
+                  {
+                    "url": "https://docs.composio.dev/toolkits/share_point.md",
+                    "quote": "If your tenant restricts user consent, have a tenant admin click **Grant admin consent for** your tenant on the **API permissions** page. Adding a permission to the app registration doesn't grant consent by itself.\n\n"
+                  }
+                ],
+                "checked_on": "2026-12-07",
+                "verify": "confirmed"
+              }
+            ]
+          },
+          "limited": {
+            "band": "minutes",
+            "time": {
+              "text": "No review: an unverified multitenant app can be used, but consent may be blocked",
+              "level": "unverified",
+              "sources": [
+                {
+                  "url": "https://docs.composio.dev/toolkits/share_point.md",
+                  "quote": "An **unverified** label is expected for a custom app without a verified publisher.\n\n   "
+                },
+                {
+                  "url": "https://docs.composio.dev/toolkits/share_point.md",
+                  "quote": "Sign in to the [Azure portal](https://portal.azure.com/), open **App registrations**, and click **New registration**.\n"
+                },
+                {
+                  "url": "https://docs.composio.dev/toolkits/share_point.md",
+                  "quote": "On the app's **Overview** page, copy the **Application (client) ID**.\n\n   "
+                },
+                {
+                  "url": "https://docs.composio.dev/toolkits/share_point.md",
+                  "quote": "Open **Certificates & secrets** and click **New client secret**. "
+                },
+                {
+                  "url": "https://docs.composio.dev/toolkits/share_point.md",
+                  "quote": "Open **API permissions**, click **Add a permission**, select **SharePoint** (not Microsoft Graph), and choose **Delegated permissions**. "
+                },
+                {
+                  "url": "https://docs.composio.dev/toolkits/share_point.md",
+                  "quote": "In the Composio dashboard, go to **Auth Configs**, click **Create**, and select **SharePoint**. "
+                }
+              ],
+              "checked_on": "2026-12-07",
+              "verify": "downgraded"
+            },
+            "conditions": [
+              {
+                "text": "The consent prompt shows an unverified label for an app without a verified publisher.",
+                "level": "docs",
+                "sources": [
+                  {
+                    "url": "https://docs.composio.dev/toolkits/share_point.md",
+                    "quote": "An **unverified** label is expected for a custom app without a verified publisher.\n\n   "
+                  }
+                ],
+                "checked_on": "2026-12-07",
+                "verify": "confirmed"
+              },
+              {
+                "text": "If risk-based step-up consent is enabled, users can't consent to most newly registered multitenant apps that aren't publisher verified.",
+                "level": "docs",
+                "sources": [
+                  {
+                    "url": "https://learn.microsoft.com/en-ca/entra/identity-platform/publisher-verification-overview",
+                    "quote": "Beginning November 2020, if risk-based step-up consent is enabled, users can't consent to most newly registered multitenant apps that aren't publisher..."
+                  }
+                ],
+                "checked_on": "2026-12-07",
+                "verify": "confirmed"
+              },
+              {
+                "text": "A user who isn't an administrator is blocked and told to ask an admin; they can request approval if the admin consent workflow is enabled.",
+                "level": "docs",
+                "sources": [
+                  {
+                    "url": "https://learn.microsoft.com/en-us/entra/identity-platform/application-consent-experience",
+                    "quote": "Users who aren't an administrator are blocked from granting consent to the application, and they're told to ask their admin for access to the app. If ..."
+                  }
+                ],
+                "checked_on": "2026-12-07",
+                "verify": "confirmed"
+              }
+            ]
+          },
+          "unlimited": {
+            "band": "unknown",
+            "time": {
+              "text": "unknown",
+              "level": "unverified",
+              "sources": [],
+              "checked_on": "2026-12-07",
+              "verify": "no_source"
+            },
+            "conditions": [
+              {
+                "text": "Publisher verification is the gate; a Microsoft Q&A answer says a publisher-verified app lets users in all tenants sign in without admin consent prompts.",
+                "level": "docs",
+                "sources": [
+                  {
+                    "url": "https://learn.microsoft.com/en-us/answers/questions/2278332/need-admin-approval-while-authorizing-using-oauth2",
+                    "quote": "To avoid this, the **app needs to be publisher verified so that users across all tenants can sign in without admin consent prompts**. "
+                  }
+                ],
+                "checked_on": "2026-12-07",
+                "verify": "confirmed"
+              },
+              {
+                "text": "Microsoft says it doesn't charge developers for publisher verification.",
+                "level": "docs",
+                "sources": [
+                  {
+                    "url": "https://learn.microsoft.com/en-ca/entra/identity-platform/publisher-verification-overview",
+                    "quote": "Publisher verification in national clouds\n\nMicrosoft doesn't charge developers for publisher verification.\n\n"
+                  }
+                ],
+                "checked_on": "2026-12-07",
+                "verify": "unreachable"
+              }
+            ]
+          }
+        },
+        "traction_gate": []
+      }
+    ],
+    "composio": {
+      "today": {
+        "text": "Use the Composio-managed OAuth app for SharePoint today. Move to your own Entra ID app only if you need your own app name on the consent screen or control over permissions.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/share_point.md",
+            "quote": "---\ncanonical_url: \"https://docs.composio.dev/toolkits/share_point\"\nmarkdown_url: \"https://docs.composio.dev/toolkits/share_point.md\"\nproduct: \"platform\"\nversion: null\nlast_updated: null\n---\n\n# SharePoint\n\nSharePoint is a Microsoft platform for document management and intranets, enabling teams to collaborate, store, and organize content securely and effectively\n\n- **Category:** documents\n- **Auth:** OAUTH2, S2S_OAUTH2\n- **Composio-managed OAuth available?** Yes\n- **Tools:** 153\n- **Triggers:** 0\n- **Slug:** `SHARE_POINT`\n- **Version:** 20261116_00\n\n## Frequently Asked Questions\n\n### How do I set up custom OAuth credentials for SharePoint?\n\n"
+          },
+          {
+            "url": "https://docs.composio.dev/toolkits/share_point.md",
+            "quote": "Use your own Microsoft Entra ID app registration when you want the Microsoft consent screen to show your app's name and you want to control which SharePoint permissions it requests. "
+          },
+          {
+            "url": "https://docs.composio.dev/toolkits/share_point.md",
+            "quote": "Sign in to the [Azure portal](https://portal.azure.com/), open **App registrations**, and click **New registration**.\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "downgraded"
+      },
+      "move_when": {
+        "text": "Move when you want your own app name on the consent screen and control over the permissions requested.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/share_point.md",
+            "quote": "Use your own Microsoft Entra ID app registration when you want the Microsoft consent screen to show your app's name and you want to control which SharePoint permissions it requests. "
+          },
+          {
+            "url": "https://docs.composio.dev/toolkits/share_point.md",
+            "quote": "Sign in to the [Azure portal](https://portal.azure.com/), open **App registrations**, and click **New registration**.\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      "own_vs_managed": {
+        "text": "Your own app gives you your own name and permission control, but outside tenants may face unverified-app consent blocks until you are publisher verified. Moving off the managed app forces every user to reconnect.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/share_point.md",
+            "quote": "Use your own Microsoft Entra ID app registration when you want the Microsoft consent screen to show your app's name and you want to control which SharePoint permissions it requests. "
+          },
+          {
+            "url": "https://docs.composio.dev/toolkits/share_point.md",
+            "quote": "Sign in to the [Azure portal](https://portal.azure.com/), open **App registrations**, and click **New registration**.\n"
+          },
+          {
+            "url": "https://learn.microsoft.com/en-ca/entra/identity-platform/publisher-verification-overview",
+            "quote": "Beginning November 2020, if risk-based step-up consent is enabled, users can't consent to most newly registered multitenant apps that aren't publisher..."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "downgraded"
+      }
+    },
+    "cost": [
+      {
+        "text": "Microsoft says it doesn't charge developers for publisher verification.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://learn.microsoft.com/en-ca/entra/identity-platform/publisher-verification-overview",
+            "quote": "Publisher verification in national clouds\n\nMicrosoft doesn't charge developers for publisher verification.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "unreachable"
+      }
+    ],
+    "listing": [],
+    "customer_approval": [
+      {
+        "text": "A customer tenant admin may need to approve the app. If the admin consent workflow is enabled, users can request approval from the consent prompt.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://learn.microsoft.com/en-us/entra/identity-platform/application-consent-experience",
+            "quote": "If admin consent workflow is enabled in the user's tenant, users are able to submit a request for admin approval from the consent prompt.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      }
+    ],
+    "steps": [
+      {
+        "actor": "you",
+        "stage": "own_account",
+        "time": "unknown",
+        "claim": {
+          "text": "Register the app in the Azure portal, copy the client ID, create a client secret and add API permissions.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://docs.composio.dev/toolkits/share_point.md",
+              "quote": "Sign in to the [Azure portal](https://portal.azure.com/), open **App registrations**, and click **New registration**.\n"
+            },
+            {
+              "url": "https://docs.composio.dev/toolkits/share_point.md",
+              "quote": "On the app's **Overview** page, copy the **Application (client) ID**.\n\n   "
+            },
+            {
+              "url": "https://docs.composio.dev/toolkits/share_point.md",
+              "quote": "Open **Certificates & secrets** and click **New client secret**. "
+            },
+            {
+              "url": "https://docs.composio.dev/toolkits/share_point.md",
+              "quote": "Open **API permissions**, click **Add a permission**, select **SharePoint** (not Microsoft Graph), and choose **Delegated permissions**. "
+            },
+            {
+              "url": "https://docs.composio.dev/toolkits/share_point.md",
+              "quote": "In the Composio dashboard, go to **Auth Configs**, click **Create**, and select **SharePoint**. "
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "own_account",
+        "time": "unknown",
+        "claim": {
+          "text": "Use the default redirect URI from the auth fields on Composio's toolkit page and confirm the auth config form shows the same one.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://docs.composio.dev/toolkits/share_point.md",
+              "quote": "Under **Redirect URI**, select the **Web** platform, enter `https://backend.composio.dev/api/v1/auth-apps/add`, and click **Register**.\n"
+            },
+            {
+              "url": "https://docs.composio.dev/toolkits/share_point.md",
+              "quote": "The redirect URI you register must exactly match the `oauth_redirect_uri` field in your Composio auth config (default `https://backend.composio.dev/api/v1/auth-apps/add`).\n\n"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "own_account",
+        "time": "unknown",
+        "claim": {
+          "text": "Grant admin consent if needed, then create the auth config in the Composio dashboard.",
+          "level": "unverified",
+          "sources": [
+            {
+              "url": "https://docs.composio.dev/toolkits/share_point.md",
+              "quote": "Sign in to the [Azure portal](https://portal.azure.com/), open **App registrations**, and click **New registration**.\n"
+            },
+            {
+              "url": "https://docs.composio.dev/toolkits/share_point.md",
+              "quote": "On the app's **Overview** page, copy the **Application (client) ID**.\n\n   "
+            },
+            {
+              "url": "https://docs.composio.dev/toolkits/share_point.md",
+              "quote": "Open **Certificates & secrets** and click **New client secret**. "
+            },
+            {
+              "url": "https://docs.composio.dev/toolkits/share_point.md",
+              "quote": "Open **API permissions**, click **Add a permission**, select **SharePoint** (not Microsoft Graph), and choose **Delegated permissions**. "
+            },
+            {
+              "url": "https://docs.composio.dev/toolkits/share_point.md",
+              "quote": "In the Composio dashboard, go to **Auth Configs**, click **Create**, and select **SharePoint**. "
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "downgraded"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "unlimited",
+        "time": "unknown",
+        "claim": {
+          "text": "Host the microsoft-identity-association.json file on your domain to set up the publisher domain.",
+          "level": "unverified",
+          "sources": [
+            {
+              "url": "https://learn.microsoft.com/sr-latn-rs/entra/identity-platform/howto-configure-publisher-domain",
+              "quote": "The publisher domain also acts as an input or prerequisite for publisher verification.\n\n"
+            },
+            {
+              "url": "https://learn.microsoft.com/sr-latn-rs/entra/identity-platform/howto-configure-publisher-domain",
+              "quote": "Copy the following JSON and paste it in the microsoft-identity-association.json file:\n\nhttps://<your-domain>.com/.well-known/microsoft-identity-associ..."
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "downgraded"
+        }
+      },
+      {
+        "actor": "wait",
+        "stage": "unlimited",
+        "time": "unknown",
+        "claim": {
+          "text": "Complete publisher verification so users in other tenants avoid admin consent prompts.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://learn.microsoft.com/en-us/answers/questions/2278332/need-admin-approval-while-authorizing-using-oauth2",
+              "quote": "To avoid this, the **app needs to be publisher verified so that users across all tenants can sign in without admin consent prompts**. "
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      }
+    ],
+    "requirements": [
+      {
+        "item": "Microsoft AI Cloud Partner Program account",
+        "need": "required",
+        "claim": {
+          "text": "A third-party source says publisher verification requires a Microsoft AI Cloud Partner Program account and a configured publisher domain.",
+          "level": "community",
+          "sources": [
+            {
+              "url": "https://developer.nylas.com/docs/provider-guides/microsoft/verification-guide/",
+              "quote": "## Publisher verification process\nSection titled “Publisher verification process”\n\nTo complete the publisher verification process, follow these steps:..."
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "item": "Publisher domain file",
+        "need": "required",
+        "claim": {
+          "text": "The publisher domain is set up by hosting a microsoft-identity-association.json file under /.well-known/ on your domain.",
+          "level": "unverified",
+          "sources": [
+            {
+              "url": "https://learn.microsoft.com/sr-latn-rs/entra/identity-platform/howto-configure-publisher-domain",
+              "quote": "The publisher domain also acts as an input or prerequisite for publisher verification.\n\n"
+            },
+            {
+              "url": "https://learn.microsoft.com/sr-latn-rs/entra/identity-platform/howto-configure-publisher-domain",
+              "quote": "Copy the following JSON and paste it in the microsoft-identity-association.json file:\n\nhttps://<your-domain>.com/.well-known/microsoft-identity-associ..."
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "downgraded"
+        }
+      },
+      {
+        "item": "Terms of Use acceptance",
+        "need": "required",
+        "claim": {
+          "text": "The publisher must accept the Microsoft identity platform for developers Terms of Use.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://learn.microsoft.com/en-ca/entra/identity-platform/publisher-verification-overview",
+              "quote": "The publisher must consent to the Microsoft identity platform for developers Terms of Use.\n\n"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "item": "Tenant Name per connection",
+        "need": "required",
+        "claim": {
+          "text": "A third-party source says each connection needs the Tenant Name (subdomain), and optionally a subsite path.",
+          "level": "community",
+          "sources": [
+            {
+              "url": "https://docs.composio.dev/toolkits/share_point.md",
+              "quote": "Enter the **Tenant Name** (`subdomain`) and, optionally, the **SharePoint Subsite** (`generic_id`), then click **Connect Account**. "
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      }
+    ],
+    "gotchas": [
+      {
+        "text": "A Microsoft Q&A answer says the Partner Center publisher name must exactly match the DUNS record, and the verifier needs admin access in both Entra ID and Partner Center.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://learn.microsoft.com/en-us/answers/questions/2278332/need-admin-approval-while-authorizing-using-oauth2",
+            "quote": "Here’s what you can check:\n  - The publisher's name in your Partner Center account should be **exactly** the same as the name in your DUNS record\n  - ..."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "If you reuse an app with other API permissions, users and admins see those in the consent prompt.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/share_point.md",
+            "quote": "If you reuse an app that has other API permissions, users and admins see those too, so review the full consent prompt. "
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "The connection's issuer defaults to common. Set it to your Directory (tenant) ID to restrict sign-in to one tenant.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/share_point.md",
+            "quote": "- The connection's tenant field (`issuer`) defaults to `common`. To restrict sign-in to one tenant, set it to your **Directory (tenant) ID** from the app's **Overview** page or a verified tenant domain.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "Client secrets show their full value only once, so rotate them before they expire.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/share_point.md",
+            "quote": "Rotate the secret before it expires.\n\n   "
+          },
+          {
+            "url": "https://docs.composio.dev/toolkits/share_point.md",
+            "quote": "Azure shows the full value only once; if you lose it, create a new secret.\n\n   "
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "Allowing personal Microsoft accounts doesn't give them access to an organizational SharePoint site.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/share_point.md",
+            "quote": "Allowing personal accounts doesn't give them access to an organizational SharePoint site.\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "The .default scope requests every permission configured on the app registration, per a third-party source.",
+        "level": "community",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/share_point.md",
+            "quote": "Add the permissions your tools need, for example `AllSites.Read` for read-only access, and click **Add permissions**. "
+          },
+          {
+            "url": "https://docs.composio.dev/toolkits/share_point.md",
+            "quote": "The `.default` scope requests every permission configured on the app registration, not every SharePoint operation. "
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      }
+    ],
+    "upcoming": [],
+    "blockers": [
+      {
+        "text": "Risk-based step-up consent can block users from consenting to newly registered multitenant apps that aren't publisher verified.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://learn.microsoft.com/en-ca/entra/identity-platform/publisher-verification-overview",
+            "quote": "Beginning November 2020, if risk-based step-up consent is enabled, users can't consent to most newly registered multitenant apps that aren't publisher..."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      }
+    ],
+    "agent_can": []
+  }
+}

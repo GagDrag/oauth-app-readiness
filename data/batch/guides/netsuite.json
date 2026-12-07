@@ -1,0 +1,445 @@
+{
+  "meta": {
+    "schema_version": 1,
+    "slug": "netsuite",
+    "app": "Netsuite",
+    "toolkit": "netsuite",
+    "composio_status": "own_app_needed",
+    "badge": "agent_generated",
+    "checked_on": "2026-12-07",
+    "not_found": [
+      {
+        "section": "composio",
+        "what": "Default scopes requested by Composio, redirect URI and auth config details; the fetched toolkit page was cut off before any auth section",
+        "checked": [
+          "https://docs.composio.dev/toolkits/netsuite.md"
+        ]
+      },
+      {
+        "section": "limited",
+        "what": "A staged limited tier, outside-user caps or throttling; Oracle docs describe none",
+        "checked": [
+          "https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/section_157771733782.html",
+          "https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/section_158074210415.html"
+        ]
+      },
+      {
+        "section": "unlimited",
+        "what": "Any provider-level review, verification or security assessment, its cost and its time before outside users can connect",
+        "checked": [
+          "https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/section_157771733782.html"
+        ]
+      },
+      {
+        "section": "traction_gate",
+        "what": "Install or customer-count requirements",
+        "checked": [
+          "https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/section_157771733782.html"
+        ]
+      },
+      {
+        "section": "listing",
+        "what": "Whether marketplace (SuiteApp) listing is required for OAuth use",
+        "checked": [
+          "https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/section_157771733782.html"
+        ]
+      },
+      {
+        "section": "cost",
+        "what": "Cost and timing of creating an integration record or of any review",
+        "checked": [
+          "https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/section_157771733782.html"
+        ]
+      },
+      {
+        "section": "requirements",
+        "what": "Domain verification, business verification or video requirements",
+        "checked": [
+          "https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/section_157771733782.html"
+        ]
+      }
+    ],
+    "field_notes": [],
+    "official_domains": [
+      "docs.oracle.com",
+      "docs.composio.dev"
+    ],
+    "run": {
+      "model": "claude-sonnet-5-5",
+      "cost_usd": 0.1649172,
+      "seconds": 33.8
+    }
+  },
+  "body": {
+    "summary": {
+      "text": "NetSuite has no central OAuth app registry. Each account's administrator creates an integration record in that account, and users authorize against it.",
+      "level": "unverified",
+      "sources": [],
+      "checked_on": "2026-12-07",
+      "verify": "no_source"
+    },
+    "tracks": [
+      {
+        "name": "Integration record per NetSuite account (RESTlets, REST web services, SuiteAnalytics Connect)",
+        "scopes": [
+          "restlets",
+          "rest_webservices",
+          "suite_analytics"
+        ],
+        "difficulty": "self_serve",
+        "cost_to_unlimited": "unknown",
+        "stages": {
+          "own_account": {
+            "band": "minutes",
+            "time": {
+              "text": "No review: an administrator creates the integration record in the account themselves",
+              "level": "docs",
+              "sources": [
+                {
+                  "url": "https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/section_158074210415.html",
+                  "quote": "The Administrator must create an integration record for each application. "
+                },
+                {
+                  "url": "https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/section_157771733782.html",
+                  "quote": "Before users can authorize an OAuth 2.0 application, an integration record must be created, or edited for the application.\n\n"
+                }
+              ],
+              "checked_on": "2026-12-07",
+              "verify": "confirmed"
+            },
+            "conditions": []
+          },
+          "limited": {
+            "band": "not_applicable",
+            "time": {
+              "text": "No limited stage is described in the claims",
+              "level": "unverified",
+              "sources": [],
+              "checked_on": "2026-12-07",
+              "verify": "no_source"
+            },
+            "conditions": []
+          },
+          "unlimited": {
+            "band": "unknown",
+            "time": {
+              "text": "unknown",
+              "level": "unverified",
+              "sources": [],
+              "checked_on": "2026-12-07",
+              "verify": "no_source"
+            },
+            "conditions": [
+              {
+                "text": "An administrator must create the integration record in each customer account",
+                "level": "docs",
+                "sources": [
+                  {
+                    "url": "https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/section_158074210415.html",
+                    "quote": "The Administrator must create an integration record for each application. "
+                  }
+                ],
+                "checked_on": "2026-12-07",
+                "verify": "confirmed"
+              }
+            ]
+          }
+        },
+        "traction_gate": []
+      }
+    ],
+    "composio": {
+      "today": {
+        "text": "Composio-managed OAuth is not available for NetSuite, so supply your own credentials.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/netsuite.md",
+            "quote": "---\ncanonical_url: \"https://docs.composio.dev/toolkits/netsuite\"\nmarkdown_url: \"https://docs.composio.dev/toolkits/netsuite.md\"\nproduct: \"platform\"\nversion: null\nlast_updated: null\n---\n\n# Netsuite\n\nNetSuite by Oracle is a cloud-based ERP suite that combines accounting, CRM, e-commerce, and inventory management for comprehensive business oversight\n\n- **Category:** accounting\n- **Auth:** OAUTH2\n- **Composio-managed OAuth available?** No\n- **Tools:** 86\n- **Triggers:** 0\n- **Slug:** `NETSUITE`\n- **Version:** 20261101_00\n\n## Tools\n\n### Get Async Job Status\n\n**Slug:** `NETSUITE_ASYNC_GET_JOB_STATUS`\n\nRetrieves the current status of an asynchronous NetSuite REST job. "
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      "move_when": {
+        "text": "There is no managed app to move from; you need your own credentials from the start.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/netsuite.md",
+            "quote": "---\ncanonical_url: \"https://docs.composio.dev/toolkits/netsuite\"\nmarkdown_url: \"https://docs.composio.dev/toolkits/netsuite.md\"\nproduct: \"platform\"\nversion: null\nlast_updated: null\n---\n\n# Netsuite\n\nNetSuite by Oracle is a cloud-based ERP suite that combines accounting, CRM, e-commerce, and inventory management for comprehensive business oversight\n\n- **Category:** accounting\n- **Auth:** OAUTH2\n- **Composio-managed OAuth available?** No\n- **Tools:** 86\n- **Triggers:** 0\n- **Slug:** `NETSUITE`\n- **Version:** 20261101_00\n\n## Tools\n\n### Get Async Job Status\n\n**Slug:** `NETSUITE_ASYNC_GET_JOB_STATUS`\n\nRetrieves the current status of an asynchronous NetSuite REST job. "
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "downgraded"
+      },
+      "own_vs_managed": {
+        "text": "Your own app is the only option here, since no managed app exists. Use the default redirect URI from the auth fields on Composio's toolkit page and confirm the auth config form shows the same one.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/netsuite.md",
+            "quote": "---\ncanonical_url: \"https://docs.composio.dev/toolkits/netsuite\"\nmarkdown_url: \"https://docs.composio.dev/toolkits/netsuite.md\"\nproduct: \"platform\"\nversion: null\nlast_updated: null\n---\n\n# Netsuite\n\nNetSuite by Oracle is a cloud-based ERP suite that combines accounting, CRM, e-commerce, and inventory management for comprehensive business oversight\n\n- **Category:** accounting\n- **Auth:** OAUTH2\n- **Composio-managed OAuth available?** No\n- **Tools:** 86\n- **Triggers:** 0\n- **Slug:** `NETSUITE`\n- **Version:** 20261101_00\n\n## Tools\n\n### Get Async Job Status\n\n**Slug:** `NETSUITE_ASYNC_GET_JOB_STATUS`\n\nRetrieves the current status of an asynchronous NetSuite REST job. "
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "downgraded"
+      }
+    },
+    "cost": [],
+    "listing": [],
+    "customer_approval": [
+      {
+        "text": "An administrator must create the integration record in each customer account, so a customer-side admin is needed. Oracle's page does not describe this as an approval step.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/section_158074210415.html",
+            "quote": "The Administrator must create an integration record for each application. "
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "downgraded"
+      }
+    ],
+    "steps": [
+      {
+        "actor": "you",
+        "stage": "own_account",
+        "time": "minutes",
+        "claim": {
+          "text": "The Administrator creates an integration record for each application under Setup > Integration > Managing Integrations.",
+          "level": "unverified",
+          "sources": [
+            {
+              "url": "https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/section_158074210415.html",
+              "quote": "The Administrator must create an integration record for each application. "
+            },
+            {
+              "url": "https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/section_157771863841.html",
+              "quote": "Go to *Setup > Integration > Managing Integrations*, and open the appropriate integration record for editing. Important: OAuth 2.0 is only available f..."
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "downgraded"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "own_account",
+        "time": "minutes",
+        "claim": {
+          "text": "On the record, check Authorization Code Grant, Client Credentials Grant, or both, then choose scopes and define the Redirect URI.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/section_157771863841.html",
+              "quote": "Check the **Authorization Code Grant** box, the **Client Credentials (Machine to Machine) Grant**, or both.\n"
+            },
+            {
+              "url": "https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/section_157771863841.html",
+              "quote": "Chose a scope and check the appropriate box, **RESTlets**, **REST Web Services**, **SuiteAnalytics Connect**, or all of them.\n\n"
+            },
+            {
+              "url": "https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/section_157771863841.html",
+              "quote": "Define the **Redirect URI**.\n"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "actor": "agent",
+        "stage": "own_account",
+        "time": "minutes",
+        "claim": {
+          "text": "Composio has a tool that builds a JWT client assertion for NetSuite OAuth2 client credentials, so an agent can handle the token exchange.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://docs.composio.dev/toolkits/netsuite.md",
+              "quote": "|\n\n#### Output\n\n| Parameter | Type | Required | Description |\n|-----------|------|----------|-------------|\n| `data` | string | Yes | Data from the action execution |\n| `error` | string | No | Error if any occurred during the execution of the action |\n| `successful` | boolean | Yes | Whether or not the action execution was successful or not |\n\n### Create JWT Client Assertion\n\n**Slug:** `NETSUITE_CREATE_JWT_CLIENT_ASSERTION`\n\nTool to build a JWT client assertion for NetSuite OAuth2 client credentials. Use before exchanging for an access token.\n\n"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "unlimited",
+        "time": "unknown",
+        "claim": {
+          "text": "An administrator creates the integration record in each customer account.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/section_158074210415.html",
+              "quote": "The Administrator must create an integration record for each application. "
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      }
+    ],
+    "requirements": [
+      {
+        "item": "Integration record",
+        "need": "required",
+        "claim": {
+          "text": "Before users can authorize an OAuth 2.0 application, an integration record must be created or edited for it.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/section_157771733782.html",
+              "quote": "Before users can authorize an OAuth 2.0 application, an integration record must be created, or edited for the application.\n\n"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "item": "Application Logo, Terms of Use, Privacy Policy",
+        "need": "not_required",
+        "claim": {
+          "text": "Application Logo, Application Terms of Use and Application Privacy Policy are optional on the integration record.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/section_157771863841.html",
+              "quote": "Choose the **Application Logo**, **Application Terms of Use**, and **Application Privacy Policy**.\n"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      }
+    ],
+    "gotchas": [
+      {
+        "text": "The Redirect URL is validated when you save the integration record.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/article_0105013037.html",
+            "quote": "- Provide a valid Redirect URL. The Redirect URL is validated when you save the integration record."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "OAuth 2.0 is only available for RESTlets and REST web services, according to Oracle's note.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/section_157771863841.html",
+            "quote": "Go to *Setup > Integration > Managing Integrations*, and open the appropriate integration record for editing. Important: OAuth 2.0 is only available f..."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "Consent policy values are specific to one NetSuite account.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/section_157771733782.html",
+            "quote": "Application Privacy Policy\n\nOAuth 2.0 Consent Policy\n\nThe consent screen appears every time the OAuth 2.0 code grant flow is initiated.\n\n• Never Ask -..."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "unreachable"
+      },
+      {
+        "text": "The Never Ask policy is unavailable for the NetSuite AI Connector Service scope.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/section_157771733782.html",
+            "quote": "The Never Ask policy is unavailable for the NetSuite AI Connector Service scope,\n\n• Ask First Time - The consent screen only appears the first time th..."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "A third-party guide says that with the NetSuite AI Connector Service scope you must clear all other scope boxes and all Token-Based Authentication and Client Credentials boxes.",
+        "level": "community",
+        "sources": [
+          {
+            "url": "https://blog.maayins.com/netsuite-oauth-2.0-complete-setup-guide-for-integration-applications",
+            "quote": "**Warning:** When you use the **NetSuite AI Connector Service** scope, you must clear all other scope boxes (RESTlets, REST Web Services, SuiteAnalyti..."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "The authorization code flow requires an application that can open a browser.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/section_158074210415.html",
+            "quote": "OAuth 2.0 Authorization Code Grant Flow\nYou can use a redirection-based authorization code grant flow with OAuth 2.0. "
+          },
+          {
+            "url": "https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/section_158074210415.html",
+            "quote": "The underlying application must have the ability to open a browser.\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      }
+    ],
+    "upcoming": [
+      {
+        "date": "2027",
+        "claim": {
+          "text": "A third-party guide from Patchworks has a title saying Token-Based Authentication won't work past 2027.",
+          "level": "community",
+          "sources": [
+            {
+              "url": "https://patchworks.io/developers/resources/netsuite-oauth-2-client-credentials-setup/",
+              "quote": "# NetSuite OAuth 2.0 Client Credentials: Setup Guide (and Why TBA Won’t Work Past 2027)\n## What you need before you start\n- REST Web Services enabled ..."
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "unreachable"
+        }
+      }
+    ],
+    "blockers": [
+      {
+        "text": "Composio-managed OAuth is not available for NetSuite, so you must supply your own credentials.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/netsuite.md",
+            "quote": "---\ncanonical_url: \"https://docs.composio.dev/toolkits/netsuite\"\nmarkdown_url: \"https://docs.composio.dev/toolkits/netsuite.md\"\nproduct: \"platform\"\nversion: null\nlast_updated: null\n---\n\n# Netsuite\n\nNetSuite by Oracle is a cloud-based ERP suite that combines accounting, CRM, e-commerce, and inventory management for comprehensive business oversight\n\n- **Category:** accounting\n- **Auth:** OAUTH2\n- **Composio-managed OAuth available?** No\n- **Tools:** 86\n- **Triggers:** 0\n- **Slug:** `NETSUITE`\n- **Version:** 20261101_00\n\n## Tools\n\n### Get Async Job Status\n\n**Slug:** `NETSUITE_ASYNC_GET_JOB_STATUS`\n\nRetrieves the current status of an asynchronous NetSuite REST job. "
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      }
+    ],
+    "agent_can": [
+      {
+        "text": "Composio has a tool that builds a JWT client assertion for NetSuite OAuth2 client credentials.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/netsuite.md",
+            "quote": "|\n\n#### Output\n\n| Parameter | Type | Required | Description |\n|-----------|------|----------|-------------|\n| `data` | string | Yes | Data from the action execution |\n| `error` | string | No | Error if any occurred during the execution of the action |\n| `successful` | boolean | Yes | Whether or not the action execution was successful or not |\n\n### Create JWT Client Assertion\n\n**Slug:** `NETSUITE_CREATE_JWT_CLIENT_ASSERTION`\n\nTool to build a JWT client assertion for NetSuite OAuth2 client credentials. Use before exchanging for an access token.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      }
+    ]
+  }
+}

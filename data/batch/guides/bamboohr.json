@@ -1,0 +1,587 @@
+{
+  "meta": {
+    "schema_version": 1,
+    "slug": "bamboohr",
+    "app": "BambooHR",
+    "toolkit": "bamboohr",
+    "composio_status": "own_app_needed",
+    "badge": "agent_generated",
+    "checked_on": "2026-12-07",
+    "not_found": [
+      {
+        "section": "scopes",
+        "what": "Default scopes Composio requests for BambooHR, and the tier they fall in. The toolkit page I fetched was cut off and showed no scopes section.",
+        "checked": [
+          "https://docs.composio.dev/toolkits/bamboohr.md"
+        ]
+      },
+      {
+        "section": "limited",
+        "what": "Whether outside customers can connect to an unreviewed app, and any cap, warning or throttle on them. I found no official statement.",
+        "checked": [
+          "https://documentation.bamboohr.com/docs/getting-started",
+          "https://www.bamboohr.com/legal/developer-terms-of-service"
+        ]
+      },
+      {
+        "section": "unlimited",
+        "what": "An official time or approval step that opens the app to any BambooHR customer. I found no official statement.",
+        "checked": [
+          "https://documentation.bamboohr.com/docs/getting-started",
+          "https://partners.bamboohr.com/apps-marketplace-requirements-checklist/"
+        ]
+      },
+      {
+        "section": "cost",
+        "what": "Official cost, review duration, and which scopes trigger the production review. I found none.",
+        "checked": [
+          "https://www.bamboohr.com/legal/developer-terms-of-service",
+          "https://partners.bamboohr.com/apps-marketplace-requirements-checklist/"
+        ]
+      },
+      {
+        "section": "traction_gate",
+        "what": "Any install or customer count needed before review. I found none.",
+        "checked": [
+          "https://partners.bamboohr.com/apps-marketplace-requirements-checklist/",
+          "https://www.bamboohr.com/legal/developer-terms-of-service"
+        ]
+      },
+      {
+        "section": "customer_approval",
+        "what": "An official statement on whether a customer admin must approve the app. I found none.",
+        "checked": [
+          "https://documentation.bamboohr.com/docs/getting-started"
+        ]
+      },
+      {
+        "section": "upcoming",
+        "what": "Dated upcoming changes to OAuth or app review. I did not open the planned-changes page.",
+        "checked": [
+          "https://documentation.bamboohr.com/docs/planned-changes-to-the-api"
+        ]
+      },
+      {
+        "section": "agent_can",
+        "what": "An API or CLI for creating or managing OAuth apps programmatically. I found none.",
+        "checked": [
+          "https://documentation.bamboohr.com/docs/getting-started",
+          "https://developers.bamboohr.com"
+        ]
+      }
+    ],
+    "field_notes": [],
+    "official_domains": [
+      "developers.bamboohr.com",
+      "documentation.bamboohr.com",
+      "bamboohr.com",
+      "partners.bamboohr.com",
+      "docs.composio.dev"
+    ],
+    "run": {
+      "model": "claude-sonnet-5-5",
+      "cost_usd": 0.2902007,
+      "seconds": 55.9
+    }
+  },
+  "body": {
+    "summary": {
+      "text": "Registering your own BambooHR OAuth app is free and self-serve. No official review time was found for production access. The Marketplace listing path has a partner agreement and other requirements.",
+      "level": "unverified",
+      "sources": [
+        {
+          "url": "https://partners.bamboohr.com/apps-marketplace-requirements-checklist/",
+          "quote": "### Build Qualifications\n- Review the Marketplace Program Guide and execute the Marketplace Agreement.\n"
+        },
+        {
+          "url": "https://documentation.bamboohr.com/docs/getting-started",
+          "quote": "## Authentication [](#authentication)\n\n- Create a free account at BambooHR's [developer portal](https://developers.bamboohr.com/login). "
+        },
+        {
+          "url": "https://documentation.bamboohr.com/docs/getting-started",
+          "quote": "- Create an application in the developer portal to get a client ID and secret\n- Create a test BambooHR account to develop against\n- Implement an OAuth flow in your application, following the instruction below\n\n**Note:** In all examples, replace `{companyDomain}` with the text that appears before `.bamboohr.com` in your company’s BambooHR URL. "
+        }
+      ],
+      "checked_on": "2026-12-07",
+      "verify": "downgraded"
+    },
+    "tracks": [
+      {
+        "name": "Multi-user OAuth app",
+        "scopes": [],
+        "difficulty": "review_for_public_use",
+        "cost_to_unlimited": "unknown",
+        "stages": {
+          "own_account": {
+            "band": "minutes",
+            "time": {
+              "text": "No review: you create a free developer portal account and an application yourself",
+              "level": "docs",
+              "sources": [
+                {
+                  "url": "https://documentation.bamboohr.com/docs/getting-started",
+                  "quote": "## Authentication [](#authentication)\n\n- Create a free account at BambooHR's [developer portal](https://developers.bamboohr.com/login). "
+                },
+                {
+                  "url": "https://documentation.bamboohr.com/docs/getting-started",
+                  "quote": "- Create an application in the developer portal to get a client ID and secret\n- Create a test BambooHR account to develop against\n- Implement an OAuth flow in your application, following the instruction below\n\n**Note:** In all examples, replace `{companyDomain}` with the text that appears before `.bamboohr.com` in your company’s BambooHR URL. "
+                }
+              ],
+              "checked_on": "2026-12-07",
+              "verify": "confirmed"
+            },
+            "conditions": []
+          },
+          "limited": {
+            "band": "unknown",
+            "time": {
+              "text": "unknown",
+              "level": "unverified",
+              "sources": [],
+              "checked_on": "2026-12-07",
+              "verify": "no_source"
+            },
+            "conditions": []
+          },
+          "unlimited": {
+            "band": "unknown",
+            "time": {
+              "text": "unknown",
+              "level": "unverified",
+              "sources": [],
+              "checked_on": "2026-12-07",
+              "verify": "no_source"
+            },
+            "conditions": [
+              {
+                "text": "The Developer Terms have an Integration Review section covering granting or restoring production access to the Developer Tools.",
+                "level": "docs",
+                "sources": [
+                  {
+                    "url": "https://www.bamboohr.com/legal/developer-terms-of-service",
+                    "quote": "Integration Review**\n\n- granting or restoring production access to the Developer Tools; and/or\n- listing or making the Integration available to Bamboo..."
+                  }
+                ],
+                "checked_on": "2026-12-07",
+                "verify": "unreachable"
+              }
+            ]
+          }
+        },
+        "traction_gate": []
+      }
+    ],
+    "composio": {
+      "today": {
+        "text": "Composio-managed OAuth is not available for BambooHR, so you must register your own OAuth app and use it in an auth config.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/bamboohr.md",
+            "quote": "- **Category:** human resources\n- **Auth:** OAUTH2, API_KEY\n- **Composio-managed OAuth available?** No\n- **Tools:** 48\n- **Triggers:** 0\n- **Slug:** `BAMBOOHR`\n- **Version:** 20261123_00\n\n## Tools\n\n### Create Candidate Application\n\n**Slug:** `BAMBOOHR_ATS_CREATE_CANDIDATE`\n\nTool to create a candidate application. "
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      "move_when": {
+        "text": "There is no managed app to move off. Register your own OAuth app now.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/bamboohr.md",
+            "quote": "- **Category:** human resources\n- **Auth:** OAUTH2, API_KEY\n- **Composio-managed OAuth available?** No\n- **Tools:** 48\n- **Triggers:** 0\n- **Slug:** `BAMBOOHR`\n- **Version:** 20261123_00\n\n## Tools\n\n### Create Candidate Application\n\n**Slug:** `BAMBOOHR_ATS_CREATE_CANDIDATE`\n\nTool to create a candidate application. "
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "downgraded"
+      },
+      "own_vs_managed": {
+        "text": "Your own app is the only OAuth option here, because Composio-managed OAuth is not available. The toolkit page also lists API_KEY auth.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/bamboohr.md",
+            "quote": "- **Category:** human resources\n- **Auth:** OAUTH2, API_KEY\n- **Composio-managed OAuth available?** No\n- **Tools:** 48\n- **Triggers:** 0\n- **Slug:** `BAMBOOHR`\n- **Version:** 20261123_00\n\n## Tools\n\n### Create Candidate Application\n\n**Slug:** `BAMBOOHR_ATS_CREATE_CANDIDATE`\n\nTool to create a candidate application. "
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "downgraded"
+      }
+    },
+    "cost": [
+      {
+        "text": "Registration is free.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://documentation.bamboohr.com/docs/getting-started",
+            "quote": "## Authentication [](#authentication)\n\n- Create a free account at BambooHR's [developer portal](https://developers.bamboohr.com/login). "
+          },
+          {
+            "url": "https://documentation.bamboohr.com/docs/getting-started",
+            "quote": "- Create an application in the developer portal to get a client ID and secret\n- Create a test BambooHR account to develop against\n- Implement an OAuth flow in your application, following the instruction below\n\n**Note:** In all examples, replace `{companyDomain}` with the text that appears before `.bamboohr.com` in your company’s BambooHR URL. "
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "A third-party playbook says Marketplace partners should plan for a paid listing fee and other commercial terms. It gives no amount.",
+        "level": "community",
+        "sources": [
+          {
+            "url": "https://connex.digital/blog/bamboohr-marketplace-partnership-vs-referral-a-playbook-for-integration-providers/",
+            "quote": "BambooHR Marketplace partner requirements to plan for **OAuth (or equivalent secure auth)** · Security documentation and review · Data mapping and imp..."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "unreachable"
+      }
+    ],
+    "listing": [
+      {
+        "text": "The official Marketplace checklist asks partners to execute the Marketplace Agreement and submit a W-9 for commissions.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://partners.bamboohr.com/apps-marketplace-requirements-checklist/",
+            "quote": "- Connect with us on Crossbeam for shared visibility into our customer and opportunity overlap.To participate in our partner program, it is a requirem..."
+          },
+          {
+            "url": "https://partners.bamboohr.com/apps-marketplace-requirements-checklist/",
+            "quote": "### Build Qualifications\n- Review the Marketplace Program Guide and execute the Marketplace Agreement.\n- Send a completed W-9 form to your BambooHR Re..."
+          },
+          {
+            "url": "https://partners.bamboohr.com/apps-marketplace-requirements-checklist/",
+            "quote": "- Overall API documentation\n  - OAuth Authentication Guide\n\n### Post-Build & Launch Requirements\n- Submit your Marketplace listing:\n  - Include clear ..."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "The checklist also requires a Crossbeam connection and a listing submission with documentation on how the integration works.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://partners.bamboohr.com/apps-marketplace-requirements-checklist/",
+            "quote": "- Connect with us on Crossbeam for shared visibility into our customer and opportunity overlap.To participate in our partner program, it is a requirem..."
+          },
+          {
+            "url": "https://partners.bamboohr.com/apps-marketplace-requirements-checklist/",
+            "quote": "### Build Qualifications\n- Review the Marketplace Program Guide and execute the Marketplace Agreement.\n- Send a completed W-9 form to your BambooHR Re..."
+          },
+          {
+            "url": "https://partners.bamboohr.com/apps-marketplace-requirements-checklist/",
+            "quote": "- Overall API documentation\n  - OAuth Authentication Guide\n\n### Post-Build & Launch Requirements\n- Submit your Marketplace listing:\n  - Include clear ..."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "A third-party source says BambooHR asks Marketplace partners for a third-party security audit such as SOC 2, ISO 27001, FedRAMP or HITRUST.",
+        "level": "community",
+        "sources": [
+          {
+            "url": "https://fluidlabs.com/integrations/platforms/bamboohr",
+            "quote": "BambooHR asks each Marketplace partner to sign the Marketplace Agreement and to provide a third-party security audit: SOC 2, ISO 27001, FedRAMP or HIT..."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "A third-party source says no partnership is required and that the Marketplace Program is optional. Its page describes API-key use, so it may not reflect OAuth apps.",
+        "level": "community",
+        "sources": [
+          {
+            "url": "https://developers.apideck.com/apis/hris/bamboohr/overview",
+            "quote": "Partnership Required: **No(Joining the optional BambooHR Marketplace Program adds a sandbox account and a Marketplace listing."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      }
+    ],
+    "customer_approval": [
+      {
+        "text": "The user authorizing must log in to their own BambooHR company domain and grant permission.",
+        "level": "community",
+        "sources": [
+          {
+            "url": "https://unified.to/blog/connecting_bamboohr_via_oauth_2",
+            "quote": "Approve Access\nBambooHR displays a consent screen similar to:\n\n> **Share access with unified?**\n\nThe user reviews the requested scopes and clicks **Al..."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      }
+    ],
+    "steps": [
+      {
+        "actor": "you",
+        "stage": "own_account",
+        "time": "minutes",
+        "claim": {
+          "text": "Create a free developer portal account and a test BambooHR account.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://documentation.bamboohr.com/docs/getting-started",
+              "quote": "## Authentication [](#authentication)\n\n- Create a free account at BambooHR's [developer portal](https://developers.bamboohr.com/login). "
+            },
+            {
+              "url": "https://documentation.bamboohr.com/docs/getting-started",
+              "quote": "- Create an application in the developer portal to get a client ID and secret\n- Create a test BambooHR account to develop against\n- Implement an OAuth flow in your application, following the instruction below\n\n**Note:** In all examples, replace `{companyDomain}` with the text that appears before `.bamboohr.com` in your company’s BambooHR URL. "
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "own_account",
+        "time": "minutes",
+        "claim": {
+          "text": "Create an application in the developer portal to get a client ID and secret.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://documentation.bamboohr.com/docs/getting-started",
+              "quote": "## Authentication [](#authentication)\n\n- Create a free account at BambooHR's [developer portal](https://developers.bamboohr.com/login). "
+            },
+            {
+              "url": "https://documentation.bamboohr.com/docs/getting-started",
+              "quote": "- Create an application in the developer portal to get a client ID and secret\n- Create a test BambooHR account to develop against\n- Implement an OAuth flow in your application, following the instruction below\n\n**Note:** In all examples, replace `{companyDomain}` with the text that appears before `.bamboohr.com` in your company’s BambooHR URL. "
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "own_account",
+        "time": "minutes",
+        "claim": {
+          "text": "Request the offline_access scope so a refresh token is returned.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://documentation.bamboohr.com/docs/getting-started",
+              "quote": "NOTE: the refresh_token field will only be returned if you provided the `offline_access` scope in your original request to authorize.php. "
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "own_account",
+        "time": "minutes",
+        "claim": {
+          "text": "Use the default redirect URI from the auth fields on Composio's toolkit page. Confirm the auth config form shows the same one, and register it exactly.",
+          "level": "unverified",
+          "sources": [
+            {
+              "url": "https://documentation.bamboohr.com/docs/getting-started",
+              "quote": "Make sure the Redirect URI you use in your requests exactly matches the one you registered — even small differences (such as an extra slash or capitalization change) can cause authentication errors.\n\n"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "downgraded"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "unlimited",
+        "time": "unknown",
+        "claim": {
+          "text": "Production access falls under the Integration Review in the Developer Terms. No time was found.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://www.bamboohr.com/legal/developer-terms-of-service",
+              "quote": "Integration Review**\n\n- granting or restoring production access to the Developer Tools; and/or\n- listing or making the Integration available to Bamboo..."
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "unreachable"
+        }
+      }
+    ],
+    "requirements": [
+      {
+        "item": "Developer portal account",
+        "need": "required",
+        "claim": {
+          "text": "You create a free developer portal account and an application to get a client ID and secret.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://documentation.bamboohr.com/docs/getting-started",
+              "quote": "## Authentication [](#authentication)\n\n- Create a free account at BambooHR's [developer portal](https://developers.bamboohr.com/login). "
+            },
+            {
+              "url": "https://documentation.bamboohr.com/docs/getting-started",
+              "quote": "- Create an application in the developer portal to get a client ID and secret\n- Create a test BambooHR account to develop against\n- Implement an OAuth flow in your application, following the instruction below\n\n**Note:** In all examples, replace `{companyDomain}` with the text that appears before `.bamboohr.com` in your company’s BambooHR URL. "
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "item": "Test BambooHR account",
+        "need": "required",
+        "claim": {
+          "text": "The registration path includes making a test BambooHR account.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://documentation.bamboohr.com/docs/getting-started",
+              "quote": "## Authentication [](#authentication)\n\n- Create a free account at BambooHR's [developer portal](https://developers.bamboohr.com/login). "
+            },
+            {
+              "url": "https://documentation.bamboohr.com/docs/getting-started",
+              "quote": "- Create an application in the developer portal to get a client ID and secret\n- Create a test BambooHR account to develop against\n- Implement an OAuth flow in your application, following the instruction below\n\n**Note:** In all examples, replace `{companyDomain}` with the text that appears before `.bamboohr.com` in your company’s BambooHR URL. "
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "item": "offline_access scope",
+        "need": "depends",
+        "claim": {
+          "text": "A refresh_token is returned only if you request offline_access in the authorize call.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://documentation.bamboohr.com/docs/getting-started",
+              "quote": "NOTE: the refresh_token field will only be returned if you provided the `offline_access` scope in your original request to authorize.php. "
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "item": "Exact redirect URI match",
+        "need": "required",
+        "claim": {
+          "text": "The redirect URI in requests must match the registered one exactly, including trailing slash and capitalization.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://documentation.bamboohr.com/docs/getting-started",
+              "quote": "Make sure the Redirect URI you use in your requests exactly matches the one you registered — even small differences (such as an extra slash or capitalization change) can cause authentication errors.\n\n"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "item": "Developer Terms",
+        "need": "required",
+        "claim": {
+          "text": "The developer portal and tools are subject to the BambooHR Developer Terms of Service.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://documentation.bamboohr.com/docs/getting-started",
+              "quote": "Use of the developer portal and BambooHR developer tools is subject to the [BambooHR Developer Terms of Service](https://www.bamboohr.com/legal/developer-terms-of-service).\n"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      }
+    ],
+    "gotchas": [
+      {
+        "text": "Authorize and token endpoints are per customer company, at {companyDomain}.bamboohr.com/authorize.php and token.php.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://documentation.bamboohr.com/docs/getting-started",
+            "quote": "Use this information to generate a token via a browser or curl:\n\n```\nhttps://{companyDomain}.bamboohr.com/authorize.php?request=authorize&state=new&response_type=code&scope=[multiple scopes separated by plus +]&client_id=<your App's client ID>&redirect_uri=<your App's Redirect URI as registered in the Developer Portal>\n```\n\nYour browser will redirect to the URI specified in `redirect_uri`, with additional information `&code=` followed by a temporary code.\n\nUse this information to generate a token using the following call:\n\n```\nhttps://{companyDomain}.bamboohr.com/token.php?request=token\nBody\n{\n   \"client_secret\": \"<your App's client secret>\",\n   \"client_id\": \"<your App's client ID>\",\n   \"code\": \"<temporary code>\",\n   \"grant_type\": \"authorization_code\",\n   \"redirect_uri\": \"<your App's Redirect URI as registered in the Developer Portal>\"\n}\n```\n\nThe API will return following response:\n\n```\n{\n    \"access_token\": \"<temporary access token>\",\n    \"expires_in\": 3600,\n    \"token_type\": \"Bearer\",\n    \"scope\": \"<scopes separated by space>\",\n    \"refresh_token\": \"<temporary refresh token>\",\n    \"id_token\": \"<unique ID>\",\n    \"companyDomain\": \"<your company domain>\"\n}\n```\n\nYou can now use the `<Temporary access token>` in subsequent calls. "
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "Access tokens expire in 3600 seconds.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://documentation.bamboohr.com/docs/getting-started",
+            "quote": "Use this information to generate a token via a browser or curl:\n\n```\nhttps://{companyDomain}.bamboohr.com/authorize.php?request=authorize&state=new&response_type=code&scope=[multiple scopes separated by plus +]&client_id=<your App's client ID>&redirect_uri=<your App's Redirect URI as registered in the Developer Portal>\n```\n\nYour browser will redirect to the URI specified in `redirect_uri`, with additional information `&code=` followed by a temporary code.\n\nUse this information to generate a token using the following call:\n\n```\nhttps://{companyDomain}.bamboohr.com/token.php?request=token\nBody\n{\n   \"client_secret\": \"<your App's client secret>\",\n   \"client_id\": \"<your App's client ID>\",\n   \"code\": \"<temporary code>\",\n   \"grant_type\": \"authorization_code\",\n   \"redirect_uri\": \"<your App's Redirect URI as registered in the Developer Portal>\"\n}\n```\n\nThe API will return following response:\n\n```\n{\n    \"access_token\": \"<temporary access token>\",\n    \"expires_in\": 3600,\n    \"token_type\": \"Bearer\",\n    \"scope\": \"<scopes separated by space>\",\n    \"refresh_token\": \"<temporary refresh token>\",\n    \"id_token\": \"<unique ID>\",\n    \"companyDomain\": \"<your company domain>\"\n}\n```\n\nYou can now use the `<Temporary access token>` in subsequent calls. "
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "Each API request is permissioned as the authorizing user, so that user's permissions decide which fields and employees are visible.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://documentation.bamboohr.com/docs/getting-started",
+            "quote": "**If you are a customer or are building an integration for a single BambooHR customer:**\n\n- An account with BambooHR\n- The company domain used to access your account (If you access BambooHR at `https://mycompany.bamboohr.com`, then the company domain is `mycompany`)\n- An API key\n\nEach API request sent from a third-party application to the BambooHR website will be authenticated and permissioned as if a real user were using the software. The permissions of the user associated with the API request will determine which fields and employees each API request is allowed to view and/or edit.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "A third-party guide says email addresses from /v1/meta/users/ have been admin-only since March 2025, so a non-admin's authorization omits them.",
+        "level": "community",
+        "sources": [
+          {
+            "url": "https://bindbee.dev/blog/bamboohr-api",
+            "quote": "## What your credentials can actually see\nEmail addresses returned from /v1/meta/users/ have been admin-only since March 2025, so a request authorized..."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "unreachable"
+      }
+    ],
+    "upcoming": [],
+    "blockers": [
+      {
+        "text": "The Developer Terms have an Integration Review for production access and marketplace listing, and no official time was found.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://www.bamboohr.com/legal/developer-terms-of-service",
+            "quote": "Integration Review**\n\n- granting or restoring production access to the Developer Tools; and/or\n- listing or making the Integration available to Bamboo..."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "unreachable"
+      }
+    ],
+    "agent_can": [
+      {
+        "text": "An agent can do the OAuth code and token exchange itself.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://github.com/BambooHR/bhr-api-php/blob/master/AUTHENTICATION.md",
+            "quote": "Login to the the Developer Portal at https://developers.bamboohr.com/\n2. Click \"Add Application\"\n3. Provide your application details:\n  - Application ..."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "downgraded"
+      }
+    ]
+  }
+}

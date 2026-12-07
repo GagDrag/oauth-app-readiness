@@ -1,0 +1,443 @@
+[
+  {
+    "slug": "xero",
+    "claim": "Composio redirect URI (claims-to-recheck row 15)",
+    "outcome": "confirmed",
+    "before": "Register https://backend.composio.dev/api/v3/toolkits/auth/callback; toolkit pages still show the v1 /api/v1/auth-apps/add, and both work.",
+    "after": "Register https://backend.composio.dev/api/v3/toolkits/auth/callback; toolkit pages still show the v1 /api/v1/auth-apps/add, and both work.",
+    "source": "https://docs.composio.dev/docs/authentication/white-labeling-authentication.md",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "xero",
+    "claim": "Xero toolkit page still shows the v1 redirect URI (row 15)",
+    "outcome": "confirmed",
+    "before": "Xero toolkit page: redirect URI https://backend.composio.dev/api/v1/auth-apps/add, which must exactly match oauth_redirect_uri.",
+    "after": "Xero toolkit page: redirect URI https://backend.composio.dev/api/v1/auth-apps/add, which must exactly match oauth_redirect_uri.",
+    "source": "https://docs.composio.dev/toolkits/xero.md",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "xero",
+    "claim": "Redirect URI wording (master ruling)",
+    "outcome": "corrected",
+    "before": "Composio redirect URI: the toolkit pages say /api/v1/auth-apps/add, while problem.md says /api/v3/toolkits/auth/callback. Composio's docs say both work. It only has to match the auth config.",
+    "after": "Register the redirect URI your Composio auth config shows, and make sure it matches oauth_redirect_uri exactly. Composio's docs name /api/v3/toolkits/auth/callback and call /api/v1/auth-apps/add a supported legacy callback.",
+    "source": "https://docs.composio.dev/docs/authentication/white-labeling-authentication.md",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "xero",
+    "claim": "Callback on your own domain (master ruling on composio-auth.md line 104)",
+    "outcome": "corrected",
+    "before": "Custom domain: none in Composio Cloud.",
+    "after": "Composio documents a callback forwarder: you can register an HTTPS endpoint you control that redirects to Composio's callback. The Connect Link host stays connect.composio.dev.",
+    "source": "https://docs.composio.dev/docs/authentication/white-labeling-authentication.md",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "xero",
+    "claim": "Composio has no managed app for Xero",
+    "outcome": "confirmed",
+    "before": "Composio-managed OAuth available? No. Xero is listed under Bring your own OAuth app (548).",
+    "after": "Composio-managed OAuth available? No. Xero is listed under Bring your own OAuth app (548).",
+    "source": "https://docs.composio.dev/toolkits/xero.md",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "xero",
+    "claim": "Xero listed under bring your own OAuth app",
+    "outcome": "confirmed",
+    "before": "Xero is under 'Bring your own OAuth app (548)' on the managed-auth page.",
+    "after": "Xero is under 'Bring your own OAuth app (548)' on the managed-auth page.",
+    "source": "https://docs.composio.dev/toolkits/managed-auth.md",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "xero",
+    "claim": "Composio default scopes and payroll",
+    "outcome": "confirmed",
+    "before": "Composio default Xero scopes include openid, profile, email, offline_access and accounting/files/projects; payroll tools need extra scopes and an AU org.",
+    "after": "Composio default Xero scopes include openid, profile, email, offline_access and accounting/files/projects; payroll tools need extra scopes and an AU org.",
+    "source": "https://docs.composio.dev/toolkits/xero.md",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "xero",
+    "claim": "Connection ladder 5 free / 50 on Core",
+    "outcome": "confirmed",
+    "before": "Starter: 5 connections free; Core: 50. Counted per tenant, not per user.",
+    "after": "Starter: 5 connections free; Core: 50. Counted per tenant, not per user.",
+    "source": "https://developer.xero.com/documentation/best-practices/managing-connections/connections/",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "xero",
+    "claim": "Price tiers",
+    "outcome": "confirmed",
+    "before": "Starter free (5 connections); Core A$35/month (50, 10 GB egress); Plus A$245 (1,000, certification required); Advanced A$1,445 (10,000, security assessment); Enterprise on application. Overage A$2.40/GB. Tax exclusive.",
+    "after": "Starter free (5 connections); Core A$35/month (50, 10 GB egress); Plus A$245 (1,000, certification required); Advanced A$1,445 (10,000, security assessment); Enterprise on application. Overage A$2.40/GB. Tax exclusive.",
+    "source": "https://developer.xero.com/pricing",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "xero",
+    "claim": "Higher plan starts next calendar month; connections capped until requirements met",
+    "outcome": "confirmed",
+    "before": "A higher plan 'takes effect from the next calendar month'; 'Your connections are capped at the plan maximums until you meet that plan's requirements'.",
+    "after": "A higher plan 'takes effect from the next calendar month'; 'Your connections are capped at the plan maximums until you meet that plan's requirements'.",
+    "source": "https://developer.xero.com/faq/pricing-and-policy-updates",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "xero",
+    "claim": "Card only billing",
+    "outcome": "confirmed",
+    "before": "Card only.",
+    "after": "Card only.",
+    "source": "https://developer.xero.com/faq/pricing-and-policy-updates",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "xero",
+    "claim": "Five uncertified apps per customer organisation",
+    "outcome": "confirmed",
+    "before": "Each organisation or practice can connect a maximum of five uncertified apps; Single Organisation Apps count.",
+    "after": "Each organisation or practice can connect a maximum of five uncertified apps; Single Organisation Apps count.",
+    "source": "https://developer.xero.com/documentation/guides/oauth2/limits/",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "xero",
+    "claim": "Ten active customers before certification",
+    "outcome": "confirmed",
+    "before": "Certification prerequisites include ten active customer connections.",
+    "after": "Certification prerequisites include ten active customer connections.",
+    "source": "https://developer.xero.com/documentation/xero-app-store/app-partner-guides/building-and-growing-your-app/",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "xero",
+    "claim": "Security self-assessment before 1,000 connections",
+    "outcome": "confirmed",
+    "before": "Before 1,000 connections: security self-assessment, sent at 800; capped at 999 until it passes.",
+    "after": "Before 1,000 connections: security self-assessment, sent at 800; capped at 999 until it passes.",
+    "source": "https://developer.xero.com/documentation/xero-app-store/app-partner-guides/building-and-growing-your-app/",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "xero",
+    "claim": "Security assessment duration and remediation",
+    "outcome": "confirmed",
+    "before": "About 5 working days to complete, 5-10 working days for Xero to assess; remediation: 30 days for a plan, 60 days to implement.",
+    "after": "About 5 working days to complete, 5-10 working days for Xero to assess; remediation: 30 days for a plan, 60 days to implement.",
+    "source": "https://developer.xero.com/faq/xero-ecosystem-security-requirements-update",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "xero",
+    "claim": "Daily and minute call limits",
+    "outcome": "confirmed",
+    "before": "Per tenant: 5 concurrent, 60/minute, 1,000/day on Starter or 5,000/day on paid plans; app-wide 10,000/minute.",
+    "after": "Per tenant: 5 concurrent, 60/minute, 1,000/day on Starter or 5,000/day on paid plans; app-wide 10,000/minute.",
+    "source": "https://developer.xero.com/documentation/guides/oauth2/limits/",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "xero",
+    "claim": "Token lifetimes",
+    "outcome": "confirmed",
+    "before": "id_token 5 min, access_token 30 min, refresh_token 60 days.",
+    "after": "id_token 5 min, access_token 30 min, refresh_token 60 days.",
+    "source": "https://developer.xero.com/documentation/guides/oauth2/auth-flow/",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "xero",
+    "claim": "AI training ban in developer terms",
+    "outcome": "confirmed",
+    "before": "'You must not use API Data sourced from the Xero developer platform to train or fine tune any artificial intelligence models'. API Data must not pass to a third party without user consent.",
+    "after": "'You must not use API Data sourced from the Xero developer platform to train or fine tune any artificial intelligence models'. API Data must not pass to a third party without user consent.",
+    "source": "https://developer.xero.com/xero-developer-platform-terms-conditions/",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "xero",
+    "claim": "Connections never expire on their own",
+    "outcome": "confirmed",
+    "before": "Connections stay active indefinitely and count until deleted or revoked.",
+    "after": "Connections stay active indefinitely and count until deleted or revoked.",
+    "source": "https://developer.xero.com/documentation/best-practices/managing-connections/connections/",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "xero",
+    "claim": "Demo company resets every 28 days",
+    "outcome": "confirmed",
+    "before": "Demo company resets every 28 days; you must reconnect.",
+    "after": "Demo company resets every 28 days; you must reconnect.",
+    "source": "https://developer.xero.com/documentation/development-accounts/",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "xero",
+    "claim": "App Store listing optional on Plus and Advanced, reviewed by a Developer Evangelist",
+    "outcome": "confirmed",
+    "before": "Optional App Store listing (Plus and above), reviewed by a Developer Evangelist.",
+    "after": "Optional App Store listing (Plus and above), reviewed by a Developer Evangelist.",
+    "source": "https://developer.xero.com/documentation/xero-app-store/app-partner-guides/app-listing/",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "xero",
+    "claim": "App Store review time 2-4 weeks",
+    "outcome": "corrected",
+    "before": "Third-party estimate '2-4 weeks' for Xero App Store review (appstores.dev, seen only in a search summary; not opened). [community, 1 unverified report]",
+    "after": "Xero publishes no review time. One third-party directory lists 2 to 4 weeks for App Store review (1 report). Page opened and the figure seen.",
+    "source": "https://appstores.dev/stores/xero",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "xero",
+    "claim": "Granular scopes start date",
+    "outcome": "corrected",
+    "before": "Apps created on or after 2 March 2026 get granular scopes. Broad scopes work for older apps until September 2027.",
+    "after": "Since March 2026 all new and existing Web and PKCE apps have granular scopes; broad scopes remain available until September 2027.",
+    "source": "https://developer.xero.com/documentation/guides/oauth2/scopes/",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "xero",
+    "claim": "Custom Connections closed to new apps",
+    "outcome": "confirmed",
+    "before": "'From 1 December 2026, you are no longer able to build a new Custom Connection app'. Existing ones work until September 2027.",
+    "after": "'From 1 December 2026, you are no longer able to build a new Custom Connection app'. Existing ones work until September 2027.",
+    "source": "https://developer.xero.com/documentation/guides/oauth2/custom-connections/",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "xero",
+    "claim": "Sign Up with Xero: prerequisite or not",
+    "outcome": "confirmed",
+    "before": "building-and-growing lists Sign Up with Xero as a prerequisite; the pricing FAQ says it is recommended but not required.",
+    "after": "building-and-growing lists Sign Up with Xero as a prerequisite; the pricing FAQ says it is recommended but not required.",
+    "source": "https://developer.xero.com/faq/pricing-and-policy-updates",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "xero",
+    "claim": "MFA required on Xero logins",
+    "outcome": "confirmed",
+    "before": "Users must enable MFA; users in a trial are exempt until it ends.",
+    "after": "Users must enable MFA; users in a trial are exempt until it ends.",
+    "source": "https://www.xero.com/us/security/multi-factor-authentication/faq/",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "xero",
+    "claim": "Clock 1 time (own account)",
+    "outcome": "could_not_verify",
+    "before": "About 15 to 30 minutes: free Xero account, demo company, create app, connect. NOT FOUND as an official number. [inferred]",
+    "after": "About 15 to 30 minutes: free Xero account, demo company, create app, connect. NOT FOUND as an official number. [inferred]",
+    "source": "https://developer.xero.com/documentation/getting-started-guide/",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "xero",
+    "claim": "Certification review time",
+    "outcome": "could_not_verify",
+    "before": "Official duration: NOT FOUND.",
+    "after": "Official duration: NOT FOUND.",
+    "source": "https://developer.xero.com/documentation/xero-app-store/app-partner-guides/certification-checkpoints/",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "xero",
+    "claim": "API limits: quote now states 5 concurrent calls",
+    "outcome": "corrected",
+    "before": "Each organisation allows 60 calls a minute and 5 at once. (quotes: Minute Limit: 60 calls per minute)",
+    "after": "Each organisation allows 60 calls a minute and 5 at once. (added quotes: Concurrent Limit: 5 calls in progress at one time)",
+    "source": "https://developer.xero.com/documentation/guides/oauth2/limits/",
+    "checked_on": "2026-12-07"
+  },
+  {
+    "slug": "xero",
+    "claim": "Summary: quote now states A$35 a month",
+    "outcome": "corrected",
+    "before": "You need your own Xero OAuth app from the first connection: up to 5 connections free, 50 for A$35 a month, and past 50 you need certification, which needs 10 active customers first. (quotes: Composio has no managed OAuth app for Xero, so you need your own Xero app. | you are then able to upgrade to the Core Tier which allows up to 50 connections | have ten active customer connections)",
+    "after": "You need your own Xero OAuth app from the first connection: up to 5 connections free, 50 for A$35 a month, and past 50 you need certification, which needs 10 active customers first. (added quotes: Monthly Tier Fee No charge $35 AUD $245 AUD $1445 AUD Price on Application)",
+    "source": "https://developer.xero.com/pricing",
+    "checked_on": "2026-12-07"
+  },
+  {
+    "slug": "xero",
+    "claim": "Step actor: connecting needs a Xero login with MFA and a consent click",
+    "outcome": "corrected",
+    "before": "agent: Connect the demo company and check that the connected account shows Active.",
+    "after": "you: Connect the demo company and check that the connected account shows Active.",
+    "source": "https://docs.composio.dev/toolkits/xero.md",
+    "checked_on": "2026-12-07"
+  },
+  {
+    "slug": "xero",
+    "claim": "Step actor: the step generates the client secret and pastes it into Composio",
+    "outcome": "corrected",
+    "before": "agent: Generate a client secret, then create a Xero auth config in Composio with your own credentials. Keep offline_access in the scopes.",
+    "after": "you: Generate a client secret, then create a Xero auth config in Composio with your own credentials. Keep offline_access in the scopes.",
+    "source": "https://docs.composio.dev/toolkits/xero.md",
+    "checked_on": "2026-12-07"
+  },
+  {
+    "slug": "xero",
+    "claim": "Blocker: five-uncertified-apps cap (now sourced)",
+    "outcome": "corrected",
+    "before": "[unverified] A customer whose organisation already has five uncertified apps must disconnect one before yours can connect, until you are certified.",
+    "after": "[docs] A customer organisation that already has five uncertified apps cannot connect yours while your app is uncertified.",
+    "source": "https://developer.xero.com/documentation/guides/oauth2/limits/",
+    "checked_on": "2026-12-07"
+  },
+  {
+    "slug": "xero",
+    "claim": "Composio box: one decision sentence; redirect advice moved to gotchas",
+    "outcome": "corrected",
+    "before": "Your own OAuth app is the only option. Register the redirect URI your Composio auth config shows, and make sure it matches oauth_redirect_uri exactly. Composio's docs name /api/v3/toolkits/auth/callback and call /api/v1/auth-apps/add a supported legacy callback; the Xero toolkit page still shows the v1 value. Composio also documents a callback forwarder on your own domain.",
+    "after": "Your own OAuth app is the only option, because Composio has no managed Xero app.",
+    "source": "https://docs.composio.dev/toolkits/xero.md",
+    "checked_on": "2026-12-07"
+  },
+  {
+    "slug": "xero",
+    "claim": "Step \"In My Apps, create a web app with the auth code flow and the\": redirect URI comes from the toolkit's default",
+    "outcome": "corrected",
+    "before": "In My Apps, create a web app with the auth code flow and the redirect URI your Composio auth config shows.",
+    "after": "In My Apps, create a web app with the auth code flow and the default redirect URI. Part of the correction of a master ruling: the auth config is created only after the provider app exists, so the app takes the default redirect URI.",
+    "source": "https://docs.composio.dev/toolkits/xero",
+    "checked_on": "2026-12-07"
+  },
+  {
+    "slug": "xero",
+    "claim": "Composio auth config step",
+    "outcome": "corrected",
+    "before": "[you] Generate a client secret, then create a Xero auth config in Composio with your own credentials. Keep offline_access in the scopes.",
+    "after": "[agent] Read the default redirect URI and default scopes from the auth fields on Composio's Xero toolkit page, and list the scopes your tools need. No login or secret is needed. / [you] Generate a client secret, then create a Xero auth config in Composio with your own credentials. Check that the redirect URI the form shows is the one in the app, and remove default scopes you do not need but keep offline_access. Corrects a master ruling: the auth config needs client_id and client_secret at creation (auth_config_creation.required), so no agent step can create it.",
+    "source": "https://docs.composio.dev/toolkits/xero",
+    "checked_on": "2026-12-07"
+  },
+  {
+    "slug": "xero",
+    "claim": "/body/summary: No cited quote states the 5-connection Starter cap or that going past 50 (Plus) needs certification; the pricing table row and the FAQ plan-change line do.",
+    "outcome": "corrected",
+    "before": "You need your own Xero OAuth app from the first connection: up to 5 connections free, 50 for A$35 a month, and past 50 you need certification, which needs 10 active customers first.",
+    "after": "You need your own Xero OAuth app from the first connection: up to 5 connections free, 50 for A$35 a month, and past 50 you need certification, which needs 10 active customers first. [added quote \"Connections (maximum) 5 50 1000 10,000 No limit\" (https://developer.xero.com/pricing); added quote \"Choose buy for Core, apply for Plus (your app will need to pass certification), or request Advanced features once you're on Core.\" (https://developer.xero.com/faq/pricing-and-policy-updates)]",
+    "source": "https://developer.xero.com/pricing",
+    "checked_on": "2026-12-07"
+  },
+  {
+    "slug": "xero",
+    "claim": "/body/tracks/0/stages/limited/conditions/0: Neither quote gives the A$35 Core fee; the pricing fee row does (tax-exclusive is in the second quote, which the model never saw).",
+    "outcome": "corrected",
+    "before": "Core costs A$35 a month (tax exclusive) and starts from the next calendar month.",
+    "after": "Core costs A$35 a month (tax exclusive) and starts from the next calendar month. [added quote \"Monthly Tier Fee No charge $35 AUD $245 AUD $1445 AUD Price on Application\" (https://developer.xero.com/pricing)]",
+    "source": "https://developer.xero.com/pricing",
+    "checked_on": "2026-12-07"
+  },
+  {
+    "slug": "xero",
+    "claim": "/body/tracks/0/stages/unlimited/conditions/0: The fee-row quote has no connection limits and nothing on the Advanced security assessment; the connections row and the Security Assessment row state them.",
+    "outcome": "corrected",
+    "before": "Plus allows up to 1,000 connections for A$245 a month. Advanced allows 10,000 for A$1,445 and needs a security assessment.",
+    "after": "Plus allows up to 1,000 connections for A$245 a month. Advanced allows 10,000 for A$1,445 and needs a security assessment. [added quote \"Connections (maximum) 5 50 1000 10,000 No limit\" (https://developer.xero.com/pricing); added quote \"Security Assessment required (initial and annual) required (initial and annual)\" (https://developer.xero.com/pricing)]",
+    "source": "https://developer.xero.com/pricing",
+    "checked_on": "2026-12-07"
+  },
+  {
+    "slug": "xero",
+    "claim": "/body/cost/3: The quote gives the twice-a-year limit but not that a downgrade needs a support case; the FAQ line states it.",
+    "outcome": "corrected",
+    "before": "Moving down a plan needs a support case, and you can do it at most twice a year.",
+    "after": "Moving down a plan needs a support case, and you can do it at most twice a year. [added quote \"To downgrade to a lower plan, raise a case with API Support.\" (https://developer.xero.com/faq/pricing-and-policy-updates)]",
+    "source": "https://developer.xero.com/faq/pricing-and-policy-updates",
+    "checked_on": "2026-12-07"
+  },
+  {
+    "slug": "xero",
+    "claim": "/body/steps/1/claim: The served page (markdown) no longer has the auth-field description; its Create-the-app step gives the default redirect URI.",
+    "outcome": "corrected",
+    "before": "Read the default redirect URI and default scopes from the auth fields on Composio's Xero toolkit page, and list the scopes your tools need. No login or secret is needed.",
+    "after": "Read the default redirect URI and default scopes from the auth fields on Composio's Xero toolkit page, and list the scopes your tools need. No login or secret is needed. [replaced quote \"Add this Redirect URL to your app's OAuth allow list.\" with \"Set the Redirect URI to https://backend.composio.dev/api/v1/auth-apps/add\"]",
+    "source": "https://docs.composio.dev/toolkits/xero",
+    "checked_on": "2026-12-07"
+  },
+  {
+    "slug": "xero",
+    "claim": "/body/steps/1/claim: The served page (markdown) no longer has the scopes field description; its Scopes section lists the default scopes.",
+    "outcome": "corrected",
+    "before": "Read the default redirect URI and default scopes from the auth fields on Composio's Xero toolkit page, and list the scopes your tools need. No login or secret is needed.",
+    "after": "Read the default redirect URI and default scopes from the auth fields on Composio's Xero toolkit page, and list the scopes your tools need. No login or secret is needed. [replaced quote \"Scopes to request from the user, comma separated\" with \"The default auth config requests openid, profile, email, offline_access\"]",
+    "source": "https://docs.composio.dev/toolkits/xero",
+    "checked_on": "2026-12-07"
+  },
+  {
+    "slug": "xero",
+    "claim": "/body/steps/5/claim: The card quote does not say where Core is bought or that Starter stops at 5 connections; the FAQ Manage plan line and the connections row do.",
+    "outcome": "corrected",
+    "before": "Before your sixth connection, buy Core on the app's Manage plan page with a card on file.",
+    "after": "Before your sixth connection, buy Core on the app's Manage plan page with a card on file. [added quote \"To buy a paid plan later, open the app's Manage plan page in My Apps and choose buy on the plan you want.\" (https://developer.xero.com/faq/pricing-and-policy-updates); added quote \"Connections (maximum) 5 50 1000 10,000 No limit\" (https://developer.xero.com/pricing)]",
+    "source": "https://developer.xero.com/faq/pricing-and-policy-updates",
+    "checked_on": "2026-12-07"
+  },
+  {
+    "slug": "xero",
+    "claim": "/body/requirements/1/claim: The quote covers Starter to Core only; the FAQ line that card is the only billing method covers every paid plan above it.",
+    "outcome": "corrected",
+    "before": "Needed from Core upward.",
+    "after": "Needed from Core upward. [added quote \"The only approved billing method is by credit card.\" (https://developer.xero.com/faq/pricing-and-policy-updates)]",
+    "source": "https://developer.xero.com/faq/pricing-and-policy-updates",
+    "checked_on": "2026-12-07"
+  },
+  {
+    "slug": "xero",
+    "claim": "/body/requirements/4/claim: The quote covers only premium APIs; the pricing row covers Advanced and above, and the 1,000-connection rule is only on the building-and-growing page, which needs JavaScript so that quote fails checkquote though it is on the rendered page.",
+    "outcome": "corrected",
+    "before": "Needed before 1,000 connections, on Advanced and above, and for premium APIs such as Journals.",
+    "after": "Needed before 1,000 connections, on Advanced and above, and for premium APIs such as Journals. [added quote \"Security Assessment required (initial and annual) required (initial and annual)\" (https://developer.xero.com/pricing); added quote \"Until then, your connection numbers will be capped at 999\" (https://developer.xero.com/documentation/xero-app-store/app-partner-guides/building-and-growing-your-app/)]",
+    "source": "https://developer.xero.com/pricing",
+    "checked_on": "2026-12-07"
+  },
+  {
+    "slug": "xero",
+    "claim": "/body/blockers/2: The cap quote gives no numbers; the connections row gives the 50 Core cap, and the 999 cap is only on the building-and-growing page (needs JavaScript, so it fails checkquote though it is on the rendered page).",
+    "outcome": "corrected",
+    "before": "Your 51st connection fails until Plus is approved, and your 1,000th until the security assessment passes.",
+    "after": "Your 51st connection fails until Plus is approved, and your 1,000th until the security assessment passes. [added quote \"Connections (maximum) 5 50 1000 10,000 No limit\" (https://developer.xero.com/pricing); added quote \"Until then, your connection numbers will be capped at 999\" (https://developer.xero.com/documentation/xero-app-store/app-partner-guides/building-and-growing-your-app/)]",
+    "source": "https://developer.xero.com/pricing",
+    "checked_on": "2026-12-07"
+  },
+  {
+    "slug": "xero",
+    "claim": "/body/agent_can/1: The quote covers tracking only; the FAQ line ties disconnecting inactive connections to your pricing (the DELETE call itself is only on JavaScript-rendered Xero docs).",
+    "outcome": "corrected",
+    "before": "An agent can list and remove connections through the connections API, which keeps your paid count down.",
+    "after": "An agent can list and remove connections through the connections API, which keeps your paid count down. [added quote \"so you can forecast your pricing, disconnect inactive connections and optimise your app’s API consumption\" (https://developer.xero.com/faq/pricing-and-policy-updates)]",
+    "source": "https://developer.xero.com/faq/pricing-and-policy-updates",
+    "checked_on": "2026-12-07"
+  },
+  {
+    "slug": "xero",
+    "claim": "/body/agent_can/2: The quote covers the card only; the FAQ line shows plans are bought on a portal page, not through an API.",
+    "outcome": "corrected",
+    "before": "You must add the credit card and apply for plans yourself.",
+    "after": "You must add the credit card and apply for plans yourself. [added quote \"To buy a paid plan later, open the app's Manage plan page in My Apps and choose buy on the plan you want.\" (https://developer.xero.com/faq/pricing-and-policy-updates)]",
+    "source": "https://developer.xero.com/faq/pricing-and-policy-updates",
+    "checked_on": "2026-12-07"
+  },
+  {
+    "slug": "xero",
+    "claim": "Difficulty of track 1 (master ruling after the first eval round)",
+    "outcome": "corrected",
+    "before": "difficulty: review_for_public_use",
+    "after": "difficulty: heavy_review (the path to unlimited use includes a security self-assessment Xero reviews)",
+    "source": "https://developer.xero.com/documentation/xero-app-store/app-partner-guides/building-and-growing-your-app/",
+    "checked_on": "2026-12-07"
+  }
+]

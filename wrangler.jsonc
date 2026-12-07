@@ -1,0 +1,29 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "oauth-app-readiness",
+  "main": "./worker/index.ts",
+  "compatibility_date": "2026-12-06",
+  "compatibility_flags": ["nodejs_compat"],
+  "upload_source_maps": true,
+  "assets": {
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*"]
+  },
+  "observability": {
+    "enabled": true,
+    "traces": { "enabled": true }
+  },
+  "vars": {
+    "TURNSTILE_SITE_KEY": "0x4AAAAAAGjQ7P09v4PCtU66",
+    "DAILY_SPEND_CAP_USD": "10",
+    "IP_RUNS_PER_DAY": "10"
+  },
+  "d1_databases": [
+    {
+      "binding": "guides_db",
+      "database_name": "guides_db",
+      "database_id": "f65333cd-a651-4241-8795-8ea14140f4ba",
+      "migrations_dir": "migrations"
+    }
+  ]
+}

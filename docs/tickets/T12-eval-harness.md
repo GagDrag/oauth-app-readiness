@@ -24,7 +24,7 @@ docs/spec.md sections 10, 12; `shared/report.ts`; `shared/guide.ts`; `agent/run.
 
 ## Tests to write first
 
-Test-first `eval/compare.test.ts`: difficulty exact; bands same or adjacent = agree, two apart = disagree, `unknown` = disagree; `not_applicable` only matches itself; cost exact; traction and customer approval as both-empty-or-both-not; the pass function over a crafted result set flips on each threshold in spec section 10 (10 of 13, 33 of 39, 46 of 65, at most 2 contradicted, median verified share 70%, median cost 0.50, median time 150 s, 13 valid, 0 `tested`).
+Test-first `eval/compare.test.ts`: difficulty exact; bands same or adjacent = agree, two apart = disagree, `unknown` = disagree; `not_applicable` only matches itself; cost exact; traction and customer approval as both-empty-or-both-not; the pass function over a crafted result set flips on each threshold in spec section 10 (10 of 13, 33 of 39, 46 of 65, at most 2 contradicted, median verified share 70%, median cost 0.50, median time within the target in `docs/measurements/t00.md` (150 s until set), 13 valid, 0 `tested`).
 
 ## Work
 
@@ -52,6 +52,6 @@ Run the real agent here (that is T16). Change the pass thresholds. Edit `eval/fa
 - Branch `t12-eval-harness` from the latest `main`. Open a pull request to `main` with `gh pr create`. The master reviews and merges.
 - Commit with the repo's existing git identity (GagDrag). No "Co-Authored-By" line and no "Generated with" line in commits or the PR body.
 - Touch only the paths listed under "May touch". Need a change anywhere else, especially `shared/`? Ask the master; do not make it.
-- Before every push: `npm test`, `npm run typecheck`, `bash scripts/secret-scan.sh`. Never commit `.dev.vars`, a key, a client secret or a token.
+- Before every push: `npm test`, `npm run typecheck`, `npm run build`, `bash scripts/secret-scan.sh`. Never commit `.dev.vars`, a key, a client secret or a token.
 - Smallest change that fully does the job. No abstraction, option or page the spec does not ask for. Plain words in any text a user sees.
 - Done means the evidence below is pasted into the PR body.

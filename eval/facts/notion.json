@@ -1,0 +1,27 @@
+[
+  {
+    "fact": "A public Notion integration installable in Any workspace can be used by any workspace through OAuth right away, with no Notion review unless you list it on the Marketplace.",
+    "why_it_matters": "It makes Notion self-serve: the production gate opens in minutes, not weeks.",
+    "source": "https://developers.notion.com/guides/authorization/overview"
+  },
+  {
+    "fact": "Composio has a managed Notion app, but its docs strongly recommend your own Notion integration for production so your users' tokens are isolated to your product.",
+    "why_it_matters": "Moving later forces every user connected through the managed app to reconnect, so it is cheaper to start on your own integration.",
+    "source": "https://docs.composio.dev/toolkits/notion.md"
+  },
+  {
+    "fact": "Composio's OAuth flow needs the Notion integration set to Public, and Notion uses capabilities instead of OAuth scopes, so the auth config's scopes stay empty.",
+    "why_it_matters": "A scoped or internal integration, or a scope list copied from another provider, will not work with Composio OAuth.",
+    "source": "https://docs.composio.dev/toolkits/notion.md"
+  },
+  {
+    "fact": "Marketplace listing is optional, needs a Notion security review, and Notion says to expect a reply within 5 to 10 business days.",
+    "why_it_matters": "Listing time is separate from the time to let users connect and should not be counted as the production gate.",
+    "source": "https://developers.notion.com/guides/connections-and-tokens/public-integrations/marketplace-listing"
+  },
+  {
+    "fact": "On Enterprise plans, the customer's workspace owners can restrict which connections members may install or block providers.",
+    "why_it_matters": "The real gate for enterprise customers is their own workspace owner, not Notion.",
+    "source": "https://www.notion.com/help/add-and-manage-connections-with-the-api"
+  }
+]

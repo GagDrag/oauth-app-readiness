@@ -1,0 +1,92 @@
+// The other pages: home while generation is off, /report with or without an eval run, /method, and an unknown guide.
+import { expect, test } from '@playwright/test';
+import data from '../data/report.json' with { type: 'json' };
+import { Report } from '../shared/report';
+import { headline, history, summarize } from '../web/report/summary';
+
+const report = Report.parse(data);
+
+test('home shows the generation status from /api/status and no broken widget', async ({ page, request }) => {
+  const status = (await (await request.get('/api/status')).json()) as { generation: string; reason: string; turnstile_site_key: string };
+  const errors: string[] = [];
+  page.on('pageerror', (e) => errors.push(e.message));
+  await page.goto('/');
+  await expect(page.locator('#library-caption')).toBeVisible();
+  const paused = page.getByRole('status').filter({ hasText: 'New guides are paused' });
+  if (status.generation === 'paused') await expect(paused).toContainText(status.reason || 'the daily spending cap is reached.');
+  else await expect(paused).toHaveCount(0);
+  // The bot check box is there exactly when the site has a key, and never shows its could-not-load message.
+  await expect(page.locator('.turnstile')).toHaveCount(status.turnstile_site_key ? 1 : 0);
+  if (!status.turnstile_site_key) await expect(page.locator('iframe')).toHaveCount(0);
+  await expect(page.getByRole('alert')).toHaveCount(0);
+  expect(errors).toEqual([]);
+});
+
+/** Every number the report data holds, also rounded to 2 places as the page shows USD, and every count and share the page
+ * derives from its rows (through the page's own summary functions, so the test types no number of its own). */
+const allowedNumbers = () => {
+  const values = (s: string) => (s.match(/\d+(?:\.\d+)?/g) ?? []).map(Number);
+  const derived = { summary: summarize(report), history: history(report), head: headline(report.eval_run), hand: report.hand_checks.length };
+  const byOutcome = (['confirmed', 'corrected', 'could_not_verify'] as const).map((o) => report.hand_checks.filter((c) => c.outcome === o).length);
+  return new Set([...values(JSON.stringify(report)), ...values(JSON.stringify(derived)), ...byOutcome, report.field_notes.length].flatMap((n) => [n, Math.round(n * 100) / 100]));
+};
+const madeUpNumbers = (text: string, allowed = allowedNumbers()) => (text.match(/\d+(?:\.\d+)?/g) ?? []).filter((n) => !allowed.has(Number(n)));
+
+test('the made-up number check catches a number the report does not hold', () => {
+  expect(madeUpNumbers('Spent: 987654.32 USD')).toEqual(['987654.32']);
+  expect(madeUpNumbers(`Report updated ${report.updated_on}.`)).toEqual([]);
+});
+
+// The site builds data/report.json into its script and does not serve the file, so this reads the copy in the checkout:
+// run it from the commit that is deployed.
+test('/report shows the report data, or "No data", and no made-up number', async ({ page }) => {
+  await page.goto('/report');
+  await expect(page.getByRole('heading', { level: 1, name: 'Verification report' })).toBeVisible();
+  const head = headline(report.eval_run);
+  const headlineText = page.locator('.headline');
+  await expect(headlineText).toContainText(`Report updated ${report.updated_on}.`);
+  for (const part of [head.verdict, head.note, `Eval run date: ${head.date}.`, `Spent: ${head.spent}.`, `Retries: ${head.retries}.`, `Split votes: ${head.splitVotes}.`, `Dropped judge votes: ${head.droppedVotes}.`])
+    await expect(headlineText).toContainText(part);
+  const summary = summarize(report);
+  const rows = (caption: string) => page.locator(`#${caption} ~ tbody tr`);
+  if (!report.eval_run) {
+    await expect(headlineText).toContainText('no eval run is recorded yet');
+    await expect(headlineText).not.toContainText('USD');
+    await expect(page.getByText('No data: the criteria are checked when an eval run is recorded.')).toBeVisible();
+  } else {
+    await expect(rows('criteria-caption')).toHaveCount(report.eval_run.checks.length);
+    for (const c of report.eval_run.checks) await expect(rows('criteria-caption').filter({ hasText: c.check })).toContainText(c.got);
+  }
+  await expect(page.locator('.fake-run')).toHaveCount(head.fake ? 1 : 0);
+
+  // Earlier runs, newest first, one line each.
+  const earlier = history(report);
+  await expect(rows('history-caption')).toHaveCount(earlier.length);
+  for (const [i, r] of earlier.entries()) for (const t of [r.date, r.note, r.checks, r.spent]) await expect(rows('history-caption').nth(i)).toContainText(t);
+
+  // The agreement table and the key facts table, with their totals.
+  if (summary.apps.length === 0) await expect(page.getByText('No eval rows yet.')).toBeVisible();
+  else await expect(rows('agree-caption')).toHaveCount(summary.apps.length);
+  await expect(rows('facts-caption')).toHaveCount(summary.facts.apps.length);
+  if (summary.facts.apps.length) {
+    const t = summary.facts.total;
+    await expect(page.locator('#facts-caption ~ tfoot tr td')).toHaveText([t.stated, t.partial, t.missing, t.contradicted, t.not_judged].map(String));
+  }
+
+  expect(madeUpNumbers(await page.locator('main').innerText()), 'numbers on /report that the report data does not hold').toEqual([]);
+});
+
+test('/method loads', async ({ page }) => {
+  await page.goto('/method');
+  await expect(page.getByRole('heading', { level: 1, name: 'How these guides are made' })).toBeVisible();
+  await expect(page.getByRole('heading', { level: 2, name: 'Evidence levels' })).toBeVisible();
+  // The badge every guide carries is explained, and Hand-checked is kept apart from Tested by us.
+  await expect(page.getByRole('heading', { level: 2, name: 'Guide badges' })).toBeVisible();
+  await expect(page.getByRole('listitem').filter({ hasText: 'Hand-checked: agents, directed by a person' })).toContainText('not the same as Tested by us');
+  await expect(page.getByRole('listitem').filter({ hasText: 'Agent draft, not hand-checked:' })).toContainText('no person checked it against the sources');
+});
+
+test('an unknown guide shows the not-found message', async ({ page }) => {
+  await page.goto('/g/no-such-app-e2e');
+  await expect(page.getByRole('alert')).toHaveText('There is no guide for that app yet.');
+});

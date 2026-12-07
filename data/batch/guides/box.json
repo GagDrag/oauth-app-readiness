@@ -1,0 +1,402 @@
+{
+  "meta": {
+    "schema_version": 1,
+    "slug": "box",
+    "app": "Box",
+    "toolkit": "box",
+    "composio_status": "managed",
+    "badge": "agent_generated",
+    "checked_on": "2026-12-07",
+    "not_found": [
+      {
+        "section": "limited",
+        "what": "No Box documentation found on a capped or throttled stage for outside users on OAuth 2.0 apps, or on how long it takes.",
+        "checked": [
+          "https://developer.box.com/guides/authentication",
+          "https://box.dev/guides/authorization/platform-app-approval/"
+        ]
+      },
+      {
+        "section": "unlimited",
+        "what": "No time estimate or fixed gate found for letting any user connect. Box docs say OAuth apps need no admin approval unless the customer enterprise disables unpublished apps.",
+        "checked": [
+          "https://developer.box.com/guides/authentication",
+          "https://developer.box.com/guides/applications/integrations"
+        ]
+      },
+      {
+        "section": "cost",
+        "what": "No fee or security assessment for Box OAuth apps or Integrations listing was found.",
+        "checked": [
+          "https://developer.box.com/guides/applications/integrations",
+          "https://developer.box.com/guides/getting-started/publish-app"
+        ]
+      },
+      {
+        "section": "traction_gate",
+        "what": "No install or customer count requirement was found for Box listing review.",
+        "checked": [
+          "https://developer.box.com/guides/applications/integrations"
+        ]
+      },
+      {
+        "section": "scopes",
+        "what": "The Composio Box toolkit page was truncated, so the default scopes Composio requests and their tier could not be read.",
+        "checked": [
+          "https://docs.composio.dev/toolkits/box.md"
+        ]
+      },
+      {
+        "section": "requirements",
+        "what": "No domain verification, business verification or video requirement was found for Box OAuth apps.",
+        "checked": [
+          "https://developer.box.com/guides/applications/integrations",
+          "https://developer.box.com/guides/getting-started/publish-app"
+        ]
+      },
+      {
+        "section": "agent_can",
+        "what": "No Box API or CLI for creating OAuth apps was found. The documented steps use the Developer Console and Admin Console web UIs.",
+        "checked": [
+          "https://box.dev/guides/authorization/platform-app-approval/",
+          "https://developer.box.com/guides/applications/integrations"
+        ]
+      },
+      {
+        "section": "upcoming",
+        "what": "No dated upcoming changes found.",
+        "checked": [
+          "https://developer.box.com/guides/authentication"
+        ]
+      }
+    ],
+    "field_notes": [],
+    "official_domains": [
+      "developer.box.com",
+      "box.dev",
+      "docs.box.com",
+      "support.box.com",
+      "account.box.com",
+      "docs.composio.dev"
+    ],
+    "run": {
+      "model": "claude-sonnet-5-5",
+      "cost_usd": 0.1571918,
+      "seconds": 29.7
+    }
+  },
+  "body": {
+    "summary": {
+      "text": "A Box OAuth 2.0 app uses a browser login where the user authorizes the app. The Box comparison table lists admin approval as not required for OAuth 2.0, but required for JWT, Client Credentials Grant and App Tokens.",
+      "level": "community",
+      "sources": [
+        {
+          "url": "https://github.com/box/developer.box.com/blob/main/content/guides/authentication/select.md",
+          "quote": "Client-side authentication is the ideal authentication method for apps that:\n\n- work with users who have existing Box accounts\n- use Box for identity ..."
+        },
+        {
+          "url": "https://developer.box.com/guides/authentication",
+          "quote": "**An OAuth 2.0 app needs a Box Admin or Co-Admin to enable it** only when your enterprise leaves unpublished apps inactive by default.\n\n"
+        }
+      ],
+      "checked_on": "2026-12-07",
+      "verify": "confirmed"
+    },
+    "tracks": [
+      {
+        "name": "Box OAuth 2.0 custom app (multi-user)",
+        "scopes": [],
+        "difficulty": "self_serve",
+        "cost_to_unlimited": "unknown",
+        "stages": {
+          "own_account": {
+            "band": "minutes",
+            "time": {
+              "text": "No review: a custom app is unpublished and by default needs no enablement",
+              "level": "community",
+              "sources": [
+                {
+                  "url": "https://medium.com/box-developer-blog/oauth-2-0-custom-application-enablement-fd17b7a30ea3",
+                  "quote": "When you create a custom app, it is treated as unpublished until it makes it into the App Gallery. By default, unpublished apps do not require enablem..."
+                }
+              ],
+              "checked_on": "2026-12-07",
+              "verify": "unreachable"
+            },
+            "conditions": []
+          },
+          "limited": {
+            "band": "not_applicable",
+            "time": {
+              "text": "No Box documentation found for a capped stage",
+              "level": "unverified",
+              "sources": [],
+              "checked_on": "2026-12-07",
+              "verify": "no_source"
+            },
+            "conditions": []
+          },
+          "unlimited": {
+            "band": "minutes",
+            "time": {
+              "text": "A Box OAuth 2.0 app uses a browser login where the user authorizes the app. The Box comparison table lists admin approval as not required for OAuth 2.0, but required for JWT, Client Credentials Grant and App Tokens.",
+              "level": "community",
+              "sources": [
+                {
+                  "url": "https://github.com/box/developer.box.com/blob/main/content/guides/authentication/select.md",
+                  "quote": "Client-side authentication is the ideal authentication method for apps that:\n\n- work with users who have existing Box accounts\n- use Box for identity ..."
+                },
+                {
+                  "url": "https://developer.box.com/guides/authentication",
+                  "quote": "**An OAuth 2.0 app needs a Box Admin or Co-Admin to enable it** only when your enterprise leaves unpublished apps inactive by default.\n\n"
+                }
+              ],
+              "checked_on": "2026-12-07",
+              "verify": "confirmed"
+            },
+            "conditions": [
+              {
+                "text": "The customer's Box Admin or Co-Admin must enable the app only when the enterprise leaves unpublished apps inactive by default.",
+                "level": "docs",
+                "sources": [
+                  {
+                    "url": "https://developer.box.com/guides/authentication",
+                    "quote": "**An OAuth 2.0 app needs a Box Admin or Co-Admin to enable it** only when your enterprise leaves unpublished apps inactive by default.\n\n"
+                  }
+                ],
+                "checked_on": "2026-12-07",
+                "verify": "confirmed"
+              }
+            ]
+          }
+        },
+        "traction_gate": []
+      }
+    ],
+    "composio": {
+      "today": {
+        "text": "Composio-managed OAuth is available for the Box toolkit, so use the managed app today.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/box.md",
+            "quote": "- **Category:** file management & storage\n- **Auth:** OAUTH2\n- **Composio-managed OAuth available?** Yes\n- **Tools:** 286\n- **Triggers:** 20\n- **Slug:** `BOX`\n- **Version:** 20261116_01\n\n## Tools\n\n### Add domain to list of allowed collaboration domains\n\n**Slug:** `BOX_ADD_ALLOWED_COLLABORATION_DOMAIN`\n\nCreates a new entry in the list of allowed domains for collaboration within your enterprise. "
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      "move_when": {
+        "text": "Move to your own OAuth app when you need your own branding or control of scopes. Some actions need enterprise admin privileges and scopes such as manage_enterprise_properties.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/box.md",
+            "quote": "Note: This action requires enterprise admin privileges and the 'manage_enterprise_properties' scope.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "downgraded"
+      },
+      "own_vs_managed": {
+        "text": "Your own app is neither clearly better nor worse on approval, since Box OAuth needs no provider review. Moving off the managed app forces every user to reconnect.",
+        "level": "unverified",
+        "sources": [],
+        "checked_on": "2026-12-07",
+        "verify": "no_source"
+      }
+    },
+    "cost": [],
+    "listing": [
+      {
+        "text": "Listing in Box Integrations is optional for platform apps.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://developer.box.com/guides/getting-started/publish-app",
+            "quote": "When you create a Platform App, you select an app type:\n\nPlatform Apps are a good fit when you need to access your own files and others’ files, upload..."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "unreachable"
+      },
+      {
+        "text": "To list, the app must be production-ready and use OAuth 2.0.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://developer.box.com/guides/applications/integrations",
+            "quote": "## Publishing a platform app\n### Prerequisites\nYour application must meet the following requirements:\n\n- The platform app is in a finished state and r..."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "unreachable"
+      },
+      {
+        "text": "After a publishing request, the Box Partner team reviews it as soon as possible, with no stated timeframe.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://developer.box.com/guides/applications/integrations",
+            "quote": "Fill in the form by providing the following details:\n  - The categories your app falls under\n  - A short and a long description\n  - The URL for the **..."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      }
+    ],
+    "customer_approval": [
+      {
+        "text": "A Box Admin or Co-Admin must enable an OAuth 2.0 app only when the enterprise leaves unpublished apps inactive by default.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://developer.box.com/guides/authentication",
+            "quote": "**An OAuth 2.0 app needs a Box Admin or Co-Admin to enable it** only when your enterprise leaves unpublished apps inactive by default.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "Submitting the app for approval from the Enablement tab emails the enterprise's Primary Admin.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://box.dev/guides/authorization/platform-app-approval/",
+            "quote": "Submitting the application for approval will send an email to your enterprise's Primary Admin to approve the application. When a Box Admin approves or..."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "unreachable"
+      },
+      {
+        "text": "The admin needs the app's Client ID to authorize or enable it in the Admin Console.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://box.dev/guides/authorization/platform-app-approval/",
+            "quote": "A Box Admin needs an application's Client ID in order to properly authorize or enable it in the Admin Console.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "unreachable"
+      }
+    ],
+    "steps": [
+      {
+        "actor": "you",
+        "stage": "own_account",
+        "time": "minutes",
+        "claim": {
+          "text": "A custom app is treated as unpublished until it reaches the App Gallery. By default, unpublished apps do not need enablement.",
+          "level": "community",
+          "sources": [
+            {
+              "url": "https://medium.com/box-developer-blog/oauth-2-0-custom-application-enablement-fd17b7a30ea3",
+              "quote": "When you create a custom app, it is treated as unpublished until it makes it into the App Gallery. By default, unpublished apps do not require enablem..."
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "unreachable"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "own_account",
+        "time": "minutes",
+        "claim": {
+          "text": "Use the default redirect URI from the auth fields on Composio's toolkit page and confirm the auth config form shows the same one.",
+          "level": "unverified",
+          "sources": [],
+          "checked_on": "2026-12-07",
+          "verify": "no_source"
+        }
+      },
+      {
+        "actor": "wait",
+        "stage": "unlimited",
+        "time": "unknown",
+        "claim": {
+          "text": "If a customer enterprise disables unpublished apps, submit the app for approval from the Enablement tab, which emails its Primary Admin.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://docs.box.com/en/box-platform/authorizing-platform-applications-in-sandbox-and-production-environments",
+              "quote": "The **Enablement** tab is visible only if a Box Admin enabled the **Disable unpublished platform apps by default** setting.\n"
+            },
+            {
+              "url": "https://box.dev/guides/authorization/platform-app-approval/",
+              "quote": "Submitting the application for approval will send an email to your enterprise's Primary Admin to approve the application. When a Box Admin approves or..."
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "listing",
+        "time": "unknown",
+        "claim": {
+          "text": "Optionally request listing in Box Integrations through the Publishing tab.",
+          "level": "community",
+          "sources": [
+            {
+              "url": "https://developer.box.com/guides/getting-started/publish-app",
+              "quote": "When you create a Platform App, you select an app type:\n\nPlatform Apps are a good fit when you need to access your own files and others’ files, upload..."
+            },
+            {
+              "url": "https://github.com/box/developer.box.com/blob/main/content/guides/applications/integrations/index.md",
+              "quote": "Fill in the form by providing:\n  - the categories your app falls under\n  - a short and a long description\n  - screenshots and an app icon\n  - suppleme..."
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      }
+    ],
+    "requirements": [],
+    "gotchas": [
+      {
+        "text": "A Box refresh token lasts 60 days and works only once. If 60 days pass without a refresh, the user must authorize again.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://developer.box.com/guides/authentication",
+            "quote": "A refresh token lasts 60 days and works only once, so an OAuth 2.0 app stores the newest refresh token for each user and sends that user through autho..."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "A third-party guide says scope changes don't take effect until the app is re-authorised by admins with Reauthorize in Platform Apps.",
+        "level": "community",
+        "sources": [
+          {
+            "url": "https://verapli.com/guides/box/app",
+            "quote": "# Box Platform app (Developer Console)\n## Steps\n- Guided by hand\n  - Human step: You press submit\n  - After: Configure scopes and credentials\n  If som..."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "unreachable"
+      },
+      {
+        "text": "The Box \"Ask question\" tool requires the manage_ai scope.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/box.md",
+            "quote": "Supports single-item and multiple-item question-answering modes, with optional conversation history and citations; requires the manage_ai scope.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      }
+    ],
+    "upcoming": [],
+    "blockers": [],
+    "agent_can": []
+  }
+}

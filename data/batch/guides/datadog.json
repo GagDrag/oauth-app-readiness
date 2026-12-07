@@ -1,0 +1,442 @@
+{
+  "meta": {
+    "schema_version": 1,
+    "slug": "datadog",
+    "app": "Datadog",
+    "toolkit": "datadog",
+    "composio_status": "own_app_needed",
+    "badge": "agent_generated",
+    "checked_on": "2026-12-07",
+    "not_found": [
+      {
+        "section": "scopes",
+        "what": "Default scopes Composio requests for Datadog; the toolkit page I fetched was cut off and showed only tool listings.",
+        "checked": [
+          "https://docs.composio.dev/toolkits/datadog.md"
+        ]
+      },
+      {
+        "section": "limited",
+        "what": "A limited stage for outside users with caps or warnings.",
+        "checked": [
+          "https://docs.datadoghq.com/developers/integrations/oauth_for_integrations/",
+          "https://docs.datadoghq.com/developers/authorization/oauth2_in_datadog/"
+        ]
+      },
+      {
+        "section": "cost",
+        "what": "Review or verification cost, review duration, and which scopes trigger review.",
+        "checked": [
+          "https://docs.datadoghq.com/developers/integrations/oauth_for_integrations/",
+          "https://docs.datadoghq.com/developers/integrations/"
+        ]
+      },
+      {
+        "section": "traction_gate",
+        "what": "Any install or customer count needed before review.",
+        "checked": [
+          "https://docs.datadoghq.com/developers/integrations/"
+        ]
+      },
+      {
+        "section": "requirements",
+        "what": "Domain verification, privacy policy, business verification and video requirements.",
+        "checked": [
+          "https://docs.datadoghq.com/developers/integrations/oauth_for_integrations/"
+        ]
+      },
+      {
+        "section": "upcoming",
+        "what": "Dated upcoming changes to Datadog OAuth.",
+        "checked": [
+          "https://docs.datadoghq.com/developers/authorization/"
+        ]
+      }
+    ],
+    "field_notes": [],
+    "official_domains": [
+      "docs.datadoghq.com",
+      "api.datadoghq.com",
+      "docs.composio.dev"
+    ],
+    "run": {
+      "model": "claude-sonnet-5-5",
+      "cost_usd": 0.1150517,
+      "seconds": 29.2
+    }
+  },
+  "body": {
+    "summary": {
+      "text": "Composio has no managed OAuth app for Datadog, so you need your own. Outside users can connect only after you publish the OAuth client through the Datadog Partner Network. The review time is unknown.",
+      "level": "unverified",
+      "sources": [
+        {
+          "url": "https://docs.composio.dev/toolkits/datadog.md",
+          "quote": "# Datadog\n\nDatadog offers monitoring, observability, and security for cloud-scale applications, unifying metrics, logs, and traces to help teams detect issues and optimize performance\n\n- **Category:** server monitoring\n- **Auth:** OAUTH2, API_KEY, BEARER_TOKEN\n- **Composio-managed OAuth available?** No\n- **Tools:** 65\n- **Triggers:** 0\n- **Slug:** `DATADOG`\n- **Version:** 20260826_00\n\n## Tools\n\n### Aggregate logs\n\n**Slug:** `DATADOG_AGGREGATE_LOGS`\n\nAggregate Datadog logs without downloading raw events. "
+        },
+        {
+          "url": "https://docs.datadoghq.com/developers/integrations/oauth_for_integrations/",
+          "quote": "### Invalid client ID\n\nUntil an OAuth client is published, you can only authorize the client from the partner developer organization it was created in..."
+        },
+        {
+          "url": "https://docs.datadoghq.com/developers/integrations/oauth_for_integrations/",
+          "quote": "## Building an API integration\nThese steps assume you’ve joined the Datadog Partner Network, have access to a partner developer organization, and have..."
+        }
+      ],
+      "checked_on": "2026-12-07",
+      "verify": "downgraded"
+    },
+    "tracks": [
+      {
+        "name": "Datadog Partner Developer Platform OAuth client",
+        "scopes": [],
+        "difficulty": "review_for_public_use",
+        "cost_to_unlimited": "unknown",
+        "stages": {
+          "own_account": {
+            "band": "minutes",
+            "time": {
+              "text": "Until published, the client works only from the partner developer organization where it was created; the Developer Platform has a button to generate test credentials.",
+              "level": "unverified",
+              "sources": [
+                {
+                  "url": "https://docs.datadoghq.com/developers/integrations/oauth_for_integrations/",
+                  "quote": "### Invalid client ID\n\nUntil an OAuth client is published, you can only authorize the client from the partner developer organization it was created in..."
+                },
+                {
+                  "url": "https://docs.datadoghq.com/developers/integrations/oauth_for_integrations/",
+                  "quote": "… Add OAuth details in the Developer Platform: **Click Generate OAuth Client Secret to create credentials for testing**.\n\n"
+                }
+              ],
+              "checked_on": "2026-12-07",
+              "verify": "downgraded"
+            },
+            "conditions": []
+          },
+          "limited": {
+            "band": "unknown",
+            "time": {
+              "text": "unknown",
+              "level": "unverified",
+              "sources": [],
+              "checked_on": "2026-12-07",
+              "verify": "no_source"
+            },
+            "conditions": []
+          },
+          "unlimited": {
+            "band": "unknown",
+            "time": {
+              "text": "unknown",
+              "level": "unverified",
+              "sources": [],
+              "checked_on": "2026-12-07",
+              "verify": "no_source"
+            },
+            "conditions": [
+              {
+                "text": "Production client credentials are provided when the OAuth client is submitted in the Developer Platform.",
+                "level": "docs",
+                "sources": [
+                  {
+                    "url": "https://docs.datadoghq.com/developers/integrations/oauth_for_integrations/",
+                    "quote": "- Upon submission in the Developer Platform, production client credentials are provided.\n\n"
+                  }
+                ],
+                "checked_on": "2026-12-07",
+                "verify": "confirmed"
+              }
+            ]
+          }
+        },
+        "traction_gate": []
+      }
+    ],
+    "composio": {
+      "today": {
+        "text": "Composio-managed OAuth is not available for Datadog, so bring your own credentials.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/datadog.md",
+            "quote": "# Datadog\n\nDatadog offers monitoring, observability, and security for cloud-scale applications, unifying metrics, logs, and traces to help teams detect issues and optimize performance\n\n- **Category:** server monitoring\n- **Auth:** OAUTH2, API_KEY, BEARER_TOKEN\n- **Composio-managed OAuth available?** No\n- **Tools:** 65\n- **Triggers:** 0\n- **Slug:** `DATADOG`\n- **Version:** 20260826_00\n\n## Tools\n\n### Aggregate logs\n\n**Slug:** `DATADOG_AGGREGATE_LOGS`\n\nAggregate Datadog logs without downloading raw events. "
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      "move_when": {
+        "text": "There is no managed app to move off. Set up your own app now, using the default redirect URI from the auth fields on Composio's toolkit page, and confirm the auth config form shows the same one.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/datadog.md",
+            "quote": "# Datadog\n\nDatadog offers monitoring, observability, and security for cloud-scale applications, unifying metrics, logs, and traces to help teams detect issues and optimize performance\n\n- **Category:** server monitoring\n- **Auth:** OAUTH2, API_KEY, BEARER_TOKEN\n- **Composio-managed OAuth available?** No\n- **Tools:** 65\n- **Triggers:** 0\n- **Slug:** `DATADOG`\n- **Version:** 20260826_00\n\n## Tools\n\n### Aggregate logs\n\n**Slug:** `DATADOG_AGGREGATE_LOGS`\n\nAggregate Datadog logs without downloading raw events. "
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "downgraded"
+      },
+      "own_vs_managed": {
+        "text": "Your own app is the only OAuth option here because no managed app exists, so no users need to reconnect when you start with your own.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/datadog.md",
+            "quote": "# Datadog\n\nDatadog offers monitoring, observability, and security for cloud-scale applications, unifying metrics, logs, and traces to help teams detect issues and optimize performance\n\n- **Category:** server monitoring\n- **Auth:** OAUTH2, API_KEY, BEARER_TOKEN\n- **Composio-managed OAuth available?** No\n- **Tools:** 65\n- **Triggers:** 0\n- **Slug:** `DATADOG`\n- **Version:** 20260826_00\n\n## Tools\n\n### Aggregate logs\n\n**Slug:** `DATADOG_AGGREGATE_LOGS`\n\nAggregate Datadog logs without downloading raw events. "
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "downgraded"
+      }
+    },
+    "cost": [],
+    "listing": [
+      {
+        "text": "API-based integrations must implement OAuth 2.0, and the integration tile is the install point.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.datadoghq.com/developers/integrations/?tab=integrations",
+            "quote": "# Datadog Integrations\n## Requirements of an official integration\nDepending on what your integration does, the following are also required:\n\n| Integra..."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "unreachable"
+      }
+    ],
+    "customer_approval": [
+      {
+        "text": "When a user starts authorization from the integration tile, they need permissions for all requested scopes.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.datadoghq.com/developers/authorization/oauth2_in_datadog/",
+            "quote": "Additionally, when users initiate authorization from the Datadog integration tile, they are required to have corresponding permissions for all request..."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      }
+    ],
+    "steps": [
+      {
+        "actor": "you",
+        "stage": "own_account",
+        "time": "unknown",
+        "claim": {
+          "text": "Join the Datadog Partner Network, get a partner developer organization and create a listing in the Developer Platform.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://docs.datadoghq.com/developers/integrations/oauth_for_integrations/",
+              "quote": "## Building an API integration\nThese steps assume you’ve joined the Datadog Partner Network, have access to a partner developer organization, and have..."
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "own_account",
+        "time": "unknown",
+        "claim": {
+          "text": "Create and configure the OAuth client in the Developer Platform from a Datadog Partner Sandbox Account. These are web-console steps with no CLI or API found.",
+          "level": "unverified",
+          "sources": [
+            {
+              "url": "https://docs.datadoghq.com/developers/authorization/oauth2_in_datadog/",
+              "quote": "Implement the OAuth protocol: Within your Datadog Partner Sandbox Account, **create and configure your OAuth client in the Developer Platform**. "
+            },
+            {
+              "url": "https://docs.datadoghq.com/developers/integrations/oauth_for_integrations/",
+              "quote": "Add your OAuth client details in the Developer Platform. "
+            },
+            {
+              "url": "https://docs.datadoghq.com/developers/integrations/oauth_for_integrations/",
+              "quote": "- Upon submission in the Developer Platform, production client credentials are provided.\n\n"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "downgraded"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "own_account",
+        "time": "minutes",
+        "claim": {
+          "text": "Generate a client secret for testing and store it, since it is shown only once.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://docs.datadoghq.com/developers/integrations/oauth_for_integrations/",
+              "quote": "… Add OAuth details in the Developer Platform: **Click Generate OAuth Client Secret to create credentials for testing**.\n\n"
+            },
+            {
+              "url": "https://docs.datadoghq.com/developers/authorization/",
+              "quote": "Immediately copy and store the client secret securely as it is a confidential password exposed only once upon client creation."
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "unlimited",
+        "time": "unknown",
+        "claim": {
+          "text": "Submit the OAuth client in the Developer Platform to receive production client credentials.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://docs.datadoghq.com/developers/integrations/oauth_for_integrations/",
+              "quote": "- Upon submission in the Developer Platform, production client credentials are provided.\n\n"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      }
+    ],
+    "requirements": [
+      {
+        "item": "Datadog Partner Network membership, partner developer organization and listing",
+        "need": "required",
+        "claim": {
+          "text": "The build steps assume you have joined the Datadog Partner Network, have a partner developer organization and have created a listing.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://docs.datadoghq.com/developers/integrations/oauth_for_integrations/",
+              "quote": "## Building an API integration\nThese steps assume you’ve joined the Datadog Partner Network, have access to a partner developer organization, and have..."
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "item": "OAuth implementation and telemetry",
+        "need": "required",
+        "claim": {
+          "text": "API-based integrations must implement OAuth and must submit telemetry to Datadog.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://docs.datadoghq.com/developers/integrations/oauth_for_integrations/",
+              "quote": "# Create an API-based integration\n\n- Your integration must submit telemetry to Datadog.\n- Your integration must implement OAuth for authorization (see..."
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "unreachable"
+        }
+      },
+      {
+        "item": "Minimum scopes",
+        "need": "required",
+        "claim": {
+          "text": "You must select the minimum scopes your integration needs when you add the OAuth details.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://docs.datadoghq.com/developers/integrations/oauth_for_integrations/",
+              "quote": "Select the minimum scopes required for your integration.\n\n"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      }
+    ],
+    "gotchas": [
+      {
+        "text": "OAuth client secrets are shown only once, when the client is created.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.datadoghq.com/developers/authorization/",
+            "quote": "Immediately copy and store the client secret securely as it is a confidential password exposed only once upon client creation."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "If authorization starts outside the integration tile, users without all the required permissions may still complete it, but they are prompted to re-authorize when they return to the tile.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.datadoghq.com/developers/authorization/oauth2_in_datadog/",
+            "quote": "If authorization is initiated from somewhere other than the integration tile, users without all of the required permissions may complete authorization..."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "If a user starts authorization from the integration's external website, the user's site information is not provided.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.datadoghq.com/developers/authorization/oauth2_in_datadog/",
+            "quote": "If a user initiates authorization from the *integration’s external website*, the user’s site information is not provided.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "Datadog's docs describe the dynamic registration endpoint with MCP-client examples, so it may not give you a client for a Composio-style integration.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.datadoghq.com/api/latest/oauth2-client-public/register-an-oauth2-client/",
+            "quote": "# Register an OAuth2 client\n\nRegister an OAuth2 client using the Dynamic Client Registration protocol defined in RFC 7591.\n\n"
+          },
+          {
+            "url": "https://docs.datadoghq.com/api/latest/oauth2-client-public/register-an-oauth2-client/",
+            "quote": "\"client_name\": \"Example MCP Client\",\n\nResponse payload for a successful OAuth2 dynamic client registration as defined by RFC 7591.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "unreachable"
+      }
+    ],
+    "upcoming": [],
+    "blockers": [
+      {
+        "text": "Until an OAuth client is published, it can be authorized only from the partner developer organization where it was created.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.datadoghq.com/developers/integrations/oauth_for_integrations/",
+            "quote": "### Invalid client ID\n\nUntil an OAuth client is published, you can only authorize the client from the partner developer organization it was created in..."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      }
+    ],
+    "agent_can": [
+      {
+        "text": "Datadog has a preview API endpoint for registering an OAuth2 client using RFC 7591 Dynamic Client Registration, which an agent could call.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.datadoghq.com/api/latest/oauth2-client-public/",
+            "quote": "Supports RFC 7591 Dynamic **Client Registration** and management of OAuth2 client scopes restrictions.\n\n"
+          },
+          {
+            "url": "https://docs.datadoghq.com/api/latest/oauth2-client-public/",
+            "quote": "## Register an OAuth2 client → preview\nPOST https://api.ap1.datadoghq.com/api/v2/oauth2/register https://api.ap2.datadoghq.com/api/v2/oauth2/register ..."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      }
+    ]
+  }
+}

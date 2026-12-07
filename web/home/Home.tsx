@@ -1,0 +1,154 @@
+// Home (spec section 8): one input with Turnstile, the generation status, and the library index with two filters.
+import { useEffect, useState, type FormEvent } from 'react';
+import { Link, useNavigate } from 'react-router';
+import list from '../../data/batch/list.json';
+import type { Status } from '../../shared/guide';
+import { DIFFICULTY_LABEL, STATUS_LABEL } from '../lib/labels';
+import Turnstile from '../live/Turnstile';
+import { filterIndex, mergeIndex, type GuideRow, type IndexRow, type ListEntry } from './index';
+
+// The three parts of the library, in the order mergeIndex sorts them.
+const GROUPS = [
+  { badge: 'hand_checked', heading: 'Hand-checked guides' },
+  { badge: 'agent_generated', heading: 'Agent drafts, not hand-checked' },
+  { badge: null, heading: 'Not generated yet' },
+] as const;
+import './home.css';
+
+type SiteStatus = { generation: 'open' | 'paused'; reason: string; turnstile_site_key: string };
+type Filter = Parameters<typeof filterIndex>[1];
+
+export default function Home() {
+  const navigate = useNavigate();
+  const [site, setSite] = useState<SiteStatus | null>(null);
+  const [statusFailed, setStatusFailed] = useState(false);
+  const [rows, setRows] = useState<IndexRow[] | null>(null);
+  const [loadError, setLoadError] = useState('');
+  const [query, setQuery] = useState('');
+  const [token, setToken] = useState('');
+  const [hint, setHint] = useState('');
+  const [filter, setFilter] = useState<Filter>({ difficulty: '', status: '' });
+
+  useEffect(() => {
+    fetch('/api/status')
+      .then((r) => (r.ok ? (r.json() as Promise<SiteStatus>) : Promise.reject(new Error(String(r.status)))))
+      .then(setSite)
+      // Without the status there is no bot check, so a new guide would be refused. Library guides still load.
+      .catch(() => setStatusFailed(true));
+    fetch('/api/guides')
+      .then((r) => (r.ok ? (r.json() as Promise<GuideRow[]>) : Promise.reject(new Error(String(r.status)))))
+      .then((guides) => setRows(mergeIndex(guides, list as ListEntry[])))
+      .catch(() => {
+        setLoadError('Could not load the library. Reload the page to try again.');
+        setRows(mergeIndex([], list as ListEntry[]));
+      });
+  }, []);
+
+  const submit = (e: FormEvent) => {
+    e.preventDefault();
+    const q = query.trim();
+    if (!q) return setHint('Type an app name or URL.');
+    if (statusFailed) return setHint('The bot check did not load, so new guides cannot start. Reload the page to try again.');
+    if (!site) return setHint('Wait a moment for the page to finish loading, then try again.');
+    if (site?.turnstile_site_key && !token) return setHint('Wait a moment for the bot check below to finish, then try again.');
+    navigate(`/new?q=${encodeURIComponent(q)}`, { state: { turnstile: token } });
+  };
+
+  const shown = rows ? filterIndex(rows, filter) : [];
+  return (
+    <>
+      <h1>OAuth app readiness guides</h1>
+      <p className="intro">How hard and how slow it is to get your own OAuth app approved at a provider, what an agent can do, and what to use on Composio today.</p>
+
+      {site?.generation === 'paused' && (
+        <p className="notice" role="status">
+          New guides are paused: {site.reason || 'the daily spending cap is reached.'} Guides in the library still load.
+        </p>
+      )}
+      <form className="ask" role="search" onSubmit={submit}>
+        <label htmlFor="q">App name or URL</label>
+        <div className="ask-row">
+          <input id="q" name="q" type="text" maxLength={100} autoComplete="off" spellCheck={false} value={query} onChange={(e) => setQuery(e.target.value)} />
+          <button type="submit">Get the guide</button>
+        </div>
+        <p className="hint" role="status">
+          {hint}
+        </p>
+        {site?.turnstile_site_key && <Turnstile siteKey={site.turnstile_site_key} onToken={setToken} />}
+      </form>
+
+      <section aria-labelledby="library-heading">
+        <h2 id="library-heading">Library</h2>
+        <div className="filters">
+          <label>
+            Difficulty{' '}
+            <select value={filter.difficulty} onChange={(e) => setFilter({ ...filter, difficulty: e.target.value as Filter['difficulty'] })}>
+              <option value="">Any</option>
+              {Object.entries(DIFFICULTY_LABEL).map(([k, v]) => (
+                <option key={k} value={k}>
+                  {v}
+                </option>
+              ))}
+            </select>
+          </label>
+          <label>
+            Composio status{' '}
+            <select value={filter.status} onChange={(e) => setFilter({ ...filter, status: e.target.value as Status | '' })}>
+              <option value="">Any</option>
+              {Object.entries(STATUS_LABEL).map(([k, v]) => (
+                <option key={k} value={k}>
+                  {v}
+                </option>
+              ))}
+            </select>
+          </label>
+        </div>
+        {loadError && <p role="alert">{loadError}</p>}
+        {!rows ? (
+          <p>Loading…</p>
+        ) : (
+          <div className="table-wrap" tabIndex={0} role="region" aria-labelledby="library-caption">
+            <table>
+              <caption id="library-caption">
+                {shown.length} of {rows.length} apps
+              </caption>
+              <thead>
+                <tr>
+                  <th scope="col">App</th>
+                  <th scope="col">Guide</th>
+                  <th scope="col">Difficulty</th>
+                  <th scope="col">Composio</th>
+                  <th scope="col">Verified</th>
+                </tr>
+              </thead>
+              {GROUPS.map(({ badge, heading }) => {
+                const group = shown.filter((r) => r.badge === badge);
+                return group.length === 0 ? null : (
+              <tbody key={heading}>
+                <tr>
+                  <th scope="rowgroup" colSpan={5}>
+                    <span>{heading}</span>
+                  </th>
+                </tr>
+                {group.map((r) => (
+                  <tr key={r.slug}>
+                    <th scope="row">{r.verified ? <Link to={`/g/${r.slug}`}>{r.app}</Link> : r.app}</th>
+                    <td>{r.verified ? r.guide : <Link to={`/new?q=${encodeURIComponent(r.app)}`}>
+                          {r.guide}
+                          <span className="visually-hidden"> for {r.app}</span>
+                        </Link>}</td>
+                    <td>{r.difficulty ? DIFFICULTY_LABEL[r.difficulty] : 'Not known yet'}</td>
+                    <td>{STATUS_LABEL[r.composio_status]}</td>
+                    <td>{r.verified ? `${r.verified.n} of ${r.verified.m}` : ''}</td>
+                  </tr>
+                ))}
+              </tbody>
+                );
+              })}
+            </table>
+          </div>
+        )}
+      </section>
+    </>
+  );
+}

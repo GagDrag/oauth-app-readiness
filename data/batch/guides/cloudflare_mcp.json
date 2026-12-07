@@ -1,0 +1,312 @@
+{
+  "meta": {
+    "schema_version": 1,
+    "slug": "cloudflare_mcp",
+    "app": "Cloudflare MCP",
+    "toolkit": "cloudflare_mcp",
+    "composio_status": "no_app",
+    "badge": "agent_generated",
+    "checked_on": "2026-12-07",
+    "not_found": [
+      {
+        "section": "own_account",
+        "what": "Any OAuth app registration for Cloudflare MCP, including stages and timing. The docs found show only dynamic client registration or API tokens, with no provider-side app to register.",
+        "checked": [
+          "https://docs.composio.dev/toolkits/cloudflare_mcp.md",
+          "https://developers.cloudflare.com/agents/model-context-protocol/cloudflare/servers-for-cloudflare/"
+        ]
+      },
+      {
+        "section": "limited",
+        "what": "Any capped, warned or throttled stage for outside users.",
+        "checked": [
+          "https://developers.cloudflare.com/agents/model-context-protocol/cloudflare/servers-for-cloudflare/"
+        ]
+      },
+      {
+        "section": "unlimited",
+        "what": "Any review, verification or security assessment, its cost or its duration.",
+        "checked": [
+          "https://developers.cloudflare.com/agents/model-context-protocol/cloudflare/servers-for-cloudflare/"
+        ]
+      },
+      {
+        "section": "traction_gate",
+        "what": "Any traction gate, marketplace listing requirement or customer-side admin approval.",
+        "checked": [
+          "https://developers.cloudflare.com/agents/model-context-protocol/cloudflare/servers-for-cloudflare/"
+        ]
+      },
+      {
+        "section": "scopes",
+        "what": "The default scopes Composio requests. The toolkit page does not list any, and the Cloudflare docs say the user selects permissions at authorization.",
+        "checked": [
+          "https://docs.composio.dev/toolkits/cloudflare_mcp.md",
+          "https://developers.cloudflare.com/agents/model-context-protocol/cloudflare/servers-for-cloudflare/"
+        ]
+      }
+    ],
+    "field_notes": [],
+    "official_domains": [
+      "developers.cloudflare.com",
+      "api.cloudflare.com",
+      "dash.cloudflare.com",
+      "docs.composio.dev"
+    ],
+    "run": {
+      "model": "claude-sonnet-5-5",
+      "cost_usd": 0.0872109,
+      "seconds": 20
+    }
+  },
+  "body": {
+    "summary": {
+      "text": "Cloudflare's hosted MCP servers send users to Cloudflare to authorize via OAuth. The research found no provider-side OAuth app to register, and Composio-managed OAuth is not available.",
+      "level": "unverified",
+      "sources": [
+        {
+          "url": "https://developers.cloudflare.com/agents/model-context-protocol/cloudflare/servers-for-cloudflare/",
+          "quote": "When you connect, you will be **redirected to Cloudflare to authorize via OAuth** and select the permissions to grant to your agent.\n\n"
+        },
+        {
+          "url": "https://docs.composio.dev/toolkits/cloudflare_mcp.md",
+          "quote": "- **Category:** developer tools\n- **Auth:** DCR_OAUTH\n- **Composio-managed OAuth available?** No\n- **Tools:** 3\n- **Triggers:** 0\n- **Slug:** `CLOUDFLARE_MCP`\n- **Version:** 20261018_00\n\n## Tools\n\n### Docs\n\n**Slug:** `CLOUDFLARE_MCP_DOCS`\n\nSearch the Cloudflare documentation.\n\n\t\t"
+        }
+      ],
+      "checked_on": "2026-12-07",
+      "verify": "downgraded"
+    },
+    "tracks": [
+      {
+        "name": "Hosted MCP with OAuth (DCR)",
+        "scopes": [],
+        "difficulty": "self_serve",
+        "cost_to_unlimited": "unknown",
+        "stages": {
+          "own_account": {
+            "band": "unknown",
+            "time": {
+              "text": "unknown",
+              "level": "unverified",
+              "sources": [],
+              "checked_on": "2026-12-07",
+              "verify": "no_source"
+            },
+            "conditions": []
+          },
+          "limited": {
+            "band": "unknown",
+            "time": {
+              "text": "unknown",
+              "level": "unverified",
+              "sources": [],
+              "checked_on": "2026-12-07",
+              "verify": "no_source"
+            },
+            "conditions": []
+          },
+          "unlimited": {
+            "band": "unknown",
+            "time": {
+              "text": "unknown",
+              "level": "unverified",
+              "sources": [],
+              "checked_on": "2026-12-07",
+              "verify": "no_source"
+            },
+            "conditions": []
+          }
+        },
+        "traction_gate": []
+      },
+      {
+        "name": "API token as bearer token",
+        "scopes": [],
+        "difficulty": "self_serve",
+        "cost_to_unlimited": "unknown",
+        "stages": {
+          "own_account": {
+            "band": "minutes",
+            "time": {
+              "text": "No registration or review: a human creates an API token in the Cloudflare dashboard",
+              "level": "unverified",
+              "sources": [
+                {
+                  "url": "https://developers.cloudflare.com/agents/model-context-protocol/cloudflare/servers-for-cloudflare/",
+                  "quote": "For CI/CD or automation, you can create a Cloudflare API token ↗︎ with the permissions you need and pass it as a bearer token in the Authorization hea..."
+                }
+              ],
+              "checked_on": "2026-12-07",
+              "verify": "downgraded"
+            },
+            "conditions": []
+          },
+          "limited": {
+            "band": "unknown",
+            "time": {
+              "text": "unknown",
+              "level": "unverified",
+              "sources": [],
+              "checked_on": "2026-12-07",
+              "verify": "no_source"
+            },
+            "conditions": []
+          },
+          "unlimited": {
+            "band": "unknown",
+            "time": {
+              "text": "unknown",
+              "level": "unverified",
+              "sources": [],
+              "checked_on": "2026-12-07",
+              "verify": "no_source"
+            },
+            "conditions": []
+          }
+        },
+        "traction_gate": []
+      }
+    ],
+    "composio": {
+      "today": {
+        "text": "The Composio toolkit page lists the auth type as DCR_OAUTH and says Composio-managed OAuth is not available. Use the default redirect URI from the auth fields on Composio's toolkit page and confirm the auth config form shows the same one.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/cloudflare_mcp.md",
+            "quote": "- **Category:** developer tools\n- **Auth:** DCR_OAUTH\n- **Composio-managed OAuth available?** No\n- **Tools:** 3\n- **Triggers:** 0\n- **Slug:** `CLOUDFLARE_MCP`\n- **Version:** 20261018_00\n\n## Tools\n\n### Docs\n\n**Slug:** `CLOUDFLARE_MCP_DOCS`\n\nSearch the Cloudflare documentation.\n\n\t\t"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "downgraded"
+      },
+      "move_when": {
+        "text": "Cloudflare docs say you can skip OAuth for automation by passing a Cloudflare API token as a bearer token.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://developers.cloudflare.com/agents/model-context-protocol/cloudflare/servers-for-cloudflare/",
+            "quote": "For CI/CD or automation, you can create a Cloudflare API token ↗︎ with the permissions you need and pass it as a bearer token in the Authorization hea..."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      "own_vs_managed": {
+        "text": "Composio-managed OAuth is not available, so there is no managed app to compare against.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/cloudflare_mcp.md",
+            "quote": "- **Category:** developer tools\n- **Auth:** DCR_OAUTH\n- **Composio-managed OAuth available?** No\n- **Tools:** 3\n- **Triggers:** 0\n- **Slug:** `CLOUDFLARE_MCP`\n- **Version:** 20261018_00\n\n## Tools\n\n### Docs\n\n**Slug:** `CLOUDFLARE_MCP_DOCS`\n\nSearch the Cloudflare documentation.\n\n\t\t"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "downgraded"
+      }
+    },
+    "cost": [],
+    "listing": [],
+    "customer_approval": [],
+    "steps": [
+      {
+        "actor": "you",
+        "stage": "own_account",
+        "time": "unknown",
+        "claim": {
+          "text": "A human must first create the API token in the Cloudflare dashboard.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://developers.cloudflare.com/agents/model-context-protocol/cloudflare/servers-for-cloudflare/",
+              "quote": "For CI/CD or automation, you can create a Cloudflare API token ↗︎ with the permissions you need and pass it as a bearer token in the Authorization hea..."
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "actor": "agent",
+        "stage": "own_account",
+        "time": "minutes",
+        "claim": {
+          "text": "An agent can use the API token as a bearer token with no console OAuth app registration.",
+          "level": "unverified",
+          "sources": [
+            {
+              "url": "https://developers.cloudflare.com/agents/model-context-protocol/cloudflare/servers-for-cloudflare/",
+              "quote": "For CI/CD or automation, you can create a Cloudflare API token ↗︎ with the permissions you need and pass it as a bearer token in the Authorization hea..."
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "downgraded"
+        }
+      }
+    ],
+    "requirements": [
+      {
+        "item": "Cloudflare API token (user or account token)",
+        "need": "depends",
+        "claim": {
+          "text": "Both user tokens and account tokens are supported for the bearer-token route.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://developers.cloudflare.com/agents/model-context-protocol/cloudflare/servers-for-cloudflare/",
+              "quote": "Both user tokens and account tokens are supported."
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      }
+    ],
+    "gotchas": [
+      {
+        "text": "Cloudflare's MCP server portals use a shared callback URL when an upstream MCP server is configured with manual OAuth credentials.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://developers.cloudflare.com/cloudflare-one/access-controls/ai-controls/mcp-portals/",
+            "quote": "#### Shared Cloudflare callback URL\nWhen you configure an MCP server with manual OAuth credentials in the dashboard, Cloudflare uses the following sha..."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "The Composio toolkit has 3 tools (Docs, Execute, Search) and no triggers.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/cloudflare_mcp.md",
+            "quote": "** No\n- **Tools:** 3\n- **Triggers:** 0\n- **Slug:** `CLOUDFLARE_MCP`\n- **Version:** 20261018_00\n\n## Tools\n\n### Docs\n\n**Slug:** `CLOUDFLARE_MCP_DOCS`\n\nSearch the Cloudflare documentation.\n\n\t\t"
+          },
+          {
+            "url": "https://docs.composio.dev/toolkits/cloudflare_mcp.md",
+            "quote": "#### Input Parameters\n\n| Parameter | Type | Required | Description |\n|-----------|------|----------|-------------|\n| `query` | string | Yes | Cloudflare documentation search query |\n\n#### Output\n\n| Parameter | Type | Required | Description |\n|-----------|------|----------|-------------|\n| `results` | array | Yes |  |\n\n### Execute\n\n**Slug:** `CLOUDFLARE_MCP_EXECUTE`\n\nExecute JavaScript code that can read, create, update, or delete resources through the Cloudflare API. "
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "downgraded"
+      }
+    ],
+    "upcoming": [],
+    "blockers": [],
+    "agent_can": [
+      {
+        "text": "An agent can use an API token as a bearer token with no console OAuth app registration, though a human must first create the token in the Cloudflare dashboard.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://developers.cloudflare.com/agents/model-context-protocol/cloudflare/servers-for-cloudflare/",
+            "quote": "For CI/CD or automation, you can create a Cloudflare API token ↗︎ with the permissions you need and pass it as a bearer token in the Authorization hea..."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "downgraded"
+      }
+    ]
+  }
+}

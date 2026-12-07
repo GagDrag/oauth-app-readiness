@@ -1,0 +1,467 @@
+{
+  "meta": {
+    "schema_version": 1,
+    "slug": "todoist",
+    "app": "Todoist",
+    "toolkit": "todoist",
+    "composio_status": "managed",
+    "badge": "agent_generated",
+    "checked_on": "2026-12-07",
+    "not_found": [
+      {
+        "section": "composio",
+        "what": "The default scopes Composio requests for Todoist. The fetched page was cut off before any auth section.",
+        "checked": [
+          "https://docs.composio.dev/toolkits/todoist.md"
+        ]
+      },
+      {
+        "section": "customer_approval",
+        "what": "Any admin approval in the customer's organisation before the app can connect.",
+        "checked": [
+          "https://developer.todoist.com/guides/?_ga=2.233325342.1285423824.1639201551-632316327.1635856797"
+        ]
+      },
+      {
+        "section": "traction_gate",
+        "what": "Any install or customer count needed before a review. The official guide mentions none.",
+        "checked": [
+          "https://developer.todoist.com/guides/?_ga=2.233325342.1285423824.1639201551-632316327.1635856797"
+        ]
+      },
+      {
+        "section": "cost",
+        "what": "Any fee for app registration or certification. The guide says only that the APIs are free to use.",
+        "checked": [
+          "https://developer.todoist.com/guides/?_ga=2.233325342.1285423824.1639201551-632316327.1635856797"
+        ]
+      },
+      {
+        "section": "limited",
+        "what": "The numeric maximum token limit per app.",
+        "checked": [
+          "https://developer.todoist.com/guides/?_ga=2.233325342.1285423824.1639201551-632316327.1635856797"
+        ]
+      },
+      {
+        "section": "upcoming",
+        "what": "Dated upcoming changes to Todoist OAuth.",
+        "checked": [
+          "https://developer.todoist.com/guides/?_ga=2.233325342.1285423824.1639201551-632316327.1635856797"
+        ]
+      },
+      {
+        "section": "requirements",
+        "what": "Domain verification or business verification requirements for OAuth apps.",
+        "checked": [
+          "https://developer.todoist.com/guides/?_ga=2.233325342.1285423824.1639201551-632316327.1635856797"
+        ]
+      }
+    ],
+    "field_notes": [],
+    "official_domains": [
+      "developer.todoist.com",
+      "app.todoist.com",
+      "todoist.com",
+      "api.todoist.com",
+      "docs.composio.dev"
+    ],
+    "run": {
+      "model": "claude-sonnet-5-5",
+      "cost_usd": 0.16812349999999998,
+      "seconds": 38.4
+    }
+  },
+  "body": {
+    "summary": {
+      "text": "Todoist has no review or verification gate before outside users can connect. You create an app in the App Management Console, set a redirect URL, and get a Client ID and Client Secret.",
+      "level": "unverified",
+      "sources": [
+        {
+          "url": "https://developer.todoist.com/guides/?_ga=2.233325342.1285423824.1639201551-632316327.1635856797",
+          "quote": "OAuth\nExternal applications can obtain a user authorized API token via the OAuth2\nprotocol. Before getting started, developers need to create their applications\nin the App Management Console and configure a valid OAuth\nredirect URL. A registered Todoist application is assigned a unique Client ID\nand Client Secret which are needed for the OAuth2 flow.\n"
+        }
+      ],
+      "checked_on": "2026-12-07",
+      "verify": "downgraded"
+    },
+    "tracks": [
+      {
+        "name": "Todoist OAuth app (all documented scopes)",
+        "scopes": [
+          "task:add",
+          "data:read",
+          "data:read_write",
+          "data:delete",
+          "project:delete"
+        ],
+        "difficulty": "self_serve",
+        "cost_to_unlimited": "unknown",
+        "stages": {
+          "own_account": {
+            "band": "minutes",
+            "time": {
+              "text": "No review: the same registered app works straight away with the console credentials",
+              "level": "unverified",
+              "sources": [
+                {
+                  "url": "https://developer.todoist.com/guides/?_ga=2.233325342.1285423824.1639201551-632316327.1635856797",
+                  "quote": "A registered Todoist application is assigned a unique Client ID\nand Client Secret which are needed for the OAuth2 flow.\n"
+                }
+              ],
+              "checked_on": "2026-12-07",
+              "verify": "downgraded"
+            },
+            "conditions": []
+          },
+          "limited": {
+            "band": "not_applicable",
+            "time": {
+              "text": "No separate limited stage: any Todoist user can authorize a registered app with no approval step",
+              "level": "unverified",
+              "sources": [
+                {
+                  "url": "https://developer.todoist.com/guides/?_ga=2.233325342.1285423824.1639201551-632316327.1635856797",
+                  "quote": "Step 1: Authorization request\nAn example of the URL to the authorization endpoint:\nhttps://todoist.com/oauth/authorize?client_id=0123456789abcdef&scope=data:read,data:delete&state=secretstring\nRedirect users to the authorization URL at the endpoint\nhttps://todoist.com/oauth/authorize, with the specified request parameters.\n"
+                },
+                {
+                  "url": "https://developer.todoist.com/guides/?_ga=2.233325342.1285423824.1639201551-632316327.1635856797",
+                  "quote": "|\nStep 2: Redirection to your application site\nWhen the user grants your authorization request, the user will be redirected to\nthe redirect URL configured for your application. "
+                },
+                {
+                  "url": "https://developer.todoist.com/guides/?_ga=2.233325342.1285423824.1639201551-632316327.1635856797",
+                  "quote": "A registered Todoist application is assigned a unique Client ID\nand Client Secret which are needed for the OAuth2 flow.\n"
+                }
+              ],
+              "checked_on": "2026-12-07",
+              "verify": "downgraded"
+            },
+            "conditions": [
+              {
+                "text": "An app that exceeds the maximum token limit, or is suspended for abuse, gets an invalid_application_status error redirect. The guide does not state the limit as a number.",
+                "level": "docs",
+                "sources": [
+                  {
+                    "url": "https://developer.todoist.com/guides/?_ga=2.233325342.1285423824.1639201551-632316327.1635856797",
+                    "quote": "|\n| Invalid Application Status | When your application exceeds the maximum token limit or when your application is being suspended due to abuse, Todoist will redirect the user to the configured redirect URI with the error parameter: http://example.com?error=invalid_application_status. "
+                  }
+                ],
+                "checked_on": "2026-12-07",
+                "verify": "confirmed"
+              }
+            ]
+          },
+          "unlimited": {
+            "band": "minutes",
+            "time": {
+              "text": "No review: any Todoist user can authorize a registered app through the standard authorization-code flow",
+              "level": "unverified",
+              "sources": [
+                {
+                  "url": "https://developer.todoist.com/guides/?_ga=2.233325342.1285423824.1639201551-632316327.1635856797",
+                  "quote": "Step 1: Authorization request\nAn example of the URL to the authorization endpoint:\nhttps://todoist.com/oauth/authorize?client_id=0123456789abcdef&scope=data:read,data:delete&state=secretstring\nRedirect users to the authorization URL at the endpoint\nhttps://todoist.com/oauth/authorize, with the specified request parameters.\n"
+                },
+                {
+                  "url": "https://developer.todoist.com/guides/?_ga=2.233325342.1285423824.1639201551-632316327.1635856797",
+                  "quote": "|\nStep 2: Redirection to your application site\nWhen the user grants your authorization request, the user will be redirected to\nthe redirect URL configured for your application. "
+                },
+                {
+                  "url": "https://developer.todoist.com/guides/?_ga=2.233325342.1285423824.1639201551-632316327.1635856797",
+                  "quote": "OAuth\nExternal applications can obtain a user authorized API token via the OAuth2\nprotocol. Before getting started, developers need to create their applications\nin the App Management Console and configure a valid OAuth\nredirect URL. A registered Todoist application is assigned a unique Client ID\nand Client Secret which are needed for the OAuth2 flow.\n"
+                }
+              ],
+              "checked_on": "2026-12-07",
+              "verify": "downgraded"
+            },
+            "conditions": []
+          }
+        },
+        "traction_gate": []
+      }
+    ],
+    "composio": {
+      "today": {
+        "text": "Composio-managed OAuth is available for the Todoist toolkit, so use the managed app today. For your own app, use the default redirect URI from the auth fields on Composio's toolkit page and confirm the auth config form shows the same one.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/todoist.md",
+            "quote": "---\ncanonical_url: \"https://docs.composio.dev/toolkits/todoist\"\nmarkdown_url: \"https://docs.composio.dev/toolkits/todoist.md\"\nproduct: \"platform\"\nversion: null\nlast_updated: null\n---\n\n# Todoist\n\nTodoist is a task management tool allowing users to create to-do lists, set deadlines, and collaborate on projects with reminders and cross-platform syncing\n\n- **Category:** task management\n- **Auth:** OAUTH2\n- **Composio-managed OAuth available?"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "downgraded"
+      },
+      "move_when": {
+        "text": "Move to your own app only if you need your own app name, branding or app-level control. Todoist registration needs no review.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://developer.todoist.com/guides/?_ga=2.233325342.1285423824.1639201551-632316327.1635856797",
+            "quote": "OAuth\nExternal applications can obtain a user authorized API token via the OAuth2\nprotocol. Before getting started, developers need to create their applications\nin the App Management Console and configure a valid OAuth\nredirect URL. A registered Todoist application is assigned a unique Client ID\nand Client Secret which are needed for the OAuth2 flow.\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "downgraded"
+      },
+      "own_vs_managed": {
+        "text": "Your own app is not easier than the managed app, since Todoist registration is quick and has no review. Moving off the managed app forces every user to reconnect.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://developer.todoist.com/guides/?_ga=2.233325342.1285423824.1639201551-632316327.1635856797",
+            "quote": "OAuth\nExternal applications can obtain a user authorized API token via the OAuth2\nprotocol. Before getting started, developers need to create their applications\nin the App Management Console and configure a valid OAuth\nredirect URL. A registered Todoist application is assigned a unique Client ID\nand Client Secret which are needed for the OAuth2 flow.\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "downgraded"
+      }
+    },
+    "cost": [],
+    "listing": [
+      {
+        "text": "Certification for a listing on Todoist's Integrations Pages is optional.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://developer.todoist.com/guides/?_ga=2.233325342.1285423824.1639201551-632316327.1635856797",
+            "quote": "|\nMarketing your app\nAfter you complete the work on your Todoist integration, you can choose to submit it for certification.\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "Todoist aims to review certification submissions and respond with feedback within ten business days.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://developer.todoist.com/guides/?_ga=2.233325342.1285423824.1639201551-632316327.1635856797",
+            "quote": "We aim to review submissions and respond with any feedback within ten business days.\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "Certification has three parts: a submission review, a technical review that includes a demo video, and a marketing review.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://developer.todoist.com/guides/?_ga=2.233325342.1285423824.1639201551-632316327.1635856797",
+            "quote": "Certification process\nThe certification is composed of:\n- Submission review - Ensuring that the data you submitted to the form will create a solid integration page. "
+          },
+          {
+            "url": "https://developer.todoist.com/guides/?_ga=2.233325342.1285423824.1639201551-632316327.1635856797",
+            "quote": "- Technical review - We will review your demo video and, if necessary, manually test the integration to see if it works as described and that there are no critical bugs that prevent users from having a good user experience.\n- Marketing review - Even though our Integration Pages represent the work of our partners, we still aim to present integrations consistently and might give feedback on, for example, the voice of descriptions. "
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      }
+    ],
+    "customer_approval": [],
+    "steps": [
+      {
+        "actor": "you",
+        "stage": "own_account",
+        "time": "minutes",
+        "claim": {
+          "text": "Register the app by hand in the web App Management Console and set an OAuth redirect URL.",
+          "level": "community",
+          "sources": [
+            {
+              "url": "https://developer.todoist.com/guides/?_ga=2.233325342.1285423824.1639201551-632316327.1635856797",
+              "quote": "OAuth\nExternal applications can obtain a user authorized API token via the OAuth2\nprotocol. Before getting started, developers need to create their applications\nin the App Management Console and configure a valid OAuth\nredirect URL. A registered Todoist application is assigned a unique Client ID\nand Client Secret which are needed for the OAuth2 flow.\n"
+            },
+            {
+              "url": "https://developers.frontegg.com/agen-for-work/connectors/marketplace/todoist",
+              "quote": "Navigate to **Settings** → **Integrations** → **Developer** and click **Manage your existing integrations**. "
+            },
+            {
+              "url": "https://developers.frontegg.com/agen-for-work/connectors/marketplace/todoist",
+              "quote": "Click the **Add new integration** button to create a new OAuth application.\n\n"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "own_account",
+        "time": "minutes",
+        "claim": {
+          "text": "Copy the Client ID and Client Secret from the console.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://developer.todoist.com/guides/?_ga=2.233325342.1285423824.1639201551-632316327.1635856797",
+              "quote": "OAuth\nExternal applications can obtain a user authorized API token via the OAuth2\nprotocol. Before getting started, developers need to create their applications\nin the App Management Console and configure a valid OAuth\nredirect URL. A registered Todoist application is assigned a unique Client ID\nand Client Secret which are needed for the OAuth2 flow.\n"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "actor": "agent",
+        "stage": "unlimited",
+        "time": "minutes",
+        "claim": {
+          "text": "The token exchange and authorization flow can be scripted over HTTP.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://developer.todoist.com/guides/?_ga=2.233325342.1285423824.1639201551-632316327.1635856797",
+              "quote": "Step 3: Token exchange\nAn example of exchanging the token:\n$ curl \"https://todoist.com/oauth/access_token\" \\\n-d \"client_id=0123456789abcdef\" \\\n-d \"client_secret=secret\" \\\n-d \"code=abcdef\" \\\n-d \"redirect_uri=https://example.com\"\nOn success, Todoist returns HTTP 200 with token in JSON object format:\n{\n\"access_token\": \"0123456789abcdef0123456789abcdef01234567\",\n\"token_type\": \"Bearer\"\n}\nOnce you have the authorization code, you can exchange it for the access token\nby sending a POST request to the following endpoint:\nhttps://todoist.com/oauth/access_token.\n"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "listing",
+        "time": "ten business days target for feedback",
+        "claim": {
+          "text": "Optionally submit for certification to be listed on the Integrations Pages.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://developer.todoist.com/guides/?_ga=2.233325342.1285423824.1639201551-632316327.1635856797",
+              "quote": "|\nMarketing your app\nAfter you complete the work on your Todoist integration, you can choose to submit it for certification.\n"
+            },
+            {
+              "url": "https://developer.todoist.com/guides/?_ga=2.233325342.1285423824.1639201551-632316327.1635856797",
+              "quote": "We aim to review submissions and respond with any feedback within ten business days.\n"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      }
+    ],
+    "requirements": [
+      {
+        "item": "Privacy policy",
+        "need": "depends",
+        "claim": {
+          "text": "Certification requires a privacy policy that does not sell or share users' data with third parties without their consent. Links must be HTTPS.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://developer.todoist.com/guides/?_ga=2.233325342.1285423824.1639201551-632316327.1635856797",
+              "quote": "- All links provided are HTTPS enabled to ensure the security of our users. "
+            },
+            {
+              "url": "https://developer.todoist.com/guides/?_ga=2.233325342.1285423824.1639201551-632316327.1635856797",
+              "quote": "- Your privacy policy ensures you will not sell or share our users' data with any third parties without their consent.\n"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "item": "Certification form assets",
+        "need": "depends",
+        "claim": {
+          "text": "The certification form asks for a marketing description, installation instructions, links to your website and privacy policy, an app icon and screenshots.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://developer.todoist.com/guides/?_ga=2.233325342.1285423824.1639201551-632316327.1635856797",
+              "quote": "Just add a marketing description, installation instructions, and links to your website and privacy policy.\nWe'll also ask you for some images, in the following format:\n- Your app icon, in JPG format on a white background. "
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      }
+    ],
+    "gotchas": [
+      {
+        "text": "Todoist's brand rules say \"Todoist\" must not be the first word in your app name. Your description must state the app is not created by, affiliated with or supported by Doist.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://developer.todoist.com/guides/?_ga=2.233325342.1285423824.1639201551-632316327.1635856797",
+            "quote": "In addition, please take note of the following:\n- \"Todoist\" should not be the first word in your application's name. "
+          },
+          {
+            "url": "https://developer.todoist.com/guides/?_ga=2.233325342.1285423824.1639201551-632316327.1635856797",
+            "quote": "- You must clearly state that your application is \"not created by, affiliated with, or supported by Doist\" in your application description.\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "data:read_write includes the task:add and data:read scopes.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://developer.todoist.com/guides/?_ga=2.233325342.1285423824.1639201551-632316327.1635856797",
+            "quote": "This scope includes task:add and data:read scopes. "
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "The current API reference has an access_level=read_only authorization parameter, which reduces data:read_write to data:read.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://developer.todoist.com/guides/?_ga=2.233325342.1285423824.1639201551-632316327.1635856797",
+            "quote": "\"scope\": \"data:read_write\"\n\n\"scope\": \"data:read_write\"\n\nhttps://app.todoist.com/oauth/authorize?client_id=tdd_0123456789abcdef&scope=data:read_write&s..."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "downgraded"
+      },
+      {
+        "text": "A third-party guide says data:read_write covers tasks, projects, labels and filters across the whole account, with no per-project or per-workspace narrowing.",
+        "level": "community",
+        "sources": [
+          {
+            "url": "https://www.scalekit.com/blog/todoist-mcp-vs-api",
+            "quote": "Everything above it is coarse: data:read_write covers tasks, projects, labels and filters across the entire account, with no per-project or per-worksp..."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "unreachable"
+      },
+      {
+        "text": "A third-party guide says newly created Todoist apps issue refresh tokens by default and access tokens expire after one hour.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://docs.alterauth.com/reference/oauth-providers/todoist/",
+            "quote": "## Available Scopes\nSection titled “Available Scopes”\n\n| task:add | Create new tasks in Todoist |\n| data:read | Read all Todoist data including tasks,..."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "disputed"
+      }
+    ],
+    "upcoming": [],
+    "blockers": [],
+    "agent_can": [
+      {
+        "text": "After registration, the token exchange and the authorization flow can be scripted over HTTP.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://developer.todoist.com/guides/?_ga=2.233325342.1285423824.1639201551-632316327.1635856797",
+            "quote": "Step 3: Token exchange\nAn example of exchanging the token:\n$ curl \"https://todoist.com/oauth/access_token\" \\\n-d \"client_id=0123456789abcdef\" \\\n-d \"client_secret=secret\" \\\n-d \"code=abcdef\" \\\n-d \"redirect_uri=https://example.com\"\nOn success, Todoist returns HTTP 200 with token in JSON object format:\n{\n\"access_token\": \"0123456789abcdef0123456789abcdef01234567\",\n\"token_type\": \"Bearer\"\n}\nOnce you have the authorization code, you can exchange it for the access token\nby sending a POST request to the following endpoint:\nhttps://todoist.com/oauth/access_token.\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      }
+    ]
+  }
+}

@@ -10,7 +10,13 @@
 node_modules/
 dist/
 .wrangler/
+.vercel/
 *.log
+playwright-report/
+test-results/
+
+# raw API streams from scripts/record.ts (--raw); keep them outside the repo, never commit them
+raw-*.jsonl
 
 # master's private working notes (decisions live in docs/adr/)
 memory.md

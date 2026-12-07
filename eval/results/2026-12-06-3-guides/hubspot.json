@@ -1,0 +1,797 @@
+{
+  "meta": {
+    "schema_version": 1,
+    "slug": "hubspot",
+    "app": "HubSpot",
+    "toolkit": "hubspot",
+    "composio_status": "managed_caveat",
+    "badge": "agent_generated",
+    "checked_on": "2026-12-06",
+    "not_found": [
+      {
+        "section": "cost",
+        "what": "A fee for the HubSpot listing review, or any statement that it is free, in HubSpot's own docs",
+        "checked": [
+          "https://developers.hubspot.com/docs/apps/developer-platform/list-apps/listing-your-app/app-marketplace-listing-requirements"
+        ]
+      },
+      {
+        "section": "customer_approval",
+        "what": "HubSpot's own docs on which customer-side admin permission is needed to install an app",
+        "checked": [
+          "https://developers.hubspot.com/docs/apps/developer-platform/build-apps/manage-apps-in-hubspot"
+        ]
+      },
+      {
+        "section": "own_account",
+        "what": "How long it takes from the start to get a working own-account HubSpot app",
+        "checked": [
+          "https://developers.hubspot.com/docs/apps/developer-platform/build-apps/manage-apps-in-hubspot"
+        ]
+      }
+    ],
+    "field_notes": [],
+    "official_domains": [
+      "developers.hubspot.com",
+      "knowledge.hubspot.com",
+      "community.hubspot.com",
+      "docs.composio.dev"
+    ],
+    "run": {
+      "model": "claude-sonnet-5-5",
+      "cost_usd": 0.29316600000000004,
+      "seconds": 70
+    }
+  },
+  "body": {
+    "summary": {
+      "text": "A HubSpot marketplace OAuth app you create yourself can be installed in up to 25 accounts without a listing. Unlimited installs need a listing reviewed by the HubSpot Ecosystem Quality team.",
+      "level": "docs",
+      "sources": [
+        {
+          "url": "https://developers.hubspot.com/docs/apps/developer-platform/build-apps/manage-apps-in-hubspot",
+          "quote": "- **Marketplace OAuth app prior to listing:** can be installed in up to 25 accounts (not including developer test accounts).\n- **Marketplace OAuth app..."
+        },
+        {
+          "url": "https://developers.hubspot.com/docs/apps/developer-platform/build-apps/manage-apps-in-hubspot",
+          "quote": "Unlisted OAuth marketplace app distribution settings\n\nUntil your app is reviewed by the HubSpot Ecosystem Quality team and listed on the Marketplace, ..."
+        }
+      ],
+      "checked_on": "2026-12-06",
+      "verify": "confirmed"
+    },
+    "tracks": [
+      {
+        "name": "Marketplace-distribution OAuth app (multi-user)",
+        "scopes": [
+          "Broad CRM scope set (Composio default)",
+          "transactional-email, automation, marketing.campaigns.read and marketing.campaigns.write (optional)"
+        ],
+        "difficulty": "review_for_public_use",
+        "cost_to_unlimited": "unknown",
+        "stages": {
+          "own_account": {
+            "band": "minutes",
+            "time": {
+              "text": "No review stated: the developer account and app are created by you in the HubSpot developer portal",
+              "level": "unverified",
+              "sources": [
+                {
+                  "url": "https://docs.composio.dev/toolkits/hubspot.md",
+                  "quote": "Create a developer account in the [HubSpot developer portal](https://developers.hubspot.com/get-started). HubSpot public apps must belong to a developer account.\n"
+                },
+                {
+                  "url": "https://docs.composio.dev/toolkits/hubspot.md",
+                  "quote": "Create a developer account in the [HubSpot developer portal](https://developers.hubspot.com/get-started). "
+                },
+                {
+                  "url": "https://docs.composio.dev/toolkits/hubspot.md",
+                  "quote": "In the developer account, open **Apps** and click **Create App**.\n\n   "
+                },
+                {
+                  "url": "https://docs.composio.dev/toolkits/hubspot.md",
+                  "quote": "Enter the app name, description, logo, and support information. "
+                },
+                {
+                  "url": "https://docs.composio.dev/toolkits/hubspot.md",
+                  "quote": "Open the **Auth** tab and copy the **Client ID** and **Client Secret**.\n"
+                },
+                {
+                  "url": "https://docs.composio.dev/toolkits/hubspot.md",
+                  "quote": "In **Redirect URLs**, below the credentials, add `https://backend.composio.dev/api/v1/auth-apps/add`. "
+                },
+                {
+                  "url": "https://docs.composio.dev/toolkits/hubspot.md",
+                  "quote": "Enable the scopes your integration needs, marking each as required or optional to match how you'll list it in Composio (see the scope questions below).\n\n"
+                }
+              ],
+              "checked_on": "2026-12-06",
+              "verify": "downgraded"
+            },
+            "conditions": []
+          },
+          "limited": {
+            "band": "minutes",
+            "time": {
+              "text": "No review: an unlisted marketplace app can be installed by outside users under a cap",
+              "level": "docs",
+              "sources": [
+                {
+                  "url": "https://developers.hubspot.com/docs/apps/developer-platform/build-apps/manage-apps-in-hubspot",
+                  "quote": "- **Marketplace OAuth app prior to listing:** can be installed in up to 25 accounts (not including developer test accounts).\n- **Marketplace OAuth app..."
+                },
+                {
+                  "url": "https://community.hubspot.com/t/private-hubspot-app-to-public-listing-not-sure-how-to-get-the-three-required-installations/144646",
+                  "quote": "It will continue to say the app is unverified until you get it reviewed by hubspot (after you have the 3 active installs) so that’s no problem; it’s j..."
+                }
+              ],
+              "checked_on": "2026-12-06",
+              "verify": "confirmed"
+            },
+            "conditions": [
+              {
+                "text": "Without a listing, a HubSpot marketplace-distribution OAuth app can be installed in up to 25 accounts, not counting developer test accounts. A listed app can be installed in unlimited accounts.",
+                "level": "docs",
+                "sources": [
+                  {
+                    "url": "https://developers.hubspot.com/docs/apps/developer-platform/build-apps/manage-apps-in-hubspot",
+                    "quote": "- **Marketplace OAuth app prior to listing:** can be installed in up to 25 accounts (not including developer test accounts).\n- **Marketplace OAuth app..."
+                  }
+                ],
+                "checked_on": "2026-12-06",
+                "verify": "confirmed"
+              },
+              {
+                "text": "HubSpot grants no manual exceptions or temporary increases to the limits",
+                "level": "docs",
+                "sources": [
+                  {
+                    "url": "https://community.hubspot.com/t5/Developer-Announcements/New-Marketplace-Distribution-App-Install-Limits/m-p/1272038",
+                    "quote": "To set expectations clearly: **we don't grant manual exceptions or temporary increases** to the documented install limits for marketplace or private d..."
+                  }
+                ],
+                "checked_on": "2026-12-06",
+                "verify": "unreachable"
+              },
+              {
+                "text": "The app shows as unverified until HubSpot reviews it; this does not block installs",
+                "level": "docs",
+                "sources": [
+                  {
+                    "url": "https://community.hubspot.com/t/private-hubspot-app-to-public-listing-not-sure-how-to-get-the-three-required-installations/144646",
+                    "quote": "It will continue to say the app is unverified until you get it reviewed by hubspot (after you have the 3 active installs) so that’s no problem; it’s j..."
+                  }
+                ],
+                "checked_on": "2026-12-06",
+                "verify": "unreachable"
+              }
+            ]
+          },
+          "unlimited": {
+            "band": "months",
+            "time": {
+              "text": "Initial review within 10 business days; the whole review and feedback process should take no more than 60 days from when feedback is shared",
+              "level": "docs",
+              "sources": [
+                {
+                  "url": "https://developers.hubspot.com/docs/apps/developer-platform/list-apps/listing-your-app/app-marketplace-listing-requirements",
+                  "quote": "## Review, feedback, and approval\nOnce you submit your listing, the HubSpot Ecosystem Quality team will complete an initial review within 10 business ..."
+                },
+                {
+                  "url": "https://developers.hubspot.com/docs/apps/developer-platform/list-apps/listing-your-app/app-marketplace-listing-requirements",
+                  "quote": "The entire app review and feedback process should take no more than 60 days from the time feedback is shared."
+                }
+              ],
+              "checked_on": "2026-12-06",
+              "verify": "confirmed"
+            },
+            "conditions": [
+              {
+                "text": "Listing reviewed by the HubSpot Ecosystem Quality team",
+                "level": "docs",
+                "sources": [
+                  {
+                    "url": "https://developers.hubspot.com/docs/apps/developer-platform/build-apps/manage-apps-in-hubspot",
+                    "quote": "Unlisted OAuth marketplace app distribution settings\n\nUntil your app is reviewed by the HubSpot Ecosystem Quality team and listed on the Marketplace, ..."
+                  },
+                  {
+                    "url": "https://developers.hubspot.com/docs/apps/developer-platform/list-apps/listing-your-app/app-marketplace-listing-requirements",
+                    "quote": "App listing submissions are manually reviewed by the HubSpot Ecosystem Quality team and will be rejected if they do not meet the criteria outlined bel..."
+                  }
+                ],
+                "checked_on": "2026-12-06",
+                "verify": "confirmed"
+              }
+            ]
+          }
+        },
+        "traction_gate": [
+          {
+            "text": "At least three active, unique installs are needed before a listing can be submitted",
+            "level": "docs",
+            "sources": [
+              {
+                "url": "https://developers.hubspot.com/docs/apps/developer-platform/list-apps/listing-your-app/app-marketplace-listing-requirements",
+                "quote": "- **Installs:** your app must have at least three active, unique installs.\n  "
+              }
+            ],
+            "checked_on": "2026-12-06",
+            "verify": "confirmed"
+          },
+          {
+            "text": "An active install is a unique production account unaffiliated with your organization that showed successful app activity in the past 30 days",
+            "level": "docs",
+            "sources": [
+              {
+                "url": "https://developers.hubspot.com/docs/apps/developer-platform/list-apps/listing-your-app/app-marketplace-listing-requirements",
+                "quote": "- Active installs are the number of unique HubSpot production accounts, unaffiliated with your organization, showing successful app activity within th..."
+              }
+            ],
+            "checked_on": "2026-12-06",
+            "verify": "confirmed"
+          }
+        ]
+      },
+      {
+        "name": "Private-distribution OAuth app",
+        "scopes": [
+          "Scopes enabled in your HubSpot app"
+        ],
+        "difficulty": "self_serve",
+        "cost_to_unlimited": "unknown",
+        "stages": {
+          "own_account": {
+            "band": "minutes",
+            "time": {
+              "text": "No review stated: you create the app in your developer account",
+              "level": "unverified",
+              "sources": [
+                {
+                  "url": "https://docs.composio.dev/toolkits/hubspot.md",
+                  "quote": "Create a developer account in the [HubSpot developer portal](https://developers.hubspot.com/get-started). HubSpot public apps must belong to a developer account.\n"
+                },
+                {
+                  "url": "https://docs.composio.dev/toolkits/hubspot.md",
+                  "quote": "Create a developer account in the [HubSpot developer portal](https://developers.hubspot.com/get-started). "
+                },
+                {
+                  "url": "https://docs.composio.dev/toolkits/hubspot.md",
+                  "quote": "In the developer account, open **Apps** and click **Create App**.\n\n   "
+                },
+                {
+                  "url": "https://docs.composio.dev/toolkits/hubspot.md",
+                  "quote": "Enter the app name, description, logo, and support information. "
+                },
+                {
+                  "url": "https://docs.composio.dev/toolkits/hubspot.md",
+                  "quote": "Open the **Auth** tab and copy the **Client ID** and **Client Secret**.\n"
+                },
+                {
+                  "url": "https://docs.composio.dev/toolkits/hubspot.md",
+                  "quote": "In **Redirect URLs**, below the credentials, add `https://backend.composio.dev/api/v1/auth-apps/add`. "
+                },
+                {
+                  "url": "https://docs.composio.dev/toolkits/hubspot.md",
+                  "quote": "Enable the scopes your integration needs, marking each as required or optional to match how you'll list it in Composio (see the scope questions below).\n\n"
+                }
+              ],
+              "checked_on": "2026-12-06",
+              "verify": "downgraded"
+            },
+            "conditions": []
+          },
+          "limited": {
+            "band": "minutes",
+            "time": {
+              "text": "No review stated: outside accounts can install under a cap",
+              "level": "docs",
+              "sources": [
+                {
+                  "url": "https://developers.hubspot.com/docs/apps/developer-platform/build-apps/manage-apps-in-hubspot",
+                  "quote": "For apps with a private distribution, you can install your app in a maximum of 10 HubSpot accounts.\n\n"
+                }
+              ],
+              "checked_on": "2026-12-06",
+              "verify": "confirmed"
+            },
+            "conditions": [
+              {
+                "text": "Maximum of 10 HubSpot accounts",
+                "level": "docs",
+                "sources": [
+                  {
+                    "url": "https://developers.hubspot.com/docs/apps/developer-platform/build-apps/manage-apps-in-hubspot",
+                    "quote": "For apps with a private distribution, you can install your app in a maximum of 10 HubSpot accounts.\n\n"
+                  }
+                ],
+                "checked_on": "2026-12-06",
+                "verify": "confirmed"
+              },
+              {
+                "text": "A HubSpot community announcement says up to 100 for Solution Partners",
+                "level": "docs",
+                "sources": [
+                  {
+                    "url": "https://community.hubspot.com/t5/Developer-Announcements/New-Marketplace-Distribution-App-Install-Limits/td-p/1203411",
+                    "quote": "- Marketplace apps (unlisted): Up to 25 installs until your app is listed - Marketplace apps (listed): Unlimited installs - Private OAuth apps: Up to ..."
+                  }
+                ],
+                "checked_on": "2026-12-06",
+                "verify": "unreachable"
+              }
+            ]
+          },
+          "unlimited": {
+            "band": "not_applicable",
+            "time": {
+              "text": "Not applicable: private distribution stays capped",
+              "level": "docs",
+              "sources": [
+                {
+                  "url": "https://developers.hubspot.com/docs/apps/developer-platform/build-apps/manage-apps-in-hubspot",
+                  "quote": "For apps with a private distribution, you can install your app in a maximum of 10 HubSpot accounts.\n\n"
+                }
+              ],
+              "checked_on": "2026-12-06",
+              "verify": "confirmed"
+            },
+            "conditions": []
+          }
+        },
+        "traction_gate": []
+      }
+    ],
+    "composio": {
+      "today": {
+        "text": "Use the Composio managed app for now. It still awaits HubSpot approval, so users must accept a \"Connecting an unverified app\" warning.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/hubspot.md",
+            "quote": "HubSpot shows this warning because the default Composio-managed HubSpot OAuth app is still awaiting HubSpot approval. The connection can still work, but HubSpot asks the user to explicitly accept the warning before continuing.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-06",
+        "verify": "confirmed"
+      },
+      "move_when": {
+        "text": "Move to your own app when you need scopes beyond the managed set, or when you need Composio triggers, which need each user's own HubSpot app.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/hubspot.md",
+            "quote": "With Composio-managed HubSpot auth, you can only remove optional scopes that are already available on the Composio-managed HubSpot app.\n\nYou cannot add new scopes to the managed app, and you cannot remove scopes that are non-optional for that managed auth config. "
+          },
+          {
+            "url": "https://docs.composio.dev/toolkits/hubspot.md",
+            "quote": "- **Webhook setup errors:** HubSpot webhooks require a public app with an App ID and Developer API Key. Private or internal apps cannot receive webhooks.\n"
+          },
+          {
+            "url": "https://docs.composio.dev/toolkits/hubspot.md",
+            "quote": "For user HubSpot triggers, `app_id` and developer API key are required because each user needs their own HubSpot app for webhook delivery.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-06",
+        "verify": "downgraded"
+      },
+      "own_vs_managed": {
+        "text": "Your own app lets you change scopes, which the managed app does not. Moving off the managed app forces every user to reconnect.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/hubspot.md",
+            "quote": "With Composio-managed HubSpot auth, you can only remove optional scopes that are already available on the Composio-managed HubSpot app.\n\nYou cannot add new scopes to the managed app, and you cannot remove scopes that are non-optional for that managed auth config. "
+          },
+          {
+            "url": "https://developers.hubspot.com/docs/apps/developer-platform/build-apps/manage-apps-in-hubspot",
+            "quote": "- **Marketplace OAuth app prior to listing:** can be installed in up to 25 accounts (not including developer test accounts).\n- **Marketplace OAuth app..."
+          },
+          {
+            "url": "https://docs.composio.dev/toolkits/hubspot.md",
+            "quote": "After changing scopes, reconnect affected HubSpot accounts. Existing connected accounts keep the scopes granted during the original authorization. "
+          }
+        ],
+        "checked_on": "2026-12-06",
+        "verify": "downgraded"
+      }
+    },
+    "cost": [],
+    "listing": [
+      {
+        "text": "Listing submissions are manually reviewed by the HubSpot Ecosystem Quality team and rejected if they do not meet the criteria.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://developers.hubspot.com/docs/apps/developer-platform/list-apps/listing-your-app/app-marketplace-listing-requirements",
+            "quote": "App listing submissions are manually reviewed by the HubSpot Ecosystem Quality team and will be rejected if they do not meet the criteria outlined bel..."
+          }
+        ],
+        "checked_on": "2026-12-06",
+        "verify": "confirmed"
+      },
+      {
+        "text": "Listing is the only route HubSpot documents for lifting the 25-install cap.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://developers.hubspot.com/changelog/new-marketplace-distribution-app-install-limits",
+            "quote": "> Submit your app for a Marketplace listing, which removes the 25‑install cap on marketplace distribution once your listing is approved.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-06",
+        "verify": "downgraded"
+      },
+      {
+        "text": "App certification is separate from listing and needs at least 60 active unique installs and the app listed for at least six months.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://developers.hubspot.com/docs/apps/developer-platform/list-apps/apply-for-certification/certification-requirements",
+            "quote": "- Your app must be listed in the HubSpot Marketplace for at least six months.\n\n"
+          },
+          {
+            "url": "https://developers.hubspot.com/docs/apps/developer-platform/list-apps/apply-for-certification/certification-requirements",
+            "quote": "- Your app must have at least 60 active, unique installs to qualify for and retain certification.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-06",
+        "verify": "confirmed"
+      }
+    ],
+    "customer_approval": [
+      {
+        "text": "The authorizing user needs HubSpot's App Marketplace Access permission when new scopes are being granted; super admins have it by default (stated by Apideck, a third party).",
+        "level": "community",
+        "sources": [
+          {
+            "url": "https://developers.apideck.com/apis/crm/hubspot/configuration",
+            "quote": "The authorizing user needs HubSpot's **App Marketplace Access** permission (super admins have it by default) when new scopes are being granted."
+          }
+        ],
+        "checked_on": "2026-12-06",
+        "verify": "confirmed"
+      }
+    ],
+    "steps": [
+      {
+        "actor": "you",
+        "stage": "own_account",
+        "time": "unknown",
+        "claim": {
+          "text": "Create the developer account and the app in the HubSpot developer portal, then copy the Client ID and Secret.",
+          "level": "community",
+          "sources": [
+            {
+              "url": "https://docs.composio.dev/toolkits/hubspot.md",
+              "quote": "Create a developer account in the [HubSpot developer portal](https://developers.hubspot.com/get-started). "
+            },
+            {
+              "url": "https://docs.composio.dev/toolkits/hubspot.md",
+              "quote": "In the developer account, open **Apps** and click **Create App**.\n\n   "
+            },
+            {
+              "url": "https://docs.composio.dev/toolkits/hubspot.md",
+              "quote": "Enter the app name, description, logo, and support information. "
+            },
+            {
+              "url": "https://docs.composio.dev/toolkits/hubspot.md",
+              "quote": "Open the **Auth** tab and copy the **Client ID** and **Client Secret**.\n"
+            },
+            {
+              "url": "https://docs.composio.dev/toolkits/hubspot.md",
+              "quote": "In **Redirect URLs**, below the credentials, add `https://backend.composio.dev/api/v1/auth-apps/add`. "
+            },
+            {
+              "url": "https://docs.composio.dev/toolkits/hubspot.md",
+              "quote": "Enable the scopes your integration needs, marking each as required or optional to match how you'll list it in Composio (see the scope questions below).\n\n"
+            }
+          ],
+          "checked_on": "2026-12-06",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "own_account",
+        "time": "unknown",
+        "claim": {
+          "text": "Use the default redirect URI from the auth fields on Composio's toolkit page, and confirm the auth config form shows the same one.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://docs.composio.dev/toolkits/hubspot.md",
+              "quote": "In **Redirect URLs**, below the credentials, add `https://backend.composio.dev/api/v1/auth-apps/add`. It must exactly match the `oauth_redirect_uri` field in your Composio auth config.\n"
+            }
+          ],
+          "checked_on": "2026-12-06",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "own_account",
+        "time": "unknown",
+        "claim": {
+          "text": "Enable in HubSpot every scope Composio requests.",
+          "level": "community",
+          "sources": [
+            {
+              "url": "https://docs.composio.dev/toolkits/hubspot.md",
+              "quote": "Every requested scope must be enabled in your HubSpot app, or HubSpot rejects the authorization. "
+            }
+          ],
+          "checked_on": "2026-12-06",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "actor": "agent",
+        "stage": "limited",
+        "time": "unknown",
+        "claim": {
+          "text": "Create or update the Composio auth config through the Composio API.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://docs.composio.dev/toolkits/hubspot.md",
+              "quote": "If you use the API, pass the fields in the auth config credentials:\n\n```json\n{\n  \"credentials\": {\n    \"scopes\": \"oauth crm.objects.contacts.read\",\n    \"optional_scopes\": \"crm.objects.companies.read crm.objects.deals.read\"\n  }\n}\n```\n\nUse the [Create Auth Config API](/reference/api-reference/auth-configs/postAuthConfigs) to create the auth config, the [Get Auth Config API](/reference/api-reference/auth-configs/getAuthConfigsByNanoid) to inspect what Composio will request, and the [Update Auth Config API](/reference/api-reference/auth-configs/patchAuthConfigsByNanoid) to change the scope fields.\n\n"
+            }
+          ],
+          "checked_on": "2026-12-06",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "actor": "wait",
+        "stage": "limited",
+        "time": "unknown",
+        "claim": {
+          "text": "Gather at least three active, unique installs from unaffiliated production accounts.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://developers.hubspot.com/docs/apps/developer-platform/list-apps/listing-your-app/app-marketplace-listing-requirements",
+              "quote": "- **Installs:** your app must have at least three active, unique installs.\n  "
+            },
+            {
+              "url": "https://developers.hubspot.com/docs/apps/developer-platform/list-apps/listing-your-app/app-marketplace-listing-requirements",
+              "quote": "- Active installs are the number of unique HubSpot production accounts, unaffiliated with your organization, showing successful app activity within th..."
+            }
+          ],
+          "checked_on": "2026-12-06",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "actor": "wait",
+        "stage": "listing",
+        "time": "10 business days for the initial review",
+        "claim": {
+          "text": "After submission HubSpot does an initial review within 10 business days.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://developers.hubspot.com/docs/apps/developer-platform/list-apps/listing-your-app/app-marketplace-listing-requirements",
+              "quote": "## Review, feedback, and approval\nOnce you submit your listing, the HubSpot Ecosystem Quality team will complete an initial review within 10 business ..."
+            },
+            {
+              "url": "https://developers.hubspot.com/docs/apps/developer-platform/list-apps/listing-your-app/app-marketplace-listing-requirements",
+              "quote": "The entire app review and feedback process should take no more than 60 days from the time feedback is shared."
+            }
+          ],
+          "checked_on": "2026-12-06",
+          "verify": "confirmed"
+        }
+      }
+    ],
+    "requirements": [
+      {
+        "item": "OAuth as sole authorization method",
+        "need": "required",
+        "claim": {
+          "text": "OAuth must be the sole authorization method for a listing.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://developers.hubspot.com/docs/apps/developer-platform/list-apps/listing-your-app/app-marketplace-listing-requirements",
+              "quote": "- **Single HubSpot app ID:** your app must authorize API requests with the public HubSpot app ID (and OAuth client ID) associated with your app listin..."
+            },
+            {
+              "url": "https://hubspot.mintlify-auth-docs.com/docs/apps/developer-platform/list-apps/listing-your-app/app-marketplace-listing-requirements",
+              "quote": "# App Marketplace \\| App listing requirements\n## Minimum requirements\n- **OAuth:** your app must use OAuth as its sole authorization method. "
+            },
+            {
+              "url": "https://hubspot.mintlify-auth-docs.com/docs/apps/developer-platform/list-apps/listing-your-app/app-marketplace-listing-requirements",
+              "quote": "- **Terms:** you must review and agree to the terms in HubSpot’s App Partner Program Agreement.\n\n"
+            }
+          ],
+          "checked_on": "2026-12-06",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "item": "App Partner Program Agreement",
+        "need": "required",
+        "claim": {
+          "text": "You must agree to the App Partner Program Agreement.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://developers.hubspot.com/docs/apps/developer-platform/list-apps/listing-your-app/app-marketplace-listing-requirements",
+              "quote": "- **Single HubSpot app ID:** your app must authorize API requests with the public HubSpot app ID (and OAuth client ID) associated with your app listin..."
+            },
+            {
+              "url": "https://hubspot.mintlify-auth-docs.com/docs/apps/developer-platform/list-apps/listing-your-app/app-marketplace-listing-requirements",
+              "quote": "# App Marketplace \\| App listing requirements\n## Minimum requirements\n- **OAuth:** your app must use OAuth as its sole authorization method. "
+            },
+            {
+              "url": "https://hubspot.mintlify-auth-docs.com/docs/apps/developer-platform/list-apps/listing-your-app/app-marketplace-listing-requirements",
+              "quote": "- **Terms:** you must review and agree to the terms in HubSpot’s App Partner Program Agreement.\n\n"
+            }
+          ],
+          "checked_on": "2026-12-06",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "item": "Live listing URLs and clear pricing",
+        "need": "required",
+        "claim": {
+          "text": "All URLs in the listing must lead to live, public, working pages, and the listing must have clear pricing information.",
+          "level": "community",
+          "sources": [
+            {
+              "url": "https://hubspot.mintlify-auth-docs.com/docs/apps/developer-platform/list-apps/listing-your-app/app-marketplace-listing-requirements",
+              "quote": "- All URLs in your App Marketplace listing must lead to live, publicly available, and functional pages.\n  "
+            },
+            {
+              "url": "https://hubspot.mintlify-auth-docs.com/docs/apps/developer-platform/list-apps/listing-your-app/app-marketplace-listing-requirements",
+              "quote": "- *Shared data*, which lets users know how information will flow between your app and HubSpot, must be accurate, up-to-date, and reflect the scopes yo..."
+            },
+            {
+              "url": "https://hubspot.mintlify-auth-docs.com/docs/apps/developer-platform/list-apps/listing-your-app/app-marketplace-listing-requirements",
+              "quote": "- Your App Marketplace listing must contain clear and accurate pricing information:"
+            }
+          ],
+          "checked_on": "2026-12-06",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "item": "Security questionnaire and verified domain",
+        "need": "depends",
+        "claim": {
+          "text": "A third-party guide says a security questionnaire and a verified domain are part of the assessment.",
+          "level": "community",
+          "sources": [
+            {
+              "url": "https://www.spotdev.co.uk/blog/how-to-list-a-saas-product-on-hubspot-app-marketplace",
+              "quote": "## The certification bar is a go-to-market problem too\n\n- **A security questionnaire and assessment** covering OAuth token encryption, access controls..."
+            }
+          ],
+          "checked_on": "2026-12-06",
+          "verify": "unreachable"
+        }
+      }
+    ],
+    "gotchas": [
+      {
+        "text": "Scopes in Composio's scopes field must be Required or Conditionally required in HubSpot; optional_scopes must be Optional in HubSpot.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/hubspot.md",
+            "quote": "- Scopes in Composio `scopes` must be configured in HubSpot as **Required** or **Conditionally required**.\n- Scopes in Composio `optional_scopes` must be configured in HubSpot as **Optional**.\n"
+          }
+        ],
+        "checked_on": "2026-12-06",
+        "verify": "confirmed"
+      },
+      {
+        "text": "After changing scopes, affected accounts must reconnect.",
+        "level": "community",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/hubspot.md",
+            "quote": "After changing scopes, reconnect affected HubSpot accounts. Existing connected accounts keep the scopes granted during the original authorization. "
+          }
+        ],
+        "checked_on": "2026-12-06",
+        "verify": "confirmed"
+      },
+      {
+        "text": "Test installs from developer test accounts do not count toward the install thresholds (stated by Apideck, a third party).",
+        "level": "community",
+        "sources": [
+          {
+            "url": "https://developers.apideck.com/apis/crm/hubspot/configuration",
+            "quote": "\"Active install\" means a unique production account unaffiliated with your organization that has shown app activity recently; your own developer test a..."
+          }
+        ],
+        "checked_on": "2026-12-06",
+        "verify": "confirmed"
+      },
+      {
+        "text": "The Shared data table in a listing must match the scopes requested.",
+        "level": "community",
+        "sources": [
+          {
+            "url": "https://hubspot.mintlify-auth-docs.com/docs/apps/developer-platform/list-apps/listing-your-app/app-marketplace-listing-requirements",
+            "quote": "- All URLs in your App Marketplace listing must lead to live, publicly available, and functional pages.\n  "
+          },
+          {
+            "url": "https://hubspot.mintlify-auth-docs.com/docs/apps/developer-platform/list-apps/listing-your-app/app-marketplace-listing-requirements",
+            "quote": "- *Shared data*, which lets users know how information will flow between your app and HubSpot, must be accurate, up-to-date, and reflect the scopes yo..."
+          },
+          {
+            "url": "https://hubspot.mintlify-auth-docs.com/docs/apps/developer-platform/list-apps/listing-your-app/app-marketplace-listing-requirements",
+            "quote": "- Your App Marketplace listing must contain clear and accurate pricing information:"
+          }
+        ],
+        "checked_on": "2026-12-06",
+        "verify": "confirmed"
+      }
+    ],
+    "upcoming": [
+      {
+        "date": "After October 26, 2026",
+        "claim": {
+          "text": "Listed Marketplace apps that edit their listing must choose an install experience: OAuth with or without partner sign-in, login through a partner site, or no install button.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://developers.hubspot.com/docs/apps/developer-platform/list-apps/understand-app-install-flow",
+              "quote": "After October 26, 2026, all apps listed on the HubSpot Marketplace that wish to make changes to the app listing will be required to select one of seve..."
+            }
+          ],
+          "checked_on": "2026-12-06",
+          "verify": "pending"
+        }
+      }
+    ],
+    "blockers": [
+      {
+        "text": "Without a listing, a HubSpot marketplace-distribution OAuth app can be installed in up to 25 accounts, not counting developer test accounts. A listed app can be installed in unlimited accounts.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://developers.hubspot.com/docs/apps/developer-platform/build-apps/manage-apps-in-hubspot",
+            "quote": "- **Marketplace OAuth app prior to listing:** can be installed in up to 25 accounts (not including developer test accounts).\n- **Marketplace OAuth app..."
+          },
+          {
+            "url": "https://community.hubspot.com/t5/Developer-Announcements/New-Marketplace-Distribution-App-Install-Limits/m-p/1272038",
+            "quote": "To set expectations clearly: **we don't grant manual exceptions or temporary increases** to the documented install limits for marketplace or private d..."
+          }
+        ],
+        "checked_on": "2026-12-06",
+        "verify": "confirmed"
+      },
+      {
+        "text": "A listing cannot be submitted until the app has at least three active, unique installs.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://developers.hubspot.com/docs/apps/developer-platform/list-apps/listing-your-app/app-marketplace-listing-requirements",
+            "quote": "- **Installs:** your app must have at least three active, unique installs.\n  "
+          }
+        ],
+        "checked_on": "2026-12-06",
+        "verify": "confirmed"
+      }
+    ],
+    "agent_can": [
+      {
+        "text": "An agent can create and update the Composio auth config through the Composio API.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/hubspot.md",
+            "quote": "If you use the API, pass the fields in the auth config credentials:\n\n```json\n{\n  \"credentials\": {\n    \"scopes\": \"oauth crm.objects.contacts.read\",\n    \"optional_scopes\": \"crm.objects.companies.read crm.objects.deals.read\"\n  }\n}\n```\n\nUse the [Create Auth Config API](/reference/api-reference/auth-configs/postAuthConfigs) to create the auth config, the [Get Auth Config API](/reference/api-reference/auth-configs/getAuthConfigsByNanoid) to inspect what Composio will request, and the [Update Auth Config API](/reference/api-reference/auth-configs/patchAuthConfigsByNanoid) to change the scope fields.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-06",
+        "verify": "confirmed"
+      }
+    ]
+  }
+}

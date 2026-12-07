@@ -1,0 +1,741 @@
+{
+  "meta": {
+    "schema_version": 1,
+    "slug": "googlecontacts",
+    "app": "Googlecontacts",
+    "toolkit": "googlecontacts",
+    "composio_status": "own_app_needed",
+    "badge": "agent_generated",
+    "checked_on": "2026-12-07",
+    "not_found": [
+      {
+        "section": "traction_gate",
+        "what": "Any install or customer count required before Google accepts a review",
+        "checked": [
+          "https://support.google.com/cloud/answer/7454865",
+          "https://support.google.com/cloud/answer/13463817"
+        ]
+      },
+      {
+        "section": "listing",
+        "what": "Any marketplace listing requirement for Google Contacts OAuth apps",
+        "checked": [
+          "https://docs.composio.dev/toolkits/googlecontacts.md"
+        ]
+      },
+      {
+        "section": "cost",
+        "what": "An official Google fee for sensitive scope verification",
+        "checked": [
+          "https://support.google.com/cloud/answer/13463817"
+        ]
+      },
+      {
+        "section": "upcoming",
+        "what": "Dated upcoming changes to Google OAuth verification for the People API",
+        "checked": [
+          "https://support.google.com/cloud/answer/13463817"
+        ]
+      },
+      {
+        "section": "agent_can",
+        "what": "An official API or CLI for creating Google OAuth clients or submitting verification",
+        "checked": [
+          "https://docs.composio.dev/toolkits/googlecontacts.md"
+        ]
+      },
+      {
+        "section": "requirements",
+        "what": "Official Google page on domain verification and business verification requirements",
+        "checked": [
+          "https://support.google.com/cloud/answer/13463817"
+        ]
+      }
+    ],
+    "field_notes": [],
+    "official_domains": [
+      "developers.google.com",
+      "support.google.com",
+      "console.cloud.google.com",
+      "docs.composio.dev"
+    ],
+    "run": {
+      "model": "claude-sonnet-5-5",
+      "cost_usd": 0.19005129999999998,
+      "seconds": 47.9
+    }
+  },
+  "body": {
+    "summary": {
+      "text": "Composio has no managed OAuth app for Google Contacts, so you need your own Google OAuth app. Outside users can connect right away, but only up to 100 new users until Google verifies the app.",
+      "level": "unverified",
+      "sources": [
+        {
+          "url": "https://docs.composio.dev/toolkits/googlecontacts.md",
+          "quote": "** No\n- **Tools:** 25\n- **Triggers:** 0\n- **Slug:** `GOOGLECONTACTS`\n- **Version:** 20261104_00\n\n## Frequently Asked Questions\n\n### How do I set up custom Google OAuth credentials for Google Contacts?\n\nGoogle Contacts has no Composio-managed OAuth app, so you need your own Google OAuth app to connect it.\n\n"
+        },
+        {
+          "url": "https://support.google.com/cloud/answer/7454865?hl=en",
+          "quote": "If your app remains unverified, the unverified app screen will be displayed before the consent screen, and your app will be limited to 100 new users u..."
+        }
+      ],
+      "checked_on": "2026-12-07",
+      "verify": "downgraded"
+    },
+    "tracks": [
+      {
+        "name": "Default Composio scopes (sensitive tier), multi-user",
+        "scopes": [
+          "contacts",
+          "contacts.other.readonly",
+          "directory.readonly",
+          "user.emails.read",
+          "userinfo.email",
+          "userinfo.profile"
+        ],
+        "difficulty": "review_for_public_use",
+        "cost_to_unlimited": "unknown",
+        "stages": {
+          "own_account": {
+            "band": "minutes",
+            "time": {
+              "text": "No review: an Internal app, or an External app in Testing with listed test users, works without Google verification",
+              "level": "community",
+              "sources": [
+                {
+                  "url": "https://docs.composio.dev/toolkits/googlecontacts.md",
+                  "quote": "**Internal** limits sign-in to accounts in your Google Workspace organization. "
+                },
+                {
+                  "url": "https://docs.composio.dev/toolkits/googlecontacts.md",
+                  "quote": "An External app starts in **Testing**; add every account that will connect under **Test users**.\n\n   "
+                },
+                {
+                  "url": "https://developers.googleblog.com/get-smart-about-preparing-your-app-for-oauth-verification/",
+                  "quote": "Apps that use non-sensitive scopes, are under development, or are built just for your own G Suite users are not required to go through verification.\n\n"
+                }
+              ],
+              "checked_on": "2026-12-07",
+              "verify": "confirmed"
+            },
+            "conditions": [
+              {
+                "text": "An External app in Testing needs every connecting account added under Test users",
+                "level": "docs",
+                "sources": [
+                  {
+                    "url": "https://docs.composio.dev/toolkits/googlecontacts.md",
+                    "quote": "An External app starts in **Testing**; add every account that will connect under **Test users**.\n\n   "
+                  }
+                ],
+                "checked_on": "2026-12-07",
+                "verify": "confirmed"
+              },
+              {
+                "text": "Testing-mode authorizations generally expire after seven days, so test users must reconnect",
+                "level": "docs",
+                "sources": [
+                  {
+                    "url": "https://docs.composio.dev/toolkits/googlecontacts.md",
+                    "quote": "### Testing, publishing, and verification\n\n- While an External app is in **Testing**, only test users can connect, and Google can show them an unverified-app notice. Google generally expires their authorizations after seven days, so they need to reconnect.\n"
+                  }
+                ],
+                "checked_on": "2026-12-07",
+                "verify": "confirmed"
+              },
+              {
+                "text": "A third-party guide says a Testing app is limited to 100 listed test users",
+                "level": "community",
+                "sources": [
+                  {
+                    "url": "https://startupfortune.com/how-to-pass-google-oauth-restricted-scope-verification-before-launch-day/",
+                    "quote": "You're limited to 100 listed test users, and refresh tokens for an external app asking for Gmail or Drive access expire after seven days.\n\n"
+                  }
+                ],
+                "checked_on": "2026-12-07",
+                "verify": "confirmed"
+              }
+            ]
+          },
+          "limited": {
+            "band": "minutes",
+            "time": {
+              "text": "No review: publishing the app under Audience lets any Google account connect, but it does not verify the app",
+              "level": "docs",
+              "sources": [
+                {
+                  "url": "https://docs.composio.dev/toolkits/googlecontacts.md",
+                  "quote": "- To let any Google account connect, publish the app under **Audience**. Publishing doesn't verify the app.\n"
+                }
+              ],
+              "checked_on": "2026-12-07",
+              "verify": "confirmed"
+            },
+            "conditions": [
+              {
+                "text": "An unverified app with a sensitive scope shows the unverified app screen and is limited to 100 new users",
+                "level": "docs",
+                "sources": [
+                  {
+                    "url": "https://support.google.com/cloud/answer/7454865?hl=en",
+                    "quote": "If your app remains unverified, the unverified app screen will be displayed before the consent screen, and your app will be limited to 100 new users u..."
+                  }
+                ],
+                "checked_on": "2026-12-07",
+                "verify": "confirmed"
+              },
+              {
+                "text": "If the 100-user cap runs out, Google sign-in is disabled for your users",
+                "level": "docs",
+                "sources": [
+                  {
+                    "url": "https://support.google.com/cloud/answer/13463817",
+                    "quote": "Failure to get your app verified before making requests to sensitive or restricted scopes will result in your project's 100 new-user cap eventually ge..."
+                  }
+                ],
+                "checked_on": "2026-12-07",
+                "verify": "confirmed"
+              },
+              {
+                "text": "A third-party source says the 100-user cap is counted over the life of the project and cannot be reset",
+                "level": "community",
+                "sources": [
+                  {
+                    "url": "https://startupfortune.com/how-to-pass-google-oauth-restricted-scope-verification-before-launch-day/",
+                    "quote": "… **Google caps unapproved sensitive and restricted access at 100 new users** over the entire life of the project, and says the cap can't be reset.\n\n"
+                  }
+                ],
+                "checked_on": "2026-12-07",
+                "verify": "confirmed"
+              }
+            ]
+          },
+          "unlimited": {
+            "band": "unknown",
+            "time": {
+              "text": "unknown",
+              "level": "unverified",
+              "sources": [],
+              "checked_on": "2026-12-07",
+              "verify": "no_source"
+            },
+            "conditions": [
+              {
+                "text": "Public apps that request sensitive or restricted scopes generally need Google's OAuth verification",
+                "level": "docs",
+                "sources": [
+                  {
+                    "url": "https://docs.composio.dev/toolkits/googlecontacts.md",
+                    "quote": "- Public apps that request sensitive or restricted scopes generally need Google's OAuth verification. Check **Google Auth Platform** → **Verification Center**. "
+                  }
+                ],
+                "checked_on": "2026-12-07",
+                "verify": "confirmed"
+              },
+              {
+                "text": "A third-party guide says sensitive scope verification takes 10 business days and needs scope justifications, a demo video and Limited Use compliance",
+                "level": "community",
+                "sources": [
+                  {
+                    "url": "https://missionseo.com/blog/google-oauth-verification/",
+                    "quote": "| Sensitive scope verification  | Scopes such as analytics.readonly, adwords or documents.readonly  | Everything above, plus scope justifications, a d..."
+                  }
+                ],
+                "checked_on": "2026-12-07",
+                "verify": "confirmed"
+              },
+              {
+                "text": "A third-party source says incomplete submissions restart the clock",
+                "level": "community",
+                "sources": [
+                  {
+                    "url": "https://www.unipile.com/integrating-google-oauth-2-0-user-authentication-into-your-app/",
+                    "quote": "Incomplete submissions - missing privacy policy, vague scope justifications, mismatched domains - restart the clock."
+                  }
+                ],
+                "checked_on": "2026-12-07",
+                "verify": "confirmed"
+              }
+            ]
+          }
+        },
+        "traction_gate": []
+      },
+      {
+        "name": "Read-only contacts scope",
+        "scopes": [
+          "contacts.readonly"
+        ],
+        "difficulty": "review_for_public_use",
+        "cost_to_unlimited": "unknown",
+        "stages": {
+          "own_account": {
+            "band": "minutes",
+            "time": {
+              "text": "No review: an Internal app, or an External app in Testing with listed test users, works without Google verification",
+              "level": "community",
+              "sources": [
+                {
+                  "url": "https://docs.composio.dev/toolkits/googlecontacts.md",
+                  "quote": "**Internal** limits sign-in to accounts in your Google Workspace organization. "
+                },
+                {
+                  "url": "https://docs.composio.dev/toolkits/googlecontacts.md",
+                  "quote": "An External app starts in **Testing**; add every account that will connect under **Test users**.\n\n   "
+                },
+                {
+                  "url": "https://developers.googleblog.com/get-smart-about-preparing-your-app-for-oauth-verification/",
+                  "quote": "Apps that use non-sensitive scopes, are under development, or are built just for your own G Suite users are not required to go through verification.\n\n"
+                }
+              ],
+              "checked_on": "2026-12-07",
+              "verify": "confirmed"
+            },
+            "conditions": []
+          },
+          "limited": {
+            "band": "minutes",
+            "time": {
+              "text": "No review: publishing the app under Audience lets any Google account connect, but it does not verify the app",
+              "level": "docs",
+              "sources": [
+                {
+                  "url": "https://docs.composio.dev/toolkits/googlecontacts.md",
+                  "quote": "- To let any Google account connect, publish the app under **Audience**. Publishing doesn't verify the app.\n"
+                }
+              ],
+              "checked_on": "2026-12-07",
+              "verify": "confirmed"
+            },
+            "conditions": [
+              {
+                "text": "An unverified app with a sensitive scope is limited to 100 new users",
+                "level": "docs",
+                "sources": [
+                  {
+                    "url": "https://support.google.com/cloud/answer/7454865?hl=en",
+                    "quote": "If your app remains unverified, the unverified app screen will be displayed before the consent screen, and your app will be limited to 100 new users u..."
+                  }
+                ],
+                "checked_on": "2026-12-07",
+                "verify": "confirmed"
+              }
+            ]
+          },
+          "unlimited": {
+            "band": "unknown",
+            "time": {
+              "text": "unknown",
+              "level": "unverified",
+              "sources": [],
+              "checked_on": "2026-12-07",
+              "verify": "no_source"
+            },
+            "conditions": [
+              {
+                "text": "Google's scope list marks sensitive scopes as requiring Google review, and the People API section includes contacts.readonly",
+                "level": "unverified",
+                "sources": [
+                  {
+                    "url": "https://developers.google.com/identity/protocols/oauth2/scopes",
+                    "quote": "Sensitive scopes require review by Google and have a *sensitive* indicator on the Google Cloud Console's OAuth consent screen configuration page.\n\n## ..."
+                  }
+                ],
+                "checked_on": "2026-12-07",
+                "verify": "downgraded"
+              }
+            ]
+          }
+        },
+        "traction_gate": []
+      }
+    ],
+    "composio": {
+      "today": {
+        "text": "Create your own Google OAuth app, then make an auth config in the Composio dashboard with Your Own Credentials, paste the client ID and secret, and pick scopes.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/googlecontacts.md",
+            "quote": "** No\n- **Tools:** 25\n- **Triggers:** 0\n- **Slug:** `GOOGLECONTACTS`\n- **Version:** 20261104_00\n\n## Frequently Asked Questions\n\n### How do I set up custom Google OAuth credentials for Google Contacts?\n\nGoogle Contacts has no Composio-managed OAuth app, so you need your own Google OAuth app to connect it.\n\n"
+          },
+          {
+            "url": "https://docs.composio.dev/toolkits/googlecontacts.md",
+            "quote": "In the [Composio dashboard](https://dashboard.composio.dev/~/project/auth-configs?utm_source=docs&utm_medium=content&utm_campaign=toolkits-googlecontacts), go to **Auth Configs** → **Create** and select **Google Contacts**.\n"
+          },
+          {
+            "url": "https://docs.composio.dev/toolkits/googlecontacts.md",
+            "quote": "Choose **OAuth 2.0** and **Your Own Credentials**. Paste the **Client ID** and **Client secret**, and leave **Redirect URI** set to `https://backend.composio.dev/api/v1/auth-apps/add`.\n"
+          },
+          {
+            "url": "https://docs.composio.dev/toolkits/googlecontacts.md",
+            "quote": "Choose the scopes your tools need, matching the ones you added under **Data Access**, then click **Create Auth Config**.\n"
+          },
+          {
+            "url": "https://docs.composio.dev/toolkits/googlecontacts.md",
+            "quote": "Click **Connect Account**, sign in with a Google account that can use the app (a test user while the app is in **Testing**), and approve the consent screen. "
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      "move_when": {
+        "text": "Publish the app and submit it for Google verification before you expect more than 100 new users, since the cap disables sign-in when it runs out.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://support.google.com/cloud/answer/7454865?hl=en",
+            "quote": "If your app remains unverified, the unverified app screen will be displayed before the consent screen, and your app will be limited to 100 new users u..."
+          },
+          {
+            "url": "https://support.google.com/cloud/answer/13463817",
+            "quote": "Failure to get your app verified before making requests to sensitive or restricted scopes will result in your project's 100 new-user cap eventually ge..."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "downgraded"
+      },
+      "own_vs_managed": {
+        "text": "Composio has no managed app for Google Contacts, so your own app is the only option and there is no managed app to move off. If you change scopes later, users must reconnect.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/googlecontacts.md",
+            "quote": "---\ncanonical_url: \"https://docs.composio.dev/toolkits/googlecontacts\"\nmarkdown_url: \"https://docs.composio.dev/toolkits/googlecontacts.md\"\nproduct: \"platform\"\nversion: null\nlast_updated: null\n---\n\n# Googlecontacts\n\nAccess and manage Google Contacts data via the Google People API\n\n- **Category:** productivity\n- **Auth:** OAUTH2\n- **Composio-managed OAuth available?** No\n- **Tools:** 25\n- **Triggers:** 0\n- **Slug:** `GOOGLECONTACTS`\n- **Version:** 20261104_00\n\n## Frequently Asked Questions\n\n### How do I set up custom Google OAuth credentials for Google Contacts?\n\n"
+          },
+          {
+            "url": "https://docs.composio.dev/toolkits/googlecontacts.md",
+            "quote": "If you change the scopes later, reconnect the account so the user grants the new access.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "downgraded"
+      }
+    },
+    "cost": [
+      {
+        "text": "A third-party source says a CASA security assessment applies to restricted scopes only, and the default Composio scopes are sensitive, so it does not appear to apply.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://www.agenticfabriq.com/blog/google-oauth-verification-casa",
+            "quote": "Restricted scopes need restricted-scope verification, and if the data can reach a server, a security assessment on top.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "disputed"
+      }
+    ],
+    "listing": [],
+    "customer_approval": [
+      {
+        "text": "If Google blocks sign-in, check the Workspace admin's app access policy, because a customer's Workspace admin can restrict the app.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/googlecontacts.md",
+            "quote": "- If Google blocks sign-in, check the app's audience, the test user list, the requested scopes, and your Workspace admin's app access policy.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "Results from directory.readonly depend on the customer organization's policy.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/googlecontacts.md",
+            "quote": "`directory.readonly` searches the Workspace directory, and whether it returns results depends on your organization's policy. "
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      }
+    ],
+    "steps": [
+      {
+        "actor": "you",
+        "stage": "own_account",
+        "time": "unknown",
+        "claim": {
+          "text": "In the Google Cloud console, enable People API, set up Branding and Audience, add scopes under Data Access, and create a Web application client.",
+          "level": "community",
+          "sources": [
+            {
+              "url": "https://docs.composio.dev/toolkits/googlecontacts.md",
+              "quote": "Go to **APIs & Services** → **Library**, search for **People API**, and click **Enable**. "
+            },
+            {
+              "url": "https://docs.composio.dev/toolkits/googlecontacts.md",
+              "quote": "Go to **Google Auth Platform** → **Branding**. "
+            },
+            {
+              "url": "https://docs.composio.dev/toolkits/googlecontacts.md",
+              "quote": "Under **Audience**, choose the user type. "
+            },
+            {
+              "url": "https://docs.composio.dev/toolkits/googlecontacts.md",
+              "quote": "Under **Data Access**, click **Add or remove scopes** and add the scopes your auth config will request (see **Scopes** below). "
+            },
+            {
+              "url": "https://docs.composio.dev/toolkits/googlecontacts.md",
+              "quote": "Under **Clients**, click **Create client**. Set **Application type** to **Web application**, name the client, and add this URI under **Authorized redirect URIs**:\n\n   ```\n   https://backend.composio.dev/api/v1/auth-apps/add\n   ```\n\n   It must exactly match the `oauth_redirect_uri` field of your Composio auth config.\n\n   "
+            },
+            {
+              "url": "https://docs.composio.dev/toolkits/googlecontacts.md",
+              "quote": "Go to **APIs & Services** → **Library**, search for **People API**, and click **Enable**. Google Contacts tools use the People API, not the retired Contacts API. "
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "own_account",
+        "time": "unknown",
+        "claim": {
+          "text": "Use the default redirect URI from the auth fields on Composio's toolkit page, and confirm the auth config form shows the same one.",
+          "level": "unverified",
+          "sources": [
+            {
+              "url": "https://docs.composio.dev/toolkits/googlecontacts.md",
+              "quote": "Set **Application type** to **Web application**, name the client, and add this URI under **Authorized redirect URIs**:\n\n   ```\n   https://backend.composio.dev/api/v1/auth-apps/add\n   ```\n\n   It must exactly match the `oauth_redirect_uri` field of your Composio auth config.\n\n   "
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "downgraded"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "own_account",
+        "time": "unknown",
+        "claim": {
+          "text": "In the Composio dashboard, create an auth config with Your Own Credentials, paste the client ID and secret, pick scopes, and connect an account.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://docs.composio.dev/toolkits/googlecontacts.md",
+              "quote": "In the [Composio dashboard](https://dashboard.composio.dev/~/project/auth-configs?utm_source=docs&utm_medium=content&utm_campaign=toolkits-googlecontacts), go to **Auth Configs** → **Create** and select **Google Contacts**.\n"
+            },
+            {
+              "url": "https://docs.composio.dev/toolkits/googlecontacts.md",
+              "quote": "Choose **OAuth 2.0** and **Your Own Credentials**. Paste the **Client ID** and **Client secret**, and leave **Redirect URI** set to `https://backend.composio.dev/api/v1/auth-apps/add`.\n"
+            },
+            {
+              "url": "https://docs.composio.dev/toolkits/googlecontacts.md",
+              "quote": "Choose the scopes your tools need, matching the ones you added under **Data Access**, then click **Create Auth Config**.\n"
+            },
+            {
+              "url": "https://docs.composio.dev/toolkits/googlecontacts.md",
+              "quote": "Click **Connect Account**, sign in with a Google account that can use the app (a test user while the app is in **Testing**), and approve the consent screen. "
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "limited",
+        "time": "minutes",
+        "claim": {
+          "text": "Publish the app under Audience so any Google account can connect, up to the 100 new user cap.",
+          "level": "unverified",
+          "sources": [
+            {
+              "url": "https://docs.composio.dev/toolkits/googlecontacts.md",
+              "quote": "- To let any Google account connect, publish the app under **Audience**. Publishing doesn't verify the app.\n"
+            },
+            {
+              "url": "https://support.google.com/cloud/answer/7454865?hl=en",
+              "quote": "If your app remains unverified, the unverified app screen will be displayed before the consent screen, and your app will be limited to 100 new users u..."
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "downgraded"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "unlimited",
+        "time": "unknown",
+        "claim": {
+          "text": "Submit for Google verification and check status in Verification Center.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://docs.composio.dev/toolkits/googlecontacts.md",
+              "quote": "- Public apps that request sensitive or restricted scopes generally need Google's OAuth verification. Check **Google Auth Platform** → **Verification Center**. "
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "actor": "wait",
+        "stage": "unlimited",
+        "time": "unknown",
+        "claim": {
+          "text": "A third-party guide says sensitive scope verification takes 10 business days.",
+          "level": "community",
+          "sources": [
+            {
+              "url": "https://missionseo.com/blog/google-oauth-verification/",
+              "quote": "| Sensitive scope verification  | Scopes such as analytics.readonly, adwords or documents.readonly  | Everything above, plus scope justifications, a d..."
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      }
+    ],
+    "requirements": [
+      {
+        "item": "Privacy policy, scope justifications, demo video, Limited Use compliance",
+        "need": "required",
+        "claim": {
+          "text": "A third-party guide lists these among the sensitive-scope verification requirements.",
+          "level": "community",
+          "sources": [
+            {
+              "url": "https://missionseo.com/blog/google-oauth-verification/",
+              "quote": "| Sensitive scope verification  | Scopes such as analytics.readonly, adwords or documents.readonly  | Everything above, plus scope justifications, a d..."
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "item": "People API enabled in the Google Cloud project",
+        "need": "required",
+        "claim": {
+          "text": "Composio's tools use the People API, so you must enable it in the Google Cloud project.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://docs.composio.dev/toolkits/googlecontacts.md",
+              "quote": "Go to **APIs & Services** → **Library**, search for **People API**, and click **Enable**. Google Contacts tools use the People API, not the retired Contacts API. "
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "item": "Domain admin external sharing for directory.readonly",
+        "need": "depends",
+        "claim": {
+          "text": "Reading Workspace domain data via directory.readonly requires the domain admin to have enabled external contact and profile sharing.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://developers.google.com/people/v1/how-tos/authorizing",
+              "quote": "### Domain Scopes\nReading domain data requires that the domain admin must have enabled external contact and profile sharing of domain-scoped data for ..."
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "unreachable"
+        }
+      }
+    ],
+    "gotchas": [
+      {
+        "text": "Publishing the app does not verify it.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/googlecontacts.md",
+            "quote": "- To let any Google account connect, publish the app under **Audience**. Publishing doesn't verify the app.\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "Using new sensitive scopes before approval shows the unverified app screen and applies the 100-user cap.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://support.google.com/cloud/answer/13463817",
+            "quote": "However, if your app starts to use the new sensitive or restricted scopes before they are approved, users will experience the unverified app screen an..."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "The app must be verified and approved for new sensitive scopes before it can call those APIs.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://support.google.com/cloud/answer/13464018?hl=en",
+            "quote": "Note: If your app starts to use the new sensitive or restricted scopes before your app is verified and approved to use them, your app’s users will exp..."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "Google may reclassify scopes as sensitive or restricted, and affected apps get a grace period to get verified.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://support.google.com/cloud/answer/7454865?hl=en",
+            "quote": "Google is continuously re-evaluating the risk associated with user data access, and may upgrade the risk of certain data types and scopes to sensitive..."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "Data Access in the Cloud console shows which of your scopes Google treats as sensitive or restricted.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/googlecontacts.md",
+            "quote": "- **Data Access** shows which of your scopes Google treats as sensitive or restricted.\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "contacts.readonly is enough for read-only access to the user's own contacts.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/googlecontacts.md",
+            "quote": "For read-only access to the user's own contacts, `contacts.readonly` is enough. "
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      }
+    ],
+    "upcoming": [],
+    "blockers": [
+      {
+        "text": "The 100 new user cap applies to unverified apps with sensitive scopes, and sign-in is disabled once it runs out.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://support.google.com/cloud/answer/7454865?hl=en",
+            "quote": "If your app remains unverified, the unverified app screen will be displayed before the consent screen, and your app will be limited to 100 new users u..."
+          },
+          {
+            "url": "https://support.google.com/cloud/answer/13463817",
+            "quote": "Failure to get your app verified before making requests to sensitive or restricted scopes will result in your project's 100 new-user cap eventually ge..."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      }
+    ],
+    "agent_can": []
+  }
+}

@@ -1,0 +1,639 @@
+{
+  "meta": {
+    "schema_version": 1,
+    "slug": "miro",
+    "app": "Miro",
+    "toolkit": "miro",
+    "composio_status": "managed",
+    "badge": "agent_generated",
+    "checked_on": "2026-12-07",
+    "not_found": [
+      {
+        "section": "composio",
+        "what": "Default scopes Composio requests for Miro, and the redirect URI to register",
+        "checked": [
+          "https://docs.composio.dev/toolkits/miro.md"
+        ]
+      },
+      {
+        "section": "upcoming",
+        "what": "Dated upcoming changes to Miro's OAuth or app review process",
+        "checked": [
+          "https://developers.miro.com/docs/miro-marketplace",
+          "https://developers.miro.com/changelog/updated-submission-process-for-the-miro-marketplace"
+        ]
+      },
+      {
+        "section": "limited",
+        "what": "Any official cap, warning or throttle on outside installs of an unlisted app",
+        "checked": [
+          "https://developers.miro.com/docs/app-manifest",
+          "https://developers.miro.com/docs/miro-marketplace"
+        ]
+      },
+      {
+        "section": "requirements",
+        "what": "Official statement on domain verification, business verification or a video for review",
+        "checked": [
+          "https://developers.miro.com/docs/security-guidelines",
+          "https://developers.miro.com/docs/miro-marketplace"
+        ]
+      }
+    ],
+    "field_notes": [],
+    "official_domains": [
+      "developers.miro.com",
+      "help.miro.com",
+      "miro.com",
+      "docs.composio.dev"
+    ],
+    "run": {
+      "model": "claude-sonnet-5-5",
+      "cost_usd": 0.1635828,
+      "seconds": 41.2
+    }
+  },
+  "body": {
+    "summary": {
+      "text": "Miro lets you create an app and install it on your own Developer team yourself, with no review. Outside users can install through an install link. The Marketplace listing is a separate review that needs traction and partner approval first.",
+      "level": "unverified",
+      "sources": [
+        {
+          "url": "https://developers.miro.com/docs/rest-api-build-your-first-hello-world-app",
+          "quote": "## Step 1: create your app in Miro\n\nSign in to Miro, and then click your user account avatar.\n\n"
+        },
+        {
+          "url": "https://developers.miro.com/docs/rest-api-build-your-first-hello-world-app",
+          "quote": "In the **Your apps** view, click **+ Create new app**. "
+        },
+        {
+          "url": "https://developers.miro.com/docs/build-your-first-full-stack-hello-world-app",
+          "quote": "To install the app for your Developer team: In the Miro Developer Dashboard, **select Install app and get OAuth token**. · Select your Developer team...."
+        },
+        {
+          "url": "https://community.miro.com/developer-platform-and-apis-57/trouble-using-app-outside-of-developer-team-1351",
+          "quote": "There are multiple way to do that:\n\n- if you want to use it yourself only, you can use “Install App and get oauth token” and install it to the needed ..."
+        }
+      ],
+      "checked_on": "2026-12-07",
+      "verify": "downgraded"
+    },
+    "tracks": [
+      {
+        "name": "Multi-user app with install link",
+        "scopes": [
+          "boards:read",
+          "boards:write",
+          "identity:read"
+        ],
+        "difficulty": "self_serve",
+        "cost_to_unlimited": "none",
+        "stages": {
+          "own_account": {
+            "band": "minutes",
+            "time": {
+              "text": "No review: you create the app and install it on your Developer team yourself",
+              "level": "docs",
+              "sources": [
+                {
+                  "url": "https://developers.miro.com/docs/rest-api-build-your-first-hello-world-app",
+                  "quote": "## Step 1: create your app in Miro\n\nSign in to Miro, and then click your user account avatar.\n\n"
+                },
+                {
+                  "url": "https://developers.miro.com/docs/rest-api-build-your-first-hello-world-app",
+                  "quote": "In the **Your apps** view, click **+ Create new app**. "
+                },
+                {
+                  "url": "https://developers.miro.com/docs/build-your-first-full-stack-hello-world-app",
+                  "quote": "To install the app for your Developer team: In the Miro Developer Dashboard, **select Install app and get OAuth token**. · Select your Developer team...."
+                }
+              ],
+              "checked_on": "2026-12-07",
+              "verify": "confirmed"
+            },
+            "conditions": []
+          },
+          "limited": {
+            "band": "minutes",
+            "time": {
+              "text": "No review: a third-party guide says anyone with the install link can install the app to a Miro team they belong to",
+              "level": "community",
+              "sources": [
+                {
+                  "url": "https://skills.lc/CharlieWinters/everything-miro/charliewinters-everything-miro-plugins-everything-miro-skills-build-and-deploy-skill-md",
+                  "quote": "Other teams/users: share the Installation URL (App settings → Share app). Each installer grants the manifest scopes.\n\n"
+                },
+                {
+                  "url": "https://rationalgo.ai/resources/app-builder/platforms/build-a-miro-app-with-ai",
+                  "quote": "Anyone with that link can install the app to a Miro team they belong to, and updates you deploy reach them automatically. "
+                }
+              ],
+              "checked_on": "2026-12-07",
+              "verify": "confirmed"
+            },
+            "conditions": []
+          },
+          "unlimited": {
+            "band": "unknown",
+            "time": {
+              "text": "unknown",
+              "level": "unverified",
+              "sources": [],
+              "checked_on": "2026-12-07",
+              "verify": "no_source"
+            },
+            "conditions": []
+          }
+        },
+        "traction_gate": [
+          {
+            "text": "Marketplace submission requires more than 50 monthly active users in each of the last two consecutive months and more than 10 installs on unique organizations.",
+            "level": "docs",
+            "sources": [
+              {
+                "url": "https://developers.miro.com/docs/miro-marketplace",
+                "quote": "Submission Requirements: >50 Monthly Active Users (MAU) in each of the last two consecutive months · >**10 installs on unique organizations**. "
+              },
+              {
+                "url": "https://developers.miro.com/docs/miro-marketplace",
+                "quote": "### Miro may, in its sole discretion, decline to approve or publish any app.\n\n"
+              }
+            ],
+            "checked_on": "2026-12-07",
+            "verify": "confirmed"
+          },
+          {
+            "text": "Only developers approved by the Partnerships team through the Partner Interest Form get the submission link.",
+            "level": "docs",
+            "sources": [
+              {
+                "url": "https://developers.miro.com/changelog/updated-submission-process-for-the-miro-marketplace",
+                "quote": "Going forward, only developers who apply through our Partner Interest Form and are approved by the Partnerships team are eligible to submit an app for..."
+              },
+              {
+                "url": "https://developers.miro.com/changelog/updated-submission-process-for-the-miro-marketplace",
+                "quote": "- Only approved partners will receive a link to submit their app listing assets for review.\n\n"
+              },
+              {
+                "url": "https://developers.miro.com/changelog/updated-submission-process-for-the-miro-marketplace",
+                "quote": "- **Customer demand** — evidence that Miro users are actively asking for your integration or solution.\n- **A working app** — your app is already built..."
+              }
+            ],
+            "checked_on": "2026-12-07",
+            "verify": "confirmed"
+          }
+        ]
+      }
+    ],
+    "composio": {
+      "today": {
+        "text": "Composio-managed OAuth is available for Miro, so use the managed app today. Move to your own app only when you need it.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/miro.md",
+            "quote": "---\ncanonical_url: \"https://docs.composio.dev/toolkits/miro\"\nmarkdown_url: \"https://docs.composio.dev/toolkits/miro.md\"\nproduct: \"platform\"\nversion: null\nlast_updated: null\n---\n\n# Miro\n\nMiro is a collaborative online whiteboard enabling teams to brainstorm ideas, design wireframes, plan workflows, and manage projects visually\n\n- **Category:** team collaboration\n- **Auth:** OAUTH2\n- **Composio-managed OAuth available?** Yes\n- **Tools:** 89\n- **Triggers:** 0\n- **Slug:** `MIRO`\n- **Version:** 20261113_00\n\n## Tools\n\n### Attach Tag To Item\n\n**Slug:** `MIRO_ATTACH_TAG_TO_ITEM`\n\nTool to attach an existing tag to a specific item on a Miro board. "
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "downgraded"
+      },
+      "move_when": {
+        "text": "Move to your own app when you need your own branding or scope control, or when the Marketplace listing matters to you.",
+        "level": "unverified",
+        "sources": [],
+        "checked_on": "2026-12-07",
+        "verify": "no_source"
+      },
+      "own_vs_managed": {
+        "text": "Your own OAuth app is not clearly better than the managed app for most uses. Moving off the managed app forces every user to reconnect.",
+        "level": "unverified",
+        "sources": [],
+        "checked_on": "2026-12-07",
+        "verify": "no_source"
+      }
+    },
+    "cost": [
+      {
+        "text": "A third-party guide says Miro's pages list no charge for creating a Developer team, installing your app or requesting review, as of September 2026.",
+        "level": "community",
+        "sources": [
+          {
+            "url": "https://rationalgo.ai/resources/app-builder/platforms/build-a-miro-app-with-ai",
+            "quote": "Miro's getting-started, Marketplace and submission pages list no charge for creating a Developer team, installing your app or requesting review, as of..."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "A third-party guide says Marketplace review can take 8 to 12 weeks.",
+        "level": "community",
+        "sources": [
+          {
+            "url": "https://rationalgo.ai/resources/app-builder/platforms/build-a-miro-app-with-ai",
+            "quote": "Submit Miro's request form and follow the Jira ticket it opens with you as Reporter; review can take 8 to 12 weeks.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      }
+    ],
+    "listing": [
+      {
+        "text": "Every new Marketplace app and its updates go through a verification and approval process.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://developers.miro.com/docs/security-guidelines",
+            "quote": "Every new plugin or app and its updates undergo a rigorous verification and approval process. "
+          },
+          {
+            "url": "https://developers.miro.com/docs/security-guidelines",
+            "quote": "Miro reserves the right to review an app at any time to ensure that it is in line with our security requirements and recommendations.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "A third-party skill file says listing requires app metadata, icons, screenshots and a privacy policy.",
+        "level": "community",
+        "sources": [
+          {
+            "url": "https://skills.lc/CharlieWinters/everything-miro/charliewinters-everything-miro-plugins-everything-miro-skills-build-and-deploy-skill-md",
+            "quote": "Provide app metadata, icons, screenshots, and a privacy policy.\n\nNote: some features are **private-app only** and won't pass Marketplace review — nota..."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "A third-party skill file says custom actions (board.experimental.action) are private-app only and won't pass Marketplace review.",
+        "level": "community",
+        "sources": [
+          {
+            "url": "https://skills.lc/CharlieWinters/everything-miro/charliewinters-everything-miro-plugins-everything-miro-skills-build-and-deploy-skill-md",
+            "quote": "Provide app metadata, icons, screenshots, and a privacy policy.\n\nNote: some features are **private-app only** and won't pass Marketplace review — nota..."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "Miro may decline to approve or publish any app at its sole discretion.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://developers.miro.com/docs/miro-marketplace",
+            "quote": "Submission Requirements: >50 Monthly Active Users (MAU) in each of the last two consecutive months · >**10 installs on unique organizations**. "
+          },
+          {
+            "url": "https://developers.miro.com/docs/miro-marketplace",
+            "quote": "### Miro may, in its sole discretion, decline to approve or publish any app.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      }
+    ],
+    "customer_approval": [
+      {
+        "text": "Company Admins on the Enterprise plan can restrict installs to approved apps only.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://help.miro.com/hc/en-us/articles/360017731093-How-to-install-apps",
+            "quote": "**Company Admins on Enterprise plan can further restrict to approved apps only**.\n\n"
+          },
+          {
+            "url": "https://help.miro.com/hc/en-us/articles/4592785249810-App-request-flow",
+            "quote": "If this app requires Admin approval you will see an option to submit a request to your Admin.\n"
+          },
+          {
+            "url": "https://help.miro.com/hc/en-us/articles/4592785249810-App-request-flow",
+            "quote": "They can approve or deny your request. "
+          },
+          {
+            "url": "https://help.miro.com/hc/en-us/articles/4592785249810-App-request-flow",
+            "quote": "When you approve the request, the app becomes approved for installation by other users as well."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "pending"
+      },
+      {
+        "text": "If an app needs admin approval, the user can send a request, and the admin can approve or deny it.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://help.miro.com/hc/en-us/articles/360017731093-How-to-install-apps",
+            "quote": "**Company Admins on Enterprise plan can further restrict to approved apps only**.\n\n"
+          },
+          {
+            "url": "https://help.miro.com/hc/en-us/articles/4592785249810-App-request-flow",
+            "quote": "If this app requires Admin approval you will see an option to submit a request to your Admin.\n"
+          },
+          {
+            "url": "https://help.miro.com/hc/en-us/articles/4592785249810-App-request-flow",
+            "quote": "They can approve or deny your request. "
+          },
+          {
+            "url": "https://help.miro.com/hc/en-us/articles/4592785249810-App-request-flow",
+            "quote": "When you approve the request, the app becomes approved for installation by other users as well."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "pending"
+      },
+      {
+        "text": "A third-party hardening guide says Starter and Business plans have no approved-apps allowlist or request queue.",
+        "level": "community",
+        "sources": [
+          {
+            "url": "https://howtoharden.com/guides/miro/",
+            "quote": "- Requiring admin approval prevents users from granting third parties access without review\n\n**Correction (2026-08): app governance is plan-split, and..."
+          },
+          {
+            "url": "https://howtoharden.com/guides/miro/",
+            "quote": "There is no approved-apps allowlist and no request/approval queue on Starter or Business, so “require admin approval” is not achievable there; the hon..."
+          },
+          {
+            "url": "https://howtoharden.com/guides/miro/",
+            "quote": "** Below Enterprise, Team Admins get exactly one lever — whether non-admin team members may install apps at all. "
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "pending"
+      }
+    ],
+    "steps": [
+      {
+        "actor": "you",
+        "stage": "own_account",
+        "time": "minutes",
+        "claim": {
+          "text": "Create the app in your Miro account settings and install it on your Developer team.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://developers.miro.com/docs/rest-api-build-your-first-hello-world-app",
+              "quote": "## Step 1: create your app in Miro\n\nSign in to Miro, and then click your user account avatar.\n\n"
+            },
+            {
+              "url": "https://developers.miro.com/docs/rest-api-build-your-first-hello-world-app",
+              "quote": "In the **Your apps** view, click **+ Create new app**. "
+            },
+            {
+              "url": "https://developers.miro.com/docs/build-your-first-full-stack-hello-world-app",
+              "quote": "To install the app for your Developer team: In the Miro Developer Dashboard, **select Install app and get OAuth token**. · Select your Developer team...."
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "own_account",
+        "time": "minutes",
+        "claim": {
+          "text": "Open the link printed by the CLI in a browser to create the app in the Developer Dashboard.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://developers.miro.com/docs/build-your-first-hello-world-app",
+              "quote": "Start the development server:\n   npm run start\n\nTo build your app:\n\ncd frontend-app\n\n## Step 2: Set up the app\n\nAfter the app is created, copy the lin..."
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "unreachable"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "own_account",
+        "time": "minutes",
+        "claim": {
+          "text": "Edit the manifest, including redirect URI and scopes, in the app settings. Use the default redirect URI from the auth fields on Composio's toolkit page and confirm the auth config form shows the same one.",
+          "level": "unverified",
+          "sources": [
+            {
+              "url": "https://developers.miro.com/docs/rest-api-build-your-first-hello-world-app",
+              "quote": "## Step 2: configure your app in Miro\n\nOn the app settings page, click **Edit in Manifest**. "
+            },
+            {
+              "url": "https://developers.miro.com/docs/rest-api-build-your-first-hello-world-app",
+              "quote": "In the app manifest editor, set at least the following properties: **Figure 4."
+            },
+            {
+              "url": "https://developers.miro.com/docs/build-your-first-hello-world-app",
+              "quote": "# Build a Web SDK app\n## Step 1: Bootstrap the app\n```\nnpx create-miro-app@latest\n```\n\n1. "
+            },
+            {
+              "url": "https://developers.miro.com/docs/build-your-first-hello-world-app",
+              "quote": "Created my-miro-app at /Users/username/my-miro-app\n\nCreate your preconfigured app in Miro by clicking on the following link:\nhttps://miro.com/app/sett..."
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "downgraded"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "limited",
+        "time": "minutes",
+        "claim": {
+          "text": "Send outside users the installation link; they consent to the scopes when they install.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://community.miro.com/developer-platform-and-apis-57/trouble-using-app-outside-of-developer-team-1351",
+              "quote": "There are multiple way to do that:\n\n- if you want to use it yourself only, you can use “Install App and get oauth token” and install it to the needed ..."
+            },
+            {
+              "url": "https://developers.miro.com/docs/app-manifest",
+              "quote": "When users install your app, they are prompted to provide consent for the required scopes.\n\n"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "listing",
+        "time": "unknown",
+        "claim": {
+          "text": "Apply through the Partner Interest Form if you want a Marketplace listing.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://developers.miro.com/changelog/updated-submission-process-for-the-miro-marketplace",
+              "quote": "Going forward, only developers who apply through our Partner Interest Form and are approved by the Partnerships team are eligible to submit an app for..."
+            },
+            {
+              "url": "https://developers.miro.com/changelog/updated-submission-process-for-the-miro-marketplace",
+              "quote": "- Only approved partners will receive a link to submit their app listing assets for review.\n\n"
+            },
+            {
+              "url": "https://developers.miro.com/changelog/updated-submission-process-for-the-miro-marketplace",
+              "quote": "- **Customer demand** — evidence that Miro users are actively asking for your integration or solution.\n- **A working app** — your app is already built..."
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      }
+    ],
+    "requirements": [
+      {
+        "item": "Redirect URI in manifest",
+        "need": "required",
+        "claim": {
+          "text": "The manifest needs a redirect URI for apps that use the REST API with OAuth 2.0.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://developers.miro.com/docs/app-manifest",
+              "quote": "- boards:read\n- boards:write\n- identity:read\n- identity:write\n- team:read\n- team:write\n- microphone:listen\n- webcam:record\n- screen:record\n- auditlogs..."
+            },
+            {
+              "url": "https://developers.miro.com/docs/app-manifest",
+              "quote": "Provide a redirect URI pointing to the page that you intend to load after a successful user authorization.\n\n"
+            },
+            {
+              "url": "https://developers.miro.com/docs/security-guidelines",
+              "quote": "Use OAuth 2.0 authorization. Do not ask users for their credentials.\n"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "item": "OAuth 2.0 for Marketplace",
+        "need": "required",
+        "claim": {
+          "text": "Marketplace apps must use OAuth 2.0 and must not ask users for their credentials.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://developers.miro.com/docs/app-manifest",
+              "quote": "- boards:read\n- boards:write\n- identity:read\n- identity:write\n- team:read\n- team:write\n- microphone:listen\n- webcam:record\n- screen:record\n- auditlogs..."
+            },
+            {
+              "url": "https://developers.miro.com/docs/app-manifest",
+              "quote": "Provide a redirect URI pointing to the page that you intend to load after a successful user authorization.\n\n"
+            },
+            {
+              "url": "https://developers.miro.com/docs/security-guidelines",
+              "quote": "Use OAuth 2.0 authorization. Do not ask users for their credentials.\n"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "item": "Least-privilege scopes",
+        "need": "required",
+        "claim": {
+          "text": "Miro recommends granting scopes by the principle of least privilege.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://developers.miro.com/docs/security-guidelines",
+              "quote": "Authentication and authorization\n\nGrant scopes to your app in accordance with the principle of least privileged access.\n\n"
+            },
+            {
+              "url": "https://rationalgo.ai/resources/app-builder/platforms/build-a-miro-app-with-ai",
+              "quote": "- Miro's development policy forbids requesting scopes the app doesn't use.\n\n"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      }
+    ],
+    "gotchas": [
+      {
+        "text": "Once the app is created, you can't change the user authorization token from expiring to non-expiring.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://developers.miro.com/docs/rest-api-build-your-first-hello-world-app",
+            "quote": "After creating the app, it's no longer possible to change the user authorization token from expiring to non-expiring.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "Four scopes are Enterprise-only: auditlogs:read, organizations:read, organizations:teams:read, organizations:teams:write.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://developers.miro.com/docs/app-manifest",
+            "quote": "- boards:read\n- boards:write\n- identity:read\n- identity:write\n- team:read\n- team:write\n- microphone:listen\n- webcam:record\n- screen:record\n- auditlogs..."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      }
+    ],
+    "upcoming": [],
+    "blockers": [
+      {
+        "text": "A new app with no users can't meet the traction gate until it has been distributed through the install URL.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://developers.miro.com/docs/miro-marketplace",
+            "quote": "# Miro Marketplace\n### In order to submit a Miro App to our Marketplace, you'll need be approved by the Miro team. "
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "downgraded"
+      },
+      {
+        "text": "Submitting to the Marketplace requires approval from the Miro team.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://developers.miro.com/docs/miro-marketplace",
+            "quote": "# Miro Marketplace\n### In order to submit a Miro App to our Marketplace, you'll need be approved by the Miro team. "
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      }
+    ],
+    "agent_can": [
+      {
+        "text": "The CLI npx create-miro-app@latest scaffolds the project and prints a link to a preconfigured app template.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://developers.miro.com/docs/rest-api-build-your-first-hello-world-app",
+            "quote": "## Step 2: configure your app in Miro\n\nOn the app settings page, click **Edit in Manifest**. "
+          },
+          {
+            "url": "https://developers.miro.com/docs/rest-api-build-your-first-hello-world-app",
+            "quote": "In the app manifest editor, set at least the following properties: **Figure 4."
+          },
+          {
+            "url": "https://developers.miro.com/docs/build-your-first-hello-world-app",
+            "quote": "# Build a Web SDK app\n## Step 1: Bootstrap the app\n```\nnpx create-miro-app@latest\n```\n\n1. "
+          },
+          {
+            "url": "https://developers.miro.com/docs/build-your-first-hello-world-app",
+            "quote": "Created my-miro-app at /Users/username/my-miro-app\n\nCreate your preconfigured app in Miro by clicking on the following link:\nhttps://miro.com/app/sett..."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      }
+    ]
+  }
+}

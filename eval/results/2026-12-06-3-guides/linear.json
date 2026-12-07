@@ -1,0 +1,618 @@
+{
+  "meta": {
+    "schema_version": 1,
+    "slug": "linear",
+    "app": "Linear",
+    "toolkit": "linear",
+    "composio_status": "managed",
+    "badge": "agent_generated",
+    "checked_on": "2026-12-06",
+    "not_found": [
+      {
+        "section": "limited",
+        "what": "A capped, warned or throttled stage for outside users, and any time it takes",
+        "checked": [
+          "https://linear.app/developers/oauth-2-0-authentication",
+          "https://linear.app/developers/oauth-app-manifests",
+          "https://linear.app/developers/integration-directory"
+        ]
+      },
+      {
+        "section": "cost",
+        "what": "Any fee, review time or security assessment for production access to the Linear OAuth app",
+        "checked": [
+          "https://linear.app/developers/oauth-2-0-authentication",
+          "https://linear.app/developers/integration-directory"
+        ]
+      },
+      {
+        "section": "traction_gate",
+        "what": "Any install-count or customer-count requirement before a review",
+        "checked": [
+          "https://linear.app/developers/integration-directory",
+          "https://linear.app/developers/oauth-2-0-authentication"
+        ]
+      },
+      {
+        "section": "listing",
+        "what": "How long a directory listing review takes, and whether it costs anything",
+        "checked": [
+          "https://linear.app/developers/integration-directory"
+        ]
+      },
+      {
+        "section": "requirements",
+        "what": "Domain verification, a privacy policy, business verification or a video demo for the OAuth app",
+        "checked": [
+          "https://linear.app/developers/oauth-2-0-authentication",
+          "https://linear.app/developers/oauth-app-manifests"
+        ]
+      },
+      {
+        "section": "agent_can",
+        "what": "An API or CLI endpoint for creating an OAuth app without the web form",
+        "checked": [
+          "https://linear.app/developers/oauth-app-manifests"
+        ]
+      },
+      {
+        "section": "blockers",
+        "what": "Any documented blocker to connecting outside users (review queue, app cap or business verification)",
+        "checked": [
+          "https://linear.app/developers/oauth-2-0-authentication",
+          "https://linear.app/developers/integration-directory"
+        ]
+      }
+    ],
+    "field_notes": [],
+    "official_domains": [
+      "linear.app",
+      "api.linear.app",
+      "docs.composio.dev"
+    ],
+    "run": {
+      "model": "claude-sonnet-5-5",
+      "cost_usd": 0.25264810000000004,
+      "seconds": 64.2
+    }
+  },
+  "body": {
+    "summary": {
+      "text": "Linear has no documented review before outside workspaces can install your OAuth app. You create the app, set distribution to public, and it is publicly installable.",
+      "level": "unverified",
+      "sources": [
+        {
+          "url": "https://linear.app/developers/oauth-2-0-authentication",
+          "quote": "## Create an OAuth2 application[⁠](#create-an-oauth2-application)\n\nCreate a new [OAuth2 Application](https://linear.app/settings/api/applications/new) and configure the redirect callback URLs to your application.\n\n"
+        },
+        {
+          "url": "https://linear.app/developers/oauth-app-manifests",
+          "quote": "• Type: string\n  • Required: yes\n  • Current value: 1.0.0\n\ndistribution\n\nWhether the application is private to one workspace or publicly installable.\n\n  "
+        }
+      ],
+      "checked_on": "2026-12-06",
+      "verify": "downgraded"
+    },
+    "tracks": [
+      {
+        "name": "Public OAuth app (default Composio scopes)",
+        "scopes": [
+          "read",
+          "write",
+          "issues:create",
+          "comments:create"
+        ],
+        "difficulty": "self_serve",
+        "cost_to_unlimited": "none",
+        "stages": {
+          "own_account": {
+            "band": "minutes",
+            "time": {
+              "text": "No review: opens once you create the app, which is private to your workspace by default",
+              "level": "unverified",
+              "sources": [
+                {
+                  "url": "https://linear.app/developers/oauth-2-0-authentication",
+                  "quote": "## Create an OAuth2 application[⁠](#create-an-oauth2-application)\n\nCreate a new [OAuth2 Application](https://linear.app/settings/api/applications/new) and configure the redirect callback URLs to your application.\n\n"
+                },
+                {
+                  "url": "https://linear.app/developers/oauth-app-manifests",
+                  "quote": "Pre-populated OAuth application with URL parameters\n\nCreate a pre-populated OAuth application by adding allowed URL parameters to the workspace+agnostic version of the OAuth application creation form:\n\nhttps://linear.app/settings/api/applications/new\n\nExample:\n\nhttps://linear.app/settings/api/applications/new?distribution=public &display.description=Adds+Linear+issue+creation+to+Acme+Agent&display.iconUrl=https%3A%2F%2Facme.dev%2Flinear-agent-icon.png&developer.name=Acme&oauth.client_name=Acme+Agent&oauth.client_uri=https%3A%2F%2Facme.dev%2Flinear&oauth.redirect_uris=https%3A%2F%2Facme.dev%2Fapi%2Flinear%2Fcallback&oauth.redirect_uris=https%3A%2F%2Facme.dev%2Fapi%2Flinear%2Fcallback&oauth.grant_types=authorization_code&oauth.grant_types=client_credentials&webhook.enabled=true&webhook.url=https%3A%2F%2Facme.dev%2Fapi%2Flinear%2Fwebhook&webhook.resourceTypes=Issue&webhook.resourceTypes=Comment&webhook.resourceTypes=OAuthAuthorization\n\nSupported parameters\n\ndistribution\n\nWhether the app should be available only in the current workspace or installable by other workspaces.\n\n  "
+                }
+              ],
+              "checked_on": "2026-12-06",
+              "verify": "downgraded"
+            },
+            "conditions": []
+          },
+          "limited": {
+            "band": "not_applicable",
+            "time": {
+              "text": "No documented limited stage: no user cap, throttle or waiting period is stated",
+              "level": "unverified",
+              "sources": [
+                {
+                  "url": "https://linear.app/developers/oauth-app-manifests",
+                  "quote": "• Type: string\n  • Required: yes\n  • Current value: 1.0.0\n\ndistribution\n\nWhether the application is private to one workspace or publicly installable.\n\n  "
+                }
+              ],
+              "checked_on": "2026-12-06",
+              "verify": "downgraded"
+            },
+            "conditions": []
+          },
+          "unlimited": {
+            "band": "minutes",
+            "time": {
+              "text": "No review: setting distribution to public makes the app publicly installable",
+              "level": "unverified",
+              "sources": [
+                {
+                  "url": "https://linear.app/developers/oauth-app-manifests",
+                  "quote": "• Type: string\n  • Required: yes\n  • Current value: 1.0.0\n\ndistribution\n\nWhether the application is private to one workspace or publicly installable.\n\n  "
+                }
+              ],
+              "checked_on": "2026-12-06",
+              "verify": "downgraded"
+            },
+            "conditions": []
+          }
+        },
+        "traction_gate": []
+      },
+      {
+        "name": "App-actor install or admin scope",
+        "scopes": [
+          "admin"
+        ],
+        "difficulty": "self_serve",
+        "cost_to_unlimited": "unknown",
+        "stages": {
+          "own_account": {
+            "band": "minutes",
+            "time": {
+              "text": "No review: opens once you create the app",
+              "level": "unverified",
+              "sources": [
+                {
+                  "url": "https://linear.app/developers/oauth-2-0-authentication",
+                  "quote": "## Create an OAuth2 application[⁠](#create-an-oauth2-application)\n\nCreate a new [OAuth2 Application](https://linear.app/settings/api/applications/new) and configure the redirect callback URLs to your application.\n\n"
+                },
+                {
+                  "url": "https://linear.app/developers/oauth-app-manifests",
+                  "quote": "Pre-populated OAuth application with URL parameters\n\nCreate a pre-populated OAuth application by adding allowed URL parameters to the workspace+agnostic version of the OAuth application creation form:\n\nhttps://linear.app/settings/api/applications/new\n\nExample:\n\nhttps://linear.app/settings/api/applications/new?distribution=public &display.description=Adds+Linear+issue+creation+to+Acme+Agent&display.iconUrl=https%3A%2F%2Facme.dev%2Flinear-agent-icon.png&developer.name=Acme&oauth.client_name=Acme+Agent&oauth.client_uri=https%3A%2F%2Facme.dev%2Flinear&oauth.redirect_uris=https%3A%2F%2Facme.dev%2Fapi%2Flinear%2Fcallback&oauth.redirect_uris=https%3A%2F%2Facme.dev%2Fapi%2Flinear%2Fcallback&oauth.grant_types=authorization_code&oauth.grant_types=client_credentials&webhook.enabled=true&webhook.url=https%3A%2F%2Facme.dev%2Fapi%2Flinear%2Fwebhook&webhook.resourceTypes=Issue&webhook.resourceTypes=Comment&webhook.resourceTypes=OAuthAuthorization\n\nSupported parameters\n\ndistribution\n\nWhether the app should be available only in the current workspace or installable by other workspaces.\n\n  "
+                }
+              ],
+              "checked_on": "2026-12-06",
+              "verify": "downgraded"
+            },
+            "conditions": []
+          },
+          "limited": {
+            "band": "not_applicable",
+            "time": {
+              "text": "No documented limited stage",
+              "level": "unverified",
+              "sources": [
+                {
+                  "url": "https://linear.app/developers/oauth-app-manifests",
+                  "quote": "• Type: string\n  • Required: yes\n  • Current value: 1.0.0\n\ndistribution\n\nWhether the application is private to one workspace or publicly installable.\n\n  "
+                }
+              ],
+              "checked_on": "2026-12-06",
+              "verify": "downgraded"
+            },
+            "conditions": []
+          },
+          "unlimited": {
+            "band": "minutes",
+            "time": {
+              "text": "No provider review is documented; a workspace admin must approve app-actor installs",
+              "level": "unverified",
+              "sources": [
+                {
+                  "url": "https://linear.app/developers/agents",
+                  "quote": "To install your agent into a Linear workspace in the OAuth authorization url add the actor=app parameter to switch to an app installation rather than ..."
+                },
+                {
+                  "url": "https://linear.app/developers/oauth-2-0-authentication",
+                  "quote": "## Redirect user access requests to Linear[⁠](#redirect-user-access-requests-to-linear)\n\nWhen authorizing a user to the Linear API, redirect to an authorization URL with correct parameters and scopes:\n\n```\nGET https://linear.app/oauth/authorize HTTP/1.1\n```\n\n| Name                 | Description                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |\n| -------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |\n| `client_id`          | (required) Client ID provided when you create the OAuth2 Application                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |\n| `redirect_uri`       | (required) Redirect URI                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |\n| `response_type=code` | (required) Expected response type                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |\n| `scope`              | (required) Comma separated list of scopes:<br>`read` - (Default) Read access for the user’s account. This scope will always be present.<br>`write` - Write access for the user’s account. "
+                },
+                {
+                  "url": "https://linear.app/developers/oauth-2-0-authentication",
+                  "quote": "If your application only needs to create comments, use a more targeted scope<br>`issues:create` - Allows creating and updating issues, creating their attachments, subscribing and unsubscribing from issues, and uploading files and images.<br>`comments:create` - Allows creating new issue comments and uploading files and images. "
+                }
+              ],
+              "checked_on": "2026-12-06",
+              "verify": "downgraded"
+            },
+            "conditions": [
+              {
+                "text": "actor=app installs need admin permissions in the workspace",
+                "level": "docs",
+                "sources": [
+                  {
+                    "url": "https://linear.app/developers/agents",
+                    "quote": "To install your agent into a Linear workspace in the OAuth authorization url add the actor=app parameter to switch to an app installation rather than ..."
+                  }
+                ],
+                "checked_on": "2026-12-06",
+                "verify": "confirmed"
+              },
+              {
+                "text": "Integrations using actor=app cannot also request the admin scope",
+                "level": "docs",
+                "sources": [
+                  {
+                    "url": "https://linear.app/developers/oauth-2-0-authentication",
+                    "quote": "Does not allow editing comments.<br>`timeSchedule:write` - Allows creating and modifying time schedules<br>`admin` - User actor only. "
+                  },
+                  {
+                    "url": "https://linear.app/developers/agents",
+                    "quote": "#### Admin\nNote that integrations using the actor=app mode are not able to also request admin scope."
+                  }
+                ],
+                "checked_on": "2026-12-06",
+                "verify": "confirmed"
+              }
+            ]
+          }
+        },
+        "traction_gate": []
+      }
+    ],
+    "composio": {
+      "today": {
+        "text": "Composio-managed OAuth is available for Linear. Use it today; the default auth config requests read, write, issues:create and comments:create.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/linear.md",
+            "quote": "---\ncanonical_url: \"https://docs.composio.dev/toolkits/linear\"\nmarkdown_url: \"https://docs.composio.dev/toolkits/linear.md\"\nproduct: \"platform\"\nversion: null\nlast_updated: null\n---\n\n# Linear\n\nLinear is a streamlined issue tracking and project planning tool for modern teams, featuring fast workflows, keyboard shortcuts, and GitHub integrations\n\n- **Category:** project management\n- **Auth:** OAUTH2, API_KEY\n- **Composio-managed OAuth available?"
+          },
+          {
+            "url": "https://docs.composio.dev/toolkits/linear.md",
+            "quote": "### Scopes\n\nThe default auth config requests `read`, `write`, `issues:create`, and `comments:create`. "
+          }
+        ],
+        "checked_on": "2026-12-06",
+        "verify": "downgraded"
+      },
+      "move_when": {
+        "text": "Move to your own app when you want your own app name and branding. Use the default redirect URI from the auth fields on Composio's toolkit page and confirm the auth config form shows the same one.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/linear.md",
+            "quote": "In **Callback URLs**, enter `https://backend.composio.dev/api/v1/auth-apps/add`. It must exactly match the `oauth_redirect_uri` field in your Composio auth config.\n"
+          }
+        ],
+        "checked_on": "2026-12-06",
+        "verify": "downgraded"
+      },
+      "own_vs_managed": {
+        "text": "Your own app is not harder to approve than the managed one, since no review is documented. Moving off the managed app forces every user to reconnect.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://linear.app/developers/oauth-app-manifests",
+            "quote": "• Type: string\n  • Required: yes\n  • Current value: 1.0.0\n\ndistribution\n\nWhether the application is private to one workspace or publicly installable.\n\n  "
+          }
+        ],
+        "checked_on": "2026-12-06",
+        "verify": "downgraded"
+      }
+    },
+    "cost": [],
+    "listing": [
+      {
+        "text": "You can submit your own integration to Linear's Integration Directory. Nothing read says listing is required before outside workspaces can install.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://linear.app/developers/integration-directory",
+            "quote": "You can also build your own integrations and submit them to the directory.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-06",
+        "verify": "confirmed"
+      },
+      {
+        "text": "Linear accepts integrations it thinks are useful to the community and built by formal companies. It generally does not accept scripts, low-effort or vibe-coded apps, or hobbyist apps.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://linear.app/developers/integration-directory",
+            "quote": "We’ll accept integrations that we think are useful to the community and are built by formal companies. We generally do not accept scripts, low-effort/vibe coded or apps built by hobbyists, but feel free to reach out to <integrations@linear.app> if you think it should be included. "
+          }
+        ],
+        "checked_on": "2026-12-06",
+        "verify": "confirmed"
+      },
+      {
+        "text": "Listing is done by filling out a Google form and sending assets to integrations@linear.app.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://linear.app/developers/integration-directory",
+            "quote": "Fill out this [form](https://docs.google.com/forms/d/e/1FAIpQLSdYKtml_JsVv-sXuP4_eiT-l-8K6IaoEQrxdAP_7w-mb1-hSQ/viewform?usp=sf_link). "
+          },
+          {
+            "url": "https://linear.app/developers/integration-directory",
+            "quote": "Submit assets to <integrations@linear.app> or include a link in the form. "
+          }
+        ],
+        "checked_on": "2026-12-06",
+        "verify": "confirmed"
+      }
+    ],
+    "customer_approval": [
+      {
+        "text": "Adding actor=app to the authorization URL installs the app into the workspace as an app, and this needs admin permissions.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://linear.app/developers/agents",
+            "quote": "To install your agent into a Linear workspace in the OAuth authorization url add the actor=app parameter to switch to an app installation rather than ..."
+          }
+        ],
+        "checked_on": "2026-12-06",
+        "verify": "confirmed"
+      },
+      {
+        "text": "The directory page says most integrations need a workspace admin to install them for the workspace.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://linear.app/developers/integration-directory",
+            "quote": "For most integrations, you’ll have to be a workspace admin to install them for your workspace. "
+          }
+        ],
+        "checked_on": "2026-12-06",
+        "verify": "confirmed"
+      }
+    ],
+    "steps": [
+      {
+        "actor": "you",
+        "stage": "own_account",
+        "time": "5 minutes",
+        "claim": {
+          "text": "Create the OAuth2 application in Linear's settings and configure the redirect callback URLs.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://linear.app/developers/oauth-2-0-authentication",
+              "quote": "## Create an OAuth2 application[⁠](#create-an-oauth2-application)\n\nCreate a new [OAuth2 Application](https://linear.app/settings/api/applications/new) and configure the redirect callback URLs to your application.\n\n"
+            }
+          ],
+          "checked_on": "2026-12-06",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "own_account",
+        "time": "5 minutes",
+        "claim": {
+          "text": "A person still has to submit the app in the web console; the manifest and URL parameters only pre-fill the form.",
+          "level": "unverified",
+          "sources": [
+            {
+              "url": "https://linear.app/developers/oauth-app-manifests",
+              "quote": "Skip to content →\nSign upOpen app\n\nOAuth application manifests\n\nOAuth app manifests let developers define a Linear OAuth app as structured data instead of filling the form manually. This is useful for hosted platforms that want a reproducible setup flow, and for self-hosted or open-source projects that want to link to a pre-populated app configuration.\n\n"
+            }
+          ],
+          "checked_on": "2026-12-06",
+          "verify": "downgraded"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "unlimited",
+        "time": "minutes",
+        "claim": {
+          "text": "Set distribution to public so the app is publicly installable.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://linear.app/developers/oauth-app-manifests",
+              "quote": "• Type: string\n  • Required: yes\n  • Current value: 1.0.0\n\ndistribution\n\nWhether the application is private to one workspace or publicly installable.\n\n  "
+            }
+          ],
+          "checked_on": "2026-12-06",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "unlimited",
+        "time": "5 minutes",
+        "claim": {
+          "text": "In the Composio dashboard, create an auth config, choose OAuth2 and your own developer authentication, paste the Client ID and Client Secret, and adjust scopes.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://docs.composio.dev/toolkits/linear.md",
+              "quote": "In the Composio dashboard, go to **Auth Configs**, click **Create Auth Config**, and select **Linear**.\n"
+            },
+            {
+              "url": "https://docs.composio.dev/toolkits/linear.md",
+              "quote": "Set the authentication type to **OAuth2** and choose **Use your own developer authentication**.\n"
+            },
+            {
+              "url": "https://docs.composio.dev/toolkits/linear.md",
+              "quote": "Paste the **Client ID** and **Client Secret**, adjust the scopes if needed, then click **Create Linear Auth Config**.\n"
+            }
+          ],
+          "checked_on": "2026-12-06",
+          "verify": "confirmed"
+        }
+      }
+    ],
+    "requirements": [
+      {
+        "item": "Developer name and client URI",
+        "need": "required",
+        "claim": {
+          "text": "A complete app setup needs a developer name and a client URI.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://linear.app/developers/oauth-app-manifests",
+              "quote": "• Required for a complete setup\n  • Min length: 2\n  • Max length: 80\n\noauth.client_name\n\nThe user-visible name of the OAuth app.\n\n  "
+            },
+            {
+              "url": "https://linear.app/developers/oauth-app-manifests",
+              "quote": "• Format: absolute HTTP or HTTPS URL\n  • Required for a complete setup\n\noauth.redirect_uris\n\nA redirect URI registered for the OAuth app. "
+            },
+            {
+              "url": "https://linear.app/developers/oauth-app-manifests",
+              "quote": "• Required for a complete setup\n  • Min length: 2\n  • Max length: 80\n  • Must not contain Linear\n  • Must not contain http:// or https://\n\noauth.client_uri\n\nThe homepage or documentation URL for the application.\n\n  "
+            },
+            {
+              "url": "https://linear.app/developers/oauth-app-manifests",
+              "quote": "• Format: absolute HTTP or HTTPS URL\n  • Required for a complete setup\n  • Repeatable: yes\n  • Minimum items: 1\n  • Maximum items: 32\n  • Values must be unique\n\nExample:\n\noauth.redirect_uris=https://acme.dev/api/linear/callback oauth.redirect_uris=https://acme.dev/api/linear/callback/preview\n\noauth.grant_types\n\nThe OAuth grant types the app supports. "
+            }
+          ],
+          "checked_on": "2026-12-06",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "item": "App name",
+        "need": "required",
+        "claim": {
+          "text": "The app name must not contain \"Linear\" or an http(s) URL.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://linear.app/developers/oauth-app-manifests",
+              "quote": "• Required for a complete setup\n  • Min length: 2\n  • Max length: 80\n\noauth.client_name\n\nThe user-visible name of the OAuth app.\n\n  "
+            },
+            {
+              "url": "https://linear.app/developers/oauth-app-manifests",
+              "quote": "• Format: absolute HTTP or HTTPS URL\n  • Required for a complete setup\n\noauth.redirect_uris\n\nA redirect URI registered for the OAuth app. "
+            },
+            {
+              "url": "https://linear.app/developers/oauth-app-manifests",
+              "quote": "• Required for a complete setup\n  • Min length: 2\n  • Max length: 80\n  • Must not contain Linear\n  • Must not contain http:// or https://\n\noauth.client_uri\n\nThe homepage or documentation URL for the application.\n\n  "
+            },
+            {
+              "url": "https://linear.app/developers/oauth-app-manifests",
+              "quote": "• Format: absolute HTTP or HTTPS URL\n  • Required for a complete setup\n  • Repeatable: yes\n  • Minimum items: 1\n  • Maximum items: 32\n  • Values must be unique\n\nExample:\n\noauth.redirect_uris=https://acme.dev/api/linear/callback oauth.redirect_uris=https://acme.dev/api/linear/callback/preview\n\noauth.grant_types\n\nThe OAuth grant types the app supports. "
+            }
+          ],
+          "checked_on": "2026-12-06",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "item": "Redirect URIs",
+        "need": "required",
+        "claim": {
+          "text": "An app can have between 1 and 32 redirect URIs.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://linear.app/developers/oauth-app-manifests",
+              "quote": "• Required for a complete setup\n  • Min length: 2\n  • Max length: 80\n\noauth.client_name\n\nThe user-visible name of the OAuth app.\n\n  "
+            },
+            {
+              "url": "https://linear.app/developers/oauth-app-manifests",
+              "quote": "• Format: absolute HTTP or HTTPS URL\n  • Required for a complete setup\n\noauth.redirect_uris\n\nA redirect URI registered for the OAuth app. "
+            },
+            {
+              "url": "https://linear.app/developers/oauth-app-manifests",
+              "quote": "• Required for a complete setup\n  • Min length: 2\n  • Max length: 80\n  • Must not contain Linear\n  • Must not contain http:// or https://\n\noauth.client_uri\n\nThe homepage or documentation URL for the application.\n\n  "
+            },
+            {
+              "url": "https://linear.app/developers/oauth-app-manifests",
+              "quote": "• Format: absolute HTTP or HTTPS URL\n  • Required for a complete setup\n  • Repeatable: yes\n  • Minimum items: 1\n  • Maximum items: 32\n  • Values must be unique\n\nExample:\n\noauth.redirect_uris=https://acme.dev/api/linear/callback oauth.redirect_uris=https://acme.dev/api/linear/callback/preview\n\noauth.grant_types\n\nThe OAuth grant types the app supports. "
+            }
+          ],
+          "checked_on": "2026-12-06",
+          "verify": "confirmed"
+        }
+      }
+    ],
+    "gotchas": [
+      {
+        "text": "Linear strongly recommends a dedicated workspace to manage the OAuth2 application, because each admin user of that workspace gets access to it.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://linear.app/developers/oauth-2-0-authentication",
+            "quote": "It is **highly recommended** you create a workspace for the purpose of managing the OAuth2 Application, as each admin user will have access.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-06",
+        "verify": "confirmed"
+      },
+      {
+        "text": "Access tokens from the authorization code grant last 24 hours by default and are renewed with a refresh token.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://linear.app/developers/oauth-2-0-authentication",
+            "quote": "| Grant type         | Actor           | Access-token lifetime | Renewal                                                 |\n| ------------------ | --------------- | --------------------- | ------------------------------------------------------- |\n| Authorization code | `user` or `app` | 24 hours by default   | Exchange the refresh token for a new token pair.        |\n| Client credentials | `app`           | 30 days               | Request a new access token. "
+          }
+        ],
+        "checked_on": "2026-12-06",
+        "verify": "confirmed"
+      },
+      {
+        "text": "The admin scope is for the user actor only.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://linear.app/developers/oauth-2-0-authentication",
+            "quote": "Does not allow editing comments.<br>`timeSchedule:write` - Allows creating and modifying time schedules<br>`admin` - User actor only. "
+          },
+          {
+            "url": "https://linear.app/developers/agents",
+            "quote": "#### Admin\nNote that integrations using the actor=app mode are not able to also request admin scope."
+          }
+        ],
+        "checked_on": "2026-12-06",
+        "verify": "confirmed"
+      }
+    ],
+    "upcoming": [
+      {
+        "date": "April 1, 2026",
+        "claim": {
+          "text": "All OAuth2 applications were migrated to the new refresh token system.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://linear.app/developers/oauth-2-0-authentication",
+              "quote": "All OAuth2 applications were migrated to the new refresh token system on April 1, 2026.\n\n"
+            }
+          ],
+          "checked_on": "2026-12-06",
+          "verify": "confirmed"
+        }
+      }
+    ],
+    "blockers": [],
+    "agent_can": [
+      {
+        "text": "Linear supports a JSON manifest and URL parameters, which can include distribution=public, that pre-populate the Create OAuth app page.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://linear.app/developers/oauth-app-manifests",
+            "quote": "Linear supports two equivalent formats:\n\n  • URL parameters for pre-populating the Create OAuth app page\n  • JSON manifest format for storing, validating, and sharing the same configuration\n\nUse URL parameters when you want to send someone directly to a pre-filled app setup page. Use the JSON manifest format when you want to store the configuration in a file, validate it locally, or generate it programmatically.\n\n"
+          },
+          {
+            "url": "https://linear.app/developers/oauth-app-manifests",
+            "quote": "Pre-populated OAuth application with URL parameters\n\nCreate a pre-populated OAuth application by adding allowed URL parameters to the workspace+agnostic version of the OAuth application creation form:\n\nhttps://linear.app/settings/api/applications/new\n\nExample:\n\nhttps://linear.app/settings/api/applications/new?distribution=public &display.description=Adds+Linear+issue+creation+to+Acme+Agent&display.iconUrl=https%3A%2F%2Facme.dev%2Flinear-agent-icon.png&developer.name=Acme&oauth.client_name=Acme+Agent&oauth.client_uri=https%3A%2F%2Facme.dev%2Flinear&oauth.redirect_uris=https%3A%2F%2Facme.dev%2Fapi%2Flinear%2Fcallback&oauth.redirect_uris=https%3A%2F%2Facme.dev%2Fapi%2Flinear%2Fcallback&oauth.grant_types=authorization_code&oauth.grant_types=client_credentials&webhook.enabled=true&webhook.url=https%3A%2F%2Facme.dev%2Fapi%2Flinear%2Fwebhook&webhook.resourceTypes=Issue&webhook.resourceTypes=Comment&webhook.resourceTypes=OAuthAuthorization\n\nSupported parameters\n\ndistribution\n\nWhether the app should be available only in the current workspace or installable by other workspaces.\n\n  "
+          }
+        ],
+        "checked_on": "2026-12-06",
+        "verify": "confirmed"
+      }
+    ]
+  }
+}

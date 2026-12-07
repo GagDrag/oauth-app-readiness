@@ -45,6 +45,6 @@ Pick a toolkit that is not OAuth (they are all OAuth in the JSON; keep it that w
 - Branch `t11-batch-list` from the latest `main`. Open a pull request to `main` with `gh pr create`. The master reviews and merges.
 - Commit with the repo's existing git identity (GagDrag). No "Co-Authored-By" line and no "Generated with" line in commits or the PR body.
 - Touch only the paths listed under "May touch". Need a change anywhere else, especially `shared/`? Ask the master; do not make it.
-- Before every push: `npm test`, `npm run typecheck`, `bash scripts/secret-scan.sh`. Never commit `.dev.vars`, a key, a client secret or a token.
+- Before every push: `npm test`, `npm run typecheck`, `npm run build`, `bash scripts/secret-scan.sh`. Never commit `.dev.vars`, a key, a client secret or a token.
 - Smallest change that fully does the job. No abstraction, option or page the spec does not ask for. Plain words in any text a user sees.
 - Done means the evidence below is pasted into the PR body.

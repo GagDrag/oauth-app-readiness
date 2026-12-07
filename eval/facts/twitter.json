@@ -1,0 +1,27 @@
+[
+  {
+    "fact": "The X API is pay per use with no subscriptions, and credits are bought up front in the Developer Console.",
+    "why_it_matters": "No call works until you pay, so billing, not review, is the gate to production.",
+    "source": "https://docs.x.com/x-api/getting-started/pricing"
+  },
+  {
+    "fact": "Composio has no managed app for Twitter (removed in February 2026), so you need your own X OAuth app from the first connection.",
+    "why_it_matters": "There is no way to try X through Composio without registering an app and paying X.",
+    "source": "https://docs.composio.dev/toolkits/twitter.md"
+  },
+  {
+    "fact": "OAuth 1.0a is disabled for newly created X apps, which must use OAuth 2.0 with PKCE (Client ID and Secret from a confidential app).",
+    "why_it_matters": "Tools and tutorials that ask for API Key and Access Token pairs will not work with a new app.",
+    "source": "https://docs.x.com/x-api/getting-started/getting-access"
+  },
+  {
+    "fact": "A verified phone number is required to buy X API credits.",
+    "why_it_matters": "It is a hard human step that an agent cannot do and that can block the whole setup.",
+    "source": "https://docs.x.com/developer-terms/ppu-agreement"
+  },
+  {
+    "fact": "Following, likes and quote-posts were removed from all self-serve X API tiers, whatever scopes the user grants.",
+    "why_it_matters": "An agent built on pay per use cannot offer these actions, so features must be planned around the tier.",
+    "source": "https://docs.x.com/changelog"
+  }
+]

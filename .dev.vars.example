@@ -1,3 +1,13 @@
 # Copy to .dev.vars (gitignored) and fill in. Never commit real values.
+# The Worker reads TURNSTILE_*, IP_SALT, DAILY_SPEND_CAP_USD, RUN_FN_URL and RUN_SECRET.
+# The agent function (npm run dev:fn) reads ANTHROPIC_API_KEY, RUN_SECRET and WORKER_URL from this same file. The Worker never reads ANTHROPIC_API_KEY.
 ANTHROPIC_API_KEY=
 COMPOSIO_API_KEY=
+TURNSTILE_SECRET=
+TURNSTILE_SITE_KEY=
+IP_SALT=
+DAILY_SPEND_CAP_USD=
+# Any long random string, the same for both sides.
+RUN_SECRET=
+RUN_FN_URL=http://localhost:8788/api/run
+WORKER_URL=http://localhost:5173

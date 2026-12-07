@@ -1,0 +1,530 @@
+{
+  "meta": {
+    "schema_version": 1,
+    "slug": "github",
+    "app": "GitHub",
+    "toolkit": "github",
+    "composio_status": "managed",
+    "badge": "agent_generated",
+    "checked_on": "2026-12-06",
+    "not_found": [
+      {
+        "section": "own_account",
+        "what": "how long it takes for a new GitHub OAuth app to start working for your own account",
+        "checked": [
+          "https://docs.composio.dev/toolkits/github.md",
+          "https://docs.github.com/en/apps/oauth-apps/using-oauth-apps/authorizing-oauth-apps"
+        ]
+      },
+      {
+        "section": "limited",
+        "what": "whether GitHub caps or throttles outside users of an OAuth app, and any rate limits per app",
+        "checked": [
+          "https://docs.composio.dev/toolkits/github.md"
+        ]
+      },
+      {
+        "section": "cost",
+        "what": "any fee or security assessment for GitHub OAuth apps",
+        "checked": [
+          "https://docs.composio.dev/toolkits/github.md"
+        ]
+      },
+      {
+        "section": "traction_gate",
+        "what": "any install or customer count requirement for GitHub OAuth apps",
+        "checked": [
+          "https://docs.composio.dev/toolkits/github.md"
+        ]
+      },
+      {
+        "section": "listing",
+        "what": "whether listing in GitHub Marketplace is required for OAuth apps",
+        "checked": [
+          "https://docs.composio.dev/toolkits/github.md"
+        ]
+      },
+      {
+        "section": "requirements",
+        "what": "domain verification, privacy policy, business verification or video requirements for OAuth apps",
+        "checked": [
+          "https://docs.composio.dev/toolkits/github.md"
+        ]
+      },
+      {
+        "section": "upcoming",
+        "what": "dated upcoming changes to GitHub OAuth apps",
+        "checked": [
+          "https://docs.composio.dev/toolkits/github.md"
+        ]
+      },
+      {
+        "section": "agent_can",
+        "what": "whether the OAuth app can be created through an API or CLI",
+        "checked": [
+          "https://docs.composio.dev/toolkits/github.md"
+        ]
+      }
+    ],
+    "field_notes": [],
+    "official_domains": [
+      "docs.github.com",
+      "github.com",
+      "docs.composio.dev"
+    ],
+    "run": {
+      "model": "claude-sonnet-5-5",
+      "cost_usd": 0.07995959999999999,
+      "seconds": 32.8
+    }
+  },
+  "body": {
+    "summary": {
+      "text": "GitHub OAuth apps need no GitHub review. You register the app by hand and paste the Client ID and secret into a Composio auth config. Organizations with OAuth app access restrictions still need an owner to approve your app.",
+      "level": "unverified",
+      "sources": [
+        {
+          "url": "https://docs.composio.dev/toolkits/github.md",
+          "quote": "In the sidebar, click **Developer settings** > **OAuth Apps** > **New OAuth App** (or **Register a new application** if it's the first one).\n\n   "
+        },
+        {
+          "url": "https://docs.composio.dev/toolkits/github.md",
+          "quote": "Paste the **Client ID** and **Client Secret**, then create the auth config.\n\n   "
+        },
+        {
+          "url": "https://docs.github.com/en/organizations/managing-oauth-access-to-your-organizations-data/approving-oauth-apps-for-your-organization",
+          "quote": "When OAuth app access restrictions are enabled, organization members and outside collaborators must request approval from an organization owner before..."
+        }
+      ],
+      "checked_on": "2026-12-06",
+      "verify": "downgraded"
+    },
+    "tracks": [
+      {
+        "name": "OAuth App (Composio default scopes)",
+        "scopes": [
+          "repo",
+          "user",
+          "gist",
+          "notifications",
+          "project",
+          "workflow",
+          "codespace"
+        ],
+        "difficulty": "self_serve",
+        "cost_to_unlimited": "unknown",
+        "stages": {
+          "own_account": {
+            "band": "unknown",
+            "time": {
+              "text": "unknown",
+              "level": "unverified",
+              "sources": [],
+              "checked_on": "2026-12-06",
+              "verify": "no_source"
+            },
+            "conditions": [
+              {
+                "text": "No provider review is needed.",
+                "level": "unverified",
+                "sources": [
+                  {
+                    "url": "https://docs.composio.dev/toolkits/github.md",
+                    "quote": "In the sidebar, click **Developer settings** > **OAuth Apps** > **New OAuth App** (or **Register a new application** if it's the first one).\n\n   "
+                  },
+                  {
+                    "url": "https://docs.composio.dev/toolkits/github.md",
+                    "quote": "Paste the **Client ID** and **Client Secret**, then create the auth config.\n\n   "
+                  }
+                ],
+                "checked_on": "2026-12-06",
+                "verify": "downgraded"
+              }
+            ]
+          },
+          "limited": {
+            "band": "not_applicable",
+            "time": {
+              "text": "unknown",
+              "level": "unverified",
+              "sources": [],
+              "checked_on": "2026-12-06",
+              "verify": "no_source"
+            },
+            "conditions": []
+          },
+          "unlimited": {
+            "band": "unknown",
+            "time": {
+              "text": "unknown",
+              "level": "unverified",
+              "sources": [],
+              "checked_on": "2026-12-06",
+              "verify": "no_source"
+            },
+            "conditions": [
+              {
+                "text": "No GitHub review step when no restrictions apply; the app is authorized automatically for organizations without access restrictions.",
+                "level": "docs",
+                "sources": [
+                  {
+                    "url": "https://docs.github.com/en/apps/oauth-apps/using-oauth-apps/authorizing-oauth-apps",
+                    "quote": "• For organizations without OAuth app access restrictions, the application will automatically be authorized for access to that organization's resource..."
+                  }
+                ],
+                "checked_on": "2026-12-06",
+                "verify": "confirmed"
+              },
+              {
+                "text": "Organizations with restrictions on need an owner to approve the app.",
+                "level": "docs",
+                "sources": [
+                  {
+                    "url": "https://docs.github.com/en/organizations/managing-oauth-access-to-your-organizations-data/approving-oauth-apps-for-your-organization",
+                    "quote": "When OAuth app access restrictions are enabled, organization members and outside collaborators must request approval from an organization owner before..."
+                  }
+                ],
+                "checked_on": "2026-12-06",
+                "verify": "confirmed"
+              }
+            ]
+          }
+        },
+        "traction_gate": []
+      },
+      {
+        "name": "GitHub App (bring your own)",
+        "scopes": [],
+        "difficulty": "self_serve",
+        "cost_to_unlimited": "unknown",
+        "stages": {
+          "own_account": {
+            "band": "unknown",
+            "time": {
+              "text": "unknown",
+              "level": "unverified",
+              "sources": [],
+              "checked_on": "2026-12-06",
+              "verify": "no_source"
+            },
+            "conditions": []
+          },
+          "limited": {
+            "band": "unknown",
+            "time": {
+              "text": "unknown",
+              "level": "unverified",
+              "sources": [],
+              "checked_on": "2026-12-06",
+              "verify": "no_source"
+            },
+            "conditions": []
+          },
+          "unlimited": {
+            "band": "unknown",
+            "time": {
+              "text": "unknown",
+              "level": "unverified",
+              "sources": [],
+              "checked_on": "2026-12-06",
+              "verify": "no_source"
+            },
+            "conditions": [
+              {
+                "text": "Permissions come from the app's GitHub settings and installation grant, not from auth config scopes.",
+                "level": "docs",
+                "sources": [
+                  {
+                    "url": "https://docs.composio.dev/toolkits/github.md",
+                    "quote": "GitHub App permissions come from the app's GitHub settings and installation grant, not from auth config scopes.\n\n"
+                  }
+                ],
+                "checked_on": "2026-12-06",
+                "verify": "confirmed"
+              },
+              {
+                "text": "Composio does not yet give users the installation link automatically, so you must send users your GitHub App install link.",
+                "level": "docs",
+                "sources": [
+                  {
+                    "url": "https://docs.composio.dev/toolkits/github.md",
+                    "quote": "You can bring your own GitHub App by configuring its client ID and client secret in the GitHub auth config.\n\n"
+                  },
+                  {
+                    "url": "https://docs.composio.dev/toolkits/github.md",
+                    "quote": "Composio does not currently provide the GitHub App installation link automatically during this flow. Provide your GitHub App installation link to the user, have them install the app, then complete the connection. "
+                  }
+                ],
+                "checked_on": "2026-12-06",
+                "verify": "confirmed"
+              }
+            ]
+          }
+        },
+        "traction_gate": []
+      }
+    ],
+    "composio": {
+      "today": {
+        "text": "You are on the managed Composio GitHub app. It works now with the default scopes. Keep using it unless you need your own name or scope control.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/github.md",
+            "quote": "---\ncanonical_url: \"https://docs.composio.dev/toolkits/github\"\nmarkdown_url: \"https://docs.composio.dev/toolkits/github.md\"\nproduct: \"platform\"\nversion: null\nlast_updated: null\n---\n\n# GitHub\n\nGitHub is a code hosting platform for version control and collaboration, offering Git-based repository management, issue tracking, and continuous integration features\n\n- **Category:** developer tools\n- **Auth:** OAUTH2\n- **Composio-managed OAuth available?** Yes\n- **Tools:** 1332\n- **Triggers:** 46\n- **Slug:** `GITHUB`\n- **Version:** 20261203_01\n\n## Frequently Asked Questions\n\n### How do I set up custom OAuth credentials for GitHub?\n\n"
+          },
+          {
+            "url": "https://docs.composio.dev/toolkits/github.md",
+            "quote": "### Scopes\n\nThe default auth config requests `repo`, `user`, `gist`, `notifications`, `project`, `workflow`, and `codespace`. "
+          }
+        ],
+        "checked_on": "2026-12-06",
+        "verify": "downgraded"
+      },
+      "move_when": {
+        "text": "Move to your own OAuth app when you want your app name on the consent screen and control of scopes and credential rotation.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/github.md",
+            "quote": "Use your own GitHub OAuth App when you want users to see your app's name on the consent screen and control scopes and credential rotation yourself. "
+          }
+        ],
+        "checked_on": "2026-12-06",
+        "verify": "confirmed"
+      },
+      "own_vs_managed": {
+        "text": "Your own OAuth app gives you your name on the consent screen, scope control and credential rotation. Moving off the managed app forces every user to reconnect.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/github.md",
+            "quote": "Use your own GitHub OAuth App when you want users to see your app's name on the consent screen and control scopes and credential rotation yourself. "
+          }
+        ],
+        "checked_on": "2026-12-06",
+        "verify": "downgraded"
+      }
+    },
+    "cost": [],
+    "listing": [],
+    "customer_approval": [
+      {
+        "text": "With OAuth app access restrictions on, members and outside collaborators must ask an organization owner for approval before authorizing the app.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.github.com/en/organizations/managing-oauth-access-to-your-organizations-data/approving-oauth-apps-for-your-organization",
+            "quote": "When OAuth app access restrictions are enabled, organization members and outside collaborators must request approval from an organization owner before..."
+          }
+        ],
+        "checked_on": "2026-12-06",
+        "verify": "confirmed"
+      },
+      {
+        "text": "Organizations created now have restrictions on by default, and owners can turn them off.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.github.com/en/organizations/managing-oauth-access-to-your-organizations-data/enabling-oauth-app-access-restrictions-for-your-organization",
+            "quote": "When you create a new organization, OAuth app access restrictions are enabled by default. Organization owners can disable OAuth app access restriction..."
+          }
+        ],
+        "checked_on": "2026-12-06",
+        "verify": "confirmed"
+      },
+      {
+        "text": "Approval is organization-wide, not per repository.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.github.com/en/organizations/managing-programmatic-access-to-your-organization/limiting-oauth-app-and-github-app-access-requests",
+            "quote": "OAuth apps require organization approval by default and cannot be approved on a per-repository basis.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-06",
+        "verify": "confirmed"
+      },
+      {
+        "text": "The user can still authorize the app for their personal account while approval is pending.",
+        "level": "community",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/github.md",
+            "quote": "### Organization access\n\nIf the consent screen shows an organization with a **Request** button, the user can still authorize for their personal account, but an organization owner may need to approve the app before it can reach the organization's private resources.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-06",
+        "verify": "confirmed"
+      },
+      {
+        "text": "Without restrictions, an app authorized by any member can access the organization's private resources.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.github.com/en/organizations/managing-oauth-access-to-your-organizations-data/about-oauth-app-access-restrictions",
+            "quote": "When an organization has not set up OAuth app access restrictions, any OAuth app authorized by an organization member can also access the organization..."
+          }
+        ],
+        "checked_on": "2026-12-06",
+        "verify": "confirmed"
+      }
+    ],
+    "steps": [
+      {
+        "actor": "you",
+        "stage": "own_account",
+        "time": "unknown",
+        "claim": {
+          "text": "Register an OAuth app in GitHub Developer settings. Use an organization if a team should own it.",
+          "level": "unverified",
+          "sources": [
+            {
+              "url": "https://docs.composio.dev/toolkits/github.md",
+              "quote": "In the sidebar, click **Developer settings** > **OAuth Apps** > **New OAuth App** (or **Register a new application** if it's the first one).\n\n   "
+            },
+            {
+              "url": "https://docs.composio.dev/toolkits/github.md",
+              "quote": "GitHub shows it only once.\n\n"
+            },
+            {
+              "url": "https://docs.composio.dev/toolkits/github.md",
+              "quote": "To keep the app with a team, register it under an organization you can manage apps for.\n"
+            }
+          ],
+          "checked_on": "2026-12-06",
+          "verify": "downgraded"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "own_account",
+        "time": "unknown",
+        "claim": {
+          "text": "Copy the redirect URI your Composio auth config shows into the GitHub app. It must match exactly.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://docs.composio.dev/toolkits/github.md",
+              "quote": "- **Authorization callback URL**: `https://backend.composio.dev/api/v1/auth-apps/add`. It must exactly match the `oauth_redirect_uri` field in your Composio auth config.\n\n   "
+            }
+          ],
+          "checked_on": "2026-12-06",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "own_account",
+        "time": "unknown",
+        "claim": {
+          "text": "Save the client secret when GitHub shows it, because it is shown only once. Paste the Client ID and secret into a Composio auth config.",
+          "level": "unverified",
+          "sources": [
+            {
+              "url": "https://docs.composio.dev/toolkits/github.md",
+              "quote": "In the sidebar, click **Developer settings** > **OAuth Apps** > **New OAuth App** (or **Register a new application** if it's the first one).\n\n   "
+            },
+            {
+              "url": "https://docs.composio.dev/toolkits/github.md",
+              "quote": "Paste the **Client ID** and **Client Secret**, then create the auth config.\n\n   "
+            },
+            {
+              "url": "https://docs.composio.dev/toolkits/github.md",
+              "quote": "GitHub shows it only once.\n\n"
+            }
+          ],
+          "checked_on": "2026-12-06",
+          "verify": "downgraded"
+        }
+      },
+      {
+        "actor": "wait",
+        "stage": "unlimited",
+        "time": "unknown",
+        "claim": {
+          "text": "For organizations with restrictions, wait for an owner to grant access under OAuth app policy.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://docs.github.com/en/organizations/managing-oauth-access-to-your-organizations-data/approving-oauth-apps-for-your-organization",
+              "quote": "When OAuth app access restrictions are enabled, organization members and outside collaborators must request approval from an organization owner before..."
+            },
+            {
+              "url": "https://docs.github.com/en/organizations/managing-oauth-access-to-your-organizations-data/approving-oauth-apps-for-your-organization",
+              "quote": "In the \"Third-party Access\" section of the sidebar, click OAuth app policy.\n  "
+            },
+            {
+              "url": "https://docs.github.com/en/organizations/managing-oauth-access-to-your-organizations-data/approving-oauth-apps-for-your-organization",
+              "quote": "Next to the application you'd like to approve, click Review.\n  "
+            },
+            {
+              "url": "https://docs.github.com/en/organizations/managing-oauth-access-to-your-organizations-data/approving-oauth-apps-for-your-organization",
+              "quote": "After you review the information about the requested application, click Grant access.\n\n"
+            }
+          ],
+          "checked_on": "2026-12-06",
+          "verify": "confirmed"
+        }
+      }
+    ],
+    "requirements": [],
+    "gotchas": [
+      {
+        "text": "Turning on OAuth app access restrictions revokes organization access for all previously authorized OAuth apps and SSH keys.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.github.com/en/organizations/managing-oauth-access-to-your-organizations-data/enabling-oauth-app-access-restrictions-for-your-organization",
+            "quote": "• Enabling OAuth app access restrictions will revoke organization access for all previously authorized OAuth apps and SSH keys. "
+          }
+        ],
+        "checked_on": "2026-12-06",
+        "verify": "confirmed"
+      },
+      {
+        "text": "SAML-protected organizations may need the user to revoke and reauthorize the app after an active SAML session is set up.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.github.com/en/apps/oauth-apps/using-oauth-apps/authorizing-oauth-apps",
+            "quote": "If you're encountering issues with an authorized OAuth app or GitHub App accessing an organization that is protected by SAML, you may need to revoke t..."
+          }
+        ],
+        "checked_on": "2026-12-06",
+        "verify": "confirmed"
+      },
+      {
+        "text": "With restrictions on, hook deliveries from private organization repositories are not sent to unapproved apps.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.github.com/en/organizations/managing-oauth-access-to-your-organizations-data/about-oauth-app-access-restrictions",
+            "quote": "Setting up OAuth app access restrictions: **Hook deliveries from private organization repositories will no longer be sent to unapproved OAuth apps**.\n..."
+          }
+        ],
+        "checked_on": "2026-12-06",
+        "verify": "unreachable"
+      },
+      {
+        "text": "GitHub shows the client secret only once.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/github.md",
+            "quote": "In the sidebar, click **Developer settings** > **OAuth Apps** > **New OAuth App** (or **Register a new application** if it's the first one).\n\n   "
+          },
+          {
+            "url": "https://docs.composio.dev/toolkits/github.md",
+            "quote": "GitHub shows it only once.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-06",
+        "verify": "confirmed"
+      }
+    ],
+    "upcoming": [],
+    "blockers": [],
+    "agent_can": []
+  }
+}

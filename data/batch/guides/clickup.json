@@ -1,0 +1,377 @@
+{
+  "meta": {
+    "schema_version": 1,
+    "slug": "clickup",
+    "app": "ClickUp",
+    "toolkit": "clickup",
+    "composio_status": "managed",
+    "badge": "agent_generated",
+    "checked_on": "2026-12-07",
+    "not_found": [
+      {
+        "section": "limited",
+        "what": "A capped, warned or throttled stage for outside users, and how long any stage takes",
+        "checked": [
+          "https://developer.clickup.com/docs/authentication",
+          "https://help.clickup.com/hc/en-us/articles/6303422883095-Create-your-own-app-with-the-ClickUp-API"
+        ]
+      },
+      {
+        "section": "traction_gate",
+        "what": "Any production review, verification, security assessment, cost or timeline, and any install or customer threshold",
+        "checked": [
+          "https://developer.clickup.com/docs/authentication",
+          "https://help.clickup.com/hc/en-us/articles/6303422883095-Create-your-own-app-with-the-ClickUp-API"
+        ]
+      },
+      {
+        "section": "listing",
+        "what": "A ClickUp marketplace or app directory listing, and whether it is required",
+        "checked": [
+          "https://developer.clickup.com/docs/authentication"
+        ]
+      },
+      {
+        "section": "customer_approval",
+        "what": "Whether a customer Workspace admin must approve the app. The auth page says users authorize Workspaces for the app, but I found no admin-approval rule.",
+        "checked": [
+          "https://developer.clickup.com/docs/authentication"
+        ]
+      },
+      {
+        "section": "composio",
+        "what": "The default scopes Composio requests and the redirect URI. The fetched toolkit page was cut off in the tool list before any auth section.",
+        "checked": [
+          "https://docs.composio.dev/toolkits/clickup.md"
+        ]
+      },
+      {
+        "section": "upcoming",
+        "what": "Dated upcoming changes to ClickUp OAuth",
+        "checked": [
+          "https://developer.clickup.com/docs/authentication"
+        ]
+      }
+    ],
+    "field_notes": [],
+    "official_domains": [
+      "developer.clickup.com",
+      "help.clickup.com",
+      "clickup.com",
+      "app.clickup.com",
+      "api.clickup.com",
+      "docs.composio.dev"
+    ],
+    "run": {
+      "model": "claude-sonnet-5-5",
+      "cost_usd": 0.11242409999999999,
+      "seconds": 24.6
+    }
+  },
+  "body": {
+    "summary": {
+      "text": "ClickUp OAuth apps are self-serve: a Workspace owner or admin creates the app and gets a Client ID and Secret. The pages read describe no review before outside users connect.",
+      "level": "docs",
+      "sources": [
+        {
+          "url": "https://developer.clickup.com/docs/authentication",
+          "quote": "- **Authorization URL:** https://app.clickup.com/api\n- **Access Token URL:** https://api.clickup.com/api/v2/oauth/token\n\n## Step 1: Create an OAuth ap..."
+        },
+        {
+          "url": "https://developer.clickup.com/docs/authentication",
+          "quote": "Click **Create new app**.\n\nName the app and add a redirect URL.\n\n"
+        },
+        {
+          "url": "https://help.clickup.com/hc/en-us/articles/6303422883095-Create-your-own-app-with-the-ClickUp-API",
+          "quote": "… Create an app: On the next screen, you'll see that a Client ID and Client Secret have been generated. · **Use the Client ID and Client Secret in you..."
+        },
+        {
+          "url": "https://clickup.com/api/readme_documentation/v2.0/getting_started/authentication/",
+          "quote": "## Step 2: Retrieve an Authorization Code\nSend users to this URL to connect their ClickUp account: https://app.clickup.com/api?client_id={client_id}&r..."
+        }
+      ],
+      "checked_on": "2026-12-07",
+      "verify": "confirmed"
+    },
+    "tracks": [
+      {
+        "name": "ClickUp OAuth app for multi-user product",
+        "scopes": [],
+        "difficulty": "self_serve",
+        "cost_to_unlimited": "none",
+        "stages": {
+          "own_account": {
+            "band": "minutes",
+            "time": {
+              "text": "No review: opens once a Workspace owner or admin creates the app",
+              "level": "unverified",
+              "sources": [
+                {
+                  "url": "https://developer.clickup.com/docs/authentication",
+                  "quote": "- **Authorization URL:** https://app.clickup.com/api\n- **Access Token URL:** https://api.clickup.com/api/v2/oauth/token\n\n## Step 1: Create an OAuth ap..."
+                },
+                {
+                  "url": "https://developer.clickup.com/docs/authentication",
+                  "quote": "Click **Create new app**.\n\nName the app and add a redirect URL.\n\n"
+                },
+                {
+                  "url": "https://help.clickup.com/hc/en-us/articles/6303422883095-Create-your-own-app-with-the-ClickUp-API",
+                  "quote": "… Create an app: On the next screen, you'll see that a Client ID and Client Secret have been generated. · **Use the Client ID and Client Secret in you..."
+                },
+                {
+                  "url": "https://clickup.com/api/readme_documentation/v2.0/getting_started/authentication/",
+                  "quote": "## Step 2: Retrieve an Authorization Code\nSend users to this URL to connect their ClickUp account: https://app.clickup.com/api?client_id={client_id}&r..."
+                }
+              ],
+              "checked_on": "2026-12-07",
+              "verify": "downgraded"
+            },
+            "conditions": []
+          },
+          "limited": {
+            "band": "not_applicable",
+            "time": {
+              "text": "No limited stage is described in the docs read",
+              "level": "unverified",
+              "sources": [],
+              "checked_on": "2026-12-07",
+              "verify": "no_source"
+            },
+            "conditions": []
+          },
+          "unlimited": {
+            "band": "minutes",
+            "time": {
+              "text": "No review step is described before outside users can connect",
+              "level": "docs",
+              "sources": [
+                {
+                  "url": "https://clickup.com/api/readme_documentation/v2.0/getting_started/authentication/",
+                  "quote": "## Step 2: Retrieve an Authorization Code\nSend users to this URL to connect their ClickUp account: https://app.clickup.com/api?client_id={client_id}&r..."
+                }
+              ],
+              "checked_on": "2026-12-07",
+              "verify": "unreachable"
+            },
+            "conditions": []
+          }
+        },
+        "traction_gate": []
+      }
+    ],
+    "composio": {
+      "today": {
+        "text": "Composio-managed OAuth is available for ClickUp, so use the managed app today. Switch to your own app only when you need it.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/clickup.md",
+            "quote": "---\ncanonical_url: \"https://docs.composio.dev/toolkits/clickup\"\nmarkdown_url: \"https://docs.composio.dev/toolkits/clickup.md\"\nproduct: \"platform\"\nversion: null\nlast_updated: null\n---\n\n# ClickUp\n\nClickUp unifies tasks, docs, goals, and chat in a single platform, allowing teams to plan, organize, and collaborate across projects with customizable workflows\n\n- **Category:** productivity\n- **Auth:** OAUTH2, API_KEY\n- **Composio-managed OAuth available?"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "downgraded"
+      },
+      "move_when": {
+        "text": "Move to your own app when you want ClickUp to show your own app name to users. Creating one needs a Workspace owner or admin.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://developer.clickup.com/docs/authentication",
+            "quote": "- **Authorization URL:** https://app.clickup.com/api\n- **Access Token URL:** https://api.clickup.com/api/v2/oauth/token\n\n## Step 1: Create an OAuth ap..."
+          },
+          {
+            "url": "https://developer.clickup.com/docs/authentication",
+            "quote": "Click **Create new app**.\n\nName the app and add a redirect URL.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "downgraded"
+      },
+      "own_vs_managed": {
+        "text": "Your own OAuth app is not better for access, since ClickUp describes no review. Moving off the managed app forces every user to reconnect. Use the default redirect URI from the auth fields on Composio's toolkit page and confirm the auth config form shows the same one.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://clickup.com/api/readme_documentation/v2.0/getting_started/authentication/",
+            "quote": "## Step 2: Retrieve an Authorization Code\nSend users to this URL to connect their ClickUp account: https://app.clickup.com/api?client_id={client_id}&r..."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "unreachable"
+      }
+    },
+    "cost": [
+      {
+        "text": "The ClickUp API is available on all ClickUp plans.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://help.clickup.com/hc/en-us/articles/6303422883095-Create-your-own-app-with-the-ClickUp-API",
+            "quote": "- The ClickUp API is available on all ClickUp plans.\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "unreachable"
+      }
+    ],
+    "listing": [],
+    "customer_approval": [],
+    "steps": [
+      {
+        "actor": "you",
+        "stage": "own_account",
+        "time": "5 minutes",
+        "claim": {
+          "text": "A Workspace owner or admin creates the OAuth app in ClickUp API settings with a name and redirect URL.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://developer.clickup.com/docs/authentication",
+              "quote": "- **Authorization URL:** https://app.clickup.com/api\n- **Access Token URL:** https://api.clickup.com/api/v2/oauth/token\n\n## Step 1: Create an OAuth ap..."
+            },
+            {
+              "url": "https://developer.clickup.com/docs/authentication",
+              "quote": "Click **Create new app**.\n\nName the app and add a redirect URL.\n\n"
+            },
+            {
+              "url": "https://help.clickup.com/hc/en-us/articles/6303422883095-Create-your-own-app-with-the-ClickUp-API",
+              "quote": "In the All settings sidebar, select **ClickUp API**.\n\nAt the top of the page, click the **ClickUp API Settings** tab.\n\nTo the right of **OAuth apps**,..."
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "own_account",
+        "time": "1 minute",
+        "claim": {
+          "text": "ClickUp generates a Client ID and Client Secret after the app is created.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://help.clickup.com/hc/en-us/articles/6303422883095-Create-your-own-app-with-the-ClickUp-API",
+              "quote": "… Create an app: On the next screen, you'll see that a Client ID and Client Secret have been generated. · **Use the Client ID and Client Secret in you..."
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "unreachable"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "unlimited",
+        "time": "5 minutes",
+        "claim": {
+          "text": "Outside users connect through the authorization URL with no review step described.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://developer.clickup.com/docs/authentication",
+              "quote": "# Build Apps for others - OAuth Flow\n\nOAuth resources and specs:\n\n- **Authentication:** OAuth 2.0\n- **Grant Type:** Authorization Code.\n\n- **Authoriza..."
+            },
+            {
+              "url": "https://clickup.com/api/readme_documentation/v2.0/getting_started/authentication/",
+              "quote": "## Step 2: Retrieve an Authorization Code\nSend users to this URL to connect their ClickUp account: https://app.clickup.com/api?client_id={client_id}&r..."
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "unreachable"
+        }
+      }
+    ],
+    "requirements": [
+      {
+        "item": "Workspace owner or admin",
+        "need": "required",
+        "claim": {
+          "text": "Only Workspace owners or admins can create ClickUp OAuth apps.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://developer.clickup.com/docs/authentication",
+              "quote": "- **Authorization URL:** https://app.clickup.com/api\n- **Access Token URL:** https://api.clickup.com/api/v2/oauth/token\n\n## Step 1: Create an OAuth ap..."
+            },
+            {
+              "url": "https://developer.clickup.com/docs/authentication",
+              "quote": "Click **Create new app**.\n\nName the app and add a redirect URL.\n\n"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "item": "Redirect URL",
+        "need": "required",
+        "claim": {
+          "text": "The redirect URL must be supplied when you create the app.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://developer.clickup.com/docs/authentication",
+              "quote": "Name the app and add a redirect URL.\n\n"
+            },
+            {
+              "url": "https://consultevo.com/clickup-api-authentication-guide-2/",
+              "quote": "The redirect URI must match exactly what you configure in your app and on the ClickUp developer portal, or the authorization request will fail.\n\n"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "item": "Paid plan",
+        "need": "not_required",
+        "claim": {
+          "text": "The ClickUp API is available on all ClickUp plans.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://help.clickup.com/hc/en-us/articles/6303422883095-Create-your-own-app-with-the-ClickUp-API",
+              "quote": "- The ClickUp API is available on all ClickUp plans.\n"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "unreachable"
+        }
+      }
+    ],
+    "gotchas": [
+      {
+        "text": "A third-party guide says the redirect URI must match exactly or the authorization request fails.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://developer.clickup.com/docs/authentication",
+            "quote": "Name the app and add a redirect URL.\n\n"
+          },
+          {
+            "url": "https://consultevo.com/clickup-api-authentication-guide-2/",
+            "quote": "The redirect URI must match exactly what you configure in your app and on the ClickUp developer portal, or the authorization request will fail.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "A third-party connector page says ClickUp does not support granular scopes.",
+        "level": "community",
+        "sources": [
+          {
+            "url": "https://prismatic.io/docs/components/click-up/",
+            "quote": "| Scopes | ClickUp does not support granular scopes.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      }
+    ],
+    "upcoming": [],
+    "blockers": [],
+    "agent_can": []
+  }
+}

@@ -1,0 +1,51 @@
+[
+  {
+    "slug": "hubspot",
+    "text": "Composio's managed HubSpot app is still awaiting HubSpot approval, so users see a \"Connecting an unverified app\" warning and must accept it.",
+    "url": "https://docs.composio.dev/toolkits/hubspot.md",
+    "quote": "HubSpot shows this warning because the default Composio-managed HubSpot OAuth app is still awaiting HubSpot approval.",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "slack",
+    "text": "Composio has two managed Slack apps. The Legacy one is not approved by Slack, so users see that it is not listed in the Slack Marketplace. The Standard one lacks the four message triggers.",
+    "url": "https://docs.composio.dev/toolkits/slack.md",
+    "quote": "This app isn't listed in the Slack Marketplace",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "gmail",
+    "text": "The managed Gmail app shares Google's request quota with every Composio customer, and some scopes such as gmail.settings.basic are not approved for it yet.",
+    "url": "https://docs.composio.dev/toolkits/gmail.md",
+    "quote": "If you're using Composio's default OAuth app, you share that quota with other users, which can cause limits to be hit faster.",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "googledrive",
+    "text": "The managed Google Drive app has a fixed scope set. Narrowing it, for example to drive.readonly, makes Google show \"This app is blocked\"; read-only Drive needs your own OAuth app.",
+    "url": "https://github.com/ComposioHQ/composio/issues/3281",
+    "quote": "The default Composio-managed Google Drive OAuth app has a fixed verified scope set, and any modification (including narrowing to readonly) triggers the \"app blocked\" page.",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "zoom",
+    "text": "The managed Zoom app cannot request webinar:write, so creating webinars needs your own Zoom OAuth app.",
+    "url": "https://github.com/ComposioHQ/composio/issues/4253",
+    "quote": "As a workaround, use a custom Zoom OAuth app with webinar:write:webinar",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "outlook",
+    "text": "The managed Outlook app does not request Microsoft To Do scopes, so the To Do tools fail with 401 on it.",
+    "url": "https://github.com/ComposioHQ/composio/issues/5033",
+    "quote": "Composio-managed Outlook auth lacks To Do scopes, so OUTLOOK To Do tools always 401",
+    "checked_on": "2026-12-06"
+  },
+  {
+    "slug": "googleads",
+    "text": "The managed Google Ads app shares one developer token across Composio customers, so its quota can run out (429) even at low volume.",
+    "url": "https://github.com/ComposioHQ/composio/issues/4169",
+    "quote": "Composio managed auth uses shared app credentials, including the Google Ads developer token, so managed-auth usage shares that quota.",
+    "checked_on": "2026-12-06"
+  }
+]

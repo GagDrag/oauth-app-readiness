@@ -1,0 +1,471 @@
+{
+  "meta": {
+    "schema_version": 1,
+    "slug": "quickbooks",
+    "app": "QuickBooks",
+    "toolkit": "quickbooks",
+    "composio_status": "managed",
+    "badge": "agent_generated",
+    "checked_on": "2026-12-07",
+    "not_found": [
+      {
+        "section": "limited",
+        "what": "No limited stage found: no official page describes a capped, warned or throttled tier for outside users before the questionnaire is approved",
+        "checked": [
+          "https://developer.intuit.com/app/developer/qbo/docs/go-live/publish-app",
+          "https://developer.intuit.com/app/developer/qbo/docs/go-live/publish-app/platform-requirements"
+        ]
+      },
+      {
+        "section": "cost",
+        "what": "Official fee or review duration for the questionnaire or production credentials",
+        "checked": [
+          "https://developer.intuit.com/app/developer/qbo/docs/go-live/publish-app",
+          "https://help.developer.intuit.com/s/article/New-app-assessment-process-FAQ"
+        ]
+      },
+      {
+        "section": "unlimited",
+        "what": "How long the questionnaire approval takes from the start",
+        "checked": [
+          "https://developer.intuit.com/app/developer/qbo/docs/go-live/publish-app"
+        ]
+      },
+      {
+        "section": "customer_approval",
+        "what": "Customer-side admin approval requirement",
+        "checked": [
+          "https://developer.intuit.com/app/developer/qbo/docs/go-live/publish-app",
+          "https://developer.intuit.com/app/developer/qbo/docs/develop/authentication-and-authorization/oauth-2.0"
+        ]
+      },
+      {
+        "section": "composio",
+        "what": "Default scopes the Composio toolkit requests and the auth config redirect URI; the page lists tools and FAQs but no default scopes",
+        "checked": [
+          "https://docs.composio.dev/toolkits/quickbooks.md"
+        ]
+      },
+      {
+        "section": "scopes",
+        "what": "Which tier the default scopes fall in, and an official list of scopes that trigger extra review",
+        "checked": [
+          "https://developer.intuit.com/app/developer/qbo/docs/develop/authentication-and-authorization/faq"
+        ]
+      },
+      {
+        "section": "agent_can",
+        "what": "Any official API or CLI for creating the app or submitting the questionnaire",
+        "checked": [
+          "https://developer.intuit.com/app/developer/qbo/docs/go-live/publish-app",
+          "https://github.com/intuit/intuit-cli-for-quickbooks"
+        ]
+      }
+    ],
+    "field_notes": [],
+    "official_domains": [
+      "developer.intuit.com",
+      "help.developer.intuit.com",
+      "appcenter.intuit.com",
+      "oauth.platform.intuit.com",
+      "docs.composio.dev"
+    ],
+    "run": {
+      "model": "claude-sonnet-5-5",
+      "cost_usd": 0.17199899999999999,
+      "seconds": 36.4
+    }
+  },
+  "body": {
+    "summary": {
+      "text": "Production QuickBooks credentials need Intuit's App Assessment Questionnaire to be approved. The approval time is unknown. Composio offers a managed QuickBooks app, so use it today.",
+      "level": "unverified",
+      "sources": [
+        {
+          "url": "https://developer.intuit.com/app/developer/qbo/docs/go-live/publish-app",
+          "quote": "Step 4: Complete the App Assessment Questionnaire: Select Production and then select Compliance. "
+        },
+        {
+          "url": "https://developer.intuit.com/app/developer/qbo/docs/go-live/publish-app",
+          "quote": "These URLs are required before you can get your production credentials.\n\n"
+        },
+        {
+          "url": "https://docs.composio.dev/toolkits/quickbooks.md",
+          "quote": "---\ncanonical_url: \"https://docs.composio.dev/toolkits/quickbooks\"\nmarkdown_url: \"https://docs.composio.dev/toolkits/quickbooks.md\"\nproduct: \"platform\"\nversion: null\nlast_updated: null\n---\n\n# QuickBooks\n\nQuickbooks is a cloud-based accounting software that helps you manage your finances, track your income and expenses, and get insights into your business\n\n- **Category:** accounting\n- **Auth:** OAUTH2\n- **Composio-managed OAuth available?** Yes\n- **Tools:** 119\n- **Triggers:** 0\n- **Slug:** `QUICKBOOKS`\n- **Version:** 20261120_00\n\n## Frequently Asked Questions\n\n### Why can QuickBooks OAuth show Cloudflare Error 1016 (Origin DNS error)?\n\n"
+        }
+      ],
+      "checked_on": "2026-12-07",
+      "verify": "downgraded"
+    },
+    "tracks": [
+      {
+        "name": "Production app for QuickBooks Online companies",
+        "scopes": [],
+        "difficulty": "review_for_public_use",
+        "cost_to_unlimited": "unknown",
+        "stages": {
+          "own_account": {
+            "band": "minutes",
+            "time": {
+              "text": "No review: a third-party guide says no approval is needed for development credentials, which work with sandbox companies only",
+              "level": "unverified",
+              "sources": [
+                {
+                  "url": "https://dev.to/apideck/how-to-integrate-your-app-with-quickbooks-online-a-complete-guide-for-2026-27b9",
+                  "quote": "You get two sets of credentials:\n\n- **Development**: Works with sandbox companies only.\n\n"
+                },
+                {
+                  "url": "https://dev.to/apideck/how-to-integrate-your-app-with-quickbooks-online-a-complete-guide-for-2026-27b9",
+                  "quote": "Requires app assessment (more on this later).\n\n"
+                }
+              ],
+              "checked_on": "2026-12-07",
+              "verify": "disputed"
+            },
+            "conditions": [
+              {
+                "text": "Development keys connect only to sandbox companies; live accounts need production keys",
+                "level": "community",
+                "sources": [
+                  {
+                    "url": "https://docs.codat.io/integrations/accounting/quickbooksonline/accounting-quickbooksonline-new-setup/",
+                    "quote": "Sandbox companies can only connect to a QuickBooks Online app using the app's development keys. Live accounts can only connect to a QuickBooks Online ..."
+                  }
+                ],
+                "checked_on": "2026-12-07",
+                "verify": "confirmed"
+              }
+            ]
+          },
+          "limited": {
+            "band": "not_applicable",
+            "time": {
+              "text": "not applicable",
+              "level": "unverified",
+              "sources": [],
+              "checked_on": "2026-12-07",
+              "verify": "no_source"
+            },
+            "conditions": []
+          },
+          "unlimited": {
+            "band": "unknown",
+            "time": {
+              "text": "unknown",
+              "level": "unverified",
+              "sources": [],
+              "checked_on": "2026-12-07",
+              "verify": "no_source"
+            },
+            "conditions": [
+              {
+                "text": "The App Assessment Questionnaire must be approved before the production credentials appear",
+                "level": "docs",
+                "sources": [
+                  {
+                    "url": "https://developer.intuit.com/app/developer/qbo/docs/go-live/publish-app",
+                    "quote": "Select **Production** and turn on **Show Credentials**. Note: The **Show Credentials** switch appears only after the App Assessment Questionnaire is a..."
+                  }
+                ],
+                "checked_on": "2026-12-07",
+                "verify": "unreachable"
+              },
+              {
+                "text": "Any app connected to production QuickBooks Online companies must submit it",
+                "level": "docs",
+                "sources": [
+                  {
+                    "url": "https://help.developer.intuit.com/s/article/New-app-assessment-process-FAQ",
+                    "quote": "All developers with app(s) on our platform, that are connected to one or more production QuickBooks Online companies, need to submit this questionnair..."
+                  }
+                ],
+                "checked_on": "2026-12-07",
+                "verify": "unreachable"
+              }
+            ]
+          }
+        },
+        "traction_gate": []
+      }
+    ],
+    "composio": {
+      "today": {
+        "text": "Use Composio's managed OAuth app for QuickBooks today.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/quickbooks.md",
+            "quote": "---\ncanonical_url: \"https://docs.composio.dev/toolkits/quickbooks\"\nmarkdown_url: \"https://docs.composio.dev/toolkits/quickbooks.md\"\nproduct: \"platform\"\nversion: null\nlast_updated: null\n---\n\n# QuickBooks\n\nQuickbooks is a cloud-based accounting software that helps you manage your finances, track your income and expenses, and get insights into your business\n\n- **Category:** accounting\n- **Auth:** OAUTH2\n- **Composio-managed OAuth available?** Yes\n- **Tools:** 119\n- **Triggers:** 0\n- **Slug:** `QUICKBOOKS`\n- **Version:** 20261120_00\n\n## Frequently Asked Questions\n\n### Why can QuickBooks OAuth show Cloudflare Error 1016 (Origin DNS error)?\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "downgraded"
+      },
+      "move_when": {
+        "text": "Move to your own OAuth app once the questionnaire is approved and you have production credentials.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://developer.intuit.com/app/developer/qbo/docs/go-live/publish-app",
+            "quote": "Select **Production** and turn on **Show Credentials**. Note: The **Show Credentials** switch appears only after the App Assessment Questionnaire is a..."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "unreachable"
+      },
+      "own_vs_managed": {
+        "text": "Your own app is not shown to be better than the managed app. Moving off the managed app forces every user to reconnect. Use the default redirect URI from the auth fields on Composio's toolkit page and confirm the auth config form shows the same one.",
+        "level": "unverified",
+        "sources": [],
+        "checked_on": "2026-12-07",
+        "verify": "no_source"
+      }
+    },
+    "cost": [],
+    "listing": [
+      {
+        "text": "The questionnaire is required even if the app is not listed on the QuickBooks App Store.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://help.developer.intuit.com/s/article/New-app-assessment-process-FAQ",
+            "quote": "If your app has any connections to production QuickBooks Online companies, you will need to submit this questionnaire even if your app is not listed o..."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "unreachable"
+      },
+      {
+        "text": "Apps submitted for the QuickBooks App Store go through an in-depth technical, legal, security and marketing review every year.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://help.developer.intuit.com/s/article/New-app-assessment-process-FAQ",
+            "quote": "Apps that you submit to be published on the QuickBooks app store undergo an in-depth technical, legal, security, and marketing review annually.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "unreachable"
+      },
+      {
+        "text": "An Intuit support answer says app review is for apps that want to list in the marketplace, and private apps only need the questionnaire.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://help.developer.intuit.com/s/question/0D5TR00000fHVqB0AW/will-i-need-to-prepare-for-an-app-review-to-get-production-keys-for-a-private-app",
+            "quote": "\"https://help.developer.intuit.com/s/article/New-app-assessment-process-FAQ https://blogs.intuit.com/blog/2022/02/14/updated-process-to-get-production..."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "unreachable"
+      }
+    ],
+    "customer_approval": [],
+    "steps": [
+      {
+        "actor": "you",
+        "stage": "own_account",
+        "time": "minutes",
+        "claim": {
+          "text": "Create an app at developer.intuit.com to get development credentials for sandbox companies.",
+          "level": "community",
+          "sources": [
+            {
+              "url": "https://dev.to/apideck/how-to-integrate-your-app-with-quickbooks-online-a-complete-guide-for-2026-27b9",
+              "quote": "You get two sets of credentials:\n\n- **Development**: Works with sandbox companies only.\n\n"
+            },
+            {
+              "url": "https://dev.to/apideck/how-to-integrate-your-app-with-quickbooks-online-a-complete-guide-for-2026-27b9",
+              "quote": "Requires app assessment (more on this later).\n\n"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "own_account",
+        "time": "unknown",
+        "claim": {
+          "text": "Test connecting, disconnecting and reconnecting from a sandbox company before going live.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://developer.intuit.com/app/developer/qbo/docs/go-live/publish-app",
+              "quote": "## Step 2: Review OAuth 2.0\n\nBefore you go live, try connecting, disconnecting, and reconnecting your app from a sandbox company.\n\n"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "unreachable"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "unlimited",
+        "time": "unknown",
+        "claim": {
+          "text": "Complete the questionnaire in the developer portal under Production > Compliance; a human must do it.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://developer.intuit.com/app/developer/qbo/docs/go-live/publish-app",
+              "quote": "Select **Production** and then select **Compliance**.\n\nSelect **Start Questionnaire**.\n\n"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "unreachable"
+        }
+      },
+      {
+        "actor": "wait",
+        "stage": "unlimited",
+        "time": "unknown",
+        "claim": {
+          "text": "Wait for questionnaire approval before the production credentials appear.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://developer.intuit.com/app/developer/qbo/docs/go-live/publish-app",
+              "quote": "Select **Production** and turn on **Show Credentials**. Note: The **Show Credentials** switch appears only after the App Assessment Questionnaire is a..."
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "unreachable"
+        }
+      }
+    ],
+    "requirements": [
+      {
+        "item": "App Assessment Questionnaire",
+        "need": "required",
+        "claim": {
+          "text": "All new apps, or apps in development, must complete the assessment process before getting production credentials.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://developer.intuit.com/app/developer/qbo/docs/go-live/publish-app/platform-requirements",
+              "quote": "All new apps or apps that are in the development phase will be required to complete the assessment process prior to getting production credentials.\n\n"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "unreachable"
+        }
+      },
+      {
+        "item": "URLs",
+        "need": "required",
+        "claim": {
+          "text": "The questionnaire step requires URLs before you can get production credentials.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://developer.intuit.com/app/developer/qbo/docs/go-live/publish-app",
+              "quote": "These URLs are required before you can get your production credentials.\n\n"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "unreachable"
+        }
+      },
+      {
+        "item": "Separate questionnaire per app",
+        "need": "required",
+        "claim": {
+          "text": "A separate questionnaire is needed for each app that has connections to QuickBooks Online customers.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://help.developer.intuit.com/s/article/New-app-assessment-process-FAQ",
+              "quote": "Apps serve different purposes so you will need to submit a separate questionnaire for each of your apps that has connections to QuickBooks Online cust..."
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "unreachable"
+        }
+      }
+    ],
+    "gotchas": [
+      {
+        "text": "A third-party guide says the payment scope is US only and cannot be removed once saved.",
+        "level": "community",
+        "sources": [
+          {
+            "url": "https://docs.railz.ai/docs/integrations-accounting-quickbooks-online-setup",
+            "quote": "In Production Settings, scroll to Scope for the API, check **com.intuit.quickbooks.payment (US only)**, and save. **Note: Scopes cannot be removed onc..."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "A third-party guide says that if you change the app's scopes later, every customer has to go through the flow again.",
+        "level": "community",
+        "sources": [
+          {
+            "url": "https://www.maesn.com/blog/how-to-integrate-with-quickbooks/",
+            "quote": "If you change the scopes of your app later, every customer has to go through the flow again.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "For sandbox accounts, Composio says to pass https://sandbox-quickbooks.api.intuit.com as the base URL when starting the connection.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/quickbooks.md",
+            "quote": "For QuickBooks sandbox accounts, pass `https://sandbox-quickbooks.api.intuit.com` as the URL/base URL when initiating the connection. "
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "Composio's FAQ says the com.intuit.quickbooks.payment scope needs QuickBooks Payments enabled for the company.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/quickbooks.md",
+            "quote": "If this appears while connecting QuickBooks and the auth config includes the `com.intuit.quickbooks.payment` scope, check whether the QuickBooks Payments module is enabled for the selected QuickBooks company.\n\nThat scope requires payment-module access in QuickBooks. "
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      }
+    ],
+    "upcoming": [
+      {
+        "date": "November 2025",
+        "claim": {
+          "text": "A third-party guide says refresh tokens for the accounting scope have a maximum validity of 5 years under Intuit's November 2025 policy.",
+          "level": "community",
+          "sources": [
+            {
+              "url": "https://dev.to/apideck/how-to-integrate-your-app-with-quickbooks-online-a-complete-guide-for-2026-27b9",
+              "quote": "Refresh tokens for the **com.intuit.quickbooks.accounting scope** have a maximum validity of 5 years (as of Intuit's updated November 2025 policy — pr..."
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      }
+    ],
+    "blockers": [
+      {
+        "text": "A third-party guide says production keys are blocked if you cannot meet Intuit's requirements.",
+        "level": "community",
+        "sources": [
+          {
+            "url": "https://docs.railz.ai/docs/integrations-accounting-quickbooks-online-setup",
+            "quote": "If you are unable to meet Intuit requirements, access to production keys will be blocked."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      }
+    ],
+    "agent_can": []
+  }
+}
