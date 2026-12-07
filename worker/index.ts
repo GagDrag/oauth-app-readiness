@@ -37,7 +37,7 @@ async function listGuides(env: Env): Promise<Response> {
 
 const MESSAGES = {
   paused: 'Live generation is paused for today because the daily budget is used up. Every guide in the library still works.',
-  ip_limited: 'You have generated 10 new guides today. Try again tomorrow, or browse the library.',
+  ip_limited: "You have used today's new guides. Try again tomorrow, or browse the library.", // no number: IP_RUNS_PER_DAY can lower it
   running: 'This guide is being written right now. It will open here when it is ready.',
   turnstile: 'The bot check did not pass. Reload the page and try again.',
   not_configured: 'Live generation is not switched on yet. Every guide in the library still works.',

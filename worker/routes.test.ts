@@ -246,7 +246,7 @@ describe('the per-IP limit from IP_RUNS_PER_DAY', () => {
     expect((await generate('Slack')).status).toBe(200);
     const second = await generate('Notion');
     expect(second.status).toBe(429);
-    expect(await second.json()).toMatchObject({ error: 'ip_limited', message: expect.stringMatching(/today/) });
+    expect(await second.json()).toMatchObject({ error: 'ip_limited', message: "You have used today's new guides. Try again tomorrow, or browse the library." }); // no number: the limit is a var
     expect(runs().map((r) => r.slug)).toEqual(['slack']);
     expect(calls.filter((c) => c.url === FN_URL)).toHaveLength(1);
   });

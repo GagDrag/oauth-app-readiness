@@ -20,9 +20,33 @@ Specs 5 and 6 are skipped unless `E2E_LIVE=1` is set (see "What specs 5 and 6 st
 | 2 Guide page | `e2e/2-guide-page.spec.ts` | Every guide `GET /api/guides` lists, one page load per guide and viewport: the whole verdict card is inside the viewport with the page unscrolled (bounding box), no sideways scroll, the main sections render, level and verify chips use only their labels (so a finished guide never shows "checking"), every Sources link is http(s) and every other guide link is http(s) or `#fn-`, no page errors. One test per viewport; it fails with one list of every guide that failed and why, and saves a screenshot of each. Also: the first agent-generated guide the API lists shows the Agent-generated badge, its verified count from the API and both copy buttons |
 | 3 Copy buttons | `e2e/3-copy.spec.ts` | Clipboard permission granted, click, read the clipboard. Markdown starts with the app, holds the summary sentence, the checked date and every source URL. The agent brief has one `Rules:` line; its numbered list has one line per step in order, `STOP:` at every "you" and "wait" step and none at "agent" steps; no line outside the list holds step text |
 | 4 Keyboard | `e2e/4-keyboard.spec.ts` | On `/g/github`: Tab visits all 121 links, buttons, selects and disclosure summaries in document order, each with a visible focus ring (`:focus-visible` with an outline of at least 2 px), and one more Tab leaves the page (no focus trap). Enter activates Copy as Markdown and Copy agent brief; the keyboard switches the track. Forced-colors mode keeps the focus ring (run once, at 1280) |
-| Other pages | `e2e/pages.spec.ts` | Home shows "Live generation is not switched on yet", the library, no alert and no empty bot-check box or frame. `/report` matches `data/report.json` of the checkout: every expected value (verdict, note, date, spend, retries, split and dropped votes, each pass check, earlier runs, the agreement and key-facts tables and their totals) comes from the report through the page's own `web/report/summary.ts`, and every number on the page must be a value in the report data or derived from it; a self-check proves a made-up number is caught. The site builds the report into its script and does not serve the file, so run this from the commit that is deployed. `/method` loads. `/g/no-such-app-e2e` shows "There is no guide for that app yet." |
+| Other pages | `e2e/pages.spec.ts` | Home follows `/api/status`: the paused message only when generation is paused, the bot-check box exactly when the site has a key, no alert, no page error. `/report` matches `data/report.json` of the checkout: every expected value (verdict, note, date, spend, retries, split and dropped votes, each pass check, earlier runs, the agreement and key-facts tables and their totals) comes from the report through the page's own `web/report/summary.ts`, and every number on the page must be a value in the report data or derived from it; a self-check proves a made-up number is caught. The site builds the report into its script and does not serve the file, so run this from the commit that is deployed. `/method` loads. `/g/no-such-app-e2e` shows "There is no guide for that app yet." |
+| 8 Keyboard, site | `e2e/8-keyboard-site.spec.ts` | At 1280 x 720 only. Home: Tab from the top reaches the nav links, the search box, both filters and a guide link, every stop has a visible focus ring (the bot check's own frame is left out: it draws its ring inside a page we do not own), and focus leaves the page (no trap); Enter on a guide link opens the guide. Guide page: Enter and Space on Copy as Markdown and on Copy agent brief each copy the right text and announce it in the status region. Never submits the generate form |
+| 9 Mobile | `e2e/9-mobile.spec.ts` | At 360 x 640 only, on `/`, `/g/github`, the first agent-generated guide, `/report` and `/method`: no sideways scroll; a table wider than the screen scrolls inside its own focusable region that ends inside the screen; tap targets meet WCAG 2.5.8 (24 x 24 px, or the spacing exception; links inside running text are left out, as the rule does). One full-page screenshot per page goes to `test-results/`, not the repo |
+| 10 Accessibility | `e2e/10-accessibility.spec.ts` | By hand, because `@axe-core/playwright` is not a dependency, on the same five pages at both sizes: one `main`, the `Main` nav, one h1, no skipped heading level, a name on every input, select, link, button, summary and scroll region, a caption on every table, alt on every image |
 | 5 Live generation | `e2e/5-live-generation.spec.ts` | Skipped (needs `E2E_LIVE=1`) |
 | 6 Cap reached | `e2e/6-cap-reached.spec.ts` | Skipped (needs `E2E_LIVE=1` and a redeploy) |
+
+## Result, 2026-12-07, fourth run (public generation on, keyboard, mobile, accessibility)
+
+`npm run e2e` from main at 2db9aad against the live site: **51 passed, 0 failed, 17 skipped** (1.9 min). Skipped: specs 5, 6 and 7 (they need `E2E_LIVE=1`), each one-viewport test in the other project, and the phone run of the forced-colors test. No page bugs found.
+
+| Spec | 360 x 640 | 1280 x 720 |
+|---|---|---|
+| 8 Keyboard, home: nav, search box, filters, guide link, rings, no trap | not run | pass |
+| 8 Keyboard, guide: Enter and Space on both copy buttons (4 tests) | not run | pass |
+| 9 Mobile: `/`, `/g/github`, agent-generated guide, `/report`, `/method` (5 tests) | pass | not run |
+| 10 Accessibility: the same five pages (5 tests) | pass | pass |
+| Home follows `/api/status` | pass | pass |
+| Specs 1 to 4 and the other pages | pass | pass |
+
+Test problems found and fixed on the way (the pages were right):
+- The old home test still expected "not switched on yet"; generation is on now, so it follows `/api/status`.
+- With the bot check rendered, Tab passes through three `div`s inside `.turnstile` that report no outline: they host Cloudflare's frame, which draws its own ring. They are left out of the ring check, like the frame itself; whether Cloudflare's ring shows is not checked.
+- Waiting for network idle never ends on the home page (the bot check keeps a connection open); the mobile spec waits for the page heading instead.
+- One run of spec 2 got a blank page for `/g/discord` at 1280 (no nav either: the app itself did not load); the API answered in under 0.6 s and four reruns passed. Spec 2 now retries a blank load once and notes it; two in a row still fail.
+
+Observation, not a failure: the nav links are 21 px tall at 360 px. They pass WCAG 2.5.8 through its spacing exception (no other target within a 24 px circle), so nothing to fix.
 
 ## Result, 2026-12-07, third run (15 guides: 13 hand-checked, 2 agent-generated)
 
@@ -123,7 +147,7 @@ It checks that `/api/status` says paused, the home page shows "New guides are pa
 
 ## Live checks before public generation counts as on (specs 5, 7 and 6)
 
-Run by the master, in this order, from one machine and one IP, with `TURNSTILE_SECRET` set on the Worker. Spec 5 costs about 0.40 USD; specs 7 and 6 start no run.
+Run by the master, in this order, from one machine and one IP, with `TURNSTILE_SECRET` set on the Worker. Start on a UTC day with no earlier run from this IP, and run every step on that same day: the per-IP count and the cap reset at midnight UTC. Spec 5 costs about 0.40 USD; specs 7 and 6 start no run.
 
 ```sh
 npm run build && npx wrangler deploy --var IP_RUNS_PER_DAY:1
@@ -135,4 +159,4 @@ npm run deploy
 curl https://oauth-app-readiness.ojassuniljoshi.workers.dev/api/status   # expect "generation":"open"
 ```
 
-**Spec 7, per-IP limit**: asks for Trello (set `E2E_APP2` and its slug `E2E_SLUG2` to pick another app with no guide). It checks that the app has no guide and generation is open, then that `POST /api/generate` answers 429 `ip_limited`, the page shows "You have started the most new guides we allow per day.", no progress appears, and the app still has no guide. The refusal comes before the reserve, so no run row is written and nothing is spent. Each `wrangler deploy` takes the vars from `wrangler.jsonc` plus its own `--var`, so the cap deploy puts the per-IP limit back to 10, and `npm run deploy` puts both back.
+**Spec 7, per-IP limit**: asks for Trello (set `E2E_APP2` and its slug `E2E_SLUG2` to pick another app with no guide). It checks that the app has no guide and generation is open, then that `POST /api/generate` answers 429 `ip_limited`, the page shows "You have used today's new guides. Try again tomorrow, or browse the library.", no progress appears, and the app still has no guide. The refusal comes before the reserve, so no run row is written and nothing is spent. Each `wrangler deploy` takes the vars from `wrangler.jsonc` plus its own `--var`, so the cap deploy puts the per-IP limit back to 10, and `npm run deploy` puts both back.

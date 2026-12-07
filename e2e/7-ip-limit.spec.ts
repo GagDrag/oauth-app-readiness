@@ -28,7 +28,7 @@ test(`the per-IP limit refuses ${APP}`, async ({ page, request }, info) => {
   const res = await generate;
   expect(res.status(), 'refused by the per-IP limit').toBe(429);
   expect(await res.json()).toMatchObject({ error: 'ip_limited' });
-  await expect(page.getByText('You have started the most new guides we allow per day.')).toBeVisible();
+  await expect(page.getByText("You have used today's new guides.")).toBeVisible();
   await page.screenshot({ path: info.outputPath('ip-limited.png') });
 
   // No run started: no progress on the page and still no guide. The refusal comes before the reserve, so nothing is spent.
