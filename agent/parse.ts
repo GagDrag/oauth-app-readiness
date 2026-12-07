@@ -102,7 +102,8 @@ export class LineParser {
         const key = c.url + '\n' + c.cited_text;
         return !seen.has(key) && seen.add(key);
       });
-      const parsed = this.parse(text.trim().replace(/^[-*]\s+/, ''), citations);
+      // A <cite index="11-4"> tag the model typed as text is not a citation: drop the tags, keep any words between them.
+      const parsed = this.parse(text.replace(/<\/?cite\b[^>]*>/gi, '').trim().replace(/^[-*]\s+/, ''), citations);
       if (parsed === 'malformed') this.dropped++;
       else if (parsed) out.push(parsed);
     }
@@ -117,8 +118,11 @@ export class LineParser {
         const [sec = '', ...words] = rest;
         // A last field that is empty, or only URLs after a finished sentence, is a source typed as text (not a citation).
         // A URL after "Default redirect URI:" is the fact itself and stays. Split, not a regex: model text must not backtrack.
+        // So is a last field of only citation indexes the model typed ("|23-5,23-11", "|7-4:5"): it hides them and never cites the claim.
         const onlyUrls = (f: string) => f.split(/[\s,]+/).filter(Boolean).every(isHttp);
-        while (words.length > 1 && (!words[words.length - 1].trim() || (onlyUrls(words[words.length - 1]) && /[.!?]\s*$/.test(words[words.length - 2])))) words.pop();
+        const onlyIndexes = (f: string) => f.split(',').every((s) => /^\s*\d+-\d+(?::\d+)?\s*$/.test(s));
+        const typed = (f: string) => onlyUrls(f) || onlyIndexes(f);
+        while (words.length > 1 && (!words[words.length - 1].trim() || (typed(words[words.length - 1]) && /[.!?]\s*$/.test(words[words.length - 2])))) words.pop();
         const text = words.join('|').trim();
         if (!sec.trim() || !text) return 'malformed';
         return { type: 'claim', row: { id: `c${++this.claims}`, section: section(sec), text, citations } };

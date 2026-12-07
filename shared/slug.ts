@@ -21,7 +21,8 @@ export function normalise(query: string): Normalised {
   let name = q.replace(/^[a-z][a-z0-9+.-]*:\/\//i, '').split(/[/?#]/)[0].split(':')[0].replace(/^www\./i, '');
   // A host: keep the label before the TLD (mail.google.com -> google).
   // shortcut: two-part TLDs such as co.uk give the wrong label; add a suffix list if users hit it.
-  if (name.includes('.') && !name.includes(' ')) {
+  const fromHost = name.includes('.') && !name.includes(' ');
+  if (fromHost) {
     const parts = name.split('.').filter(Boolean);
     name = parts.length > 1 ? parts[parts.length - 2] : (parts[0] ?? '');
   }
@@ -30,8 +31,10 @@ export function normalise(query: string): Normalised {
   const toolkit = findToolkit(wanted);
   if (toolkit) return { slug: toolkit.slug, app: toolkit.name, toolkit: toolkit.slug };
   const slug = wanted.toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_+|_+$/g, '');
-  if (!slug) return { error: 'Type an app name or a URL.' };
-  return { slug, app: name, toolkit: '' };
+  // One character is never an app ("G:/basecamp" gave "g" and two paid runs that could not work).
+  if (slug.length < 2) return { error: 'Type an app name or a URL.' };
+  // A host label is lower case by convention, not by brand ("etsy" from www.etsy.com); a typed name keeps its case (freee).
+  return { slug, app: fromHost ? name.charAt(0).toUpperCase() + name.slice(1) : name, toolkit: '' };
 }
 
 /** What the Worker sends the agent function: the toolkit slug when there is one, since some display names (Aha!, WordPress.com) do not normalise back to their slug. */
