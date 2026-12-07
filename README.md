@@ -20,7 +20,7 @@ Before an agent builder's users can connect an app such as Gmail, the builder ma
 | What to do when blocked | Each guide's Blockers section, and the customer-side approvals |
 | Tested, sourced or uncertain | An evidence level on every claim, set by code; a verifier re-reads the sources ([/method](https://oauth-app-readiness.ojassuniljoshi.workers.dev/method)). No claim is "Tested by us" yet |
 | A sample checked against real sources | [/report](https://oauth-app-readiness.ojassuniljoshi.workers.dev/report): 612 logged hand-checks, 232 confirmed, 369 corrected, 11 could not be verified |
-| Agents attempting the setup | GitHub: an agent registered the OAuth app, saved Composio's auth config and deleted everything after; I signed in, made the client secret and clicked Authorize. It took about 25 minutes of work, plus a 35-minute wait for me to sign in ([field notes](data/field-notes/github.json)). **TO FILL (owner): Google and Slack.** |
+| Agents attempting the setup | GitHub: an agent registered the OAuth app, saved Composio's auth config and deleted everything after; I signed in, made the client secret and clicked Authorize. It took 19 minutes of work, with the waits for me left out ([field notes](data/field-notes/github.json)). **TO FILL (owner): Google and Slack.** |
 | Thoughtful use of agents | [How I used agents](#how-i-used-agents) |
 | A focused scope, and why | A guide for deciding, not a click-by-click walkthrough ([ADR 0001](docs/adr/0001-decision-guide-not-walkthrough.md)) |
 | Repo, short README, no credentials | This file; [scripts/secret-scan.sh](scripts/secret-scan.sh) |
