@@ -1,5 +1,5 @@
 {
-  "updated_on": "2026-12-06",
+  "updated_on": "2026-12-07",
   "evals": [
     {
       "slug": "github",
@@ -19,22 +19,22 @@
       "slug": "github",
       "field": "band_limited",
       "expected": "not_applicable",
-      "got": "not_applicable",
-      "agree": true
+      "got": "unknown",
+      "agree": false
     },
     {
       "slug": "github",
       "field": "band_unlimited",
       "expected": "minutes",
-      "got": "minutes",
-      "agree": true
+      "got": "unknown",
+      "agree": false
     },
     {
       "slug": "github",
       "field": "cost_to_unlimited",
       "expected": "none",
-      "got": "none",
-      "agree": true
+      "got": "unknown",
+      "agree": false
     },
     {
       "slug": "github",
@@ -68,8 +68,8 @@
       "slug": "github",
       "field": "fact_3",
       "expected": "Composio's default GitHub auth config requests the repo, user, gist, notifications, project, workflow and codespace scopes, and Composio says to remove the ones your tools don't need.",
-      "got": "stated",
-      "agree": true
+      "got": "partial",
+      "agree": false
     },
     {
       "slug": "github",
@@ -117,8 +117,8 @@
       "slug": "notion",
       "field": "cost_to_unlimited",
       "expected": "none",
-      "got": "none",
-      "agree": true
+      "got": "unknown",
+      "agree": false
     },
     {
       "slug": "notion",
@@ -152,8 +152,8 @@
       "slug": "notion",
       "field": "fact_3",
       "expected": "Composio's OAuth flow needs the Notion integration set to Public, and Notion uses capabilities instead of OAuth scopes, so the auth config's scopes stay empty.",
-      "got": "stated",
-      "agree": true
+      "got": "partial",
+      "agree": false
     },
     {
       "slug": "notion",
@@ -229,8 +229,8 @@
       "slug": "linear",
       "field": "fact_2",
       "expected": "Linear has no app review: setting an OAuth app's distribution to public lets other workspaces install it within minutes.",
-      "got": "stated",
-      "agree": true
+      "got": "partial",
+      "agree": false
     },
     {
       "slug": "linear",
@@ -271,15 +271,15 @@
       "slug": "shopify",
       "field": "band_limited",
       "expected": "not_applicable",
-      "got": "unknown",
+      "got": "minutes",
       "agree": false
     },
     {
       "slug": "shopify",
       "field": "band_unlimited",
       "expected": "weeks",
-      "got": "weeks",
-      "agree": true
+      "got": "unknown",
+      "agree": false
     },
     {
       "slug": "shopify",
@@ -355,8 +355,8 @@
       "slug": "xero",
       "field": "band_limited",
       "expected": "minutes",
-      "got": "minutes",
-      "agree": true
+      "got": "unknown",
+      "agree": false
     },
     {
       "slug": "xero",
@@ -370,8 +370,8 @@
       "slug": "xero",
       "field": "cost_to_unlimited",
       "expected": "paid",
-      "got": "unknown",
-      "agree": false
+      "got": "paid",
+      "agree": true
     },
     {
       "slug": "xero",
@@ -398,8 +398,8 @@
       "slug": "xero",
       "field": "fact_2",
       "expected": "An uncertified Xero app is capped at 5 connections on the free Starter plan and 50 on Core, which costs A$35 a month.",
-      "got": "stated",
-      "agree": true
+      "got": "partial",
+      "agree": false
     },
     {
       "slug": "xero",
@@ -412,8 +412,8 @@
       "slug": "xero",
       "field": "fact_4",
       "expected": "Each customer Xero organisation can connect at most five uncertified apps.",
-      "got": "contradicted",
-      "agree": false
+      "got": "stated",
+      "agree": true
     },
     {
       "slug": "xero",
@@ -482,29 +482,29 @@
       "slug": "slack",
       "field": "fact_2",
       "expected": "New installs of a Slack app that is not in the Marketplace can call conversations.history and conversations.replies only once a minute, with at most 15 messages per call.",
-      "got": "stated",
-      "agree": true
+      "got": "partial",
+      "agree": false
     },
     {
       "slug": "slack",
       "field": "fact_3",
       "expected": "Slack's API terms forbid commercially distributing an app without a separate agreement, which for most apps means submitting to the Slack Marketplace.",
-      "got": "missing",
+      "got": "partial",
       "agree": false
     },
     {
       "slug": "slack",
       "field": "fact_4",
       "expected": "An app needs at least 10 installs on active workspaces to submit to the Slack Marketplace, and must stay at 10 or more for the whole review.",
-      "got": "stated",
-      "agree": true
+      "got": "partial",
+      "agree": false
     },
     {
       "slug": "slack",
       "field": "fact_5",
       "expected": "Slack Marketplace review takes up to 10 business days for the first pass and up to 10 weeks for the functional review of a new app.",
-      "got": "stated",
-      "agree": true
+      "got": "partial",
+      "agree": false
     },
     {
       "slug": "hubspot",
@@ -531,7 +531,7 @@
       "slug": "hubspot",
       "field": "band_unlimited",
       "expected": "months",
-      "got": "months",
+      "got": "weeks",
       "agree": true
     },
     {
@@ -566,8 +566,8 @@
       "slug": "hubspot",
       "field": "fact_2",
       "expected": "Users installing an unlisted HubSpot app see an unverified-app warning and must type \"I accept the risk\" to connect.",
-      "got": "partial",
-      "agree": false
+      "got": "stated",
+      "agree": true
     },
     {
       "slug": "hubspot",
@@ -615,8 +615,8 @@
       "slug": "zoom",
       "field": "band_unlimited",
       "expected": "weeks",
-      "got": "unknown",
-      "agree": false
+      "got": "days",
+      "agree": true
     },
     {
       "slug": "zoom",
@@ -636,8 +636,8 @@
       "slug": "zoom",
       "field": "customer_approval",
       "expected": "non-empty",
-      "got": "empty",
-      "agree": false
+      "got": "non-empty",
+      "agree": true
     },
     {
       "slug": "zoom",
@@ -692,15 +692,15 @@
       "slug": "jira",
       "field": "band_limited",
       "expected": "not_applicable",
-      "got": "not_applicable",
-      "agree": true
+      "got": "minutes",
+      "agree": false
     },
     {
       "slug": "jira",
       "field": "band_unlimited",
       "expected": "minutes",
-      "got": "minutes",
-      "agree": true
+      "got": "unknown",
+      "agree": false
     },
     {
       "slug": "jira",
@@ -720,8 +720,8 @@
       "slug": "jira",
       "field": "customer_approval",
       "expected": "non-empty",
-      "got": "non-empty",
-      "agree": true
+      "got": "empty",
+      "agree": false
     },
     {
       "slug": "jira",
@@ -755,7 +755,7 @@
       "slug": "jira",
       "field": "fact_5",
       "expected": "Until Atlassian approves the app, users see a warning that it has not been reviewed; approval is optional and Atlassian says it takes 10 to 15 business days.",
-      "got": "missing",
+      "got": "partial",
       "agree": false
     },
     {
@@ -790,15 +790,15 @@
       "slug": "gmail",
       "field": "cost_to_unlimited",
       "expected": "paid",
-      "got": "unknown",
-      "agree": false
+      "got": "paid",
+      "agree": true
     },
     {
       "slug": "gmail",
       "field": "traction_gate",
       "expected": "empty",
-      "got": "non-empty",
-      "agree": false
+      "got": "empty",
+      "agree": true
     },
     {
       "slug": "gmail",
@@ -818,8 +818,8 @@
       "slug": "gmail",
       "field": "fact_2",
       "expected": "An unverified Google app is limited to 100 new users over the whole life of the project, and the cap cannot be reset.",
-      "got": "stated",
-      "agree": true
+      "got": "partial",
+      "agree": false
     },
     {
       "slug": "gmail",
@@ -881,8 +881,8 @@
       "slug": "instagram",
       "field": "traction_gate",
       "expected": "empty",
-      "got": "non-empty",
-      "agree": false
+      "got": "empty",
+      "agree": true
     },
     {
       "slug": "instagram",
@@ -895,15 +895,15 @@
       "slug": "instagram",
       "field": "fact_1",
       "expected": "A newly created Meta app can't set up the Instagram API with Instagram Login; it must use Unified Login, which needs the app to be owned by a business portfolio.",
-      "got": "partial",
+      "got": "missing",
       "agree": false
     },
     {
       "slug": "instagram",
       "field": "fact_2",
       "expected": "Only Instagram professional accounts (Business or Creator) can connect; personal accounts can't.",
-      "got": "stated",
-      "agree": true
+      "got": "missing",
+      "agree": false
     },
     {
       "slug": "instagram",
@@ -928,16 +928,170 @@
     },
     {
       "slug": "linkedin",
-      "field": "run",
-      "expected": "valid guide",
-      "got": "The research found no sources this time. Try again in a minute.",
+      "field": "difficulty",
+      "expected": "self_serve",
+      "got": "self_serve",
+      "agree": true
+    },
+    {
+      "slug": "linkedin",
+      "field": "band_own_account",
+      "expected": "minutes",
+      "got": "minutes",
+      "agree": true
+    },
+    {
+      "slug": "linkedin",
+      "field": "band_limited",
+      "expected": "not_applicable",
+      "got": "not_applicable",
+      "agree": true
+    },
+    {
+      "slug": "linkedin",
+      "field": "band_unlimited",
+      "expected": "minutes",
+      "got": "minutes",
+      "agree": true
+    },
+    {
+      "slug": "linkedin",
+      "field": "cost_to_unlimited",
+      "expected": "none",
+      "got": "none",
+      "agree": true
+    },
+    {
+      "slug": "linkedin",
+      "field": "traction_gate",
+      "expected": "empty",
+      "got": "empty",
+      "agree": true
+    },
+    {
+      "slug": "linkedin",
+      "field": "customer_approval",
+      "expected": "empty",
+      "got": "non-empty",
+      "agree": false
+    },
+    {
+      "slug": "linkedin",
+      "field": "fact_1",
+      "expected": "Composio's default LinkedIn scopes (openid, profile, email, w_member_social) are Open Permissions that need no LinkedIn review.",
+      "got": "stated",
+      "agree": true
+    },
+    {
+      "slug": "linkedin",
+      "field": "fact_2",
+      "expected": "Posting or reading as a Company Page needs the Community Management API, which is only for registered legal organizations and has no published review time.",
+      "got": "partial",
+      "agree": false
+    },
+    {
+      "slug": "linkedin",
+      "field": "fact_3",
+      "expected": "The Community Management Development tier must be requested from a new app with no other products; after Standard tier approval it can be requested on an existing Advertising API app.",
+      "got": "missing",
+      "agree": false
+    },
+    {
+      "slug": "linkedin",
+      "field": "fact_4",
+      "expected": "A rejected Community Management request cannot be re-applied on the same app; you must create a new app, except after an \"Insufficient Details\" outcome.",
+      "got": "missing",
+      "agree": false
+    },
+    {
+      "slug": "linkedin",
+      "field": "fact_5",
+      "expected": "LinkedIn access tokens last 60 days and self-serve apps get no refresh token, so users must reconnect about every 60 days.",
+      "got": "partial",
       "agree": false
     },
     {
       "slug": "twitter",
-      "field": "run",
-      "expected": "valid guide",
-      "got": "not run: stopped by the spend cap",
+      "field": "difficulty",
+      "expected": "self_serve",
+      "got": "self_serve",
+      "agree": true
+    },
+    {
+      "slug": "twitter",
+      "field": "band_own_account",
+      "expected": "minutes",
+      "got": "minutes",
+      "agree": true
+    },
+    {
+      "slug": "twitter",
+      "field": "band_limited",
+      "expected": "not_applicable",
+      "got": "not_applicable",
+      "agree": true
+    },
+    {
+      "slug": "twitter",
+      "field": "band_unlimited",
+      "expected": "minutes",
+      "got": "minutes",
+      "agree": true
+    },
+    {
+      "slug": "twitter",
+      "field": "cost_to_unlimited",
+      "expected": "paid",
+      "got": "paid",
+      "agree": true
+    },
+    {
+      "slug": "twitter",
+      "field": "traction_gate",
+      "expected": "empty",
+      "got": "empty",
+      "agree": true
+    },
+    {
+      "slug": "twitter",
+      "field": "customer_approval",
+      "expected": "empty",
+      "got": "empty",
+      "agree": true
+    },
+    {
+      "slug": "twitter",
+      "field": "fact_1",
+      "expected": "The X API is pay per use with no subscriptions, and credits are bought up front in the Developer Console.",
+      "got": "stated",
+      "agree": true
+    },
+    {
+      "slug": "twitter",
+      "field": "fact_2",
+      "expected": "Composio has no managed app for Twitter (removed in February 2026), so you need your own X OAuth app from the first connection.",
+      "got": "stated",
+      "agree": true
+    },
+    {
+      "slug": "twitter",
+      "field": "fact_3",
+      "expected": "OAuth 1.0a is disabled for newly created X apps, which must use OAuth 2.0 with PKCE (Client ID and Secret from a confidential app).",
+      "got": "stated",
+      "agree": true
+    },
+    {
+      "slug": "twitter",
+      "field": "fact_4",
+      "expected": "A verified phone number is required to buy X API credits.",
+      "got": "missing",
+      "agree": false
+    },
+    {
+      "slug": "twitter",
+      "field": "fact_5",
+      "expected": "Following, likes and quote-posts were removed from all self-serve X API tiers, whatever scopes the user grants.",
+      "got": "missing",
       "agree": false
     }
   ],
@@ -6453,25 +6607,25 @@
   ],
   "field_notes": [],
   "eval_run": {
-    "run_at": "2026-12-06T23:23:18.407Z",
+    "run_at": "2026-12-07T01:38:47.104Z",
     "fake": false,
-    "apps": 12,
-    "valid": 11,
+    "apps": 13,
+    "valid": 13,
     "tested": 0,
-    "median_verified_share": 0.631578947368421,
-    "median_cost_usd": 0.19676180000000001,
-    "median_seconds_to_guide": 39.377,
+    "median_verified_share": 0.7647058823529411,
+    "median_cost_usd": 0.2006203,
+    "median_seconds_to_guide": 37.991,
     "target_seconds": 90,
-    "spent_usd": 3.6110589000000006,
-    "retries": 1,
+    "spent_usd": 2.6104616999999997,
+    "retries": 0,
     "split_votes": 0,
     "dropped_votes": 0,
     "checks": [
       {
         "check": "Runs that finish with a valid guide",
         "need": "13 of 13, each hand-checked app once",
-        "got": "11 of 13, the run holds 12 runs",
-        "pass": false
+        "got": "13 of 13",
+        "pass": true
       },
       {
         "check": "Tested levels in generated guides",
@@ -6482,50 +6636,113 @@
       {
         "check": "Difficulty exact",
         "need": "at least 10 of 13",
-        "got": "11 of 13",
+        "got": "13 of 13",
         "pass": true
       },
       {
         "check": "Stage bands agree",
         "need": "at least 32 of 38",
-        "got": "28 of 38",
+        "got": "29 of 38",
         "pass": false
       },
       {
         "check": "Key facts stated",
         "need": "at least 46 of 65",
-        "got": "27 of 65 stated; 14 partial, 12 missing, 2 contradicted, 10 not judged (10 no guide)",
+        "got": "24 of 65 stated; 24 partial, 16 missing, 1 contradicted, 0 not judged",
         "pass": false
       },
       {
         "check": "Key facts contradicted",
         "need": "at most 2",
-        "got": "2",
+        "got": "1",
         "pass": true
       },
       {
         "check": "Median verified share",
         "need": "at least 70%",
-        "got": "63.2%",
-        "pass": false
+        "got": "76.5%",
+        "pass": true
       },
       {
         "check": "Median cost",
         "need": "at most 0.50 USD",
-        "got": "0.197 USD",
+        "got": "0.201 USD",
         "pass": true
       },
       {
         "check": "Median time to guide on screen",
         "need": "at most 90 s",
-        "got": "39.4 s",
+        "got": "38.0 s",
         "pass": true
       }
     ],
     "passed": false,
-    "note": "stopped by the spend cap after 12 of 13 apps"
+    "note": "run 4: PR #30 agent (code-checked quotes)"
   },
   "runs": [
+    {
+      "run_at": "2026-12-07T01:38:47.104Z",
+      "source": "eval/results/2026-12-07.json",
+      "note": "run 4: PR #30 agent (code-checked quotes)",
+      "checks": [
+        {
+          "check": "Runs that finish with a valid guide",
+          "need": "13 of 13, each hand-checked app once",
+          "got": "13 of 13",
+          "pass": true
+        },
+        {
+          "check": "Tested levels in generated guides",
+          "need": "0",
+          "got": "0",
+          "pass": true
+        },
+        {
+          "check": "Difficulty exact",
+          "need": "at least 10 of 13",
+          "got": "13 of 13",
+          "pass": true
+        },
+        {
+          "check": "Stage bands agree",
+          "need": "at least 32 of 38",
+          "got": "29 of 38",
+          "pass": false
+        },
+        {
+          "check": "Key facts stated",
+          "need": "at least 46 of 65",
+          "got": "24 of 65 stated; 24 partial, 16 missing, 1 contradicted, 0 not judged",
+          "pass": false
+        },
+        {
+          "check": "Key facts contradicted",
+          "need": "at most 2",
+          "got": "1",
+          "pass": true
+        },
+        {
+          "check": "Median verified share",
+          "need": "at least 70%",
+          "got": "76.5%",
+          "pass": true
+        },
+        {
+          "check": "Median cost",
+          "need": "at most 0.50 USD",
+          "got": "0.201 USD",
+          "pass": true
+        },
+        {
+          "check": "Median time to guide on screen",
+          "need": "at most 90 s",
+          "got": "38.0 s",
+          "pass": true
+        }
+      ],
+      "passed": false,
+      "spent_usd": 2.6104616999999997
+    },
     {
       "run_at": "2026-12-06T23:23:18.407Z",
       "source": "eval/results/2026-12-06-3.json",
