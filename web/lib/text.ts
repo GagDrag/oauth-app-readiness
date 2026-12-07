@@ -4,6 +4,28 @@
 export const oneLine = (s: string) => s.replace(/\s+/g, ' ').trim();
 export const isHttp = (url: string) => /^https?:\/\/\S+$/i.test(url);
 export const isFootnote = (url: string) => /^#fn-[\w-]+$/.test(url);
+/**
+ * A source quote as a reader should see it: Markdown marks, images, image file names and link targets removed, one line.
+ * Only for display: the stored quote stays as the page had it, because the verifier finds it on the page by its exact text.
+ */
+export const quoteText = (q: string) =>
+  oneLine(
+    q
+      .replace(/\)\[/g, ') [') // adjacent links stay apart ("Home Get Started", not "HomeGet Started")
+      .replace(/!\[[^\]]*\]\([^)]*\)/g, ' ') // images
+      .replace(/\[([^\]]*)\]\([^)\s]*\)?/g, '$1') // links keep their text, also when the quote cuts the target (twice: a link around an image)
+      .replace(/\[([^\]]*)\]\([^)\s]*\)?/g, '$1')
+      .replace(/\]\([^)\s]*\)/g, '') // a link target left over from a cut quote
+      .replace(/\S+\.(png|jpe?g|gif|svg|webp|ico)\b\S*/gi, ' ') // image file names and URLs
+      .replace(/^[ \t]*>[ \t>]*/gm, '') // block quote marks
+      .replace(/^[ \t]*(?:[-*+]|\d+\.)?[ \t]*\[[ xX]?\][ \t]*/gm, '') // task boxes "- [ ]"
+      .replace(/^[ \t]*#{1,6}[ \t]*|(^|\s)#{2,6}(?=\s)/gm, '$1') // heading marks, also inside a flattened list
+      .replace(/^[ \t]*(?:-{3,}|\*{3,}|`{3,}\w*)[ \t]*$/gm, '') // rules and code fences
+      .replace(/^[ \t]*[-*+][ \t]+/gm, '') // list bullets
+      .replace(/\*\*|`/g, '') // bold and code marks
+      .replace(/(?<!_)__([^_\s][^_]*?)__(?!_)/g, '$1') // __bold__, not a placeholder such as client_id=___
+      .replace(/(^|[\s(])(?:\*|_(?!_))(?=\S)|(?<=\S)(?:\*|(?<!_)_)(?=[\s).,;:!?]|$)/g, '$1'), // italics
+  );
 /** The line under a guide's sources; empty when the guide names no official sites. */
 export const officialSites = (domains: string[]) => (domains.length ? `Official sites for this guide: ${domains.join(', ')}` : '');
 /** The first sentence of a text when it has at most `max` characters, else '': the verdict card shows a whole sentence or

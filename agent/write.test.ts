@@ -193,3 +193,78 @@ describe('writeDraft', () => {
     expect(JSON.stringify(logs)).toMatch(/tracks/);
   });
 });
+
+describe('writeDraft plain unknowns', () => {
+  async function written(draft: unknown, status: WriteInput['composio_status'] = 'managed') {
+    const { deps, logs } = fake([reply(JSON.stringify(draft), 'end_turn')]);
+    return { draft: (await writeDraft({ ...input, composio_status: status }, deps)).draft, logs };
+  }
+  const step = (text: string, time = 'minutes') => ({ actor: 'you', stage: 'own_account', time, claim: { text, refs: [] } });
+
+  it('a stage time that says nothing beyond the band becomes the band word "unknown" (a page hides it next to the band); a step gets none', async () => {
+    const t = (text: string) => ({ band: 'unknown', time: { text, refs: [] }, conditions: [] });
+    const track = { ...validDraft.tracks[0], stages: { own_account: t('Not found.'), limited: t(' '), unlimited: t('unknown: no time is given for the review') } };
+    const { draft } = await written({ ...validDraft, tracks: [track], steps: [step('Wait for review.', 'unknown'), step('Fill in the form.', 'not published'), step('Create the app.', '5 minutes')] });
+    const s = draft.tracks[0].stages;
+    expect([s.own_account.time.text, s.limited.time.text, s.unlimited.time.text]).toEqual(['unknown', 'unknown', 'No time is given for the review']);
+    expect(draft.steps.map((x) => x.time)).toEqual(['', '', '5 minutes']);
+  });
+
+  it('leaves a not_applicable stage\'s "N/A" alone', async () => {
+    const na = { band: 'not_applicable', time: { text: 'N/A', refs: [] }, conditions: [] };
+    const { draft } = await written({ ...validDraft, tracks: [{ ...validDraft.tracks[0], stages: { own_account: na, limited: na, unlimited: na } }] });
+    expect(draft.tracks[0].stages.limited.time.text).toBe('N/A');
+  });
+
+  it('keeps a time that only starts with the word', async () => {
+    const t = { band: 'weeks', time: { text: 'Unknowns aside, review takes weeks.', refs: [] }, conditions: [] };
+    const { draft } = await written({ ...validDraft, tracks: [{ ...validDraft.tracks[0], stages: { own_account: t, limited: t, unlimited: t } }] });
+    expect(draft.tracks[0].stages.unlimited.time.text).toBe('Unknowns aside, review takes weeks.');
+  });
+});
+
+describe('writeDraft Composio status check', () => {
+  const step = (text: string) => ({ actor: 'you', stage: 'own_account', time: 'minutes', claim: { text, refs: [] } });
+  // Real steps from stored guides (the reviewer's cases on pull request #53).
+  const REAL = {
+    procore: "Add the redirect URI in the developer portal. Use the default redirect URI from the auth fields on Composio's toolkit page and confirm the auth config form shows the same one.",
+    bamboohr: "Use the default redirect URI from the auth fields on Composio's toolkit page. Confirm the auth config form shows the same one, and register it exactly.",
+    shopify: 'Copy the client ID and secret from the Dev Dashboard into a new Composio auth config. They are only shown in the dashboard. Check that the redirect URI the form shows is the one in the app version, and remove the default scopes your tools do not need.',
+    github: 'In Composio, create a GitHub auth config with your own client ID and secret. Check that the redirect URI the form shows is the callback URL in the GitHub app, and remove the default scopes your tools do not need.',
+    jira: 'Create a Jira auth config in Composio with your own client ID and secret. Check that the redirect URI the form shows is the callback URL you set, and remove any scope you did not add on Permissions.',
+    linear: 'Create a Linear auth config in Composio with your client ID and secret. Check that the redirect URI the form shows is the one in the OAuth app, and remove the default scopes your tools do not need.',
+  };
+  const OWN = 'Create the app in the developer portal.';
+  const NONE = 'Composio has no managed OAuth app for this app, so create your own and use it in an auth config.';
+  const MANAGED_STEP = "Use Composio's managed app today.";
+  async function stepsFor(status: WriteInput['composio_status'], texts: string[]) {
+    const { deps, logs } = fake([reply(JSON.stringify({ ...validDraft, steps: texts.map(step) }), 'end_turn')]);
+    const out = await writeDraft({ ...input, composio_status: status }, deps);
+    return { texts: out.draft.steps.map((s) => s.claim.text), logs: logs.filter(([m]) => m.includes('Composio status')) };
+  }
+
+  it('an app not in Composio loses every step that names Composio, whole, with no fragment left', async () => {
+    const { texts, logs } = await stepsFor('not_in_composio', [REAL.procore, REAL.shopify, REAL.github, REAL.jira, REAL.linear, OWN]);
+    expect(texts).toEqual([OWN]);
+    expect(logs).toHaveLength(5);
+  });
+
+  it('a no-app toolkit loses the toolkit-page step whole (bamboohr), and keeps an auth config step', async () => {
+    expect((await stepsFor('no_app', [REAL.bamboohr, REAL.github, MANAGED_STEP, OWN])).texts).toEqual([REAL.github, OWN]);
+  });
+
+  it('an own-app toolkit keeps the toolkit page, the auth config and a step that says there is no managed app; loses a managed-app step', async () => {
+    expect((await stepsFor('own_app_needed', [REAL.bamboohr, REAL.github, NONE, MANAGED_STEP, OWN])).texts).toEqual([REAL.bamboohr, REAL.github, NONE, OWN]);
+  });
+
+  it('saying an app is not in Composio is not a step about Composio for a no-app toolkit either', async () => {
+    expect((await stepsFor('no_app', ['There is no managed app to move off, so register your own client.'])).texts).toHaveLength(1);
+  });
+
+  it.each(['managed', 'managed_caveat'] as const)('%s keeps every step', async (status) => {
+    const all = [...Object.values(REAL), MANAGED_STEP, OWN];
+    const { texts, logs } = await stepsFor(status, all);
+    expect(texts).toEqual(all);
+    expect(logs).toEqual([]);
+  });
+});

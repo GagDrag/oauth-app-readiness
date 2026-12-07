@@ -16,6 +16,11 @@ describe('toAgentBrief', () => {
     ]);
   });
 
+  it('names no time for a step whose time is not known', () => {
+    const steps = testGuide.body.steps.map((s) => (s.actor === 'wait' ? { ...s, time: '' } : s));
+    expect(numbered(toAgentBrief(withBody({ steps })))[2]).toBe('3. STOP: ask the human to tell you when this has happened: The provider reviews the app. (Unlimited use)');
+  });
+
   it("tells the agent to use the default redirect URI from Composio's toolkit page, and to have the human confirm it", () => {
     expect(brief).toContain(
       "- Redirect URI: use the default redirect URI from the auth fields on Composio's toolkit page. Never take one from memory or another page; Composio pages show more than one. When the human creates the auth config, ask them to confirm the form shows the same URI.",

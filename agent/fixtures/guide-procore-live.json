@@ -1,0 +1,704 @@
+{
+  "meta": {
+    "schema_version": 1,
+    "slug": "procore",
+    "app": "Procore",
+    "toolkit": "",
+    "composio_status": "not_in_composio",
+    "badge": "agent_generated",
+    "checked_on": "2026-12-07",
+    "not_found": [
+      {
+        "section": "own_account",
+        "what": "Time from start to a working sandbox or own-company app",
+        "checked": [
+          "https://developers.procore.com/documentation/content/quick-start-guide"
+        ]
+      },
+      {
+        "section": "limited",
+        "what": "Verification & Production Access page (two paths, Private Developer approval time and criteria) and any outside-user cap",
+        "checked": [
+          "https://procore.github.io/documentation/building-apps-promote-manifest",
+          "https://developers.procore.com/documentation/content/procore-partner-overview"
+        ]
+      },
+      {
+        "section": "unlimited",
+        "what": "Certification Assessment duration and fee, and traction requirements (installs or customers)",
+        "checked": [
+          "https://developers.procore.com/documentation/content/procore-partner-overview"
+        ]
+      },
+      {
+        "section": "requirements",
+        "what": "Domain verification, privacy policy and business verification rules",
+        "checked": [
+          "https://procore.github.io/documentation/api-security-overview"
+        ]
+      }
+    ],
+    "field_notes": [],
+    "official_domains": [
+      "developers.procore.com",
+      "login.procore.com",
+      "api.procore.com",
+      "support.procore.com",
+      "sandbox.procore.com",
+      "login-sandbox.procore.com"
+    ],
+    "run": {
+      "model": "claude-sonnet-5-5",
+      "cost_usd": 0.2065977,
+      "seconds": 39.8
+    }
+  },
+  "body": {
+    "summary": {
+      "text": "Procore uses a \"Verify then Trust\" model: only trusted partners and developers can promote apps to production and list on the Marketplace.",
+      "level": "docs",
+      "sources": [
+        {
+          "url": "https://developers.procore.com/documentation/content/procore-partner-overview",
+          "quote": "Procore uses a **“Verify then Trust”** model — only trusted partners and developers can promote their apps to production and list on the Marketplace.\n..."
+        }
+      ],
+      "checked_on": "2026-12-07",
+      "verify": "confirmed"
+    },
+    "tracks": [
+      {
+        "name": "Marketplace app (any Procore client)",
+        "scopes": [
+          "Procore has no OAuth scope strings in the authorization request; permissions are defined in the app manifest."
+        ],
+        "difficulty": "partner_gated",
+        "cost_to_unlimited": "unknown",
+        "stages": {
+          "own_account": {
+            "band": "unknown",
+            "time": {
+              "text": "unknown",
+              "level": "unverified",
+              "sources": [],
+              "checked_on": "2026-12-07",
+              "verify": "no_source"
+            },
+            "conditions": [
+              {
+                "text": "A Procore Developer Account with a verified email is required.",
+                "level": "docs",
+                "sources": [
+                  {
+                    "url": "https://developers.procore.com/documentation/content/quick-start-guide",
+                    "quote": "- A Procore Developer Account (email verified) is required. "
+                  }
+                ],
+                "checked_on": "2026-12-07",
+                "verify": "confirmed"
+              }
+            ]
+          },
+          "limited": {
+            "band": "unknown",
+            "time": {
+              "text": "unknown",
+              "level": "unverified",
+              "sources": [],
+              "checked_on": "2026-12-07",
+              "verify": "no_source"
+            },
+            "conditions": [
+              {
+                "text": "Before a version can be promoted to production, the organization must be verified.",
+                "level": "community",
+                "sources": [
+                  {
+                    "url": "https://procore.github.io/documentation/building-apps-promote-manifest",
+                    "quote": "> **Before you can promote to production,** your organization must be verified. If you see a **Become a Verified Developer** prompt instead of product..."
+                  }
+                ],
+                "checked_on": "2026-12-07",
+                "verify": "unreachable"
+              }
+            ]
+          },
+          "unlimited": {
+            "band": "unknown",
+            "time": {
+              "text": "unknown",
+              "level": "unverified",
+              "sources": [],
+              "checked_on": "2026-12-07",
+              "verify": "no_source"
+            },
+            "conditions": [
+              {
+                "text": "The Marketplace path requires the Certification Assessment, a production-readiness review of security, API efficiency and reliability, after which Procore grants temporary partner status to promote to production.",
+                "level": "docs",
+                "sources": [
+                  {
+                    "url": "https://developers.procore.com/documentation/content/procore-partner-overview",
+                    "quote": "- **Complete the Certification Assessment:** With your integration built, submit it for the Certification Assessment — a production-readiness review o..."
+                  }
+                ],
+                "checked_on": "2026-12-07",
+                "verify": "confirmed"
+              },
+              {
+                "text": "Full partner status must be reached before the Marketplace Listing section becomes available in the Developer Portal.",
+                "level": "community",
+                "sources": [
+                  {
+                    "url": "https://github.com/procore/documentation/blob/main/app_marketplace/marketplace_checklist.md",
+                    "quote": "Confirm You Are a Procore Partner\n\nIf your app is certified and running in production, you've cleared this step; if not, complete certification before..."
+                  }
+                ],
+                "checked_on": "2026-12-07",
+                "verify": "unreachable"
+              }
+            ]
+          }
+        },
+        "traction_gate": []
+      },
+      {
+        "name": "Custom app (your organization or specific customers)",
+        "scopes": [
+          "Procore has no OAuth scope strings in the authorization request; permissions are defined in the app manifest."
+        ],
+        "difficulty": "self_serve",
+        "cost_to_unlimited": "unknown",
+        "stages": {
+          "own_account": {
+            "band": "unknown",
+            "time": {
+              "text": "unknown",
+              "level": "unverified",
+              "sources": [],
+              "checked_on": "2026-12-07",
+              "verify": "no_source"
+            },
+            "conditions": []
+          },
+          "limited": {
+            "band": "unknown",
+            "time": {
+              "text": "unknown",
+              "level": "unverified",
+              "sources": [],
+              "checked_on": "2026-12-07",
+              "verify": "no_source"
+            },
+            "conditions": [
+              {
+                "text": "Custom apps (private) can be built for your organization or specific customers, installed with an App Version Key and no public listing.",
+                "level": "community",
+                "sources": [
+                  {
+                    "url": "https://procore.github.io/documentation/introduction",
+                    "quote": "## What You Can Build\n### Custom apps (private)\nBuild and install apps for your organization or specific customers. "
+                  },
+                  {
+                    "url": "https://procore.github.io/documentation/introduction",
+                    "quote": "Each version generates an **App Version Key** you’ll use to install without a public listing.\n\n"
+                  }
+                ],
+                "checked_on": "2026-12-07",
+                "verify": "unreachable"
+              }
+            ]
+          },
+          "unlimited": {
+            "band": "not_applicable",
+            "time": {
+              "text": "Custom apps have no public listing; use the Marketplace track for any Procore client.",
+              "level": "community",
+              "sources": [
+                {
+                  "url": "https://procore.github.io/documentation/introduction",
+                  "quote": "## What You Can Build\n### Custom apps (private)\nBuild and install apps for your organization or specific customers. "
+                },
+                {
+                  "url": "https://procore.github.io/documentation/introduction",
+                  "quote": "Each version generates an **App Version Key** you’ll use to install without a public listing.\n\n"
+                }
+              ],
+              "checked_on": "2026-12-07",
+              "verify": "unreachable"
+            },
+            "conditions": []
+          }
+        },
+        "traction_gate": []
+      }
+    ],
+    "composio": {
+      "today": {
+        "text": "Procore is not in Composio, so there is no managed app to use. Build your own OAuth app and bring your own credentials.",
+        "level": "unverified",
+        "sources": [],
+        "checked_on": "2026-12-07",
+        "verify": "no_source"
+      },
+      "move_when": {
+        "text": "Not applicable: there is no managed Procore app to move off.",
+        "level": "unverified",
+        "sources": [],
+        "checked_on": "2026-12-07",
+        "verify": "no_source"
+      },
+      "own_vs_managed": {
+        "text": "There is no Composio managed app for Procore, so your own OAuth app is the only option and no users need to reconnect.",
+        "level": "unverified",
+        "sources": [],
+        "checked_on": "2026-12-07",
+        "verify": "no_source"
+      }
+    },
+    "cost": [
+      {
+        "text": "A third-party blog estimates Marketplace listing adds $15K–$40K and 4–12 weeks of review; this is not a Procore figure.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://www.bolderapps.com/blog-posts/procore-integration-custom-construction-apps-2026",
+            "quote": "## Cost and Timeline for Procore-Integrated App Development\n\n| Procore App Marketplace listing | +$15K – $40K on baseline | +4 – 12 weeks for review |..."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "downgraded"
+      },
+      {
+        "text": "Procore's Program Guide describes partner tiers, benefits and associated fees.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://developers.procore.com/documentation/content/procore-partner-overview",
+            "quote": "The Program Guide outlines what to expect regarding partner tiers, benefits, and associated fees; the Partner Agreements detail the legal terms you’ll..."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      }
+    ],
+    "listing": [
+      {
+        "text": "You submit through the Marketplace Listing tab, and the Marketplace Team reviews the app against the Marketplace Requirements.",
+        "level": "community",
+        "sources": [
+          {
+            "url": "https://github.com/procore/documentation/blob/main/app_marketplace/marketplace_checklist.md",
+            "quote": "When all steps are complete, submit your app via the **Marketplace Listing** tab in the Developer Portal. "
+          },
+          {
+            "url": "https://github.com/procore/documentation/blob/main/app_marketplace/marketplace_checklist.md",
+            "quote": "The Marketplace Team will review your app against the Marketplace Requirements."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "unreachable"
+      },
+      {
+        "text": "A full Technology Partner must finalize listing content, screenshots and a marketing demo video.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://developers.procore.com/documentation/content/procore-partner-overview",
+            "quote": "Complete Your Marketplace Listing: Once you're a full Technology Partner, **finalize your listing content, screenshots, and a marketing demo video**, ..."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "The Marketplace app name must not include the word Procore.",
+        "level": "community",
+        "sources": [
+          {
+            "url": "https://github.com/procore/documentation/blob/main/app_marketplace/marketplace_listing_guidelines.md",
+            "quote": "· **Must not include the word Procore anywhere in the name**. "
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "unreachable"
+      }
+    ],
+    "customer_approval": [
+      {
+        "text": "A company admin must install and configure the app in the company account.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://pl-pl.support.procore.com/faq/common-questions-apps-and-marketplace",
+            "quote": "Company admin permissions are required to install and configure a Marketplace App in a company account. "
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "pending"
+      },
+      {
+        "text": "Custom apps are installed by an admin entering the 36-character App Version ID from the developer.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://en-ca.support.procore.com/products/online/user-guide/company-level/admin/tutorials/install-a-custom-app",
+            "quote": "install-app-button.png · **Enter the 36-character 'App Version ID' provided to you by the custom App developer**. "
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "unreachable"
+      }
+    ],
+    "steps": [
+      {
+        "actor": "you",
+        "stage": "own_account",
+        "time": "unknown",
+        "claim": {
+          "text": "Register a Developer Account and verify the email.",
+          "level": "community",
+          "sources": [
+            {
+              "url": "https://developers.procore.com/documentation/content/quick-start-guide",
+              "quote": "- A Procore Developer Account (email verified) is required. "
+            },
+            {
+              "url": "https://procore.github.io/documentation/introduction",
+              "quote": "**Create a Developer Account."
+            },
+            {
+              "url": "https://procore.github.io/documentation/introduction",
+              "quote": "** Select **Create Version** to generate an **App Version Key**, then install a custom app in your company.\n\n"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "own_account",
+        "time": "unknown",
+        "claim": {
+          "text": "Create the app in the Developer Portal; a Developer Sandbox comes with it.",
+          "level": "community",
+          "sources": [
+            {
+              "url": "https://procore.github.io/documentation/building-apps-create-new",
+              "quote": "Navigate to the **My Apps** page and click **Create a New App**.\n"
+            },
+            {
+              "url": "https://procore.github.io/documentation/oauth-endpoints",
+              "quote": "The Grant App Authorization endpoint creates and returns either a temporary one-use authorization code with a 10 minute expiration, or an access token..."
+            },
+            {
+              "url": "https://procore.github.io/documentation/introduction",
+              "quote": "## Use Your Developer Sandbox\nEvery app you create includes a **Developer Sandbox** for testing. "
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "unreachable"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "own_account",
+        "time": "unknown",
+        "claim": {
+          "text": "Add the redirect URI in the developer portal. Use the default redirect URI from the auth fields on Composio's toolkit page and confirm the auth config form shows the same one.",
+          "level": "community",
+          "sources": [
+            {
+              "url": "https://github.com/procore/Procore-Sample-ROR",
+              "quote": "* The REDIRECT_URI's domain should match the domain of your application, and the full path must be added as an authorized redirect uri for your app in..."
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "pending"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "limited",
+        "time": "unknown",
+        "claim": {
+          "text": "Create a version, then install it as a custom app in your company with the App Version Key.",
+          "level": "unverified",
+          "sources": [
+            {
+              "url": "https://procore.github.io/documentation/introduction",
+              "quote": "**Create a Developer Account."
+            },
+            {
+              "url": "https://procore.github.io/documentation/introduction",
+              "quote": "** Select **Create Version** to generate an **App Version Key**, then install a custom app in your company.\n\n"
+            },
+            {
+              "url": "https://en-ca.support.procore.com/products/online/user-guide/company-level/admin/tutorials/install-a-custom-app",
+              "quote": "Navigate to the Company level ****Admin**** tool.\n"
+            },
+            {
+              "url": "https://en-ca.support.procore.com/products/online/user-guide/company-level/admin/tutorials/install-a-custom-app",
+              "quote": "Under 'Company Settings', click ****App Management****.\n"
+            },
+            {
+              "url": "https://en-ca.support.procore.com/products/online/user-guide/company-level/admin/tutorials/install-a-custom-app",
+              "quote": "Click **Install **App**** and choose **Install Custom App**. "
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "downgraded"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "unlimited",
+        "time": "unknown",
+        "claim": {
+          "text": "Become a verified developer before a version can be promoted to production.",
+          "level": "community",
+          "sources": [
+            {
+              "url": "https://procore.github.io/documentation/building-apps-promote-manifest",
+              "quote": "> **Before you can promote to production,** your organization must be verified. If you see a **Become a Verified Developer** prompt instead of product..."
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "unreachable"
+        }
+      },
+      {
+        "actor": "wait",
+        "stage": "unlimited",
+        "time": "unknown",
+        "claim": {
+          "text": "Pass the Certification Assessment to get temporary partner status to promote to production.",
+          "level": "unverified",
+          "sources": [
+            {
+              "url": "https://developers.procore.com/documentation/content/procore-partner-overview",
+              "quote": "- **Complete the Certification Assessment:** With your integration built, submit it for the Certification Assessment — a production-readiness review o..."
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "downgraded"
+        }
+      },
+      {
+        "actor": "wait",
+        "stage": "listing",
+        "time": "unknown",
+        "claim": {
+          "text": "Reach full partner status, then submit through the Marketplace Listing tab for review.",
+          "level": "community",
+          "sources": [
+            {
+              "url": "https://github.com/procore/documentation/blob/main/app_marketplace/marketplace_checklist.md",
+              "quote": "Confirm You Are a Procore Partner\n\nIf your app is certified and running in production, you've cleared this step; if not, complete certification before..."
+            },
+            {
+              "url": "https://github.com/procore/documentation/blob/main/app_marketplace/marketplace_checklist.md",
+              "quote": "When all steps are complete, submit your app via the **Marketplace Listing** tab in the Developer Portal. "
+            },
+            {
+              "url": "https://github.com/procore/documentation/blob/main/app_marketplace/marketplace_checklist.md",
+              "quote": "The Marketplace Team will review your app against the Marketplace Requirements."
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "unreachable"
+        }
+      }
+    ],
+    "requirements": [
+      {
+        "item": "Procore Developer Account with verified email",
+        "need": "required",
+        "claim": {
+          "text": "A Procore Developer Account with a verified email is required.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://developers.procore.com/documentation/content/quick-start-guide",
+              "quote": "- A Procore Developer Account (email verified) is required. "
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "item": "OAuth 2.0 implementation",
+        "need": "required",
+        "claim": {
+          "text": "An app published on the Marketplace must implement OAuth 2.0.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://pl-pl.support.procore.com/products/procore-api",
+              "quote": "**If you intend to publish your application on the Procore App Marketplace you must implement an OAuth 2.0 solution**.\n\n"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "pending"
+        }
+      },
+      {
+        "item": "Production client ID and secret, callback URL, Procore-Company-Id header handling, least-privilege scopes",
+        "need": "required",
+        "claim": {
+          "text": "The marketplace checklist asks for a production client ID and secret, correct callback URL and Procore-Company-Id header handling, and least-privilege access scopes.",
+          "level": "community",
+          "sources": [
+            {
+              "url": "https://github.com/procore/documentation/blob/main/app_marketplace/marketplace_checklist.md",
+              "quote": "For OAuth-Based Apps: Production Client ID and Secret in use · **Correct callback URL and Procore-Company-Id header handling** · **Least privilege app..."
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "unreachable"
+        }
+      },
+      {
+        "item": "HTTPS redirect URI in production",
+        "need": "required",
+        "claim": {
+          "text": "The quick start says to use a proper HTTPS redirect URI in production.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://developers.procore.com/documentation/content/quick-start-guide",
+              "quote": "*Note:* Use a proper HTTPS redirect URI in production.\n\n"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      }
+    ],
+    "gotchas": [
+      {
+        "text": "A third-party guide says the production client secret cannot be retrieved again after promoting to production, so copy it at that moment.",
+        "level": "community",
+        "sources": [
+          {
+            "url": "https://proconnector.hingepoint.com/support/05-create-migrate-procore-credentials-with-developer-managed-service-accounts/",
+            "quote": "In the Production Credentials pop up, **COPY AND SAVE the Production Client Key and Client Secret** that is fetched safely as you will not be able to ..."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "pending"
+      },
+      {
+        "text": "Updating an installed app means app configurations and permissions must be reconfigured.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://pl-pl.support.procore.com/faq/what-is-app-management",
+            "quote": "##### Important\nAs you update previously installed applications, it is important to note that any app configurations, company or project permissions, ..."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "pending"
+      },
+      {
+        "text": "A third-party guide says the Private App Developer verification opens a Google Form.",
+        "level": "community",
+        "sources": [
+          {
+            "url": "https://beiinghuman.com/onboarding/procore-mcp-connector/",
+            "quote": "## Get Verified and Go to Production\n\nIn the developer portal, select **Verify Developer Account** and apply as a **Private App Developer**. Procore o..."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "pending"
+      },
+      {
+        "text": "Procore's app review applies to apps published to the Marketplace; apps not published there are not vetted by Procore.",
+        "level": "community",
+        "sources": [
+          {
+            "url": "https://procore.github.io/documentation/api-security-overview",
+            "quote": "Procore’s app review applies to apps published to the Procore Marketplace, which it evaluates against its listing and security requirements — declinin..."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "pending"
+      },
+      {
+        "text": "The authorization code is single-use and expires in 10 minutes.",
+        "level": "community",
+        "sources": [
+          {
+            "url": "https://procore.github.io/documentation/oauth-auth-grant-flow",
+            "quote": "The authorization code is single-use and expires in 10 minutes.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "unreachable"
+      }
+    ],
+    "upcoming": [
+      {
+        "date": "2026",
+        "claim": {
+          "text": "Procore's developer site marks agentic apps with MCP server and agent components as \"Coming in 2026\".",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://developers.procore.com/",
+              "quote": "## Agentic apps, built on the portal\nWe're building the infrastructure to make every app in the Marketplace agent-ready.\n\n```\n// procore-app.manifest...."
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "pending"
+        }
+      }
+    ],
+    "blockers": [
+      {
+        "text": "Only trusted partners and developers can promote apps to production and list on the Marketplace.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://developers.procore.com/documentation/content/procore-partner-overview",
+            "quote": "Procore uses a **“Verify then Trust”** model — only trusted partners and developers can promote their apps to production and list on the Marketplace.\n..."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "Full partner status must be reached before the Marketplace Listing section becomes available in the Developer Portal.",
+        "level": "community",
+        "sources": [
+          {
+            "url": "https://github.com/procore/documentation/blob/main/app_marketplace/marketplace_checklist.md",
+            "quote": "Confirm You Are a Procore Partner\n\nIf your app is certified and running in production, you've cleared this step; if not, complete certification before..."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "unreachable"
+      }
+    ],
+    "agent_can": [
+      {
+        "text": "Once credentials exist, the token exchange and refresh at login.procore.com/oauth/token can be done by code.",
+        "level": "community",
+        "sources": [
+          {
+            "url": "https://procore.github.io/documentation/oauth-endpoints",
+            "quote": "## Get or Refresh an Access Token (/oauth/token)\n\n| client\\_secret | Specifies the Client Secret value you were issued when you registered your applic..."
+          },
+          {
+            "url": "https://procore.github.io/documentation/oauth-auth-grant-flow",
+            "quote": "POST to /oauth/token with the authorization code:\n\n-F code=<AUTHORIZATION_CODE> \\\n\n-X POST https://login.procore.com/oauth/token\n\nThe Procore authoriz..."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "unreachable"
+      }
+    ]
+  }
+}

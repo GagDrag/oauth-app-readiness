@@ -50,7 +50,8 @@ test('the index lists hand-checked guides, then agent drafts, each by app name, 
     const g = guides.find((x) => '/g/' + x.slug === r.href)!;
     expect(r.guide, g.slug).toBe(BADGE_LABEL[g.badge]);
     expect(r.difficulty, g.slug).toBe(DIFFICULTY_LABEL[g.difficulty]);
-    expect(r.verified, g.slug).toBe(`${g.verified.n} of ${g.verified.m}`);
+    // The count, then the row's note if it has one (see the Verified notes test below).
+    expect(r.verified, g.slug).toMatch(new RegExp(`^${g.verified.n} of ${g.verified.m}(pages unreadable|most claims not backed by their source)?$`));
   }
   // The 13 hand-checked guides of spec section 9 are all there; agent drafts may be any number.
   expect(guides.filter((g) => g.badge === 'hand_checked').map((g) => g.slug).sort()).toEqual([...HAND_CHECKED].sort());

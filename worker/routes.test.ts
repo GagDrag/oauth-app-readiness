@@ -2,7 +2,7 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { DatabaseSync } from 'node:sqlite';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { RunEvent } from '../shared/events';
-import { verifiedShare } from '../shared/guide';
+import { claimsOf, verifiedShare } from '../shared/guide';
 import { SECRET_HEADER, SETTLE_PATH } from '../shared/internal';
 import worker from './index';
 
@@ -213,6 +213,7 @@ describe('POST /api/_internal/settle settles a run once', () => {
         difficulty: guide.body.tracks[0].difficulty,
         composio_status: guide.meta.composio_status,
         verified: verifiedShare(guide),
+        unreadable: claimsOf(guide).filter(({ claim }) => claim.verify === 'unreachable' && claim.sources.some((s) => /^https?:/.test(s.url))).length,
         checked_on: guide.meta.checked_on,
       },
     ]);

@@ -23,7 +23,7 @@ import {
   VERIFY_LABEL,
 } from '../lib/labels';
 import { toMarkdown } from '../lib/markdown';
-import { firstSentence, hostOf, isFootnote, isHttp, officialSites, oneLine } from '../lib/text';
+import { firstSentence, hostOf, isFootnote, isHttp, officialSites, oneLine, quoteText } from '../lib/text';
 import './guide.css';
 import './print.css';
 
@@ -89,7 +89,7 @@ function Chips({ claim }: { claim: Claim }) {
 
 function ClaimView({ claim }: { claim: Claim }) {
   const links = claim.sources.filter((s) => isHttp(s.url) || isFootnote(s.url));
-  const quotes = claim.sources.filter((s) => s.quote.trim());
+  const quotes = claim.sources.map((s) => quoteText(s.quote)).filter(Boolean);
   return (
     <>
       {claim.text}{' '}
@@ -108,8 +108,8 @@ function ClaimView({ claim }: { claim: Claim }) {
       {quotes.length > 0 && (
         <details className="quote">
           <summary>{quotes.length > 1 ? 'Quotes' : 'Quote'}</summary>
-          {quotes.map((s, i) => (
-            <blockquote key={i}>{s.quote}</blockquote>
+          {quotes.map((q, i) => (
+            <blockquote key={i}>{q}</blockquote>
           ))}
         </details>
       )}

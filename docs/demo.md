@@ -96,7 +96,7 @@ If something goes wrong:
 
 Do: open /report. Point at the hand-check log first, then at the "Pass criteria" row "Key facts stated".
 
-> First, the checked sample: 612 hand-checks on the 13 guides. 232 confirmed, 369 corrected, 11 could not be verified.
+> First, the checked sample: 621 hand-checks on the 13 guides. 234 confirmed, 376 corrected, 11 could not be verified.
 >
 > Then my eval of the agent, a bar stricter than the brief. It fails: 23 of 65 key facts stated, against 46 needed. I publish every run, failures included.
 
@@ -104,7 +104,7 @@ Skip if short on time.
 
 > One run is noisy: the same request on the same nine apps went from 20 facts to 15 between two runs. So one run can't settle a gap that size.
 
-<!-- hand-check log: data/handcheck/ (612 entries: 232 confirmed, 369 corrected, 11 could_not_verify), shown on /report. Run 5 numbers (23 of 65, need 46) and the 20 to 15 swing: docs/measurements/t27.md; they are the /report headline only once PR #42 lands. Before that the headline is run 3: "27 of 65 stated", need 46 (data/report.json) -->
+<!-- hand-check log: data/handcheck/ (621 entries: 234 confirmed, 376 corrected, 11 could_not_verify), shown on /report. Run 5 numbers (23 of 65, need 46) and the 20 to 15 swing: docs/measurements/t27.md; they are the /report headline only once PR #42 lands. Before that the headline is run 3: "27 of 65 stated", need 46 (data/report.json) -->
 
 ## 6. Close (5:40 to 6:00)
 
@@ -114,7 +114,7 @@ Skip if short on time.
 
 ## Questions to expect
 
-- Why is "Tested by us" 0? **TO FILL (owner): after the setup attempts at GitHub, Google and Slack, say what they found and where the field notes are.**
+- How many claims are "Tested by us"? 12, all in the GitHub guide, from one real setup attempt. The agent registered the app, saved the auth config and started the test connection. By our rule it does not sign in or handle secrets, so I signed in, made the secret, pasted the client ID and secret into Composio's form and clicked Authorize. It took about 14 minutes from the Composio form to an active test connection, 19 with the sign-in and cleanup, waits for me left out. Composio's default scopes include repo, which GitHub shows as full control of private repositories. Notes: data/field-notes/github.json. **TO FILL (owner): Google and Slack.**
 - Why publish 87 drafts from an agent that fails your eval? The eval is my own bar, not the brief's. A labelled draft with its verified share tells a reader more than an empty row, and the failed eval stays on /report (ADR 0012).
 - Why do some drafts show "0 of 28"? The verifier could not read the page or the claim cites the wrong page; 16 drafts are under half. Vercel's 28 claims all cite one page that does not hold them.
 - What does Hand-checked mean? Agents, directed by me, read each claim against its cited sources, mostly the provider's own docs, and corrected what the sources did not support. Every change is logged in data/handcheck/. It is not Tested by us.
