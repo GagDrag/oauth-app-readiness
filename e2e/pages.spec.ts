@@ -138,6 +138,37 @@ test('home refuses a one-letter search with a plain message and starts nothing',
   expect(runs).toEqual([]);
 });
 
+// Owner, before merge: "on /report at 1280 the Result column is cut off on the right". Every table on /report, with the real
+// report data: no cell clips its text, the page does not scroll sideways, and at 1280 every table fits its container.
+test('/report tables show every cell whole', async ({ page }) => {
+  await page.goto('/report');
+  await expect(page.locator('.report table').first()).toBeVisible();
+  await page.locator('.report details').evaluateAll((ds) => ds.forEach((d) => ((d as HTMLDetailsElement).open = true)));
+  const wide = page.viewportSize()!.width >= 1024;
+  const m = await page.evaluate(() => ({
+    page: { scroll: document.documentElement.scrollWidth, client: document.documentElement.clientWidth },
+    tables: [...document.querySelectorAll('.report table')].map((t) => {
+      const wrap = t.closest('.table-wrap') ?? t.parentElement!;
+      return {
+        caption: (t.querySelector('caption')?.textContent ?? '').trim().slice(0, 40),
+        right: t.getBoundingClientRect().right,
+        wrapRight: wrap.getBoundingClientRect().right,
+        width: (t as HTMLElement).offsetWidth,
+        wrapScroll: wrap.scrollWidth,
+        clipped: [...t.querySelectorAll('th, td')].filter((c) => c.scrollWidth > c.clientWidth + 1).map((c) => (c.textContent ?? '').trim().slice(0, 60)),
+      };
+    }),
+  }));
+  expect(m.page.scroll, 'page scrolls sideways').toBeLessThanOrEqual(m.page.client);
+  for (const t of m.tables) {
+    expect(t.clipped, t.caption).toEqual([]);
+    // At 1280 a table sits inside its container; on a phone it may scroll, but only inside its own region.
+    if (wide) expect(t.right, t.caption).toBeLessThanOrEqual(t.wrapRight + 0.5);
+    else expect(t.width, t.caption).toBeLessThanOrEqual(t.wrapScroll);
+  }
+  await expect(page.getByRole('cell', { name: '27 of 65 stated; 14 partial, 12 missing, 2 contradicted, 10 not judged (10 no guide)' })).toBeVisible();
+});
+
 test('/method loads', async ({ page }) => {
   await page.goto('/method');
   await expect(page.getByRole('heading', { level: 1, name: 'How these guides are made' })).toBeVisible();

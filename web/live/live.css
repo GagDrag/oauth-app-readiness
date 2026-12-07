@@ -17,9 +17,13 @@
 .phase-mark svg { width: 0.875rem; height: 0.875rem; }
 .run-bar { position: relative; height: 3px; margin-block: var(--s-3) var(--s-2); border-radius: 2px; background: var(--line); overflow: hidden; }
 .run-bar::after { content: ''; position: absolute; inset: 0; width: 30%; border-radius: inherit; background: var(--accent); }
-/* The bar moves only while the run is live and only when motion is welcome; otherwise it rests as a still segment. */
+/* The bar moves only while the run is live and only when motion is welcome. Under reduced motion it never moves: it
+   stands still, filled by phase (a third per phase, from --step set in Live.tsx). */
 @media (prefers-reduced-motion: no-preference) {
   .run-bar::after { animation: run-bar 1.4s cubic-bezier(0.65, 0, 0.35, 1) infinite; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .run-bar::after { width: calc(var(--step, 1) * 100% / 3); }
 }
 @keyframes run-bar { from { transform: translateX(-100%); } to { transform: translateX(340%); } }
 .run-counts { margin: 0; color: var(--muted); font-size: 0.9375rem; font-variant-numeric: tabular-nums; }
