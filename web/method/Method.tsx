@@ -1,5 +1,6 @@
-// /method (spec section 8): what a guide is, the stages, the evidence levels, the verifier, the limits and who built this.
+// /method (spec section 8): what a guide is, the stages, the evidence levels, the guide badges, the verifier, the limits and who built this.
 const AGENTS_URL = 'https://github.com/GagDrag/oauth-app-readiness/tree/main/docs/agents';
+const HANDCHECK_URL = 'https://github.com/GagDrag/oauth-app-readiness/tree/main/data/handcheck';
 
 export default function Method() {
   return (
@@ -31,6 +32,23 @@ export default function Method() {
         The live agent can give the last three levels and never Tested by us. When it cannot find something, the guide says "not found" and lists the pages it
         checked.
       </p>
+
+      <h2>Guide badges</h2>
+      <ul>
+        <li>
+          Hand-checked: agents, directed by a person, read each claim against its cited sources, mostly the provider's own docs, and corrected what the
+          sources did not support. Every change is logged with its before and after in{' '}
+          <a href={HANDCHECK_URL} rel="noopener noreferrer">
+            data/handcheck/
+          </a>{' '}
+          in the repository. Each claim keeps its own evidence level, so a hand-checked guide can still hold Community reports and Unverified claims. It is
+          not the same as Tested by us, which comes only from a real setup attempt.
+        </li>
+        <li>
+          Agent-generated: the live agent wrote the guide, and no person checked it against the sources. The verifier re-checked the claims it could, and the
+          guide shows how many were confirmed.
+        </li>
+      </ul>
 
       <h2>The verifier</h2>
       <p>

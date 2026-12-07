@@ -80,6 +80,10 @@ test('/method loads', async ({ page }) => {
   await page.goto('/method');
   await expect(page.getByRole('heading', { level: 1, name: 'How these guides are made' })).toBeVisible();
   await expect(page.getByRole('heading', { level: 2, name: 'Evidence levels' })).toBeVisible();
+  // The badge every guide carries is explained, and Hand-checked is kept apart from Tested by us.
+  await expect(page.getByRole('heading', { level: 2, name: 'Guide badges' })).toBeVisible();
+  await expect(page.getByRole('listitem').filter({ hasText: 'Hand-checked: agents, directed by a person' })).toContainText('not the same as Tested by us');
+  await expect(page.getByRole('listitem').filter({ hasText: 'Agent-generated:' })).toContainText('no person checked it against the sources');
 });
 
 test('an unknown guide shows the not-found message', async ({ page }) => {

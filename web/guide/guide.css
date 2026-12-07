@@ -46,7 +46,8 @@
 .claims { padding-inline-start: 1.25rem; }
 .claims li { margin-block: 0.5rem; }
 .claim-meta { white-space: normal; }
-.source { margin-inline-end: 0.5rem; font-size: 0.875rem; }
+/* inline-block with padding so side-by-side source links are tap targets at least 24 px tall, as the nav links are */
+.source { margin-inline-end: 0.5rem; font-size: 0.875rem; display: inline-block; padding-block: 0.25rem; }
 .time { color: var(--muted); font-size: 0.875rem; }
 .quote summary { min-block-size: 24px; cursor: pointer; font-size: 0.875rem; color: var(--muted); width: fit-content; }
 .quote blockquote { margin: 0.25rem 0 0.5rem; padding-inline-start: 0.75rem; border-inline-start: 3px solid var(--line); color: var(--muted); }
