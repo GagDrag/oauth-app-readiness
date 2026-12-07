@@ -4,7 +4,7 @@ import { Link, useNavigate } from 'react-router';
 import list from '../../data/batch/list.json';
 import type { Status } from '../../shared/guide';
 import { DIFFICULTY_LABEL, STATUS_LABEL } from '../lib/labels';
-import Turnstile from '../live/Turnstile';
+import Turnstile, { type CheckState } from '../live/Turnstile';
 import { filterIndex, libraryMatch, mergeIndex, type GuideRow, type IndexRow, type ListEntry } from './index';
 import './home.css';
 
@@ -27,6 +27,7 @@ export default function Home() {
   const [query, setQuery] = useState('');
   const [token, setToken] = useState('');
   const [hint, setHint] = useState('');
+  const [check, setCheck] = useState<CheckState>('pending');
   const [filter, setFilter] = useState<Filter>({ difficulty: '', status: '' });
 
   useEffect(() => {
@@ -53,7 +54,8 @@ export default function Home() {
     if (match) return navigate(`/g/${match.slug}`);
     if (statusFailed) return setHint('The bot check did not load, so new guides cannot start. Reload the page to try again.');
     if (!site) return setHint('Wait a moment for the page to finish loading, then try again.');
-    if (site?.turnstile_site_key && !token) return setHint('Wait a moment for the bot check to finish, then try again.');
+    // A failed check or one that needs a click already says so below; only a check still running asks for a moment.
+    if (site?.turnstile_site_key && !token) return setHint(check === 'pending' ? 'Wait a moment for the bot check to finish, then try again.' : '');
     navigate(`/new?q=${encodeURIComponent(q)}`, { state: { turnstile: token } });
   };
 
@@ -77,12 +79,27 @@ export default function Home() {
           </button>
         </div>
         <p id="q-help" className="help">
-          Library guides open at once. For any other app, an agent reads the provider's docs and writes a guide while you watch.
+          A library app's exact name or URL opens its guide at once. For any other app, an agent reads the provider's docs and writes a guide while you watch.
         </p>
         <p className="hint" role="status">
-          {hint}
+          {hint || (check === 'needs-click' && !token ? 'Complete the bot check below to start a new guide.' : '')}
         </p>
-        {site?.turnstile_site_key && <Turnstile siteKey={site.turnstile_site_key} onToken={setToken} interactionOnly />}
+        {check === 'failed' && (
+          <p className="hint" role="alert">
+            The bot check failed, so a new guide cannot start. Reload the page to try again. Library guides still open.
+          </p>
+        )}
+        {site?.turnstile_site_key && (
+          <Turnstile
+            siteKey={site.turnstile_site_key}
+            onToken={setToken}
+            interactionOnly
+            onState={(s) => {
+              setCheck(s);
+              setHint('');
+            }}
+          />
+        )}
       </form>
 
       <section aria-labelledby="library-heading">
@@ -134,7 +151,7 @@ export default function Home() {
                 return group.length === 0 ? null : (
               <tbody key={heading}>
                 <tr>
-                  <th scope="rowgroup" colSpan={5}>
+                  <th scope="rowgroup" colSpan={5} className={badge ? `group-${badge}` : undefined}>
                     <span>{heading}</span>
                   </th>
                 </tr>
@@ -158,7 +175,9 @@ export default function Home() {
         )}
         {rows && shown.length === 0 && query.trim() && (
           <p className="empty">
-            No app in the library matches “{query.trim()}”. Select Get the guide and an agent writes one.
+            {filter.difficulty || filter.status
+              ? `No app matches “${query.trim()}” with these filters. Set both filters to Any to search every app.`
+              : `No app in the library matches “${query.trim()}”. Select Get the guide and an agent writes one.`}
           </p>
         )}
       </section>

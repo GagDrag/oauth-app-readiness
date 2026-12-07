@@ -94,6 +94,8 @@
 .verify-confirmed { color: var(--docs); font-style: normal; }
 .verify-downgraded, .verify-disputed { color: var(--danger); font-weight: 600; font-style: normal; }
 .badge { color: var(--ink); }
-.badge-hand_checked { border-width: 2px; }
+/* Hand-checked reads as trusted (solid, green); an agent draft as provisional (dashed, grey). */
+.badge-hand_checked { border-width: 2px; color: var(--docs); background: var(--success-bg); }
+.badge-agent_generated { border-style: dashed; color: var(--muted); }
 .actor-you { color: #8250df; }
 .actor-wait { color: var(--muted); border-style: dashed; }

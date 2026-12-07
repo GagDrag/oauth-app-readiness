@@ -1,7 +1,13 @@
 .live-status { color: var(--muted); }
 
 /* The run panel: three phases, a moving bar while the agent works, the counts so far and the latest step. */
-.run { margin-block: var(--s-3) var(--s-5); padding: var(--s-3) var(--s-4); border: 1px solid var(--line); border-radius: var(--r-md); background: var(--surface); }
+/* The run panel and, once the run ends, the result panel share one grid cell: the cell keeps the run panel's height, so
+   the guide below stays where it is when the result appears. */
+.run-slot { display: grid; margin-block: var(--s-3) var(--s-5); }
+.run-slot > * { grid-area: 1 / 1; margin: 0; }
+.run-slot:has(.live-done) .run { visibility: hidden; }
+.run-slot:has(.live-done) .run-bar::after { animation: none; }
+.run { padding: var(--s-3) var(--s-4); border: 1px solid var(--line); border-radius: var(--r-md); background: var(--surface); }
 .phases { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-5); font-weight: 600; }
 .phase { display: flex; align-items: center; gap: var(--s-2); }
 .phase-todo { color: var(--muted); font-weight: 400; }
@@ -18,13 +24,13 @@
 @keyframes run-bar { from { transform: translateX(-100%); } to { transform: translateX(340%); } }
 .run-counts { margin: 0; color: var(--muted); font-size: 0.9375rem; font-variant-numeric: tabular-nums; }
 .run-latest { margin: var(--s-1) 0 0; font-size: 0.9375rem; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+.run-note { margin: var(--s-1) 0 0; font-size: 0.9375rem; }
 .run-stopped .run-bar { display: none; }
 
-.live-done { display: flex; gap: var(--s-3); align-items: flex-start; margin-block: var(--s-3) var(--s-4); padding: var(--s-3) var(--s-4); border: 2px solid var(--docs); border-radius: var(--r-md); background: var(--success-bg); }
+.live-done { display: flex; gap: var(--s-3); align-items: flex-start; padding: var(--s-3) var(--s-4); border: 2px solid var(--docs); border-radius: var(--r-md); background: var(--success-bg); }
 .live-done p { margin: 0; }
 .done-line { font-weight: 600; font-size: 1.0625rem; }
 .done-link { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-2); margin-top: var(--s-2) !important; }
-.done-link .btn { min-block-size: 2.25rem; padding-inline: var(--s-3); }
 .done-mark { flex: none; display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: 50%; background: var(--docs); color: #fff; }
 .done-mark svg { width: 1.125rem; height: 1.125rem; }
 @media (prefers-reduced-motion: no-preference) {

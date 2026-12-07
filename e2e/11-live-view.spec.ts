@@ -54,11 +54,13 @@ test('the progress panel shows the phase and counts at once, then the finished r
   await push(page, 0, 14);
   const run = page.locator('.run');
   await expect(run.locator('[aria-current="step"]')).toHaveText(/Research/);
-  await expect(run.locator('.run-counts')).toHaveText(/\d+ search(es)? · \d+ pages? read · \d+ claims? found/);
+  // The fixture's first 14 frames: 3 searches, 3 pages read (a failed read is not counted), 4 claims.
+  await expect(run.locator('.run-counts')).toHaveText('3 searches · 3 pages read · 4 claims found');
 
   await push(page, 14, guideAt + 2);
   await expect(page.locator('section.verdict')).toBeVisible();
   await expect(run.locator('[aria-current="step"]')).toHaveText(/Check the sources/);
+  await expect(run.locator('.run-counts')).toHaveText('4 searches · 6 pages read · 14 claims found');
   expect(await page.locator('.chip.verify').allTextContents()).toContain('checking');
 
   await push(page, guideAt + 2, undefined, true);
@@ -67,9 +69,28 @@ test('the progress panel shows the phase and counts at once, then the finished r
   await expect(done).toContainText(/Done in \d+ s for \d+\.\d\d USD\./);
   await expect(done.getByRole('link', { name: '/g/sample_run_e2e' })).toHaveAttribute('href', '/g/sample_run_e2e');
   await expect(done.getByRole('button', { name: 'Copy link' })).toBeVisible();
-  await expect(page.locator('.run')).toHaveCount(0);
+  await expect(page.locator('.run')).toBeHidden();
   expect(await page.locator('.chip.verify').allTextContents()).not.toContain('checking');
   await expect(page.getByRole('heading', { name: 'What the agent did' })).toBeVisible();
+});
+
+test('a refused run (409, 429, 503, 403, 500) shows its message and no run panel', async ({ page }) => {
+  await page.route('**/api/status', (r) => r.fulfill({ json: { ok: true, turnstile_site_key: '', generation: 'open', reason: '' } }));
+  await page.route('**/api/guides/refused_e2e', (r) => r.fulfill({ status: 404, json: { error: 'not found' } }));
+  const refusals = [
+    [409, 'Someone is generating this guide now.'],
+    [429, "You have used today's new guides."],
+    [503, 'New guides are paused for today'],
+    [403, 'The bot check did not pass.'],
+    [500, 'Something went wrong on our side.'],
+  ] as const;
+  for (const [status, text] of refusals) {
+    await page.route('**/api/generate', (r) => r.fulfill({ status, json: { error: 'refused', slug: 'refused_e2e' } }));
+    await page.goto(`/new?q=refused_e2e_${status}`);
+    await expect(page.getByRole('alert')).toContainText(text);
+    await expect(page.locator('.run'), String(status)).toHaveCount(0);
+    await page.unroute('**/api/generate');
+  }
 });
 
 /** Every running animation and transition on the page, with its duration and whether it loops. */

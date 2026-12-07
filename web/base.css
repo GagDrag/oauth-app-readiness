@@ -66,7 +66,7 @@ a:hover { text-decoration-thickness: 2px; }
 .btn:hover { background: var(--surface); }
 .btn-primary { color: var(--accent-ink); background: var(--accent); border-color: var(--accent); }
 .btn-primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
-.btn-quiet { border-color: var(--line); }
+.btn-quiet { border-color: var(--muted); }
 .btn svg { flex: none; width: 1rem; height: 1rem; }
 @media (prefers-reduced-motion: no-preference) {
   .btn:active { transform: translateY(1px) scale(0.985); }
@@ -77,12 +77,6 @@ a:hover { text-decoration-thickness: 2px; }
 .level-community { color: var(--community); }
 .level-unverified { color: var(--unverified); }
 .level-tested { color: var(--tested); }
-
-/* Page transition: the new page fades in. Opacity only, so nothing moves and the layout is final at once. */
-@media (prefers-reduced-motion: no-preference) {
-  .page { animation: fade-in var(--t-fast) var(--ease-out); }
-}
-@keyframes fade-in { from { opacity: 0; } }
 
 @media print {
   .site-header, button { display: none; }

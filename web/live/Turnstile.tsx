@@ -25,13 +25,18 @@ const load = () =>
     document.head.append(s);
   }));
 
+export type CheckState = 'pending' | 'needs-click' | 'failed';
+
 /** Calls onToken with a token, or with '' when the token expires or the check fails. */
-/** `interactionOnly` keeps the widget out of sight unless the check needs a click (Cloudflare's appearance option). */
-export default function Turnstile({ siteKey, onToken, interactionOnly = false }: { siteKey: string; onToken: (token: string) => void; interactionOnly?: boolean }) {
+/** `interactionOnly` keeps the widget out of sight unless the check needs a click (Cloudflare's appearance option);
+ * the page then says what is going on through onState, since an invisible widget cannot show its own failure. */
+export default function Turnstile({ siteKey, onToken, interactionOnly = false, onState }: { siteKey: string; onToken: (token: string) => void; interactionOnly?: boolean; onState?: (s: CheckState) => void }) {
   const box = useRef<HTMLDivElement>(null);
   const [failed, setFailed] = useState(false);
   const callback = useRef(onToken);
   callback.current = onToken;
+  const state = useRef(onState);
+  state.current = onState;
   useEffect(() => {
     let id: string | undefined;
     let gone = false;
@@ -42,12 +47,22 @@ export default function Turnstile({ siteKey, onToken, interactionOnly = false }:
           sitekey: siteKey,
           action: 'generate',
           appearance: interactionOnly ? 'interaction-only' : 'always',
-          callback: (token: string) => callback.current(token),
+          callback: (token: string) => {
+            state.current?.('pending');
+            callback.current(token);
+          },
           'expired-callback': () => callback.current(''),
-          'error-callback': () => callback.current(''),
+          'error-callback': () => {
+            state.current?.('failed');
+            callback.current('');
+          },
+          'before-interactive-callback': () => state.current?.('needs-click'),
         });
       })
-      .catch(() => setFailed(true));
+      .catch(() => {
+        setFailed(true);
+        state.current?.('failed');
+      });
     return () => {
       gone = true;
       if (id) window.turnstile?.remove(id);
@@ -55,7 +70,7 @@ export default function Turnstile({ siteKey, onToken, interactionOnly = false }:
   }, [siteKey, interactionOnly]);
   return (
     <div className="turnstile" ref={box}>
-      {failed && <p role="alert">The bot check could not load. Check your connection and reload the page.</p>}
+      {failed && !onState && <p role="alert">The bot check could not load. Check your connection and reload the page.</p>}
     </div>
   );
 }

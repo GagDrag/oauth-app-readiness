@@ -74,7 +74,7 @@ function Progress({ state, failed }: { state: typeof initialState; failed: boole
           );
         })}
       </ol>
-      {!state.done && !failed && <div className="run-bar" aria-hidden="true" />}
+      {!failed && <div className="run-bar" aria-hidden="true" />}
       <p className="run-counts">
         {counts.map(([n, one, many], i) => (
           <span key={one}>
@@ -83,10 +83,14 @@ function Progress({ state, failed }: { state: typeof initialState; failed: boole
           </span>
         ))}
       </p>
-      {latest && !state.guide && (
-        <p className="run-latest">
-          <Step e={latest} />
-        </p>
+      {state.guide ? (
+        <p className="run-note">The guide is written. Checking its sources: claims marked “checking” update as each one is checked.</p>
+      ) : (
+        latest && (
+          <p className="run-latest">
+            <Step e={latest} />
+          </p>
+        )
       )}
     </div>
   );
@@ -243,9 +247,13 @@ export default function Live() {
           <Turnstile key={attempt} siteKey={siteKey} onToken={setToken} />
         </>
       )}
-      {phase !== 'waiting' && !state.done && <Progress state={state} failed={!!failed} />}
       {phase === 'running' && !state.app && <p className="live-status">Starting…</p>}
-      {state.done && (
+      {/* A refusal (409, 429, 503, 403, 500) starts no run, so it gets no run panel. The result panel takes the run panel's
+          place in the same grid cell, so the guide below does not jump when the run ends. */}
+      {phase !== 'waiting' && (state.app || !failed) && (
+        <div className="run-slot">
+          <Progress state={state} failed={!!failed} />
+          {state.done && (
         // The end of the run: one clear result, with the link to share.
         <div className="live-done">
           <span className="done-mark" aria-hidden="true">
@@ -266,8 +274,9 @@ export default function Live() {
             </p>
           </div>
         </div>
+          )}
+        </div>
       )}
-      {state.guide && !state.done && <p className="live-status">The guide is written. Checking its sources: claims marked “checking” update as each one is checked.</p>}
       {guide && <GuideView guide={guide} live={!state.done && !failed} />}
       {state.timeline.length > 0 && (
         <section aria-labelledby="timeline-heading">

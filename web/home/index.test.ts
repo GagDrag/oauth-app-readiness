@@ -43,6 +43,12 @@ describe('filterIndex', () => {
     expect(filterIndex(rows, { difficulty: '', status: '', text: 'pipedrive' })).toEqual([]);
   });
 
+  it('shows the app a URL or alias stands for, as the Worker reads it', () => {
+    expect(filterIndex(rows, { difficulty: '', status: '', text: 'https://mail.google.com/mail' }).map((r) => r.slug)).toEqual(['gmail']);
+    expect(filterIndex(rows, { difficulty: '', status: '', text: 'google' }).map((r) => r.slug)).toEqual(['gmail']);
+    expect(filterIndex(rows, { difficulty: '', status: '', text: 'asana.com' }).map((r) => r.slug)).toEqual(['asana']);
+  });
+
   it('combines both filters', () => {
     expect(filterIndex(rows, { difficulty: 'heavy_review', status: 'managed_caveat' }).map((r) => r.slug)).toEqual(['gmail']);
     expect(filterIndex(rows, { difficulty: 'heavy_review', status: 'managed' })).toEqual([]);
@@ -56,8 +62,13 @@ describe('libraryMatch', () => {
     expect(libraryMatch(named, 'Gmail (Google)')?.slug).toBe('gmail');
     expect(libraryMatch(named, 'GITHUB')?.slug).toBe('github');
   });
+  it('opens the guide for a URL or alias of a library app, exactly as the Worker maps it', () => {
+    for (const q of ['https://gmail.com', 'gmail.com', 'google', 'www.github.com/settings']) expect(libraryMatch(named, q)?.slug, q).toBe(`${q.includes('git') ? 'github' : 'gmail'}`);
+    expect(libraryMatch(named, 'asana.com')).toBeUndefined(); // on the list, no guide yet
+  });
   it('never matches a part of a name, an app without a guide, or an empty box', () => {
     expect(libraryMatch(named, 'git')).toBeUndefined();
+    expect(libraryMatch(named, 'gmai')).toBeUndefined();
     expect(libraryMatch(named, 'asana')).toBeUndefined();
     expect(libraryMatch(named, '  ')).toBeUndefined();
   });

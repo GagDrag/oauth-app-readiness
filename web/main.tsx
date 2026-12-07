@@ -1,4 +1,4 @@
-import { StrictMode, type ReactNode } from 'react';
+import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { BrowserRouter, Link, Route, Routes, useLocation } from 'react-router';
 import './base.css';
@@ -7,16 +7,6 @@ import GuidePage from './guide/GuidePage';
 import Live from './live/Live';
 import Method from './method/Method';
 import Report from './report/Report';
-
-/** Remounts on every path change so the page fades in (base.css, .page); the same path keeps its state. */
-function Page({ children }: { children: ReactNode }) {
-  const { pathname } = useLocation();
-  return (
-    <div className="page" key={pathname}>
-      {children}
-    </div>
-  );
-}
 
 /** The three places; the current one is marked (aria-current). Guide pages and new runs belong to Guides. */
 function Nav() {
@@ -40,16 +30,14 @@ createRoot(document.getElementById('root')!).render(
         <Nav />
       </header>
       <main>
-        <Page>
-          <Routes>
-            <Route path="/" element={<Home />} />
-            <Route path="/g/:slug" element={<GuidePage />} />
-            <Route path="/new" element={<Live />} />
-            <Route path="/report" element={<Report />} />
-            <Route path="/method" element={<Method />} />
-            <Route path="*" element={<p>Page not found.</p>} />
-          </Routes>
-        </Page>
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/g/:slug" element={<GuidePage />} />
+          <Route path="/new" element={<Live />} />
+          <Route path="/report" element={<Report />} />
+          <Route path="/method" element={<Method />} />
+          <Route path="*" element={<p>Page not found.</p>} />
+        </Routes>
       </main>
     </BrowserRouter>
   </StrictMode>,

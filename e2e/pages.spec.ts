@@ -22,6 +22,28 @@ test('home shows the generation status from /api/status and no broken widget', a
   expect(errors).toEqual([]);
 });
 
+// The bot check is out of sight on home unless it needs the user. Cloudflare's test site keys force each state; the form
+// is never submitted, so nothing reaches /api/generate.
+const checkStates = [
+  ['passes', '1x00000000000000000000AA', ''],
+  ['fails', '2x00000000000000000000AB', 'The bot check failed, so a new guide cannot start. Reload the page to try again.'],
+  ['needs a click', '3x00000000000000000000FF', 'Complete the bot check below to start a new guide.'],
+] as const;
+for (const [name, key, line] of checkStates)
+  test(`home says what to do when the bot check ${name}`, async ({ page }) => {
+    await page.route('**/api/status', (r) => r.fulfill({ json: { ok: true, turnstile_site_key: key, generation: 'open', reason: '' } }));
+    await page.goto('/');
+    await expect(page.locator('#library-caption')).toBeVisible();
+    const form = page.locator('form');
+    if (line) await expect(form.getByText(line)).toBeVisible({ timeout: 30_000 });
+    else {
+      await page.waitForTimeout(3000); // time for the widget to pass
+      await expect(form.getByRole('alert')).toHaveCount(0);
+      await expect(form.locator('.hint')).toHaveText(''); // the status line only, and empty
+    }
+    await expect(page.getByText('Wait a moment')).toHaveCount(0);
+  });
+
 /** Every number the report data holds, also rounded to 2 places as the page shows USD, and every count and share the page
  * derives from its rows (through the page's own summary functions, so the test types no number of its own). */
 const allowedNumbers = () => {
