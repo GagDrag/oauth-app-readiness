@@ -19,12 +19,16 @@ export function normalise(query: string): Normalised {
   if (!/^[\p{L}\p{N} .\-_/:?=&#%+~]+$/u.test(q)) return { error: 'Use letters, numbers, spaces and URL characters only.' };
 
   let name = q.replace(/^[a-z][a-z0-9+.-]*:\/\//i, '').split(/[/?#]/)[0].split(':')[0].replace(/^www\./i, '');
-  // A host: keep the label before the TLD (mail.google.com -> google).
-  // shortcut: two-part TLDs such as co.uk give the wrong label; add a suffix list if users hit it.
+  // A local host or an IP address is never an app, and a run for it would only spend.
+  const host = name.trim().replace(/\.$/, ''); // "localhost." is localhost
+  if (/(^|\.)localhost(\.localdomain)?$/i.test(host) || /^\d+(\.\d+){3}$/.test(host)) return { error: 'Type an app name or a URL.' };
+  // A host: keep the label before the TLD (mail.google.com -> google, freee.co.jp -> freee).
+  // shortcut: two-part suffixes are matched by shape, as agent/levels.ts does (co.uk, com.au, ...); use the Public Suffix List if a real one slips through.
   const fromHost = name.includes('.') && !name.includes(' ');
   if (fromHost) {
     const parts = name.split('.').filter(Boolean);
-    name = parts.length > 1 ? parts[parts.length - 2] : (parts[0] ?? '');
+    const twoPart = parts.length > 2 && /^(co|com|org|net|ac|gov|edu|ne|or|gob|nic)\.[a-z]{2}$/i.test(parts.slice(-2).join('.'));
+    name = parts.length > 1 ? parts[parts.length - (twoPart ? 3 : 2)] : (parts[0] ?? '');
   }
   name = name.trim();
   const wanted = ALIASES[name.toLowerCase()] ?? name;

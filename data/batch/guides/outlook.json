@@ -161,7 +161,7 @@
             "band": "minutes",
             "time": {
               "text": "Microsoft says developers who already meet the requirements can be verified in minutes.",
-              "level": "docs",
+              "level": "unverified",
               "sources": [
                 {
                   "url": "https://learn.microsoft.com/en-us/entra/identity-platform/publisher-verification-overview",
@@ -169,7 +169,7 @@
                 }
               ],
               "checked_on": "2026-12-07",
-              "verify": "unreachable"
+              "verify": "downgraded"
             },
             "conditions": [
               {
@@ -258,7 +258,7 @@
     "listing": [
       {
         "text": "A third-party guide says Publisher Attestation and Microsoft 365 Certification are separate trust signals from publisher verification.",
-        "level": "community",
+        "level": "unverified",
         "sources": [
           {
             "url": "https://nhimg.org/microsoft-365-app-compliance-and-publisher-verification-guide",
@@ -266,7 +266,7 @@
           }
         ],
         "checked_on": "2026-12-07",
-        "verify": "unreachable"
+        "verify": "downgraded"
       }
     ],
     "customer_approval": [

@@ -11,7 +11,7 @@ import { parseArgs } from 'node:util';
 import * as z from 'zod';
 import { MODELS } from '../agent/config';
 import { Guide } from '../shared/guide';
-import { type AppResult, HAND_CHECKED, passTable } from './compare';
+import { type AppResult, HAND_CHECKED, passTable, retried } from './compare';
 import { type Case, type Judge, type RunOne, rejudgeApps, runApps } from './harness';
 import type { Result } from './history';
 import { makeJudge } from './judge';
@@ -39,6 +39,11 @@ function load(slug: string): Case {
 }
 const cases = slugs.map(load);
 
+// Per app, one entry per agent attempt (T27): whether the research retry ran, and its "research sources" tally from the agent's log.
+const research = new Map<string, NonNullable<AppResult['research']>>();
+let attemptNow: NonNullable<AppResult['research']>[number] | undefined;
+const withResearch = (apps: AppResult[]) => apps.map((a) => (research.has(a.slug) ? { ...a, research: research.get(a.slug) } : a));
+
 let runOne: RunOne;
 let judge: Judge;
 if (values.fake) {
@@ -54,7 +59,11 @@ if (values.fake) {
 } else {
   const { runGuide } = await import('../agent/run');
   const anthropic = new Anthropic();
-  const deps = { anthropic, fetch, now: Date.now, log: (m: string, d?: unknown) => console.error(`log: ${m}`, d === undefined ? '' : JSON.stringify(d)) };
+  const deps = { anthropic, fetch, now: Date.now, log: (m: string, d?: unknown) => {
+      if (m === 'research sources' && attemptNow) attemptNow.sources = d as Record<string, number>;
+      console.error(`log: ${m}`, d === undefined ? '' : JSON.stringify(d));
+    },
+  };
   runOne = (query, sink) => runGuide(query, sink, deps);
   judge = makeJudge(anthropic, (m) => console.error(m), values['judge-model']);
 }
@@ -70,14 +79,20 @@ const write = (path: string, data: unknown) => writeFileSync(path, JSON.stringif
 const count = (a: AppResult, verdict: string) => a.facts.filter((f) => f.verdict === verdict).length;
 function print(apps: AppResult[], spentLine: string, file: string) {
   const pass = passTable(apps);
-  console.log('| App | Valid | Attempts | Agree | Stated | Partial | Missing | Contradicted | Seconds to guide | Cost (USD) | Error |');
-  console.log('|---|---|---|---|---|---|---|---|---|---|---|');
+  console.log('| App | Valid | Attempts | Research retry | Agree | Stated | Partial | Missing | Contradicted | Seconds to guide | Cost (USD) | Error |');
+  console.log('|---|---|---|---|---|---|---|---|---|---|---|---|');
   for (const a of apps) {
     const facts = ['stated', 'partial', 'missing', 'contradicted'].map((v) => (a.ok && !a.facts.length ? 'not judged' : count(a, v))).join(' | ');
-    console.log(`| ${a.slug} | ${a.ok ? 'yes' : 'no'} | ${a.attempts} | ${a.rows.filter((r) => r.agree).length} of ${a.rows.length} | ${facts} | ${a.seconds_to_guide.toFixed(1)} | ${a.cost_usd.toFixed(3)} | ${a.error} |`);
+    const retry = a.research?.map((r) => (r.restarted ? 'ran' : 'no')).join(', ') ?? '-';
+    console.log(`| ${a.slug} | ${a.ok ? 'yes' : 'no'} | ${a.attempts} | ${retry} | ${a.rows.filter((r) => r.agree).length} of ${a.rows.length} | ${facts} | ${a.seconds_to_guide.toFixed(1)} | ${a.cost_usd.toFixed(3)} | ${a.error} |`);
   }
   console.log('\n| Check | Need | Got | Pass |\n|---|---|---|---|');
   for (const c of pass) console.log(`| ${c.check} | ${c.need} | ${c.got} | ${c.pass ? 'yes' : 'no'} |`);
+  // T27: the apps whose guide came from the research retry, scored apart; the others re-measure main's first attempt.
+  const groups = [['Research retry ran', apps.filter(retried)], ['First attempt only', apps.filter((a) => !retried(a))]] as const;
+  console.log(`\n| Check | ${groups.map(([g, as]) => `${g} (${as.map((a) => a.slug).join(', ') || 'none'})`).join(' | ')} |\n|---|---|---|`);
+  const tables = groups.map(([, as]) => passTable(as));
+  pass.forEach((c, i) => console.log(`| ${c.check} | ${tables.map((t) => t[i].got).join(' | ')} |`));
   console.log(`\n${pass.every((c) => c.pass) ? 'PASS' : 'FAIL'}. ${spentLine}\nWrote ${file}`);
 }
 
@@ -121,11 +136,17 @@ if (values.rejudge) {
   const runAt = new Date().toISOString();
   const file = freeName(`eval/results/${runAt.slice(0, 10)}${values.fake ? '-fake' : ''}`);
   const save = (apps: AppResult[], spent_usd: number, retries: number, stopped: string, finished: boolean) =>
-    write(file, { run_at: runAt, requested: slugs, ...(values.note ? { note: values.note } : {}), judge_model: values.fake ? 'fake' : values['judge-model'], fake: values.fake, finished, max_usd: maxUsd, spent_usd, retries, stopped, pass: passTable(apps), apps });
+    write(file, { run_at: runAt, requested: slugs, ...(values.note ? { note: values.note } : {}), judge_model: values.fake ? 'fake' : values['judge-model'], fake: values.fake, finished, max_usd: maxUsd, spent_usd, retries, stopped, pass: passTable(apps), apps: withResearch(apps) });
   // Every returned guide is kept next to the result file, for reading disagreements and for --rejudge; a retry overwrites a failed attempt's guide.
   const live = runOne;
   const keep: RunOne = async (slug, sink) => {
-    const guide = await live(slug, sink);
+    const attempt: NonNullable<AppResult['research']>[number] = { restarted: false };
+    attemptNow = attempt;
+    research.set(slug, [...(research.get(slug) ?? []), attempt]);
+    const guide = await live(slug, (e) => {
+      if (e.type === 'restart') attempt.restarted = true;
+      return sink(e);
+    }).finally(() => console.error(`${slug} research: retry ${attempt.restarted ? 'ran' : 'not needed'}`, attempt.sources ? JSON.stringify(attempt.sources) : ''));
     mkdirSync(guidesDir(file), { recursive: true });
     write(`${guidesDir(file)}/${slug}.json`, guide);
     return guide;
@@ -134,5 +155,5 @@ if (values.rejudge) {
   // Saved after every app, so a crash or Ctrl-C keeps the runs and the spend so far.
   const out = await runApps(cases, { maxUsd, runOne: keep, judge, now: Date.now, log: (m) => console.error(m), onApp: (apps, spent, retries) => save(apps, spent, retries, '', false) });
   save(out.apps, out.spent_usd, out.retries, out.stopped, true);
-  print(out.apps, `Spent ${out.spent_usd.toFixed(3)} USD of ${maxUsd}. Retries: ${out.retries}. ${out.stopped}`, file);
+  print(withResearch(out.apps), `Spent ${out.spent_usd.toFixed(3)} USD of ${maxUsd}. Retries: ${out.retries}. ${out.stopped}`, file);
 }

@@ -1,0 +1,416 @@
+{
+  "meta": {
+    "schema_version": 1,
+    "slug": "instagram",
+    "app": "Instagram",
+    "toolkit": "instagram",
+    "composio_status": "managed",
+    "badge": "agent_generated",
+    "checked_on": "2026-12-07",
+    "not_found": [
+      {
+        "section": "limited",
+        "what": "No official description of a capped or throttled middle stage for outside users was found; Meta's page only splits Standard and Advanced Access.",
+        "checked": [
+          "https://developers.facebook.com/documentation/instagram-platform/app-review"
+        ]
+      },
+      {
+        "section": "cost",
+        "what": "No fee for App Review and no official review turnaround time was found on Meta's page.",
+        "checked": [
+          "https://developers.facebook.com/documentation/instagram-platform/app-review"
+        ]
+      },
+      {
+        "section": "composio",
+        "what": "The default scopes Composio requests and their tier were not found. The fetched page was cut off before any auth config section, and the part I read lists none.",
+        "checked": [
+          "https://docs.composio.dev/toolkits/instagram.md"
+        ]
+      },
+      {
+        "section": "traction_gate",
+        "what": "No install-count or customer-count requirement was found.",
+        "checked": [
+          "https://developers.facebook.com/documentation/instagram-platform/app-review"
+        ]
+      },
+      {
+        "section": "listing",
+        "what": "No marketplace listing or listing requirement was found.",
+        "checked": [
+          "https://developers.facebook.com/documentation/instagram-platform/app-review"
+        ]
+      },
+      {
+        "section": "customer_approval",
+        "what": "No customer-side admin approval requirement was found.",
+        "checked": [
+          "https://developers.facebook.com/documentation/instagram-platform/app-review"
+        ]
+      },
+      {
+        "section": "upcoming",
+        "what": "No dated upcoming changes were found.",
+        "checked": [
+          "https://developers.facebook.com/documentation/instagram-platform/app-review"
+        ]
+      },
+      {
+        "section": "agent_can",
+        "what": "No API or CLI route for creating the Meta app or submitting App Review was found. The documented submission flow is in the App Dashboard web console, so a human must do it.",
+        "checked": [
+          "https://developers.facebook.com/documentation/instagram-platform/app-review"
+        ]
+      }
+    ],
+    "field_notes": [],
+    "official_domains": [
+      "developers.facebook.com",
+      "docs.composio.dev"
+    ],
+    "run": {
+      "model": "claude-sonnet-5-5",
+      "cost_usd": 0.14583649999999998,
+      "seconds": 38.4
+    }
+  },
+  "body": {
+    "summary": {
+      "text": "Instagram needs Advanced Access and Meta App Review before an app can serve multiple businesses. Meta gives no review time. Third-party guides say 2 to 6 weeks.",
+      "level": "unverified",
+      "sources": [
+        {
+          "url": "https://developers.facebook.com/documentation/instagram-platform/app-review",
+          "quote": "Your app must complete App Review before it can request permissions with Advanced Access from any app user"
+        },
+        {
+          "url": "https://developers.facebook.com/documentation/instagram-platform/app-review",
+          "quote": "I am a Tech Provider and my app serves multiple businesses."
+        }
+      ],
+      "checked_on": "2026-12-07",
+      "verify": "downgraded"
+    },
+    "tracks": [
+      {
+        "name": "Multi-business app (Advanced Access)",
+        "scopes": [
+          "instagram_business_basic",
+          "instagram_business_content_publishing",
+          "instagram_business_manage_comments",
+          "instagram_business_manage_messages"
+        ],
+        "difficulty": "heavy_review",
+        "cost_to_unlimited": "unknown",
+        "stages": {
+          "own_account": {
+            "band": "minutes",
+            "time": {
+              "text": "No review: an app only for a business you own or manage stays on Standard Access with no App Review",
+              "level": "docs",
+              "sources": [
+                {
+                  "url": "https://developers.facebook.com/documentation/instagram-platform/app-review",
+                  "quote": "My app is only for a business I own or manage."
+                }
+              ],
+              "checked_on": "2026-12-07",
+              "verify": "confirmed"
+            },
+            "conditions": []
+          },
+          "limited": {
+            "band": "not_applicable",
+            "time": {
+              "text": "not applicable",
+              "level": "unverified",
+              "sources": [],
+              "checked_on": "2026-12-07",
+              "verify": "no_source"
+            },
+            "conditions": []
+          },
+          "unlimited": {
+            "band": "weeks",
+            "time": {
+              "text": "A third-party guide says Advanced Access via App Review takes 2 to 4 weeks. This is not a Meta figure.",
+              "level": "community",
+              "sources": [
+                {
+                  "url": "https://www.getphyllo.com/post/instagram-api-permissions-scopes",
+                  "quote": "customers need Advanced Access, granted via App Review in 2 to 4 weeks."
+                }
+              ],
+              "checked_on": "2026-12-07",
+              "verify": "confirmed"
+            },
+            "conditions": [
+              {
+                "text": "A third-party guide says Advanced Access also needs Business Verification.",
+                "level": "community",
+                "sources": [
+                  {
+                    "url": "https://www.tryadeli.com/blog/instagram-api-permissions",
+                    "quote": "Without it, Advanced Access isn't granted at all."
+                  }
+                ],
+                "checked_on": "2026-12-07",
+                "verify": "confirmed"
+              },
+              {
+                "text": "Each requested permission needs a usage description and a screencast of the end-to-end experience.",
+                "level": "docs",
+                "sources": [
+                  {
+                    "url": "https://developers.facebook.com/documentation/instagram-platform/app-review",
+                    "quote": "Upload a screencast showing the end-to-end user experience for that specific permission or feature."
+                  }
+                ],
+                "checked_on": "2026-12-07",
+                "verify": "confirmed"
+              }
+            ]
+          }
+        },
+        "traction_gate": []
+      }
+    ],
+    "composio": {
+      "today": {
+        "text": "Composio offers a managed OAuth app for Instagram. Use it to start. For production, Composio says to use your own approved Meta app. Use the default redirect URI from the auth fields on Composio's toolkit page and confirm the auth config form shows the same one.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/instagram.md",
+            "quote": "Only supports Instagram Business and Creator accounts, not Instagram Personal accounts."
+          },
+          {
+            "url": "https://docs.composio.dev/toolkits/instagram.md",
+            "quote": "an owned Meta app is the current unblock path for production usage."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "downgraded"
+      },
+      "move_when": {
+        "text": "Move to your own app when you need reply-to-comment, which can fail on the managed app because it lacks the comment permission.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/instagram.md",
+            "quote": "an owned Meta app is the current unblock path for production usage."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      "own_vs_managed": {
+        "text": "Your own approved Meta app is better for production than the managed app, which can lack the comment permission. Moving off the managed app forces every user to reconnect.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/instagram.md",
+            "quote": "an owned Meta app is the current unblock path for production usage."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "downgraded"
+      }
+    },
+    "cost": [],
+    "listing": [],
+    "customer_approval": [],
+    "steps": [
+      {
+        "actor": "you",
+        "stage": "own_account",
+        "time": "minutes",
+        "claim": {
+          "text": "Create the Meta app. An app for a business you own or manage stays on Standard Access with no App Review.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://developers.facebook.com/documentation/instagram-platform/app-review",
+              "quote": "My app is only for a business I own or manage."
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "unlimited",
+        "time": "unknown",
+        "claim": {
+          "text": "Prepare the review items: app icon (1024x1024), privacy policy URL, app category, business email, and a screencast per permission.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://developers.facebook.com/documentation/instagram-platform/app-review",
+              "quote": "Privacy Policy URL – The privacy policy URL that your app users can visit to view your privacy policy"
+            },
+            {
+              "url": "https://developers.facebook.com/documentation/instagram-platform/app-review",
+              "quote": "Upload a screencast showing the end-to-end user experience for that specific permission or feature."
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "unlimited",
+        "time": "unknown",
+        "claim": {
+          "text": "Make at least 1 successful API call for certain permissions before requesting Advanced Access.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://developers.facebook.com/documentation/instagram-platform/app-review",
+              "quote": "To request Advanced Access to certain permissions, you need to make at least 1 successful API call"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "actor": "wait",
+        "stage": "unlimited",
+        "time": "2 to 4 weeks",
+        "claim": {
+          "text": "A third-party guide says Advanced Access via App Review takes 2 to 4 weeks. This is not a Meta figure.",
+          "level": "community",
+          "sources": [
+            {
+              "url": "https://www.getphyllo.com/post/instagram-api-permissions-scopes",
+              "quote": "customers need Advanced Access, granted via App Review in 2 to 4 weeks."
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      }
+    ],
+    "requirements": [
+      {
+        "item": "App icon, privacy policy URL, app category, business email",
+        "need": "required",
+        "claim": {
+          "text": "The review asks for an app icon (1024x1024), a privacy policy URL, an app category and a business email.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://developers.facebook.com/documentation/instagram-platform/app-review",
+              "quote": "Privacy Policy URL – The privacy policy URL that your app users can visit to view your privacy policy"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "item": "Screencast and usage description per permission",
+        "need": "required",
+        "claim": {
+          "text": "Each requested permission needs a usage description and a screencast of the end-to-end experience.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://developers.facebook.com/documentation/instagram-platform/app-review",
+              "quote": "Upload a screencast showing the end-to-end user experience for that specific permission or feature."
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "item": "Business Verification",
+        "need": "depends",
+        "claim": {
+          "text": "A third-party guide says Advanced Access also needs Business Verification, which it attributes to Meta's permissions reference.",
+          "level": "unverified",
+          "sources": [
+            {
+              "url": "https://www.tryadeli.com/blog/instagram-api-permissions",
+              "quote": "Without it, Advanced Access isn't granted at all."
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "downgraded"
+        }
+      }
+    ],
+    "gotchas": [
+      {
+        "text": "Meta says a request will not be approved if it asks for permissions the app does not use or that do not match allowed usage.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://developers.facebook.com/documentation/instagram-platform/app-review",
+            "quote": "your submission will not be approved."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "Meta says an app uses either Facebook Login or Instagram Login, not both.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://developers.facebook.com/documentation/instagram-platform/app-review",
+            "quote": "Your app can either use Facebook Login or Instagram Login but not both."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "Web or mobile web is currently the only platform supported by Instagram API with Instagram Login.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://developers.facebook.com/documentation/instagram-platform/app-review",
+            "quote": "Web or mobile Web is the only platform that currently supports Instagram API with Instagram Login."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "A third-party guide says the Meta app must be in Live Mode before submitting for App Review.",
+        "level": "community",
+        "sources": [
+          {
+            "url": "https://singhamandeep.com/instagram-api-advanced-access-approval/",
+            "quote": "Your Meta app must be in Live Mode before submitting for App Review."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      }
+    ],
+    "upcoming": [],
+    "blockers": [
+      {
+        "text": "A tech provider serving multiple businesses needs Advanced Access, and App Review is required for both Instagram Login and Facebook Login.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://developers.facebook.com/documentation/instagram-platform/app-review",
+            "quote": "I am a Tech Provider and my app serves multiple businesses."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      }
+    ],
+    "agent_can": []
+  }
+}

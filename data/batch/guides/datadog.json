@@ -194,7 +194,7 @@
     "listing": [
       {
         "text": "API-based integrations must implement OAuth 2.0, and the integration tile is the install point.",
-        "level": "docs",
+        "level": "unverified",
         "sources": [
           {
             "url": "https://docs.datadoghq.com/developers/integrations/?tab=integrations",
@@ -202,7 +202,7 @@
           }
         ],
         "checked_on": "2026-12-07",
-        "verify": "unreachable"
+        "verify": "downgraded"
       }
     ],
     "customer_approval": [
@@ -331,7 +331,7 @@
             }
           ],
           "checked_on": "2026-12-07",
-          "verify": "unreachable"
+          "verify": "confirmed"
         }
       },
       {

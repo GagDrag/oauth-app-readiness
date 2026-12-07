@@ -1,0 +1,428 @@
+{
+  "meta": {
+    "schema_version": 1,
+    "slug": "linear",
+    "app": "Linear",
+    "toolkit": "linear",
+    "composio_status": "managed",
+    "badge": "agent_generated",
+    "checked_on": "2026-12-07",
+    "not_found": [
+      {
+        "section": "limited",
+        "what": "No capped, warned or throttled stage for outside users, and no timing for any stage. Neither the OAuth docs nor the manifest page mentions one.",
+        "checked": [
+          "https://linear.app/developers/oauth-2-0-authentication",
+          "https://linear.app/developers/oauth-app-manifests"
+        ]
+      },
+      {
+        "section": "cost",
+        "what": "No fee and no review duration for a production gate. The Linear docs I read describe no review or security assessment before public distribution.",
+        "checked": [
+          "https://linear.app/developers/oauth-2-0-authentication",
+          "https://linear.app/docs/integration-directory"
+        ]
+      },
+      {
+        "section": "requirements",
+        "what": "Domain verification, privacy policy, business verification and video requirements for directory submission. The directory page shows only a form and image assets, and I did not read the full requirements.",
+        "checked": [
+          "https://linear.app/docs/integration-directory"
+        ]
+      },
+      {
+        "section": "traction_gate",
+        "what": "No install-count or customer-count requirement for directory review.",
+        "checked": [
+          "https://linear.app/docs/integration-directory",
+          "https://linear.app/developers/agents"
+        ]
+      },
+      {
+        "section": "upcoming",
+        "what": "No dated upcoming OAuth changes on the pages read, apart from the refresh-token migration that has already happened.",
+        "checked": [
+          "https://linear.app/developers/oauth-2-0-authentication"
+        ]
+      }
+    ],
+    "field_notes": [],
+    "official_domains": [
+      "linear.app",
+      "api.linear.app",
+      "docs.composio.dev"
+    ],
+    "run": {
+      "model": "claude-sonnet-5-5",
+      "cost_usd": 0.2006203,
+      "seconds": 51.1
+    }
+  },
+  "body": {
+    "summary": {
+      "text": "Linear's docs describe no review gate for outside workspaces. A new OAuth app starts private, and switching it to public distribution lets other workspaces install it. Composio has a managed Linear app, so use that today.",
+      "level": "unverified",
+      "sources": [
+        {
+          "url": "https://linear.app/developers/oauth-app-manifests",
+          "quote": "Whether the application is private to one workspace or publicly installable."
+        },
+        {
+          "url": "https://linear.app/developers/oauth-app-manifests",
+          "quote": "Whether the app should be available only in the current workspace or installable by other workspaces."
+        },
+        {
+          "url": "https://docs.composio.dev/toolkits/linear.md",
+          "quote": "Use your own Linear OAuth application when you want users to see your app's name on the consent screen and control the credentials yourself."
+        }
+      ],
+      "checked_on": "2026-12-07",
+      "verify": "downgraded"
+    },
+    "tracks": [
+      {
+        "name": "Multi-user OAuth app (Composio default scopes)",
+        "scopes": [
+          "read",
+          "write",
+          "issues:create",
+          "comments:create"
+        ],
+        "difficulty": "self_serve",
+        "cost_to_unlimited": "none",
+        "stages": {
+          "own_account": {
+            "band": "minutes",
+            "time": {
+              "text": "No review: a new app is private and opens once you create it",
+              "level": "unverified",
+              "sources": [],
+              "checked_on": "2026-12-07",
+              "verify": "no_source"
+            },
+            "conditions": []
+          },
+          "limited": {
+            "band": "not_applicable",
+            "time": {
+              "text": "Linear documents no capped or throttled stage for outside users",
+              "level": "unverified",
+              "sources": [
+                {
+                  "url": "https://linear.app/developers/oauth-2-0-authentication",
+                  "quote": "Linear supports OAuth2 authentication, which is recommended if you’re building applications to integrate with Linear."
+                }
+              ],
+              "checked_on": "2026-12-07",
+              "verify": "downgraded"
+            },
+            "conditions": []
+          },
+          "unlimited": {
+            "band": "minutes",
+            "time": {
+              "text": "No review: switching distribution to public makes the app installable by other workspaces",
+              "level": "unverified",
+              "sources": [
+                {
+                  "url": "https://linear.app/developers/oauth-app-manifests",
+                  "quote": "Whether the app should be available only in the current workspace or installable by other workspaces."
+                }
+              ],
+              "checked_on": "2026-12-07",
+              "verify": "downgraded"
+            },
+            "conditions": [
+              {
+                "text": "Installing with actor=app needs a workspace admin",
+                "level": "docs",
+                "sources": [
+                  {
+                    "url": "https://linear.app/developers/agents",
+                    "quote": "Because this will be installed with a workspace scope **admin permissions are required** to complete the installation."
+                  }
+                ],
+                "checked_on": "2026-12-07",
+                "verify": "confirmed"
+              }
+            ]
+          }
+        },
+        "traction_gate": []
+      }
+    ],
+    "composio": {
+      "today": {
+        "text": "Use the Composio-managed Linear app. It is available now, and you can bring your own app later.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/linear.md",
+            "quote": "Use your own Linear OAuth application when you want users to see your app's name on the consent screen and control the credentials yourself."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "downgraded"
+      },
+      "move_when": {
+        "text": "Move to your own app when you want users to see your app's name on the consent screen.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/linear.md",
+            "quote": "Use your own Linear OAuth application when you want users to see your app's name on the consent screen and control the credentials yourself."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      "own_vs_managed": {
+        "text": "Your own app shows your name on the consent screen, which the managed app does not. Moving off the managed app forces every user to reconnect.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/linear.md",
+            "quote": "Use your own Linear OAuth application when you want users to see your app's name on the consent screen and control the credentials yourself."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "downgraded"
+      }
+    },
+    "cost": [],
+    "listing": [
+      {
+        "text": "Linear has an Integration Directory that accepts submissions through a form and assets sent to a Linear email address.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://linear.app/docs/integration-directory",
+            "quote": "You can also build your own integrations and **submit them to the directory**."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "downgraded"
+      },
+      {
+        "text": "Linear's agent docs say to submit an agent to the integration directory to make it available to other workspaces.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://linear.app/developers/agents",
+            "quote": "To make your agent available to other workspaces, **submit your agent to Linear’s integration directory**."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "A third-party connector page says Linear reviews an app only if you choose to submit it to the directory, which is optional.",
+        "level": "unverified",
+        "sources": [],
+        "checked_on": "2026-12-07",
+        "verify": "no_source"
+      }
+    ],
+    "customer_approval": [
+      {
+        "text": "Installing an app with actor=app needs a workspace admin because the installation is workspace-scoped.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://linear.app/developers/agents",
+            "quote": "Because this will be installed with a workspace scope **admin permissions are required** to complete the installation."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      }
+    ],
+    "steps": [
+      {
+        "actor": "agent",
+        "stage": "own_account",
+        "time": "minutes",
+        "claim": {
+          "text": "Start on Composio's managed Linear app, which needs no app of your own.",
+          "level": "unverified",
+          "sources": [
+            {
+              "url": "https://docs.composio.dev/toolkits/linear.md",
+              "quote": "Use your own Linear OAuth application when you want users to see your app's name on the consent screen and control the credentials yourself."
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "downgraded"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "own_account",
+        "time": "minutes",
+        "claim": {
+          "text": "Create an OAuth2 application in the Linear API settings and copy the Client ID and Client Secret.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://docs.composio.dev/toolkits/linear.md",
+              "quote": "On the application page that opens, copy the **Client ID** and **Client Secret**."
+            },
+            {
+              "url": "https://linear.app/developers/oauth-2-0-authentication",
+              "quote": "Create a new [OAuth2 Application](https://linear.app/settings/api/applications/new) and configure the redirect callback URLs to your application."
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "own_account",
+        "time": "minutes",
+        "claim": {
+          "text": "Use the default redirect URI from the auth fields on Composio's toolkit page, and confirm the auth config form shows the same one.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://docs.composio.dev/toolkits/linear.md",
+              "quote": "In **Callback URLs**, enter `https://backend.composio.dev/api/v1/auth-apps/add`."
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "unlimited",
+        "time": "minutes",
+        "claim": {
+          "text": "Set the app's distribution to public so other workspaces can install it.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://linear.app/developers/oauth-app-manifests",
+              "quote": "Whether the app should be available only in the current workspace or installable by other workspaces."
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      }
+    ],
+    "requirements": [
+      {
+        "item": "Domain verification, privacy policy or video",
+        "need": "not_required",
+        "claim": {
+          "text": "The manifest docs mention no domain verification, privacy policy or video.",
+          "level": "unverified",
+          "sources": [
+            {
+              "url": "https://linear.app/developers/oauth-app-manifests",
+              "quote": "\"client_uri\": \"https://acme.dev/linear\""
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "downgraded"
+        }
+      },
+      {
+        "item": "Workspace admin to install",
+        "need": "required",
+        "claim": {
+          "text": "Installing with actor=app needs a workspace admin.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://linear.app/developers/agents",
+              "quote": "Because this will be installed with a workspace scope **admin permissions are required** to complete the installation."
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      }
+    ],
+    "gotchas": [
+      {
+        "text": "Linear recommends a dedicated workspace to manage the OAuth app, because each admin user will have access to it.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://linear.app/developers/oauth-2-0-authentication",
+            "quote": "It is **highly recommended** you create a workspace for the purpose of managing the OAuth2 Application, as each admin user will have access."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "Authorization-code access tokens last 24 hours by default and must be renewed with a refresh token.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://linear.app/developers/oauth-2-0-authentication",
+            "quote": "Exchange the refresh token for a new token pair."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "The admin scope works for the user actor only. Integrations using actor=app cannot also request admin.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://linear.app/developers/agents",
+            "quote": "Note that integrations using the actor=app mode are not able to also request admin scope."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "A third-party guide says Linear attaches the webhook destination to the OAuth app, so events reach only the owner of that app.",
+        "level": "community",
+        "sources": [
+          {
+            "url": "https://developers.apideck.com/apis/issue-tracking/linear/overview",
+            "quote": "Linear attaches the webhook destination to the OAuth application itself"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "A third-party guide says that if Public is off, users in other workspaces can't authorize the app.",
+        "level": "community",
+        "sources": [
+          {
+            "url": "https://r28-ai-inc.mintlify.app/charter/auth/apps/linear",
+            "quote": "Users in other workspaces can't authorize the app"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      }
+    ],
+    "upcoming": [],
+    "blockers": [],
+    "agent_can": [
+      {
+        "text": "Linear documents a URL-parameter and JSON manifest format that pre-populates the OAuth app creation form. It is a pre-populated form, not a creation API.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://linear.app/developers/oauth-app-manifests",
+            "quote": "Create a pre-populated OAuth application by adding allowed URL parameters to the workspace+agnostic version of the OAuth application creation form"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      }
+    ]
+  }
+}

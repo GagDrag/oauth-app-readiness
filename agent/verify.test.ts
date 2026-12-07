@@ -88,9 +88,9 @@ describe('findQuote', () => {
     expect(m.found).toBe(true);
     // A piece under 4 words ("App directory distribution") is not checked; the checked pieces come back with where they start.
     expect(m.parts).toEqual([
-      { text: '# How to share your app', at: 0 },
-      { text: '> All apps submitted for publication to the app directory must be shared to **Any workspace**', at: doc.indexOf('All apps') },
-    ]);
+      { text: 'How to share your app', at: 0 },
+      { text: 'All apps submitted for publication to the app directory must be shared to Any workspace', at: doc.indexOf('All apps') },
+    ]); // the page's own text, not the quote's Markdown
     const cut = 'Some text in between that the search result left ... publication to the app directory must be sha...';
     expect(findQuote(doc, cut).parts.map((p) => p.at)).toEqual([doc.indexOf('Some text'), doc.indexOf('publication')]); // the word cut at each "..." is dropped
   });
@@ -104,6 +104,51 @@ describe('findQuote', () => {
     // The reviewer's case: the short table cells (the facts) are not on the page, only a long generic sentence is.
     const table = 'Settings. | Review required | Yes | | Approval time | 6 weeks | The Marketplace lists every public app built on the platform. Footer.';
     expect(findQuote(table, '| Review required | No |\n| Approval time | None |\nThe Marketplace lists every public app built on the platform').found).toBe(false);
+  });
+});
+
+describe('findQuote: the page text sent to the model', () => {
+  const sent = (page: string, quote: string) => findQuote(page, quote).parts.map((p) => p.text);
+  it.each([
+    ['Filler text. You are unable to publish apps without a review from our team.', 'able to publish apps without a review from our team', 'unable to publish apps without a review from our team'],
+    ['Filler text. A review is unnecessary for apps used only by your own team.', 'necessary for apps used only by your own team', 'unnecessary for apps used only by your own team'],
+  ])('widens a match that starts or ends mid-word to whole page words: %s', (page, quote, words) => {
+    expect(sent(page, quote)).toEqual([words]);
+  });
+  it('widens a match at the very start and the very end of the page', () => {
+    const page = 'unable to publish apps without a review from our teammates';
+    expect(sent(page, 'able to publish apps without a review from our team')).toEqual([page]);
+  });
+  it('keeps the span on the page when a letter lower-cases to two characters (İ), on the page or in the quote', () => {
+    const page = 'İ'.repeat(30) + ' Filler text. Apps listed in the public directory do require a review from our team before launch.';
+    expect(sent(page, 'Apps listed in the public directory do require a review from our team')).toEqual(['Apps listed in the public directory do require a review from our team']);
+    expect(sent(page, 'Apps listed in the public directory do not require a review from our team')).toEqual(['text. Apps listed in the public directory do require a review from our team before']);
+    expect(sent('Filler. İstanbul office reviews every app before launch.', 'İSTANBUL office reviews every app')).toEqual(['İstanbul office reviews every app']);
+  });
+  it('a fuzzy match keeps the page words just after the matched ones (a trailing "not required")', () => {
+    const nums = 'one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen';
+    const [text] = sent('Filler about other things. ' + nums + ' not required. More filler.', nums + ' required');
+    expect(text).toContain(nums + ' not required');
+  });
+  it('a fuzzy match extends at most the quote\'s length in words past its first best window (a repetitive page)', () => {
+    const sentence = 'Apps must be reviewed before they can be installed by users outside your own organisation. ';
+    const quote = 'Apps must be checked before they can be installed by users outside your own organisation';
+    const [text] = sent('Filler. ' + sentence.repeat(300), quote);
+    expect(text.split(' ').length).toBeLessThanOrEqual(2 * quote.split(' ').length);
+  });
+  it.each([
+    ["Filler text. Every member of the workspace can't install apps.", 'Every member of the workspace can', "Every member of the workspace can't"],
+    ['Filler text. Every member of the workspace can’t install apps.', 'Every member of the workspace can', 'Every member of the workspace can’t'],
+    ['Filler text. Apps listed in the directory don’t require review before launch.', 'Apps listed in the directory don', 'Apps listed in the directory don’t'],
+    ["Filler text. Apps are installed by all users' teams.", 'Apps are installed by all users', 'Apps are installed by all users'],
+  ])('steps over an apostrophe with a letter after it: %s', (page, quote, words) => {
+    expect(sent(page, quote)).toEqual([words]);
+  });
+  it('widens at most about 40 characters on each side', () => {
+    const quote = 'able to publish apps without a review from our team';
+    const [text] = sent('x'.repeat(100_000) + quote + 'y'.repeat(100_000), quote);
+    expect(text.length).toBeLessThanOrEqual(quote.length + 80);
+    expect(text).toContain(quote);
   });
 });
 
@@ -338,8 +383,26 @@ describe('verifyGuide', () => {
       const n = (url.match(/\/r/g) ?? []).length;
       return n >= 2 ? html(PAGE) : new Response(null, { status: 302, headers: { location: url + '/r' } });
     }) as typeof globalThis.fetch;
-    await verifyGuide(guideWith(urls), {}, () => {}, deps(fakeAnthropic(judge('supports')).anthropic, fetch3));
+    const { guide: out } = await verifyGuide(guideWith(urls), {}, () => {}, deps(fakeAnthropic(judge('supports')).anthropic, fetch3));
     expect(calls).toBe(20);
+    // A URL the request budget cut off was never fetched in full: its claim is "not checked", never "could not re-check".
+    expect(gotchas(out)).not.toContain('unreachable');
+    expect(gotchas(out)).toContain('pending');
+  });
+
+  it('a claim with one source cut off by the request cap and one that failed is "could not re-check"', async () => {
+    const g = guideWith(['https://fail.example/p']);
+    g.body.gotchas[0].sources.push({ url: 'https://capped.example/p', quote: QUOTE });
+    const fetch = (async () => new Response('gone', { status: 500 })) as typeof globalThis.fetch;
+    const { guide: out } = await verifyGuide(g, {}, () => {}, deps(fakeAnthropic(judge('supports')).anthropic, fetch), { requests: 1 });
+    expect(gotchas(out)).toEqual(['unreachable']);
+  });
+
+  it('logs only finished fetches as fetched, not URLs the request cap cut off', async () => {
+    const logs: [string, unknown][] = [];
+    const d = { ...deps(fakeAnthropic(judge('supports')).anthropic, noFetch), log: (msg: string, data?: unknown) => void logs.push([msg, data]) };
+    await verifyGuide(guideWith(['https://a.example/1', 'https://b.example/1']), {}, () => {}, d, { requests: 0 });
+    expect(logs.find(([m]) => m === 'verifier')?.[1]).toMatchObject({ fetched: 0, unreadable_pages: 0 });
   });
 
   it('keeps at most 5 page fetches in flight', async () => {
@@ -441,16 +504,30 @@ describe('verifyGuide', () => {
       if (url === 'https://docs.b.example/p') return to('https://login.other.example/signin'); // another site
       if (url === 'https://b.co.uk/p') return to('https://c.co.uk/p'); // same public suffix is not the same site
       if (url === 'https://old.d.example/p') return to('https://developer.official.example/p'); // the guide's official domain
+      if (url === 'https://good.vercel.app/p') return to('https://evil.vercel.app/p'); // shared hosting: another owner
+      if (url === 'https://docs.e.example./p') return to('https://evil.example./p'); // a trailing dot is the same host
       return html(PAGE);
     }) as typeof globalThis.fetch;
-    const g = guideWith(['https://docs.a.example/p', 'https://docs.b.example/p', 'https://b.co.uk/p', 'https://old.d.example/p']);
+    const g = guideWith(['https://docs.a.example/p', 'https://docs.b.example/p', 'https://b.co.uk/p', 'https://old.d.example/p', 'https://good.vercel.app/p', 'https://docs.e.example./p']);
     g.meta.official_domains = ['official.example'];
     const { guide: out } = await verifyGuide(g, {}, () => {}, deps(fakeAnthropic(judge('supports')).anthropic, fetch));
     expect(fetched).not.toContain('https://login.other.example/signin');
     expect(fetched).not.toContain('https://c.co.uk/p');
+    expect(fetched).not.toContain('https://evil.vercel.app/p');
+    expect(fetched).not.toContain('https://evil.example./p');
     expect(fetched).toContain('https://www.a.example/docs/p');
     expect(fetched).toContain('https://developer.official.example/p');
-    expect(gotchas(out)).toEqual(['confirmed', 'unreachable', 'unreachable', 'confirmed']);
+    expect(gotchas(out)).toEqual(['confirmed', 'unreachable', 'unreachable', 'confirmed', 'unreachable', 'unreachable']);
+  });
+
+  it('shows the model the page text that matched, not the agent wording (a fuzzy match can carry a "not" the page lacks)', async () => {
+    const page = '<p>' + 'Filler text about other things. '.repeat(20) + 'Apps listed in the public directory do require a review from our team before launch. ' + 'More filler text here. '.repeat(20) + '</p>';
+    const fetch = (async () => html(page)) as typeof globalThis.fetch;
+    const { anthropic, calls } = fakeAnthropic(judge('contradicts'));
+    await verifyGuide(guideWith(['https://a.example/1'], 'Apps listed in the public directory do not require a review from our team'), {}, () => {}, deps(anthropic, fetch));
+    const [quote] = calls[0][0].sources[0].quotes;
+    expect(quote).toContain('Apps listed in the public directory do require a review from our team');
+    expect(quote).not.toMatch(/\bnot\b/);
   });
 
   it('merges overlapping excerpts from the same page into one source', async () => {

@@ -266,7 +266,7 @@
         "time": "5 minutes",
         "claim": {
           "text": "Outside users connect through the authorization URL with no review step described.",
-          "level": "docs",
+          "level": "unverified",
           "sources": [
             {
               "url": "https://developer.clickup.com/docs/authentication",
@@ -278,7 +278,7 @@
             }
           ],
           "checked_on": "2026-12-07",
-          "verify": "unreachable"
+          "verify": "downgraded"
         }
       }
     ],
