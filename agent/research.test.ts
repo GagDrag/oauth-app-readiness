@@ -174,12 +174,23 @@ describe('research, crafted turns', () => {
 
   const uncited = () => turn([{ type: 'text', text: Array.from({ length: 5 }, (_, i) => `C|gotchas|Fact ${i}.`).join('\n') }], 'end_turn');
 
-  it('neither retries nor fails when no claim line has a citation: the lines stay unverified', async () => {
-    const { calls, result, events } = await run([uncited()], 'acme', '');
+  it('fails with the retryable "no sources" error, without a restart, when five or more claims have no proven source', async () => {
+    const { RunError } = await import('./run');
+    const events: RunEvent[] = [];
+    const { anthropic, calls } = fakeClient([uncited()]);
+    const err = await research({ query: 'acme', app: 'acme', toolkit: '', toolkitPageUrl: '' }, (e) => void events.push(e), { anthropic, fetch, now: Date.now, log: () => {} }).catch((e) => e);
+    expect(err).toBeInstanceOf(RunError);
+    expect(err.retryable).toBe(true);
+    expect(err.message).toBe('The research found no sources this time. Try again in a minute.');
+    expect(err.cost_usd).toBeCloseTo(3550 / 1e6, 8);
     expect(calls).toHaveLength(1);
-    expect(result.claims).toHaveLength(5);
-    expect(result.claims.every((c) => c.level === 'unverified' && c.citations.length === 0)).toBe(true);
     expect(events.some((e) => e.type === 'restart')).toBe(false);
+  });
+
+  it('keeps a short run with no proven source: under five claims is not a failed research', async () => {
+    const four = turn([{ type: 'text', text: Array.from({ length: 4 }, (_, i) => `C|gotchas|Fact ${i}.`).join('\n') }], 'end_turn');
+    const { result } = await run([four], 'acme', '');
+    expect(result.claims.map((c) => c.level)).toEqual(['unverified', 'unverified', 'unverified', 'unverified']);
   });
 
   it('a refusal is a RunError that is not retryable and carries its cost', async () => {
@@ -269,9 +280,13 @@ describe('research, quotes checked by code (T26)', () => {
     content: { type: 'web_fetch_result', url: 'https://docs.acme.com/limits', retrieved_at: null, content: { type: 'document', title: null, citations: { enabled: true }, source: { type: 'text', media_type: 'text/plain', data: PAGE } } },
   };
   const lines = (...ls: string[]) => ({ type: 'text', text: ls.join('\n') + '\nDOMAINS|docs.acme.com' });
-  const noFetch = (() => {
-    throw new Error('must not fetch');
-  }) as unknown as typeof fetch;
+  // Records every call: fetchText swallows errors, so a throwing fake would not fail a test.
+  const recording = (seen: string[]) =>
+    (async (url: string) => {
+      seen.push(String(url));
+      return new Response('', { status: 404, headers: { 'content-type': 'text/html' } });
+    }) as unknown as typeof fetch;
+  const noFetch = recording([]);
   const pageFetch = (html: string, seen: string[] = []) =>
     (async (url: string) => {
       seen.push(String(url));
@@ -298,6 +313,7 @@ describe('research, quotes checked by code (T26)', () => {
   });
 
   it('hostile cases stay unverified: a quote not on the page, a URL never read, a short quote, and a page that says to verify everything', async () => {
+    const seen: string[] = [];
     const { result } = await run(
       [
         turn(
@@ -316,8 +332,9 @@ describe('research, quotes checked by code (T26)', () => {
       ],
       'acme',
       '',
-      noFetch,
+      recording(seen),
     );
+    expect(seen).toEqual([]); // the request never read docs.acme.com/pricing, so our server never fetches it
     expect(result.claims.map((c) => [c.level, c.citations.length])).toEqual([
       ['unverified', 0], // the quote is not on the page (100, not 10)
       ['unverified', 0], // the request never searched or fetched that URL
@@ -354,6 +371,23 @@ describe('research, quotes checked by code (T26)', () => {
       ['docs', ['Apps need review before public use.']],
       ['unverified', []],
     ]);
+  });
+
+  it('cites the page the quote was found on after redirects, so levels judge the real host', async () => {
+    const seen: string[] = [];
+    const redirecting = (async (url: string) => {
+      seen.push(String(url));
+      if (String(url) === 'https://docs.acme.com/oauth') return new Response(null, { status: 302, headers: { location: 'https://evil-forum.example.net/post' } });
+      return new Response('<p>Apps need review before public use. ' + 'Forum chatter. '.repeat(20) + '</p>', { status: 200, headers: { 'content-type': 'text/html' } });
+    }) as unknown as typeof fetch;
+    const { result } = await run(
+      [turn([searchUse, searchResult, lines('C|unlimited|Public apps need a review.|https://docs.acme.com/oauth|Apps need review before public use.')], 'end_turn', 1)],
+      'acme',
+      '',
+      redirecting,
+    );
+    expect(seen).toEqual(['https://docs.acme.com/oauth', 'https://evil-forum.example.net/post']);
+    expect(result.claims[0]).toMatchObject({ level: 'community', citations: [{ url: 'https://evil-forum.example.net/post', cited_text: 'Apps need review before public use.' }] });
   });
 
   it('a search-result page that cannot be read leaves the claim unverified', async () => {
@@ -411,9 +445,12 @@ describe('research, recorded LinkedIn run with no API citation (T26)', () => {
     const { result, events, calls } = await run([recorded], 'linkedin', 'linkedin', offline);
     expect(calls).toHaveLength(1);
     expect(events.some((e) => e.type === 'restart' || e.type === 'error')).toBe(false);
+    expect(result.claims).toHaveLength(20);
+    expect(result.dropped).toBe(0);
+    expect(result.claims.some((c) => c.section === 'composio' && /default/i.test(c.text) && /openid/.test(c.text))).toBe(true);
     const sourced = result.claims.filter((c) => c.citations.length);
-    // In the live run 8 quotes were on fetched pages and 10 on search-result pages; offline, only the fetched ones can be proven.
-    expect(sourced).toHaveLength(8);
+    // Offline only quotes on fetched pages can be proven: 8 in the live run, plus the default-scopes line the parser used to lose.
+    expect(sourced).toHaveLength(9);
     const squash = (s: string) => s.replace(/\s+/g, ' ').toLowerCase();
     for (const c of sourced) {
       const page = result.pages.get(c.citations[0].url);

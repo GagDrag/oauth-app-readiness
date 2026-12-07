@@ -194,6 +194,36 @@ describe('LineParser', () => {
     expect(out.flatMap((o) => (o.type === 'claim' ? [o.row.id] : []))).toEqual(['c1', 'c2', 'c3']);
   });
 
+  describe('claim lines glued to prose (T26 review)', () => {
+    it('keeps a claim line that runs on from a finished sentence of prose', () => {
+      const { out, p } = run([['Let me read the official docs.C|composio|The default scopes are openid and profile.|https://docs.composio.dev/t.md|Default scopes: openid, profile\n', []]]);
+      expect(out).toEqual([
+        {
+          type: 'claim',
+          row: { id: 'c1', section: 'composio', text: 'The default scopes are openid and profile.', citations: [] },
+          quote: { url: 'https://docs.composio.dev/t.md', text: 'Default scopes: openid, profile' },
+        },
+      ]);
+      expect(p.dropped).toBe(0);
+    });
+
+    it('counts a prose line that still holds a claim tag or a typed source as dropped', () => {
+      const { out, p } = run([['see belowC|cost|Free.|https://a.com/x|Registration is free for all.\nPlain prose with no tag.\n', []]]);
+      expect(out).toEqual([]);
+      expect(p.dropped).toBe(1);
+    });
+  });
+
+  it('a quote that is only a URL is the quote, not part of the claim text (redirect URI claims)', () => {
+    const { out } = run([
+      ['C|composio|The default redirect URI is https://backend.composio.dev/api/v3/toolkits/auth/callback.|https://docs.composio.dev/toolkits/linkedin.md|https://backend.composio.dev/api/v3/toolkits/auth/callback\n', []],
+    ]);
+    expect(out[0]).toMatchObject({
+      row: { text: 'The default redirect URI is https://backend.composio.dev/api/v3/toolkits/auth/callback.' },
+      quote: { url: 'https://docs.composio.dev/toolkits/linkedin.md', text: 'https://backend.composio.dev/api/v3/toolkits/auth/callback' },
+    });
+  });
+
   describe('source and quote fields (T26)', () => {
     const claimOf = (line: string) => run([[line + '\n', []]]).out[0];
 

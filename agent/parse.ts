@@ -38,6 +38,16 @@ const host = (s: string) =>
   s.trim().toLowerCase().replace(/^[a-z]+:\/\//, '').split(/[/?#:]/)[0].replace(/^www\./, '');
 
 /**
+ * A tag glued to a finished sentence of prose ("Let me read the docs.C|composio|...") starts the line there.
+ * Only when no pipe comes before it, so a pipe inside a claim never cuts the claim.
+ */
+function unglue(line: string): string {
+  if (/^(?:C|NF|DOMAINS)\|/i.test(line)) return line;
+  const at = line.search(/[.!?:]\s*(?:C|NF|DOMAINS)\|/i);
+  return at >= 0 && !line.slice(0, at).includes('|') ? line.slice(at + 1).trimStart() : line;
+}
+
+/**
  * Feed text blocks in order. The API often sends a line's citations in an empty text block right after it,
  * so a line is only emitted once text of a later line arrives (or at end()).
  */
@@ -103,7 +113,7 @@ export class LineParser {
         const key = c.url + '\n' + c.cited_text;
         return !seen.has(key) && seen.add(key);
       });
-      const parsed = this.parse(text.trim().replace(/^[-*]\s+/, ''), citations);
+      const parsed = this.parse(unglue(text.trim().replace(/^[-*]\s+/, '')), citations);
       if (parsed === 'malformed') this.dropped++;
       else if (parsed) out.push(parsed);
     }
@@ -117,7 +127,8 @@ export class LineParser {
       case 'C': {
         const [sec = '', ...fields] = rest;
         // The source is the first bare URL field followed by a quote that is not another URL; the quote may hold pipes (a table row).
-        const at = fields.findIndex((f, i) => i > 0 && isHttp(f.trim()) && !!fields[i + 1]?.trim() && !isHttp(fields[i + 1].trim()));
+        // A URL as the last field after the source is the quote itself (a redirect URI quoted from the page).
+        const at = fields.findIndex((f, i) => i > 0 && isHttp(f.trim()) && !!fields[i + 1]?.trim() && (!isHttp(fields[i + 1].trim()) || i + 2 === fields.length));
         const words = at > 0 ? fields.slice(0, at) : fields;
         const quote = at > 0 ? { url: fields[at].trim(), text: fields.slice(at + 1).join('|').trim() } : undefined;
         // A last field that is empty, or only URLs after a finished sentence, is a source typed as text (not a citation).
@@ -140,7 +151,8 @@ export class LineParser {
         return hosts.length ? { type: 'domains', hosts } : 'malformed';
       }
       default:
-        return undefined; // prose between claim lines
+        // Prose between claim lines, unless it still holds a tag or a typed source: then a claim was lost, so count it.
+        return /\|https?:\/\/|(?:^|[^a-z])(?:C|NF|DOMAINS)\|/i.test(line) ? 'malformed' : undefined;
     }
   }
 }

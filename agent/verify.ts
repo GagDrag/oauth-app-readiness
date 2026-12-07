@@ -157,7 +157,8 @@ async function readCapped(res: Response): Promise<string> {
   return text.slice(0, MAX_PAGE_BYTES);
 }
 
-export async function fetchText(url: string, fetch: Deps['fetch'], budget: { left: number }): Promise<string | null> {
+/** The page's text and its URL after redirects (the page the text really comes from), or null. */
+export async function fetchText(url: string, fetch: Deps['fetch'], budget: { left: number }): Promise<{ url: string; text: string } | null> {
   try {
     const signal = AbortSignal.timeout(FETCH_TIMEOUT_MS); // starts now, when this fetch really starts
     let res: Response | undefined;
@@ -181,7 +182,7 @@ export async function fetchText(url: string, fetch: Deps['fetch'], budget: { lef
     }
     const text = htmlToText(await readCapped(res));
     // shortcut: a near-empty page is most likely rendered by JavaScript, so it counts as unreachable; tune if real pages fall below.
-    return text.length >= 200 ? text : null;
+    return text.length >= 200 ? { url, text } : null;
   } catch {
     return null; // timeout, DNS, TLS: the page could not be re-checked
   }
@@ -262,7 +263,7 @@ export async function verifyGuide(
   const toFetch = urls.filter((u) => !read.has(u)).slice(0, fetches);
   const budget = { left: requests };
   const fetched = await pool(toFetch, PARALLEL_FETCHES, (u) => fetchText(u, deps.fetch, budget));
-  const refetched = new Map(toFetch.map((u, i) => [u, fetched[i] === null ? null : toPage(fetched[i], pageChars)]));
+  const refetched = new Map(toFetch.map((u, i) => [u, fetched[i] === null ? null : toPage(fetched[i].text, pageChars)]));
 
   const outcome = new Map<number, Outcome>();
   const items: { id: string; claim: string; sources: { quotes: string[]; excerpt: string }[] }[] = [];

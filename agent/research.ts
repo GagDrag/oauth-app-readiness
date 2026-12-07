@@ -98,7 +98,7 @@ export async function research(input: ResearchInput, sink: Sink, deps: Deps): Pr
   // Pages this request read (key -> canonical URL and normalised text), search results it saw, and pages our code fetched.
   const read = new Map<string, { url: string; text?: string }>();
   const found = new Map<string, string>();
-  const own = new Map<string, Promise<string | undefined>>();
+  const own = new Map<string, Promise<{ url: string; text: string } | undefined>>();
   const checks: Promise<void>[] = [];
   const budget = { left: OWN_REQUESTS };
   const tally = { api_cited: 0, quote_on_fetched_page: 0, quote_on_search_page: 0, quote_not_on_page: 0, url_not_read: 0, quote_too_short: 0, no_quote: 0 };
@@ -118,8 +118,9 @@ export async function research(input: ResearchInput, sink: Sink, deps: Deps): Pr
     if (doc) return attach(doc.url, doc.text, 'quote_on_fetched_page');
     const url = found.get(k);
     if (!url || (!own.has(k) && own.size >= OWN_FETCHES)) return void tally.url_not_read++;
-    if (!own.has(k)) own.set(k, fetchText(url, deps.fetch, budget).then((t) => (t ? norm(t) : undefined)));
-    checks.push(own.get(k)!.then((page) => attach(url, page, 'quote_on_search_page')));
+    if (!own.has(k)) own.set(k, fetchText(url, deps.fetch, budget).then((p) => (p ? { url: p.url, text: norm(p.text) } : undefined)));
+    // Cite the URL after redirects: the page the quote is really on, so levels.ts judges that host.
+    checks.push(own.get(k)!.then((page) => attach(page?.url ?? url, page?.text, 'quote_on_search_page')));
   };
 
   const emit = async (items: Parsed[]) => {
@@ -127,6 +128,7 @@ export async function research(input: ResearchInput, sink: Sink, deps: Deps): Pr
       if (p.type === 'claim') {
         prove(p.row, p.quote);
         rows.push(p.row);
+        // A quote proven on a search-result page is attached after this event, so the event lacks it; the live view does not read citations.
         await sink({ type: 'claim', ...p.row, citations: [...p.row.citations] });
       } else if (p.type === 'not_found') {
         const { type, ...nf } = p;
@@ -225,7 +227,9 @@ export async function research(input: ResearchInput, sink: Sink, deps: Deps): Pr
   await emit(stop === 'end_turn' ? parser.end() : parser.cut());
   const t0 = deps.now();
   await Promise.all(checks); // our fetches started while the lines streamed; each has its own timeout
-  deps.log('research sources', { claims: rows.length, ...tally, own_fetches: own.size, wait_ms: deps.now() - t0 });
+  deps.log('research sources', { claims: rows.length, ...tally, dropped_lines: parser.dropped, own_fetches: own.size, wait_ms: deps.now() - t0 });
+  // A run whose claims have no proven source at all (format drift, quotes not on their pages) is not a guide: fail, no restart.
+  if (rows.length >= 5 && rows.every((r) => !r.citations.length)) throw new RunError('The research found no sources this time. Try again in a minute.', true, cost);
 
   const official = officialDomains(domains);
   const result = {
