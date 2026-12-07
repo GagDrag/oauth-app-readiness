@@ -53,6 +53,7 @@ describe('summarize', () => {
     row('slack', 'difficulty', 'self_serve', 'heavy_review', false),
     row('slack', 'band_limited', 'days', 'weeks', true),
     row('zoom', 'run', 'valid guide', 'timeout after 600 s', false),
+    row('twitter', 'run', 'valid guide', 'not run: stopped by the spend cap', false),
     row('github', 'fact_1', 'a', 'stated', true),
     row('github', 'fact_2', 'b', 'partial', false),
     row('github', 'fact_3', 'c', 'missing', false),
@@ -78,14 +79,15 @@ describe('summarize', () => {
     expect(s.facts.apps).toEqual([
       { slug: 'github', ...zero, stated: 1, partial: 1, missing: 1, contradicted: 1, judge: '' },
       { slug: 'slack', ...zero, not_judged: 1, judge: 'judge failed: all 3 judge votes were malformed' },
-      { slug: 'zoom', ...zero, not_judged: 5, judge: 'no guide' },
+      { slug: 'zoom', ...zero, not_judged: 5, judge: 'no guide: timeout after 600 s' },
+      { slug: 'twitter', ...zero, not_judged: 5, judge: 'not run: stopped by the spend cap' },
     ]);
-    expect(s.facts.total).toEqual({ stated: 1, partial: 1, missing: 1, contradicted: 1, not_judged: 6 });
+    expect(s.facts.total).toEqual({ stated: 1, partial: 1, missing: 1, contradicted: 1, not_judged: 11 });
   });
 
   it('lists every app, and the reason for each failed run', () => {
-    expect(s.apps).toEqual(['github', 'slack', 'zoom']);
-    expect(s.failed).toEqual({ zoom: 'timeout after 600 s' });
+    expect(s.apps).toEqual(['github', 'slack', 'zoom', 'twitter']);
+    expect(s.failed).toEqual({ zoom: 'timeout after 600 s', twitter: 'not run: stopped by the spend cap' });
   });
 
   it('has no fields on a report with no eval rows', () => {

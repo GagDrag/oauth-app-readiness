@@ -1,0 +1,386 @@
+{
+  "meta": {
+    "schema_version": 1,
+    "slug": "notion",
+    "app": "Notion",
+    "toolkit": "notion",
+    "composio_status": "managed",
+    "badge": "agent_generated",
+    "checked_on": "2026-12-06",
+    "not_found": [
+      {
+        "section": "cost",
+        "what": "Review cost, review duration and the review criteria for Marketplace listing.",
+        "checked": [
+          "https://developers.notion.com/docs/getting-started",
+          "https://developers.notion.com/guides/get-started/authorization"
+        ]
+      },
+      {
+        "section": "traction_gate",
+        "what": "Any install or customer count required before review.",
+        "checked": [
+          "https://developers.notion.com/docs/getting-started"
+        ]
+      },
+      {
+        "section": "requirements",
+        "what": "Requirements for a privacy policy, domain verification, business verification or a video.",
+        "checked": [
+          "https://developers.notion.com/docs/getting-started",
+          "https://developers.notion.com/guides/get-started/authorization"
+        ]
+      },
+      {
+        "section": "upcoming",
+        "what": "Dated upcoming changes to the OAuth app program.",
+        "checked": [
+          "https://developers.notion.com/guides/get-started/authorization"
+        ]
+      }
+    ],
+    "field_notes": [],
+    "official_domains": [
+      "developers.notion.com",
+      "notion.so",
+      "api.notion.com",
+      "notion.com",
+      "docs.composio.dev"
+    ],
+    "run": {
+      "model": "claude-sonnet-5-5",
+      "cost_usd": 0.1217896,
+      "seconds": 26.5
+    }
+  },
+  "body": {
+    "summary": {
+      "text": "Notion has no review gate before outside users can connect. A public integration can start OAuth once client credentials and a redirect URI are set. Marketplace review is not required.",
+      "level": "docs",
+      "sources": [
+        {
+          "url": "https://developers.notion.com/guides/get-started/authorization",
+          "quote": "You can start authorization as soon as you configure the integration’s client credentials and redirect URI; **Marketplace submission or review is not ..."
+        }
+      ],
+      "checked_on": "2026-12-06",
+      "verify": "confirmed"
+    },
+    "tracks": [
+      {
+        "name": "Public integration (any workspace)",
+        "scopes": [
+          "Read content",
+          "Update content",
+          "Insert content",
+          "Read user information"
+        ],
+        "difficulty": "self_serve",
+        "cost_to_unlimited": "none",
+        "stages": {
+          "own_account": {
+            "band": "minutes",
+            "time": {
+              "text": "No review: an internal connection serves a single workspace and opens once you create it",
+              "level": "unverified",
+              "sources": [
+                {
+                  "url": "https://developers.notion.com/guides/connections-and-tokens/overview",
+                  "quote": "|  | Personal access token | Internal connection | OAuth integration | Public integration |\n| --- | --- | --- | --- | --- |\n| Workspace scope | One wo..."
+                },
+                {
+                  "url": "https://developers.notion.com/guides/connections-and-tokens/overview",
+                  "quote": "| Yours.\n\n"
+                },
+                {
+                  "url": "https://developers.notion.com/guides/get-started/authorization",
+                  "quote": "You can start authorization as soon as you configure the integration’s client credentials and redirect URI; **Marketplace submission or review is not ..."
+                }
+              ],
+              "checked_on": "2026-12-06",
+              "verify": "downgraded"
+            },
+            "conditions": []
+          },
+          "limited": {
+            "band": "not_applicable",
+            "time": {
+              "text": "No limited stage: a public integration needs no review and users in any workspace can authorize it",
+              "level": "docs",
+              "sources": [
+                {
+                  "url": "https://developers.notion.com/guides/get-started/authorization",
+                  "quote": "You can start authorization as soon as you configure the integration’s client credentials and redirect URI; **Marketplace submission or review is not ..."
+                },
+                {
+                  "url": "https://developers.notion.com/guides/connections-and-tokens/overview",
+                  "quote": "## Build an app for any workspace\nUse a public integration so users in any workspace can authorize your app through OAuth. "
+                }
+              ],
+              "checked_on": "2026-12-06",
+              "verify": "confirmed"
+            },
+            "conditions": []
+          },
+          "unlimited": {
+            "band": "minutes",
+            "time": {
+              "text": "No review: a public integration can be created and used without being listed",
+              "level": "docs",
+              "sources": [
+                {
+                  "url": "https://developers.notion.com/docs/getting-started",
+                  "quote": "You can create and use a public connection without listing it.\n\n"
+                },
+                {
+                  "url": "https://developers.notion.com/guides/get-started/authorization",
+                  "quote": "You can start authorization as soon as you configure the integration’s client credentials and redirect URI; **Marketplace submission or review is not ..."
+                }
+              ],
+              "checked_on": "2026-12-06",
+              "verify": "confirmed"
+            },
+            "conditions": []
+          }
+        },
+        "traction_gate": []
+      }
+    ],
+    "composio": {
+      "today": {
+        "text": "Composio offers managed OAuth for Notion, so you can use it today with no setup of your own.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/notion.md",
+            "quote": "---\ncanonical_url: \"https://docs.composio.dev/toolkits/notion\"\nmarkdown_url: \"https://docs.composio.dev/toolkits/notion.md\"\nproduct: \"platform\"\nversion: null\nlast_updated: null\n---\n\n# Notion\n\nNotion centralizes notes, docs, wikis, and tasks in a unified workspace, letting teams build custom workflows for collaboration and knowledge management\n\n- **Category:** notes\n- **Auth:** OAUTH2, API_KEY\n- **Composio-managed OAuth available?** Yes\n- **Tools:** 62\n- **Triggers:** 8\n- **Slug:** `NOTION`\n- **Version:** 20261123_00\n\n## Frequently Asked Questions\n\n### How do I set up custom OAuth credentials for Notion?\n\n"
+          },
+          {
+            "url": "https://docs.composio.dev/toolkits/notion.md",
+            "quote": "Leave scopes empty.\n"
+          },
+          {
+            "url": "https://docs.composio.dev/toolkits/notion.md",
+            "quote": "You don't need to pass scopes when creating an auth config.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-06",
+        "verify": "downgraded"
+      },
+      "move_when": {
+        "text": "Composio strongly recommends your own Notion app for production, so your users' tokens are isolated to your product.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/notion.md",
+            "quote": "For production Notion integrations, we strongly recommend using your own Notion app so your users' tokens are isolated to your product. "
+          }
+        ],
+        "checked_on": "2026-12-06",
+        "verify": "confirmed"
+      },
+      "own_vs_managed": {
+        "text": "Composio strongly recommends your own Notion app for production because tokens are isolated to your product. Moving off the managed app forces every user to reconnect.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/notion.md",
+            "quote": "For production Notion integrations, we strongly recommend using your own Notion app so your users' tokens are isolated to your product. "
+          }
+        ],
+        "checked_on": "2026-12-06",
+        "verify": "downgraded"
+      }
+    },
+    "cost": [],
+    "listing": [
+      {
+        "text": "Public connections must pass a Notion security review before they are listed on the Marketplace. Listing is optional.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://developers.notion.com/docs/getting-started",
+            "quote": "Public connections must undergo a Notion security review before being listed on the Marketplace. "
+          }
+        ],
+        "checked_on": "2026-12-06",
+        "verify": "unreachable"
+      }
+    ],
+    "customer_approval": [
+      {
+        "text": "Each user selects the pages to share in the OAuth page picker during authorization.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://developers.notion.com/guides/connections-and-tokens/overview",
+            "quote": "- **OAuth integrations and public integrations:** Each user selects pages in the OAuth page picker when authorizing the app.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-06",
+        "verify": "confirmed"
+      }
+    ],
+    "steps": [
+      {
+        "actor": "you",
+        "stage": "unlimited",
+        "time": "minutes",
+        "claim": {
+          "text": "Create the integration in the Notion integrations page in the web UI and copy the Client ID and Client Secret.",
+          "level": "community",
+          "sources": [
+            {
+              "url": "https://docs.composio.dev/toolkits/notion.md",
+              "quote": "Go to [Notion integrations](https://www.notion.so/profile/integrations) and click **New integration**.\n"
+            },
+            {
+              "url": "https://docs.composio.dev/toolkits/notion.md",
+              "quote": "Save, then copy the **Client ID** and **Client Secret**.\n\n   "
+            }
+          ],
+          "checked_on": "2026-12-06",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "unlimited",
+        "time": "minutes",
+        "claim": {
+          "text": "Set the integration type to Public, because Composio's OAuth flow requires a public integration.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://docs.composio.dev/toolkits/notion.md",
+              "quote": "Set the integration type to **Public**. Composio's OAuth flow requires a public integration.\n"
+            }
+          ],
+          "checked_on": "2026-12-06",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "unlimited",
+        "time": "minutes",
+        "claim": {
+          "text": "Leave scopes empty when creating the custom auth config on Composio.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://docs.composio.dev/toolkits/notion.md",
+              "quote": "---\ncanonical_url: \"https://docs.composio.dev/toolkits/notion\"\nmarkdown_url: \"https://docs.composio.dev/toolkits/notion.md\"\nproduct: \"platform\"\nversion: null\nlast_updated: null\n---\n\n# Notion\n\nNotion centralizes notes, docs, wikis, and tasks in a unified workspace, letting teams build custom workflows for collaboration and knowledge management\n\n- **Category:** notes\n- **Auth:** OAUTH2, API_KEY\n- **Composio-managed OAuth available?** Yes\n- **Tools:** 62\n- **Triggers:** 8\n- **Slug:** `NOTION`\n- **Version:** 20261123_00\n\n## Frequently Asked Questions\n\n### How do I set up custom OAuth credentials for Notion?\n\n"
+            },
+            {
+              "url": "https://docs.composio.dev/toolkits/notion.md",
+              "quote": "Leave scopes empty.\n"
+            },
+            {
+              "url": "https://docs.composio.dev/toolkits/notion.md",
+              "quote": "You don't need to pass scopes when creating an auth config.\n\n"
+            }
+          ],
+          "checked_on": "2026-12-06",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "actor": "agent",
+        "stage": "unlimited",
+        "time": "minutes",
+        "claim": {
+          "text": "The OAuth code exchange and token refresh are API calls, so an agent can do them.",
+          "level": "unverified",
+          "sources": [
+            {
+              "url": "https://developers.notion.com/guides/get-started/authorization",
+              "quote": "Next, send the code as part of a POST request to Notion’s token endpoint: https://api.notion.com/v1/oauth/token.\n\n"
+            }
+          ],
+          "checked_on": "2026-12-06",
+          "verify": "downgraded"
+        }
+      }
+    ],
+    "requirements": [],
+    "gotchas": [
+      {
+        "text": "A third-party source says that if the same Notion user connects again through the same Notion app, Notion can issue a new token pair and invalidate the older refresh token.",
+        "level": "community",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/notion.md",
+            "quote": "If the same user connects to the same Notion app again, whether it is Composio-managed or custom, Notion can issue a new token pair and invalidate the older `refresh_token`. "
+          }
+        ],
+        "checked_on": "2026-12-06",
+        "verify": "confirmed"
+      },
+      {
+        "text": "A third-party source says users can disconnect the integration under Settings > Connections, after which tokens should be treated as revoked.",
+        "level": "community",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/notion.md",
+            "quote": "** Notion documents that OAuth-installed public connections appear under `Settings` -> `Connections` and can be disconnected from the workspace. If a user removes the Composio-managed or custom Notion app there, the existing token set should be treated as revoked, and the user should reconnect Notion. "
+          }
+        ],
+        "checked_on": "2026-12-06",
+        "verify": "confirmed"
+      },
+      {
+        "text": "With Composio, a Notion database trigger fired for new pages but not for updates in manual testing.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/notion.md",
+            "quote": "### Notion database trigger fires for new pages, not updates\n\nIn manual testing, the Notion trigger fired when pages were added to the watched database, but not for updates. "
+          }
+        ],
+        "checked_on": "2026-12-06",
+        "verify": "confirmed"
+      },
+      {
+        "text": "Notion uses capabilities instead of OAuth scopes.",
+        "level": "community",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/notion.md",
+            "quote": "Under **Capabilities**, select only what your integration needs, such as **Read content**, **Update content**, **Insert content**, and **Read user information**. Notion uses capabilities instead of OAuth scopes.\n\n   "
+          }
+        ],
+        "checked_on": "2026-12-06",
+        "verify": "confirmed"
+      }
+    ],
+    "upcoming": [],
+    "blockers": [],
+    "agent_can": [
+      {
+        "text": "The OAuth code exchange and token refresh are API calls to Notion's OAuth token endpoint, so an agent can do those.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://developers.notion.com/guides/get-started/authorization",
+            "quote": "Next, send the code as part of a POST request to Notion’s token endpoint: https://api.notion.com/v1/oauth/token.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-06",
+        "verify": "downgraded"
+      },
+      {
+        "text": "A third-party post says Notion has no public API to create an integration or mint its token, so a human must click through the UI.",
+        "level": "community",
+        "sources": [
+          {
+            "url": "https://apievangelist.com/2026/08/23/notion-still-makes-you-click-new-integration/",
+            "quote": "* Provider:   Notion (https://developers.notion.com)\n\n*   Notion has NO public API to create an integration or mint its token — you\n\n*   - Internal in..."
+          }
+        ],
+        "checked_on": "2026-12-06",
+        "verify": "unreachable"
+      }
+    ]
+  }
+}
