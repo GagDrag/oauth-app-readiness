@@ -1,0 +1,509 @@
+{
+  "meta": {
+    "schema_version": 1,
+    "slug": "spotify",
+    "app": "Spotify",
+    "toolkit": "spotify",
+    "composio_status": "own_app_needed",
+    "badge": "agent_generated",
+    "checked_on": "2026-12-07",
+    "not_found": [
+      {
+        "section": "scopes",
+        "what": "The default scope list Composio requests, and a Spotify statement tying specific scopes to a review tier. The fetched toolkit page was cut off before any auth config section.",
+        "checked": [
+          "https://docs.composio.dev/toolkits/spotify.md"
+        ]
+      },
+      {
+        "section": "cost",
+        "what": "Any fee for the extended quota review.",
+        "checked": [
+          "https://developer.spotify.com/documentation/web-api/concepts/quota-modes"
+        ]
+      },
+      {
+        "section": "unlimited",
+        "what": "How long the extended quota review takes.",
+        "checked": [
+          "https://developer.spotify.com/documentation/web-api/concepts/quota-modes"
+        ]
+      },
+      {
+        "section": "listing",
+        "what": "Any marketplace listing requirement.",
+        "checked": [
+          "https://developer.spotify.com/documentation/web-api/concepts/quota-modes"
+        ]
+      },
+      {
+        "section": "customer_approval",
+        "what": "Any admin approval on the customer side. Spotify consent is per user.",
+        "checked": [
+          "https://developer.spotify.com/documentation/web-api/concepts/quota-modes"
+        ]
+      },
+      {
+        "section": "agent_can",
+        "what": "Whether an API or CLI can create the app or request the extension. The pages I read only describe the web Developer Dashboard.",
+        "checked": [
+          "https://developer.spotify.com/documentation/web-api/concepts/quota-modes"
+        ]
+      }
+    ],
+    "field_notes": [],
+    "official_domains": [
+      "developer.spotify.com",
+      "community.spotify.com",
+      "docs.composio.dev"
+    ],
+    "run": {
+      "model": "claude-sonnet-5-5",
+      "cost_usd": 0.13892980000000002,
+      "seconds": 36.9
+    }
+  },
+  "body": {
+    "summary": {
+      "text": "Composio has no managed Spotify app, so you must create your own. Unlimited use needs an extended quota request, and a third-party post says it is limited to organizations with 250,000 monthly active users. Review time is unknown.",
+      "level": "unverified",
+      "sources": [
+        {
+          "url": "https://docs.composio.dev/toolkits/spotify.md",
+          "quote": "** No\n- **Tools:** 91\n- **Triggers:** 3\n- **Slug:** `SPOTIFY`\n- **Version:** 20261201_00\n\n## Frequently Asked Questions\n\n### Why is there no default OAuth app for Spotify?\n\nComposio does not provide a default OAuth app for Spotify. Create your own OAuth app in the [Spotify Developer Dashboard](https://developer.spotify.com/dashboard) to use the Spotify toolkit.\n\n"
+        },
+        {
+          "url": "https://developer.spotify.com/documentation/web-api/concepts/quota-modes",
+          "quote": "Up to 5 authenticated Spotify users can use an app that is in development mode — so you can share your app with beta testers, friends, or with fellow ..."
+        },
+        {
+          "url": "https://developer.spotify.com/documentation/web-api/concepts/quota-modes",
+          "quote": "Allow another user to use your development mode app by following these steps:\n\nLog in to the Developer Dashboard\n\nUsers may be able to log into a deve..."
+        },
+        {
+          "url": "https://developer.spotify.com/documentation/web-api/concepts/quota-modes",
+          "quote": "Apps in this category can be installed by an unlimited number of users and the allowlist in development mode no longer applies. Extended quota mode ap..."
+        },
+        {
+          "url": "https://community.spotify.com/forum/en/discussion/7503072/clarification-on-extended-quota-mode-eligibility&gsessionid=b6VMVsM3T3NRiGrPqNMS0kHdK8ab5jl01M29xgcKZHBYty9ftQm1Hg",
+          "quote": "According to the documentation, as of May 15, 2025, **quota extension requests are only accepted from organizations that meet requirements such as bei..."
+        }
+      ],
+      "checked_on": "2026-12-07",
+      "verify": "downgraded"
+    },
+    "tracks": [
+      {
+        "name": "Multi-user app (extended quota mode)",
+        "scopes": [
+          "user-modify-playback-state",
+          "user-library-read",
+          "user-follow-read",
+          "user-follow-modify",
+          "playlist-modify-public",
+          "playlist-modify-private"
+        ],
+        "difficulty": "partner_gated",
+        "cost_to_unlimited": "unknown",
+        "stages": {
+          "own_account": {
+            "band": "minutes",
+            "time": {
+              "text": "No review: new apps begin in development mode once you create the app",
+              "level": "docs",
+              "sources": [
+                {
+                  "url": "https://developer.spotify.com/documentation/web-api/concepts/quota-modes",
+                  "quote": "Development mode\n\nNewly-created apps begin in development mode. This mode is perfect for apps that are under construction and apps that have been buil..."
+                }
+              ],
+              "checked_on": "2026-12-07",
+              "verify": "confirmed"
+            },
+            "conditions": [
+              {
+                "text": "The app owner must have a Spotify Premium account for development mode apps to function.",
+                "level": "docs",
+                "sources": [
+                  {
+                    "url": "https://developer.spotify.com/documentation/web-api/concepts/quota-modes",
+                    "quote": "Note: The app owner must have a Spotify Premium account for apps in development mode to function.\n\n"
+                  }
+                ],
+                "checked_on": "2026-12-07",
+                "verify": "confirmed"
+              }
+            ]
+          },
+          "limited": {
+            "band": "minutes",
+            "time": {
+              "text": "No review: you add other users to the allowlist in the Developer Dashboard yourself",
+              "level": "docs",
+              "sources": [
+                {
+                  "url": "https://developer.spotify.com/documentation/web-api/concepts/quota-modes",
+                  "quote": "Allow another user to use your development mode app by following these steps:\n\nLog in to the Developer Dashboard\n\nUsers may be able to log into a deve..."
+                }
+              ],
+              "checked_on": "2026-12-07",
+              "verify": "unreachable"
+            },
+            "conditions": [
+              {
+                "text": "Up to 5 authenticated Spotify users can use a development mode app.",
+                "level": "docs",
+                "sources": [
+                  {
+                    "url": "https://developer.spotify.com/documentation/web-api/concepts/quota-modes",
+                    "quote": "Up to 5 authenticated Spotify users can use an app that is in development mode — so you can share your app with beta testers, friends, or with fellow ..."
+                  }
+                ],
+                "checked_on": "2026-12-07",
+                "verify": "confirmed"
+              },
+              {
+                "text": "The developer must add other users to the app's allowlist in the Developer Dashboard.",
+                "level": "docs",
+                "sources": [
+                  {
+                    "url": "https://developer.spotify.com/documentation/web-api/concepts/quota-modes",
+                    "quote": "Allow another user to use your development mode app by following these steps:\n\nLog in to the Developer Dashboard\n\nUsers may be able to log into a deve..."
+                  }
+                ],
+                "checked_on": "2026-12-07",
+                "verify": "unreachable"
+              }
+            ]
+          },
+          "unlimited": {
+            "band": "unknown",
+            "time": {
+              "text": "unknown",
+              "level": "unverified",
+              "sources": [],
+              "checked_on": "2026-12-07",
+              "verify": "no_source"
+            },
+            "conditions": [
+              {
+                "text": "Extended quota mode apps can be installed by an unlimited number of users and the development mode allowlist no longer applies.",
+                "level": "docs",
+                "sources": [
+                  {
+                    "url": "https://developer.spotify.com/documentation/web-api/concepts/quota-modes",
+                    "quote": "Apps in this category can be installed by an unlimited number of users and the allowlist in development mode no longer applies. Extended quota mode ap..."
+                  }
+                ],
+                "checked_on": "2026-12-07",
+                "verify": "confirmed"
+              },
+              {
+                "text": "Once your Partner Application form is approved, you can request the move to extended quota mode.",
+                "level": "docs",
+                "sources": [
+                  {
+                    "url": "https://developer.spotify.com/documentation/web-api/concepts/quota-modes",
+                    "quote": "Quota Extension Request for New Potential Partners\n\nMoving from development mode into extended quota mode\n\nIf your Partner Application form is approve..."
+                  }
+                ],
+                "checked_on": "2026-12-07",
+                "verify": "unreachable"
+              },
+              {
+                "text": "Spotify's app review team evaluates the app for compliance with the Developer Policy.",
+                "level": "docs",
+                "sources": [
+                  {
+                    "url": "https://developer.spotify.com/documentation/web-api/concepts/quota-modes",
+                    "quote": "Spotify's app review team will take a look at your app and evaluate it for compliance with our Developer Policy.\n\n"
+                  }
+                ],
+                "checked_on": "2026-12-07",
+                "verify": "confirmed"
+              }
+            ]
+          }
+        },
+        "traction_gate": [
+          {
+            "text": "A third-party community post says that since May 15, 2025 extension requests are accepted only from organizations such as a legally registered business with a launched service and at least 250,000 monthly active users.",
+            "level": "docs",
+            "sources": [
+              {
+                "url": "https://community.spotify.com/forum/en/discussion/7503072/clarification-on-extended-quota-mode-eligibility&gsessionid=b6VMVsM3T3NRiGrPqNMS0kHdK8ab5jl01M29xgcKZHBYty9ftQm1Hg",
+                "quote": "According to the documentation, as of May 15, 2025, **quota extension requests are only accepted from organizations that meet requirements such as bei..."
+              }
+            ],
+            "checked_on": "2026-12-07",
+            "verify": "confirmed"
+          },
+          {
+            "text": "TechCrunch says the March 2025 baseline requires a legally registered business, 250,000 monthly active users, availability in key Spotify markets, and an active launched service.",
+            "level": "unverified",
+            "sources": [
+              {
+                "url": "https://techcrunch.com/2026/02/06/spotify-changes-developer-mode-api-to-require-premium-accounts-limits-test-users/",
+                "quote": "In March 2025, the company changed its baseline for extended quotas, requiring developers to have a legally registered business, 250,000 monthly activ..."
+              }
+            ],
+            "checked_on": "2026-12-07",
+            "verify": "downgraded"
+          }
+        ]
+      }
+    ],
+    "composio": {
+      "today": {
+        "text": "Create your own app in the Spotify Developer Dashboard and use it in a Composio auth config, because Composio has no managed Spotify app. Use the default redirect URI from the auth fields on Composio's toolkit page and confirm the auth config form shows the same one.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/spotify.md",
+            "quote": "** No\n- **Tools:** 91\n- **Triggers:** 3\n- **Slug:** `SPOTIFY`\n- **Version:** 20261201_00\n\n## Frequently Asked Questions\n\n### Why is there no default OAuth app for Spotify?\n\nComposio does not provide a default OAuth app for Spotify. Create your own OAuth app in the [Spotify Developer Dashboard](https://developer.spotify.com/dashboard) to use the Spotify toolkit.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "downgraded"
+      },
+      "move_when": {
+        "text": "Request extended quota mode when you need more than the allowlisted users in development mode.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://developer.spotify.com/documentation/web-api/concepts/quota-modes",
+            "quote": "Up to 5 authenticated Spotify users can use an app that is in development mode — so you can share your app with beta testers, friends, or with fellow ..."
+          },
+          {
+            "url": "https://developer.spotify.com/documentation/web-api/concepts/quota-modes",
+            "quote": "Apps in this category can be installed by an unlimited number of users and the allowlist in development mode no longer applies. Extended quota mode ap..."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      "own_vs_managed": {
+        "text": "There is no managed Spotify app, so your own app is the only option on Composio. Switching to a different OAuth app later forces every user to reconnect.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/spotify.md",
+            "quote": "** No\n- **Tools:** 91\n- **Triggers:** 3\n- **Slug:** `SPOTIFY`\n- **Version:** 20261201_00\n\n## Frequently Asked Questions\n\n### Why is there no default OAuth app for Spotify?\n\nComposio does not provide a default OAuth app for Spotify. Create your own OAuth app in the [Spotify Developer Dashboard](https://developer.spotify.com/dashboard) to use the Spotify toolkit.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "downgraded"
+      }
+    },
+    "cost": [],
+    "listing": [],
+    "customer_approval": [],
+    "steps": [
+      {
+        "actor": "you",
+        "stage": "own_account",
+        "time": "minutes",
+        "claim": {
+          "text": "Create an app in the Spotify Developer Dashboard; it begins in development mode.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://docs.composio.dev/toolkits/spotify.md",
+              "quote": "** No\n- **Tools:** 91\n- **Triggers:** 3\n- **Slug:** `SPOTIFY`\n- **Version:** 20261201_00\n\n## Frequently Asked Questions\n\n### Why is there no default OAuth app for Spotify?\n\nComposio does not provide a default OAuth app for Spotify. Create your own OAuth app in the [Spotify Developer Dashboard](https://developer.spotify.com/dashboard) to use the Spotify toolkit.\n\n"
+            },
+            {
+              "url": "https://developer.spotify.com/documentation/web-api/concepts/quota-modes",
+              "quote": "Development mode\n\nNewly-created apps begin in development mode. This mode is perfect for apps that are under construction and apps that have been buil..."
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "own_account",
+        "time": "minutes",
+        "claim": {
+          "text": "Make sure the app owner has a Spotify Premium account.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://developer.spotify.com/documentation/web-api/concepts/quota-modes",
+              "quote": "Note: The app owner must have a Spotify Premium account for apps in development mode to function.\n\n"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "limited",
+        "time": "minutes",
+        "claim": {
+          "text": "Spotify's docs say up to 5 authenticated Spotify users can use a development mode app.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://developer.spotify.com/documentation/web-api/concepts/quota-modes",
+              "quote": "Up to 5 authenticated Spotify users can use an app that is in development mode — so you can share your app with beta testers, friends, or with fellow ..."
+            },
+            {
+              "url": "https://developer.spotify.com/documentation/web-api/concepts/quota-modes",
+              "quote": "Allow another user to use your development mode app by following these steps:\n\nLog in to the Developer Dashboard\n\nUsers may be able to log into a deve..."
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "unlimited",
+        "time": "unknown",
+        "claim": {
+          "text": "Submit the Partner Application form, then the request through the Quota extension Request tab in the Developer Dashboard.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://developer.spotify.com/documentation/web-api/concepts/quota-modes",
+              "quote": "Quota Extension Request for New Potential Partners\n\nMoving from development mode into extended quota mode\n\nIf your Partner Application form is approve..."
+            },
+            {
+              "url": "https://developer.spotify.com/documentation/web-api/concepts/quota-modes",
+              "quote": "Log in to the Developer Dashboard\n\nTap on the Quota extension Request tab Request Extension link"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "unreachable"
+        }
+      },
+      {
+        "actor": "wait",
+        "stage": "unlimited",
+        "time": "unknown",
+        "claim": {
+          "text": "Spotify's app review team evaluates the app for compliance with the Developer Policy.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://developer.spotify.com/documentation/web-api/concepts/quota-modes",
+              "quote": "Spotify's app review team will take a look at your app and evaluate it for compliance with our Developer Policy.\n\n"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      }
+    ],
+    "requirements": [
+      {
+        "item": "Spotify Premium account for the app owner",
+        "need": "required",
+        "claim": {
+          "text": "The app owner must have a Spotify Premium account for development mode apps to function.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://developer.spotify.com/documentation/web-api/concepts/quota-modes",
+              "quote": "Note: The app owner must have a Spotify Premium account for apps in development mode to function.\n\n"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "item": "Organization applying for extended quota",
+        "need": "depends",
+        "claim": {
+          "text": "A community poster says applications must come from organizations rather than individuals, sent from a company email through the form linked on the quota modes page.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://community.spotify.com/t5/Spotify-for-Developers/How-to-Transition-from-Development-to-Production-for-Commercial/td-p/6974262",
+              "quote": "According to this article about Quota Modes, as of May 15th 2025, Spotify only accepts applications only from organizations (not individuals). Applica..."
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      }
+    ],
+    "gotchas": [
+      {
+        "text": "Some fields, such as popularity, follower count and available markets, may be absent for Development Mode apps.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/spotify.md",
+            "quote": "Popularity and available markets may be absent for Development Mode apps.\n\n"
+          },
+          {
+            "url": "https://docs.composio.dev/toolkits/spotify.md",
+            "quote": "Follower count and popularity may be absent for Development Mode apps.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "After extended quota approval you can request additional scopes through the Developer Dashboard.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://developer.spotify.com/blog/2021-05-27-improving-the-developer-and-user-experience-for-third-party-apps",
+            "quote": "Should you need additional scopes you can request a scope change via the Developer Dashboard.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "TechCrunch reports the development mode limit was previously 25 users and was cut to 5 in February 2026.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://techcrunch.com/2026/02/06/spotify-changes-developer-mode-api-to-require-premium-accounts-limits-test-users/",
+            "quote": "The company debuted Developer Mode in 2021 to allow developers to test their applications with up to 25 users. Spotify is now limiting each app to onl..."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "downgraded"
+      }
+    ],
+    "upcoming": [
+      {
+        "date": "23 July 2026",
+        "claim": {
+          "text": "Third-party sources say a Spotify update on 23 July 2026 made the development mode quota count per developer account and raised the Client ID cap to 25.",
+          "level": "community",
+          "sources": [
+            {
+              "url": "https://spotify.checkleaked.cc/spotify-api-rate-limits",
+              "quote": "Since Spotify's 23 July 2026 update it is counted per developer account rather than per Client ID: all of an account's development-mode apps — up to 2..."
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      }
+    ],
+    "blockers": [
+      {
+        "text": "A community poster describes a circular path: you need extended quota to grow, but you need large growth to apply for it.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://community.spotify.com/forum/en/discussion/7503072/clarification-on-extended-quota-mode-eligibility&gsessionid=b6VMVsM3T3NRiGrPqNMS0kHdK8ab5jl01M29xgcKZHBYty9ftQm1Hg",
+            "quote": "This creates a circular path: developers need Extended Quota Mode to grow, but they need significant growth before they can apply for Extended Quota M..."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      }
+    ],
+    "agent_can": []
+  }
+}

@@ -1,0 +1,236 @@
+{
+  "meta": {
+    "schema_version": 1,
+    "slug": "close_mcp",
+    "app": "Close MCP",
+    "toolkit": "close_mcp",
+    "composio_status": "no_app",
+    "badge": "agent_generated",
+    "checked_on": "2026-12-07",
+    "not_found": [
+      {
+        "section": "own_account",
+        "what": "Timing and stages for own_account, limited and unlimited access, since no registration stage appears to exist with DCR",
+        "checked": [
+          "https://developer.close.com/mcp",
+          "https://help.close.com/docs/mcp-server"
+        ]
+      },
+      {
+        "section": "unlimited",
+        "what": "Any production review, verification, security assessment, cost or duration before outside users can connect",
+        "checked": [
+          "https://developer.close.com/mcp",
+          "https://help.close.com/docs/mcp-server"
+        ]
+      },
+      {
+        "section": "traction_gate",
+        "what": "Any install or customer threshold, or any marketplace listing requirement",
+        "checked": [
+          "https://developer.close.com/mcp",
+          "https://help.close.com/docs/mcp-server"
+        ]
+      },
+      {
+        "section": "composio",
+        "what": "Default scopes that Composio requests, and the redirect URI, were not shown in the toolkit page text I fetched (it was truncated after the tool list)",
+        "checked": [
+          "https://docs.composio.dev/toolkits/close_mcp.md"
+        ]
+      },
+      {
+        "section": "requirements",
+        "what": "Domain verification, privacy policy, business verification or video requirements",
+        "checked": [
+          "https://developer.close.com/mcp",
+          "https://help.close.com/docs/mcp-server"
+        ]
+      }
+    ],
+    "field_notes": [],
+    "official_domains": [
+      "developer.close.com",
+      "help.close.com",
+      "mcp.close.com",
+      "close.com",
+      "docs.composio.dev"
+    ],
+    "run": {
+      "model": "claude-sonnet-5-5",
+      "cost_usd": 0.10085050000000001,
+      "seconds": 19.7
+    }
+  },
+  "body": {
+    "summary": {
+      "text": "Close's MCP server supports OAuth 2.0 Dynamic Client Registration, and Composio lists the toolkit as DCR_OAUTH with no Composio-managed OAuth.",
+      "level": "docs",
+      "sources": [
+        {
+          "url": "https://help.close.com/docs/mcp-server",
+          "quote": "The MCP server URL is https://mcp.close.com/mcp and has “HTTP Streamable” and “**OAuth 2.0** Dynamic Client Registration (DCR)” support. "
+        },
+        {
+          "url": "https://docs.composio.dev/toolkits/close_mcp.md",
+          "quote": "- **Category:** model context protocol\n- **Auth:** DCR_OAUTH\n- **Composio-managed OAuth available?** No\n- **Tools:** 114\n- **Triggers:** 0\n- **Slug:** `CLOSE_MCP`\n- **Version:** 20261018_00\n\n## Tools\n\n### Activity search\n\n**Slug:** `CLOSE_MCP_ACTIVITY_SEARCH`\n\nSearch for activities. "
+        }
+      ],
+      "checked_on": "2026-12-07",
+      "verify": "confirmed"
+    },
+    "tracks": [
+      {
+        "name": "Close MCP with OAuth (DCR)",
+        "scopes": [
+          "mcp.read",
+          "mcp.write_safe",
+          "mcp.write_destructive"
+        ],
+        "difficulty": "self_serve",
+        "cost_to_unlimited": "unknown",
+        "stages": {
+          "own_account": {
+            "band": "unknown",
+            "time": {
+              "text": "unknown",
+              "level": "unverified",
+              "sources": [],
+              "checked_on": "2026-12-07",
+              "verify": "no_source"
+            },
+            "conditions": []
+          },
+          "limited": {
+            "band": "unknown",
+            "time": {
+              "text": "unknown",
+              "level": "unverified",
+              "sources": [],
+              "checked_on": "2026-12-07",
+              "verify": "no_source"
+            },
+            "conditions": []
+          },
+          "unlimited": {
+            "band": "unknown",
+            "time": {
+              "text": "unknown",
+              "level": "unverified",
+              "sources": [],
+              "checked_on": "2026-12-07",
+              "verify": "no_source"
+            },
+            "conditions": []
+          }
+        },
+        "traction_gate": []
+      }
+    ],
+    "composio": {
+      "today": {
+        "text": "Composio has no managed OAuth app for Close MCP, and the toolkit uses DCR_OAUTH auth.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/close_mcp.md",
+            "quote": "- **Category:** model context protocol\n- **Auth:** DCR_OAUTH\n- **Composio-managed OAuth available?** No\n- **Tools:** 114\n- **Triggers:** 0\n- **Slug:** `CLOSE_MCP`\n- **Version:** 20261018_00\n\n## Tools\n\n### Activity search\n\n**Slug:** `CLOSE_MCP_ACTIVITY_SEARCH`\n\nSearch for activities. "
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      "move_when": {
+        "text": "Not found.",
+        "level": "unverified",
+        "sources": [],
+        "checked_on": "2026-12-07",
+        "verify": "no_source"
+      },
+      "own_vs_managed": {
+        "text": "Not found.",
+        "level": "unverified",
+        "sources": [],
+        "checked_on": "2026-12-07",
+        "verify": "no_source"
+      }
+    },
+    "cost": [],
+    "listing": [],
+    "customer_approval": [
+      {
+        "text": "A third-party directory says users connect with OAuth in a supported client and choose the organization and scopes on Close's consent page.",
+        "level": "community",
+        "sources": [
+          {
+            "url": "https://bestmcpserversforcrm.com/resources/close/",
+            "quote": "On the free plan, Close says to add it in the Claude desktop app.^1\n\nIn a supported client, connect with OAuth and choose the organization and scopes ..."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      }
+    ],
+    "steps": [
+      {
+        "actor": "you",
+        "stage": "own_account",
+        "time": "unknown",
+        "claim": {
+          "text": "Close's help docs show an alternative to OAuth: sending a Close-API-Key header together with a Close-Scope header.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://help.close.com/docs/mcp-server",
+              "quote": "- Close-Scope: {{ mcp.read, mcp.write\\_safe, or mcp.write\\_destructive }}\n\nclaude mcp add --scope user --transport http close https://mcp.close.com/mc..."
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "unreachable"
+        }
+      }
+    ],
+    "requirements": [],
+    "gotchas": [
+      {
+        "text": "A third-party directory says that with Dynamic Client Registration the client registers itself, so there is no developer-portal app, client_id or client_secret to create.",
+        "level": "community",
+        "sources": [
+          {
+            "url": "https://integrations.sh/close.com/",
+            "quote": "The server supports OAuth Dynamic Client Registration (RFC 7591), so the client registers itself automatically — no developer-portal app, client_id, o..."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "Close's MCP docs list three scopes for the Close-Scope setting: mcp.read, mcp.write_safe and mcp.write_destructive.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://developer.close.com/mcp",
+            "quote": "Close-Scope: {{ mcp.read, mcp.write_safe, or mcp.write_destructive }}\n\nEnter the URL: https://mcp.close.com/mcp?1.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "unreachable"
+      },
+      {
+        "text": "A third-party directory says mcp.read is read-only, mcp.write_safe adds creating and updating, and mcp.write_destructive adds deleting.",
+        "level": "community",
+        "sources": [
+          {
+            "url": "https://bestmcpserversforcrm.com/resources/close/",
+            "quote": "Close runs its server at https://mcp.close.com/mcp over Streamable HTTP, and most clients sign in with OAuth.^1 Three scopes decide what the agent may..."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      }
+    ],
+    "upcoming": [],
+    "blockers": [],
+    "agent_can": []
+  }
+}

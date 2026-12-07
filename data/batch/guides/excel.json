@@ -1,0 +1,535 @@
+{
+  "meta": {
+    "schema_version": 1,
+    "slug": "excel",
+    "app": "Excel",
+    "toolkit": "excel",
+    "composio_status": "managed",
+    "badge": "agent_generated",
+    "checked_on": "2026-12-07",
+    "not_found": [
+      {
+        "section": "limited",
+        "what": "Any numeric cap on outside users for unverified multi-tenant apps",
+        "checked": [
+          "https://learn.microsoft.com/en-us/entra/identity-platform/publisher-verification-overview",
+          "https://docs.composio.dev/toolkits/excel.md"
+        ]
+      },
+      {
+        "section": "listing",
+        "what": "Whether marketplace listing is required for outside users",
+        "checked": [
+          "https://learn.microsoft.com/en-us/entra/identity-platform/publisher-verification-overview"
+        ]
+      },
+      {
+        "section": "upcoming",
+        "what": "Dated upcoming changes",
+        "checked": [
+          "https://learn.microsoft.com/en-us/entra/identity-platform/mark-app-as-publisher-verified"
+        ]
+      }
+    ],
+    "field_notes": [],
+    "official_domains": [
+      "learn.microsoft.com",
+      "portal.azure.com",
+      "entra.microsoft.com",
+      "docs.composio.dev"
+    ],
+    "run": {
+      "model": "claude-sonnet-5-5",
+      "cost_usd": 0.16995059999999998,
+      "seconds": 36.5
+    }
+  },
+  "body": {
+    "summary": {
+      "text": "Excel uses Microsoft Entra app registration. You can register in the Azure portal with no review described, and Composio-managed OAuth is available today. Outside users see an unverified label until the publisher is verified, and verification can take minutes if you already meet the requirements.",
+      "level": "unverified",
+      "sources": [
+        {
+          "url": "https://docs.composio.dev/toolkits/excel.md",
+          "quote": "Sign in to the [Azure portal](https://portal.azure.com/), open **App registrations**, and click **New registration**.\n"
+        },
+        {
+          "url": "https://docs.composio.dev/toolkits/excel.md",
+          "quote": "An **unverified** label is expected for a custom app without a verified publisher.\n\n   "
+        },
+        {
+          "url": "https://learn.microsoft.com/en-us/entra/identity-platform/publisher-verification-overview",
+          "quote": "(**NOTE**\\_\\_: the app's publisher domain can't be \\*.onmicrosoft.com to be publisher verified)\n\nDevelopers who have already met these requirements ca..."
+        },
+        {
+          "url": "https://developer.nylas.com/docs/provider-guides/microsoft/verification-guide/",
+          "quote": "Microsoft doesn’t charge developers for publisher verification, and you don’t need a license to become a verified publisher.\n\n"
+        },
+        {
+          "url": "https://docs.composio.dev/toolkits/excel.md",
+          "quote": "** Yes\n- **Tools:** 125\n- **Triggers:** 0\n- **Slug:** `EXCEL`\n- **Version:** 20261201_00\n\n## Frequently Asked Questions\n\n### How do I set up custom OAuth credentials for Excel?\n\n"
+        },
+        {
+          "url": "https://docs.composio.dev/toolkits/excel.md",
+          "quote": "---\ncanonical_url: \"https://docs.composio.dev/toolkits/excel\"\nmarkdown_url: \"https://docs.composio.dev/toolkits/excel.md\"\nproduct: \"platform\"\nversion: null\nlast_updated: null\n---\n\n# Excel\n\nMicrosoft Excel is a powerful spreadsheet application for data analysis, calculations, and visualization, enabling users to organize and process data with formulas, charts, and pivot tables\n\n- **Category:** spreadsheets\n- **Auth:** OAUTH2, S2S_OAUTH2\n- **Composio-managed OAuth available?"
+        }
+      ],
+      "checked_on": "2026-12-07",
+      "verify": "downgraded"
+    },
+    "tracks": [
+      {
+        "name": "Multi-user Excel app with Composio default scopes",
+        "scopes": [
+          "Files.ReadWrite",
+          "Sites.ReadWrite.All",
+          "offline_access",
+          "User.Read"
+        ],
+        "difficulty": "review_for_public_use",
+        "cost_to_unlimited": "none",
+        "stages": {
+          "own_account": {
+            "band": "minutes",
+            "time": {
+              "text": "No review: you register the app in the Azure portal yourself",
+              "level": "docs",
+              "sources": [
+                {
+                  "url": "https://docs.composio.dev/toolkits/excel.md",
+                  "quote": "Sign in to the [Azure portal](https://portal.azure.com/), open **App registrations**, and click **New registration**.\n"
+                }
+              ],
+              "checked_on": "2026-12-07",
+              "verify": "confirmed"
+            },
+            "conditions": [
+              {
+                "text": "If the tenant restricts user consent, a tenant admin must grant admin consent.",
+                "level": "community",
+                "sources": [
+                  {
+                    "url": "https://docs.composio.dev/toolkits/excel.md",
+                    "quote": "If your tenant restricts user consent, have a tenant admin click **Grant admin consent for** your tenant on the **API permissions** page. Adding a permission to the app registration doesn't grant consent by itself.\n\n"
+                  }
+                ],
+                "checked_on": "2026-12-07",
+                "verify": "confirmed"
+              }
+            ]
+          },
+          "limited": {
+            "band": "minutes",
+            "time": {
+              "text": "No review described: outside users see an unverified label until the publisher is verified",
+              "level": "unverified",
+              "sources": [
+                {
+                  "url": "https://docs.composio.dev/toolkits/excel.md",
+                  "quote": "An **unverified** label is expected for a custom app without a verified publisher.\n\n   "
+                }
+              ],
+              "checked_on": "2026-12-07",
+              "verify": "downgraded"
+            },
+            "conditions": [
+              {
+                "text": "A third-party guide says that since November 2020, when risk-based step-up consent is on, users cannot consent to most newly registered multi-tenant apps without verification.",
+                "level": "community",
+                "sources": [
+                  {
+                    "url": "https://ssojet.com/blog/entra-multi-tenant-app-registration-admin-consent",
+                    "quote": "Since November 2020, when risk-based step-up consent is on, users cannot consent to most newly registered multi-tenant apps without verification (Micr..."
+                  }
+                ],
+                "checked_on": "2026-12-07",
+                "verify": "confirmed"
+              }
+            ]
+          },
+          "unlimited": {
+            "band": "minutes",
+            "time": {
+              "text": "Developers who already meet the requirements can be verified in minutes",
+              "level": "docs",
+              "sources": [
+                {
+                  "url": "https://learn.microsoft.com/en-us/entra/identity-platform/publisher-verification-overview",
+                  "quote": "(**NOTE**\\_\\_: the app's publisher domain can't be \\*.onmicrosoft.com to be publisher verified)\n\nDevelopers who have already met these requirements ca..."
+                },
+                {
+                  "url": "https://developer.nylas.com/docs/provider-guides/microsoft/verification-guide/",
+                  "quote": "Microsoft doesn’t charge developers for publisher verification, and you don’t need a license to become a verified publisher.\n\n"
+                }
+              ],
+              "checked_on": "2026-12-07",
+              "verify": "confirmed"
+            },
+            "conditions": [
+              {
+                "text": "The app must be registered with a Microsoft Entra work or school account.",
+                "level": "docs",
+                "sources": [
+                  {
+                    "url": "https://learn.microsoft.com/en-us/entra/identity-platform/publisher-verification-overview",
+                    "quote": "Requirements: **The app that's to be publisher verified must be registered by using a Microsoft Entra work or school account**.\n\n"
+                  }
+                ],
+                "checked_on": "2026-12-07",
+                "verify": "confirmed"
+              },
+              {
+                "text": "The publisher domain or a DNS-verified tenant custom domain must match the email domain used for the Cloud Partner Program account, and that account must have completed verification.",
+                "level": "docs",
+                "sources": [
+                  {
+                    "url": "https://learn.microsoft.com/ga-ie/entra/identity-platform/mark-app-as-publisher-verified",
+                    "quote": "Ensure that either the publisher domain or a DNS-verified custom domain on the tenant matches the domain of the email address used during the verifica..."
+                  }
+                ],
+                "checked_on": "2026-12-07",
+                "verify": "confirmed"
+              }
+            ]
+          }
+        },
+        "traction_gate": []
+      }
+    ],
+    "composio": {
+      "today": {
+        "text": "Use the Composio-managed OAuth app for Excel today. Composio-managed OAuth is available.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/excel.md",
+            "quote": "** Yes\n- **Tools:** 125\n- **Triggers:** 0\n- **Slug:** `EXCEL`\n- **Version:** 20261201_00\n\n## Frequently Asked Questions\n\n### How do I set up custom OAuth credentials for Excel?\n\n"
+          },
+          {
+            "url": "https://docs.composio.dev/toolkits/excel.md",
+            "quote": "---\ncanonical_url: \"https://docs.composio.dev/toolkits/excel\"\nmarkdown_url: \"https://docs.composio.dev/toolkits/excel.md\"\nproduct: \"platform\"\nversion: null\nlast_updated: null\n---\n\n# Excel\n\nMicrosoft Excel is a powerful spreadsheet application for data analysis, calculations, and visualization, enabling users to organize and process data with formulas, charts, and pivot tables\n\n- **Category:** spreadsheets\n- **Auth:** OAUTH2, S2S_OAUTH2\n- **Composio-managed OAuth available?"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      "move_when": {
+        "text": "Move to your own app when you want your own branding, which needs a verified publisher to remove the unverified label. When registering, use the default redirect URI from the auth fields on Composio's toolkit page and confirm the auth config form shows the same one.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/excel.md",
+            "quote": "An **unverified** label is expected for a custom app without a verified publisher.\n\n   "
+          },
+          {
+            "url": "https://learn.microsoft.com/en-us/entra/identity-platform/publisher-verification-overview",
+            "quote": "When the publisher of an app has been verified, a blue *verified* badge appears in the Microsoft Entra consent prompt for the app and on other webpage..."
+          },
+          {
+            "url": "https://docs.composio.dev/toolkits/excel.md",
+            "quote": "The redirect URI you register must exactly match the `oauth_redirect_uri` field in your Composio auth config (default `https://backend.composio.dev/api/v1/auth-apps/add`).\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "downgraded"
+      },
+      "own_vs_managed": {
+        "text": "Your own app is not clearly better: it adds a verified publisher badge only after verification, and moving off the managed app forces every user to reconnect.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://learn.microsoft.com/en-us/entra/identity-platform/publisher-verification-overview",
+            "quote": "When the publisher of an app has been verified, a blue *verified* badge appears in the Microsoft Entra consent prompt for the app and on other webpage..."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "downgraded"
+      }
+    },
+    "cost": [
+      {
+        "text": "A third-party guide says Microsoft doesn't charge for publisher verification and no license is needed.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://learn.microsoft.com/en-us/entra/identity-platform/publisher-verification-overview",
+            "quote": "(**NOTE**\\_\\_: the app's publisher domain can't be \\*.onmicrosoft.com to be publisher verified)\n\nDevelopers who have already met these requirements ca..."
+          },
+          {
+            "url": "https://developer.nylas.com/docs/provider-guides/microsoft/verification-guide/",
+            "quote": "Microsoft doesn’t charge developers for publisher verification, and you don’t need a license to become a verified publisher.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      }
+    ],
+    "listing": [],
+    "customer_approval": [
+      {
+        "text": "A third-party guide says employees seeing \"Need admin approval\" is usually tenant consent policy, and the managed default setting for new tenants blocks user consent to many delegated permissions.",
+        "level": "community",
+        "sources": [
+          {
+            "url": "https://ssojet.com/blog/entra-multi-tenant-app-registration-admin-consent",
+            "quote": "**If customer employees see “Need admin approval,” that is usually the tenant’s consent policy, not a bug in your app.** Microsoft’s managed setting “..."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "A customer admin can approve the app for the whole tenant through the v2.0 adminconsent endpoint.",
+        "level": "community",
+        "sources": [
+          {
+            "url": "https://ssojet.com/blog/entra-multi-tenant-app-registration-admin-consent",
+            "quote": "> - Use https://login.microsoftonline.com/{tenant}/v2.0/adminconsent to let a customer admin approve your app for their whole tenant.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      }
+    ],
+    "steps": [
+      {
+        "actor": "you",
+        "stage": "own_account",
+        "time": "minutes",
+        "claim": {
+          "text": "Register the app in the Azure portal under App registrations, then New registration.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://docs.composio.dev/toolkits/excel.md",
+              "quote": "Sign in to the [Azure portal](https://portal.azure.com/), open **App registrations**, and click **New registration**.\n"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "own_account",
+        "time": "minutes",
+        "claim": {
+          "text": "Register the Web platform redirect URI so it exactly matches the oauth_redirect_uri field in the Composio auth config.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://docs.composio.dev/toolkits/excel.md",
+              "quote": "Under **Redirect URI**, select the **Web** platform, enter `https://backend.composio.dev/api/v1/auth-apps/add`, and click **Register**.\n\n   "
+            },
+            {
+              "url": "https://docs.composio.dev/toolkits/excel.md",
+              "quote": "The redirect URI you register must exactly match the `oauth_redirect_uri` field in your Composio auth config (default `https://backend.composio.dev/api/v1/auth-apps/add`).\n\n"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "limited",
+        "time": "minutes",
+        "claim": {
+          "text": "Choose accounts in any organizational directory and personal Microsoft accounts to allow work, school and personal accounts.",
+          "level": "community",
+          "sources": [
+            {
+              "url": "https://docs.composio.dev/toolkits/excel.md",
+              "quote": "Under **Supported account types**, choose **Accounts in any organizational directory and personal Microsoft accounts** (shown as **Any Entra ID Tenant + Personal Microsoft accounts**) if you want to connect both work or school and personal accounts. "
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "actor": "agent",
+        "stage": "own_account",
+        "time": "unknown",
+        "claim": {
+          "text": "Admin consent can be granted through Graph PowerShell.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/grant-admin-consent",
+              "quote": "## Grant admin consent for delegated permissions using Microsoft Graph PowerShell\nCaution\n\nBe careful! Permissions granted programmatically aren't sub..."
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "unreachable"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "unlimited",
+        "time": "minutes",
+        "claim": {
+          "text": "Do publisher verification in the Entra portal: sign in with MFA, open Branding & properties, and add the Partner ID.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://learn.microsoft.com/ga-ie/entra/identity-platform/mark-app-as-publisher-verified",
+              "quote": "Sign in using multifactor authentication to an organizational (Microsoft Entra) account authorized to make changes to the app you want to mark as Publ..."
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      }
+    ],
+    "requirements": [
+      {
+        "item": "Microsoft Entra work or school account",
+        "need": "required",
+        "claim": {
+          "text": "The app to be publisher verified must be registered with a Microsoft Entra work or school account.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://learn.microsoft.com/en-us/entra/identity-platform/publisher-verification-overview",
+              "quote": "Requirements: **The app that's to be publisher verified must be registered by using a Microsoft Entra work or school account**.\n\n"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "item": "Matching publisher domain",
+        "need": "required",
+        "claim": {
+          "text": "The publisher domain or a DNS-verified tenant custom domain must match the Cloud Partner Program account email domain.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://learn.microsoft.com/ga-ie/entra/identity-platform/mark-app-as-publisher-verified",
+              "quote": "Ensure that either the publisher domain or a DNS-verified custom domain on the tenant matches the domain of the email address used during the verifica..."
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "item": "Install or customer count",
+        "need": "not_required",
+        "claim": {
+          "text": "No install or customer count requirement was found in the research.",
+          "level": "unverified",
+          "sources": [
+            {
+              "url": "https://learn.microsoft.com/en-us/entra/identity-platform/publisher-verification-overview",
+              "quote": "Requirements: **The app that's to be publisher verified must be registered by using a Microsoft Entra work or school account**.\n\n# Publisher verificat..."
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "downgraded"
+        }
+      }
+    ],
+    "gotchas": [
+      {
+        "text": "Microsoft requires Files.ReadWrite for workbook operations, even read operations such as listing worksheets.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/excel.md",
+            "quote": "Microsoft requires `Files.ReadWrite` for workbook operations, even read operations such as listing worksheets. "
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "Publisher verification is not supported for app registrations created under personal accounts.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://learn.microsoft.com/en-us/answers/questions/5584354/publisher-verification-for-app-registration-in-per",
+            "quote": "Microsoft does **not support Publisher Verification for app registrations created under personal accounts**.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "The publisher domain can't be *.onmicrosoft.com.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://learn.microsoft.com/en-us/entra/identity-platform/publisher-verification-overview",
+            "quote": "(**NOTE**\\_\\_: the app's publisher domain can't be \\*.onmicrosoft.com to be publisher verified)\n\nDevelopers who have already met these requirements ca..."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "unreachable"
+      },
+      {
+        "text": "A third-party guide says the client secret needs an expiry, for example 180 days, and must be rotated before it expires.",
+        "level": "community",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/excel.md",
+            "quote": "Open **Certificates & secrets** and click **New client secret**. "
+          },
+          {
+            "url": "https://docs.composio.dev/toolkits/excel.md",
+            "quote": "Rotate the secret before it expires.\n\n   "
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "A third-party guide says Azure shows the full secret Value only once. If you lose it, create a new one.",
+        "level": "community",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/excel.md",
+            "quote": "Copy the secret **Value** right away. "
+          },
+          {
+            "url": "https://docs.composio.dev/toolkits/excel.md",
+            "quote": "Azure shows the full value only once; if you lose it, create a new secret.\n\n   "
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      }
+    ],
+    "upcoming": [],
+    "blockers": [
+      {
+        "text": "If the tenant restricts user consent, a tenant admin must click Grant admin consent on the API permissions page.",
+        "level": "community",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/excel.md",
+            "quote": "If your tenant restricts user consent, have a tenant admin click **Grant admin consent for** your tenant on the **API permissions** page. Adding a permission to the app registration doesn't grant consent by itself.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      }
+    ],
+    "agent_can": [
+      {
+        "text": "Microsoft documents granting admin consent through Graph PowerShell, and says permissions granted programmatically aren't reviewed or confirmed.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/grant-admin-consent",
+            "quote": "## Grant admin consent for delegated permissions using Microsoft Graph PowerShell\nCaution\n\nBe careful! Permissions granted programmatically aren't sub..."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "unreachable"
+      }
+    ]
+  }
+}

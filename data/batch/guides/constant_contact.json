@@ -1,0 +1,404 @@
+{
+  "meta": {
+    "schema_version": 1,
+    "slug": "constant_contact",
+    "app": "Constant Contact",
+    "toolkit": "constant_contact",
+    "composio_status": "own_app_needed",
+    "badge": "agent_generated",
+    "checked_on": "2026-12-07",
+    "not_found": [
+      {
+        "section": "limited",
+        "what": "Whether Constant Contact warns, caps or throttles outside users before any review, and how long registration takes",
+        "checked": [
+          "https://developer.constantcontact.com/api_guide/getting_started.html",
+          "https://developer.constantcontact.com/api_guide/auth_overview.html"
+        ]
+      },
+      {
+        "section": "unlimited",
+        "what": "Any production review, verification or security assessment for outside users, its cost or its timing",
+        "checked": [
+          "https://developer.constantcontact.com/api_guide/getting_started.html",
+          "https://developer.constantcontact.com/api_guide/scopes.html"
+        ]
+      },
+      {
+        "section": "listing",
+        "what": "Whether listing in a Constant Contact marketplace is required, and its process",
+        "checked": [
+          "https://developer.constantcontact.com/api_guide/partners_overview.html"
+        ]
+      },
+      {
+        "section": "customer_approval",
+        "what": "Any customer-side admin approval requirement",
+        "checked": [
+          "https://developer.constantcontact.com/api_guide/auth_overview.html"
+        ]
+      },
+      {
+        "section": "requirements",
+        "what": "Domain verification, privacy policy, business verification or video requirements",
+        "checked": [
+          "https://developer.constantcontact.com/api_guide/getting_started.html"
+        ]
+      },
+      {
+        "section": "composio",
+        "what": "The default scopes Composio requests and the redirect URI. The fetched toolkit page was truncated before any auth config section.",
+        "checked": [
+          "https://docs.composio.dev/toolkits/constant_contact.md"
+        ]
+      },
+      {
+        "section": "upcoming",
+        "what": "Dated upcoming changes to the OAuth app program",
+        "checked": [
+          "https://developer.constantcontact.com/api_guide/auth_overview.html"
+        ]
+      }
+    ],
+    "field_notes": [],
+    "official_domains": [
+      "developer.constantcontact.com",
+      "v3.developer.constantcontact.com",
+      "authz.constantcontact.com",
+      "api.cc.email",
+      "docs.composio.dev"
+    ],
+    "run": {
+      "model": "claude-sonnet-5-5",
+      "cost_usd": 0.15443679999999999,
+      "seconds": 32.2
+    }
+  },
+  "body": {
+    "summary": {
+      "text": "Constant Contact V3 apps are self-serve: V3 integrations use OAuth2, and a third-party guide says you get an API key and client secret immediately with no partner application.",
+      "level": "unverified",
+      "sources": [
+        {
+          "url": "https://developer.constantcontact.com/api_guide/getting_started.html",
+          "quote": "**Applications that integrate with Constant Contact using the V3 API, must use the OAuth2 authorization protocol** to securely authenticate a **Consta..."
+        }
+      ],
+      "checked_on": "2026-12-07",
+      "verify": "downgraded"
+    },
+    "tracks": [
+      {
+        "name": "Standard V3 app (multi-user)",
+        "scopes": [
+          "account_read",
+          "account_update",
+          "contact_data",
+          "campaign_data",
+          "offline_access"
+        ],
+        "difficulty": "self_serve",
+        "cost_to_unlimited": "none",
+        "stages": {
+          "own_account": {
+            "band": "minutes",
+            "time": {
+              "text": "No review: a third-party guide says you register an app with your existing login and get a key and secret immediately.",
+              "level": "community",
+              "sources": [
+                {
+                  "url": "https://www.usecarly.com/blog/constant-contact-ai/",
+                  "quote": "Register an application in My Applications on the developer portal using your existing Constant Contact login. You get an API key and client secret im..."
+                }
+              ],
+              "checked_on": "2026-12-07",
+              "verify": "confirmed"
+            },
+            "conditions": []
+          },
+          "limited": {
+            "band": "not_applicable",
+            "time": {
+              "text": "No separate limited stage is shown: users outside your organisation can authorize a standard key, and the documented cap is on rate.",
+              "level": "docs",
+              "sources": [
+                {
+                  "url": "https://v2.developer.constantcontact.com/v2-api-keys.html",
+                  "quote": "- **DON'T** Do NOT create a unique API Key for each user. Each API Key can and should be used for multiple Constant Contact accounts.\n\n"
+                }
+              ],
+              "checked_on": "2026-12-07",
+              "verify": "unreachable"
+            },
+            "conditions": [
+              {
+                "text": "A third-party guide says the standard key allows 10,000 requests per day and 4 per second.",
+                "level": "community",
+                "sources": [
+                  {
+                    "url": "https://www.usecarly.com/blog/constant-contact-ai/",
+                    "quote": "The ceiling is 10,000 requests per day and 4 per second on a standard key.\n\n"
+                  }
+                ],
+                "checked_on": "2026-12-07",
+                "verify": "confirmed"
+              },
+              {
+                "text": "A third-party guide says exceeding the daily quota returns a 429 with error_key quota_exceeded, and exceeding the per-second rate returns a 429 with error_key throttled.",
+                "level": "community",
+                "sources": [
+                  {
+                    "url": "https://rollout.com/integration-guides/constant-contact/api-essentials",
+                    "quote": "Error responses:\n  - Exceeding the daily quota returns a 429 error with \"error\\_key\": \"quota\\_exceeded\" \\[1\\]\n  - Exceeding the per-second rate return..."
+                  }
+                ],
+                "checked_on": "2026-12-07",
+                "verify": "confirmed"
+              }
+            ]
+          },
+          "unlimited": {
+            "band": "minutes",
+            "time": {
+              "text": "No review: a third-party guide says no partner application is needed to get the key, and the only documented limit on outside users is the rate limit.",
+              "level": "unverified",
+              "sources": [
+                {
+                  "url": "https://www.usecarly.com/blog/constant-contact-ai/",
+                  "quote": "The ceiling is 10,000 requests per day and 4 per second on a standard key.\n\n"
+                }
+              ],
+              "checked_on": "2026-12-07",
+              "verify": "downgraded"
+            },
+            "conditions": []
+          }
+        },
+        "traction_gate": []
+      }
+    ],
+    "composio": {
+      "today": {
+        "text": "Composio has no managed OAuth for Constant Contact, so create your own OAuth app and use it in an auth config.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/constant_contact.md",
+            "quote": "---\ncanonical_url: \"https://docs.composio.dev/toolkits/constant_contact\"\nmarkdown_url: \"https://docs.composio.dev/toolkits/constant_contact.md\"\nproduct: \"platform\"\nversion: null\nlast_updated: null\n---\n\n# Constant Contact\n\nEmail marketing and automation platform for small businesses\n\n- **Category:** marketing\n- **Auth:** OAUTH2\n- **Composio-managed OAuth available?** No\n- **Tools:** 99\n- **Triggers:** 0\n- **Slug:** `CONSTANT_CONTACT`\n- **Version:** 20261123_00\n\n## Tools\n\n### Add Account Email Address\n\n**Slug:** `CONSTANT_CONTACT_ADD_ACCOUNT_EMAIL_ADDRESS`\n\nAdd a new email address to a Constant Contact account. "
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      "move_when": {
+        "text": "There is no managed app to move off, so you need your own OAuth app from the start.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/constant_contact.md",
+            "quote": "---\ncanonical_url: \"https://docs.composio.dev/toolkits/constant_contact\"\nmarkdown_url: \"https://docs.composio.dev/toolkits/constant_contact.md\"\nproduct: \"platform\"\nversion: null\nlast_updated: null\n---\n\n# Constant Contact\n\nEmail marketing and automation platform for small businesses\n\n- **Category:** marketing\n- **Auth:** OAUTH2\n- **Composio-managed OAuth available?** No\n- **Tools:** 99\n- **Triggers:** 0\n- **Slug:** `CONSTANT_CONTACT`\n- **Version:** 20261123_00\n\n## Tools\n\n### Add Account Email Address\n\n**Slug:** `CONSTANT_CONTACT_ADD_ACCOUNT_EMAIL_ADDRESS`\n\nAdd a new email address to a Constant Contact account. "
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "downgraded"
+      },
+      "own_vs_managed": {
+        "text": "Composio has no managed OAuth app for Constant Contact, so your own app is the only option.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/constant_contact.md",
+            "quote": "---\ncanonical_url: \"https://docs.composio.dev/toolkits/constant_contact\"\nmarkdown_url: \"https://docs.composio.dev/toolkits/constant_contact.md\"\nproduct: \"platform\"\nversion: null\nlast_updated: null\n---\n\n# Constant Contact\n\nEmail marketing and automation platform for small businesses\n\n- **Category:** marketing\n- **Auth:** OAUTH2\n- **Composio-managed OAuth available?** No\n- **Tools:** 99\n- **Triggers:** 0\n- **Slug:** `CONSTANT_CONTACT`\n- **Version:** 20261123_00\n\n## Tools\n\n### Add Account Email Address\n\n**Slug:** `CONSTANT_CONTACT_ADD_ACCOUNT_EMAIL_ADDRESS`\n\nAdd a new email address to a Constant Contact account. "
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "downgraded"
+      }
+    },
+    "cost": [
+      {
+        "text": "A third-party guide says all active account types, including trial accounts, have free access to the API.",
+        "level": "community",
+        "sources": [
+          {
+            "url": "https://rollout.com/integration-guides/constant-contact/api-essentials",
+            "quote": "Additional details:\n  - The daily limit resets each day at UTC 00:00:00 \\[1\\]\n\n- There are also rate limits on specific endpoints to prevent abuse \\[1..."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "A third-party guide says the Technology Partner program for higher rate limits is free but needs approval.",
+        "level": "community",
+        "sources": [
+          {
+            "url": "https://rollout.com/integration-guides/constant-contact/api-essentials",
+            "quote": "Rate Limits and other limitations: Increasing limits: To get higher limits, **you can apply to become a Technology Partner**, which is free but requir..."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "unreachable"
+      }
+    ],
+    "listing": [
+      {
+        "text": "You cannot access partner endpoints until the partner management team approves your technology partner account and support creates or converts your account and registers your API key.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://developer.constantcontact.com/api_guide/partners_overview.html",
+            "quote": "Step 3: **Get Your App API key and Partner Credentials**\n\nAlthough you can begin using your new or existing developer account to get access to standar..."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      }
+    ],
+    "customer_approval": [],
+    "steps": [
+      {
+        "actor": "you",
+        "stage": "own_account",
+        "time": "minutes",
+        "claim": {
+          "text": "Click New Application and enter the name shown to users when they are asked to grant access.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://developer.constantcontact.com/api_guide/getting_started.html",
+              "quote": "Click **New Application**.\n"
+            },
+            {
+              "url": "https://developer.constantcontact.com/api_guide/getting_started.html",
+              "quote": "In the **New Application** dialog box, enter the name to use to identify your application to Constant Contact users. "
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "own_account",
+        "time": "minutes",
+        "claim": {
+          "text": "Choose an OAuth2 setting: Authorization Code and Implicit Flow, PKCE Flow, or Device Authorization Flow.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://developer.constantcontact.com/api_guide/getting_started.html",
+              "quote": "- **Authorization Code Flow and Implicit Flow**\n  - **Proof Key for Code Exchange (PKCE) Flow**\n  - **Device Authorization Flow**\n\n7. "
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "own_account",
+        "time": "minutes",
+        "claim": {
+          "text": "If the flow needs a client secret, click Generate Client Secret; it appears only once.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://developer.constantcontact.com/api_guide/getting_started.html",
+              "quote": "If the authentication method you use requires a client secret to use to authenticate requests made to the Authorization Server, click **Generate Clien..."
+            },
+            {
+              "url": "https://developer.constantcontact.com/api_guide/getting_started.html",
+              "quote": "The secret only appears once, when you first request to generate it.\n\n"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "unlimited",
+        "time": "minutes",
+        "claim": {
+          "text": "Include offline_access if you need a refresh token in the Authorization Code and PKCE flows.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://v3.developer.constantcontact.com/api_guide/auth_overview.html",
+              "quote": "The offline_access scope is required to get a refresh token for Authorization Code and PKCE OAuth2 flows.\n\n"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      }
+    ],
+    "requirements": [],
+    "gotchas": [
+      {
+        "text": "Clicking Generate Secret in an OAuth2 server flow app invalidates the current secret, so you must update the app.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://developer.constantcontact.com/api_guide/partners_reg_creds.html",
+            "quote": "**Note**: If your app uses the OAuth2.0 server flow, clicking **Generate Secret** invalidates your current app secret and requires that you update you..."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "Creating new v2 API keys is no longer supported, so use the V3 portal.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://v2.developer.constantcontact.com/",
+            "quote": "**Creating new v2 API keys is no longer supported**.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "The V3 API returns a 403 error when you call an endpoint without the correct scope.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://developer.constantcontact.com/api_guide/scopes.html",
+            "quote": "… The V3 API returns a 403 error when you attempt to access an endpoint that you do not have the correct scopes to use.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "The account owner or authorized user must either grant all of your scopes or decline access.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://v3.developer.constantcontact.com/api_guide/auth_overview.html",
+            "quote": "The account owner or authorized user must either grant access to all of your scopes or decline access to your application.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "A third-party guide says webhooks are partner-gated.",
+        "level": "community",
+        "sources": [
+          {
+            "url": "https://www.usecarly.com/blog/constant-contact-ai/",
+            "quote": "First, **webhooks are partner-gated** — they exist, they’re centered on billing and account events, and an ordinary customer can’t set one up.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      }
+    ],
+    "upcoming": [],
+    "blockers": [],
+    "agent_can": []
+  }
+}

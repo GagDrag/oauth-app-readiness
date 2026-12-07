@@ -1,0 +1,591 @@
+{
+  "meta": {
+    "schema_version": 1,
+    "slug": "discord",
+    "app": "Discord",
+    "toolkit": "discord",
+    "composio_status": "managed",
+    "badge": "agent_generated",
+    "checked_on": "2026-12-07",
+    "not_found": [
+      {
+        "section": "composio",
+        "what": "The exact default scope list Composio requests, the redirect URI and the auth config details were not in the fetched part of the toolkit page, which was cut off.",
+        "checked": [
+          "https://docs.composio.dev/toolkits/discord.md"
+        ]
+      },
+      {
+        "section": "own_account",
+        "what": "The own_account stage was not described in the official docs I read, including how long it takes to start.",
+        "checked": [
+          "https://docs.discord.com/developers/platform/oauth2-and-permissions",
+          "https://docs.discord.com/developers/topics/oauth2"
+        ]
+      },
+      {
+        "section": "cost",
+        "what": "Verification cost and review turnaround time were not stated on the official pages I read.",
+        "checked": [
+          "https://support-dev.discord.com/hc/en-us/articles/23926564536471-How-Do-I-Get-My-App-Verified"
+        ]
+      },
+      {
+        "section": "customer_approval",
+        "what": "Official docs on whether a server admin must approve the app were not found. The bot or guild install flow normally needs Manage Server permission, but I did not confirm that in an official source.",
+        "checked": [
+          "https://docs.discord.com/developers/platform/oauth2-and-permissions"
+        ]
+      },
+      {
+        "section": "agent_can",
+        "what": "No official Discord API or CLI for creating an OAuth app or submitting verification was found.",
+        "checked": [
+          "https://docs.discord.com/developers/topics/oauth2",
+          "https://support-dev.discord.com/hc/en-us/articles/23926564536471-How-Do-I-Get-My-App-Verified"
+        ]
+      },
+      {
+        "section": "steps",
+        "what": "The time from app creation to first outside user connecting, and the review time, were not found.",
+        "checked": [
+          "https://support-dev.discord.com/hc/en-us/articles/23926564536471-How-Do-I-Get-My-App-Verified"
+        ]
+      }
+    ],
+    "field_notes": [],
+    "official_domains": [
+      "docs.discord.com",
+      "support-dev.discord.com",
+      "discord.com",
+      "docs.composio.dev"
+    ],
+    "run": {
+      "model": "claude-sonnet-5-5",
+      "cost_usd": 0.1961058,
+      "seconds": 39
+    }
+  },
+  "body": {
+    "summary": {
+      "text": "Discord's own OAuth app needs a verification review to go past 100 servers. The review time is not stated, so unknown. Composio-managed OAuth is available today.",
+      "level": "unverified",
+      "sources": [
+        {
+          "url": "https://docs.composio.dev/toolkits/discord.md",
+          "quote": "- **Category:** team chat\n- **Auth:** OAUTH2\n- **Composio-managed OAuth available?** Yes\n- **Tools:** 28\n- **Triggers:** 1\n- **Slug:** `DISCORD`\n- **Version:** 20261116_00\n\n## Tools\n\n### Consume Entitlement (Deprecated)\n\n**Slug:** `DISCORD_CONSUME_ENTITLEMENT`\n\nDeprecated: Consumes an entitlement for an application. "
+        },
+        {
+          "url": "https://support-dev.discord.com/hc/en-us/articles/23926564536471-How-Do-I-Get-My-App-Verified",
+          "quote": "Verification is required for your app to scale past 100 servers.\n\n"
+        }
+      ],
+      "checked_on": "2026-12-07",
+      "verify": "downgraded"
+    },
+    "tracks": [
+      {
+        "name": "User OAuth2 app (multi-user)",
+        "scopes": [
+          "identify",
+          "email",
+          "guilds",
+          "guilds.join",
+          "connections",
+          "applications.commands"
+        ],
+        "difficulty": "heavy_review",
+        "cost_to_unlimited": "unknown",
+        "stages": {
+          "own_account": {
+            "band": "unknown",
+            "time": {
+              "text": "unknown",
+              "level": "unverified",
+              "sources": [],
+              "checked_on": "2026-12-07",
+              "verify": "no_source"
+            },
+            "conditions": []
+          },
+          "limited": {
+            "band": "unknown",
+            "time": {
+              "text": "unknown",
+              "level": "unverified",
+              "sources": [],
+              "checked_on": "2026-12-07",
+              "verify": "no_source"
+            },
+            "conditions": [
+              {
+                "text": "A third-party source says an unverified app is capped at 100 guilds and gets error 30001 when added beyond that.",
+                "level": "community",
+                "sources": [
+                  {
+                    "url": "https://www.conferbot.com/limits/discord",
+                    "quote": "| docs ↗ |\n| Unverified app guild cap | 100 guilds | Error 30001 Maximum number of guilds reached (100) is returned when an unverified app is added be..."
+                  }
+                ],
+                "checked_on": "2026-12-07",
+                "verify": "confirmed"
+              },
+              {
+                "text": "A third-party guide says an unverified bot at 100 servers is blocked from joining new servers, and existing servers keep working.",
+                "level": "community",
+                "sources": [
+                  {
+                    "url": "https://trydock.ai/templates/build-a-discord-bot/steps",
+                    "quote": "- On approval: Privileged Intents go through automatically + the 100-server cap lifts\n\n- If you reach 100 servers UNVERIFIED, all NEW server adds are ..."
+                  }
+                ],
+                "checked_on": "2026-12-07",
+                "verify": "unreachable"
+              }
+            ]
+          },
+          "unlimited": {
+            "band": "unknown",
+            "time": {
+              "text": "unknown",
+              "level": "unverified",
+              "sources": [],
+              "checked_on": "2026-12-07",
+              "verify": "no_source"
+            },
+            "conditions": [
+              {
+                "text": "Discord's support article says verification is required for an app to scale past 100 servers.",
+                "level": "docs",
+                "sources": [
+                  {
+                    "url": "https://support-dev.discord.com/hc/en-us/articles/23926564536471-How-Do-I-Get-My-App-Verified",
+                    "quote": "Verification is required for your app to scale past 100 servers.\n\n"
+                  }
+                ],
+                "checked_on": "2026-12-07",
+                "verify": "unreachable"
+              },
+              {
+                "text": "The team owner must verify their identity through Stripe.",
+                "level": "docs",
+                "sources": [
+                  {
+                    "url": "https://support-dev.discord.com/hc/en-us/articles/23926564536471-How-Do-I-Get-My-App-Verified",
+                    "quote": "The most noteworthy requirement is that the owner of the development team which owns the app will need to verify their identity through Stripe, our id..."
+                  },
+                  {
+                    "url": "https://support-dev.discord.com/hc/en-us/articles/23926564536471-How-Do-I-Get-My-App-Verified",
+                    "quote": "You may be asked to periodically reverify your id with stripe.\n\n"
+                  }
+                ],
+                "checked_on": "2026-12-07",
+                "verify": "unreachable"
+              },
+              {
+                "text": "The app must belong to a Developer Team.",
+                "level": "docs",
+                "sources": [
+                  {
+                    "url": "https://support-dev.discord.com/hc/en-us/articles/6275923204375-Bot-Verification-FAQ-for-Parents-Legal-Guardians-and-Other-Sponsors",
+                    "quote": "### Creating a Developer Team\nFirst, the bot needing verification will need to be part of a Developer Team. This is a requirement for verification.\n\n"
+                  },
+                  {
+                    "url": "https://support-dev.discord.com/hc/en-us/articles/6276106082583-An-Update-on-Verifications-for-Users-Under-16",
+                    "quote": "However, the individual who applies to verify your bot will need to be 16 or over.\n\n"
+                  }
+                ],
+                "checked_on": "2026-12-07",
+                "verify": "unreachable"
+              }
+            ]
+          }
+        },
+        "traction_gate": [
+          {
+            "text": "A third-party source says that since 10 June 2026 privileged-intent review starts at 10,000 unique users, and App Verification at 100 servers is a separate process.",
+            "level": "community",
+            "sources": [
+              {
+                "url": "https://space-node.net/blog/discord-gateway-intents-message-content-2026",
+                "quote": "# Discord Privileged Intents and MESSAGE\\_CONTENT in 2026\nDiscord privileged intents in 2026: since 10 June review starts at 10,000 users instead of 1..."
+              },
+              {
+                "url": "https://space-node.net/blog/discord-gateway-intents-message-content-2026",
+                "quote": "**App Verification and intent review are separate processes."
+              }
+            ],
+            "checked_on": "2026-12-07",
+            "verify": "confirmed"
+          }
+        ]
+      }
+    ],
+    "composio": {
+      "today": {
+        "text": "Use the Composio-managed OAuth for Discord today. Composio lists Discord with OAUTH2 auth and says managed OAuth is available.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/discord.md",
+            "quote": "- **Category:** team chat\n- **Auth:** OAUTH2\n- **Composio-managed OAuth available?** Yes\n- **Tools:** 28\n- **Triggers:** 1\n- **Slug:** `DISCORD`\n- **Version:** 20261116_00\n\n## Tools\n\n### Consume Entitlement (Deprecated)\n\n**Slug:** `DISCORD_CONSUME_ENTITLEMENT`\n\nDeprecated: Consumes an entitlement for an application. "
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      "move_when": {
+        "text": "Move to your own app when you need your own branding or your own verification, or when you pass 100 servers and have verified the app.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://support-dev.discord.com/hc/en-us/articles/23926564536471-How-Do-I-Get-My-App-Verified",
+            "quote": "Verification is required for your app to scale past 100 servers.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "unreachable"
+      },
+      "own_vs_managed": {
+        "text": "Your own app is not clearly better: it adds a verification review with no stated time. Moving off the managed app forces every user to reconnect. When you set up the auth config, use the default redirect URI from the auth fields on Composio's toolkit page and confirm the auth config form shows the same one.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://support-dev.discord.com/hc/en-us/articles/23926564536471-How-Do-I-Get-My-App-Verified",
+            "quote": "Verification is required for your app to scale past 100 servers.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "unreachable"
+      }
+    },
+    "cost": [],
+    "listing": [
+      {
+        "text": "App Directory listing is optional. It needs a verified app first, then enabling Discovery in the Developer Portal.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://support-dev.discord.com/hc/en-us/articles/9405344459415-App-Directory-FAQ-for-Developers",
+            "quote": "The first step is to get your app verified. "
+          },
+          {
+            "url": "https://support-dev.discord.com/hc/en-us/articles/9405344459415-App-Directory-FAQ-for-Developers",
+            "quote": "Then, in the Developer Portal, click “Discovery Status” under **Discovery**. You will see an “Enable Discovery” button. "
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "unreachable"
+      },
+      {
+        "text": "The App Directory requires a publicly hosted Privacy Policy and Terms of Service.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://support-dev.discord.com/hc/en-us/articles/9405344459415-App-Directory-FAQ-for-Developers",
+            "quote": "A Privacy Policy and Terms of Service are required for apps on the App Directory, and must be publicly hosted on the web. "
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "unreachable"
+      }
+    ],
+    "customer_approval": [],
+    "steps": [
+      {
+        "actor": "you",
+        "stage": "own_account",
+        "time": "unknown",
+        "claim": {
+          "text": "Create the app in the Developer Portal web console, which a human must do.",
+          "level": "unverified",
+          "sources": [
+            {
+              "url": "https://space-node.net/blog/discord-gateway-intents-message-content-2026",
+              "quote": "You do it from the App Verification tab in the Developer Portal, which shows a checklist, and the owner of the team that owns the app has to verify th..."
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "downgraded"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "limited",
+        "time": "unknown",
+        "claim": {
+          "text": "A third-party guide says Discord starts showing a verification banner in the Developer Portal at about 75 servers.",
+          "level": "community",
+          "sources": [
+            {
+              "url": "https://trydock.ai/templates/build-a-discord-bot/steps",
+              "quote": "At ~75 servers Discord starts surfacing the Verification banner in the Developer Portal.\n\n"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "unreachable"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "unlimited",
+        "time": "unknown",
+        "claim": {
+          "text": "The team owner verifies their identity through Stripe.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://support-dev.discord.com/hc/en-us/articles/23926564536471-How-Do-I-Get-My-App-Verified",
+              "quote": "The most noteworthy requirement is that the owner of the development team which owns the app will need to verify their identity through Stripe, our id..."
+            },
+            {
+              "url": "https://support-dev.discord.com/hc/en-us/articles/23926564536471-How-Do-I-Get-My-App-Verified",
+              "quote": "You may be asked to periodically reverify your id with stripe.\n\n"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "unreachable"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "unlimited",
+        "time": "unknown",
+        "claim": {
+          "text": "Click Verify App in the App Verification tab once the checklist is complete.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://support-dev.discord.com/hc/en-us/articles/23926564536471-How-Do-I-Get-My-App-Verified",
+              "quote": "In the **developer portal**, under the Application that you wish to verify, you will see a tab labeled “App Verification.” "
+            },
+            {
+              "url": "https://support-dev.discord.com/hc/en-us/articles/23926564536471-How-Do-I-Get-My-App-Verified",
+              "quote": "Once you meet all of these requirements, you will be able to click the “Verify App” button, and that is that!\n\n"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "unreachable"
+        }
+      },
+      {
+        "actor": "wait",
+        "stage": "unlimited",
+        "time": "unknown",
+        "claim": {
+          "text": "Verification is required to scale past 100 servers.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://support-dev.discord.com/hc/en-us/articles/23926564536471-How-Do-I-Get-My-App-Verified",
+              "quote": "Verification is required for your app to scale past 100 servers.\n\n"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "unreachable"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "listing",
+        "time": "unknown",
+        "claim": {
+          "text": "Optionally enable Discovery for the App Directory after verification.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://support-dev.discord.com/hc/en-us/articles/9405344459415-App-Directory-FAQ-for-Developers",
+              "quote": "The first step is to get your app verified. "
+            },
+            {
+              "url": "https://support-dev.discord.com/hc/en-us/articles/9405344459415-App-Directory-FAQ-for-Developers",
+              "quote": "Then, in the Developer Portal, click “Discovery Status” under **Discovery**. You will see an “Enable Discovery” button. "
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "unreachable"
+        }
+      }
+    ],
+    "requirements": [
+      {
+        "item": "Developer Team",
+        "need": "required",
+        "claim": {
+          "text": "The app must belong to a Developer Team.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://support-dev.discord.com/hc/en-us/articles/6275923204375-Bot-Verification-FAQ-for-Parents-Legal-Guardians-and-Other-Sponsors",
+              "quote": "### Creating a Developer Team\nFirst, the bot needing verification will need to be part of a Developer Team. This is a requirement for verification.\n\n"
+            },
+            {
+              "url": "https://support-dev.discord.com/hc/en-us/articles/6276106082583-An-Update-on-Verifications-for-Users-Under-16",
+              "quote": "However, the individual who applies to verify your bot will need to be 16 or over.\n\n"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "unreachable"
+        }
+      },
+      {
+        "item": "Stripe identity verification",
+        "need": "required",
+        "claim": {
+          "text": "The team owner must verify their identity through Stripe, and may be asked to re-verify periodically.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://support-dev.discord.com/hc/en-us/articles/23926564536471-How-Do-I-Get-My-App-Verified",
+              "quote": "The most noteworthy requirement is that the owner of the development team which owns the app will need to verify their identity through Stripe, our id..."
+            },
+            {
+              "url": "https://support-dev.discord.com/hc/en-us/articles/23926564536471-How-Do-I-Get-My-App-Verified",
+              "quote": "You may be asked to periodically reverify your id with stripe.\n\n"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "unreachable"
+        }
+      },
+      {
+        "item": "Applicant age and ID",
+        "need": "required",
+        "claim": {
+          "text": "The person who applies must be 16 or older with a qualifying ID.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://support-dev.discord.com/hc/en-us/articles/6275923204375-Bot-Verification-FAQ-for-Parents-Legal-Guardians-and-Other-Sponsors",
+              "quote": "### Creating a Developer Team\nFirst, the bot needing verification will need to be part of a Developer Team. This is a requirement for verification.\n\n"
+            },
+            {
+              "url": "https://support-dev.discord.com/hc/en-us/articles/6276106082583-An-Update-on-Verifications-for-Users-Under-16",
+              "quote": "However, the individual who applies to verify your bot will need to be 16 or over.\n\n"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "unreachable"
+        }
+      },
+      {
+        "item": "Written application for intents and commands",
+        "need": "depends",
+        "claim": {
+          "text": "A third-party guide says verification also involves a written application explaining each privileged intent and each potentially dangerous command.",
+          "level": "community",
+          "sources": [
+            {
+              "url": "https://trydock.ai/templates/build-a-discord-bot/steps",
+              "quote": "Verification = ID verification (Stripe Identity flow) + a written application explaining each Privileged Intent + each potentially-dangerous command.\n..."
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "unreachable"
+        }
+      },
+      {
+        "item": "Privacy Policy and Terms of Service",
+        "need": "depends",
+        "claim": {
+          "text": "The App Directory requires a publicly hosted Privacy Policy and Terms of Service.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://support-dev.discord.com/hc/en-us/articles/9405344459415-App-Directory-FAQ-for-Developers",
+              "quote": "A Privacy Policy and Terms of Service are required for apps on the App Directory, and must be publicly hosted on the web. "
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "unreachable"
+        }
+      }
+    ],
+    "gotchas": [
+      {
+        "text": "Transferring a verified app to a team without a verified identity makes the app unverified.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://support-dev.discord.com/hc/en-us/articles/43187479884951-Self-Serve-Verified-Ownership-Transfers",
+            "quote": "Otherwise, the app becomes unverified and must complete the applicable verification process under the team’s ownership. "
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "Third-party sources conflict on the verification trigger: one says 75 servers, others say 100 servers, and Discord's own article says 100.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://buildprivacypolicy.com/resources/discord-bot-privacy-policy/",
+            "quote": "** Required once a bot reaches **75 servers** (Discord lowered this threshold from 100 servers in its 2024 policy update).\n\n"
+          },
+          {
+            "url": "https://support-dev.discord.com/hc/en-us/articles/23926564536471-How-Do-I-Get-My-App-Verified",
+            "quote": "Verification is required for your app to scale past 100 servers.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "unreachable"
+      },
+      {
+        "text": "A third-party source says the Developer Portal still shows the old 100-server note beside the privileged intent toggles.",
+        "level": "community",
+        "sources": [
+          {
+            "url": "https://buildprivacypolicy.com/resources/discord-bot-privacy-policy/",
+            "quote": "Each carries the same portal note: \"**If your bot is in 100 or more servers, this will require verification and approval**.\"\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "Several Composio Discord tools are deprecated for OAuth2 user connections because they need a bot token, and a separate DiscordBot connection exists for them.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/discord.md",
+            "quote": "This endpoint requires a bot token; use DISCORDBOT_LEAVE_GUILD with a DiscordBot connection.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "downgraded"
+      }
+    ],
+    "upcoming": [
+      {
+        "date": "June 10, 2026",
+        "claim": {
+          "text": "A third-party source says the user-based privileged-intent review rules took effect on June 10, 2026.",
+          "level": "community",
+          "sources": [
+            {
+              "url": "https://squarecloud.app/en/learning/bots/discord-privileged-intents",
+              "quote": "The user-based review rules took effect on June 10, 2026 and replaced the old 100-server rule for privileged intents, so check the official page befor..."
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "unreachable"
+        }
+      }
+    ],
+    "blockers": [
+      {
+        "text": "Verification, identity checks and app creation are done in the Developer Portal web console, so a human must do them.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://space-node.net/blog/discord-gateway-intents-message-content-2026",
+            "quote": "You do it from the App Verification tab in the Developer Portal, which shows a checklist, and the owner of the team that owns the app has to verify th..."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "downgraded"
+      }
+    ],
+    "agent_can": []
+  }
+}

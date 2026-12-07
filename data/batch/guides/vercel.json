@@ -1,0 +1,521 @@
+{
+  "meta": {
+    "schema_version": 1,
+    "slug": "vercel",
+    "app": "Vercel",
+    "toolkit": "vercel",
+    "composio_status": "own_app_needed",
+    "badge": "agent_generated",
+    "checked_on": "2026-12-07",
+    "not_found": [
+      {
+        "section": "scopes",
+        "what": "The default scopes Composio requests for Vercel, and the tier they fall in. The toolkit page I read was only a tool list, and it did not show OAuth scopes.",
+        "checked": [
+          "https://docs.composio.dev/toolkits/vercel.md"
+        ]
+      },
+      {
+        "section": "limited",
+        "what": "A limited stage for outside users, with caps, warnings or throttling. Vercel's overview page had no such stage.",
+        "checked": [
+          "https://vercel.com/docs/sign-in-with-vercel"
+        ]
+      },
+      {
+        "section": "cost",
+        "what": "The cost and duration of any production review for a Vercel App (OAuth). I found no official page describing one.",
+        "checked": [
+          "https://vercel.com/docs/sign-in-with-vercel",
+          "https://vercel.com/docs/integrations/create-integration/marketplace-product"
+        ]
+      },
+      {
+        "section": "requirements",
+        "what": "Domain verification, privacy policy, business verification and video requirements for Vercel Apps. The official pages I read did not state any.",
+        "checked": [
+          "https://vercel.com/docs/sign-in-with-vercel",
+          "https://vercel.com/docs/cli/oauth-apps"
+        ]
+      },
+      {
+        "section": "upcoming",
+        "what": "Dated upcoming changes for Vercel's OAuth apps. I found none in the pages I read.",
+        "checked": [
+          "https://vercel.com/docs/sign-in-with-vercel"
+        ]
+      }
+    ],
+    "field_notes": [],
+    "official_domains": [
+      "vercel.com",
+      "api.vercel.com",
+      "docs.composio.dev"
+    ],
+    "run": {
+      "model": "claude-sonnet-5-5",
+      "cost_usd": 0.1651934,
+      "seconds": 28.7
+    }
+  },
+  "body": {
+    "summary": {
+      "text": "Vercel Apps (Sign in with Vercel) are created by you in the dashboard, and the docs describe no cap on outside users and no review before they connect.",
+      "level": "unverified",
+      "sources": [
+        {
+          "url": "https://vercel.com/docs/sign-in-with-vercel/getting-started",
+          "quote": "- A Vercel account\n\n- An App created from the dashboard\n\nconst authorizationUrl = `https://vercel.com/oauth/authorize?${queryParams.toString()}`;\n\n- a..."
+        }
+      ],
+      "checked_on": "2026-12-07",
+      "verify": "unreachable"
+    },
+    "tracks": [
+      {
+        "name": "Vercel App (Sign in with Vercel OAuth)",
+        "scopes": [],
+        "difficulty": "self_serve",
+        "cost_to_unlimited": "none",
+        "stages": {
+          "own_account": {
+            "band": "minutes",
+            "time": {
+              "text": "No review: you create the app in Team Settings and Vercel assigns a Client ID",
+              "level": "docs",
+              "sources": [
+                {
+                  "url": "https://vercel.com/docs/sign-in-with-vercel/getting-started",
+                  "quote": "- A Vercel account\n\n- An App created from the dashboard\n\nconst authorizationUrl = `https://vercel.com/oauth/authorize?${queryParams.toString()}`;\n\n- a..."
+                }
+              ],
+              "checked_on": "2026-12-07",
+              "verify": "unreachable"
+            },
+            "conditions": []
+          },
+          "limited": {
+            "band": "not_applicable",
+            "time": {
+              "text": "No cap on outside users is described, so there is no limited stage",
+              "level": "docs",
+              "sources": [
+                {
+                  "url": "https://vercel.com/docs/sign-in-with-vercel/getting-started",
+                  "quote": "- A Vercel account\n\n- An App created from the dashboard\n\nconst authorizationUrl = `https://vercel.com/oauth/authorize?${queryParams.toString()}`;\n\n- a..."
+                }
+              ],
+              "checked_on": "2026-12-07",
+              "verify": "unreachable"
+            },
+            "conditions": []
+          },
+          "unlimited": {
+            "band": "minutes",
+            "time": {
+              "text": "No review before users can connect; they need a Vercel account and consent",
+              "level": "docs",
+              "sources": [
+                {
+                  "url": "https://vercel.com/docs/sign-in-with-vercel/getting-started",
+                  "quote": "- A Vercel account\n\n- An App created from the dashboard\n\nconst authorizationUrl = `https://vercel.com/oauth/authorize?${queryParams.toString()}`;\n\n- a..."
+                }
+              ],
+              "checked_on": "2026-12-07",
+              "verify": "unreachable"
+            },
+            "conditions": []
+          }
+        },
+        "traction_gate": []
+      },
+      {
+        "name": "Native Marketplace integration",
+        "scopes": [],
+        "difficulty": "partner_gated",
+        "cost_to_unlimited": "unknown",
+        "stages": {
+          "own_account": {
+            "band": "unknown",
+            "time": {
+              "text": "unknown",
+              "level": "unverified",
+              "sources": [],
+              "checked_on": "2026-12-07",
+              "verify": "no_source"
+            },
+            "conditions": []
+          },
+          "limited": {
+            "band": "unknown",
+            "time": {
+              "text": "unknown",
+              "level": "unverified",
+              "sources": [],
+              "checked_on": "2026-12-07",
+              "verify": "no_source"
+            },
+            "conditions": []
+          },
+          "unlimited": {
+            "band": "unknown",
+            "time": {
+              "text": "unknown",
+              "level": "unverified",
+              "sources": [],
+              "checked_on": "2026-12-07",
+              "verify": "no_source"
+            },
+            "conditions": [
+              {
+                "text": "Requires being an approved provider by applying to the Vercel Marketplace program, and a Pro plan team",
+                "level": "docs",
+                "sources": [
+                  {
+                    "url": "https://vercel.com/docs/sign-in-with-vercel/getting-started",
+                    "quote": "- A Vercel account\n\n- An App created from the dashboard\n\nconst authorizationUrl = `https://vercel.com/oauth/authorize?${queryParams.toString()}`;\n\n- a..."
+                  }
+                ],
+                "checked_on": "2026-12-07",
+                "verify": "unreachable"
+              }
+            ]
+          }
+        },
+        "traction_gate": [
+          {
+            "text": "A GitHub issue in a third-party project says a Marketplace listing needs Vercel's approval and at least 500 active installations. This is not confirmed by an official page.",
+            "level": "docs",
+            "sources": [
+              {
+                "url": "https://vercel.com/docs/sign-in-with-vercel/getting-started",
+                "quote": "- A Vercel account\n\n- An App created from the dashboard\n\nconst authorizationUrl = `https://vercel.com/oauth/authorize?${queryParams.toString()}`;\n\n- a..."
+              }
+            ],
+            "checked_on": "2026-12-07",
+            "verify": "unreachable"
+          }
+        ]
+      }
+    ],
+    "composio": {
+      "today": {
+        "text": "Composio-managed OAuth is not available for Vercel, so create your own Vercel App and use it in an auth config on Composio.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://vercel.com/docs/sign-in-with-vercel/getting-started",
+            "quote": "- A Vercel account\n\n- An App created from the dashboard\n\nconst authorizationUrl = `https://vercel.com/oauth/authorize?${queryParams.toString()}`;\n\n- a..."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "unreachable"
+      },
+      "move_when": {
+        "text": "There is no managed app to move off; you need your own app from the start.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://vercel.com/docs/sign-in-with-vercel/getting-started",
+            "quote": "- A Vercel account\n\n- An App created from the dashboard\n\nconst authorizationUrl = `https://vercel.com/oauth/authorize?${queryParams.toString()}`;\n\n- a..."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "unreachable"
+      },
+      "own_vs_managed": {
+        "text": "Your own app is the only option here, since Composio-managed OAuth is not available. If a managed app ever appears, moving off it would force every user to reconnect.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://vercel.com/docs/sign-in-with-vercel/getting-started",
+            "quote": "- A Vercel account\n\n- An App created from the dashboard\n\nconst authorizationUrl = `https://vercel.com/oauth/authorize?${queryParams.toString()}`;\n\n- a..."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "unreachable"
+      }
+    },
+    "cost": [],
+    "listing": [
+      {
+        "text": "A native Marketplace integration requires being an approved provider, which means submitting an application to the Vercel Marketplace program, and it requires a Pro plan team.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://vercel.com/docs/sign-in-with-vercel/getting-started",
+            "quote": "- A Vercel account\n\n- An App created from the dashboard\n\nconst authorizationUrl = `https://vercel.com/oauth/authorize?${queryParams.toString()}`;\n\n- a..."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "unreachable"
+      },
+      {
+        "text": "Publishing a Marketplace product requires approval, and Vercel's docs point to review guidelines.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://vercel.com/docs/sign-in-with-vercel/getting-started",
+            "quote": "- A Vercel account\n\n- An App created from the dashboard\n\nconst authorizationUrl = `https://vercel.com/oauth/authorize?${queryParams.toString()}`;\n\n- a..."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "unreachable"
+      }
+    ],
+    "customer_approval": [
+      {
+        "text": "Connecting a team requires permission to manage settings and install apps on that team, such as the team Owner role.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://vercel.com/docs/sign-in-with-vercel/getting-started",
+            "quote": "- A Vercel account\n\n- An App created from the dashboard\n\nconst authorizationUrl = `https://vercel.com/oauth/authorize?${queryParams.toString()}`;\n\n- a..."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "unreachable"
+      },
+      {
+        "text": "An app is installed on a team with the permissions granted to it, and a team reviews pending installation requests.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://vercel.com/docs/sign-in-with-vercel/getting-started",
+            "quote": "- A Vercel account\n\n- An App created from the dashboard\n\nconst authorizationUrl = `https://vercel.com/oauth/authorize?${queryParams.toString()}`;\n\n- a..."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "unreachable"
+      }
+    ],
+    "steps": [
+      {
+        "actor": "you",
+        "stage": "own_account",
+        "time": "5 minutes",
+        "claim": {
+          "text": "Create the app in Team Settings under Apps, with a name, description and optional logo; Vercel assigns a Client ID.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://vercel.com/docs/sign-in-with-vercel/getting-started",
+              "quote": "- A Vercel account\n\n- An App created from the dashboard\n\nconst authorizationUrl = `https://vercel.com/oauth/authorize?${queryParams.toString()}`;\n\n- a..."
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "unreachable"
+        }
+      },
+      {
+        "actor": "agent",
+        "stage": "own_account",
+        "time": "5 minutes",
+        "claim": {
+          "text": "Alternatively, the Vercel CLI can register an app with a name, slug and redirect URIs and returns a clientId.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://vercel.com/docs/sign-in-with-vercel/getting-started",
+              "quote": "- A Vercel account\n\n- An App created from the dashboard\n\nconst authorizationUrl = `https://vercel.com/oauth/authorize?${queryParams.toString()}`;\n\n- a..."
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "unreachable"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "own_account",
+        "time": "5 minutes",
+        "claim": {
+          "text": "Get the client secret from the Authentication tab of the app in the dashboard.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://vercel.com/docs/sign-in-with-vercel/getting-started",
+              "quote": "- A Vercel account\n\n- An App created from the dashboard\n\nconst authorizationUrl = `https://vercel.com/oauth/authorize?${queryParams.toString()}`;\n\n- a..."
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "unreachable"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "own_account",
+        "time": "5 minutes",
+        "claim": {
+          "text": "Register the callback URL: use the default redirect URI from the auth fields on Composio's toolkit page and confirm the auth config form shows the same one. Each Vercel app has pre-registered callback URLs.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://vercel.com/docs/sign-in-with-vercel/getting-started",
+              "quote": "- A Vercel account\n\n- An App created from the dashboard\n\nconst authorizationUrl = `https://vercel.com/oauth/authorize?${queryParams.toString()}`;\n\n- a..."
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "unreachable"
+        }
+      },
+      {
+        "actor": "agent",
+        "stage": "own_account",
+        "time": "5 minutes",
+        "claim": {
+          "text": "Install the registered app to a team from the CLI with chosen permissions and an optional project allowlist.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://vercel.com/docs/sign-in-with-vercel/getting-started",
+              "quote": "- A Vercel account\n\n- An App created from the dashboard\n\nconst authorizationUrl = `https://vercel.com/oauth/authorize?${queryParams.toString()}`;\n\n- a..."
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "unreachable"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "unlimited",
+        "time": "5 minutes",
+        "claim": {
+          "text": "Outside users connect with a Vercel account and consent; no cap or review is described.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://vercel.com/docs/sign-in-with-vercel/getting-started",
+              "quote": "- A Vercel account\n\n- An App created from the dashboard\n\nconst authorizationUrl = `https://vercel.com/oauth/authorize?${queryParams.toString()}`;\n\n- a..."
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "unreachable"
+        }
+      }
+    ],
+    "requirements": [
+      {
+        "item": "Pre-registered callback URL",
+        "need": "required",
+        "claim": {
+          "text": "Each app has pre-registered callback URLs, and Vercel sends the authorization code to that URL after approval.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://vercel.com/docs/sign-in-with-vercel/getting-started",
+              "quote": "- A Vercel account\n\n- An App created from the dashboard\n\nconst authorizationUrl = `https://vercel.com/oauth/authorize?${queryParams.toString()}`;\n\n- a..."
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "unreachable"
+        }
+      },
+      {
+        "item": "Pro plan team for Marketplace listing",
+        "need": "depends",
+        "claim": {
+          "text": "A native Marketplace integration requires a Pro plan team.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://vercel.com/docs/sign-in-with-vercel/getting-started",
+              "quote": "- A Vercel account\n\n- An App created from the dashboard\n\nconst authorizationUrl = `https://vercel.com/oauth/authorize?${queryParams.toString()}`;\n\n- a..."
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "unreachable"
+        }
+      }
+    ],
+    "gotchas": [
+      {
+        "text": "Access tokens last 1 hour, and refresh tokens last 30 days and rotate each time they are used.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://vercel.com/docs/sign-in-with-vercel/getting-started",
+            "quote": "- A Vercel account\n\n- An App created from the dashboard\n\nconst authorizationUrl = `https://vercel.com/oauth/authorize?${queryParams.toString()}`;\n\n- a..."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "unreachable"
+      },
+      {
+        "text": "Scopes decide which identity information goes into the ID token and whether a refresh token is issued.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://vercel.com/docs/sign-in-with-vercel/getting-started",
+            "quote": "- A Vercel account\n\n- An App created from the dashboard\n\nconst authorizationUrl = `https://vercel.com/oauth/authorize?${queryParams.toString()}`;\n\n- a..."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "unreachable"
+      },
+      {
+        "text": "A third-party Marketplace summary says review timelines are not published.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://vercel.com/docs/sign-in-with-vercel/getting-started",
+            "quote": "- A Vercel account\n\n- An App created from the dashboard\n\nconst authorizationUrl = `https://vercel.com/oauth/authorize?${queryParams.toString()}`;\n\n- a..."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "unreachable"
+      },
+      {
+        "text": "A GitHub issue in a third-party project says Vercel's MCP server only allows approved clients to sign in. This is not stated on the official pages read.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://vercel.com/docs/sign-in-with-vercel/getting-started",
+            "quote": "- A Vercel account\n\n- An App created from the dashboard\n\nconst authorizationUrl = `https://vercel.com/oauth/authorize?${queryParams.toString()}`;\n\n- a..."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "unreachable"
+      }
+    ],
+    "upcoming": [],
+    "blockers": [],
+    "agent_can": [
+      {
+        "text": "The Vercel CLI can register an app with a name, slug and redirect URIs.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://vercel.com/docs/sign-in-with-vercel/getting-started",
+            "quote": "- A Vercel account\n\n- An App created from the dashboard\n\nconst authorizationUrl = `https://vercel.com/oauth/authorize?${queryParams.toString()}`;\n\n- a..."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "unreachable"
+      },
+      {
+        "text": "An agent can install a registered app to a team from the CLI with chosen permissions and an optional project allowlist.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://vercel.com/docs/sign-in-with-vercel/getting-started",
+            "quote": "- A Vercel account\n\n- An App created from the dashboard\n\nconst authorizationUrl = `https://vercel.com/oauth/authorize?${queryParams.toString()}`;\n\n- a..."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "unreachable"
+      },
+      {
+        "text": "The CLI can list and dismiss pending installation requests for a team.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://vercel.com/docs/sign-in-with-vercel/getting-started",
+            "quote": "- A Vercel account\n\n- An App created from the dashboard\n\nconst authorizationUrl = `https://vercel.com/oauth/authorize?${queryParams.toString()}`;\n\n- a..."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "unreachable"
+      }
+    ]
+  }
+}

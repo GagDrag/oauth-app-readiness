@@ -1,0 +1,730 @@
+{
+  "meta": {
+    "schema_version": 1,
+    "slug": "google_analytics",
+    "app": "Google Analytics",
+    "toolkit": "google_analytics",
+    "composio_status": "managed",
+    "badge": "agent_generated",
+    "checked_on": "2026-12-07",
+    "not_found": [
+      {
+        "section": "cost",
+        "what": "Any fee for sensitive scope verification, or a statement that it is free",
+        "checked": [
+          "https://developers.google.com/identity/protocols/oauth2/production-readiness/sensitive-scope-verification"
+        ]
+      },
+      {
+        "section": "traction_gate",
+        "what": "Any install-count or customer-count requirement for Google verification",
+        "checked": [
+          "https://developers.google.com/identity/protocols/oauth2/production-readiness/overview",
+          "https://developers.google.com/identity/protocols/oauth2/production-readiness/sensitive-scope-verification"
+        ]
+      },
+      {
+        "section": "listing",
+        "what": "Any marketplace listing requirement for Google Analytics OAuth apps",
+        "checked": [
+          "https://developers.google.com/identity/protocols/oauth2/production-readiness/overview"
+        ]
+      },
+      {
+        "section": "agent_can",
+        "what": "An official API or CLI that creates the OAuth consent screen, OAuth client or verification request for external user-facing apps",
+        "checked": [
+          "https://developers.google.com/identity/protocols/oauth2/production-readiness/sensitive-scope-verification"
+        ]
+      },
+      {
+        "section": "upcoming",
+        "what": "Dated upcoming changes to Google OAuth verification policy",
+        "checked": [
+          "https://developers.google.com/identity/protocols/oauth2/production-readiness/overview"
+        ]
+      },
+      {
+        "section": "scopes",
+        "what": "Google's official classification of analytics.readonly and analytics as non-sensitive, sensitive or restricted",
+        "checked": [
+          "https://developers.google.com/identity/protocols/oauth2/production-readiness/sensitive-scope-verification"
+        ]
+      }
+    ],
+    "field_notes": [],
+    "official_domains": [
+      "developers.google.com",
+      "support.google.com",
+      "console.cloud.google.com",
+      "console.developers.google.com",
+      "docs.composio.dev"
+    ],
+    "run": {
+      "model": "claude-sonnet-5-5",
+      "cost_usd": 0.22330580000000003,
+      "seconds": 56.8
+    }
+  },
+  "body": {
+    "summary": {
+      "text": "Composio has a managed Google Analytics app today. Verification for sensitive scopes can take up to 10 days.",
+      "level": "unverified",
+      "sources": [
+        {
+          "url": "https://docs.composio.dev/toolkits/google_analytics.md",
+          "quote": "---\ncanonical_url: \"https://docs.composio.dev/toolkits/google_analytics\"\nmarkdown_url: \"https://docs.composio.dev/toolkits/google_analytics.md\"\nproduct: \"platform\"\nversion: null\nlast_updated: null\n---\n\n# Google Analytics\n\nGoogle Analytics tracks and reports website traffic, user behavior, and conversion data, enabling marketers to optimize online performance and customer journeys\n\n- **Category:** analytics\n- **Auth:** OAUTH2, S2S_OAUTH2\n- **Composio-managed OAuth available?"
+        },
+        {
+          "url": "https://support.google.com/cloud/answer/7454865?hl=en",
+          "quote": "If your app remains unverified, the unverified app screen will be displayed before the consent screen, and your **app will be limited to 100 new users..."
+        },
+        {
+          "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/sensitive-scope-verification",
+          "quote": "The sensitive scope verification process can take up to 10 days to complete. "
+        }
+      ],
+      "checked_on": "2026-12-07",
+      "verify": "downgraded"
+    },
+    "tracks": [
+      {
+        "name": "External multi-user app with Composio default scopes",
+        "scopes": [
+          "analytics.readonly",
+          "analytics",
+          "userinfo.profile"
+        ],
+        "difficulty": "heavy_review",
+        "cost_to_unlimited": "none",
+        "stages": {
+          "own_account": {
+            "band": "minutes",
+            "time": {
+              "text": "No review: an Internal app for your own Workspace needs no verification, and Testing admits only listed test users",
+              "level": "docs",
+              "sources": [
+                {
+                  "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/overview",
+                  "quote": "| Verification Status | Notes                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |\n| ----------------- | --------- | ---------------------- | ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |\n| N/A               | Internal  | No                     | N/A                 | All users within your organization can access. Verification is not required. "
+                },
+                {
+                  "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/overview",
+                  "quote": "|\n| Testing           | External  | Yes                    | N/A                 | Only users explicitly added to the test user allowlist can access the app (limited to a hard cap of 100 test users). "
+                }
+              ],
+              "checked_on": "2026-12-07",
+              "verify": "confirmed"
+            },
+            "conditions": [
+              {
+                "text": "Testing allows a hard cap of 100 test users on the allowlist",
+                "level": "docs",
+                "sources": [
+                  {
+                    "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/overview",
+                    "quote": "|\n| Testing           | External  | Yes                    | N/A                 | Only users explicitly added to the test user allowlist can access the app (limited to a hard cap of 100 test users). "
+                  }
+                ],
+                "checked_on": "2026-12-07",
+                "verify": "confirmed"
+              },
+              {
+                "text": "Refresh tokens expire after seven days in Testing, so users must reconnect",
+                "level": "docs",
+                "sources": [
+                  {
+                    "url": "https://docs.composio.dev/toolkits/google_analytics.md",
+                    "quote": "### Publish and verify the app\n\nWhile an external app is in **Testing**, Google shows an unverified-app notice and refresh tokens expire after seven days, so users have to reconnect. "
+                  }
+                ],
+                "checked_on": "2026-12-07",
+                "verify": "confirmed"
+              }
+            ]
+          },
+          "limited": {
+            "band": "minutes",
+            "time": {
+              "text": "No review: a published External app that is not verified can be used by any Google user",
+              "level": "unverified",
+              "sources": [
+                {
+                  "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/overview",
+                  "quote": "|\n| Published         | External  | No                     | Unverified          | Any Google user can access. "
+                },
+                {
+                  "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/overview",
+                  "quote": "** Because the app has not completed brand verification, the app's name and logo are not displayed on the consent screen. Additionally, for apps requesting sensitive or restricted scopes, unverified app warnings (Danger UI) will be displayed to users, and a hard cap of 100 total users applies.                                                                                                                                                                                  "
+                }
+              ],
+              "checked_on": "2026-12-07",
+              "verify": "downgraded"
+            },
+            "conditions": [
+              {
+                "text": "Users see warning screens and a hard cap of 100 total users applies for sensitive or restricted scopes",
+                "level": "docs",
+                "sources": [
+                  {
+                    "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/overview",
+                    "quote": "|\n| Published         | External  | No                     | Unverified          | Any Google user can access. "
+                  },
+                  {
+                    "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/overview",
+                    "quote": "** Because the app has not completed brand verification, the app's name and logo are not displayed on the consent screen. Additionally, for apps requesting sensitive or restricted scopes, unverified app warnings (Danger UI) will be displayed to users, and a hard cap of 100 total users applies.                                                                                                                                                                                  "
+                  }
+                ],
+                "checked_on": "2026-12-07",
+                "verify": "confirmed"
+              },
+              {
+                "text": "If the cap is exhausted, Google sign-in is disabled for your users",
+                "level": "docs",
+                "sources": [
+                  {
+                    "url": "https://support.google.com/cloud/answer/13463817?hl=en",
+                    "quote": "Failure to get your app verified before making requests to sensitive or restricted scopes will result in your project's 100 new-user cap eventually ge..."
+                  }
+                ],
+                "checked_on": "2026-12-07",
+                "verify": "confirmed"
+              },
+              {
+                "text": "The app name and logo are not shown",
+                "level": "docs",
+                "sources": [
+                  {
+                    "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/overview",
+                    "quote": "|\n| Published         | External  | No                     | Unverified          | Any Google user can access. "
+                  },
+                  {
+                    "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/overview",
+                    "quote": "** Because the app has not completed brand verification, the app's name and logo are not displayed on the consent screen. Additionally, for apps requesting sensitive or restricted scopes, unverified app warnings (Danger UI) will be displayed to users, and a hard cap of 100 total users applies.                                                                                                                                                                                  "
+                  }
+                ],
+                "checked_on": "2026-12-07",
+                "verify": "confirmed"
+              }
+            ]
+          },
+          "unlimited": {
+            "band": "days",
+            "time": {
+              "text": "Google says the sensitive scope verification process can take up to 10 days",
+              "level": "docs",
+              "sources": [
+                {
+                  "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/sensitive-scope-verification",
+                  "quote": "The sensitive scope verification process can take up to 10 days to complete. "
+                }
+              ],
+              "checked_on": "2026-12-07",
+              "verify": "confirmed"
+            },
+            "conditions": [
+              {
+                "text": "Verification is required for public apps that request sensitive or restricted scopes",
+                "level": "docs",
+                "sources": [
+                  {
+                    "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/overview",
+                    "quote": "|\n| Published         | External  | No                     | Verified            | Any Google user can access. Required for public apps that request sensitive and restricted scopes. "
+                  }
+                ],
+                "checked_on": "2026-12-07",
+                "verify": "confirmed"
+              },
+              {
+                "text": "Once verified, the unverified app screen goes away and the user cap no longer applies",
+                "level": "docs",
+                "sources": [
+                  {
+                    "url": "https://developers.google.com/apps-script/guides/client-verification?hl=no",
+                    "quote": "Once your app is verified, your users will no longer see the unverified app screen. In addition, your app will no longer be subject to the user cap.\n\n"
+                  }
+                ],
+                "checked_on": "2026-12-07",
+                "verify": "unreachable"
+              }
+            ]
+          }
+        },
+        "traction_gate": []
+      }
+    ],
+    "composio": {
+      "today": {
+        "text": "Use Composio's managed OAuth app for Google Analytics. Composio offers it for this toolkit.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/google_analytics.md",
+            "quote": "---\ncanonical_url: \"https://docs.composio.dev/toolkits/google_analytics\"\nmarkdown_url: \"https://docs.composio.dev/toolkits/google_analytics.md\"\nproduct: \"platform\"\nversion: null\nlast_updated: null\n---\n\n# Google Analytics\n\nGoogle Analytics tracks and reports website traffic, user behavior, and conversion data, enabling marketers to optimize online performance and customer journeys\n\n- **Category:** analytics\n- **Auth:** OAUTH2, S2S_OAUTH2\n- **Composio-managed OAuth available?"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "downgraded"
+      },
+      "move_when": {
+        "text": "Move to your own app when you need your own branding, or tools that need the analytics.edit scope, which the default config does not request.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/google_analytics.md",
+            "quote": "Requires the https://www.googleapis.com/auth/analytics.edit OAuth scope, which is not granted by default.\n\n"
+          },
+          {
+            "url": "https://docs.composio.dev/toolkits/google_analytics.md",
+            "quote": "Requires the connection to grant the https://www.googleapis.com/auth/analytics.edit scope, which is not requested by default.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "downgraded"
+      },
+      "own_vs_managed": {
+        "text": "Your own app needs Google verification for sensitive scopes, while the managed app does not ask you to do that. Moving off the managed app forces every user to reconnect.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/overview",
+            "quote": "|\n| Published         | External  | No                     | Verified            | Any Google user can access. Required for public apps that request sensitive and restricted scopes. "
+          },
+          {
+            "url": "https://docs.composio.dev/toolkits/google_analytics.md",
+            "quote": "---\ncanonical_url: \"https://docs.composio.dev/toolkits/google_analytics\"\nmarkdown_url: \"https://docs.composio.dev/toolkits/google_analytics.md\"\nproduct: \"platform\"\nversion: null\nlast_updated: null\n---\n\n# Google Analytics\n\nGoogle Analytics tracks and reports website traffic, user behavior, and conversion data, enabling marketers to optimize online performance and customer journeys\n\n- **Category:** analytics\n- **Auth:** OAUTH2, S2S_OAUTH2\n- **Composio-managed OAuth available?"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "downgraded"
+      }
+    },
+    "cost": [
+      {
+        "text": "Google's page on sensitive scope verification states no fee.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/sensitive-scope-verification",
+            "quote": "The sensitive scope verification process can take up to 10 days to complete. "
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "downgraded"
+      }
+    ],
+    "listing": [],
+    "customer_approval": [
+      {
+        "text": "A Google Workspace admin can block any OAuth app, even a verified one. An admin can also mark it Trusted or Limited.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/overview",
+            "quote": "- **Universal Control:** Google Workspace administrators can always **Block** any OAuth app, whether it is Internal or External, Testing or Published, or Verified or Unverified, preventing their users from authorizing it.\n"
+          },
+          {
+            "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/overview",
+            "quote": "Administrators can mark the app as **Trusted** (bypassing some admin-set scope restrictions), **Limited** (subject to service restrictions), or **Blocked**.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "Marking an app Trusted treats it as internal for that organization and lifts the 100-test-user cap and the 7-day refresh-token limit for its users.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/overview",
+            "quote": "**The \"Trusted\" Status Override:** When a Google Workspace administrator marks an app as **Trusted**, it is treated as an internal application for that organization. This status overrides certain standard OAuth limitations for the organization's users, such as the 100-test-user cap and the 7-day refresh token expiration limit for apps in the **Testing** status.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      }
+    ],
+    "steps": [
+      {
+        "actor": "you",
+        "stage": "own_account",
+        "time": "minutes",
+        "claim": {
+          "text": "Create the app in Google Cloud Console. An Internal user type limits it to your own Workspace organization.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/overview",
+              "quote": "| Verification Status | Notes                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |\n| ----------------- | --------- | ---------------------- | ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |\n| N/A               | Internal  | No                     | N/A                 | All users within your organization can access. Verification is not required. "
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "own_account",
+        "time": "minutes",
+        "claim": {
+          "text": "Use the default redirect URI from the auth fields on Composio's toolkit page and confirm the auth config form shows the same one.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://docs.composio.dev/toolkits/google_analytics.md",
+              "quote": "Under **Authorized redirect URIs**, add `https://backend.composio.dev/api/v1/auth-apps/add`. It must exactly match the `oauth_redirect_uri` field on your Composio auth config.\n\n   "
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "limited",
+        "time": "minutes",
+        "claim": {
+          "text": "Select Publish app on the Audience page before inviting production users. Publishing does not complete verification.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://docs.composio.dev/toolkits/google_analytics.md",
+              "quote": "Before you invite production users, select **Publish app** on the **Audience** page. A public app that requests sensitive or restricted scopes also needs Google's OAuth verification, which you start from **Verification Center**. Publishing doesn't complete verification on its own. "
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "unlimited",
+        "time": "unknown",
+        "claim": {
+          "text": "Prepare a Search Console domain ownership check, a public home page and a privacy policy on the same domain.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/sensitive-scope-verification",
+              "quote": "Verify ownership of your project's [authorized domains](https://developers.google.com/identity/protocols/oauth2/production-readiness/brand-verification#authorized-domains) within the [Google Search Console](https://search.google.com/search-console/about). "
+            },
+            {
+              "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/sensitive-scope-verification",
+              "quote": "### Application home page requirements\n\nMake sure that your home page meets the following requirements:\n\n- Your home page must be publicly accessible, and not just accessible to your site's logged-in users.\n"
+            },
+            {
+              "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/sensitive-scope-verification",
+              "quote": "### Application privacy policy link requirements\n\nMake sure your app's privacy policy meets the following requirements:\n\n- The privacy policy must be visible to users, hosted within the same domain as your application's home page, and linked to on the OAuth consent screen of the Google API Console. "
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "unlimited",
+        "time": "a few minutes",
+        "claim": {
+          "text": "Brand verification is automated and usually completes in a few minutes. Publish branding within 7 days of a compliant result.",
+          "level": "unverified",
+          "sources": [
+            {
+              "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/sensitive-scope-verification",
+              "quote": "The automated review usually completes in a few minutes.\n\n   "
+            },
+            {
+              "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/sensitive-scope-verification",
+              "quote": "**Note:** Compliant verification results are valid for 7 days. "
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "downgraded"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "unlimited",
+        "time": "unknown",
+        "claim": {
+          "text": "Write a justification for each sensitive scope and upload an Unlisted YouTube demo video.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/sensitive-scope-verification",
+              "quote": "Prepare a detailed justification for each requested sensitive scope, as well as an explanation for why a narrower scope isn't sufficient. "
+            },
+            {
+              "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/sensitive-scope-verification",
+              "quote": "Prepare a video that fully demonstrates how a user initiates and grants access to the requested scopes and shows, in detail, the usage of the granted sensitive and restricted scopes in the app. Upload the video to YouTube Studio and set its **Visibility** as **Unlisted**. "
+            },
+            {
+              "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/sensitive-scope-verification",
+              "quote": "Show the OAuth grant process that users will experience, in English. "
+            },
+            {
+              "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/sensitive-scope-verification",
+              "quote": "Show that the OAuth consent screen correctly displays the App Name.\n       "
+            },
+            {
+              "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/sensitive-scope-verification",
+              "quote": "Show that the browser address bar of the OAuth consent screen correctly includes your app's OAuth client ID.\n       "
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "unlimited",
+        "time": "unknown",
+        "claim": {
+          "text": "Request data-access verification in the Verification Center.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/sensitive-scope-verification",
+              "quote": "If your app also requires verification for sensitive or restricted scopes, navigate to the OAuth [Verification Center](https://console.developers.google.com/auth/verification) to track your **Data access status** and provide any additional information requested, such as a demonstration video. Note that you must have a published branding status before you can request verification for data access.\n\n"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "actor": "wait",
+        "stage": "unlimited",
+        "time": "up to 10 days",
+        "claim": {
+          "text": "Wait for Google's review. The process can take up to 10 days.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/sensitive-scope-verification",
+              "quote": "The sensitive scope verification process can take up to 10 days to complete. "
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      }
+    ],
+    "requirements": [
+      {
+        "item": "Domain ownership check",
+        "need": "required",
+        "claim": {
+          "text": "Brand verification needs a Google Search Console domain ownership check for your authorized domains.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/sensitive-scope-verification",
+              "quote": "Verify ownership of your project's [authorized domains](https://developers.google.com/identity/protocols/oauth2/production-readiness/brand-verification#authorized-domains) within the [Google Search Console](https://search.google.com/search-console/about). "
+            },
+            {
+              "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/sensitive-scope-verification",
+              "quote": "### Application home page requirements\n\nMake sure that your home page meets the following requirements:\n\n- Your home page must be publicly accessible, and not just accessible to your site's logged-in users.\n"
+            },
+            {
+              "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/sensitive-scope-verification",
+              "quote": "### Application privacy policy link requirements\n\nMake sure your app's privacy policy meets the following requirements:\n\n- The privacy policy must be visible to users, hosted within the same domain as your application's home page, and linked to on the OAuth consent screen of the Google API Console. "
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "item": "Home page and privacy policy",
+        "need": "required",
+        "claim": {
+          "text": "Brand verification needs a publicly accessible home page and a privacy policy hosted on the same domain.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/sensitive-scope-verification",
+              "quote": "Verify ownership of your project's [authorized domains](https://developers.google.com/identity/protocols/oauth2/production-readiness/brand-verification#authorized-domains) within the [Google Search Console](https://search.google.com/search-console/about). "
+            },
+            {
+              "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/sensitive-scope-verification",
+              "quote": "### Application home page requirements\n\nMake sure that your home page meets the following requirements:\n\n- Your home page must be publicly accessible, and not just accessible to your site's logged-in users.\n"
+            },
+            {
+              "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/sensitive-scope-verification",
+              "quote": "### Application privacy policy link requirements\n\nMake sure your app's privacy policy meets the following requirements:\n\n- The privacy policy must be visible to users, hosted within the same domain as your application's home page, and linked to on the OAuth consent screen of the Google API Console. "
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "item": "Scope justification",
+        "need": "required",
+        "claim": {
+          "text": "Sensitive scopes need a written justification for each scope, including why a narrower scope is not enough.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/sensitive-scope-verification",
+              "quote": "Prepare a detailed justification for each requested sensitive scope, as well as an explanation for why a narrower scope isn't sufficient. "
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "item": "Demo video",
+        "need": "required",
+        "claim": {
+          "text": "Sensitive scopes need an Unlisted YouTube demo video showing the OAuth grant flow in English, the app name, the client ID in the address bar, and each scope in use.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/sensitive-scope-verification",
+              "quote": "Prepare a video that fully demonstrates how a user initiates and grants access to the requested scopes and shows, in detail, the usage of the granted sensitive and restricted scopes in the app. Upload the video to YouTube Studio and set its **Visibility** as **Unlisted**. "
+            },
+            {
+              "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/sensitive-scope-verification",
+              "quote": "Show the OAuth grant process that users will experience, in English. "
+            },
+            {
+              "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/sensitive-scope-verification",
+              "quote": "Show that the OAuth consent screen correctly displays the App Name.\n       "
+            },
+            {
+              "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/sensitive-scope-verification",
+              "quote": "Show that the browser address bar of the OAuth consent screen correctly includes your app's OAuth client ID.\n       "
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "item": "Verification",
+        "need": "depends",
+        "claim": {
+          "text": "Google says an app does not need verification for personal use by a few known users, development or testing, service accounts accessing only their own data, and internal-only use.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/sensitive-scope-verification",
+              "quote": "## Exceptions to verification requirements\n\nIf your app is going to be used in any of the scenarios described in the following sections, you don't need to submit it for review.\n\n### Personal use\n\nOne use case is if you are the only user of your app or if your app is used by only a few users, all of whom are known personally to you. "
+            },
+            {
+              "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/sensitive-scope-verification",
+              "quote": "Therefore, if your app is in the development, testing, or staging phases, verification isn't required.\n\n"
+            },
+            {
+              "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/sensitive-scope-verification",
+              "quote": "** Tester warning screen*\n\n### Service-owned data only\n\nIf your app uses a service account to access only its own data, and it doesn't access any user data (linked to a Google Account), then you don't need to submit for verification.\n\n"
+            },
+            {
+              "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/sensitive-scope-verification",
+              "quote": "### Internal use only\n\nThis means the app is used only by people in your Google Workspace or Cloud Identity [organization](https://cloud.google.com/resource-manager/docs/creating-managing-organization). "
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      }
+    ],
+    "gotchas": [
+      {
+        "text": "Changing the app name, logo, redirect URI, homepage link or privacy policy link on an approved app requires brand verification again.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://support.google.com/cloud/answer/13464018?hl=en",
+            "quote": "*\n\n- If you make any modifications to your app's name, logo/icon, redirect URI, homepage link, or privacy policy link displayed on your OAuth consent ..."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "Adding new sensitive scopes before they are approved triggers the unverified-app screen and the 100-user cap.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://support.google.com/cloud/answer/13464018?hl=en",
+            "quote": "### How to add new scopes without breaking your app\n\n**Note:** *If your app starts to use the new sensitive or restricted scopes before your app is ve..."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "unreachable"
+      },
+      {
+        "text": "Several third-party guides say the 100-user cap is a lifetime cap that cannot be reset. This is not stated on the official pages read.",
+        "level": "community",
+        "sources": [
+          {
+            "url": "https://singhamandeep.com/google-oauth-unverified-app-warning/",
+            "quote": "#### ⚠️ The 100-User Cap Is Permanent and Cannot Be Reset\nThe 100 new-user limit applies across the entire lifetime of the Google Cloud project.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "unreachable"
+      },
+      {
+        "text": "The Google account you connect needs a role on the Analytics property.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/google_analytics.md",
+            "quote": "The Google account you connect needs a role on the Analytics property. Use a GA4 property ID for GA4 reports.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      }
+    ],
+    "upcoming": [],
+    "blockers": [
+      {
+        "text": "Sensitive scope verification needs a domain ownership check, a written justification per scope and a demo video, all done by a human.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/sensitive-scope-verification",
+            "quote": "Verify ownership of your project's [authorized domains](https://developers.google.com/identity/protocols/oauth2/production-readiness/brand-verification#authorized-domains) within the [Google Search Console](https://search.google.com/search-console/about). "
+          },
+          {
+            "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/sensitive-scope-verification",
+            "quote": "### Application home page requirements\n\nMake sure that your home page meets the following requirements:\n\n- Your home page must be publicly accessible, and not just accessible to your site's logged-in users.\n"
+          },
+          {
+            "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/sensitive-scope-verification",
+            "quote": "### Application privacy policy link requirements\n\nMake sure your app's privacy policy meets the following requirements:\n\n- The privacy policy must be visible to users, hosted within the same domain as your application's home page, and linked to on the OAuth consent screen of the Google API Console. "
+          },
+          {
+            "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/sensitive-scope-verification",
+            "quote": "Prepare a detailed justification for each requested sensitive scope, as well as an explanation for why a narrower scope isn't sufficient. "
+          },
+          {
+            "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/sensitive-scope-verification",
+            "quote": "Prepare a video that fully demonstrates how a user initiates and grants access to the requested scopes and shows, in detail, the usage of the granted sensitive and restricted scopes in the app. Upload the video to YouTube Studio and set its **Visibility** as **Unlisted**. "
+          },
+          {
+            "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/sensitive-scope-verification",
+            "quote": "Show the OAuth grant process that users will experience, in English. "
+          },
+          {
+            "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/sensitive-scope-verification",
+            "quote": "Show that the OAuth consent screen correctly displays the App Name.\n       "
+          },
+          {
+            "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/sensitive-scope-verification",
+            "quote": "Show that the browser address bar of the OAuth consent screen correctly includes your app's OAuth client ID.\n       "
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "downgraded"
+      }
+    ],
+    "agent_can": []
+  }
+}

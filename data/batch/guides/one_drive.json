@@ -1,0 +1,513 @@
+{
+  "meta": {
+    "schema_version": 1,
+    "slug": "one_drive",
+    "app": "OneDrive",
+    "toolkit": "one_drive",
+    "composio_status": "managed",
+    "badge": "agent_generated",
+    "checked_on": "2026-12-07",
+    "not_found": [
+      {
+        "section": "own_account",
+        "what": "Time to open own_account stage from Microsoft's official docs",
+        "checked": [
+          "https://learn.microsoft.com/en-us/entra/identity-platform/publisher-verification-overview"
+        ]
+      },
+      {
+        "section": "traction_gate",
+        "what": "Any install or customer count gate for Microsoft Entra apps",
+        "checked": [
+          "https://learn.microsoft.com/en-us/entra/identity-platform/publisher-verification-overview"
+        ]
+      },
+      {
+        "section": "listing",
+        "what": "Whether marketplace listing is required (Microsoft Entra app gallery or AppSource) for OneDrive/Graph apps",
+        "checked": [
+          "https://learn.microsoft.com/en-us/entra/identity-platform/publisher-verification-overview"
+        ]
+      },
+      {
+        "section": "upcoming",
+        "what": "Dated upcoming changes for OneDrive/Graph OAuth app requirements",
+        "checked": [
+          "https://docs.composio.dev/toolkits/one_drive.md"
+        ]
+      },
+      {
+        "section": "agent_can",
+        "what": "Whether app registration, secret creation and publisher verification can be done via API or CLI (Graph API, az CLI); I did not read these pages",
+        "checked": [
+          "https://learn.microsoft.com/en-us/entra/identity-platform/publisher-verification-overview"
+        ]
+      },
+      {
+        "section": "scopes",
+        "what": "Which tier (admin-consent-required or not) Files.ReadWrite.All and Sites.ReadWrite.All fall in, per the Microsoft Graph permissions reference",
+        "checked": [
+          "https://learn.microsoft.com/en-us/entra/identity-platform/publisher-verification-overview"
+        ]
+      }
+    ],
+    "field_notes": [],
+    "official_domains": [
+      "learn.microsoft.com",
+      "portal.azure.com",
+      "entra.microsoft.com",
+      "docs.composio.dev"
+    ],
+    "run": {
+      "model": "claude-sonnet-5-5",
+      "cost_usd": 0.2170283,
+      "seconds": 49.4
+    }
+  },
+  "body": {
+    "summary": {
+      "text": "Composio offers a managed OneDrive OAuth app, so you can start on it today. Your own Entra app is optional; without publisher verification users see an \"unverified\" label and some tenants need admin consent.",
+      "level": "unverified",
+      "sources": [
+        {
+          "url": "https://docs.composio.dev/toolkits/one_drive.md",
+          "quote": "---\ncanonical_url: \"https://docs.composio.dev/toolkits/one_drive\"\nmarkdown_url: \"https://docs.composio.dev/toolkits/one_drive.md\"\nproduct: \"platform\"\nversion: null\nlast_updated: null\n---\n\n# OneDrive\n\nOneDrive is Microsoft’s cloud storage solution enabling users to store, sync, and share files across devices, offering offline access, real-time collaboration, and enterprise-grade security\n\n- **Category:** file management & storage\n- **Auth:** OAUTH2, S2S_OAUTH2\n- **Composio-managed OAuth available?** Yes\n- **Tools:** 103\n- **Triggers:** 9\n- **Slug:** `ONE_DRIVE`\n- **Version:** 20261129_00\n\n## Frequently Asked Questions\n\n### How do I set up custom OAuth credentials for OneDrive?\n\n"
+        },
+        {
+          "url": "https://learn.microsoft.com/en-us/entra/identity-platform/howto-configure-publisher-domain",
+          "quote": "- If the app isn't publisher verified, the consent prompt for the app shows *unverified*.\n\n"
+        },
+        {
+          "url": "https://learn.microsoft.com/en-us/entra/identity-platform/publisher-verification-overview",
+          "quote": "Beginning November 2020, if risk-based step-up consent is enabled, **users can't consent to most newly registered multitenant apps that aren't publish..."
+        }
+      ],
+      "checked_on": "2026-12-07",
+      "verify": "downgraded"
+    },
+    "tracks": [
+      {
+        "name": "Multi-user app with default Composio scopes (Files.ReadWrite.All, Sites.ReadWrite.All, offline_access)",
+        "scopes": [
+          "Files.ReadWrite.All",
+          "Sites.ReadWrite.All",
+          "offline_access"
+        ],
+        "difficulty": "self_serve",
+        "cost_to_unlimited": "none",
+        "stages": {
+          "own_account": {
+            "band": "unknown",
+            "time": {
+              "text": "unknown",
+              "level": "unverified",
+              "sources": [],
+              "checked_on": "2026-12-07",
+              "verify": "no_source"
+            },
+            "conditions": [
+              {
+                "text": "If the tenant restricts user consent, a tenant admin must click Grant admin consent on the API permissions page.",
+                "level": "docs",
+                "sources": [
+                  {
+                    "url": "https://docs.composio.dev/toolkits/one_drive.md",
+                    "quote": "If your tenant restricts user consent, have a tenant admin click **Grant admin consent for** your tenant on the **API permissions** page. Adding a permission to the app registration doesn't grant consent by itself.\n\n"
+                  }
+                ],
+                "checked_on": "2026-12-07",
+                "verify": "confirmed"
+              }
+            ]
+          },
+          "limited": {
+            "band": "unknown",
+            "time": {
+              "text": "unknown",
+              "level": "unverified",
+              "sources": [],
+              "checked_on": "2026-12-07",
+              "verify": "no_source"
+            },
+            "conditions": [
+              {
+                "text": "With risk-based step-up consent enabled, users can't consent to most newly registered multitenant apps that aren't publisher verified.",
+                "level": "docs",
+                "sources": [
+                  {
+                    "url": "https://learn.microsoft.com/en-us/entra/identity-platform/publisher-verification-overview",
+                    "quote": "Beginning November 2020, if risk-based step-up consent is enabled, **users can't consent to most newly registered multitenant apps that aren't publish..."
+                  }
+                ],
+                "checked_on": "2026-12-07",
+                "verify": "confirmed"
+              },
+              {
+                "text": "Admins can configure tenants so that apps from unverified publishers always require admin consent.",
+                "level": "community",
+                "sources": [
+                  {
+                    "url": "https://docs.azure.cn/en-us/entra/architecture/establish-applications",
+                    "quote": "**Admins can configure tenants so that apps that aren't from verified publishers always require admin consent**. "
+                  }
+                ],
+                "checked_on": "2026-12-07",
+                "verify": "confirmed"
+              }
+            ]
+          },
+          "unlimited": {
+            "band": "unknown",
+            "time": {
+              "text": "unknown",
+              "level": "unverified",
+              "sources": [],
+              "checked_on": "2026-12-07",
+              "verify": "no_source"
+            },
+            "conditions": [
+              {
+                "text": "A third-party guide says that if you already meet the requirements, verification takes minutes.",
+                "level": "community",
+                "sources": [
+                  {
+                    "url": "https://developer.nylas.com/docs/provider-guides/microsoft/verification-guide/",
+                    "quote": "If you already meet the requirements, you can complete the verification process in minutes. Microsoft doesn’t charge developers for publisher verifica..."
+                  }
+                ],
+                "checked_on": "2026-12-07",
+                "verify": "confirmed"
+              }
+            ]
+          }
+        },
+        "traction_gate": []
+      }
+    ],
+    "composio": {
+      "today": {
+        "text": "Use the Composio-managed OAuth app today; it is available for OneDrive.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/one_drive.md",
+            "quote": "---\ncanonical_url: \"https://docs.composio.dev/toolkits/one_drive\"\nmarkdown_url: \"https://docs.composio.dev/toolkits/one_drive.md\"\nproduct: \"platform\"\nversion: null\nlast_updated: null\n---\n\n# OneDrive\n\nOneDrive is Microsoft’s cloud storage solution enabling users to store, sync, and share files across devices, offering offline access, real-time collaboration, and enterprise-grade security\n\n- **Category:** file management & storage\n- **Auth:** OAUTH2, S2S_OAUTH2\n- **Composio-managed OAuth available?** Yes\n- **Tools:** 103\n- **Triggers:** 9\n- **Slug:** `ONE_DRIVE`\n- **Version:** 20261129_00\n\n## Frequently Asked Questions\n\n### How do I set up custom OAuth credentials for OneDrive?\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "downgraded"
+      },
+      "move_when": {
+        "text": "Move to your own Entra app when you want your app's name on the consent screen and control over permissions.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/one_drive.md",
+            "quote": "Use your own Microsoft Entra ID app registration when you want the Microsoft consent screen to show your app's name and you want to control which permissions OneDrive requests.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      "own_vs_managed": {
+        "text": "Your own app shows your name and gives you control of permissions, but it shows \"unverified\" until you have a verified publisher. Moving off the managed app forces every user to reconnect.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/one_drive.md",
+            "quote": "Use your own Microsoft Entra ID app registration when you want the Microsoft consent screen to show your app's name and you want to control which permissions OneDrive requests.\n\n"
+          },
+          {
+            "url": "https://docs.composio.dev/toolkits/one_drive.md",
+            "quote": "An **unverified** label is expected for a custom app without a verified publisher.\n\n   "
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "downgraded"
+      }
+    },
+    "cost": [
+      {
+        "text": "A third-party guide says Microsoft doesn't charge for publisher verification and no license is needed.",
+        "level": "community",
+        "sources": [
+          {
+            "url": "https://developer.nylas.com/docs/provider-guides/microsoft/verification-guide/",
+            "quote": "If you already meet the requirements, you can complete the verification process in minutes. Microsoft doesn’t charge developers for publisher verifica..."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      }
+    ],
+    "listing": [],
+    "customer_approval": [
+      {
+        "text": "Admins can configure tenants so that apps from unverified publishers always require admin consent.",
+        "level": "community",
+        "sources": [
+          {
+            "url": "https://docs.azure.cn/en-us/entra/architecture/establish-applications",
+            "quote": "**Admins can configure tenants so that apps that aren't from verified publishers always require admin consent**. "
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "A third-party guide says that without verification you will likely need admin consent from Microsoft 365 organizations before users connect.",
+        "level": "community",
+        "sources": [
+          {
+            "url": "https://developer.nylas.com/docs/provider-guides/microsoft/verification-guide/",
+            "quote": "This means that if you don’t complete the verification process, you’ll likely need admin consent from Microsoft 365 organizations before users can con..."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      }
+    ],
+    "steps": [
+      {
+        "actor": "you",
+        "stage": "own_account",
+        "time": "unknown",
+        "claim": {
+          "text": "Register an app in Microsoft Entra and create a client secret through the Azure portal.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://docs.composio.dev/toolkits/one_drive.md",
+              "quote": "Sign in to the [Azure portal](https://portal.azure.com/), open **App registrations**, and click **New registration**.\n\n   "
+            },
+            {
+              "url": "https://docs.composio.dev/toolkits/one_drive.md",
+              "quote": "Open **Certificates & secrets** and click **New client secret**. "
+            },
+            {
+              "url": "https://docs.composio.dev/toolkits/one_drive.md",
+              "quote": "Open **API permissions**, click **Add a permission**, select **Microsoft Graph**, and choose **Delegated permissions** so the app acts as the signed-in user. "
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "own_account",
+        "time": "unknown",
+        "claim": {
+          "text": "Use the default redirect URI from the auth fields on Composio's toolkit page, and confirm the auth config form shows the same one.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://docs.composio.dev/toolkits/one_drive.md",
+              "quote": "Under **Redirect URI**, select the **Web** platform, enter `https://backend.composio.dev/api/v1/auth-apps/add`, and click **Register**.\n\n   "
+            },
+            {
+              "url": "https://docs.composio.dev/toolkits/one_drive.md",
+              "quote": "The redirect URI you register must exactly match the `oauth_redirect_uri` field in your Composio auth config (default `https://backend.composio.dev/api/v1/auth-apps/add`).\n\n"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "own_account",
+        "time": "unknown",
+        "claim": {
+          "text": "Create the auth config in the Composio dashboard.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://docs.composio.dev/toolkits/one_drive.md",
+              "quote": "In the Composio dashboard, go to **Auth Configs**, click **Create**, and select **OneDrive**. "
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "limited",
+        "time": "unknown",
+        "claim": {
+          "text": "If the tenant restricts user consent, have a tenant admin grant admin consent.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://docs.composio.dev/toolkits/one_drive.md",
+              "quote": "If your tenant restricts user consent, have a tenant admin click **Grant admin consent for** your tenant on the **API permissions** page. Adding a permission to the app registration doesn't grant consent by itself.\n\n"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "unlimited",
+        "time": "unknown",
+        "claim": {
+          "text": "Set a publisher domain and host the association file on it to start publisher verification.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://learn.microsoft.com/en-us/entra/identity-platform/publisher-verification-overview",
+              "quote": "- The app must be registered in a Microsoft Entra tenant and have a publisher domain set.\n\n- The user who initiates verification must sign in by using..."
+            },
+            {
+              "url": "https://learn.microsoft.com/uk-ua/entra/identity-platform/howto-configure-publisher-domain",
+              "quote": "Copy the following JSON and paste it in the microsoft-identity-association.json file:\n\nHost the file at https://<your-domain>.com/.well-known/microsof..."
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "unreachable"
+        }
+      }
+    ],
+    "requirements": [
+      {
+        "item": "Entra tenant with a publisher domain set",
+        "need": "required",
+        "claim": {
+          "text": "Publisher verification requires the app to be registered in a Microsoft Entra tenant with a publisher domain set.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://learn.microsoft.com/en-us/entra/identity-platform/publisher-verification-overview",
+              "quote": "- The app must be registered in a Microsoft Entra tenant and have a publisher domain set.\n\n- The user who initiates verification must sign in by using..."
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "unreachable"
+        }
+      },
+      {
+        "item": "Entra multifactor authentication and Terms of Use",
+        "need": "required",
+        "claim": {
+          "text": "The user who starts verification must sign in with Entra multifactor authentication, and the publisher must accept the Terms of Use.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://learn.microsoft.com/en-us/entra/identity-platform/publisher-verification-overview",
+              "quote": "- The app must be registered in a Microsoft Entra tenant and have a publisher domain set.\n\n- The user who initiates verification must sign in by using..."
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "unreachable"
+        }
+      },
+      {
+        "item": "Microsoft AI Cloud Partner Program account",
+        "need": "required",
+        "claim": {
+          "text": "A third-party guide says verification needs a Microsoft AI Cloud Partner Program account linked to the app.",
+          "level": "community",
+          "sources": [
+            {
+              "url": "https://developer.nylas.com/docs/provider-guides/microsoft/verification-guide/",
+              "quote": "Join the Microsoft AI Cloud Partner Program.\n\n"
+            },
+            {
+              "url": "https://developer.nylas.com/docs/provider-guides/microsoft/verification-guide/",
+              "quote": "Mark your app as publisher verified.\n\n"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "item": "Admin consent for app-only access",
+        "need": "depends",
+        "claim": {
+          "text": "For app-only access (S2S_OAUTH2), add Application permissions and have an admin grant admin consent.",
+          "level": "community",
+          "sources": [
+            {
+              "url": "https://docs.composio.dev/toolkits/one_drive.md",
+              "quote": "For this mode, add **Application permissions** instead of delegated permissions on the app registration, and have an admin grant admin consent.\n\n"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      }
+    ],
+    "gotchas": [
+      {
+        "text": "The consent prompt shows unverified if the publisher domain is unset or ends in .onmicrosoft.com.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://learn.microsoft.com/en-us/entra/identity-platform/howto-configure-publisher-domain",
+            "quote": "- If the app's publisher domain isn't set, or if it's set to a domain that ends in .onmicrosoft.com, the app's consent prompt shows *unverified* for t..."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "Azure shows the client secret value only once, and the secret expires, so it must be rotated.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/one_drive.md",
+            "quote": "Rotate the secret before it expires.\n\n   "
+          },
+          {
+            "url": "https://docs.composio.dev/toolkits/one_drive.md",
+            "quote": "Azure shows the full value only once; if you lose it, create a new secret.\n\n   "
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "Items in \"Shared\" may be SharePoint references, so ONE_DRIVE_DOWNLOAD_FILE can return 404.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/one_drive.md",
+            "quote": "Items in \"Shared\" may be references to files stored in SharePoint, not actual files in the user's OneDrive. These references can't be downloaded via OneDrive endpoints.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "The Microsoft cloud environment can be global or gcc_high, and the app registration must live in that cloud.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/one_drive.md",
+            "quote": "Keep **Microsoft cloud environment** (`microsoft_cloud`) set to `global` for commercial Microsoft 365, or set `gcc_high` for Microsoft 365 US Government GCC High. The app registration must live in that cloud.\n\n   "
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "The default tenant setting is \"common\"; set the tenant field to your Directory (tenant) ID to restrict sign-in to one tenant.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/one_drive.md",
+            "quote": "### Restrict sign-in to one tenant\n\nThe connection's tenant field (`issuer`) defaults to `common`. To restrict sign-in to one tenant, set it to your **Directory (tenant) ID** from the app's **Overview** page or a verified tenant domain.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      }
+    ],
+    "upcoming": [],
+    "blockers": [],
+    "agent_can": []
+  }
+}

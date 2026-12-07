@@ -1,0 +1,589 @@
+{
+  "meta": {
+    "schema_version": 1,
+    "slug": "gong",
+    "app": "Gong",
+    "toolkit": "gong",
+    "composio_status": "managed",
+    "badge": "agent_generated",
+    "checked_on": "2026-12-07",
+    "not_found": [
+      {
+        "section": "limited",
+        "what": "No documented limited stage (capped or throttled outside users) was found; the docs describe only Private and published.",
+        "checked": [
+          "https://help.gong.io/docs/create-an-app-for-gong",
+          "https://help.gong.io/docs/list-your-app-in-the-gong-collective"
+        ]
+      },
+      {
+        "section": "cost",
+        "what": "No fee for the review or publishing was found.",
+        "checked": [
+          "https://help.gong.io/docs/list-your-app-in-the-gong-collective",
+          "https://help.gong.io/docs/create-an-app-for-gong"
+        ]
+      },
+      {
+        "section": "traction_gate",
+        "what": "No install or customer count requirement was found.",
+        "checked": [
+          "https://help.gong.io/docs/list-your-app-in-the-gong-collective",
+          "https://help.gong.io/docs/create-an-app-for-gong"
+        ]
+      },
+      {
+        "section": "scopes",
+        "what": "Gong documents no scope tiers, and no scope-based review trigger was found, so the tier of the default scopes is unknown.",
+        "checked": [
+          "https://help.gong.io/docs/create-an-app-for-gong",
+          "https://docs.composio.dev/toolkits/gong.md"
+        ]
+      },
+      {
+        "section": "agent_can",
+        "what": "No API or CLI for creating or publishing a Gong OAuth app was found.",
+        "checked": [
+          "https://help.gong.io/docs/create-an-app-for-gong",
+          "https://help.gong.io/docs/list-your-app-in-the-gong-collective"
+        ]
+      }
+    ],
+    "field_notes": [],
+    "official_domains": [
+      "help.gong.io",
+      "app.gong.io",
+      "api.gong.io",
+      "collective.gong.io",
+      "gong.io",
+      "docs.composio.dev"
+    ],
+    "run": {
+      "model": "claude-sonnet-5-5",
+      "cost_usd": 0.1672381,
+      "seconds": 38.8
+    }
+  },
+  "body": {
+    "summary": {
+      "text": "Gong apps start Private and only work in your own Gong account until Gong publishes them after a partner review form. Gong says it will be in touch within five business days of submission.",
+      "level": "unverified",
+      "sources": [
+        {
+          "url": "https://docs.composio.dev/toolkits/gong.md",
+          "quote": "In the **Ecosystem** section, click **API**, then switch from the **API Keys** tab to the **Integrations** tab. "
+        },
+        {
+          "url": "https://help.gong.io/docs/list-your-app-in-the-gong-collective",
+          "quote": "# List your app in the Gong Collective\n> **Who can use this**: Partners\n\nWhile you're creating your app, the app is set to **Private**, and can only b..."
+        },
+        {
+          "url": "https://help.gong.io/docs/list-your-app-in-the-gong-collective",
+          "quote": "If you have completed an integration build and would like to request to publish your oAuth Application, complete the Technology Partner Integration Re..."
+        },
+        {
+          "url": "https://help.gong.io/docs/list-your-app-in-the-gong-collective",
+          "quote": "Once your review is submitted, our team will be in touch within five business days to help finalize your app's release and Gong Collective Listing.\n\n"
+        }
+      ],
+      "checked_on": "2026-12-07",
+      "verify": "downgraded"
+    },
+    "tracks": [
+      {
+        "name": "Multi-customer OAuth app (default Composio scopes)",
+        "scopes": [
+          "Broad set covering calls, meetings, CRM, users, flows and stats"
+        ],
+        "difficulty": "partner_gated",
+        "cost_to_unlimited": "unknown",
+        "stages": {
+          "own_account": {
+            "band": "minutes",
+            "time": {
+              "text": "No review: you create the app in the Admin center and it is Private for your own account",
+              "level": "unverified",
+              "sources": [
+                {
+                  "url": "https://docs.composio.dev/toolkits/gong.md",
+                  "quote": "In the **Ecosystem** section, click **API**, then switch from the **API Keys** tab to the **Integrations** tab. "
+                },
+                {
+                  "url": "https://help.gong.io/docs/list-your-app-in-the-gong-collective",
+                  "quote": "# List your app in the Gong Collective\n> **Who can use this**: Partners\n\nWhile you're creating your app, the app is set to **Private**, and can only b..."
+                }
+              ],
+              "checked_on": "2026-12-07",
+              "verify": "confirmed"
+            },
+            "conditions": [
+              {
+                "text": "Needs a Gong account with access to the Admin center",
+                "level": "community",
+                "sources": [
+                  {
+                    "url": "https://docs.composio.dev/toolkits/gong.md",
+                    "quote": "You need a Gong account with access to the **Admin center**; if you don't see it, ask your Gong workspace admin.\n\n"
+                  }
+                ],
+                "checked_on": "2026-12-07",
+                "verify": "confirmed"
+              }
+            ]
+          },
+          "limited": {
+            "band": "not_applicable",
+            "time": {
+              "text": "No limited stage is documented; the docs describe only Private and published",
+              "level": "unverified",
+              "sources": [],
+              "checked_on": "2026-12-07",
+              "verify": "no_source"
+            },
+            "conditions": []
+          },
+          "unlimited": {
+            "band": "days",
+            "time": {
+              "text": "Gong's team says it will be in touch within five business days of the review submission",
+              "level": "docs",
+              "sources": [
+                {
+                  "url": "https://help.gong.io/docs/list-your-app-in-the-gong-collective",
+                  "quote": "Once your review is submitted, our team will be in touch within five business days to help finalize your app's release and Gong Collective Listing.\n\n"
+                }
+              ],
+              "checked_on": "2026-12-07",
+              "verify": "confirmed"
+            },
+            "conditions": [
+              {
+                "text": "Complete the Technology Partner Integration Review & Enablement form to publish",
+                "level": "docs",
+                "sources": [
+                  {
+                    "url": "https://help.gong.io/docs/list-your-app-in-the-gong-collective",
+                    "quote": "If you have completed an integration build and would like to request to publish your oAuth Application, complete the Technology Partner Integration Re..."
+                  }
+                ],
+                "checked_on": "2026-12-07",
+                "verify": "confirmed"
+              },
+              {
+                "text": "Trusted IP addresses must be provided or the app can't be published to the Gong Collective",
+                "level": "docs",
+                "sources": [
+                  {
+                    "url": "https://help.gong.io/docs/list-your-app-in-the-gong-collective",
+                    "quote": "You must provide IP addresses that can access the integration if you didn’t do so when setting up the integration.  The app can’t be published to the ..."
+                  }
+                ],
+                "checked_on": "2026-12-07",
+                "verify": "unreachable"
+              }
+            ]
+          }
+        },
+        "traction_gate": []
+      }
+    ],
+    "composio": {
+      "today": {
+        "text": "Composio-managed OAuth is available for Gong, so use it today.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/gong.md",
+            "quote": "- **Category:** analytics\n- **Auth:** BASIC, OAUTH2\n- **Composio-managed OAuth available?** Yes\n- **Tools:** 58\n- **Triggers:** 0\n- **Slug:** `GONG`\n- **Version:** 20261101_00\n\n## Frequently Asked Questions\n\n### How do I set up custom OAuth credentials for Gong?\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      "move_when": {
+        "text": "Move to your own app only when you are ready to submit the partner review form and publish the app.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://help.gong.io/docs/list-your-app-in-the-gong-collective",
+            "quote": "If you have completed an integration build and would like to request to publish your oAuth Application, complete the Technology Partner Integration Re..."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "downgraded"
+      },
+      "own_vs_managed": {
+        "text": "Your own app is slower to set up than the managed app, since it stays Private until Gong publishes it. Moving off the managed app forces every user to reconnect.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/gong.md",
+            "quote": "In the **Ecosystem** section, click **API**, then switch from the **API Keys** tab to the **Integrations** tab. "
+          },
+          {
+            "url": "https://help.gong.io/docs/list-your-app-in-the-gong-collective",
+            "quote": "# List your app in the Gong Collective\n> **Who can use this**: Partners\n\nWhile you're creating your app, the app is set to **Private**, and can only b..."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "downgraded"
+      }
+    },
+    "cost": [],
+    "listing": [
+      {
+        "text": "Gong's guide is framed around creating an app to list on the Gong Collective.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://help.gong.io/docs/create-an-app-for-gong",
+            "quote": "- [/](https://help.gong.io/)\n\nSearch\n\nCTRL+K\n\nPress CTRL+K to open search\n\n# Create an OAuth app for Gong\n\n- Updated on Nov 26, 2026\n- Published on Apr 15, 2024\n\n- 8 minute(s) read\n- Focus\n- Listen\n\nPrint\n\nCopy pageCopy as Markdown for LLMs View as MarkdownView the page as plain text\n\nOpen in ChatGPTAsk ChatGPT about this page Open in ClaudeAsk Claude about this page\n\n[Prev](https://help.gong.io/docs/how-to-use-the-gong-developers-hub \"How to use the Gong developers hub\") [Next](https://help.gong.io/docs/rotate-an-oauth-client-secret \"Rotate an OAuth client secret\")\n\n> **Who can use this**: Tech admin\n>\n> **Available on**: Any Gong plan\n\nThis article covers how to create an app which integrates with Gong to list on the [Gong Collective](https://www.gong.io/collective/), and which complies with data residency regulations. "
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "downgraded"
+      },
+      {
+        "text": "A community reply says Public OAuth status is requested together with enabling the Collective listing.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://visioneers.gong.io/developers-79/telephony-integration-with-gong-1594",
+            "quote": "In the form, note that your integration is live and request that Gong:\n  - Makes your OAuth app **Public**, and\n  - Enables your **Gong Collective lis..."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "The Gong Collective listing guide is marked as being for Partners.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://help.gong.io/docs/list-your-app-in-the-gong-collective",
+            "quote": "# List your app in the Gong Collective\n> **Who can use this**: Partners\n\nWhile you're creating your app, the app is set to **Private**, and can only b..."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "unreachable"
+      }
+    ],
+    "customer_approval": [
+      {
+        "text": "With shared access, a Tech admin must connect the integration.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://help.gong.io/docs/create-an-app-for-gong",
+            "quote": "Select an option under **Authorization context** (this setting can’t be edited once the integration is set up):\n\n   - **Shared access**: All company data is available based on the selected scopes. Tech admin must connect integrations with shared access.\n\n   "
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "Gong doesn't support user-level OAuth; authentication happens once at a global level.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://help.gong.io/docs/create-an-app-for-gong",
+            "quote": "> Note:\n>\n> Gong doesn’t support user level OAuth. Authentication happens once on a global level.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      }
+    ],
+    "steps": [
+      {
+        "actor": "you",
+        "stage": "own_account",
+        "time": "minutes",
+        "claim": {
+          "text": "Create the OAuth app in the Gong Admin center; it starts Private.",
+          "level": "unverified",
+          "sources": [
+            {
+              "url": "https://help.gong.io/docs/create-an-app-for-gong",
+              "quote": "You can edit this information later if needed.\n\n**To submit your integration details to Gong**:\n\n1. "
+            },
+            {
+              "url": "https://help.gong.io/docs/create-an-app-for-gong",
+              "quote": "In the **Integrations** tab, click **CREATE INTEGRATION**.\n\n"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "downgraded"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "own_account",
+        "time": "minutes",
+        "claim": {
+          "text": "Use the default redirect URI from the auth fields on Composio's toolkit page and confirm the auth config form shows the same one.",
+          "level": "unverified",
+          "sources": [],
+          "checked_on": "2026-12-07",
+          "verify": "no_source"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "unlimited",
+        "time": "unknown",
+        "claim": {
+          "text": "Add Composio's four IPs to both the Access Token and Refresh Token trusted IP lists.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://docs.composio.dev/toolkits/gong.md",
+              "quote": "If you use your own Gong OAuth integration with Composio, add all four Composio IPs to both the **Access Token** and **Refresh Token** trusted IP lists:\n\n- `52.72.72.59/32`\n- `54.243.138.89/32`\n- `54.224.131.195/32`\n- `34.233.50.61/32`\n\nComposio's traffic to Gong can come from any of these addresses. If you add only some of them, or add them to only one list, API calls or token refreshes can fail intermittently. "
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "unlimited",
+        "time": "unknown",
+        "claim": {
+          "text": "Submit the Technology Partner Integration Review & Enablement form.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://help.gong.io/docs/list-your-app-in-the-gong-collective",
+              "quote": "If you have completed an integration build and would like to request to publish your oAuth Application, complete the Technology Partner Integration Re..."
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "actor": "wait",
+        "stage": "unlimited",
+        "time": "within five business days for Gong to be in touch",
+        "claim": {
+          "text": "Wait for Gong to follow up and finalize the app's release.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://help.gong.io/docs/list-your-app-in-the-gong-collective",
+              "quote": "Once your review is submitted, our team will be in touch within five business days to help finalize your app's release and Gong Collective Listing.\n\n"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "actor": "agent",
+        "stage": "unlimited",
+        "time": "minutes",
+        "claim": {
+          "text": "Once a Tech admin has approved the integration, an agent can exchange codes and refresh tokens.",
+          "level": "unverified",
+          "sources": [
+            {
+              "url": "https://help.gong.io/docs/create-an-app-for-gong",
+              "quote": "Use HTTP Basic Authorization when sending the POST request as shown below:\n\n```plaintext\nAuthorization: Basic <token>\n```\n\nTo create the basic token, combine the client_id and the client_secret you received from Gong with a colon (:), and then encode in Base64 as shown here:\n\n```plaintext\nBase64(<client_id>:<client_secret>)\n```\n\nFollowing is the URL for the HTTP POST request:\n\n```plaintext\nPOST https://app.gong.io/oauth2/generate-customer-token\nContent-Type: application/x-www-form-urlencoded\nAuthorization: Basic <token>\n\ngrant_type=authorization_code&code=<code>&redirect_uri=https://example.com/oauth_cb&validity_duration=600\n```\n\nThe `generate-customer-token` endpoint receives the following parameters:\n\n- **code**: the access code you retrieved in [Use the authorization code flow](https://help.gong.io/v1/docs/create-an-app-for-gong#use-the-authorization-code-flow).\n\n"
+            },
+            {
+              "url": "https://help.gong.io/docs/create-an-app-for-gong",
+              "quote": "The `generate-customer-token` response is as follows:\n\n```plaintext\n{\n        \"access_token\": \"eyJhbG[...]9pDQ\",\n        \"refresh_token\": \"eyJhbF[...]5lSA\",\n        \"expires_in\": 525600,\n        \"token_type\": \"Bearer\",\n        \"scope\": \"api:calls:create api:calls:read:basic”\n\n        \"api_base_url_for_customer\": \"https://company-17.api.gong.io\"\n        }\n```\n\nThis returns the access token which by default is valid for 1 day. "
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "downgraded"
+        }
+      }
+    ],
+    "requirements": [
+      {
+        "item": "Trusted IP addresses",
+        "need": "required",
+        "claim": {
+          "text": "Trusted IP addresses must be provided, and the app can't be published to the Gong Collective without them.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://help.gong.io/docs/list-your-app-in-the-gong-collective",
+              "quote": "You must provide IP addresses that can access the integration if you didn’t do so when setting up the integration.  The app can’t be published to the ..."
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "unreachable"
+        }
+      },
+      {
+        "item": "Integration form links and contacts",
+        "need": "required",
+        "claim": {
+          "text": "The form asks for a redirect URI, privacy policy, terms, help article, authorization start page links, and contact emails and domains.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://help.gong.io/docs/create-an-app-for-gong",
+              "quote": "Add the links requested for your app:\n\n   - **Redirect URI needed for the OAuth authentication:** only relevant if you are setting up OAuth authentication\n\n   - **Link to your integration's privacy policy page**\n\n   - **Link to your terms and conditions page**\n\n   - **Link to your integration's help article**\n\n   - **Link to page in your integration where authorization process begins**\n\n9. In **Operations & Domain,** provide the emails and domains of people in your company that Gong can contact.\n\n"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "item": "Logos",
+        "need": "required",
+        "claim": {
+          "text": "Two logos must be uploaded.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://help.gong.io/docs/create-an-app-for-gong",
+              "quote": "In the **App Branding** area, upload 2 different-sized logos:\n\n   - The small logo is used in the Gong app management page\n\n   - The large logo is used in the OAuth connection approval screen\n\n6. "
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "item": "Tech admin",
+        "need": "depends",
+        "claim": {
+          "text": "A Tech admin must connect integrations with shared access.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://help.gong.io/docs/create-an-app-for-gong",
+              "quote": "Select an option under **Authorization context** (this setting can’t be edited once the integration is set up):\n\n   - **Shared access**: All company data is available based on the selected scopes. Tech admin must connect integrations with shared access.\n\n   "
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      }
+    ],
+    "gotchas": [
+      {
+        "text": "Scopes in the Composio auth config must match the scopes selected in the Gong integration.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/gong.md",
+            "quote": "### Scopes\n\nThe scopes in the auth config must match the scopes selected in the Gong integration. "
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "Keep https://api.gong.io as the API base URL unless the admin gives a tenant-specific address.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/gong.md",
+            "quote": "When asked for the API base URL, keep `https://api.gong.io` unless your Gong admin gives you a tenant-specific address such as `https://company-17.api.gong.io`. Don't use the web app URL from your browser (for example `us-12345.app.gong.io`).\n\n   "
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "Requests must go to the per-customer api_base_url_for_customer returned with the token.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://help.gong.io/docs/create-an-app-for-gong",
+            "quote": "Requests using this authentication token should be directed to the URI specified in the `api_base_url_for_customer` parameter. The `api_base_url_for_customer` is different for each customer and should be saved as part of the customer's context. \n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "Access tokens are valid for 1 day by default.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://help.gong.io/docs/create-an-app-for-gong",
+            "quote": "By default, the token is valid for 1 day. "
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      }
+    ],
+    "upcoming": [
+      {
+        "date": "October 2026",
+        "claim": {
+          "text": "A third-party source says Gong now requires trusted IP addresses on every OAuth integration, announced in September 2026 and released in October 2026.",
+          "level": "community",
+          "sources": [
+            {
+              "url": "https://docs.composio.dev/toolkits/gong.md",
+              "quote": "Gong now requires every OAuth integration to have trusted IP addresses configured. Gong's [release notes](https://help.gong.io/docs/release-notes#planned-change-management) list this change as announced in September 2026, with release in October 2026. "
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "date": "October 15, 2026",
+        "claim": {
+          "text": "If Gong gave your integration an October 15, 2026 deadline, add the IPs before that date.",
+          "level": "community",
+          "sources": [
+            {
+              "url": "https://docs.composio.dev/toolkits/gong.md",
+              "quote": "If Gong gave your integration an October 15, 2026 deadline, add these IPs before that date.\n\n"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      }
+    ],
+    "blockers": [
+      {
+        "text": "Creating the integration is done in the Admin center web console, and no API or CLI for it was found, so a human must do it.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://help.gong.io/docs/create-an-app-for-gong",
+            "quote": "You can edit this information later if needed.\n\n**To submit your integration details to Gong**:\n\n1. "
+          },
+          {
+            "url": "https://help.gong.io/docs/create-an-app-for-gong",
+            "quote": "In the **Integrations** tab, click **CREATE INTEGRATION**.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "downgraded"
+      }
+    ],
+    "agent_can": [
+      {
+        "text": "Once a human has created the integration and a Tech admin has approved it, an agent can exchange codes and refresh tokens through the token endpoint.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://help.gong.io/docs/create-an-app-for-gong",
+            "quote": "Use HTTP Basic Authorization when sending the POST request as shown below:\n\n```plaintext\nAuthorization: Basic <token>\n```\n\nTo create the basic token, combine the client_id and the client_secret you received from Gong with a colon (:), and then encode in Base64 as shown here:\n\n```plaintext\nBase64(<client_id>:<client_secret>)\n```\n\nFollowing is the URL for the HTTP POST request:\n\n```plaintext\nPOST https://app.gong.io/oauth2/generate-customer-token\nContent-Type: application/x-www-form-urlencoded\nAuthorization: Basic <token>\n\ngrant_type=authorization_code&code=<code>&redirect_uri=https://example.com/oauth_cb&validity_duration=600\n```\n\nThe `generate-customer-token` endpoint receives the following parameters:\n\n- **code**: the access code you retrieved in [Use the authorization code flow](https://help.gong.io/v1/docs/create-an-app-for-gong#use-the-authorization-code-flow).\n\n"
+          },
+          {
+            "url": "https://help.gong.io/docs/create-an-app-for-gong",
+            "quote": "The `generate-customer-token` response is as follows:\n\n```plaintext\n{\n        \"access_token\": \"eyJhbG[...]9pDQ\",\n        \"refresh_token\": \"eyJhbF[...]5lSA\",\n        \"expires_in\": 525600,\n        \"token_type\": \"Bearer\",\n        \"scope\": \"api:calls:create api:calls:read:basic”\n\n        \"api_base_url_for_customer\": \"https://company-17.api.gong.io\"\n        }\n```\n\nThis returns the access token which by default is valid for 1 day. "
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "downgraded"
+      }
+    ]
+  }
+}

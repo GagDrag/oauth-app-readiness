@@ -1,0 +1,608 @@
+{
+  "meta": {
+    "schema_version": 1,
+    "slug": "webflow",
+    "app": "Webflow",
+    "toolkit": "webflow",
+    "composio_status": "own_app_needed",
+    "badge": "agent_generated",
+    "checked_on": "2026-12-07",
+    "not_found": [
+      {
+        "section": "limited",
+        "what": "Whether the external test-user stage has a cap, a warning screen or throttling, and how many users or how long it takes",
+        "checked": [
+          "https://developers.webflow.com/apps/data/docs/register-an-app"
+        ]
+      },
+      {
+        "section": "customer_approval",
+        "what": "Whether a Workspace admin must approve the app before a customer's other members can install it",
+        "checked": [
+          "https://help.webflow.com/hc/en-us/articles/33961266872211-Webflow-Apps-overview"
+        ]
+      },
+      {
+        "section": "composio",
+        "what": "Composio's default requested scopes and the tier they fall in. The fetched toolkit page was truncated before any scope or auth config section. Individual tools list scopes such as assets:write, cms:write and sites:write.",
+        "checked": [
+          "https://docs.composio.dev/toolkits/webflow.md"
+        ]
+      },
+      {
+        "section": "cost",
+        "what": "Any fee for app review or Marketplace listing",
+        "checked": [
+          "https://developers.webflow.com/apps/docs/marketplace-guidelines",
+          "https://developers.webflow.com/data/v2.0.0-beta/docs/marketplace/submitting-your-app"
+        ]
+      },
+      {
+        "section": "unlimited",
+        "what": "Review turnaround time in days or weeks",
+        "checked": [
+          "https://developers.webflow.com/apps/docs/marketplace-guidelines",
+          "https://developers.webflow.com/data/v2.0.0-beta/docs/marketplace/submitting-your-app"
+        ]
+      },
+      {
+        "section": "traction_gate",
+        "what": "Any install-count or customer-count requirement before a review is accepted",
+        "checked": [
+          "https://developers.webflow.com/apps/docs/marketplace-guidelines",
+          "https://developers.webflow.com/data/v2.0.0-beta/docs/marketplace/submitting-your-app"
+        ]
+      },
+      {
+        "section": "requirements",
+        "what": "Domain verification, business verification, privacy policy and video requirements",
+        "checked": [
+          "https://developers.webflow.com/apps/docs/marketplace-guidelines"
+        ]
+      },
+      {
+        "section": "upcoming",
+        "what": "Dated upcoming changes",
+        "checked": [
+          "https://developers.webflow.com/apps/docs/marketplace-guidelines"
+        ]
+      }
+    ],
+    "field_notes": [],
+    "official_domains": [
+      "developers.webflow.com",
+      "help.webflow.com",
+      "webflow.com",
+      "api.webflow.com",
+      "docs.composio.dev"
+    ],
+    "run": {
+      "model": "claude-sonnet-5-5",
+      "cost_usd": 0.2864478,
+      "seconds": 59.5
+    }
+  },
+  "body": {
+    "summary": {
+      "text": "Webflow has no Composio-managed OAuth, so you must register your own app. Your own workspace works right away, but outside users need Marketplace App Review, and the claims give no review time.",
+      "level": "unverified",
+      "sources": [
+        {
+          "url": "https://docs.composio.dev/toolkits/webflow.md",
+          "quote": "---\ncanonical_url: \"https://docs.composio.dev/toolkits/webflow\"\nmarkdown_url: \"https://docs.composio.dev/toolkits/webflow.md\"\nproduct: \"platform\"\nversion: null\nlast_updated: null\n---\n\n# Webflow\n\nWebflow is a no-code website design and hosting platform, letting users build responsive sites, launch online stores, and maintain content without coding\n\n- **Category:** website builders\n- **Auth:** OAUTH2, API_KEY\n- **Composio-managed OAuth available?** No\n- **Tools:** 61\n- **Triggers:** 0\n- **Slug:** `WEBFLOW`\n- **Version:** 20261113_00\n\n## Tools\n\n### Create Asset Metadata\n\n**Slug:** `WEBFLOW_CREATE_ASSET`\n\nCreates asset metadata in Webflow and returns pre-signed S3 upload credentials. "
+        },
+        {
+          "url": "https://developers.webflow.com/apps/data/docs/register-an-app",
+          "quote": "**External users can’t install your app until it’s approved and published in the Webflow Marketplace**. "
+        },
+        {
+          "url": "https://developers.webflow.com/apps/docs/marketplace-guidelines",
+          "quote": "Before an App can be listed in the Webflow Marketplace, it must go through our thorough review process.\n\n"
+        }
+      ],
+      "checked_on": "2026-12-07",
+      "verify": "downgraded"
+    },
+    "tracks": [
+      {
+        "name": "Data Client app for multi-user use",
+        "scopes": [],
+        "difficulty": "review_for_public_use",
+        "cost_to_unlimited": "unknown",
+        "stages": {
+          "own_account": {
+            "band": "minutes",
+            "time": {
+              "text": "No review: new apps are available to users in the app's workspace once you register",
+              "level": "unverified",
+              "sources": [
+                {
+                  "url": "https://developers.webflow.com/apps/data/docs/register-an-app",
+                  "quote": "New apps are only available to users in your app’s workspace. "
+                },
+                {
+                  "url": "https://developers.webflow.com/apps/data/docs/register-an-app",
+                  "quote": "- A Webflow Workspace with Admin permissions.\n\nOnly Workspace admins can create Apps, view client secrets, upload bundles, and modify App settings.\n\n"
+                }
+              ],
+              "checked_on": "2026-12-07",
+              "verify": "disputed"
+            },
+            "conditions": [
+              {
+                "text": "Registering needs a Webflow Workspace with Admin permissions.",
+                "level": "docs",
+                "sources": [
+                  {
+                    "url": "https://developers.webflow.com/apps/data/docs/register-an-app",
+                    "quote": "- A Webflow Workspace with Admin permissions.\n\nOnly Workspace admins can create Apps, view client secrets, upload bundles, and modify App settings.\n\n"
+                  }
+                ],
+                "checked_on": "2026-12-07",
+                "verify": "unreachable"
+              }
+            ]
+          },
+          "limited": {
+            "band": "unknown",
+            "time": {
+              "text": "unknown",
+              "level": "unverified",
+              "sources": [],
+              "checked_on": "2026-12-07",
+              "verify": "no_source"
+            },
+            "conditions": [
+              {
+                "text": "You can invite external test users before submitting for review.",
+                "level": "docs",
+                "sources": [
+                  {
+                    "url": "https://developers.webflow.com/apps/data/docs/register-an-app",
+                    "quote": "You can invite external test users to your app before submitting for review.\n\n"
+                  }
+                ],
+                "checked_on": "2026-12-07",
+                "verify": "confirmed"
+              }
+            ]
+          },
+          "unlimited": {
+            "band": "unknown",
+            "time": {
+              "text": "unknown",
+              "level": "unverified",
+              "sources": [],
+              "checked_on": "2026-12-07",
+              "verify": "no_source"
+            },
+            "conditions": [
+              {
+                "text": "External users can't install your app until it's approved and published in the Webflow Marketplace.",
+                "level": "docs",
+                "sources": [
+                  {
+                    "url": "https://developers.webflow.com/apps/data/docs/register-an-app",
+                    "quote": "**External users can’t install your app until it’s approved and published in the Webflow Marketplace**. "
+                  }
+                ],
+                "checked_on": "2026-12-07",
+                "verify": "confirmed"
+              },
+              {
+                "text": "The review account must include your highest plan or tier, must not expire during review, and must stay active after approval.",
+                "level": "docs",
+                "sources": [
+                  {
+                    "url": "https://developers.webflow.com/apps/docs/marketplace-guidelines",
+                    "quote": "** The account must include your highest plan or tier, must not expire during review, and must stay active after approval so we can run follow-up revi..."
+                  }
+                ],
+                "checked_on": "2026-12-07",
+                "verify": "confirmed"
+              }
+            ]
+          }
+        },
+        "traction_gate": []
+      }
+    ],
+    "composio": {
+      "today": {
+        "text": "Register your own Webflow app and use it in a Composio auth config, because Composio-managed OAuth is not available for Webflow.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/webflow.md",
+            "quote": "---\ncanonical_url: \"https://docs.composio.dev/toolkits/webflow\"\nmarkdown_url: \"https://docs.composio.dev/toolkits/webflow.md\"\nproduct: \"platform\"\nversion: null\nlast_updated: null\n---\n\n# Webflow\n\nWebflow is a no-code website design and hosting platform, letting users build responsive sites, launch online stores, and maintain content without coding\n\n- **Category:** website builders\n- **Auth:** OAUTH2, API_KEY\n- **Composio-managed OAuth available?** No\n- **Tools:** 61\n- **Triggers:** 0\n- **Slug:** `WEBFLOW`\n- **Version:** 20261113_00\n\n## Tools\n\n### Create Asset Metadata\n\n**Slug:** `WEBFLOW_CREATE_ASSET`\n\nCreates asset metadata in Webflow and returns pre-signed S3 upload credentials. "
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "downgraded"
+      },
+      "move_when": {
+        "text": "Outside users can install your app only after it is approved and published in the Webflow Marketplace, so submit it for review before real users connect.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://developers.webflow.com/apps/data/docs/register-an-app",
+            "quote": "**External users can’t install your app until it’s approved and published in the Webflow Marketplace**. "
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      "own_vs_managed": {
+        "text": "There is no managed app to compare, so your own app is the only OAuth option. If you change apps later, every user must reconnect.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/webflow.md",
+            "quote": "---\ncanonical_url: \"https://docs.composio.dev/toolkits/webflow\"\nmarkdown_url: \"https://docs.composio.dev/toolkits/webflow.md\"\nproduct: \"platform\"\nversion: null\nlast_updated: null\n---\n\n# Webflow\n\nWebflow is a no-code website design and hosting platform, letting users build responsive sites, launch online stores, and maintain content without coding\n\n- **Category:** website builders\n- **Auth:** OAUTH2, API_KEY\n- **Composio-managed OAuth available?** No\n- **Tools:** 61\n- **Triggers:** 0\n- **Slug:** `WEBFLOW`\n- **Version:** 20261113_00\n\n## Tools\n\n### Create Asset Metadata\n\n**Slug:** `WEBFLOW_CREATE_ASSET`\n\nCreates asset metadata in Webflow and returns pre-signed S3 upload credentials. "
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "downgraded"
+      }
+    },
+    "cost": [],
+    "listing": [
+      {
+        "text": "Only apps published to the Webflow Marketplace, publicly or privately, can be installed by other users.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://developers.webflow.com/apps/docs/faqs-and-troubleshooting",
+            "quote": "Only apps published to the Webflow Marketplace, either publicly or privately, can be installed by other users. "
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "Private apps go through the same review process as public apps.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://developers.webflow.com/data/v2.0.0-beta/apps/docs/private-apps",
+            "quote": "## Publishing a private app\n### Submission process\n\nSubmit your app through the standard Marketplace submission form\n\nSelect the **“Private”** option ..."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "Private apps are not meant for broad distribution across multiple workspaces.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://developers.webflow.com/data/v2.0.0-beta/apps/docs/private-apps",
+            "quote": "Private apps are fully functional Webflow apps, but they are not intended for broad distribution across multiple workspaces or as a substitute for pub..."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      }
+    ],
+    "customer_approval": [
+      {
+        "text": "When users install, they review the requested permissions and authorize access to specific Webflow Sites or a Workspace.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://developers.webflow.com/data/reference/oauth-app",
+            "quote": "Here, they can review the permissions your App is requesting and authorize access to specific Webflow Sites or a Workspace.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "Authorizing an App for a Workspace gives it access to all current and future sites in that Workspace.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://help.webflow.com/hc/en-us/articles/33961266872211-Webflow-Apps-overview",
+            "quote": "When you authorize an App for a Workspace, the App is authorized to access all current and future sites within that Workspace.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "unreachable"
+      }
+    ],
+    "steps": [
+      {
+        "actor": "you",
+        "stage": "own_account",
+        "time": "minutes",
+        "claim": {
+          "text": "Register a Webflow App with the Data Client building block as a Workspace admin to get a client ID and secret.",
+          "level": "unverified",
+          "sources": [
+            {
+              "url": "https://developers.webflow.com/apps/data/docs/register-an-app",
+              "quote": "- A Webflow Workspace with Admin permissions.\n\nOnly Workspace admins can create Apps, view client secrets, upload bundles, and modify App settings.\n\n"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "unreachable"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "own_account",
+        "time": "minutes",
+        "claim": {
+          "text": "Use the default redirect URI from the auth fields on Composio's toolkit page, and confirm the auth config form shows the same one.",
+          "level": "unverified",
+          "sources": [],
+          "checked_on": "2026-12-07",
+          "verify": "no_source"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "limited",
+        "time": "unknown",
+        "claim": {
+          "text": "Invite external test users before submitting for review.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://developers.webflow.com/apps/data/docs/register-an-app",
+              "quote": "You can invite external test users to your app before submitting for review.\n\n"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "unlimited",
+        "time": "unknown",
+        "claim": {
+          "text": "Complete the Marketplace submission form; a human must do this.",
+          "level": "unverified",
+          "sources": [
+            {
+              "url": "https://developers.webflow.com/data/v2.0.0-beta/apps/docs/private-apps",
+              "quote": "## Publishing a private app\n### Submission process\n\nSubmit your app through the standard Marketplace submission form\n\nSelect the **“Private”** option ..."
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "downgraded"
+        }
+      },
+      {
+        "actor": "wait",
+        "stage": "unlimited",
+        "time": "unknown",
+        "claim": {
+          "text": "Wait for Marketplace App Review before external users can install.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://developers.webflow.com/apps/docs/marketplace-guidelines",
+              "quote": "Before an App can be listed in the Webflow Marketplace, it must go through our thorough review process.\n\n"
+            },
+            {
+              "url": "https://developers.webflow.com/apps/data/docs/register-an-app",
+              "quote": "**External users can’t install your app until it’s approved and published in the Webflow Marketplace**. "
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      }
+    ],
+    "requirements": [
+      {
+        "item": "Workspace admin",
+        "need": "required",
+        "claim": {
+          "text": "Only Workspace admins can create Apps, view client secrets, upload bundles and modify App settings.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://developers.webflow.com/apps/data/docs/register-an-app",
+              "quote": "- A Webflow Workspace with Admin permissions.\n\nOnly Workspace admins can create Apps, view client secrets, upload bundles, and modify App settings.\n\n"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "unreachable"
+        }
+      },
+      {
+        "item": "Review account",
+        "need": "required",
+        "claim": {
+          "text": "The review account must include your highest plan or tier, must not expire during review, and must stay active after approval.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://developers.webflow.com/apps/docs/marketplace-guidelines",
+              "quote": "** The account must include your highest plan or tier, must not expire during review, and must stay active after approval so we can run follow-up revi..."
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "item": "Full test access",
+        "need": "required",
+        "claim": {
+          "text": "You must give Webflow complete access to test all features.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://developers.webflow.com/data/v2.0.0-beta/docs/marketplace/submitting-your-app",
+              "quote": "### Grant Webflow access to your app\nTo enable a thorough review of your app, you must provide Webflow with complete access to test all features.\n\n"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "item": "Finished app",
+        "need": "required",
+        "claim": {
+          "text": "The app must be complete, functional and ready for its audience at submission.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://developers.webflow.com/data/v2.0.0-beta/docs/marketplace/submitting-your-app",
+              "quote": "# Submitting Your App to the Webflow Marketplace\n## Submission process\n\nPrepare technical requirements and submission assets\n\nSubmit for review, using..."
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "unreachable"
+        }
+      },
+      {
+        "item": "Testing site URL",
+        "need": "depends",
+        "claim": {
+          "text": "The submission form has a field for a published .webflow.io testing site URL.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://developers.webflow.com/data/v2.0.0-beta/docs/marketplace/submitting-your-app",
+              "quote": "Enter your published .webflow.io URL in the **Published testing site** field of the App submission form.\n\n"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      }
+    ],
+    "gotchas": [
+      {
+        "text": "Webflow doesn't pre-review Apps, give advance approval, or check fixes outside the queue.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://developers.webflow.com/apps/docs/marketplace-guidelines",
+            "quote": "** We review your submission materials and the parts of your App that touch Webflow or Webflow users:\n\nWe review Apps only through the submission form..."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "unreachable"
+      },
+      {
+        "text": "Adding scopes needs an App Update submission that lists the new scopes.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://developers.webflow.com/apps/data/docs/register-an-app",
+            "quote": "## Updating the App\n\nWhen you are sure that the new version works, go to the App submission form as described in Submitting Your App to the Webflow Ma..."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "unreachable"
+      },
+      {
+        "text": "If a new version changes the required scopes, users are prompted to re-authenticate.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://developers.webflow.com/apps/docs/faqs-and-troubleshooting",
+            "quote": "If you change the required scopes for an App in a new version, the new version of the App prompts users to re-authenticate. "
+          },
+          {
+            "url": "https://developers.webflow.com/apps/docs/faqs-and-troubleshooting",
+            "quote": "There is no way to refresh the App’s access token or add scopes to it.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "Authorization fails if the Install/OAuth URL requests scopes beyond those configured in the app settings.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://developers.webflow.com/data/reference/oauth-app",
+            "quote": "Scopes on the OAuth URL\n\nAt authorization time, Webflow only validates that the Install/OAuth URL doesn’t request scopes beyond those configured in yo..."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "An app registered on webflow.com can't authorize users in EU workspaces. The EU registration on eu.webflow.com gives a separate client ID and secret.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://flowkit.webflow.com/data/reference/eu-hosting",
+            "quote": "# EU Hosting\n## Host names\n| Service | US | EU |\n| --- | --- | --- |\n| Webflow app and OAuth authorization | webflow.com | eu.webflow.com |\n| Data API..."
+          },
+          {
+            "url": "https://flowkit.webflow.com/data/reference/eu-hosting",
+            "quote": "The EU registration gives your app a separate client ID and client secret.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "unreachable"
+      },
+      {
+        "text": "The SDK OAuth helpers always use the US hosts, so for EU workspaces you build the authorization URL and request the access token yourself.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://flowkit.webflow.com/data/reference/eu-hosting",
+            "quote": "## SDKs\nThe SDK OAuth helpers use the US hosts\n\nThe OAuth helpers in the SDKs always use the US hosts. "
+          },
+          {
+            "url": "https://flowkit.webflow.com/data/reference/eu-hosting",
+            "quote": "For EU workspaces, build the authorization URL and request the access token yourself."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "unreachable"
+      },
+      {
+        "text": "Private apps are not a substitute for pre-launch testing.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://developers.webflow.com/data/v2.0.0-beta/apps/docs/private-apps",
+            "quote": "Private apps are fully functional Webflow apps, but they are not intended for broad distribution across multiple workspaces or as a substitute for pub..."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      }
+    ],
+    "upcoming": [],
+    "blockers": [
+      {
+        "text": "External users can't install your app until it's approved and published in the Webflow Marketplace.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://developers.webflow.com/apps/data/docs/register-an-app",
+            "quote": "**External users can’t install your app until it’s approved and published in the Webflow Marketplace**. "
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "Marketplace submission goes through a web form that a human must complete.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://developers.webflow.com/data/v2.0.0-beta/apps/docs/private-apps",
+            "quote": "## Publishing a private app\n### Submission process\n\nSubmit your app through the standard Marketplace submission form\n\nSelect the **“Private”** option ..."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "downgraded"
+      }
+    ],
+    "agent_can": []
+  }
+}

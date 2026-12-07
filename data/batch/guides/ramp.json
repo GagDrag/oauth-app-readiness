@@ -1,0 +1,539 @@
+{
+  "meta": {
+    "schema_version": 1,
+    "slug": "ramp",
+    "app": "Ramp",
+    "toolkit": "ramp",
+    "composio_status": "own_app_needed",
+    "badge": "agent_generated",
+    "checked_on": "2026-12-07",
+    "not_found": [
+      {
+        "section": "cost",
+        "what": "Fee for production access or partner application, and review duration in days or weeks",
+        "checked": [
+          "https://docs.ramp.com/developer-api/v1/build-with-ramp",
+          "https://support.ramp.com/accessing-the-developer-api/"
+        ]
+      },
+      {
+        "section": "traction_gate",
+        "what": "Any minimum installs or customers needed before approval (only the beta testing stage with customers was found, without a number)",
+        "checked": [
+          "https://docs.ramp.com/developer-api/v1/build-with-ramp"
+        ]
+      },
+      {
+        "section": "own_account",
+        "what": "Time to get an own-account app working, and whether a production-to-outside-user cap or warning exists before approval",
+        "checked": [
+          "https://docs.ramp.com/developer-api/v1/authorization",
+          "https://docs.ramp.com/developer-api/v1/overview/scopes"
+        ]
+      },
+      {
+        "section": "agent_can",
+        "what": "Any API or CLI for creating and registering OAuth apps; the docs I read describe only console steps",
+        "checked": [
+          "https://docs.ramp.com/developer-api/v1/authorization",
+          "https://support.ramp.com/accessing-the-developer-api/"
+        ]
+      },
+      {
+        "section": "requirements",
+        "what": "Domain verification, privacy policy, business verification or video requirements for the production application (docs.ramp.com pages are JavaScript-only when fetched directly)",
+        "checked": [
+          "https://docs.ramp.com/developer-api/v1/build-with-ramp",
+          "https://docs.ramp.com/developer-api/v1/overview/scopes"
+        ]
+      },
+      {
+        "section": "upcoming",
+        "what": "Dated upcoming changes to Ramp's OAuth app or review process",
+        "checked": [
+          "https://docs.ramp.com/developer-api/v1/authorization",
+          "https://docs.ramp.com/llms.txt"
+        ]
+      }
+    ],
+    "field_notes": [],
+    "official_domains": [
+      "docs.ramp.com",
+      "support.ramp.com",
+      "app.ramp.com",
+      "api.ramp.com",
+      "demo.ramp.com",
+      "demo-api.ramp.com",
+      "ramp.com",
+      "docs.composio.dev"
+    ],
+    "run": {
+      "model": "claude-sonnet-5-5",
+      "cost_usd": 0.18460569999999998,
+      "seconds": 41.4
+    }
+  },
+  "body": {
+    "summary": {
+      "text": "Ramp needs your own OAuth app on Composio. Publishing for other Ramp businesses takes two approvals: a partner application and a production access application. No review time is given in the claims.",
+      "level": "docs",
+      "sources": [
+        {
+          "url": "https://support.ramp.com/accessing-the-developer-api/",
+          "quote": "# Ramp Developer API overview\n## Publish an app for other Ramp businesses\nPublishing an app for other Ramp businesses takes two approvals: a partner a..."
+        }
+      ],
+      "checked_on": "2026-12-07",
+      "verify": "unreachable"
+    },
+    "tracks": [
+      {
+        "name": "Multi-business app with Composio default scopes",
+        "scopes": [
+          "Read and write across accounting, bills, cards, departments, limits, locations, memos, purchase orders, receipts, spend programs, users and vendors, plus read access to transactions, statements and other resources"
+        ],
+        "difficulty": "partner_gated",
+        "cost_to_unlimited": "unknown",
+        "stages": {
+          "own_account": {
+            "band": "unknown",
+            "time": {
+              "text": "unknown",
+              "level": "unverified",
+              "sources": [],
+              "checked_on": "2026-12-07",
+              "verify": "no_source"
+            },
+            "conditions": []
+          },
+          "limited": {
+            "band": "unknown",
+            "time": {
+              "text": "unknown",
+              "level": "unverified",
+              "sources": [],
+              "checked_on": "2026-12-07",
+              "verify": "no_source"
+            },
+            "conditions": [
+              {
+                "text": "The partner launch checklist includes Beta Testing with customers onboarded in production.",
+                "level": "unverified",
+                "sources": [
+                  {
+                    "url": "https://docs.ramp.com/developer-api/v1/build-with-ramp",
+                    "quote": "## Launch checklist\nEach integration must go through the following four stages; below is a checklist to help you work your way through each stage.\n\nBu..."
+                  }
+                ],
+                "checked_on": "2026-12-07",
+                "verify": "downgraded"
+              }
+            ]
+          },
+          "unlimited": {
+            "band": "unknown",
+            "time": {
+              "text": "unknown",
+              "level": "unverified",
+              "sources": [],
+              "checked_on": "2026-12-07",
+              "verify": "no_source"
+            },
+            "conditions": [
+              {
+                "text": "Approval is required before production access.",
+                "level": "unverified",
+                "sources": [
+                  {
+                    "url": "https://docs.ramp.com/developer-api/v1/build-with-ramp",
+                    "quote": "- **Product review and guidance** — We review your integration flows and provide feedback. Approval is required before production access.\n"
+                  }
+                ],
+                "checked_on": "2026-12-07",
+                "verify": "downgraded"
+              },
+              {
+                "text": "Production access is applied for on the app's Production access tab in the Developer console.",
+                "level": "docs",
+                "sources": [
+                  {
+                    "url": "https://support.ramp.com/accessing-the-developer-api/",
+                    "quote": "On your app's **Production access** tab, click **Apply**, then complete the application.\n\n"
+                  }
+                ],
+                "checked_on": "2026-12-07",
+                "verify": "confirmed"
+              }
+            ]
+          }
+        },
+        "traction_gate": []
+      }
+    ],
+    "composio": {
+      "today": {
+        "text": "Create your own Ramp app and add its client details to a Composio auth config. Use the default redirect URI from the auth fields on Composio's toolkit page and confirm the auth config form shows the same one.",
+        "level": "unverified",
+        "sources": [],
+        "checked_on": "2026-12-07",
+        "verify": "no_source"
+      },
+      "move_when": {
+        "text": "Move now, since Composio's status for Ramp is that you need your own app.",
+        "level": "unverified",
+        "sources": [],
+        "checked_on": "2026-12-07",
+        "verify": "no_source"
+      },
+      "own_vs_managed": {
+        "text": "Your own app is the only option here, so it is not worse than a managed app. Moving off a managed app forces every user to reconnect.",
+        "level": "unverified",
+        "sources": [],
+        "checked_on": "2026-12-07",
+        "verify": "no_source"
+      }
+    },
+    "cost": [],
+    "listing": [
+      {
+        "text": "Production listing on Ramp's Integrations page requires going through the partner launch checklist.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://docs.ramp.com/llms-full.txt",
+            "quote": "**Production listing on Ramp's Integrations page requires going through the partner launch checklist**. "
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "downgraded"
+      },
+      {
+        "text": "The checklist has four stages: Build in a sandbox, Production Access, Beta Testing with customers onboarded in production, and Listing on ramp.com/integrations.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://docs.ramp.com/developer-api/v1/build-with-ramp",
+            "quote": "## Launch checklist\nEach integration must go through the following four stages; below is a checklist to help you work your way through each stage.\n\nBu..."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "downgraded"
+      }
+    ],
+    "customer_approval": [
+      {
+        "text": "Only users with the required Developer API authorization permissions can authorize third-party applications.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://docs.ramp.com/developer-api/v1/overview/scopes",
+            "quote": "https://app.ramp.com/v1/authorize?response_type=code&client_id=YOUR_CLIENT_ID&redirect_uri=https://yourapp.com/callback&scope=transactions:read busine..."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "downgraded"
+      },
+      {
+        "text": "Ramp's authorization docs say only an Admin or Business Owner can approve apps that access the whole business.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.ramp.com/developer-api/v1/authorization",
+            "quote": "… Only an Admin or Business Owner can approve apps that access the whole business.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "unreachable"
+      },
+      {
+        "text": "Ramp's FAQ lists the customer error \"An admin must connect this app.\"",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.ramp.com/developer-api/v1/authorization",
+            "quote": "#### My customer sees \"An admin must connect this app.\" "
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "unreachable"
+      }
+    ],
+    "steps": [
+      {
+        "actor": "you",
+        "stage": "own_account",
+        "time": "unknown",
+        "claim": {
+          "text": "Create the app in Ramp under Settings, Company, Developer, My apps, then verify it with a 6-digit emailed code that expires after 5 minutes. Owner or Admin access is needed to see the Developer page.",
+          "level": "community",
+          "sources": [
+            {
+              "url": "https://docs.composio.dev/toolkits/ramp.md",
+              "quote": "You need **Owner** or **Admin** access in Ramp to see the **Developer** page.\n\n"
+            },
+            {
+              "url": "https://docs.composio.dev/toolkits/ramp.md",
+              "quote": "In the left sidebar, expand **Company** and click **Developer**.\n\n   "
+            },
+            {
+              "url": "https://docs.composio.dev/toolkits/ramp.md",
+              "quote": "Under **My apps**, click **Create new app**. "
+            },
+            {
+              "url": "https://docs.composio.dev/toolkits/ramp.md",
+              "quote": "Ramp emails you a 6-digit verification code. "
+            },
+            {
+              "url": "https://docs.composio.dev/toolkits/ramp.md",
+              "quote": "The code expires after 5 minutes; click **Resend** for a new one.\n"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "own_account",
+        "time": "unknown",
+        "claim": {
+          "text": "Turn on the Authorization code, Client credentials and Refresh token grant types.",
+          "level": "community",
+          "sources": [
+            {
+              "url": "https://docs.composio.dev/toolkits/ramp.md",
+              "quote": "Under **Grant types**, turn on **Authorization code**, **Client credentials**, and **Refresh token**. Without the refresh token grant, connections stop working when the access token expires.\n\n   "
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "own_account",
+        "time": "unknown",
+        "claim": {
+          "text": "Allow every scope the Composio auth config requests under Scopes, Configure allowed scopes, or authorization fails.",
+          "level": "community",
+          "sources": [
+            {
+              "url": "https://docs.composio.dev/toolkits/ramp.md",
+              "quote": "Every scope the auth config requests must be allowed on the Ramp app, or authorization fails. "
+            },
+            {
+              "url": "https://docs.composio.dev/toolkits/ramp.md",
+              "quote": "Under **Scopes**, click **Configure allowed scopes**, turn on the scopes you'll request, and click **Set**.\n\n"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "limited",
+        "time": "unknown",
+        "claim": {
+          "text": "Submit a partner application to get access to a Developer console.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://support.ramp.com/accessing-the-developer-api/",
+              "quote": "# Ramp Developer API overview\n## Publish an app for other Ramp businesses\nPublishing an app for other Ramp businesses takes two approvals: a partner a..."
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "unreachable"
+        }
+      },
+      {
+        "actor": "wait",
+        "stage": "limited",
+        "time": "unknown",
+        "claim": {
+          "text": "After Ramp approves a partner application, it emails an invite to the Work email on the application.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://support.ramp.com/accessing-the-developer-api/",
+              "quote": "After Ramp approves it, we email an invite to the **Work email** on your application. "
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "unlimited",
+        "time": "unknown",
+        "claim": {
+          "text": "Apply for production access on the app's Production access tab in the Developer console.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://support.ramp.com/accessing-the-developer-api/",
+              "quote": "On your app's **Production access** tab, click **Apply**, then complete the application.\n\n"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "listing",
+        "time": "unknown",
+        "claim": {
+          "text": "Go through the partner launch checklist to list on ramp.com/integrations.",
+          "level": "unverified",
+          "sources": [
+            {
+              "url": "https://docs.ramp.com/llms-full.txt",
+              "quote": "**Production listing on Ramp's Integrations page requires going through the partner launch checklist**. "
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "downgraded"
+        }
+      }
+    ],
+    "requirements": [
+      {
+        "item": "Security evidence",
+        "need": "depends",
+        "claim": {
+          "text": "Ramp's partner guide says early-stage companies may use a recent third-party pen test in place of full SOC 2 or ISO 27001, subject to Ramp's review.",
+          "level": "unverified",
+          "sources": [
+            {
+              "url": "https://docs.ramp.com/developer-api/v1/build-with-ramp",
+              "quote": "Build: Develop and test in a sandbox environment\n\nProduction Access: Apply for production access\n\nBeta Testing: Onboard customers in a production envi..."
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "downgraded"
+        }
+      },
+      {
+        "item": "Owner or Admin access in Ramp",
+        "need": "required",
+        "claim": {
+          "text": "Owner or Admin access in Ramp is needed to see the Developer page where you create an app.",
+          "level": "community",
+          "sources": [
+            {
+              "url": "https://docs.composio.dev/toolkits/ramp.md",
+              "quote": "You need **Owner** or **Admin** access in Ramp to see the **Developer** page.\n\n"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      }
+    ],
+    "gotchas": [
+      {
+        "text": "Production uses api.ramp.com and app.ramp.com, while demo accounts use demo-api.ramp.com and demo.ramp.com, and the wrong environment makes the token exchange fail.",
+        "level": "community",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/ramp.md",
+            "quote": "The defaults, `https://api.ramp.com/developer/v1` and `https://app.ramp.com/v1/authorize`, are for production Ramp accounts. If you registered the app on a Ramp demo account (your browser shows `demo.ramp.com`), use the `demo-api.ramp.com` and `demo.ramp.com` hosts instead. The wrong environment makes the token exchange fail.\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "Without the refresh token grant, connections stop working when the access token expires.",
+        "level": "community",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/ramp.md",
+            "quote": "Under **Grant types**, turn on **Authorization code**, **Client credentials**, and **Refresh token**. Without the refresh token grant, connections stop working when the access token expires.\n\n   "
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "Access tokens from the authorization code and refresh token grants default to 1 hour.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.ramp.com/developer-api/v1/authorization",
+            "quote": "Authorization Code and Refresh Token access tokens default to 1 hour (3,600 seconds), and some apps have a different configured lifetime.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "unreachable"
+      },
+      {
+        "text": "A third-party guide says requesting accounting:write when the Ramp account already has an accounting provider connected makes Ramp's consent screen warn of a possible conflict.",
+        "level": "community",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/ramp.md",
+            "quote": "If you request `accounting:write` and the Ramp account already has an accounting provider connected, Ramp's consent screen warns that granting it may conflict. "
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "Some Ramp endpoints require a plan feature and return 403 without it, even with the right scope.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.ramp.com/developer-api/v1/authorization",
+            "quote": "Some endpoints also require a Ramp plan feature and return 403 without it, even with the right scope.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "unreachable"
+      },
+      {
+        "text": "Scopes marked partners only appear in the partner Developer Console, not in a business's own Developer API settings.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.ramp.com/developer-api/v1/authorization",
+            "quote": "# Authorization\n## Supported grant types\n| Grant Type | Use Case | User Interaction |\n| --- | --- | --- |\n| Client Credentials | Internal integrations..."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "unreachable"
+      },
+      {
+        "text": "The Vault API (cards:read_vault scope) requires production approval, started by submitting a Developer API support ticket.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.ramp.com/llms-full.txt",
+            "quote": "Server-side retrieval through the Vault API requires the cards:read_vault scope and production approval — submit a Developer API support ticket to sta..."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      }
+    ],
+    "upcoming": [],
+    "blockers": [
+      {
+        "text": "Custom MCP clients and third-party gateways must have their redirect URI allowlisted by Ramp first.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.ramp.com/llms-full.txt",
+            "quote": "Custom MCP clients — and third-party gateways like Glean, MintMCP, or GoSearch — must have their redirect URI allowlisted by Ramp first.  "
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "unreachable"
+      }
+    ],
+    "agent_can": []
+  }
+}

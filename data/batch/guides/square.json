@@ -1,0 +1,493 @@
+{
+  "meta": {
+    "schema_version": 1,
+    "slug": "square",
+    "app": "Square",
+    "toolkit": "square",
+    "composio_status": "managed",
+    "badge": "agent_generated",
+    "checked_on": "2026-12-07",
+    "not_found": [
+      {
+        "section": "limited",
+        "what": "Whether Square has any capped, warned or throttled stage for outside users, and any timing for it",
+        "checked": [
+          "https://developer.squareup.com/docs/oauth-api/overview",
+          "https://developer.squareup.com/forums/t/do-we-need-to-get-approved-to-use-our-square-integration-in-production/8413"
+        ]
+      },
+      {
+        "section": "scopes",
+        "what": "The exact default scopes Composio requests for Square, and which Square permission tier they fall in. The toolkit page I read was cut off before any scope list.",
+        "checked": [
+          "https://docs.composio.dev/toolkits/square.md"
+        ]
+      },
+      {
+        "section": "cost",
+        "what": "Any fee or review duration for the Square App Marketplace review or for production OAuth",
+        "checked": [
+          "https://developer.squareup.com/docs/oauth-api/overview",
+          "https://developer.squareup.com/forums/t/app-does-not-meet-the-minimum-seller-count-requirement-to-submit/21729"
+        ]
+      },
+      {
+        "section": "customer_approval",
+        "what": "Whether a Square seller organisation needs an admin to approve the app beyond the seller's own OAuth consent",
+        "checked": [
+          "https://developer.squareup.com/docs/oauth-api/overview"
+        ]
+      },
+      {
+        "section": "upcoming",
+        "what": "Dated upcoming changes to Square OAuth",
+        "checked": [
+          "https://developer.squareup.com/docs/oauth-api/overview"
+        ]
+      },
+      {
+        "section": "requirements",
+        "what": "Whether domain verification, business verification or a video is required, and whether a privacy policy is required, for production OAuth",
+        "checked": [
+          "https://developer.squareup.com/docs/oauth-api/overview",
+          "https://developer.squareup.com/docs/oauth-api/movetoprod"
+        ]
+      }
+    ],
+    "field_notes": [],
+    "official_domains": [
+      "developer.squareup.com",
+      "connect.squareup.com",
+      "squareup.com",
+      "docs.composio.dev"
+    ],
+    "run": {
+      "model": "claude-sonnet-5-5",
+      "cost_usd": 0.2061126,
+      "seconds": 40
+    }
+  },
+  "body": {
+    "summary": {
+      "text": "Square has no provider review before outside sellers can connect: per a Square forum answer, production credentials work the moment you create the app, and no extra step is needed unless you list in the App Marketplace.",
+      "level": "docs",
+      "sources": [
+        {
+          "url": "https://developer.squareup.com/forums/t/do-we-need-to-get-approved-to-use-our-square-integration-in-production/8413",
+          "quote": ":wave: @fauzi_ar, production credentials can be used in production the moment the app is created and the credentials are generated in the Developer Da..."
+        },
+        {
+          "url": "https://developer.squareup.com/forums/t/do-we-need-to-get-approved-to-use-our-square-integration-in-production/8413",
+          "quote": "If your not planning on listing the app in the App Marketplace there’s not further actions to make API calls in production.\n\n"
+        }
+      ],
+      "checked_on": "2026-12-07",
+      "verify": "confirmed"
+    },
+    "tracks": [
+      {
+        "name": "Production OAuth for multiple sellers",
+        "scopes": [],
+        "difficulty": "self_serve",
+        "cost_to_unlimited": "none",
+        "stages": {
+          "own_account": {
+            "band": "minutes",
+            "time": {
+              "text": "No review: production credentials work once you create the app and generate credentials in the Developer Dashboard",
+              "level": "docs",
+              "sources": [
+                {
+                  "url": "https://developer.squareup.com/forums/t/do-we-need-to-get-approved-to-use-our-square-integration-in-production/8413",
+                  "quote": ":wave: @fauzi_ar, production credentials can be used in production the moment the app is created and the credentials are generated in the Developer Da..."
+                }
+              ],
+              "checked_on": "2026-12-07",
+              "verify": "confirmed"
+            },
+            "conditions": []
+          },
+          "limited": {
+            "band": "not_applicable",
+            "time": {
+              "text": "No review and no cap found between your own account and other sellers' production use",
+              "level": "unverified",
+              "sources": [
+                {
+                  "url": "https://developer.squareup.com/forums/t/do-we-need-to-get-approved-to-use-our-square-integration-in-production/8413",
+                  "quote": "If your not planning on listing the app in the App Marketplace there’s not further actions to make API calls in production.\n\n"
+                }
+              ],
+              "checked_on": "2026-12-07",
+              "verify": "downgraded"
+            },
+            "conditions": []
+          },
+          "unlimited": {
+            "band": "minutes",
+            "time": {
+              "text": "No review: a Square forum answer says no further action is needed for production API calls if you don't list in the App Marketplace",
+              "level": "docs",
+              "sources": [
+                {
+                  "url": "https://developer.squareup.com/forums/t/do-we-need-to-get-approved-to-use-our-square-integration-in-production/8413",
+                  "quote": "If your not planning on listing the app in the App Marketplace there’s not further actions to make API calls in production.\n\n"
+                }
+              ],
+              "checked_on": "2026-12-07",
+              "verify": "confirmed"
+            },
+            "conditions": []
+          }
+        },
+        "traction_gate": [
+          {
+            "text": "A Square forum answer says at least five active Square sellers must be using the application before it can be listed on the App Marketplace.",
+            "level": "docs",
+            "sources": [
+              {
+                "url": "https://developer.squareup.com/forums/t/app-does-not-meet-the-minimum-seller-count-requirement-to-submit/21729",
+                "quote": "To meet the minimum seller count requirement, you need to have at least five active Square sellers using your application before it can be listed on t..."
+              }
+            ],
+            "checked_on": "2026-12-07",
+            "verify": "confirmed"
+          },
+          {
+            "text": "The same forum answer says there is no provisional listing or early access program.",
+            "level": "docs",
+            "sources": [
+              {
+                "url": "https://developer.squareup.com/forums/t/app-does-not-meet-the-minimum-seller-count-requirement-to-submit/21729",
+                "quote": "There is no provisional listing or early access program available.\n\n"
+              }
+            ],
+            "checked_on": "2026-12-07",
+            "verify": "confirmed"
+          }
+        ]
+      }
+    ],
+    "composio": {
+      "today": {
+        "text": "Square is available as a Composio-managed OAuth app, so use the managed app today. Switch to your own app only when you need a scope outside the managed default set.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/square.md",
+            "quote": "---\ncanonical_url: \"https://docs.composio.dev/toolkits/square\"\nmarkdown_url: \"https://docs.composio.dev/toolkits/square.md\"\nproduct: \"platform\"\nversion: null\nlast_updated: null\n---\n\n# Square\n\nSquare provides payment processing, POS systems, invoicing, and e-commerce tools, enabling sellers to accept card payments and manage their business\n\n- **Category:** payment processing\n- **Auth:** OAUTH2\n- **Composio-managed OAuth available?** Yes\n- **Tools:** 122\n- **Triggers:** 0\n- **Slug:** `SQUARE`\n- **Version:** 20261203_00\n\n## Tools\n\n### Accept Dispute\n\n**Slug:** `SQUARE_ACCEPT_DISPUTE`\n\nAccepts a dispute, acknowledging liability and returning funds to the cardholder; acceptance is irreversible and requires DISPUTES_WRITE permission. "
+          },
+          {
+            "url": "https://docs.composio.dev/docs/authentication/custom-app-vs-managed-app",
+            "quote": "** You can adjust scopes on a managed config, but only within what Composio's app is set up to request. A scope outside that set needs your own app.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      "move_when": {
+        "text": "Move to your own app when you need a scope outside the set Composio's managed app requests.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/docs/authentication/custom-app-vs-managed-app",
+            "quote": "** You can adjust scopes on a managed config, but only within what Composio's app is set up to request. A scope outside that set needs your own app.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      "own_vs_managed": {
+        "text": "Your own app is not better by default: the managed app works now, and your own app only adds scopes outside Composio's default set. Moving off the managed app forces every user to reconnect.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/docs/authentication/custom-app-vs-managed-app",
+            "quote": "** You can adjust scopes on a managed config, but only within what Composio's app is set up to request. A scope outside that set needs your own app.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "downgraded"
+      }
+    },
+    "cost": [],
+    "listing": [
+      {
+        "text": "A third-party guide (Chift) says a public App Marketplace listing requires business validation and technical review, and that this step is optional.",
+        "level": "community",
+        "sources": [
+          {
+            "url": "https://www.chift.eu/blog/square-api-integration-everything-you-need-to-know",
+            "quote": "If you want your integration to be publicly listed on Square’s app marketplace, **you’ll need to go through business validation and technical review**..."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "A Square forum answer says OAuth is required for the App Marketplace, and partners must not request or use sellers' personal access tokens.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://developer.squareup.com/forums/t/getting-listed-in-the-app-marketplace-using-the-personal-access-token/17202",
+            "quote": "According to the Square App Marketplace requirements, partner developers must not request nor use personal access tokens from the Square sellers who u..."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "pending"
+      },
+      {
+        "text": "Apps that integrate with the Snippets API must receive explicit approval from Square before they can be listed in the App Marketplace.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://developer.squareup.com/docs/snippets-api/overview",
+            "quote": "## Security considerations\n- **Snippets integration must be approved for Square App Marketplace** - Applications that integrate with the Snippets API ..."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "unreachable"
+      }
+    ],
+    "customer_approval": [],
+    "steps": [
+      {
+        "actor": "you",
+        "stage": "own_account",
+        "time": "minutes",
+        "claim": {
+          "text": "Create the app and generate credentials in the Square Developer Console; this is done in the web UI.",
+          "level": "unverified",
+          "sources": [
+            {
+              "url": "https://developer.squareup.com/forums/t/do-we-need-to-get-approved-to-use-our-square-integration-in-production/8413",
+              "quote": ":wave: @fauzi_ar, production credentials can be used in production the moment the app is created and the credentials are generated in the Developer Da..."
+            },
+            {
+              "url": "https://developer.squareup.com/docs/oauth-api/create-urls-for-square-authorization?preview=true%3Ftrain",
+              "quote": "Sign in to the Developer Console and choose **Open** for your application.\n\nIn the left pane, choose **OAuth**.\n\n"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "downgraded"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "own_account",
+        "time": "minutes",
+        "claim": {
+          "text": "Use the default redirect URI from the auth fields on Composio's toolkit page, confirm the Composio auth config form shows the same one, and register it in the Developer Console for production.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://developer.squareup.com/docs/oauth-api/walkthrough",
+              "quote": "Register the redirect URL for your application in the Developer Console for the production environment.\n\n"
+            },
+            {
+              "url": "https://docs.composio.dev/docs/migration-guide/new-sdk",
+              "quote": "The callback URL for creating custom OAuth configs is now https://backend.composio.dev/api/v3/toolkits/auth/callback. "
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "pending"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "unlimited",
+        "time": "minutes",
+        "claim": {
+          "text": "Use production credentials and https://connect.squareup.com as the base URL.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://developer.squareup.com/docs/oauth-api/movetoprod",
+              "quote": "… When you move your application to production, **you need production credentials and you need to use https://connect.squareup.com as the base URL**.\n..."
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "actor": "agent",
+        "stage": "unlimited",
+        "time": "minutes",
+        "claim": {
+          "text": "The OAuth API can be used programmatically to obtain and refresh tokens.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://developer.squareup.com/docs/build-basics/access-tokens",
+              "quote": "| Developer Console Credentials application page |\n\n| Programmatically using the OAuth API |\n\n| Programmatically using the OAuth API |\n| Application s..."
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "unreachable"
+        }
+      },
+      {
+        "actor": "wait",
+        "stage": "listing",
+        "time": "unknown",
+        "claim": {
+          "text": "Marketplace listing is optional and needs at least five active Square sellers first.",
+          "level": "unverified",
+          "sources": [
+            {
+              "url": "https://www.chift.eu/blog/square-api-integration-everything-you-need-to-know",
+              "quote": "If you want your integration to be publicly listed on Square’s app marketplace, **you’ll need to go through business validation and technical review**..."
+            },
+            {
+              "url": "https://developer.squareup.com/forums/t/app-does-not-meet-the-minimum-seller-count-requirement-to-submit/21729",
+              "quote": "To meet the minimum seller count requirement, you need to have at least five active Square sellers using your application before it can be listed on t..."
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "downgraded"
+        }
+      }
+    ],
+    "requirements": [
+      {
+        "item": "HTTPS redirect URL",
+        "need": "required",
+        "claim": {
+          "text": "The OAuth API requires HTTPS for the redirect URL for the authorization callback.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://developer.squareup.com/docs/oauth-api/overview",
+              "quote": "# OAuth API\nRequirements and limitations\n\n## Requirements and limitations\n- The OAuth API requires HTTPS for the redirect URL for the authorization ca..."
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "unreachable"
+        }
+      },
+      {
+        "item": "session parameter false",
+        "need": "required",
+        "claim": {
+          "text": "For a production application, the session parameter must be set to false.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://developer.squareup.com/docs/oauth-api/create-urls-for-square-authorization?preview=true%3Ftrain",
+              "quote": "| session | Specifies whether sellers must log in to the Square authorization page.For a production application, this parameter must be set to false t..."
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "item": "Seller token status and disconnect",
+        "need": "required",
+        "claim": {
+          "text": "Square requires that apps let sellers view their OAuth token status and disconnect by revoking the token.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://developer.squareup.com/docs/snippets-api/overview",
+              "quote": "**Applications that use OAuth require the following OAuth permissions to access and manage site and snippet resources for a Square seller account**: O..."
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      }
+    ],
+    "gotchas": [
+      {
+        "text": "Square OAuth access tokens expire after 30 days.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://developer.squareup.com/docs/oauth-api/overview",
+            "quote": "- Square OAuth access tokens expire after 30 days.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "Square recommends renewing OAuth access tokens every 7 days or less, whether or not the seller is active.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://developer.squareup.com/docs/oauth-api/receive-and-manage-tokens",
+            "quote": "Your application should automatically renew OAuth access tokens every 7 days or less, regardless of whether the seller is actively interacting with yo..."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "With the PKCE flow, the single-use refresh token must be used within 90 days.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://developer.squareup.com/docs/oauth-api/receive-and-manage-tokens",
+            "quote": "- If your application is using the PKCE flow, you must use the single-use refresh token within 90 days.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "A common error moving from Sandbox to production is forgetting to change the base URL.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://developer.squareup.com/docs/oauth-api/movetoprod",
+            "quote": "- A common error that occurs when moving an application from the Square Sandbox to a production environment is forgetting to change the base URL."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "Missing permissions can cause INSUFFICIENT_SCOPES errors on API requests.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://developer.squareup.com/docs/oauth-api/movetoprod",
+            "quote": "- If your application doesn't have the required permissions, API requests can fail with an INSUFFICIENT\\_SCOPES error. "
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "Webhook Subscriptions API and Events API need the developer's personal access token; OAuth access tokens aren't valid with them.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://developer.squareup.com/docs/oauth-api/overview",
+            "quote": "Webhook Subscriptions API and Events API endpoints require the developer's personal access token. OAuth access tokens aren't valid with these APIs.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      }
+    ],
+    "upcoming": [],
+    "blockers": [],
+    "agent_can": [
+      {
+        "text": "Square's docs say the OAuth API can be used programmatically to obtain and refresh tokens.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://developer.squareup.com/docs/build-basics/access-tokens",
+            "quote": "| Developer Console Credentials application page |\n\n| Programmatically using the OAuth API |\n\n| Programmatically using the OAuth API |\n| Application s..."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "unreachable"
+      }
+    ]
+  }
+}

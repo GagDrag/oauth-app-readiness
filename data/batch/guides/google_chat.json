@@ -1,0 +1,613 @@
+{
+  "meta": {
+    "schema_version": 1,
+    "slug": "google_chat",
+    "app": "Google Chat",
+    "toolkit": "google_chat",
+    "composio_status": "own_app_needed",
+    "badge": "agent_generated",
+    "checked_on": "2026-12-07",
+    "not_found": [
+      {
+        "section": "unlimited",
+        "what": "Google's own verification review duration for sensitive and restricted scopes, and any fee. I only found third-party figures.",
+        "checked": [
+          "https://developers.google.com/identity/protocols/oauth2/production-readiness/overview",
+          "https://support.google.com/cloud/answer/9110914?hl=en-GB"
+        ]
+      },
+      {
+        "section": "traction_gate",
+        "what": "Any Google requirement for installs or customers before verification is accepted.",
+        "checked": [
+          "https://support.google.com/cloud/answer/9110914?hl=en-GB"
+        ]
+      },
+      {
+        "section": "agent_can",
+        "what": "Whether any API or CLI can create the OAuth client or submit verification.",
+        "checked": [
+          "https://docs.composio.dev/toolkits/google_chat.md"
+        ]
+      },
+      {
+        "section": "upcoming",
+        "what": "Dated upcoming changes to Google OAuth verification for Chat.",
+        "checked": [
+          "https://support.google.com/cloud/answer/9110914?hl=en-GB"
+        ]
+      },
+      {
+        "section": "requirements",
+        "what": "Domain verification, privacy policy, and demo video requirements for verification.",
+        "checked": [
+          "https://developers.google.com/identity/protocols/oauth2/production-readiness/overview"
+        ]
+      }
+    ],
+    "field_notes": [],
+    "official_domains": [
+      "developers.google.com",
+      "support.google.com",
+      "console.cloud.google.com",
+      "knowledge.workspace.google.com",
+      "docs.composio.dev"
+    ],
+    "run": {
+      "model": "claude-sonnet-5-5",
+      "cost_usd": 0.33857440000000005,
+      "seconds": 75.4
+    }
+  },
+  "body": {
+    "summary": {
+      "text": "Composio has no managed OAuth app for Google Chat, so you must register your own Google OAuth client. The default scopes include chat.messages, which is restricted, so public use needs Google verification and a security assessment.",
+      "level": "unverified",
+      "sources": [
+        {
+          "url": "https://docs.composio.dev/toolkits/google_chat.md",
+          "quote": "Composio doesn't provide a managed OAuth app for Google Chat, so you need your own Google OAuth app to connect it.\n\n"
+        },
+        {
+          "url": "https://docs.composio.dev/toolkits/google_chat.md",
+          "quote": "### Scopes\n\nThe default auth config requests `chat.spaces`, `chat.messages`, `chat.messages.create`, `chat.memberships`, and `chat.users`, plus read-only variants of spaces, messages, and memberships, all under `https://www.googleapis.com/auth/`. "
+        },
+        {
+          "url": "https://support.google.com/cloud/answer/13464325?hl=en",
+          "quote": "**https://www.googleapis.com/auth/chat.messages https://www.googleapis.com/auth/chat.messages.readonly** https://www.googleapis.com/auth/chat.readonly..."
+        },
+        {
+          "url": "https://missionseo.com/blog/google-oauth-verification/",
+          "quote": "| Restricted scope verification  | Scopes such as drive, drive.readonly or Gmail message access  | Everything above, plus an annual CASA security asse..."
+        }
+      ],
+      "checked_on": "2026-12-07",
+      "verify": "downgraded"
+    },
+    "tracks": [
+      {
+        "name": "Default Composio scopes (restricted tier), multi-user",
+        "scopes": [
+          "chat.spaces",
+          "chat.messages",
+          "chat.messages.create",
+          "chat.memberships",
+          "chat.users"
+        ],
+        "difficulty": "heavy_review",
+        "cost_to_unlimited": "unknown",
+        "stages": {
+          "own_account": {
+            "band": "minutes",
+            "time": {
+              "text": "No review: an Internal app is not subject to the unverified app screen or the 100-user cap",
+              "level": "docs",
+              "sources": [
+                {
+                  "url": "https://support.google.com/cloud/answer/9110914?hl=en-GB",
+                  "quote": "Note that your app will not be subject to the unverified app screen or the 100-user cap if it's marked as **Internal**.\n\n"
+                }
+              ],
+              "checked_on": "2026-12-07",
+              "verify": "unreachable"
+            },
+            "conditions": [
+              {
+                "text": "Internal limits the app to users in your own Google Workspace organization.",
+                "level": "community",
+                "sources": [
+                  {
+                    "url": "https://docs.composio.dev/toolkits/google_chat.md",
+                    "quote": "Choose **Internal** to limit the app to users in your Google Workspace organization, or **External** for consumer accounts and users outside it. "
+                  }
+                ],
+                "checked_on": "2026-12-07",
+                "verify": "confirmed"
+              },
+              {
+                "text": "An External app in Testing lets only listed test users connect.",
+                "level": "community",
+                "sources": [
+                  {
+                    "url": "https://docs.composio.dev/toolkits/google_chat.md",
+                    "quote": "While an external app's publishing status is **Testing**, only accounts listed under **Test users** can connect, so add every account you'll test with.\n\n   "
+                  }
+                ],
+                "checked_on": "2026-12-07",
+                "verify": "confirmed"
+              }
+            ]
+          },
+          "limited": {
+            "band": "minutes",
+            "time": {
+              "text": "No review: you select Publish app on the Audience page, and publishing alone does not complete verification",
+              "level": "docs",
+              "sources": [
+                {
+                  "url": "https://docs.composio.dev/toolkits/google_chat.md",
+                  "quote": "Before you invite production users, select **Publish app** on the **Audience** page. "
+                },
+                {
+                  "url": "https://docs.composio.dev/toolkits/google_chat.md",
+                  "quote": "Publishing doesn't complete verification on its own. "
+                }
+              ],
+              "checked_on": "2026-12-07",
+              "verify": "confirmed"
+            },
+            "conditions": [
+              {
+                "text": "An unverified app with sensitive or restricted scopes shows the unverified app screen and is limited to 100 new users until verified.",
+                "level": "docs",
+                "sources": [
+                  {
+                    "url": "https://support.google.com/cloud/answer/7454865?hl=en",
+                    "quote": "If your app remains unverified, the unverified app screen will be displayed before the consent screen, and **your app will be limited to 100 new users..."
+                  }
+                ],
+                "checked_on": "2026-12-07",
+                "verify": "confirmed"
+              },
+              {
+                "text": "If the app never gets verified, the 100 new-user cap can run out and Google sign-in is then disabled for users.",
+                "level": "docs",
+                "sources": [
+                  {
+                    "url": "https://support.google.com/cloud/answer/9110914?hl=en-GB",
+                    "quote": "Failure to get your app verified before making requests to sensitive or restricted scopes will result in your project's 100 new-user cap eventually ge..."
+                  }
+                ],
+                "checked_on": "2026-12-07",
+                "verify": "unreachable"
+              },
+              {
+                "text": "A third-party guide says the 100-user cap is a lifetime cap for the Google Cloud project and cannot be reset.",
+                "level": "community",
+                "sources": [
+                  {
+                    "url": "https://singhamandeep.com/google-oauth-unverified-app-warning/",
+                    "quote": "#### ⚠️ The 100-User Cap Is Permanent and Cannot Be Reset\nThe 100 new-user limit applies across the entire lifetime of the Google Cloud project.\n\n"
+                  }
+                ],
+                "checked_on": "2026-12-07",
+                "verify": "unreachable"
+              }
+            ]
+          },
+          "unlimited": {
+            "band": "months",
+            "time": {
+              "text": "A third-party guide says restricted-scope verification takes 6 weeks, plus an annual CASA security assessment",
+              "level": "unverified",
+              "sources": [
+                {
+                  "url": "https://www.agenticfabriq.com/blog/google-oauth-verification-casa",
+                  "quote": "| Sensitive-scope verification | 10 business days (FAQ); 3–5 business days (developer docs) |\n| Restricted-scope verification | 6 weeks |\n\nAnd Google'..."
+                },
+                {
+                  "url": "https://missionseo.com/blog/google-oauth-verification/",
+                  "quote": "| Restricted scope verification  | Scopes such as drive, drive.readonly or Gmail message access  | Everything above, plus an annual CASA security asse..."
+                }
+              ],
+              "checked_on": "2026-12-07",
+              "verify": "downgraded"
+            },
+            "conditions": [
+              {
+                "text": "A public app with sensitive or restricted scopes needs Google OAuth verification, started from Verification Center.",
+                "level": "community",
+                "sources": [
+                  {
+                    "url": "https://docs.composio.dev/toolkits/google_chat.md",
+                    "quote": "A public app that requests sensitive or restricted scopes also needs Google's OAuth verification, which you start from **Verification Center**. "
+                  }
+                ],
+                "checked_on": "2026-12-07",
+                "verify": "confirmed"
+              }
+            ]
+          }
+        },
+        "traction_gate": [
+          {
+            "text": "Google's Chat docs describe restricted Chat scopes as needing a security assessment. One third-party source says CASA Tier 2 is required for restricted scopes.",
+            "level": "unverified",
+            "sources": [
+              {
+                "url": "https://missionseo.com/blog/google-oauth-verification/",
+                "quote": "| Restricted scope verification  | Scopes such as drive, drive.readonly or Gmail message access  | Everything above, plus an annual CASA security asse..."
+              }
+            ],
+            "checked_on": "2026-12-07",
+            "verify": "downgraded"
+          }
+        ]
+      }
+    ],
+    "composio": {
+      "today": {
+        "text": "Create your own Google OAuth client and paste it into a Composio auth config. Use the default redirect URI from the auth fields on Composio's toolkit page and confirm the auth config form shows the same one.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/google_chat.md",
+            "quote": "Composio doesn't provide a managed OAuth app for Google Chat, so you need your own Google OAuth app to connect it.\n\n"
+          },
+          {
+            "url": "https://docs.composio.dev/toolkits/google_chat.md",
+            "quote": "Under **Authorized redirect URIs**, add `https://backend.composio.dev/api/v1/auth-apps/add`. It must exactly match the `oauth_redirect_uri` field on your Composio auth config.\n\n   "
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      "move_when": {
+        "text": "Composio has no managed app for Google Chat, so there is nothing to move off. You need your own app from the start.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/google_chat.md",
+            "quote": "** No\n- **Tools:** 46\n- **Triggers:** 0\n- **Slug:** `GOOGLE_CHAT`\n- **Version:** 20261116_00\n\n## Frequently Asked Questions\n\n### How do I set up custom Google OAuth credentials for Google Chat?\n\nComposio doesn't provide a managed OAuth app for Google Chat, so you need your own Google OAuth app to connect it.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      "own_vs_managed": {
+        "text": "Your own app is the only option here, since Composio-managed OAuth is not available for Google Chat. If you ever change the app later, every user must reconnect.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/google_chat.md",
+            "quote": "** No\n- **Tools:** 46\n- **Triggers:** 0\n- **Slug:** `GOOGLE_CHAT`\n- **Version:** 20261116_00\n\n## Frequently Asked Questions\n\n### How do I set up custom Google OAuth credentials for Google Chat?\n\nComposio doesn't provide a managed OAuth app for Google Chat, so you need your own Google OAuth app to connect it.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "downgraded"
+      }
+    },
+    "cost": [
+      {
+        "text": "A third-party guide says restricted-scope verification adds an annual CASA security assessment when your servers store or transmit restricted data.",
+        "level": "community",
+        "sources": [
+          {
+            "url": "https://missionseo.com/blog/google-oauth-verification/",
+            "quote": "| Restricted scope verification  | Scopes such as drive, drive.readonly or Gmail message access  | Everything above, plus an annual CASA security asse..."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      }
+    ],
+    "listing": [
+      {
+        "text": "Google documents Marketplace publishing for Chat apps, but I found nothing saying listing is required to connect through the Chat API with user OAuth.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://developers.google.com/workspace/chat/authenticate-authorize",
+            "quote": "meta-og:image: https://www.gstatic.com/devrel-devsite/prod/v120d3c4e276f271b79aaf2dcc89d85cd9db6e92c926faacb6ab914495e98c4d6/developers/images/opengraph/white.png\nmeta-og:image:height: 675\nmeta-og:image:width: 1200\nmeta-og:locale: en\nmeta-og:site_name: Google for Developers\nmeta-og:title: Authenticate and authorize Chat apps and Google Chat API requests | Google for Developers\nmeta-og:type: website\nmeta-og:url: https://developers.google.com/workspace/chat/authenticate-authorize\nmeta-theme-color: #fff\nmeta-twitter:card: summary_large_image\nmeta-viewport: width=device-width, initial-scale=1\ntitle: Authenticate and authorize Chat apps and Google Chat API requests | Google for Developers\n---\n\n[Skip to main content](#main-content)\n\n[Google Workspace](https://developers.google.com/workspace)\n\n- [Google Workspace](https://developers.google.com/workspace)\n\n[Home](https://developers.google.com/workspace) [Google Chat](https://developers.google.com/workspace/chat) [All products](https://developers.google.com/workspace/products-menu)\n\n- [Cloud Search](https://developers.google.com/workspace/cloud-search)\n- [Gmail](https://developers.google.com/workspace/gmail)\n- [Google Calendar](https://developers.google.com/workspace/calendar)\n- [Google Chat](https://developers.google.com/workspace/chat)\n- [Google Classroom](https://developers.google.com/workspace/classroom)\n- [Google Docs](https://developers.google.com/workspace/docs)\n- [Google Drive](https://developers.google.com/workspace/drive)\n\n- [Google Forms](https://developers.google.com/workspace/forms)\n- [Google Keep](https://developers.google.com/workspace/keep)\n- [Google Meet](https://developers.google.com/workspace/meet)\n- [Google Sheets](https://developers.google.com/workspace/sheets)\n- [Google Sites](https://developers.google.com/workspace/sites)\n- [Google Slides](https://developers.google.com/workspace/slides)\n- [Google Tasks](https://developers.google.com/workspace/tasks)\n- [Google Vault](https://developers.google.com/workspace/vault)\n\n- Extend, automate & share\n- [Add-ons](https://developers.google.com/workspace/add-ons)\n- [Apps Script](https://developers.google.com/apps-script)\n- [Chat apps](https://developers.google.com/workspace/chat/interact-users-overview)\n- [Drive apps](https://developers.google.com/workspace/drive/api/guides/about-apps)\n- [Marketplace](https://developers.google.com/workspace/marketplace)\n\n[Resources](https://developers.google.com/workspace/resources-menu)\n\n- [Apps Script dashboard](https://script.google.com/)\n- [Google Cloud console](https://console.cloud.google.com/workspace-api)\n- [APIs Explorer](https://developers.google.com/workspace/explore)\n- [Card Builder](https://addons.gsuite.google.com/uikit/builder)\n\n- Training & support\n- [How to get started](https://developers.google.com/workspace/guides/get-started)\n- [Codelabs](https://codelabs.developers.google.com/?product=googleworkspace)\n- [Developer support](https://developers.google.com/workspace/support)\n\n- Community\n- [Developer community](https://developers.google.com/workspace/community)\n- [Discord server](https://discord.gg/google-workspace)\n- [Developer forums](https://discuss.google.dev/c/google-workspace/20)\n- [YouTube](https://www.youtube.com/@googleworkspacedevs)\n- [X (Twitter)](https://x.com/workspacedevs)\n- [GitHub (googleworkspace)](https://github.com/googleworkspace)\n\n- Updates\n- [Release notes](https://developers.google.com/workspace/release-notes)\n- [Developer Previews](https://developers.google.com/workspace/preview)\n- [Newsletter](https://developers.google.com/workspace/newsletters)\n- [Blog](https://developers.googleblog.com/search/?query=Google+Workspace)\n\n`/`\n\n- English\n- Deutsch\n- Español\n- Español – América Latina\n- Français\n- Indonesia\n- Italiano\n- Polski\n- Português – Brasil\n- Tiếng Việt\n- Türkçe\n- Русский\n- עברית\n- العربيّة\n- فارسی\n- हिंदी\n- বাংলা\n- ภาษาไทย\n- 中文 – 简体\n- 中文 – 繁體\n- 日本語\n- 한국어\n\nSign in\n\n- [Google Chat](https://developers.google.com/workspace/chat)\n\n[Overview](https://developers.google.com/workspace/chat) [Guides](https://developers.google.com/workspace/chat/overview) [Reference](https://developers.google.com/workspace/chat/api/reference) [MCP server](https://developers.google.com/workspace/chat/api/guides/configure-mcp-server) [Samples](https://developers.google.com/workspace/chat/samples) [Support](https://developers.google.com/workspace/chat/support) [Card builder](https://addons.gsuite.google.com/uikit/builder)\n\n[Google Workspace](https://developers.google.com/workspace)\n\n- [Google Workspace](https://developers.google.com/workspace)\n\n- [Home](https://developers.google.com/workspace)\n- [Google Chat](https://developers.google.com/workspace/chat)\n  * [Overview](https://developers.google.com/workspace/chat)\n  * [Guides](https://developers.google.com/workspace/chat/overview)\n  * [Reference](https://developers.google.com/workspace/chat/api/reference)\n  * [MCP server](https://developers.google.com/workspace/chat/api/guides/configure-mcp-server)\n  * [Samples](https://developers.google.com/workspace/chat/samples)\n  * [Support](https://developers.google.com/workspace/chat/support)\n  * [Card builder](https://addons.gsuite.google.com/uikit/builder)\n- [All products](https://developers.google.com/workspace/products-menu)\n  * More\n- [Resources](https://developers.google.com/workspace/resources-menu)\n  * More\n\n- Get started\n\n- [Develop with Google Chat overview](https://developers.google.com/workspace/chat/overview)\n- [Build with AI](https://developers.google.com/workspace/chat/build-with-ai)\n- [Develop on Google Workspace](https://developers.google.com/workspace/guides/get-started)\n- Quickstarts\n\n  * Call the Chat API\n\n    + [Apps Script](https://developers.google.com/workspace/chat/api/guides/quickstart/apps-script)\n    + [Java](https://developers.google.com/workspace/chat/api/guides/quickstart/java)\n    + [Node.js](https://developers.google.com/workspace/chat/api/guides/quickstart/nodejs)\n    + [Python](https://developers.google.com/workspace/chat/api/guides/quickstart/python)\n\n  * Build a basic interactive Chat app\n\n    + [HTTP service](https://developers.google.com/workspace/chat/quickstart/gcf-app)\n    + [Apps Script](https://developers.google.com/workspace/chat/quickstart/apps-script-app)\n    + [Pub/Sub](https://developers.google.com/workspace/chat/quickstart/pub-sub)\n    + [Agent Development Kit (ADK)](https://developers.google.com/workspace/chat/quickstart-adk-agent)\n    + [Agent2Agent (A2A)](https://developers.google.com/workspace/chat/quickstart-a2a-agent)\n    + [Agent2UI (A2UI)](https://developers.google.com/workspace/chat/quickstart-a2ui-agent)\n    + [Dialogflow CX](https://developers.google.com/workspace/chat/build-dialogflow-chat-app-natural-language)\n    + [Dialogflow ES](https://developers.google.com/workspace/chat/quickstart-dialogflow-es)\n    + [Gemini Enterprise](https://developers.google.com/workspace/chat/quickstart-ge-agent)\n    + [Webhook](https://developers.google.com/workspace/chat/quickstart/webhooks)\n    + [AppSheet](https://support.google.com/appsheet/answer/12923581)\n\n- Authenticate and authorize\n\n  * [Authenticate with Chat](https://developers.google.com/workspace/chat/authenticate-authorize)\n  * [Authenticate as a user](https://developers.google.com/workspace/chat/authenticate-authorize-chat-user)\n  * [Authenticate as an app](https://developers.google.com/workspace/chat/authenticate-authorize-chat-app)\n  * [Verify requests from Chat](https://developers.google.com/workspace/chat/verify-requests-from-chat)\n  * [Manage granular OAuth permissions for Chat apps](https://developers.google.com/workspace/chat/authenticate-authorize-granular-oauth-permissions)\n\n- Call the Chat API\n\n  * [Install client libraries](https://developers.google.com/workspace/chat/libraries)\n  * [Configure the Chat API](https://developers.google.com/workspace/chat/configure-chat-api)\n\n- Plan\n\n- [Identify your users' needs](https://developers.google.com/workspace/chat/audience)\n- [Define all user journeys](https://developers.google.com/workspace/chat/journeys)\n- [Choose a Chat app architecture](https://developers.google.com/workspace/chat/structure)\n- [Design user interactions](https://developers.google.com/workspace/chat/interactivity)\n- Build\n\n- Send and manage messages\n\n  * [Overview](https://developers.google.com/workspace/chat/messages-overview)\n  * [Send a message](https://developers.google.com/workspace/chat/create-messages)\n  * [Stream messages](https://developers.google.com/workspace/chat/stream-messages)\n  * [Create and update user cards](https://developers.google.com/workspace/chat/create-update-interactive-cards)\n  * [Format messages](https://developers.google.com/workspace/chat/format-messages)\n  * Build user interfaces\n\n    + [Build cards](https://developers.google.com/workspace/chat/design-components-card-dialog)\n    + [Add text and images](https://developers.google.com/workspace/chat/add-text-image-card-dialog)\n    + [Add interactive UI elements](https://developers.google.com/workspace/chat/design-interactive-card-dialog)\n\n  * Manage messages\n\n    + [Get a message](https://developers.google.com/workspace/chat/get-messages)\n    + [List messages](https://developers.google.com/workspace/chat/list-messages)\n    + [Search for messages](https://developers.google.com/workspace/chat/search-messages)\n    + [Update messages](https://developers.google.com/workspace/chat/update-messages)\n    + [Delete a message](https://developers.google.com/workspace/chat/delete-messages)\n    + [Pin a message](https://developers.google.com/workspace/chat/pin-messages)\n    + [Archive messages](https://developers.google.com/workspace/chat/chat-archiving)\n\n  * Check message read state\n\n    + [Get read state for a space message](https://developers.google.com/workspace/chat/get-space-read-state)\n    + [Update read state for a space message](https://developers.google.com/workspace/chat/update-space-read-state)\n    + [Get read state for a thread message](https://developers.google.com/workspace/chat/get-thread-read-state)\n    + [Update read state for a thread message](https://developers.google.com/workspace/chat/update-thread-read-state)\n\n- Work with spaces\n\n  * [Create a named space](https://developers.google.com/workspace/chat/create-spaces)\n  * [Create a space and add members](https://developers.google.com/workspace/chat/set-up-spaces)\n  * [Get details about a space](https://developers.google.com/workspace/chat/get-spaces)\n  * [Find a direct message space](https://developers.google.com/workspace/chat/find-direct-message-in-spaces)\n  * [Find a group chat](https://developers.google.com/workspace/chat/find-group-chats)\n  * [List spaces](https://developers.google.com/workspace/chat/list-spaces)\n  * [Search for spaces](https://developers.google.com/workspace/chat/search-spaces)\n  * [Update a space](https://developers.google.com/workspace/chat/update-spaces)\n  * [Delete a space](https://developers.google.com/workspace/chat/delete-spaces)\n  * [Get a user's space notification settings](https://developers.google.com/workspace/chat/get-space-notification-setting)\n  * [Update a user's space notification settings](https://developers.google.com/workspace/chat/update-space-notification-setting)\n\n- Organize spaces into sections\n\n  * [Create a section](https://developers.google.com/workspace/chat/create-section)\n  * [Update a section](https://developers.google.com/workspace/chat/update-section)\n  * [Delete a section](https://developers.google.com/workspace/chat/delete-section)\n  * [Change the position of a section](https://developers.google.com/workspace/chat/position-section)\n  * [List sections](https://developers.google.com/workspace/chat/list-sections)\n  * [List spaces in a section](https://developers.google.com/workspace/chat/list-section-items)\n  * [Move a space to a different section](https://developers.google.com/workspace/chat/move-section-item)\n\n- Manage members in spaces\n\n  * [Invite or add a user, Google Group, or Chat app to a space](https://developers.google.com/workspace/chat/create-members)\n  * [Get details about a membership](https://developers.google.com/workspace/chat/get-members)\n  * [List members in a space](https://developers.google.com/workspace/chat/list-members)\n  * [Make a user a space manager or regular member](https://developers.google.com/workspace/chat/update-members)\n  * [Remove a member from a space](https://developers.google.com/workspace/chat/delete-members)\n\n- React to messages\n\n  * [Add a reaction to a message](https://developers.google.com/workspace/chat/create-reactions)\n  * [List reactions for a message](https://developers.google.com/workspace/chat/list-reactions)\n  * [Delete a reaction from a message](https://developers.google.com/workspace/chat/delete-reactions)\n\n- Work with custom emojis\n\n  * [Create a custom emoji](https://developers.google.com/workspace/chat/create-custom-emoji)\n  * [Delete a custom emoji](https://developers.google.com/workspace/chat/delete-custom-emoji)\n  * [Get details about a custom emoji](https://developers.google.com/workspace/chat/get-custom-emoji)\n  * [List custom emojis in an organization](https://developers.google.com/workspace/chat/list-custom-emojis)\n\n- Upload and download attachments\n\n  * [Upload media as a file attachment](https://developers.google.com/workspace/chat/upload-media-attachments)\n  * [Download media as a file attachment](https://developers.google.com/workspace/chat/download-media-attachments)\n  * [Get metadata about a message attachment](https://developers.google.com/workspace/chat/get-media-attachments)\n\n- Interact with users\n\n  * [Overview](https://developers.google.com/workspace/chat/interact-users-overview)\n  * [Receive and respond to user interactions](https://developers.google.com/workspace/chat/receive-respond-interactions)\n  * [Respond to commands](https://developers.google.com/workspace/chat/commands)\n  * [Build interactive dialogs](https://developers.google.com/workspace/chat/dialogs)\n  * [Preview links](https://developers.google.com/workspace/chat/preview-links)\n  * [Build a homepage for your Chat app](https://developers.google.com/workspace/chat/send-app-home-card-message)\n  * [Collect and process information from users](https://developers.google.com/workspace/chat/read-form-data)\n  * [Organize conversations into sessions](https://developers.google.com/workspace/chat/sessions)\n  * [Connect to external systems and tools](https://developers.google.com/workspace/chat/connect-web-services-tools)\n\n- Work with events from Google Chat\n\n  * [Overview](https://developers.google.com/workspace/chat/events-overview)\n  * [Get details about a space event](https://developers.google.com/workspace/chat/get-space-event)\n  * [List events from a space](https://developers.google.com/workspace/chat/list-space-events)\n  * [Subscribe to events using the Google Workspace Events API](https://developers.google.com/workspace/events)\n\n- [Identify and specify Google Chat users](https://developers.google.com/workspace/chat/identify-reference-users)\n- [Manage users' availability status](https://developers.google.com/workspace/chat/manage-user-availability)\n- [Write actionable error messages](https://developers.google.com/workspace/chat/write-error-messages)\n- [Explore Chat app samples and tutorials](https://developers.google.com/workspace/chat/samples)\n- Deploy, test, and troubleshoot\n\n- [Create and manage deployments](https://developers.google.com/workspace/chat/create-manage-deployments)\n- [Test interactive features](https://developers.google.com/workspace/chat/test-interactive-features)\n- Log errors\n\n  * [Turn on error logging](https://developers.google.com/workspace/chat/turn-on-error-logging)\n  * [Query error logs](https://developers.google.com/workspace/chat/query-logs)\n\n- Troubleshoot\n\n  * [Overview](https://developers.google.com/workspace/chat/troubleshoot-fix-chat-errors)\n  * [Troubleshoot Chat app errors](https://developers.google.com/workspace/chat/troubleshoot-chat-apps)\n  * [Troubleshoot card and dialog errors](https://developers.google.com/workspace/chat/troubleshoot-cards)\n  * [Debug Chat apps](https://developers.google.com/workspace/chat/debug-apps)\n\n- [Convert a Chat app to a Google Workspace add-on](https://developers.google.com/workspace/chat/convert)\n- Publish to the Google Workspace Marketplace\n\n- [Publish Chat apps to the Google Workspace Marketplace](https://developers.google.com/workspace/marketplace/how-to-publish)\n- [Process and review requirements for public Chat apps](https://developers.google.com/workspace/marketplace/about-app-review)\n- Maintain published Chat apps\n\n  * [Update or unpublish an app listing in the Google Workspace Marketplace](https://developers.google.com/workspace/marketplace/manage-app-listing)\n  * Migrate Chat apps after merging organizations\n\n    + [Determine if Chat apps need to migrate](https://developers.google.com/workspace/chat/determine-chat-app-migration)\n    + [Migrate Chat apps to a new organization](https://developers.google.com/workspace/chat/migrate-apps)\n\n- [Turn off or delete an app](https://developers.google.com/workspace/chat/turn-off-app)\n- Manage Chat as a Google Workspace administrator\n\n- [Overview](https://developers.google.com/workspace/chat/admin-overview)\n- [Search for and manage spaces in your organization](https://developers.google.com/workspace/chat/search-manage-admin)\n- [Make a space discoverable to specific users](https://developers.google.com/workspace/chat/space-target-audience)\n- Migrate your organization to Chat\n\n  * [Overview](https://developers.google.com/workspace/chat/import-data-overview)\n  * [Authorize Chat apps to import data](https://developers.google.com/workspace/chat/authorize-import)\n  * [Import data to Chat](https://developers.google.com/workspace/chat/import-data)\n\n- [Home](https://developers.google.com/)\n- [Google Workspace](https://developers.google.com/workspace)\n\n- [Google Chat](https://developers.google.com/workspace/chat)\n\n- [Guides](https://developers.google.com/workspace/chat/overview)\n\nSend feedback\n\n# Authenticate and authorize Chat apps and Google Chat API requests\n\n!"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "downgraded"
+      }
+    ],
+    "customer_approval": [
+      {
+        "text": "For Chat, Google can restrict a predefined list of high-risk scopes, including chat.messages, chat.messages.readonly, chat.import and chat.delete, so a customer admin may need to allow the app.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://knowledge.workspace.google.com/admin/apps/control-which-apps-access-google-workspace-data",
+            "quote": "Gmail, Google Drive, Docs, and Chat can also restrict access to a predefined list of high-risk OAuth scopes. "
+          },
+          {
+            "url": "https://knowledge.workspace.google.com/admin/apps/control-which-apps-access-google-workspace-data",
+            "quote": "## Restrict access to high-risk OAuth scopes\n#### Chat high-risk OAuth scopes\n- https://www.googleapis.com/auth/chat.delete\n- https://www.googleapis.c..."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      }
+    ],
+    "steps": [
+      {
+        "actor": "you",
+        "stage": "own_account",
+        "time": "minutes",
+        "claim": {
+          "text": "Enable the Google Chat API in the Cloud project. Composio says no manual approval is needed for that API.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://docs.composio.dev/toolkits/google_chat.md",
+              "quote": "Open **APIs & Services** → **Library**, search for **Google Chat API** (`chat.googleapis.com`), and select **Enable**. "
+            },
+            {
+              "url": "https://docs.composio.dev/toolkits/google_chat.md",
+              "quote": "You don't need to request manual approval for this API.\n\n   "
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "own_account",
+        "time": "minutes",
+        "claim": {
+          "text": "Enter an app name, user support email and developer contact email on the Branding page.",
+          "level": "community",
+          "sources": [
+            {
+              "url": "https://docs.composio.dev/toolkits/google_chat.md",
+              "quote": "If Google shows **Get started**, enter the app name, user support email, and developer contact email, then save.\n\n   "
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "own_account",
+        "time": "minutes",
+        "claim": {
+          "text": "Create the OAuth client and add the redirect URI that matches the oauth_redirect_uri field on the Composio auth config.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://docs.composio.dev/toolkits/google_chat.md",
+              "quote": "Under **Authorized redirect URIs**, add `https://backend.composio.dev/api/v1/auth-apps/add`. It must exactly match the `oauth_redirect_uri` field on your Composio auth config.\n\n   "
+            },
+            {
+              "url": "https://docs.composio.dev/toolkits/google_chat.md",
+              "quote": "In [Google Cloud Console](https://console.cloud.google.com/), select the project that will own the OAuth client, or create one.\n\n   "
+            },
+            {
+              "url": "https://docs.composio.dev/toolkits/google_chat.md",
+              "quote": "Open **APIs & Services** → **Library**, search for **Google Chat API** (`chat.googleapis.com`), and select **Enable**. "
+            },
+            {
+              "url": "https://docs.composio.dev/toolkits/google_chat.md",
+              "quote": "Open **Google Auth Platform** → **Branding**. "
+            },
+            {
+              "url": "https://docs.composio.dev/toolkits/google_chat.md",
+              "quote": "Open **Audience**. "
+            },
+            {
+              "url": "https://docs.composio.dev/toolkits/google_chat.md",
+              "quote": "Open **Data Access** → **Add or remove scopes** and add the scopes listed under **Scopes** below. "
+            },
+            {
+              "url": "https://docs.composio.dev/toolkits/google_chat.md",
+              "quote": "Open **Clients** → **Create client**, choose **Web application**, and give it a name.\n\n   "
+            },
+            {
+              "url": "https://docs.composio.dev/toolkits/google_chat.md",
+              "quote": "Under **Authorized redirect URIs**, add `https://backend.composio.dev/api/v1/auth-apps/add`. "
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "limited",
+        "time": "minutes",
+        "claim": {
+          "text": "To reach this stage, select Publish app on the Audience page. Composio says publishing alone does not complete verification.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://docs.composio.dev/toolkits/google_chat.md",
+              "quote": "Before you invite production users, select **Publish app** on the **Audience** page. "
+            },
+            {
+              "url": "https://docs.composio.dev/toolkits/google_chat.md",
+              "quote": "Publishing doesn't complete verification on its own. "
+            },
+            {
+              "url": "https://support.google.com/cloud/answer/7454865?hl=en",
+              "quote": "If your app remains unverified, the unverified app screen will be displayed before the consent screen, and **your app will be limited to 100 new users..."
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "unlimited",
+        "time": "unknown",
+        "claim": {
+          "text": "Start OAuth verification from Verification Center for the sensitive or restricted scopes.",
+          "level": "community",
+          "sources": [
+            {
+              "url": "https://docs.composio.dev/toolkits/google_chat.md",
+              "quote": "A public app that requests sensitive or restricted scopes also needs Google's OAuth verification, which you start from **Verification Center**. "
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "actor": "wait",
+        "stage": "unlimited",
+        "time": "6 weeks",
+        "claim": {
+          "text": "A third-party guide says restricted-scope verification takes 6 weeks.",
+          "level": "community",
+          "sources": [
+            {
+              "url": "https://www.agenticfabriq.com/blog/google-oauth-verification-casa",
+              "quote": "| Sensitive-scope verification | 10 business days (FAQ); 3–5 business days (developer docs) |\n| Restricted-scope verification | 6 weeks |\n\nAnd Google'..."
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      }
+    ],
+    "requirements": [
+      {
+        "item": "Business or Enterprise Google Workspace account with Chat access",
+        "need": "required",
+        "claim": {
+          "text": "Composio says to connect with a Business or Enterprise Google Workspace account that has Google Chat access.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://docs.composio.dev/toolkits/google_chat.md",
+              "quote": "Connect with a Business or Enterprise Google Workspace account that has Google Chat access.\n\n"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "item": "Google Chat API Configuration (app name, avatar URL, description)",
+        "need": "depends",
+        "claim": {
+          "text": "It is needed if your workflow creates, updates or deletes Chat resources. Read-only calls don't need it.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://docs.composio.dev/toolkits/google_chat.md",
+              "quote": "If your workflow creates, updates, or deletes Chat resources, open **Google Chat API** → **Configuration** and enter an app name, avatar URL, and description. "
+            },
+            {
+              "url": "https://docs.composio.dev/toolkits/google_chat.md",
+              "quote": "Read-only calls don't need this step. "
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      }
+    ],
+    "gotchas": [
+      {
+        "text": "In Testing, Google shows an unverified-app notice and refresh tokens expire after seven days, per Composio.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/google_chat.md",
+            "quote": "### Publish and verify the app\n\nWhile an external app is in **Testing**, Google shows an unverified-app notice and refresh tokens expire after seven days, so users have to reconnect. "
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "If you change the requested scopes later, you must reconnect the account so the user grants the new access.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/google_chat.md",
+            "quote": "[Google hasn't verified this app notice for an app in Testing](/images/toolkits/shared/Mavl5IyzWvxI5tP64ScXgpeyI94.webp)\n\nIf you change the requested scopes later, reconnect the account so the user grants the new access.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "The app must be verified for sensitive or restricted scopes before it calls those APIs.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://support.google.com/cloud/answer/13464018?hl=en",
+            "quote": "Note: If your app starts to use the new sensitive or restricted scopes before your app is verified and approved to use them, **your app’s users will e..."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "GOOGLE_CHAT_COMPLETE_IMPORT requires a service-account flow with domain-wide delegation and the chat.import scope, and cannot be called with regular user OAuth.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/google_chat.md",
+            "quote": "Requires user authentication with domain-wide delegation (service-account flow) and the `chat.import` OAuth scope. Cannot be called with regular user OAuth.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "A third-party guide says Google caps refresh tokens at 100 per Google Account per OAuth client ID, and a 101st silently invalidates the oldest.",
+        "level": "community",
+        "sources": [
+          {
+            "url": "https://www.agenticfabriq.com/blog/google-oauth-verification-casa",
+            "quote": "A separate trap that bites agents specifically: Google caps refresh tokens at 100 per Google Account per OAuth client ID, and minting a 101st silently..."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      }
+    ],
+    "upcoming": [],
+    "blockers": [
+      {
+        "text": "The default scope set includes chat.messages, which falls in the restricted tier.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/google_chat.md",
+            "quote": "### Scopes\n\nThe default auth config requests `chat.spaces`, `chat.messages`, `chat.messages.create`, `chat.memberships`, and `chat.users`, plus read-only variants of spaces, messages, and memberships, all under `https://www.googleapis.com/auth/`. "
+          },
+          {
+            "url": "https://support.google.com/cloud/answer/13464325?hl=en",
+            "quote": "**https://www.googleapis.com/auth/chat.messages https://www.googleapis.com/auth/chat.messages.readonly** https://www.googleapis.com/auth/chat.readonly..."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "downgraded"
+      },
+      {
+        "text": "Google's Chat docs describe restricted Chat scopes as needing a security assessment.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://missionseo.com/blog/google-oauth-verification/",
+            "quote": "| Restricted scope verification  | Scopes such as drive, drive.readonly or Gmail message access  | Everything above, plus an annual CASA security asse..."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "downgraded"
+      }
+    ],
+    "agent_can": []
+  }
+}

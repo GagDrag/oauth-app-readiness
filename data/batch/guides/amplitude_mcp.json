@@ -1,0 +1,373 @@
+{
+  "meta": {
+    "schema_version": 1,
+    "slug": "amplitude_mcp",
+    "app": "Amplitude MCP",
+    "toolkit": "amplitude_mcp",
+    "composio_status": "no_app",
+    "badge": "agent_generated",
+    "checked_on": "2026-12-07",
+    "not_found": [
+      {
+        "section": "own_account",
+        "what": "Whether Amplitude requires any OAuth app registration, dynamic client registration limits, or timing for the own-account stage",
+        "checked": [
+          "https://amplitude.com/docs/amplitude-ai/amplitude-mcp",
+          "https://docs.composio.dev/toolkits/amplitude_mcp.md"
+        ]
+      },
+      {
+        "section": "unlimited",
+        "what": "A production review, verification or security assessment, its cost and its duration (I found none in the pages I read)",
+        "checked": [
+          "https://amplitude.com/docs/amplitude-ai/amplitude-mcp"
+        ]
+      },
+      {
+        "section": "traction_gate",
+        "what": "Any install or customer count needed before a review, and whether marketplace listing is required",
+        "checked": [
+          "https://amplitude.com/docs/amplitude-ai/amplitude-mcp"
+        ]
+      },
+      {
+        "section": "scopes",
+        "what": "The default scopes Composio requests (the toolkit page I read had no scope list; the page was truncated after the tools list) and their tier",
+        "checked": [
+          "https://docs.composio.dev/toolkits/amplitude_mcp.md"
+        ]
+      },
+      {
+        "section": "requirements",
+        "what": "Domain verification, privacy policy, business verification or video requirements, and any dated upcoming changes",
+        "checked": [
+          "https://amplitude.com/docs/amplitude-ai/amplitude-mcp"
+        ]
+      }
+    ],
+    "field_notes": [],
+    "official_domains": [
+      "amplitude.com",
+      "mcp.amplitude.com",
+      "mcp.eu.amplitude.com",
+      "docs.composio.dev"
+    ],
+    "run": {
+      "model": "claude-sonnet-5-5",
+      "cost_usd": 0.1290768,
+      "seconds": 28.5
+    }
+  },
+  "body": {
+    "summary": {
+      "text": "Amplitude's MCP server lets each user sign in with their own Amplitude account, and the docs read show no app-registration or review step. Composio-managed OAuth is not available for this toolkit.",
+      "level": "unverified",
+      "sources": [
+        {
+          "url": "https://amplitude.com/docs/amplitude-ai/amplitude-mcp/claude-code",
+          "quote": "Each person who opens the repository approves the server the first time Claude Code loads it, then completes OAuth through /mcp with their own Amplitu..."
+        },
+        {
+          "url": "https://docs.composio.dev/toolkits/amplitude_mcp.md",
+          "quote": "- **Category:** model context protocol\n- **Auth:** DCR_OAUTH\n- **Composio-managed OAuth available?** No\n- **Tools:** 48\n- **Triggers:** 0\n- **Slug:** `AMPLITUDE_MCP`\n- **Version:** 20261030_00\n\n## Tools\n\n### Create group types\n\n**Slug:** `AMPLITUDE_MCP_CREATE_GROUP_TYPES`\n\nCreate one or more group types in a project, OR add already-ingested group types with status \"unexpected\" to the tracking plan.\n\n"
+        }
+      ],
+      "checked_on": "2026-12-07",
+      "verify": "downgraded"
+    },
+    "tracks": [
+      {
+        "name": "Amplitude MCP, multi-user OAuth",
+        "scopes": [
+          "The server uses the user's existing Amplitude permissions, not separately requested OAuth scopes."
+        ],
+        "difficulty": "self_serve",
+        "cost_to_unlimited": "unknown",
+        "stages": {
+          "own_account": {
+            "band": "minutes",
+            "time": {
+              "text": "No review: Amplitude describes setup as about two minutes with no API keys to manage.",
+              "level": "unverified",
+              "sources": [
+                {
+                  "url": "https://amplitude.com/docs/amplitude-ai/amplitude-mcp/claude-code",
+                  "quote": "Setup uses OAuth and takes about two minutes, with no API keys to manage.\n\n"
+                }
+              ],
+              "checked_on": "2026-12-07",
+              "verify": "downgraded"
+            },
+            "conditions": []
+          },
+          "limited": {
+            "band": "not_applicable",
+            "time": {
+              "text": "No separate limited stage appears in the docs read; each person signs in with their own Amplitude account.",
+              "level": "unverified",
+              "sources": [
+                {
+                  "url": "https://amplitude.com/docs/amplitude-ai/amplitude-mcp/claude-code",
+                  "quote": "Each person who opens the repository approves the server the first time Claude Code loads it, then completes OAuth through /mcp with their own Amplitu..."
+                }
+              ],
+              "checked_on": "2026-12-07",
+              "verify": "downgraded"
+            },
+            "conditions": []
+          },
+          "unlimited": {
+            "band": "minutes",
+            "time": {
+              "text": "No review: each person completes OAuth with their own Amplitude account, and no app-registration step appears in the docs read.",
+              "level": "unverified",
+              "sources": [
+                {
+                  "url": "https://amplitude.com/docs/amplitude-ai/amplitude-mcp/claude-code",
+                  "quote": "Each person who opens the repository approves the server the first time Claude Code loads it, then completes OAuth through /mcp with their own Amplitu..."
+                }
+              ],
+              "checked_on": "2026-12-07",
+              "verify": "downgraded"
+            },
+            "conditions": [
+              {
+                "text": "The server URL must match the region where the user's data resides, US or EU.",
+                "level": "docs",
+                "sources": [
+                  {
+                    "url": "https://amplitude.com/docs/amplitude-ai/amplitude-mcp",
+                    "quote": "\"url\": \"https://mcp.amplitude.com/mcp\"\n\n- **Region**: The server URL must match the region where your Amplitude data resides.\n\n"
+                  }
+                ],
+                "checked_on": "2026-12-07",
+                "verify": "unreachable"
+              },
+              {
+                "text": "A user needs an active Amplitude account with project access.",
+                "level": "docs",
+                "sources": [
+                  {
+                    "url": "https://amplitude.com/docs/amplitude-ai/amplitude-mcp/chatgpt",
+                    "quote": "You need an active Amplitude account with project access and a ChatGPT account.\n\n"
+                  }
+                ],
+                "checked_on": "2026-12-07",
+                "verify": "confirmed"
+              }
+            ]
+          }
+        },
+        "traction_gate": []
+      }
+    ],
+    "composio": {
+      "today": {
+        "text": "Composio lists the Amplitude MCP toolkit with auth type DCR_OAUTH, and Composio-managed OAuth is not available for it.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/amplitude_mcp.md",
+            "quote": "- **Category:** model context protocol\n- **Auth:** DCR_OAUTH\n- **Composio-managed OAuth available?"
+          },
+          {
+            "url": "https://docs.composio.dev/toolkits/amplitude_mcp.md",
+            "quote": "- **Category:** model context protocol\n- **Auth:** DCR_OAUTH\n- **Composio-managed OAuth available?** No\n- **Tools:** 48\n- **Triggers:** 0\n- **Slug:** `AMPLITUDE_MCP`\n- **Version:** 20261030_00\n\n## Tools\n\n### Create group types\n\n**Slug:** `AMPLITUDE_MCP_CREATE_GROUP_TYPES`\n\nCreate one or more group types in a project, OR add already-ingested group types with status \"unexpected\" to the tracking plan.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      "move_when": {
+        "text": "The toolkit page lists 48 tools and 0 triggers.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/amplitude_mcp.md",
+            "quote": "** No\n- **Tools:** 48\n- **Triggers:** 0\n- **Slug:** `AMPLITUDE_MCP`\n- **Version:** 20261030_00\n\n## Tools\n\n### Create group types\n\n**Slug:** `AMPLITUDE_MCP_CREATE_GROUP_TYPES`\n\nCreate one or more group types in a project, OR add already-ingested group types with status \"unexpected\" to the tracking plan.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      "own_vs_managed": {
+        "text": "There is no managed app for this toolkit, so your own setup is the only option and there is no managed-to-own switch.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/amplitude_mcp.md",
+            "quote": "- **Category:** model context protocol\n- **Auth:** DCR_OAUTH\n- **Composio-managed OAuth available?** No\n- **Tools:** 48\n- **Triggers:** 0\n- **Slug:** `AMPLITUDE_MCP`\n- **Version:** 20261030_00\n\n## Tools\n\n### Create group types\n\n**Slug:** `AMPLITUDE_MCP_CREATE_GROUP_TYPES`\n\nCreate one or more group types in a project, OR add already-ingested group types with status \"unexpected\" to the tracking plan.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "downgraded"
+      }
+    },
+    "cost": [],
+    "listing": [
+      {
+        "text": "Amplitude is a published plugin in the ChatGPT plugins directory.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://amplitude.com/docs/amplitude-ai/amplitude-mcp/chatgpt",
+            "quote": "Amplitude is a published plugin in the ChatGPT plugins directory, so you install it from the directory like any other plugin. "
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "A third-party guide says Amplitude is listed in Claude's connector directory as made by Amplitude.",
+        "level": "community",
+        "sources": [
+          {
+            "url": "https://tojupiter.com/mcp-directory/amplitude/",
+            "quote": "It signs in with your Amplitude account through OAuth and is listed in Claude's connector directory as made by Amplitude.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      }
+    ],
+    "customer_approval": [
+      {
+        "text": "In ChatGPT Business, Enterprise or Edu workspaces, an admin may need to enable the Amplitude plugin first, and Enterprise and Edu workspaces have plugins off by default.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://amplitude.com/docs/amplitude-ai/amplitude-mcp/chatgpt",
+            "quote": "In a Business, Enterprise, or Edu workspace, an admin may need to enable the Amplitude plugin first. Enterprise and Edu workspaces have plugins turned..."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      }
+    ],
+    "steps": [
+      {
+        "actor": "you",
+        "stage": "own_account",
+        "time": "about two minutes",
+        "claim": {
+          "text": "Add the server and sign in with your Amplitude account; Amplitude describes setup as about two minutes.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://amplitude.com/docs/amplitude-ai/amplitude-mcp/claude-code",
+              "quote": "Setup uses OAuth and takes about two minutes, with no API keys to manage.\n\n"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "actor": "agent",
+        "stage": "own_account",
+        "time": "minutes",
+        "claim": {
+          "text": "Adding the server and starting OAuth can be done from a CLI, but the user still signs in through a browser.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://amplitude.com/docs/amplitude-ai/amplitude-mcp/claude-code",
+              "quote": "claude mcp add --transport http --scope user Amplitude https://mcp.amplitude.com/mcp\n\nAdd the MCP server for your user account: shell EU customers sho..."
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "unlimited",
+        "time": "minutes",
+        "claim": {
+          "text": "Pick the US or EU server URL to match where the user's data resides.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://amplitude.com/docs/amplitude-ai/amplitude-mcp",
+              "quote": "\"url\": \"https://mcp.amplitude.com/mcp\"\n\n- **Region**: The server URL must match the region where your Amplitude data resides.\n\n"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "unreachable"
+        }
+      }
+    ],
+    "requirements": [
+      {
+        "item": "Active Amplitude account with project access",
+        "need": "required",
+        "claim": {
+          "text": "A user needs an active Amplitude account with project access.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://amplitude.com/docs/amplitude-ai/amplitude-mcp/chatgpt",
+              "quote": "You need an active Amplitude account with project access and a ChatGPT account.\n\n"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      }
+    ],
+    "gotchas": [
+      {
+        "text": "The server URL must match the region where the user's Amplitude data resides, US or EU.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://amplitude.com/docs/amplitude-ai/amplitude-mcp",
+            "quote": "\"url\": \"https://mcp.amplitude.com/mcp\"\n\n- **Region**: The server URL must match the region where your Amplitude data resides.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "unreachable"
+      },
+      {
+        "text": "A third-party guide says the OAuth flow asks users to sign in to only one Amplitude organisation.",
+        "level": "community",
+        "sources": [
+          {
+            "url": "https://tojupiter.com/mcp-directory/amplitude/",
+            "quote": "## Amplitude MCP at a glance\n\n**Access needed**: Per Amplitude's docs, a one-time OAuth sign-in from your AI app; the connection acts as you and can r..."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "unreachable"
+      },
+      {
+        "text": "A third-party guide says tools can fail with a 403 when the user lacks a permission such as \"Update Tracking Plan\", and an admin may need to grant access.",
+        "level": "community",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/amplitude_mcp.md",
+            "quote": "PERMISSIONS:\n- This tool requires the \"Update Tracking Plan\" permission and may fail with a 403. Don't pre-warn the user; if it fails, surface the error and note that an admin may need to grant access.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      }
+    ],
+    "upcoming": [],
+    "blockers": [],
+    "agent_can": [
+      {
+        "text": "Adding the server and starting OAuth can be done from a CLI, for example with the Claude Code command, but the user still signs in through a browser.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://amplitude.com/docs/amplitude-ai/amplitude-mcp/claude-code",
+            "quote": "claude mcp add --transport http --scope user Amplitude https://mcp.amplitude.com/mcp\n\nAdd the MCP server for your user account: shell EU customers sho..."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      }
+    ]
+  }
+}

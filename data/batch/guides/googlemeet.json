@@ -1,0 +1,699 @@
+{
+  "meta": {
+    "schema_version": 1,
+    "slug": "googlemeet",
+    "app": "Google Meet",
+    "toolkit": "googlemeet",
+    "composio_status": "managed",
+    "badge": "agent_generated",
+    "checked_on": "2026-12-07",
+    "not_found": [
+      {
+        "section": "traction_gate",
+        "what": "Any install or customer count needed before Google reviews the app",
+        "checked": [
+          "https://developers.google.com/workspace/meet/api/guides/authenticate-authorize",
+          "https://docs.composio.dev/toolkits/googlemeet.md"
+        ]
+      },
+      {
+        "section": "listing",
+        "what": "Whether a marketplace listing is required for the Meet REST API",
+        "checked": [
+          "https://developers.google.com/workspace/meet/api/guides/authenticate-authorize",
+          "https://docs.composio.dev/toolkits/googlemeet.md"
+        ]
+      },
+      {
+        "section": "cost",
+        "what": "Official Google fee for verification and CASA assessment cost",
+        "checked": [
+          "https://support.google.com/cloud/answer/9110914?hl=en-GB",
+          "https://developers.google.com/workspace/meet/api/guides/authenticate-authorize"
+        ]
+      },
+      {
+        "section": "upcoming",
+        "what": "Dated upcoming changes to Google Meet OAuth",
+        "checked": [
+          "https://developers.google.com/workspace/meet/api/guides/authenticate-authorize"
+        ]
+      },
+      {
+        "section": "agent_can",
+        "what": "Whether the OAuth consent screen and client can be created through an API or CLI. The docs describe only the Cloud console steps.",
+        "checked": [
+          "https://docs.composio.dev/toolkits/googlemeet.md"
+        ]
+      }
+    ],
+    "field_notes": [],
+    "official_domains": [
+      "developers.google.com",
+      "support.google.com",
+      "console.cloud.google.com",
+      "docs.composio.dev"
+    ],
+    "run": {
+      "model": "claude-sonnet-5-5",
+      "cost_usd": 0.1858574,
+      "seconds": 48
+    }
+  },
+  "body": {
+    "summary": {
+      "text": "Composio's managed Google Meet app works today. A custom Google OAuth app is only needed for your own consent-screen name, dedicated quota or extra scopes, and the default scope meetings.space.created is Sensitive, so unlimited use needs Google verification.",
+      "level": "unverified",
+      "sources": [
+        {
+          "url": "https://docs.composio.dev/toolkits/googlemeet.md",
+          "quote": "---\ncanonical_url: \"https://docs.composio.dev/toolkits/googlemeet\"\nmarkdown_url: \"https://docs.composio.dev/toolkits/googlemeet.md\"\nproduct: \"platform\"\nversion: null\nlast_updated: null\n---\n\n# Google Meet\n\nGoogle Meet is a secure video conferencing platform that integrates with Google Workspace, facilitating remote meetings, screen sharing, and chat\n\n- **Category:** video conferencing\n- **Auth:** OAUTH2, S2S_OAUTH2\n- **Composio-managed OAuth available?** Yes\n- **Tools:** 25\n- **Triggers:** 0\n- **Slug:** `GOOGLEMEET`\n- **Version:** 20261125_00\n\n## Frequently Asked Questions\n\n### How do I set up custom Google OAuth credentials for Google Meet?\n\n"
+        },
+        {
+          "url": "https://developers.google.com/workspace/meet/api/guides/authenticate-authorize",
+          "quote": "| Non-sensitive |\n| `https://www.googleapis.com/auth/meetings.space.created`  | Allow apps to create, modify, and read metadata about meeting spaces created by your app. | Sensitive     |\n| `https://www.googleapis.com/auth/meetings.space.readonly` | Allow apps to read metadata about any meeting space the user has access to.               "
+        },
+        {
+          "url": "https://docs.composio.dev/toolkits/googlemeet.md",
+          "quote": "Use your own Google OAuth app when you want your app's name on Google's consent screen, a dedicated API quota, or scopes that Composio's managed app doesn't cover.\n\n"
+        }
+      ],
+      "checked_on": "2026-12-07",
+      "verify": "downgraded"
+    },
+    "tracks": [
+      {
+        "name": "Default Meet scopes (multi-user)",
+        "scopes": [
+          "meetings.space.created",
+          "meetings.space.settings"
+        ],
+        "difficulty": "review_for_public_use",
+        "cost_to_unlimited": "unknown",
+        "stages": {
+          "own_account": {
+            "band": "minutes",
+            "time": {
+              "text": "No review: Internal apps skip the unverified app screen and the 100-user cap",
+              "level": "docs",
+              "sources": [
+                {
+                  "url": "https://support.google.com/cloud/answer/9110914?hl=en-GB",
+                  "quote": "Note that your app will not be subject to the unverified app screen or the 100-user cap if it's marked as **Internal**.\n\n"
+                }
+              ],
+              "checked_on": "2026-12-07",
+              "verify": "unreachable"
+            },
+            "conditions": [
+              {
+                "text": "Internal limits sign-in to accounts in your Google Workspace organization.",
+                "level": "community",
+                "sources": [
+                  {
+                    "url": "https://docs.composio.dev/toolkits/googlemeet.md",
+                    "quote": "**Internal** limits sign-in to accounts in your Google Workspace organization. "
+                  }
+                ],
+                "checked_on": "2026-12-07",
+                "verify": "confirmed"
+              }
+            ]
+          },
+          "limited": {
+            "band": "minutes",
+            "time": {
+              "text": "No review: an External app starts in Testing, and you add test users yourself",
+              "level": "unverified",
+              "sources": [
+                {
+                  "url": "https://docs.composio.dev/toolkits/googlemeet.md",
+                  "quote": "An External app starts in **Testing**; add every account that will connect under **Test users**.\n\n   "
+                }
+              ],
+              "checked_on": "2026-12-07",
+              "verify": "disputed"
+            },
+            "conditions": [
+              {
+                "text": "An unverified app using sensitive or restricted scopes is limited to 100 new users until it is verified.",
+                "level": "docs",
+                "sources": [
+                  {
+                    "url": "https://support.google.com/cloud/answer/7454865?hl=en",
+                    "quote": "If your app remains unverified, the unverified app screen will be displayed before the consent screen, and **your app will be limited to 100 new users..."
+                  }
+                ],
+                "checked_on": "2026-12-07",
+                "verify": "confirmed"
+              },
+              {
+                "text": "Google generally expires test users' authorizations after seven days, so they need to reconnect.",
+                "level": "docs",
+                "sources": [
+                  {
+                    "url": "https://docs.composio.dev/toolkits/googlemeet.md",
+                    "quote": "Google generally expires their authorizations after seven days, so they need to reconnect.\n"
+                  }
+                ],
+                "checked_on": "2026-12-07",
+                "verify": "confirmed"
+              },
+              {
+                "text": "Failing to get verified can exhaust the 100 new-user cap and disable Google sign-in for users.",
+                "level": "docs",
+                "sources": [
+                  {
+                    "url": "https://support.google.com/cloud/answer/9110914?hl=en-GB",
+                    "quote": "Failure to get your app verified before making requests to sensitive or restricted scopes will result in your project's 100 new-user cap eventually ge..."
+                  }
+                ],
+                "checked_on": "2026-12-07",
+                "verify": "unreachable"
+              }
+            ]
+          },
+          "unlimited": {
+            "band": "weeks",
+            "time": {
+              "text": "A third-party guide says sensitive-scope verification takes 10 business days per the FAQ and 3–5 business days per the developer docs.",
+              "level": "community",
+              "sources": [
+                {
+                  "url": "https://www.agenticfabriq.com/blog/google-oauth-verification-casa",
+                  "quote": "**\n\n## The Verification Path\n\n| Sensitive-scope verification | 10 business days (FAQ); 3–5 business days (developer docs) |\n| Restricted-scope verific..."
+                }
+              ],
+              "checked_on": "2026-12-07",
+              "verify": "unreachable"
+            },
+            "conditions": [
+              {
+                "text": "Sensitive scopes require additional app verification.",
+                "level": "docs",
+                "sources": [
+                  {
+                    "url": "https://developers.google.com/workspace/meet/api/guides/authenticate-authorize",
+                    "quote": "- **Sensitive**: These scopes provide access to specific Google user data that's authorized by the user for your app. It requires you to go through additional app verification. "
+                  }
+                ],
+                "checked_on": "2026-12-07",
+                "verify": "confirmed"
+              },
+              {
+                "text": "A third-party guide says sensitive scope verification includes brand verification and a demo video of the OAuth flow.",
+                "level": "community",
+                "sources": [
+                  {
+                    "url": "https://pewterkit.com/guides/app-has-not-completed-google-verification",
+                    "quote": "| Sensitive | Brand verification plus sensitive scope verification, including a demo video of the OAuth flow (Verification requirements).\n\n"
+                  }
+                ],
+                "checked_on": "2026-12-07",
+                "verify": "confirmed"
+              }
+            ]
+          }
+        },
+        "traction_gate": []
+      },
+      {
+        "name": "Recordings and transcripts (Drive scopes)",
+        "scopes": [
+          "drive.readonly",
+          "drive.meet.readonly"
+        ],
+        "difficulty": "heavy_review",
+        "cost_to_unlimited": "unknown",
+        "stages": {
+          "own_account": {
+            "band": "minutes",
+            "time": {
+              "text": "No review: Internal apps skip the unverified app screen and the 100-user cap",
+              "level": "docs",
+              "sources": [
+                {
+                  "url": "https://support.google.com/cloud/answer/9110914?hl=en-GB",
+                  "quote": "Note that your app will not be subject to the unverified app screen or the 100-user cap if it's marked as **Internal**.\n\n"
+                }
+              ],
+              "checked_on": "2026-12-07",
+              "verify": "unreachable"
+            },
+            "conditions": []
+          },
+          "limited": {
+            "band": "minutes",
+            "time": {
+              "text": "No review: an External app starts in Testing, and you add test users yourself",
+              "level": "unverified",
+              "sources": [
+                {
+                  "url": "https://docs.composio.dev/toolkits/googlemeet.md",
+                  "quote": "An External app starts in **Testing**; add every account that will connect under **Test users**.\n\n   "
+                }
+              ],
+              "checked_on": "2026-12-07",
+              "verify": "disputed"
+            },
+            "conditions": [
+              {
+                "text": "An unverified app using sensitive or restricted scopes is limited to 100 new users until it is verified.",
+                "level": "docs",
+                "sources": [
+                  {
+                    "url": "https://support.google.com/cloud/answer/7454865?hl=en",
+                    "quote": "If your app remains unverified, the unverified app screen will be displayed before the consent screen, and **your app will be limited to 100 new users..."
+                  }
+                ],
+                "checked_on": "2026-12-07",
+                "verify": "confirmed"
+              }
+            ]
+          },
+          "unlimited": {
+            "band": "weeks",
+            "time": {
+              "text": "A third-party guide says restricted-scope verification takes 6 weeks.",
+              "level": "community",
+              "sources": [
+                {
+                  "url": "https://www.agenticfabriq.com/blog/google-oauth-verification-casa",
+                  "quote": "**\n\n## The Verification Path\n\n| Sensitive-scope verification | 10 business days (FAQ); 3–5 business days (developer docs) |\n| Restricted-scope verific..."
+                }
+              ],
+              "checked_on": "2026-12-07",
+              "verify": "unreachable"
+            },
+            "conditions": [
+              {
+                "text": "Restricted scopes require a restricted scope verification process, and a security assessment if you store or transmit the data on servers.",
+                "level": "docs",
+                "sources": [
+                  {
+                    "url": "https://developers.google.com/workspace/meet/api/guides/authenticate-authorize",
+                    "quote": "- **Restricted**: These scopes provide wide access to Google user data and require you to go through a restricted scope verification process. "
+                  },
+                  {
+                    "url": "https://developers.google.com/workspace/meet/api/guides/authenticate-authorize",
+                    "quote": "If you store restricted scope data on servers (or transmit), then you must go through a security assessment.\n\n"
+                  }
+                ],
+                "checked_on": "2026-12-07",
+                "verify": "confirmed"
+              },
+              {
+                "text": "A third-party source lists an annual CASA security assessment when your servers store or transmit restricted data.",
+                "level": "community",
+                "sources": [
+                  {
+                    "url": "https://missionseo.com/blog/google-oauth-verification/",
+                    "quote": "| Restricted scope verification  | Scopes such as drive, drive.readonly or Gmail message access  | Everything above, plus an annual CASA security asse..."
+                  }
+                ],
+                "checked_on": "2026-12-07",
+                "verify": "confirmed"
+              }
+            ]
+          }
+        },
+        "traction_gate": []
+      }
+    ],
+    "composio": {
+      "today": {
+        "text": "Use Composio's managed Google Meet app today. Move to your own app only when you need your own consent-screen name, a dedicated quota or other scopes.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/googlemeet.md",
+            "quote": "---\ncanonical_url: \"https://docs.composio.dev/toolkits/googlemeet\"\nmarkdown_url: \"https://docs.composio.dev/toolkits/googlemeet.md\"\nproduct: \"platform\"\nversion: null\nlast_updated: null\n---\n\n# Google Meet\n\nGoogle Meet is a secure video conferencing platform that integrates with Google Workspace, facilitating remote meetings, screen sharing, and chat\n\n- **Category:** video conferencing\n- **Auth:** OAUTH2, S2S_OAUTH2\n- **Composio-managed OAuth available?** Yes\n- **Tools:** 25\n- **Triggers:** 0\n- **Slug:** `GOOGLEMEET`\n- **Version:** 20261125_00\n\n## Frequently Asked Questions\n\n### How do I set up custom Google OAuth credentials for Google Meet?\n\n"
+          },
+          {
+            "url": "https://docs.composio.dev/toolkits/googlemeet.md",
+            "quote": "Use your own Google OAuth app when you want your app's name on Google's consent screen, a dedicated API quota, or scopes that Composio's managed app doesn't cover.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      "move_when": {
+        "text": "Use your own Google OAuth app when you want your app's name on Google's consent screen, a dedicated API quota, or scopes that Composio's managed app doesn't cover.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/googlemeet.md",
+            "quote": "Use your own Google OAuth app when you want your app's name on Google's consent screen, a dedicated API quota, or scopes that Composio's managed app doesn't cover.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      "own_vs_managed": {
+        "text": "The managed app shares API quota with other users. Your own app gives you your own name and quota but needs Google verification for public use. Moving off the managed app forces every user to reconnect.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/googlemeet.md",
+            "quote": "If you're using Composio's default OAuth app, you share that quota with other users, which can cause limits to be hit faster. "
+          },
+          {
+            "url": "https://docs.composio.dev/toolkits/googlemeet.md",
+            "quote": "Use your own Google OAuth app when you want your app's name on Google's consent screen, a dedicated API quota, or scopes that Composio's managed app doesn't cover.\n\n"
+          },
+          {
+            "url": "https://developers.google.com/workspace/meet/api/guides/authenticate-authorize",
+            "quote": "- **Sensitive**: These scopes provide access to specific Google user data that's authorized by the user for your app. It requires you to go through additional app verification. "
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "downgraded"
+      }
+    },
+    "cost": [
+      {
+        "text": "A third-party source lists an annual CASA security assessment when your servers store or transmit restricted data.",
+        "level": "community",
+        "sources": [
+          {
+            "url": "https://missionseo.com/blog/google-oauth-verification/",
+            "quote": "| Restricted scope verification  | Scopes such as drive, drive.readonly or Gmail message access  | Everything above, plus an annual CASA security asse..."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      }
+    ],
+    "listing": [],
+    "customer_approval": [
+      {
+        "text": "A customer's Workspace admin app access policy can block sign-in, so check it if Google blocks sign-in.",
+        "level": "community",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/googlemeet.md",
+            "quote": "- If Google blocks sign-in, check the app's audience, the test user list, the requested scopes, and your Workspace admin's app access policy.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "A domain administrator can grant domain-wide delegation so a service account can access users' data without each user giving consent.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://developers.google.com/workspace/meet/api/guides/authenticate-authorize",
+            "quote": "## Authenticate and authorize using domain-wide delegation\n\nIf you're a domain administrator, you can grant [domain-wide delegation of authority](https://support.google.com/a/answer/162106) to authorize an application's service account to access your users' data without requiring each user to give consent. "
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      }
+    ],
+    "steps": [
+      {
+        "actor": "you",
+        "stage": "own_account",
+        "time": "unknown",
+        "claim": {
+          "text": "Enable the Meet REST API, set Branding, Audience and Data Access, and create a Web application client in the Google Cloud console.",
+          "level": "community",
+          "sources": [
+            {
+              "url": "https://docs.composio.dev/toolkits/googlemeet.md",
+              "quote": "Go to **APIs & Services** → **Library**, search for **Google Meet REST API** (`meet.googleapis.com`), and click **Enable**. "
+            },
+            {
+              "url": "https://docs.composio.dev/toolkits/googlemeet.md",
+              "quote": "Go to **Google Auth Platform** → **Branding**. "
+            },
+            {
+              "url": "https://docs.composio.dev/toolkits/googlemeet.md",
+              "quote": "Under **Audience**, choose the user type. "
+            },
+            {
+              "url": "https://docs.composio.dev/toolkits/googlemeet.md",
+              "quote": "Under **Data Access**, click **Add or remove scopes** and add the scopes your auth config will request (see **Scopes** below). "
+            },
+            {
+              "url": "https://docs.composio.dev/toolkits/googlemeet.md",
+              "quote": "Under **Clients**, click **Create client**. "
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "own_account",
+        "time": "5 minutes",
+        "claim": {
+          "text": "Create the auth config in the Composio dashboard with your own credentials, then connect an account.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://docs.composio.dev/toolkits/googlemeet.md",
+              "quote": "In the [Composio dashboard](https://dashboard.composio.dev/~/project/auth-configs?utm_source=docs&utm_medium=content&utm_campaign=toolkits-googlemeet), go to **Auth Configs** → **Create** and select **Google Meet**.\n"
+            },
+            {
+              "url": "https://docs.composio.dev/toolkits/googlemeet.md",
+              "quote": "Paste the **Client ID** and **Client secret**, and leave **Redirect URI** set to `https://backend.composio.dev/api/v1/auth-apps/add`.\n"
+            },
+            {
+              "url": "https://docs.composio.dev/toolkits/googlemeet.md",
+              "quote": "Click **Connect Account**, sign in with a Google account that can use the app (a test user while the app is in **Testing**), and approve the consent screen. "
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "limited",
+        "time": "minutes",
+        "claim": {
+          "text": "For an External app, add every connecting account as a test user.",
+          "level": "community",
+          "sources": [
+            {
+              "url": "https://docs.composio.dev/toolkits/googlemeet.md",
+              "quote": "An External app starts in **Testing**; add every account that will connect under **Test users**.\n\n   "
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "unlimited",
+        "time": "unknown",
+        "claim": {
+          "text": "Submit for Google verification for the sensitive scopes before you publish to outside users.",
+          "level": "unverified",
+          "sources": [
+            {
+              "url": "https://developers.google.com/workspace/meet/api/guides/authenticate-authorize",
+              "quote": "- **Sensitive**: These scopes provide access to specific Google user data that's authorized by the user for your app. It requires you to go through additional app verification. "
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "downgraded"
+        }
+      },
+      {
+        "actor": "wait",
+        "stage": "unlimited",
+        "time": "unknown",
+        "claim": {
+          "text": "A third-party guide says sensitive-scope verification takes 10 business days per the FAQ and 3–5 business days per the developer docs.",
+          "level": "community",
+          "sources": [
+            {
+              "url": "https://www.agenticfabriq.com/blog/google-oauth-verification-casa",
+              "quote": "**\n\n## The Verification Path\n\n| Sensitive-scope verification | 10 business days (FAQ); 3–5 business days (developer docs) |\n| Restricted-scope verific..."
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "unreachable"
+        }
+      }
+    ],
+    "requirements": [
+      {
+        "item": "Brand verification and demo video",
+        "need": "required",
+        "claim": {
+          "text": "A third-party guide says sensitive scopes need brand verification plus sensitive scope verification, including a demo video of the OAuth flow.",
+          "level": "community",
+          "sources": [
+            {
+              "url": "https://pewterkit.com/guides/app-has-not-completed-google-verification",
+              "quote": "| Sensitive | Brand verification plus sensitive scope verification, including a demo video of the OAuth flow (Verification requirements).\n\n"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "item": "Security assessment",
+        "need": "depends",
+        "claim": {
+          "text": "Restricted scopes need a security assessment if you store or transmit the data on servers.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://developers.google.com/workspace/meet/api/guides/authenticate-authorize",
+              "quote": "- **Restricted**: These scopes provide wide access to Google user data and require you to go through a restricted scope verification process. "
+            },
+            {
+              "url": "https://developers.google.com/workspace/meet/api/guides/authenticate-authorize",
+              "quote": "If you store restricted scope data on servers (or transmit), then you must go through a security assessment.\n\n"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "item": "Redirect URI",
+        "need": "required",
+        "claim": {
+          "text": "Use the default redirect URI from the auth fields on Composio's Google Meet toolkit page and confirm the auth config form shows the same one.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://docs.composio.dev/toolkits/googlemeet.md",
+              "quote": "Set **Application type** to **Web application**, name the client, and add this URI under **Authorized redirect URIs**:\n\n   ```\n   https://backend.composio.dev/api/v1/auth-apps/add\n   ```\n\n   It must exactly match the `oauth_redirect_uri` field of your Composio auth config.\n\n   "
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      }
+    ],
+    "gotchas": [
+      {
+        "text": "Adding scopes beyond the defaults can produce an \"App is blocked\" error when Google hasn't verified them for the client.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/googlemeet.md",
+            "quote": "The OAuth client is requesting scopes that Google hasn't verified for that client. This usually happens when you add extra scopes beyond the defaults.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "If a production app requests unverified scopes before Google approves them, users see an unverified app warning and the app might hit user caps.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://developers.google.com/health/app-verification",
+            "quote": "If your production app requests unverified scopes before Google approves them, users see an unverified app warning screen and your app might hit user ..."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "Publishing an External app lets any Google account connect, but publishing does not verify it.",
+        "level": "community",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/googlemeet.md",
+            "quote": "- To let any Google account connect, publish the app under **Audience**. Publishing doesn't verify the app.\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "A third-party guide says the 100 new-user limit applies across the entire lifetime of the Google Cloud project.",
+        "level": "community",
+        "sources": [
+          {
+            "url": "https://singhamandeep.com/google-oauth-unverified-app-warning/",
+            "quote": "#### ⚠️ The 100-User Cap Is Permanent and Cannot Be Reset\nThe 100 new-user limit applies across the entire lifetime of the Google Cloud project.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "unreachable"
+      },
+      {
+        "text": "Recordings need a supported Workspace edition and the Workspace admin must enable recording.",
+        "level": "community",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/googlemeet.md",
+            "quote": "For recordings specifically, Google only makes recording available on supported Google Workspace editions such as Business Standard/Plus, Enterprise Standard/Plus, Education Plus, Essentials, Enterprise Essentials, and Enterprise Essentials Plus. Recording also has to be enabled by the Workspace admin, and artifacts are saved to the meeting organizer's Drive.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "The Meet REST API supports only user authentication.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://developers.google.com/workspace/meet/api/guides/authenticate-authorize",
+            "quote": "For Meet REST API, you can only authenticate using user authentication.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      }
+    ],
+    "upcoming": [],
+    "blockers": [
+      {
+        "text": "Sensitive scopes such as meetings.space.created require additional app verification before anyone can connect without the cap.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://developers.google.com/workspace/meet/api/guides/authenticate-authorize",
+            "quote": "- **Sensitive**: These scopes provide access to specific Google user data that's authorized by the user for your app. It requires you to go through additional app verification. "
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "downgraded"
+      },
+      {
+        "text": "Restricted Drive scopes need restricted scope verification.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://developers.google.com/workspace/meet/api/guides/authenticate-authorize",
+            "quote": "- **Restricted**: These scopes provide wide access to Google user data and require you to go through a restricted scope verification process. "
+          },
+          {
+            "url": "https://developers.google.com/workspace/meet/api/guides/authenticate-authorize",
+            "quote": "If you store restricted scope data on servers (or transmit), then you must go through a security assessment.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      }
+    ],
+    "agent_can": [
+      {
+        "text": "Auth configs can be created programmatically in Composio.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/googlemeet.md",
+            "quote": "If you're creating auth configs programmatically, see the [programmatic auth config guide](/docs/authentication/programmatic-auth-configs).\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      }
+    ]
+  }
+}

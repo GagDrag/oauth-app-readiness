@@ -1,0 +1,492 @@
+{
+  "meta": {
+    "schema_version": 1,
+    "slug": "wix",
+    "app": "Wix",
+    "toolkit": "wix",
+    "composio_status": "own_app_needed",
+    "badge": "agent_generated",
+    "checked_on": "2026-12-07",
+    "not_found": [
+      {
+        "section": "scopes",
+        "what": "Default scopes Composio requests for Wix (the page shows no scope list in the portion read, and no managed app exists)",
+        "checked": [
+          "https://docs.composio.dev/toolkits/wix.md"
+        ]
+      },
+      {
+        "section": "cost",
+        "what": "Any fee for App Market review or for the OAuth app itself",
+        "checked": [
+          "https://dev.wix.com/docs/build-apps/launch-your-app/app-distribution/about-app-distribution",
+          "https://dev.wix.com/docs/build-apps/launch-your-app/about-launching-apps"
+        ]
+      },
+      {
+        "section": "requirements",
+        "what": "Domain verification, business verification or video requirements",
+        "checked": [
+          "https://dev.wix.com/docs/build-apps/launch-your-app/app-distribution/app-market-guidelines"
+        ]
+      },
+      {
+        "section": "upcoming",
+        "what": "Dated upcoming changes to Wix app review or OAuth",
+        "checked": [
+          "https://dev.wix.com/docs/build-apps/launch-your-app/about-launching-apps"
+        ]
+      }
+    ],
+    "field_notes": [],
+    "official_domains": [
+      "dev.wix.com",
+      "support.wix.com",
+      "wixapis.com",
+      "developers.wixanswers.com",
+      "docs.composio.dev"
+    ],
+    "run": {
+      "model": "claude-sonnet-5-5",
+      "cost_usd": 0.1761537,
+      "seconds": 38.9
+    }
+  },
+  "body": {
+    "summary": {
+      "text": "Wix has no Composio-managed app, so you must bring your own Wix OAuth app. Wix says App Market review is automated and can take minutes, and an install link shares an unlisted app with no review.",
+      "level": "unverified",
+      "sources": [
+        {
+          "url": "https://docs.composio.dev/toolkits/wix.md",
+          "quote": "- **Category:** website builders\n- **Auth:** OAUTH2, API_KEY\n- **Composio-managed OAuth available?** No\n- **Tools:** 147\n- **Triggers:** 0\n- **Slug:** `WIX`\n- **Version:** 20261203_00\n\n## Tools\n\n### Add Special Permissions\n\n**Slug:** `WIX_ADD_SPECIAL_PERMISSIONS`\n\nTool to add special permissions to a Wix data collection for a specific user or role. "
+        },
+        {
+          "url": "https://dev.wix.com/docs/build-apps/launch-your-app/app-distribution/about-app-distribution",
+          "quote": "The review is an automated AI process that runs when you submit and publish your app, so your app can go from submission to published in minutes.\n"
+        },
+        {
+          "url": "https://dev.wix.com/docs/build-apps/launch-your-app/app-distribution/about-app-distribution",
+          "quote": "- Apps that should be shared directly with users should be distributed using an install link, or installed directly on a site within your account from..."
+        }
+      ],
+      "checked_on": "2026-12-07",
+      "verify": "downgraded"
+    },
+    "tracks": [
+      {
+        "name": "Public OAuth app (install link or App Market)",
+        "scopes": [],
+        "difficulty": "review_for_public_use",
+        "cost_to_unlimited": "unknown",
+        "stages": {
+          "own_account": {
+            "band": "minutes",
+            "time": {
+              "text": "No review: install on a site in your own account from the app dashboard",
+              "level": "docs",
+              "sources": [
+                {
+                  "url": "https://dev.wix.com/docs/build-apps/launch-your-app/about-launching-apps",
+                  "quote": "If you aren't listing your app in the Wix App Market, you can distribute it using an install link, or install it directly on a site within your accoun..."
+                }
+              ],
+              "checked_on": "2026-12-07",
+              "verify": "confirmed"
+            },
+            "conditions": []
+          },
+          "limited": {
+            "band": "minutes",
+            "time": {
+              "text": "No review: share an install link for an unlisted app",
+              "level": "docs",
+              "sources": [
+                {
+                  "url": "https://dev.wix.com/docs/build-apps/launch-your-app/app-distribution/about-app-distribution",
+                  "quote": "- Apps that should be shared directly with users should be distributed using an install link, or installed directly on a site within your account from..."
+                }
+              ],
+              "checked_on": "2026-12-07",
+              "verify": "confirmed"
+            },
+            "conditions": [
+              {
+                "text": "Only one install link can exist at a time, and a new link disables the old one",
+                "level": "docs",
+                "sources": [
+                  {
+                    "url": "https://dev.wix.com/docs/build-apps/develop-your-app/app-dashboard/share-your-app-with-an-install-link",
+                    "quote": "## Disable an Install Link\nThere can only be one Install Link at any given time. If you want to disable an Install Link, create a new link and it will..."
+                  }
+                ],
+                "checked_on": "2026-12-07",
+                "verify": "confirmed"
+              },
+              {
+                "text": "Wix says the link suits a small number of specific site creators, early adopters, or testing",
+                "level": "docs",
+                "sources": [
+                  {
+                    "url": "https://dev.wix.com/docs/build-apps/develop-your-app/app-dashboard/share-your-app-with-an-install-link",
+                    "quote": "This is useful when you want to share your app with a small number of specific site creators, early adopters, or use it for testing purposes. "
+                  }
+                ],
+                "checked_on": "2026-12-07",
+                "verify": "confirmed"
+              }
+            ]
+          },
+          "unlimited": {
+            "band": "minutes",
+            "time": {
+              "text": "Wix says an app can go from submission to published in minutes through an automated AI review",
+              "level": "docs",
+              "sources": [
+                {
+                  "url": "https://dev.wix.com/docs/build-apps/launch-your-app/app-distribution/about-app-distribution",
+                  "quote": "The review is an automated AI process that runs when you submit and publish your app, so your app can go from submission to published in minutes.\n"
+                }
+              ],
+              "checked_on": "2026-12-07",
+              "verify": "confirmed"
+            },
+            "conditions": [
+              {
+                "text": "A third-party guide from Rutter says Wix usually takes about 2 weeks to review, which conflicts with Wix's own statement",
+                "level": "unverified",
+                "sources": [
+                  {
+                    "url": "https://docs.rutter.com/platforms/commerce/wix",
+                    "quote": "**Public listing on the App Market requires review** (Wix usually takes \\~2 weeks; Israeli holidays can add delay). "
+                  }
+                ],
+                "checked_on": "2026-12-07",
+                "verify": "disputed"
+              }
+            ]
+          }
+        },
+        "traction_gate": [
+          {
+            "text": "Wix docs show no install or customer minimum before App Market review; the 40-live-installs-on-Premium-sites and 60-days-live thresholds apply only to the optional Verified badge",
+            "level": "unverified",
+            "sources": [
+              {
+                "url": "https://dev.wix.com/docs/build-apps/launch-your-app/app-promotion/promotion-by-wix/about-verified-apps",
+                "quote": "Requirements: **Be live in the Wix App Market for 60 or more days**. · Have 40 or more live installs on Premium Wix sites.\n\n"
+              }
+            ],
+            "checked_on": "2026-12-07",
+            "verify": "downgraded"
+          }
+        ]
+      }
+    ],
+    "composio": {
+      "today": {
+        "text": "Create your own Wix OAuth app and add it to a Composio auth config, because Composio-managed OAuth is not available for Wix.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/wix.md",
+            "quote": "- **Category:** website builders\n- **Auth:** OAUTH2, API_KEY\n- **Composio-managed OAuth available?** No\n- **Tools:** 147\n- **Triggers:** 0\n- **Slug:** `WIX`\n- **Version:** 20261203_00\n\n## Tools\n\n### Add Special Permissions\n\n**Slug:** `WIX_ADD_SPECIAL_PERMISSIONS`\n\nTool to add special permissions to a Wix data collection for a specific user or role. "
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "downgraded"
+      },
+      "move_when": {
+        "text": "Wix says listing on the App Market is optional because install-link distribution is available, so list only when you want public distribution.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://dev.wix.com/docs/build-apps/launch-your-app/app-distribution/app-market-guidelines",
+            "quote": "- The Wix App Market is meant for public apps only.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "downgraded"
+      },
+      "own_vs_managed": {
+        "text": "Wix has no managed app, so your own app is the only option. Switching apps later forces every user to reconnect.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/wix.md",
+            "quote": "- **Category:** website builders\n- **Auth:** OAUTH2, API_KEY\n- **Composio-managed OAuth available?** No\n- **Tools:** 147\n- **Triggers:** 0\n- **Slug:** `WIX`\n- **Version:** 20261203_00\n\n## Tools\n\n### Add Special Permissions\n\n**Slug:** `WIX_ADD_SPECIAL_PERMISSIONS`\n\nTool to add special permissions to a Wix data collection for a specific user or role. "
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "downgraded"
+      }
+    },
+    "cost": [],
+    "listing": [
+      {
+        "text": "Wix says the App Market is meant for public apps only, and listing is optional because install-link distribution is available.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://dev.wix.com/docs/build-apps/launch-your-app/app-distribution/app-market-guidelines",
+            "quote": "- The Wix App Market is meant for public apps only.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "downgraded"
+      },
+      {
+        "text": "A third-party guide says you do not need App Market approval to use the app with a specific merchant, because Share Install Link or Install on Site works for private distribution.",
+        "level": "community",
+        "sources": [
+          {
+            "url": "https://docs.rutter.com/platforms/commerce/wix",
+            "quote": "## Launch Your Wix App on the Wix App Market\nYou do **not** need App Market approval to use the app with a specific merchant: use **Distribute → Share..."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      }
+    ],
+    "customer_approval": [
+      {
+        "text": "Wix says site owners must grant explicit permission to access their site data when installing your app.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://developers.wixanswers.com/kb/en/oauth-permissions-and-webhooks",
+            "quote": "To do so, **site owners must grant you explicit permission to collect this data when installing your app**. "
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "unreachable"
+      }
+    ],
+    "steps": [
+      {
+        "actor": "you",
+        "stage": "own_account",
+        "time": "minutes",
+        "claim": {
+          "text": "A third-party guide says to create the app under Develop then OAuth in the Wix dashboard and copy the App ID and App Secret Key from App keys.",
+          "level": "community",
+          "sources": [
+            {
+              "url": "https://docs.rutter.com/platforms/commerce/wix",
+              "quote": "## Create a Wix app\n### Configure OAuth\n\nGo to **Develop → OAuth**.\n\n- Copy the **App ID** and **App Secret Key** from **App keys**. "
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "unreachable"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "own_account",
+        "time": "minutes",
+        "claim": {
+          "text": "Install the app on a site in your own account from the app dashboard, with no review.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://dev.wix.com/docs/build-apps/launch-your-app/about-launching-apps",
+              "quote": "If you aren't listing your app in the Wix App Market, you can distribute it using an install link, or install it directly on a site within your accoun..."
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "limited",
+        "time": "minutes",
+        "claim": {
+          "text": "Generate the install link in the dashboard through Custom Apps, More Actions, Share install link, Generate Link.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://dev.wix.com/docs/build-apps/develop-your-app/app-dashboard/share-your-app-with-an-install-link",
+              "quote": "Go to the **Custom Apps** page.\n"
+            },
+            {
+              "url": "https://dev.wix.com/docs/build-apps/develop-your-app/app-dashboard/share-your-app-with-an-install-link",
+              "quote": "Click the **More Actions** menu next to the app you want to share.\n"
+            },
+            {
+              "url": "https://dev.wix.com/docs/build-apps/develop-your-app/app-dashboard/share-your-app-with-an-install-link",
+              "quote": "Click **Share install link** to install app.\n"
+            },
+            {
+              "url": "https://dev.wix.com/docs/build-apps/develop-your-app/app-dashboard/share-your-app-with-an-install-link",
+              "quote": "Click **Generate Link**.\n"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "unlimited",
+        "time": "minutes",
+        "claim": {
+          "text": "Submit the app for App Market review with an active demo account and login information.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://dev.wix.com/docs/build-apps/launch-your-app/app-distribution/about-app-distribution",
+              "quote": "Apps that are (or are going to be) listed in the App Market need to be submitted for review when: **You want to get listed on the Wix App Market**. · ..."
+            },
+            {
+              "url": "https://dev.wix.com/docs/build-apps/launch-your-app/app-distribution/app-market-guidelines",
+              "quote": "When you submit your app for review, provide an active demo account, login information and any resources that may be needed. Keep this demo account ac..."
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      }
+    ],
+    "requirements": [
+      {
+        "item": "Dashboard page extension",
+        "need": "required",
+        "claim": {
+          "text": "Wix's testing guide says a dashboard page extension is a basic requirement for all OAuth apps.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://dev.wix.com/docs/build-apps/launch-your-app/app-distribution/test-your-app/app-checks-and-testing-guide",
+              "quote": "In this article we cover:\n\n- OAuth\n- Permissions\n- Webhooks\n- Dashboard extension\n- Embedded Script extension\n- Market listing\n\n- App behaviour\n\n## OA..."
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "unreachable"
+        }
+      },
+      {
+        "item": "Demo account",
+        "need": "depends",
+        "claim": {
+          "text": "Wix asks for an active demo account and login information at submission, and says to keep it active as long as the app is listed.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://dev.wix.com/docs/build-apps/launch-your-app/app-distribution/app-market-guidelines",
+              "quote": "When you submit your app for review, provide an active demo account, login information and any resources that may be needed. Keep this demo account ac..."
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "item": "Compliance with terms, security guidelines, GDPR",
+        "need": "depends",
+        "claim": {
+          "text": "Wix says listing needs compliance with its terms of use, the App Market partner agreement, security guidelines, and GDPR and cookie consent.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://dev.wix.com/docs/build-apps/launch-your-app/about-launching-apps",
+              "quote": "### Get listed in the Wix App Market\n\n- Ensure your app aligns with all legal and security requirements (including the Wix terms of use policy, the Wi..."
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "unreachable"
+        }
+      },
+      {
+        "item": "Listing assets",
+        "need": "depends",
+        "claim": {
+          "text": "Wix's listing needs an icon, teaser, three features, full description, images, search words and privacy and security info.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://dev.wix.com/docs/build-apps/develop-your-app/develop-an-app-with-blocks/publish-blocks-apps-to-the-app-market/publish-a-blocks-app-to-the-app-market",
+              "quote": "App contact info · App icon · **App teaser (one-line description)** · Three app features · App full description · App images · App search words · Priv..."
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      }
+    ],
+    "gotchas": [
+      {
+        "text": "Wix warns that a duplicated site gets a new app instance without the consent flow, so users must reinstall to trigger consent and generate a refresh token.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://dev.wix.com/docs/build-apps/develop-your-app/auth/app-instances/about-app-instances",
+            "quote": "**Caution:** When a site is duplicated, a new app instance is created without triggering the consent flow.\n\n- Prompt users to reinstall the app to tri..."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "unreachable"
+      },
+      {
+        "text": "Wix says it may audit app changes retroactively and also reviews live apps as it deems relevant.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://dev.wix.com/docs/build-apps/launch-your-app/app-distribution/about-app-distribution",
+            "quote": "**Note:** Wix may audit changes to apps retroactively to ensure continued compliance.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "Wix says the app must keep its app secret key and OAuth refresh tokens secure.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://dev.wix.com/docs/build-apps/launch-your-app/app-distribution/app-market-guidelines",
+            "quote": "- Your app must keep its app secret key and OAuth refresh tokens secure."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "Use the default redirect URI from the auth fields on Composio's toolkit page and confirm the auth config form shows the same one.",
+        "level": "unverified",
+        "sources": [],
+        "checked_on": "2026-12-07",
+        "verify": "no_source"
+      }
+    ],
+    "upcoming": [],
+    "blockers": [
+      {
+        "text": "Composio-managed OAuth is not available for Wix, so you must bring your own Wix OAuth app.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/wix.md",
+            "quote": "- **Category:** website builders\n- **Auth:** OAUTH2, API_KEY\n- **Composio-managed OAuth available?** No\n- **Tools:** 147\n- **Triggers:** 0\n- **Slug:** `WIX`\n- **Version:** 20261203_00\n\n## Tools\n\n### Add Special Permissions\n\n**Slug:** `WIX_ADD_SPECIAL_PERMISSIONS`\n\nTool to add special permissions to a Wix data collection for a specific user or role. "
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      }
+    ],
+    "agent_can": [
+      {
+        "text": "Wix has an Install App From Share Url API that installs an app on a site, but only logged-in Wix users or API key admins can use it.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://dev.wix.com/docs/api-reference/business-management/app-installation/app-installation/install-app-from-share-url",
+            "quote": "Note: Only logged-in Wix users or API key admins can use this API. Installs an app on a site using a share URL. "
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "pending"
+      }
+    ]
+  }
+}

@@ -1,0 +1,524 @@
+{
+  "meta": {
+    "schema_version": 1,
+    "slug": "tiktok",
+    "app": "Tiktok",
+    "toolkit": "tiktok",
+    "composio_status": "own_app_needed",
+    "badge": "agent_generated",
+    "checked_on": "2026-12-07",
+    "not_found": [
+      {
+        "section": "composio",
+        "what": "The default scopes Composio requests, the auth config details and the redirect URI. The toolkit page does not list them.",
+        "checked": [
+          "https://docs.composio.dev/toolkits/tiktok.md"
+        ]
+      },
+      {
+        "section": "scopes",
+        "what": "Which of these scopes fall in the stricter tier. TikTok's own scopes overview page was not fetched, so the tier of each scope is not confirmed.",
+        "checked": [
+          "https://developers.tiktok.com/docs/en/scopes-overview"
+        ]
+      },
+      {
+        "section": "summary",
+        "what": "An official turnaround time for the Content Posting API audit. A third-party guide says TikTok gives no target turnaround for it.",
+        "checked": [
+          "https://developers.tiktok.com/docs/en/getting-started-faq",
+          "https://developers.tiktok.com/docs/en/app-review-guidelines"
+        ]
+      },
+      {
+        "section": "cost",
+        "what": "An official statement of fees for the audit or for API access.",
+        "checked": [
+          "https://developers.tiktok.com/docs/en/getting-started-faq",
+          "https://developers.tiktok.com/docs/en/our-guidelines-developer-guidelines"
+        ]
+      },
+      {
+        "section": "traction_gate",
+        "what": "Any requirement for installs or customers before review is accepted. No official page I read mentions one.",
+        "checked": [
+          "https://developers.tiktok.com/docs/en/getting-started-faq",
+          "https://developers.tiktok.com/docs/en/our-guidelines-developer-guidelines"
+        ]
+      },
+      {
+        "section": "listing",
+        "what": "Whether a marketplace listing exists or is required. No marketplace was described in the pages read.",
+        "checked": [
+          "https://developers.tiktok.com/docs/en/getting-started-faq",
+          "https://developers.tiktok.com/docs/en/our-guidelines-developer-guidelines"
+        ]
+      },
+      {
+        "section": "customer_approval",
+        "what": "Any customer-side admin approval. TikTok users authorize the app individually through Login Kit, and I found no organisation-admin step.",
+        "checked": [
+          "https://developers.tiktok.com/docs/en/getting-started-faq"
+        ]
+      },
+      {
+        "section": "agent_can",
+        "what": "Any official API or CLI to register an app, verify URLs or submit for review. I found none in the pages read.",
+        "checked": [
+          "https://developers.tiktok.com/docs/en/getting-started-create-an-app",
+          "https://developers.tiktok.com/docs/en/getting-started-faq"
+        ]
+      },
+      {
+        "section": "upcoming",
+        "what": "Dated upcoming changes. The changelog excerpt I read showed no future-dated items.",
+        "checked": [
+          "https://developers.tiktok.com/docs/en/changelog"
+        ]
+      },
+      {
+        "section": "blockers",
+        "what": "The official review guidelines page was not fetched, so the exact rejection criteria are unconfirmed.",
+        "checked": [
+          "https://developers.tiktok.com/docs/en/app-review-guidelines"
+        ]
+      }
+    ],
+    "field_notes": [],
+    "official_domains": [
+      "developers.tiktok.com",
+      "docs.composio.dev"
+    ],
+    "run": {
+      "model": "claude-sonnet-5-5",
+      "cost_usd": 0.2031702,
+      "seconds": 51.4
+    }
+  },
+  "body": {
+    "summary": {
+      "text": "Composio has no managed TikTok app, so you must register your own. TikTok reviews every app before it can use its APIs, and public posting needs a separate audit on top of that.",
+      "level": "unverified",
+      "sources": [
+        {
+          "url": "https://docs.composio.dev/toolkits/tiktok.md",
+          "quote": "---\ncanonical_url: \"https://docs.composio.dev/toolkits/tiktok\"\nmarkdown_url: \"https://docs.composio.dev/toolkits/tiktok.md\"\nproduct: \"platform\"\nversion: null\nlast_updated: null\n---\n\n# Tiktok\n\nTikTok short-form video platform + creation tools + social sharing\n\n- **Category:** social media accounts\n- **Auth:** OAUTH2\n- **Composio-managed OAuth available?** No\n- **Tools:** 9\n- **Triggers:** 0\n- **Slug:** `TIKTOK`\n- **Version:** 20261101_00\n\n## Tools\n\n### Fetch publish status\n\n**Slug:** `TIKTOK_FETCH_PUBLISH_STATUS`\n\nCheck the processing status of a TikTok video or photo post using its publish_id. "
+        },
+        {
+          "url": "https://developers.tiktok.com/doc/getting-started-faq?from_seo_redirect=1",
+          "quote": "Please note that you will not have access to the APIs until your application has been approved. "
+        },
+        {
+          "url": "https://developers.tiktok.com/doc/getting-started-faq?from_seo_redirect=1",
+          "quote": "Once your application has been reviewed by our team and approved, your app status will show as Live and your app will have access to the products and scopes requested in the application.\n\n"
+        },
+        {
+          "url": "https://developers.tiktok.com/doc/getting-started-faq?from_seo_redirect=1",
+          "quote": "Once you have successfully tested your integration, to lift the restrictions on content visibility, your API client must undergo an audit to verify compliance with our Terms of Service.\n\n"
+        },
+        {
+          "url": "https://www.tryadeli.com/blog/tiktok-api-for-business-vs-developers",
+          "quote": "Public posting through the Content Posting API takes a second, separate audit of your posting flow.\n\n"
+        }
+      ],
+      "checked_on": "2026-12-07",
+      "verify": "downgraded"
+    },
+    "tracks": [
+      {
+        "name": "Multi-user posting and profile app",
+        "scopes": [
+          "user.info.basic",
+          "user.info.profile",
+          "user.info.stats",
+          "video.publish",
+          "video.upload",
+          "video.list"
+        ],
+        "difficulty": "review_for_public_use",
+        "cost_to_unlimited": "unknown",
+        "stages": {
+          "own_account": {
+            "band": "minutes",
+            "time": {
+              "text": "No review: sandbox mode lets you try integrations without submitting the app for review.",
+              "level": "docs",
+              "sources": [
+                {
+                  "url": "https://developers.tiktok.com/doc/getting-started-create-an-app?enter_method=left_navigation",
+                  "quote": "- **Sandbox** mode is a restricted environment that allows you to try out integrations without having to submit your app for review. "
+                }
+              ],
+              "checked_on": "2026-12-07",
+              "verify": "unreachable"
+            },
+            "conditions": [
+              {
+                "text": "A third-party guide says you get up to 5 sandboxes per app and 10 target users per sandbox.",
+                "level": "community",
+                "sources": [
+                  {
+                    "url": "https://www.tryadeli.com/blog/how-to-get-tiktok-api-access",
+                    "quote": "** Sandbox mode lets you test without review: up to 5 sandboxes per app and 10 target users per sandbox.\n\n"
+                  }
+                ],
+                "checked_on": "2026-12-07",
+                "verify": "confirmed"
+              }
+            ]
+          },
+          "limited": {
+            "band": "unknown",
+            "time": {
+              "text": "unknown",
+              "level": "unverified",
+              "sources": [],
+              "checked_on": "2026-12-07",
+              "verify": "no_source"
+            },
+            "conditions": [
+              {
+                "text": "Content posted by unaudited clients is restricted to private viewing mode until the client passes an audit.",
+                "level": "docs",
+                "sources": [
+                  {
+                    "url": "https://developers.tiktok.com/doc/getting-started-faq?from_seo_redirect=1",
+                    "quote": "All content posted by unaudited clients will be restricted to private viewing mode. Once you have successfully tested your integration, to lift the restrictions on content visibility, your API client must undergo an audit to verify compliance with our Terms of Service.\n\n"
+                  }
+                ],
+                "checked_on": "2026-12-07",
+                "verify": "confirmed"
+              },
+              {
+                "text": "Several third-party guides say an unaudited app is capped at 5 posting users per 24 hours and can only post to private accounts.",
+                "level": "community",
+                "sources": [
+                  {
+                    "url": "https://www.tryadeli.com/blog/tiktok-api-for-business-vs-developers",
+                    "quote": "Until your app passes the Content Posting API audit, posts are limited to SELF_ONLY viewing, the posting account has to be private, and at most 5 user..."
+                  }
+                ],
+                "checked_on": "2026-12-07",
+                "verify": "confirmed"
+              }
+            ]
+          },
+          "unlimited": {
+            "band": "weeks",
+            "time": {
+              "text": "App review may take several days to two weeks after submission. The audit turnaround is not given, so total time is not known.",
+              "level": "community",
+              "sources": [
+                {
+                  "url": "https://developers.tiktok.com/doc/getting-started-faq?from_seo_redirect=1",
+                  "quote": "App review may take several days to two weeks after submission. "
+                },
+                {
+                  "url": "https://www.blotato.com/blog/tiktok-api-pricing",
+                  "quote": "TikTok’s App Review Guidelines list the requirements but give no target turnaround for the audit, so treat it as an unschedulable dependency rather th..."
+                }
+              ],
+              "checked_on": "2026-12-07",
+              "verify": "confirmed"
+            },
+            "conditions": [
+              {
+                "text": "Public posting needs both app review and a separate audit of the posting flow.",
+                "level": "docs",
+                "sources": [
+                  {
+                    "url": "https://developers.tiktok.com/doc/getting-started-faq?from_seo_redirect=1",
+                    "quote": "Once you have successfully tested your integration, to lift the restrictions on content visibility, your API client must undergo an audit to verify compliance with our Terms of Service.\n\n"
+                  },
+                  {
+                    "url": "https://www.tryadeli.com/blog/tiktok-api-for-business-vs-developers",
+                    "quote": "Public posting through the Content Posting API takes a second, separate audit of your posting flow.\n\n"
+                  }
+                ],
+                "checked_on": "2026-12-07",
+                "verify": "confirmed"
+              }
+            ]
+          }
+        },
+        "traction_gate": []
+      }
+    ],
+    "composio": {
+      "today": {
+        "text": "Register your own TikTok app and bring your own credentials, because Composio-managed OAuth is not available for TikTok.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/tiktok.md",
+            "quote": "---\ncanonical_url: \"https://docs.composio.dev/toolkits/tiktok\"\nmarkdown_url: \"https://docs.composio.dev/toolkits/tiktok.md\"\nproduct: \"platform\"\nversion: null\nlast_updated: null\n---\n\n# Tiktok\n\nTikTok short-form video platform + creation tools + social sharing\n\n- **Category:** social media accounts\n- **Auth:** OAUTH2\n- **Composio-managed OAuth available?** No\n- **Tools:** 9\n- **Triggers:** 0\n- **Slug:** `TIKTOK`\n- **Version:** 20261101_00\n\n## Tools\n\n### Fetch publish status\n\n**Slug:** `TIKTOK_FETCH_PUBLISH_STATUS`\n\nCheck the processing status of a TikTok video or photo post using its publish_id. "
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "downgraded"
+      },
+      "move_when": {
+        "text": "There is no managed app to move off. Start with your own app and use sandbox mode until review and audit pass.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/tiktok.md",
+            "quote": "---\ncanonical_url: \"https://docs.composio.dev/toolkits/tiktok\"\nmarkdown_url: \"https://docs.composio.dev/toolkits/tiktok.md\"\nproduct: \"platform\"\nversion: null\nlast_updated: null\n---\n\n# Tiktok\n\nTikTok short-form video platform + creation tools + social sharing\n\n- **Category:** social media accounts\n- **Auth:** OAUTH2\n- **Composio-managed OAuth available?** No\n- **Tools:** 9\n- **Triggers:** 0\n- **Slug:** `TIKTOK`\n- **Version:** 20261101_00\n\n## Tools\n\n### Fetch publish status\n\n**Slug:** `TIKTOK_FETCH_PUBLISH_STATUS`\n\nCheck the processing status of a TikTok video or photo post using its publish_id. "
+          },
+          {
+            "url": "https://developers.tiktok.com/doc/getting-started-create-an-app?enter_method=left_navigation",
+            "quote": "- **Sandbox** mode is a restricted environment that allows you to try out integrations without having to submit your app for review. "
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "downgraded"
+      },
+      "own_vs_managed": {
+        "text": "Your own app is the only option here, so there is no managed app to compare against and no reconnect from switching.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/tiktok.md",
+            "quote": "---\ncanonical_url: \"https://docs.composio.dev/toolkits/tiktok\"\nmarkdown_url: \"https://docs.composio.dev/toolkits/tiktok.md\"\nproduct: \"platform\"\nversion: null\nlast_updated: null\n---\n\n# Tiktok\n\nTikTok short-form video platform + creation tools + social sharing\n\n- **Category:** social media accounts\n- **Auth:** OAUTH2\n- **Composio-managed OAuth available?** No\n- **Tools:** 9\n- **Triggers:** 0\n- **Slug:** `TIKTOK`\n- **Version:** 20261101_00\n\n## Tools\n\n### Fetch publish status\n\n**Slug:** `TIKTOK_FETCH_PUBLISH_STATUS`\n\nCheck the processing status of a TikTok video or photo post using its publish_id. "
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "downgraded"
+      }
+    },
+    "cost": [
+      {
+        "text": "A third-party guide says TikTok lists no fee for Login Kit, the Content Posting API or the Display API, so the cost is approval time.",
+        "level": "community",
+        "sources": [
+          {
+            "url": "https://www.upload-post.com/tiktok-api/",
+            "quote": "TikTok lists no fee or paid tier for Login Kit, the Content Posting API or the Display API. What it costs is approval time: an app review before relea..."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      }
+    ],
+    "listing": [],
+    "customer_approval": [],
+    "steps": [
+      {
+        "actor": "you",
+        "stage": "own_account",
+        "time": "minutes",
+        "claim": {
+          "text": "Create the app and use sandbox mode to try integrations without review.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://developers.tiktok.com/doc/getting-started-create-an-app?enter_method=left_navigation",
+              "quote": "- **Sandbox** mode is a restricted environment that allows you to try out integrations without having to submit your app for review. "
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "unreachable"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "own_account",
+        "time": "unknown",
+        "claim": {
+          "text": "Verify URL properties for all URLs in your app configuration before you submit for review.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://developers.tiktok.com/doc/getting-started-create-an-app?enter_method=left_navigation",
+              "quote": "Before submitting your app for review, **you must verify URL properties for all URLs in your app configuration**.\n\n- Toggle between **Production** mod..."
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "unreachable"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "own_account",
+        "time": "unknown",
+        "claim": {
+          "text": "Use the default redirect URI from the auth fields on Composio's toolkit page and confirm the auth config form shows the same one.",
+          "level": "unverified",
+          "sources": [],
+          "checked_on": "2026-12-07",
+          "verify": "no_source"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "unlimited",
+        "time": "unknown",
+        "claim": {
+          "text": "Submit the app for review with a text-box explanation of how it uses the APIs.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://developers.tiktok.com/doc/getting-started-faq?from_seo_redirect=1",
+              "quote": "[](https://sf16-sg.tiktokcdn.com/obj/tiktok-open-platform-sg/ttop_doc_images/82b82ee821d23d424320bfd8c7af8571)\n\nExplain how your app utilizes the TikTok for Developers APIs, for example:\n\n- \"We would like to enable users to quickly and securely sign into our app with their TikTok account\"\n- \"We would like to add a \"Share to TikTok\" button to our app so our users can share their videos to TikTok\"\n\n### [#](#how_can_i_track_the_status_of_my_application?"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "actor": "wait",
+        "stage": "unlimited",
+        "time": "several days to two weeks",
+        "claim": {
+          "text": "App review may take several days to two weeks after submission.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://developers.tiktok.com/doc/getting-started-faq?from_seo_redirect=1",
+              "quote": "App review may take several days to two weeks after submission. "
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "actor": "wait",
+        "stage": "unlimited",
+        "time": "unknown",
+        "claim": {
+          "text": "Public posting needs a separate audit of the posting flow.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://developers.tiktok.com/doc/getting-started-faq?from_seo_redirect=1",
+              "quote": "Once you have successfully tested your integration, to lift the restrictions on content visibility, your API client must undergo an audit to verify compliance with our Terms of Service.\n\n"
+            },
+            {
+              "url": "https://www.tryadeli.com/blog/tiktok-api-for-business-vs-developers",
+              "quote": "Public posting through the Content Posting API takes a second, separate audit of your posting flow.\n\n"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      }
+    ],
+    "requirements": [
+      {
+        "item": "URL ownership verification",
+        "need": "required",
+        "claim": {
+          "text": "You must verify URL properties for all URLs in your app configuration before you submit for review.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://developers.tiktok.com/doc/getting-started-create-an-app?enter_method=left_navigation",
+              "quote": "Before submitting your app for review, **you must verify URL properties for all URLs in your app configuration**.\n\n- Toggle between **Production** mod..."
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "unreachable"
+        }
+      },
+      {
+        "item": "Terms of Service and Privacy Policy",
+        "need": "required",
+        "claim": {
+          "text": "TikTok's developer guidelines ask you to disclose your app's Terms of Service and Privacy Policy.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://developers.tiktok.com/docs/en/our-guidelines-developer-guidelines",
+              "quote": "Verify ownership of all configurations with a URL, including your Privacy Policy, Terms of Service, and more. "
+            },
+            {
+              "url": "https://developers.tiktok.com/docs/en/our-guidelines-developer-guidelines",
+              "quote": "Set an accurate description, title, and icon for your app.\n\nDisclose your app's Terms of Service and Privacy Policy.\n\n"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "unreachable"
+        }
+      },
+      {
+        "item": "Valid redirect URI for web apps",
+        "need": "required",
+        "claim": {
+          "text": "A web app applying for Login Kit access must provide a valid redirect URI.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://developers.tiktok.com/doc/getting-started-faq?from_seo_redirect=1",
+              "quote": "If you have a mobile app, it must be available in the Apple and/or Google Play App Stores.\n"
+            },
+            {
+              "url": "https://developers.tiktok.com/doc/getting-started-faq?from_seo_redirect=1",
+              "quote": "If you have a web application and are applying for Login Kit access, you must provide a valid redirect URI.\n\n"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      }
+    ],
+    "gotchas": [
+      {
+        "text": "After an app is Live, any later changes must be submitted for review and approved before they appear in the live release.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://developers.tiktok.com/doc/getting-started-faq?from_seo_redirect=1",
+            "quote": "Once your app is approved and live, any subsequent changes must be submitted for review and approved to appear in the live release.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "Beta, development, incomplete and test versions of apps are generally not approved.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://developers.tiktok.com/doc/getting-started-faq?from_seo_redirect=1",
+            "quote": "Beta or development versions, incomplete apps, and test versions are not encouraged and will not be approved for integration with TikTok in most cases to safeguard the user experience.\n\n"
+          },
+          {
+            "url": "https://developers.tiktok.com/docs/en/our-guidelines-developer-guidelines",
+            "quote": "For incomplete apps, beta or development versions, and test versions, you are encouraged to use Sandbox mode to test out our integrations.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "A third-party guide says TikTok's review guidelines reject apps built for private or personal use.",
+        "level": "community",
+        "sources": [
+          {
+            "url": "https://www.tryadeli.com/blog/how-to-get-tiktok-api-access",
+            "quote": "TikTok for Developers lets you sign up with any email, but its review guidelines reject apps built for private or personal use."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "The active user cap can be raised only through the support form, only for apps in production, and not every request is approved.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://developers.tiktok.com/doc/getting-started-faq?from_seo_redirect=1",
+            "quote": "Please contact us via our [Support form](https://developers.tiktok.com/support/) to request an increase in your active user cap. Please note that your app must be in production to request and increase, and not all requests will be approved.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      }
+    ],
+    "upcoming": [],
+    "blockers": [],
+    "agent_can": []
+  }
+}

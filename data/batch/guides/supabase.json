@@ -1,0 +1,364 @@
+{
+  "meta": {
+    "schema_version": 1,
+    "slug": "supabase",
+    "app": "Supabase",
+    "toolkit": "supabase",
+    "composio_status": "managed",
+    "badge": "agent_generated",
+    "checked_on": "2026-12-07",
+    "not_found": [
+      {
+        "section": "own_account",
+        "what": "how long the first connection takes and what exactly opens own_account vs outside use",
+        "checked": [
+          "https://supabase.com/docs/guides/integrations/build-a-supabase-oauth-integration",
+          "https://docs.composio.dev/toolkits/supabase.md"
+        ]
+      },
+      {
+        "section": "unlimited",
+        "what": "any review, verification, security assessment, fee, traction threshold or approval time before outside users can connect",
+        "checked": [
+          "https://supabase.com/docs/guides/integrations/build-a-supabase-oauth-integration",
+          "https://supabase.com/docs/guides/integrations/partner-integration-guide"
+        ]
+      },
+      {
+        "section": "requirements",
+        "what": "domain verification, privacy policy, business verification or video requirements for Management API OAuth apps",
+        "checked": [
+          "https://supabase.com/docs/guides/integrations/build-a-supabase-oauth-integration"
+        ]
+      },
+      {
+        "section": "listing",
+        "what": "whether listing in the partner catalog is required, and its cost and timing",
+        "checked": [
+          "https://supabase.com/docs/guides/integrations/partner-integration-guide"
+        ]
+      }
+    ],
+    "field_notes": [],
+    "official_domains": [
+      "supabase.com",
+      "api.supabase.com",
+      "docs.composio.dev"
+    ],
+    "run": {
+      "model": "claude-sonnet-5-5",
+      "cost_usd": 0.4165488,
+      "seconds": 55.7
+    }
+  },
+  "body": {
+    "summary": {
+      "text": "Supabase lets you create a Management API OAuth app yourself in an organization's settings. Any organization member can authorize it, but the research found no provider review stage.",
+      "level": "unverified",
+      "sources": [
+        {
+          "url": "https://docs.composio.dev/toolkits/supabase.md",
+          "quote": "Open your [Supabase organization](https://supabase.com/dashboard/organizations) and go to **Organization Settings**.\n"
+        },
+        {
+          "url": "https://docs.composio.dev/toolkits/supabase.md",
+          "quote": "Click **Add Application** and fill in the form:\n   - **Name**: for example, `Composio-Supabase`.\n   "
+        },
+        {
+          "url": "https://supabase.com/docs/guides/integrations/build-a-supabase-oauth-integration/update-for-scoped-access",
+          "quote": "## Member permissions\n### Store a connection per member\nAny member can authorize your app, and each authorization creates a separate grant. "
+        }
+      ],
+      "checked_on": "2026-12-07",
+      "verify": "downgraded"
+    },
+    "tracks": [
+      {
+        "name": "Management API OAuth app (multi-user)",
+        "scopes": [
+          "all"
+        ],
+        "difficulty": "self_serve",
+        "cost_to_unlimited": "unknown",
+        "stages": {
+          "own_account": {
+            "band": "minutes",
+            "time": {
+              "text": "No review: you create the app yourself in Organization Settings",
+              "level": "docs",
+              "sources": [
+                {
+                  "url": "https://docs.composio.dev/toolkits/supabase.md",
+                  "quote": "Open your [Supabase organization](https://supabase.com/dashboard/organizations) and go to **Organization Settings**.\n"
+                },
+                {
+                  "url": "https://docs.composio.dev/toolkits/supabase.md",
+                  "quote": "Click **Add Application** and fill in the form:\n   - **Name**: for example, `Composio-Supabase`.\n   "
+                }
+              ],
+              "checked_on": "2026-12-07",
+              "verify": "confirmed"
+            },
+            "conditions": []
+          },
+          "limited": {
+            "band": "not_applicable",
+            "time": {
+              "text": "No separate limited stage shown: any organization member can authorize the app",
+              "level": "unverified",
+              "sources": [
+                {
+                  "url": "https://supabase.com/docs/guides/integrations/build-a-supabase-oauth-integration/update-for-scoped-access",
+                  "quote": "## Member permissions\n### Store a connection per member\nAny member can authorize your app, and each authorization creates a separate grant. "
+                }
+              ],
+              "checked_on": "2026-12-07",
+              "verify": "downgraded"
+            },
+            "conditions": []
+          },
+          "unlimited": {
+            "band": "unknown",
+            "time": {
+              "text": "unknown",
+              "level": "unverified",
+              "sources": [],
+              "checked_on": "2026-12-07",
+              "verify": "no_source"
+            },
+            "conditions": [
+              {
+                "text": "A member whose role does not cover every requested scope cannot approve the app and gets a warning on the consent screen, with no redirect.",
+                "level": "docs",
+                "sources": [
+                  {
+                    "url": "https://supabase.com/docs/guides/integrations/build-a-supabase-oauth-integration/update-for-scoped-access",
+                    "quote": "### Request only the scopes you need\nA member can't approve your app when their role doesn't cover every scope it requests. The consent screen shows t..."
+                  }
+                ],
+                "checked_on": "2026-12-07",
+                "verify": "confirmed"
+              }
+            ]
+          }
+        },
+        "traction_gate": []
+      }
+    ],
+    "composio": {
+      "today": {
+        "text": "Composio-managed OAuth is available for Supabase, so use it today. Use the default redirect URI from the auth fields on Composio's toolkit page if you create your own app, and confirm the auth config form shows the same one.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/supabase.md",
+            "quote": "---\ncanonical_url: \"https://docs.composio.dev/toolkits/supabase\"\nmarkdown_url: \"https://docs.composio.dev/toolkits/supabase.md\"\nproduct: \"platform\"\nversion: null\nlast_updated: null\n---\n\n# Supabase\n\nSupabase is an open-source backend-as-a-service providing a Postgres database, authentication, storage, and real-time subscription APIs for building modern applications\n\n- **Category:** developer tools\n- **Auth:** OAUTH2, API_KEY\n- **Composio-managed OAuth available?** Yes\n- **Tools:** 235\n- **Triggers:** 0\n- **Slug:** `SUPABASE`\n- **Version:** 20261124_00\n\n## Frequently Asked Questions\n\n### How do I set up custom OAuth credentials for Supabase?\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "downgraded"
+      },
+      "move_when": {
+        "text": "Move to your own app when you need to limit scopes, since Composio requests the all scope and cannot narrow it.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/supabase.md",
+            "quote": "Composio's auth config requests the `all` scope and can't narrow it further, so set the limits in Supabase.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      "own_vs_managed": {
+        "text": "Your own app can be better because you set the scopes in the Supabase app, while the managed app may have broader permissions. Moving off the managed app forces every user to reconnect.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/supabase.md",
+            "quote": "Composio's auth config requests the `all` scope and can't narrow it further, so set the limits in Supabase.\n\n"
+          },
+          {
+            "url": "https://docs.composio.dev/toolkits/supabase.md",
+            "quote": "The default Composio OAuth app may be configured with broader permissions, so scope limits belong in your own app.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "downgraded"
+      }
+    },
+    "cost": [],
+    "listing": [
+      {
+        "text": "The partner integration guide assumes you have already created an OAuth app.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://supabase.com/docs/guides/integrations/partner-integration-guide",
+            "quote": "This guide assumes you have already followed [the Build a Supabase OAuth integration guide](https://supabase.com/docs/guides/integrations/build-a-supabase-oauth-integration) and have created an OAuth app.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      }
+    ],
+    "customer_approval": [
+      {
+        "text": "A member cannot approve an app when their role does not cover every scope it requests.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://supabase.com/docs/guides/integrations/build-a-supabase-oauth-integration/update-for-scoped-access",
+            "quote": "### Request only the scopes you need\nA member can't approve your app when their role doesn't cover every scope it requests. The consent screen shows t..."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "Write scopes such as auth:write and analytics:write need at least the Administrator role, while read scopes such as auth:read and database:read need Read-only.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://supabase.com/docs/guides/integrations/build-a-supabase-oauth-integration/update-for-scoped-access",
+            "quote": "| Scope | Lowest role | Requests that return 403 for some roles |\n| --- | --- | --- |\n| analytics:read | Read-only |  |\n| analytics:write | Administra..."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "disputed"
+      }
+    ],
+    "steps": [
+      {
+        "actor": "you",
+        "stage": "own_account",
+        "time": "minutes",
+        "claim": {
+          "text": "Create the app in your Supabase organization under Organization Settings, Add Application.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://docs.composio.dev/toolkits/supabase.md",
+              "quote": "Open your [Supabase organization](https://supabase.com/dashboard/organizations) and go to **Organization Settings**.\n"
+            },
+            {
+              "url": "https://docs.composio.dev/toolkits/supabase.md",
+              "quote": "Click **Add Application** and fill in the form:\n   - **Name**: for example, `Composio-Supabase`.\n   "
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "own_account",
+        "time": "minutes",
+        "claim": {
+          "text": "Set scopes when creating the app, since changing them later requires existing users to re-authorize.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://supabase.com/docs/guides/integrations/build-a-supabase-oauth-integration/oauth-scopes",
+              "quote": "Scopes are set when you create an OAuth app in the Supabase Dashboard.\n\nYou can update scopes of your OAuth app at any time, but existing OAuth app us..."
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "limited",
+        "time": "minutes",
+        "claim": {
+          "text": "Use the default redirect URI from the auth fields on Composio's toolkit page and confirm the auth config form shows the same one.",
+          "level": "unverified",
+          "sources": [
+            {
+              "url": "https://docs.composio.dev/toolkits/supabase.md",
+              "quote": "- **Authorization Callback URL**: `https://backend.composio.dev/api/v1/auth-apps/add`. It must exactly match the `oauth_redirect_uri` field in your Composio auth config.\n"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "downgraded"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "unlimited",
+        "time": "unknown",
+        "claim": {
+          "text": "Organization members can then authorize your app, each creating a separate grant.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://supabase.com/docs/guides/integrations/build-a-supabase-oauth-integration/update-for-scoped-access",
+              "quote": "## Member permissions\n### Store a connection per member\nAny member can authorize your app, and each authorization creates a separate grant. "
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      }
+    ],
+    "requirements": [],
+    "gotchas": [
+      {
+        "text": "Scoped access for OAuth apps can't be turned off once saved, so Supabase advises testing on a staging app first.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://supabase.com/docs/guides/ai-tools/mcp",
+            "quote": "To limit the app to specific projects or each member's role, turn on scoped access in the app's settings after testing on a staging app because these ..."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "disputed"
+      },
+      {
+        "text": "Key each stored connection by your user and the Supabase organization so a second member's grant doesn't overwrite the first.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://supabase.com/docs/guides/integrations/build-a-supabase-oauth-integration/update-for-scoped-access",
+            "quote": "Key each stored connection by your user and the Supabase organization, so a second member's authorization doesn't overwrite the first.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "Composio's auth config requests the all scope and cannot narrow it, so limits must be set in the Supabase app.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/supabase.md",
+            "quote": "Composio's auth config requests the `all` scope and can't narrow it further, so set the limits in Supabase.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      }
+    ],
+    "upcoming": [
+      {
+        "date": "October 30, 2026",
+        "claim": {
+          "text": "A third-party GitHub issue says existing projects follow on October 30, 2026, but it doesn't make clear what that date refers to.",
+          "level": "community",
+          "sources": [
+            {
+              "url": "https://github.com/Sravan466/ai-software-engineering-team/issues/99",
+              "quote": "**Endpoints and scopes we need**\n\nExisting projects follow on **October 30, 2026**.\n\n"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "unreachable"
+        }
+      }
+    ],
+    "blockers": [],
+    "agent_can": []
+  }
+}
