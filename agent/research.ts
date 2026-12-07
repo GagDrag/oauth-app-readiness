@@ -93,8 +93,9 @@ export async function research(input: ResearchInput, sink: Sink, deps: Deps): Pr
       cache_creation_input_tokens: (a.usage.cache_creation_input_tokens ?? 0) + (b.usage.cache_creation_input_tokens ?? 0),
     },
   };
-  if (second.uncited) {
-    deps.log('research: no proven source after the retry either', { cost_usd: both.costUsd });
+  // Unlike the first attempt, any count: a retry with no proven source would save a guide with none.
+  if (b.claims.every((c) => !c.citations.length)) {
+    deps.log('research: no proven source after the retry either', { claims: b.claims.length, cost_usd: both.costUsd });
     throw new RunError('The research found no sources this time. Try again in a minute.', true, both.costUsd);
   }
   return both;
@@ -150,7 +151,8 @@ async function researchOnce(input: ResearchInput, sink: Sink, deps: Deps, startA
     if (doc) return attach(doc.url, doc.text, 'quote_on_fetched_page');
     const url = found.get(k);
     if (!url || (!own.has(k) && own.size >= OWN_FETCHES)) return void tally.url_not_read++;
-    if (!own.has(k)) own.set(k, fetchText(url, deps.fetch, budget).then((p) => (p ? { url: p.url, text: norm(p.text) } : undefined)));
+    // The raw text goes to pages too, so the verifier does not fetch the page again.
+    if (!own.has(k)) own.set(k, fetchText(url, deps.fetch, budget).then((p) => (p ? (pages.set(p.url, p.text), { url: p.url, text: norm(p.text) }) : undefined)));
     // Cite the URL after redirects: the page the quote is really on, so levels.ts judges that host.
     checks.push(own.get(k)!.then((page) => attach(page?.url ?? url, page?.text, 'quote_on_search_page')));
   };
@@ -222,9 +224,11 @@ async function researchOnce(input: ResearchInput, sink: Sink, deps: Deps, startA
   };
 
   let stop: string | null = null;
+  let live: { currentMessage: Anthropic.Beta.BetaMessage | undefined } | undefined; // the request in flight, priced if it dies mid-stream
   try {
     for (let resume = 0; ; resume++) {
       const stream = deps.anthropic.beta.messages.stream({ ...params, ...(container ? { container } : {}) });
+      live = stream;
       const done: Block[] = [];
       stream.on('streamEvent', (event, snapshot) => {
         if (event.type === 'content_block_stop') done.push(snapshot.content[event.index]);
@@ -233,6 +237,7 @@ async function researchOnce(input: ResearchInput, sink: Sink, deps: Deps, startA
         while (done.length) await onBlock(done.shift()!);
       }
       const message = await stream.finalMessage();
+      live = undefined;
       while (done.length) await onBlock(done.shift()!);
 
       const n = message.usage.server_tool_use?.web_search_requests ?? 0;
@@ -255,7 +260,9 @@ async function researchOnce(input: ResearchInput, sink: Sink, deps: Deps, startA
       params.messages = [...params.messages, { role: 'assistant', content: message.content }];
     }
   } catch (err) {
-    throw withCost(err, cost);
+    // shortcut: a request that dies mid-stream is priced from the usage it reported so far (input from message_start), without its searches.
+    const part = live?.currentMessage;
+    throw withCost(err, cost + (part ? costUsd(PRICES[part.model] ? part.model : MODELS.research, part.usage, 0) : 0));
   }
   // A line cut off by max_tokens or a last pause is unfinished: drop it rather than keep half a claim.
   await emit(stop === 'end_turn' ? parser.end() : parser.cut());

@@ -184,7 +184,8 @@ describe('research, crafted turns', () => {
     turn([searchUse, searchResult, { type: 'text', text: 'C|unlimited|Public apps need a review.' }, { type: 'text', text: '', citations: [searchCite] }], 'end_turn', 1);
 
   it('retries once when no claim line has a citation, keeps the second run and pays for both', async () => {
-    const { calls, result, events } = await run([uncited(), cited()], 'acme', '');
+    const searched = turn([{ type: 'text', text: Array.from({ length: 5 }, (_, i) => `C|gotchas|Fact ${i}.`).join('\n') }], 'end_turn', 2);
+    const { calls, result, events } = await run([searched, cited()], 'acme', '');
     expect(calls).toHaveLength(2);
     // T27: the first request is main's; only the retry is the quotes request, with the same tools and options
     expect(calls[0].system).toBe(RESEARCH_PROMPT);
@@ -193,8 +194,9 @@ describe('research, crafted turns', () => {
     expect(result.claims).toHaveLength(1);
     // ids continue after the first run's c1-c5, so the live view never sees two claims with one id
     expect(result.claims[0]).toMatchObject({ id: 'c6', level: 'community', text: 'Public apps need a review.' });
-    expect(result.costUsd).toBeCloseTo(2 * (3550 / 1e6) + 0.01, 8);
-    expect(result.usage.output_tokens).toBe(400);
+    expect(result.costUsd).toBeCloseTo(2 * (3550 / 1e6) + 0.03, 8);
+    expect(result.searches).toBe(3);
+    expect(result.usage).toEqual({ input_tokens: 200, output_tokens: 400, cache_read_input_tokens: 2000, cache_creation_input_tokens: 1000 });
     const types = events.map((e) => e.type);
     expect(events).toContainEqual({ type: 'restart', reason: 'The sources did not come through. Researching again.' });
     expect(types.indexOf('restart')).toBeGreaterThan(types.lastIndexOf('claim', 4));
@@ -208,6 +210,64 @@ describe('research, crafted turns', () => {
     expect(err.retryable).toBe(true);
     expect(err.message).toMatch(/no sources/);
     expect(err.cost_usd).toBeCloseTo(2 * (3550 / 1e6), 8);
+  });
+
+  it('fails when the retry proves none of its claims, whatever their count (0 to 4 included)', async () => {
+    const { RunError } = await import('./run');
+    const four = turn([{ type: 'text', text: Array.from({ length: 4 }, (_, i) => `C|gotchas|Fact ${i}.|https://docs.acme.com/x|A quote on a page this request never read.`).join('\n') }], 'end_turn');
+    const prose = turn([{ type: 'text', text: 'I could not find anything.' }], 'end_turn');
+    for (const second of [four, prose]) {
+      const err = await run([uncited(), second], 'acme', '').catch((e) => e);
+      expect(err).toBeInstanceOf(RunError);
+      expect(err.message).toBe('The research found no sources this time. Try again in a minute.');
+      expect(err.cost_usd).toBeCloseTo(2 * (3550 / 1e6), 8);
+    }
+  });
+
+  it('a retry that throws keeps the cost of the first attempt', async () => {
+    const { RunError } = await import('./run');
+    const events: RunEvent[] = [];
+    const { anthropic } = fakeClient([uncited()]); // the second stream() call throws
+    const err = await research({ query: 'acme', app: 'acme', toolkit: '', toolkitPageUrl: '' }, (e) => void events.push(e), { anthropic, fetch, now: Date.now, log: () => {} }).catch((e) => e);
+    expect(err).toBeInstanceOf(RunError);
+    expect(err.cost_usd).toBeCloseTo(3550 / 1e6, 8);
+    expect(events.some((e) => e.type === 'restart')).toBe(true);
+  });
+
+  it('a request that dies mid-stream counts the usage it reported so far', async () => {
+    const started = turn([{ type: 'text', text: 'C|cost|Free.' }], 'end_turn').split('\n').slice(0, 3).join('\n') + '\n{not json\n';
+    const err = await run([started], 'acme', '').catch((e) => e);
+    // message_start's usage: 10 input and 1 output token at 2 and 10 per million
+    expect(err.cost_usd).toBeCloseTo(30 / 1e6, 10);
+  });
+
+  it('never parses the first attempt in quotes mode: a glued line stays prose, a typed quote stays in the text and is not checked', async () => {
+    const fetched = { type: 'web_fetch_tool_result', tool_use_id: 'srv_9', content: { type: 'web_fetch_result', url: 'https://docs.acme.com/limits', retrieved_at: null, content: { type: 'document', title: null, citations: { enabled: true }, source: { type: 'text', media_type: 'text/plain', data: 'Apps that are not listed can be installed in up to 10 workspaces.' } } } };
+    const { result, calls } = await run(
+      [
+        turn(
+          [
+            searchUse,
+            searchResult,
+            { type: 'server_tool_use', id: 'srv_9', name: 'web_fetch', input: { url: 'https://docs.acme.com/limits' } },
+            fetched,
+            { type: 'text', text: 'C|unlimited|Public apps need a review.' },
+            { type: 'text', text: '', citations: [searchCite] },
+            { type: 'text', text: '\nLet me read the docs.C|limited|Glued.|https://docs.acme.com/limits|Apps that are not listed can be installed in up to 10 workspaces.\nC|limited|Unlisted apps are capped.|https://docs.acme.com/limits|Apps that are not listed can be installed in up to 10 workspaces.' },
+          ],
+          'end_turn',
+          1,
+        ),
+      ],
+      'acme',
+      '',
+    );
+    expect(calls).toHaveLength(1);
+    expect(result.claims.map((c) => [c.text, c.citations.length])).toEqual([
+      ['Public apps need a review.', 1],
+      ['Unlisted apps are capped.|https://docs.acme.com/limits|Apps that are not listed can be installed in up to 10 workspaces.', 0],
+    ]);
+    expect(result.dropped).toBe(0);
   });
 
   it('a refusal is a RunError that is not retryable and carries its cost', async () => {
@@ -305,9 +365,11 @@ describe('research, second attempt: quotes checked by code (T26 path, T27)', () 
       return new Response('', { status: 404, headers: { 'content-type': 'text/html' } });
     }) as unknown as typeof fetch;
   const noFetch = recording([]);
+  // Answers after 20 ms, so a test passes only if research() awaits its quote checks.
   const pageFetch = (html: string, seen: string[] = []) =>
     (async (url: string) => {
       seen.push(String(url));
+      await new Promise((r) => setTimeout(r, 20));
       return new Response(html, { status: 200, headers: { 'content-type': 'text/html' } });
     }) as unknown as typeof fetch;
   const textOf = (r: { claims: { text: string; level: string; citations: { url: string; cited_text: string }[] }[] }) =>
@@ -387,6 +449,8 @@ describe('research, second attempt: quotes checked by code (T26 path, T27)', () 
       pageFetch(html, seen),
     );
     expect(seen).toEqual(['https://docs.acme.com/oauth']); // one fetch per page, however many claims quote it
+    // the page our code read goes to the verifier as text, so it is not fetched again
+    expect(result.pages.get('https://docs.acme.com/oauth')).toContain('Apps need review before public use.');
     expect(result.claims.map((c) => [c.level, c.citations.map((x) => x.cited_text)])).toEqual([
       ['docs', ['Apps need review before public use.']],
       ['unverified', []],
@@ -413,12 +477,39 @@ describe('research, second attempt: quotes checked by code (T26 path, T27)', () 
   it('a search-result page that cannot be read leaves the claim unverified', async () => {
     const failing = (async () => new Response('nope', { status: 403, headers: { 'content-type': 'text/html' } })) as unknown as typeof fetch;
     const { result } = await run(
-      [uncited(), turn([searchUse, searchResult, lines('C|unlimited|Public apps need a review.|https://docs.acme.com/oauth|Apps need review before public use.')], 'end_turn', 1)],
+      [uncited(), turn([searchUse, searchResult, fetchUseOk, fetchOk, lines('C|unlimited|Public apps need a review.|https://docs.acme.com/oauth|Apps need review before public use.', 'C|limited|Unlisted apps are capped at 10 workspaces.|https://docs.acme.com/limits|Apps that are not listed can be installed in up to 10 workspaces.')], 'end_turn', 1)],
       'acme',
       '',
       failing,
     );
     expect(result.claims[0]).toMatchObject({ level: 'unverified', citations: [] });
+  });
+
+  it('a quote counts only on the page its line names, not on another page the request read', async () => {
+    const otherUse = { type: 'server_tool_use', id: 'srv_4', name: 'web_fetch', input: { url: 'https://docs.acme.com/other' } };
+    const other = { ...fetchOk, tool_use_id: 'srv_4', content: { ...fetchOk.content, url: 'https://docs.acme.com/other', content: { ...fetchOk.content.content, source: { type: 'text', media_type: 'text/plain', data: 'A page about webhooks and nothing else.' } } } };
+    const { result } = await run(
+      [uncited(), turn([fetchUseOk, fetchOk, otherUse, other, lines('C|limited|Unlisted apps are capped at 10.|https://docs.acme.com/other|Apps that are not listed can be installed in up to 10 workspaces.', 'C|limited|Unlisted apps are capped at 10 workspaces.|https://docs.acme.com/limits|Apps that are not listed can be installed in up to 10 workspaces.')], 'end_turn')],
+      'acme',
+      '',
+      noFetch,
+    );
+    expect(result.claims.map((c) => [c.level, c.citations.map((x) => x.url)])).toEqual([
+      ['unverified', []],
+      ['docs', ['https://docs.acme.com/limits']],
+    ]);
+  });
+
+  it('proves a quote whose line names the URL the request asked for, when the fetch landed on another URL', async () => {
+    const asked = { type: 'server_tool_use', id: 'srv_5', name: 'web_fetch', input: { url: 'https://acme.com/limits' } };
+    const landed = { ...fetchOk, tool_use_id: 'srv_5' }; // the result's url is https://docs.acme.com/limits
+    const { result } = await run(
+      [uncited(), turn([asked, landed, lines('C|limited|Unlisted apps are capped at 10 workspaces.|https://acme.com/limits|Apps that are not listed can be installed in up to 10 workspaces.')], 'end_turn')],
+      'acme',
+      '',
+      noFetch,
+    );
+    expect(result.claims[0]).toMatchObject({ level: 'docs', citations: [{ url: 'https://docs.acme.com/limits' }] });
   });
 
   it('keeps the API citation when there is one and does not check the typed quote', async () => {
@@ -448,7 +539,7 @@ describe('research, second attempt: quotes checked by code (T26 path, T27)', () 
     const seen: string[] = [];
     const local = { type: 'web_search_tool_result', tool_use_id: 'srv_1', content: [{ type: 'web_search_result', url: 'http://127.0.0.1/admin', title: 'x', encrypted_content: 'x', page_age: null }] };
     const { result } = await run(
-      [uncited(), turn([searchUse, local, lines('C|gotchas|An internal page says so.|http://127.0.0.1/admin|Apps need review before public use.')], 'end_turn', 1)],
+      [uncited(), turn([searchUse, local, fetchUseOk, fetchOk, lines('C|gotchas|An internal page says so.|http://127.0.0.1/admin|Apps need review before public use.', 'C|limited|Unlisted apps are capped at 10 workspaces.|https://docs.acme.com/limits|Apps that are not listed can be installed in up to 10 workspaces.')], 'end_turn', 1)],
       'acme',
       '',
       pageFetch('<p>Apps need review before public use.</p>', seen),
