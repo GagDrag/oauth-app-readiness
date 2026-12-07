@@ -10,7 +10,13 @@
 .report thead th { border-bottom: 2px solid var(--ink); white-space: nowrap; }
 .report tfoot th, .report tfoot td { border-top: 2px solid var(--ink); font-weight: 600; }
 /* Cells wrap at spaces, so a long result ("10 not judged (10 no guide)") stays inside the table at 1280. */
-.report .table-wrap td { white-space: normal; min-width: 4rem; }
+.report .table-wrap td { white-space: normal; }
+/* On a phone the tables scroll in their own region anyway; a floor on cell width keeps wrapped text readable. */
+@media (max-width: 40rem) { .report .table-wrap td { min-width: 7rem; } }
+/* The field-by-app grid is a matrix of short marks: one line per row, and it scrolls sideways in its region. */
+.report [aria-labelledby='agree-caption'] td { white-space: nowrap; min-width: 0; }
+/* Earlier runs: only the note wraps; the date, verdict, count and spend stay on one line. */
+.report [aria-labelledby='history-caption'] td:not(:nth-child(2)) { white-space: nowrap; min-width: 0; }
 .verdict-true, .o-agree { color: var(--docs); font-weight: 600; }
 .verdict-false, .o-disagree { color: var(--danger); font-weight: 600; }
 .o-partial, .o-unscored { color: var(--muted); }
