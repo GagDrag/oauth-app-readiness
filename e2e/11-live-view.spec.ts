@@ -143,6 +143,34 @@ test('a run that found no sources offers Try again with readable text', async ({
   expect(await contrast(page, '.live-actions .btn')).toBeGreaterThanOrEqual(4.5);
 });
 
+// Owner, before merge: under reduced motion the progress bar must not move. It stands still and fills a third per phase,
+// and the phase and counts still update.
+test('under reduced motion the run panel does not move and its bar fills by phase', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await openRun(page);
+  await push(page, 0, 14);
+  const run = page.locator('.run');
+  await expect(run.locator('[aria-current="step"]')).toHaveText(/Research/);
+  await expect(run.locator('.run-counts')).toHaveText('3 searches · 3 pages read · 4 claims found');
+  const panel = () =>
+    page.evaluate(() => {
+      const bar = document.querySelector('.run-bar')!;
+      const moving = document.getAnimations().filter((a) => {
+        const target = (a.effect as KeyframeEffect | null)?.target;
+        return target && document.querySelector('.run')!.contains(target) && a.playState === 'running';
+      });
+      return { moving: moving.length, fill: parseFloat(getComputedStyle(bar, '::after').width) / bar.getBoundingClientRect().width };
+    });
+  let m = await panel();
+  expect(m.moving).toBe(0);
+  expect(m.fill).toBeCloseTo(1 / 3, 2);
+  await push(page, 14, guideAt + 2);
+  await expect(run.locator('[aria-current="step"]')).toHaveText(/Check the sources/);
+  m = await panel();
+  expect(m.moving).toBe(0);
+  expect(m.fill).toBeCloseTo(1, 2);
+});
+
 /** Every running animation and transition on the page, with its duration and whether it loops. */
 const animations = (page: Page) =>
   page.evaluate(() =>

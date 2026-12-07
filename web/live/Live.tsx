@@ -1,6 +1,6 @@
 // Live generation view /new?q= (spec sections 6 to 8): the agent's searches, reads and claims as they arrive,
 // then the guide through GuideView, then the verifier's results. Event text is rendered as plain text.
-import { useEffect, useReducer, useRef, useState } from 'react';
+import { useEffect, useReducer, useRef, useState, type CSSProperties } from 'react';
 import { Link, useLocation, useNavigate, useSearchParams } from 'react-router';
 import type { RunEvent } from '../../shared/events';
 import type { Guide } from '../../shared/guide';
@@ -74,7 +74,8 @@ function Progress({ state, failed }: { state: typeof initialState; failed: boole
           );
         })}
       </ol>
-      {!failed && <div className="run-bar" aria-hidden="true" />}
+      {/* --step: the phase number, which fills the bar by thirds when motion is reduced (live.css). */}
+      {!failed && <div className="run-bar" aria-hidden="true" style={{ '--step': Math.min(current + 1, PHASES.length) } as CSSProperties} />}
       <p className="run-counts">
         {counts.map(([n, one, many], i) => (
           <span key={one}>
