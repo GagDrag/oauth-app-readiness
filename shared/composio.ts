@@ -57,3 +57,15 @@ export const ruledOut = (status: Status, text: string) => !!RULED_OUT[status]?.t
  * because the browser tests import labels and cannot load the toolkit JSON. */
 export const shownSteps = (guide: Guide) =>
   guide.meta.badge === 'agent_generated' ? guide.body.steps.filter((s) => !ruledOut(guide.meta.composio_status, s.claim.text)) : guide.body.steps;
+/** The Composio box a guide shows: on an agent draft stored before the writer's check, a sentence its status rules out is
+ * left out (apollo_mcp's "Use the default redirect URI from ... Composio's toolkit page" on a no-app toolkit). These are
+ * fixed slots, so the sentence goes, not the claim; a claim with nothing left shows no line. */
+export function shownComposio(guide: Guide): Guide['body']['composio'] {
+  const { composio } = guide.body;
+  if (guide.meta.badge !== 'agent_generated') return composio;
+  const fit = (c: Guide['body']['composio']['today']) => ({
+    ...c,
+    text: c.text.split(/(?<=[.!?])\s+/).filter((s) => !ruledOut(guide.meta.composio_status, s)).join(' '),
+  });
+  return { today: fit(composio.today), move_when: fit(composio.move_when), own_vs_managed: fit(composio.own_vs_managed) };
+}

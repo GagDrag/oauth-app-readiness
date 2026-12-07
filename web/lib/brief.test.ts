@@ -31,7 +31,7 @@ describe('toAgentBrief', () => {
   it('for a no-app toolkit (dynamic client registration), says there is no OAuth app or redirect URI to register', () => {
     const dcr = toAgentBrief(Guide.parse({ ...testGuide, meta: { ...testGuide.meta, composio_status: 'no_app' } }));
     expect(dcr.split('\n')[0]).toBe('You are helping a developer connect Testapp to Composio. Composio registers the OAuth client for this toolkit itself (dynamic client registration), so the developer has no OAuth app to set up.');
-    expect(dcr).toContain('- Redirect URI: there is none to register. Composio registers the client itself, so there is no OAuth app and no redirect URI for the developer to set up at the provider. Never invent a redirect URI or register an OAuth app for this toolkit.');
+    expect(dcr).toContain('- Redirect URI: there is none to register. Composio registers the client itself, so there is no OAuth app and no redirect URI for the developer to set up at the provider. Never invent a redirect URI or register an OAuth app for this toolkit. Skip any step that registers a client or an OAuth app; Composio does that.');
     expect(dcr).not.toContain('own OAuth app at');
     expect(dcr).not.toContain('Register exactly that URI');
   });
@@ -39,7 +39,7 @@ describe('toAgentBrief', () => {
   it('for an app not in Composio, asks the human for their own callback URL and never names Composio for it', () => {
     const own = toAgentBrief(Guide.parse({ ...testGuide, meta: { ...testGuide.meta, composio_status: 'not_in_composio', toolkit: '' } }));
     expect(own).toContain('own OAuth app at Testapp and connect it to their own code (the app is not in Composio).');
-    expect(own).toContain("- Redirect URI: this app is not in Composio, so the redirect URI is the callback URL of the developer's own code. Ask the human for it. Never invent a redirect URI or take one from memory or another page.");
+    expect(own).toContain("- Redirect URI: this app is not in Composio, so the redirect URI is the callback URL of the developer's own code. Never invent a redirect URI or take one from memory or another page. Ask the human for it and register it at the provider.");
     expect(own).not.toContain('auth config');
   });
 

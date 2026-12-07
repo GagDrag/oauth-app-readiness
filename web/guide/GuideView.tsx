@@ -1,7 +1,7 @@
 // The guide page body (spec section 8): the verdict card on top, then every section with its evidence.
 // All guide text is rendered as React text (never HTML); only http(s) and #fn- URLs become links.
 import { createContext, Fragment, useContext, useEffect, useRef, useState } from 'react';
-import { shownSteps, toolkitUrl } from '../../shared/composio';
+import { shownComposio, shownSteps, toolkitUrl } from '../../shared/composio';
 import type { Claim, Guide } from '../../shared/guide';
 import { toAgentBrief } from '../lib/brief';
 import {
@@ -198,6 +198,7 @@ export default function GuideView({ guide, live = false }: { guide: Guide; live?
   // "Start today" only where Composio's managed app lets you start today; an own-app toolkit needs your app first.
   const managed = meta.composio_status === 'managed' || meta.composio_status === 'managed_caveat';
   const stepsShown = shownSteps(guide);
+  const composio = shownComposio(guide);
   const article = useRef<HTMLElement>(null);
   // "On this page": the sections this guide has, in page order (Miller: a long guide read in named chunks).
   const toc = (
@@ -289,18 +290,30 @@ export default function GuideView({ guide, live = false }: { guide: Guide; live?
             <p>{NOT_IN_COMPOSIO}</p>
           ) : (
           <dl>
-            <dt>Today</dt>
-            <dd>
-              <CardLine claim={body.composio.today} draft={meta.badge !== 'hand_checked'} />
-            </dd>
-            <dt className="wide-only">Move when</dt>
-            <dd className="wide-only">
-              <CardLine claim={body.composio.move_when} draft={meta.badge !== 'hand_checked'} />
-            </dd>
-            <dt className="wide-only">Own OAuth app</dt>
-            <dd className="wide-only">
-              <CardLine claim={body.composio.own_vs_managed} draft={meta.badge !== 'hand_checked'} />
-            </dd>
+            {composio.today.text && (
+              <>
+                <dt>Today</dt>
+                <dd>
+                  <CardLine claim={composio.today} draft={meta.badge !== 'hand_checked'} />
+                </dd>
+              </>
+            )}
+            {composio.move_when.text && (
+              <>
+                <dt className="wide-only">Move when</dt>
+                <dd className="wide-only">
+                  <CardLine claim={composio.move_when} draft={meta.badge !== 'hand_checked'} />
+                </dd>
+              </>
+            )}
+            {composio.own_vs_managed.text && (
+              <>
+                <dt className="wide-only">Own OAuth app</dt>
+                <dd className="wide-only">
+                  <CardLine claim={composio.own_vs_managed} draft={meta.badge !== 'hand_checked'} />
+                </dd>
+              </>
+            )}
           </dl>
           )}
           {start && (
@@ -397,15 +410,21 @@ export default function GuideView({ guide, live = false }: { guide: Guide; live?
           <p>{NOT_IN_COMPOSIO}</p>
         ) : (
         <ul className="claims">
-          <li>
-            <strong>Today:</strong> <ClaimView claim={body.composio.today} />
-          </li>
-          <li>
-            <strong>Move when:</strong> <ClaimView claim={body.composio.move_when} />
-          </li>
-          <li>
-            <strong>Own OAuth app or managed app:</strong> <ClaimView claim={body.composio.own_vs_managed} />
-          </li>
+          {composio.today.text && (
+            <li>
+              <strong>Today:</strong> <ClaimView claim={composio.today} />
+            </li>
+          )}
+          {composio.move_when.text && (
+            <li>
+              <strong>Move when:</strong> <ClaimView claim={composio.move_when} />
+            </li>
+          )}
+          {composio.own_vs_managed.text && (
+            <li>
+              <strong>Own OAuth app or managed app:</strong> <ClaimView claim={composio.own_vs_managed} />
+            </li>
+          )}
         </ul>
         )}
         {hasReconnect(meta.composio_status) && <p>{RECONNECT}</p>}

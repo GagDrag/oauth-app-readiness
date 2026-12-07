@@ -95,6 +95,23 @@ describe('a stored agent draft shows no step its Composio status rules out, on t
     expect(toMarkdown(g).split('\n').filter((l) => /^- (Agent can do|You must do|Wait)/.test(l)).join('\n')).not.toMatch(stale);
     expect(toAgentBrief(g).split('Steps:')[1]).not.toMatch(stale);
   });
+  it('leaves out the stale redirect sentence of apollo_mcp\'s Composio box, and keeps the rest of the claim', () => {
+    const g = Guide.parse(JSON.parse(readFileSync('data/batch/guides/apollo_mcp.json', 'utf8')));
+    expect(g.body.composio.today.text).toMatch(/auth fields on Composio/); // still stored
+    const kept = 'Composio has no managed OAuth app for Apollo MCP, and its auth type is DCR_OAUTH.';
+    expect(html(g)).not.toMatch(/auth fields on Composio/);
+    expect(html(g)).toContain(`downgraded</span>${kept}</dd>`);
+    expect(toMarkdown(g)).not.toMatch(/auth fields on Composio/);
+    expect(toMarkdown(g)).toContain(`- Today: ${kept} (Unverified`);
+  });
+  it('shows no Composio line whose every sentence is ruled out, and keeps a hand-checked box whole', () => {
+    const body = withBody({ composio: { ...testGuide.body.composio, move_when: claim("Move off Composio's managed app when you grow.") } });
+    const draft: Guide = { ...body, meta: { ...body.meta, badge: 'agent_generated', composio_status: 'own_app_needed' } }; // not parsed: the test guide holds Tested claims
+    expect(toMarkdown(draft)).not.toContain('- Move when:');
+    expect(html(draft)).not.toContain('Move when');
+    const hand = Guide.parse({ ...body, meta: { ...body.meta, badge: 'hand_checked', composio_status: 'own_app_needed' } });
+    expect(toMarkdown(hand)).toContain("- Move when: Move off Composio's managed app when you grow.");
+  });
   it('keeps every step of a hand-checked guide', () => {
     const steps = testGuide.body.steps.map((s) => ({ ...s, claim: claim("Use Composio's managed app.") }));
     const g = Guide.parse({ ...withBody({ steps }), meta: { ...testGuide.meta, badge: 'hand_checked', composio_status: 'own_app_needed' } });
