@@ -1,7 +1,8 @@
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import { DatabaseSync } from 'node:sqlite';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { RunEvent } from '../shared/events';
+import { verifiedShare } from '../shared/guide';
 import { SECRET_HEADER, SETTLE_PATH } from '../shared/internal';
 import worker from './index';
 
@@ -50,7 +51,7 @@ let fnAnswer: (init?: RequestInit) => Promise<Response>;
 
 beforeEach(() => {
   db = new DatabaseSync(':memory:');
-  for (const f of ['0001_init.sql', '0002_guides_json_nullable.sql']) db.exec(readFileSync(`migrations/${f}`, 'utf8'));
+  for (const f of readdirSync('migrations').sort()) db.exec(readFileSync(`migrations/${f}`, 'utf8'));
   env = {
     guides_db: d1(db),
     TURNSTILE_SITE_KEY: 'site',
@@ -185,6 +186,24 @@ describe('POST /api/_internal/settle settles a run once', () => {
     expect((await settle({ status: 'failed', body: '', cost: '9' })).status).toBe(409);
     expect(runs()[0]).toMatchObject({ status: 'done', cost_usd: 0.31 });
     expect(guideRow('slack')).toMatchObject({ status: 'ready', json: JSON.stringify(guide) });
+  });
+
+  it('lists the settled guide in the index, in the same shape, cached by the browser for 60 s', async () => {
+    start();
+    await settle();
+    const res = await call('/api/guides', { method: 'GET' });
+    expect(res.headers.get('cache-control')).toBe('max-age=60');
+    expect(await res.json()).toEqual([
+      {
+        slug: 'slack',
+        app: guide.meta.app,
+        badge: 'agent_generated',
+        difficulty: guide.body.tracks[0].difficulty,
+        composio_status: guide.meta.composio_status,
+        verified: verifiedShare(guide),
+        checked_on: guide.meta.checked_on,
+      },
+    ]);
   });
 
   it('refuses an unknown run, a run of another slug, and a guide for another app', async () => {

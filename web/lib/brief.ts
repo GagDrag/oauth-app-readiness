@@ -9,6 +9,8 @@ const LEAD = {
   wait: 'STOP: ask the human to tell you when this has happened: ',
 } as const;
 
+export const AGENT_DRAFT = "This guide is an agent draft, not hand-checked: confirm each step against the provider's docs before relying on it.";
+
 export function toAgentBrief(guide: Guide): string {
   const { meta, body } = guide;
   const steps = body.steps.map((s, i) => `${i + 1}. ${LEAD[s.actor]}${oneLine(s.claim.text)} (${STAGE_LABEL[s.stage]}, ${oneLine(s.time)})`);
@@ -16,6 +18,7 @@ export function toAgentBrief(guide: Guide): string {
     `You are helping a developer set up their own OAuth app at ${oneLine(meta.app)} and connect it to Composio.`,
     // Steps are not per track, so a track is named only when there is one.
     `This brief comes from the guide at /g/${meta.slug} (checked ${meta.checked_on}).${body.tracks.length === 1 ? ` Track: ${oneLine(body.tracks[0].name)}.` : ''}`,
+    ...(meta.badge === 'agent_generated' ? [AGENT_DRAFT] : []),
     '',
     'Rules:',
     '- Do the steps in order. Do only the steps without STOP yourself.',

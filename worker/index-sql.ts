@@ -1,23 +1,14 @@
 import { RESERVE_USD, RUNNING_MS } from './limits';
 
-// Index rows are built in SQL so the Worker never parses every guide (Free plan: 10 ms CPU per request).
-// n and m match verifiedShare() in shared/guide.ts: a claim is any object with a "verify" key; stored guides only hold http(s) or #fn- URLs.
-export const INDEX_SQL = `
-WITH claims AS (
-  SELECT g.slug, json_extract(t.value, '$.verify') AS verify
-  FROM guides g, json_tree(g.json, '$.body') t
-  WHERE g.status = 'ready' AND t.type = 'object' AND json_type(t.value, '$.verify') IS NOT NULL
-    AND EXISTS (SELECT 1 FROM json_each(t.value, '$.sources') s WHERE json_extract(s.value, '$.url') LIKE 'http%')
-)
-SELECT g.slug,
-  json_extract(g.json, '$.meta.app') AS app,
-  g.badge,
-  json_extract(g.json, '$.body.tracks[0].difficulty') AS difficulty,
-  json_extract(g.json, '$.meta.composio_status') AS composio_status,
-  (SELECT count(*) FROM claims c WHERE c.slug = g.slug AND c.verify = 'confirmed') AS n,
-  (SELECT count(*) FROM claims c WHERE c.slug = g.slug) AS m,
-  json_extract(g.json, '$.meta.checked_on') AS checked_on
-FROM guides g WHERE g.status = 'ready' ORDER BY g.slug`;
+// The library index reads plain columns: about one row read per guide, never the guide JSON (D1 bills rows read).
+// The columns are computed from the JSON by the guide_index view and its triggers in migrations/0003, on every write.
+export const INDEX_SQL = "SELECT slug, app, badge, difficulty, composio_status, n, m, checked_on FROM guides WHERE status = 'ready' ORDER BY slug";
+
+// One upsert of scripts/load-guides.ts, as literal SQL for wrangler d1 execute --file. The index columns follow from json (triggers in migrations/0003).
+const quote = (s: string) => `'${s.replaceAll("'", "''")}'`;
+export const loadGuideSql = (slug: string, json: string, badge: string, now: string) =>
+  `INSERT INTO guides (slug, json, badge, status, updated_at) VALUES (${quote(slug)}, ${quote(json)}, ${quote(badge)}, 'ready', ${quote(now)}) ` +
+  `ON CONFLICT(slug) DO UPDATE SET json = excluded.json, badge = excluded.badge, status = 'ready', updated_at = excluded.updated_at;`;
 
 // The reserve batch (spec section 7). Every limit is re-checked inside the insert, so parallel requests cannot pass them together.
 // A run still "running" after 10 minutes was lost (closed tab, killed Worker): it becomes failed and keeps its 0.60.

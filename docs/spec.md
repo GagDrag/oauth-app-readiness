@@ -6,7 +6,7 @@ _Written 2026-12-06. Builds on docs/TASK.md, docs/problem.md, GLOSSARY.md, docs/
 
 A public site on workers.dev where an agent builder:
 
-1. Opens a **guide** from a library of about 100 (13 hand-checked, about 87 agent-generated), or
+1. Opens a **guide** from a library of about 100 (13 hand-checked, about 87 agent drafts), or
 2. Types an app name or URL and watches the live agent research it and write a guide, then the **verifier** check it.
 
 Each guide answers, at the top, in five seconds: how hard, the three **stages** with their times, cost, and what to do today on Composio. Below that: the ordered steps with their **step actor**, requirements, gotchas, blockers, what an agent can do, and what we could not find. Every claim shows its **evidence level** and source. The guide offers Copy as Markdown, Copy agent brief (ADR 0006) and a print stylesheet.
@@ -77,7 +77,7 @@ Rules enforced in `Guide.superRefine` (test-first):
 
 1. `docs` needs at least one source with an http(s) URL and a non-empty quote.
 2. `community` needs at least one http(s) source.
-3. `tested` needs `badge = hand_checked` and a source URL `#fn-<id>` that matches a field note. An agent-generated guide never holds `tested` (ADR 0004).
+3. `tested` needs `badge = hand_checked` and a source URL `#fn-<id>` that matches a field note. An **agent draft** never holds `tested` (ADR 0004).
 4. No sources means `level = unverified` and `verify = no_source`.
 5. Source URLs are http(s) or `#fn-` only. Every `not_found` entry names at least one checked URL.
 6. Unknown keys are rejected everywhere.
@@ -168,8 +168,9 @@ UI rules: render all guide text as plain text (never as HTML); link only http(s)
 ## 9. Library
 
 - 13 hand-checked guides in `data/guides/<slug>.json`, slug = Composio toolkit slug: `github`, `notion`, `linear`, `shopify`, `xero`, `slack`, `hubspot`, `zoom`, `jira` (Atlassian: Jira and Confluence), `gmail` (Google), `instagram` (Meta: Facebook Login and Instagram), `linkedin`, `twitter` (X). `shared/slug.ts` maps aliases: confluence and atlassian → jira, google → gmail, facebook and meta → instagram, x → twitter. Built from the research, then a hand-check pass that starts with docs/research/claims-to-recheck.md and logs every outcome.
-- 87 agent-generated guides, listed in **priority order** in `data/batch/list.json` (rank, slug, app, composio_status, why). Chosen from composio-toolkits.json for developer demand across categories (CRM, mail, calendar, docs, chat, dev tools, finance, commerce, storage, support, marketing). Every status value appears in the first 20 ranks, so a short batch still covers the most wanted apps and every status.
-- The batch runs only after the eval gate passes. Its size comes from the measured cost per guide, never the estimate (section 12). Apps on the list without a guide still show in the index as "Generate on demand"; the web app reads `data/batch/list.json` at build time and merges it with `GET /api/guides`.
+- 87 **agent drafts** (ADR 0012), listed in **priority order** in `data/batch/list.json` (rank, slug, app, composio_status, why). Chosen from composio-toolkits.json for developer demand across categories (CRM, mail, calendar, docs, chat, dev tools, finance, commerce, storage, support, marketing). Every status value appears in the first 20 ranks, so a short batch still covers the most wanted apps and every status.
+- The batch runs although the eval failed (ADR 0012, superseding that part of ADR 0003). It runs the list in rank order, most-requested first, through the same agent and verifier as the live site; a failed run is retried once, and a guide that still fails validation is not published. A batch guide never replaces a hand-checked one. Floor: at least 50 guides in the library (hand-checked and agent drafts) before submission; target all 100. Its size comes from the measured cost per guide, never the estimate (section 12).
+- The index lists the 13 hand-checked guides first, then the agent drafts under the heading "Agent drafts, not hand-checked", each part by app name, with each draft's **verified share**; then the apps still on "Generate on demand". Every eval run stays published on /report, FAILs included. Apps on the list without a guide still show in the index as "Generate on demand"; the web app reads `data/batch/list.json` at build time and merges it with `GET /api/guides`.
 
 ## 10. Evals and the verification report
 
@@ -202,10 +203,10 @@ The Anthropic console limit is 100 USD for December (ADR 0007). The owner buys c
 | 3 | Red-team, about 20 apps | 8 |
 | 4 | End-to-end tests (T21) | 2 |
 | 5 | Reserve, never spent by us: keeps the public site alive for reviewers | 10 |
-| 6 | Batch of 87, only if the evals pass | 40 |
+| 6 | Batch of 87 (ADR 0012: runs although the eval failed) | 40 |
 
 - **Credit checkpoint:** the master tells the owner before any step that would take total spend past the credit bought so far, and always before the batch.
-- The batch size comes from the measured cost per guide, not the estimate: apps run in list order while the next one fits under 40 USD; the rest stay "Generate on demand".
+- The batch size comes from the measured cost per guide, not the estimate: apps run in list order while the next one fits under 40 USD, failed runs and retries counted; the rest stay "Generate on demand". The batch report gives the success rate, cost and time (docs/measurements/t17.md).
 - Each script (eval, red-team, batch) takes a `--max-usd` flag, sums its own measured costs and stops before the next run would cross it. The console usage page is the true total; the master reads it at each checkpoint.
 
 ## 13. Risks
@@ -237,7 +238,7 @@ The Anthropic console limit is 100 USD for December (ADR 0007). The owner buys c
 | T14 | Fold field notes into guides, verify hand-checked guides | C | T06, T08, T09, T10, T13 |
 | T15 | Production deploy | - | T01-T07 |
 | T16 | Eval gate | - | T05, T06, T08-T12, T14, T15 |
-| T17 | Batch generation | - | T16 passed |
+| T17 | Batch generation | - | T16 run (ADR 0012: not its pass) |
 | T18 | Red-team the live flow | D | T15 |
 | T19 | README and demo script | - | T17, T18 |
 | T20 | Durable Object (optional) | B | T15 and a measured lost run |

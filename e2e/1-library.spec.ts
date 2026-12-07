@@ -1,4 +1,4 @@
-// Spec 1, library: every guide with its badge (the 13 hand-checked ones and any agent-generated ones), the apps not generated yet, and both filters.
+// Spec 1, library: the 13 hand-checked guides, then any agent drafts, then the apps not generated yet, each part under its heading, and both filters.
 import { expect, test, type Page } from '@playwright/test';
 import list from '../data/batch/list.json' with { type: 'json' };
 import type { GuideRow } from '../web/home/index';
@@ -11,7 +11,7 @@ const DIFFICULTY = ['Self-serve', 'Review for public use', 'Heavy review', 'Part
 type Row = { app: string; href: string | null; guide: string; guideHref: string | null; difficulty: string; status: string; verified: string };
 const readRows = (page: Page) =>
   page.locator('table tbody tr').evaluateAll((trs) =>
-    trs.map((tr) => {
+    trs.filter((tr) => !tr.querySelector('th[scope="rowgroup"]')).map((tr) => {
       const cells = [...tr.querySelectorAll('th, td')];
       const text = (i: number) => (cells[i]?.textContent ?? '').trim();
       return {
@@ -31,20 +31,25 @@ test.beforeEach(async ({ page }) => {
   await expect(page.locator('#library-caption')).toHaveText(/^\d+ of \d+ apps$/);
 });
 
-test('the index lists every guide with its badge, by app name, then the apps not generated yet', async ({ page, request }) => {
+test('the index lists hand-checked guides, then agent drafts, each by app name, then the apps not generated yet', async ({ page, request }) => {
   const guides = (await (await request.get('/api/guides')).json()) as GuideRow[];
   const rows: Row[] = await readRows(page);
   const guideRows = rows.slice(0, guides.length);
 
-  // Guides first, sorted by app name, each with its own badge, difficulty and verified share from the API.
-  expect(guideRows.map((r) => r.href)).toEqual([...guides].sort((a, b) => a.app.localeCompare(b.app)).map((g) => '/g/' + g.slug));
+  // Hand-checked guides first, then agent drafts, each part sorted by app name, each row with its own badge, difficulty and verified share from the API.
+  const byApp = (badge: GuideRow['badge']) => guides.filter((g) => g.badge === badge).sort((a, b) => a.app.localeCompare(b.app));
+  expect(guideRows.map((r) => r.href)).toEqual([...byApp('hand_checked'), ...byApp('agent_generated')].map((g) => '/g/' + g.slug));
+  const headings = await page.locator('table th[scope="rowgroup"]').allTextContents();
+  expect(headings.map((h) => h.trim())).toEqual(
+    ['Hand-checked guides', byApp('agent_generated').length ? 'Agent drafts, not hand-checked' : '', 'Not generated yet'].filter(Boolean),
+  );
   for (const r of guideRows) {
     const g = guides.find((x) => '/g/' + x.slug === r.href)!;
     expect(r.guide, g.slug).toBe(BADGE_LABEL[g.badge]);
     expect(r.difficulty, g.slug).toBe(DIFFICULTY_LABEL[g.difficulty]);
     expect(r.verified, g.slug).toBe(`${g.verified.n} of ${g.verified.m}`);
   }
-  // The 13 hand-checked guides of spec section 9 are all there; agent-generated guides may be any number.
+  // The 13 hand-checked guides of spec section 9 are all there; agent drafts may be any number.
   expect(guides.filter((g) => g.badge === 'hand_checked').map((g) => g.slug).sort()).toEqual([...HAND_CHECKED].sort());
 
   // Then every list entry without a guide, in priority order, shown as not generated: no guide link, an on-demand link,

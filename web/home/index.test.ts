@@ -14,10 +14,12 @@ const list: ListEntry[] = [
 const rows = mergeIndex(guides, list);
 
 describe('mergeIndex', () => {
-  it('lists each guide once and every list entry without a guide as Generate on demand', () => {
-    expect(rows.map((r) => r.slug)).toEqual(['airtable', 'github', 'gmail', 'asana', 'attio']);
+  it('lists hand-checked guides, then agent drafts, then every list entry without a guide as Generate on demand', () => {
+    expect(rows.map((r) => r.slug)).toEqual(['github', 'gmail', 'airtable', 'asana', 'attio']);
+    expect(rows.map((r) => r.badge)).toEqual(['hand_checked', 'hand_checked', 'agent_generated', null, null]);
     expect(rows.find((r) => r.slug === 'asana')).toMatchObject({ guide: 'Generate on demand', difficulty: null, verified: null });
-    expect(rows.find((r) => r.slug === 'airtable')!.guide).toBe('Agent-generated');
+    expect(rows.find((r) => r.slug === 'airtable')!.verified).toEqual({ n: 9, m: 12 });
+    expect(rows.find((r) => r.slug === 'airtable')!.guide).toBe('Agent draft, not hand-checked');
     expect(rows.find((r) => r.slug === 'github')!.guide).toBe('Hand-checked');
   });
 });
@@ -28,7 +30,7 @@ describe('filterIndex', () => {
   });
 
   it('filters by difficulty, leaving out apps that have no guide yet', () => {
-    expect(filterIndex(rows, { difficulty: 'self_serve', status: '' }).map((r) => r.slug)).toEqual(['airtable', 'github']);
+    expect(filterIndex(rows, { difficulty: 'self_serve', status: '' }).map((r) => r.slug)).toEqual(['github', 'airtable']);
   });
 
   it('filters by Composio status, including apps that have no guide yet', () => {
