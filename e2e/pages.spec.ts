@@ -98,6 +98,19 @@ test('/report shows the report data, or "No data", and no made-up number', async
   expect(madeUpNumbers(await page.locator('main').innerText()), 'numbers on /report that the report data does not hold').toEqual([]);
 });
 
+// A one-letter search is refused on home with the plain message: no bot check wait, no run, no request to /api/generate.
+test('home refuses a one-letter search with a plain message and starts nothing', async ({ page }) => {
+  const runs: string[] = [];
+  await page.route('**/api/generate', (r) => (runs.push(r.request().url()), r.abort()));
+  await page.goto('/');
+  await expect(page.locator('#library-caption')).toBeVisible();
+  await page.getByLabel('App name or URL').fill('g');
+  await page.getByLabel('App name or URL').press('Enter');
+  await expect(page.locator('form').getByRole('status')).toHaveText('Type an app name or a URL.');
+  expect(new URL(page.url()).pathname).toBe('/');
+  expect(runs).toEqual([]);
+});
+
 test('/method loads', async ({ page }) => {
   await page.goto('/method');
   await expect(page.getByRole('heading', { level: 1, name: 'How these guides are made' })).toBeVisible();

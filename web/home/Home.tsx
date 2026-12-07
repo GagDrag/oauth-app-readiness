@@ -3,6 +3,7 @@ import { useEffect, useState, type FormEvent } from 'react';
 import { Link, useNavigate } from 'react-router';
 import list from '../../data/batch/list.json';
 import type { Status } from '../../shared/guide';
+import { normalise } from '../../shared/slug';
 import { DIFFICULTY_LABEL, STATUS_LABEL } from '../lib/labels';
 import Turnstile, { type CheckState } from '../live/Turnstile';
 import { filterIndex, libraryMatch, mergeIndex, type GuideRow, type IndexRow, type ListEntry } from './index';
@@ -52,6 +53,9 @@ export default function Home() {
     // A guide already in the library opens at once: no bot check, no run.
     const match = rows && libraryMatch(rows, q);
     if (match) return navigate(`/g/${match.slug}`);
+    // Text the Worker would refuse (one letter, symbols) gets its plain message here, before any bot check or run.
+    const named = normalise(q);
+    if ('error' in named) return setHint(named.error);
     if (statusFailed) return setHint('The bot check did not load, so new guides cannot start. Reload the page to try again.');
     if (!site) return setHint('Wait a moment for the page to finish loading, then try again.');
     // A failed check or one that needs a click already says so below; only a check still running asks for a moment.

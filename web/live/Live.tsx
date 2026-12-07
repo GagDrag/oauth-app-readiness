@@ -3,9 +3,9 @@
 import { useEffect, useReducer, useRef, useState } from 'react';
 import { Link, useLocation, useNavigate, useSearchParams } from 'react-router';
 import type { RunEvent } from '../../shared/events';
-import { verifiedShare, type Guide } from '../../shared/guide';
+import type { Guide } from '../../shared/guide';
 import GuideView from '../guide/GuideView';
-import { labelOf, SECTION_LABEL, STATUS_LABEL } from '../lib/labels';
+import { labelOf, READ_FAILED_LABEL, SECTION_LABEL, shareText, STATUS_LABEL } from '../lib/labels';
 import { isHttp } from '../lib/text';
 import { applyEvent, initialState, type TimelineEvent } from './applyEvent';
 import { startRun } from './run';
@@ -32,7 +32,7 @@ function Step({ e }: { e: TimelineEvent }) {
     case 'read':
       return <>Reading: {isHttp(e.url) ? <a href={e.url} rel="noopener noreferrer">{e.url}</a> : e.url}</>;
     case 'read_failed':
-      return <>Could not read: {e.url} ({e.code})</>;
+      return <>Could not read: {e.url} ({labelOf(READ_FAILED_LABEL, e.code)})</>;
     case 'progress':
       return <em>{e.text}</em>;
     case 'claim':
@@ -200,9 +200,9 @@ export default function Live() {
 
   const app = state.app ?? query;
   const guide = saved ?? state.guide;
-  const share = guide ? verifiedShare(guide) : null;
+  const share = guide ? shareText(guide) : null;
   const announce = state.done && share
-    ? `Done. ${share.n} of ${share.m} claims confirmed.`
+    ? `Done. ${share}.`
     : state.guide
       ? 'The guide is written. Checking its sources now.'
       : state.composio
@@ -261,7 +261,7 @@ export default function Live() {
           </span>
           <div>
             <p className="done-line">
-              Done in {Math.round(state.done.seconds)} s for {state.done.cost_usd.toFixed(2)} USD.{share && ` ${share.n} of ${share.m} claims confirmed.`}
+              Done in {Math.round(state.done.seconds)} s for {state.done.cost_usd.toFixed(2)} USD.{share && ` ${share}.`}
             </p>
             <p className="done-link">
               Permalink: <Link to={permalink}>{permalink}</Link>{' '}

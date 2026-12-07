@@ -1,7 +1,7 @@
 // The guide page body (spec section 8): the verdict card on top, then every section with its evidence.
 // All guide text is rendered as React text (never HTML); only http(s) and #fn- URLs become links.
 import { createContext, Fragment, useContext, useEffect, useRef, useState } from 'react';
-import { verifiedShare, type Claim, type Guide } from '../../shared/guide';
+import type { Claim, Guide } from '../../shared/guide';
 import { toAgentBrief } from '../lib/brief';
 import {
   ACTOR_LABEL,
@@ -9,9 +9,12 @@ import {
   BAND_LABEL,
   COST_LABEL,
   DIFFICULTY_LABEL,
+  hasReconnect,
   LEVEL_LABEL,
   NEED_LABEL,
+  NOT_IN_COMPOSIO,
   RECONNECT,
+  shareText,
   STAGE_LABEL,
   STAGES,
   STATUS_LABEL,
@@ -24,6 +27,8 @@ import './print.css';
 
 const linkText = (url: string) => (isFootnote(url) ? `field note ${url.slice(4)}` : hostOf(url));
 const NBSP = String.fromCharCode(160);
+/** A stage's time text adds something unless it only repeats the band ("Unknown" over "unknown"). */
+const addsToBand = (text: string, band: string) => !['', band.toLowerCase()].includes(text.trim().replace(/\.$/, '').toLowerCase());
 /** True while a run is live: a claim still pending is being checked, not left unchecked. */
 const Running = createContext(false);
 
@@ -134,7 +139,6 @@ export default function GuideView({ guide, live = false }: { guide: Guide; live?
   const { meta, body } = guide;
   const [trackIndex, setTrackIndex] = useState(0);
   const track = body.tracks[Math.min(trackIndex, body.tracks.length - 1)];
-  const share = verifiedShare(guide);
   const sources = [...new Set(collectUrls(guide))];
   const official = officialSites(meta.official_domains);
   const article = useRef<HTMLElement>(null);
@@ -173,9 +177,7 @@ export default function GuideView({ guide, live = false }: { guide: Guide; live?
           <h1 className="clamp">{meta.app}</h1>
           <p className="guide-meta">
             <span className={`chip badge badge-${meta.badge}`}>{BADGE_LABEL[meta.badge]}</span>{' '}
-            <span>
-              {share.n} of {share.m} claims confirmed
-            </span>{' '}
+            <span>{shareText(guide)}</span>{' '}
             · <span>checked {meta.checked_on}</span>
           </p>
           <h2 id="verdict-heading" className="visually-hidden">
@@ -204,7 +206,7 @@ export default function GuideView({ guide, live = false }: { guide: Guide; live?
               <li key={k} className={`stage band-${track.stages[k].band}`}>
                 <span className="stage-name">{STAGE_LABEL[k]}</span>
                 <strong className="band">{BAND_LABEL[track.stages[k].band]}</strong>
-                <span className="clamp stage-time">{track.stages[k].time.text}</span>
+                {addsToBand(track.stages[k].time.text, BAND_LABEL[track.stages[k].band]) && <span className="clamp stage-time">{track.stages[k].time.text}</span>}
               </li>
             ))}
           </ol>
@@ -213,6 +215,9 @@ export default function GuideView({ guide, live = false }: { guide: Guide; live?
           <p>
             <strong>Composio:</strong> {STATUS_LABEL[meta.composio_status]}
           </p>
+          {meta.composio_status === 'not_in_composio' ? (
+            <p>{NOT_IN_COMPOSIO}</p>
+          ) : (
           <dl>
             <dt>Today</dt>
             <dd className="clamp">
@@ -223,7 +228,8 @@ export default function GuideView({ guide, live = false }: { guide: Guide; live?
             <dt>Own OAuth app</dt>
             <dd className="clamp">{body.composio.own_vs_managed.text}</dd>
           </dl>
-          <p className="reconnect">{RECONNECT}</p>
+          )}
+          {hasReconnect(meta.composio_status) && <p className="reconnect">{RECONNECT}</p>}
         </div>
       </section>
 
@@ -284,6 +290,9 @@ export default function GuideView({ guide, live = false }: { guide: Guide; live?
       <section id="sec-composio">
         <h2>Composio</h2>
         <p>{STATUS_LABEL[meta.composio_status]}</p>
+        {meta.composio_status === 'not_in_composio' ? (
+          <p>{NOT_IN_COMPOSIO}</p>
+        ) : (
         <ul className="claims">
           <li>
             <strong>Today:</strong> <ClaimView claim={body.composio.today} />
@@ -295,7 +304,8 @@ export default function GuideView({ guide, live = false }: { guide: Guide; live?
             <strong>Own OAuth app or managed app:</strong> <ClaimView claim={body.composio.own_vs_managed} />
           </li>
         </ul>
-        <p>{RECONNECT}</p>
+        )}
+        {hasReconnect(meta.composio_status) && <p>{RECONNECT}</p>}
       </section>
 
       <ClaimList id="sec-cost" title="Cost" claims={body.cost} />

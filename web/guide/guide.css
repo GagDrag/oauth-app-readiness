@@ -56,7 +56,9 @@
   .guide-sections { grid-column: 1; grid-row: 1; }
   .guide-sections > section:first-child > h2 { margin-top: 0; }
 }
+/* Prose stops at about 75 characters a line (65ch of this font); the sections column itself keeps its width. */
 .guide-sections { max-width: 46rem; }
+.guide-sections :is(p, li, #sec-verdict > div) { max-width: 65ch; }
 .guide section[id] { scroll-margin-top: var(--s-4); }
 
 .guide h2 { font-size: 1.25rem; margin-block: var(--s-6) var(--s-2); border-bottom: 1px solid var(--line); padding-bottom: var(--s-1); }

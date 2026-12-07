@@ -1,7 +1,7 @@
 // Copy as Markdown: the whole guide as plain Markdown, every claim with its evidence level and source URLs.
 // Every guide string is put on one line first, so guide text cannot open a heading or a list of its own.
-import { verifiedShare, type Claim, type Guide } from '../../shared/guide';
-import { ACTOR_LABEL, BADGE_LABEL, BAND_LABEL, COST_LABEL, DIFFICULTY_LABEL, LEVEL_LABEL, NEED_LABEL, RECONNECT, STAGE_LABEL, STAGES, STATUS_LABEL, VERIFY_LABEL } from './labels';
+import type { Claim, Guide } from '../../shared/guide';
+import { ACTOR_LABEL, BADGE_LABEL, BAND_LABEL, COST_LABEL, DIFFICULTY_LABEL, hasReconnect, LEVEL_LABEL, NEED_LABEL, NOT_IN_COMPOSIO, RECONNECT, shareText, STAGE_LABEL, STAGES, STATUS_LABEL, VERIFY_LABEL } from './labels';
 import { oneLine } from './text';
 
 const claim = (c: Claim) => {
@@ -13,12 +13,11 @@ const list = (title: string, items: string[]) => (items.length ? [`## ${title}`,
 
 export function toMarkdown(guide: Guide): string {
   const { meta, body } = guide;
-  const share = verifiedShare(guide);
   const stageOrder = ['own_account', 'limited', 'unlimited', 'listing'] as const;
   return [
     `# ${oneLine(meta.app)}`,
     '',
-    `${BADGE_LABEL[meta.badge]} · ${share.n} of ${share.m} claims confirmed · checked ${meta.checked_on}`,
+    `${BADGE_LABEL[meta.badge]} · ${shareText(guide)} · checked ${meta.checked_on}`,
     '',
     claim(body.summary),
     '',
@@ -39,12 +38,15 @@ export function toMarkdown(guide: Guide): string {
     '',
     `Status: ${STATUS_LABEL[meta.composio_status]}`,
     '',
-    `- Today: ${claim(body.composio.today)}`,
-    `- Move when: ${claim(body.composio.move_when)}`,
-    `- Own OAuth app or managed app: ${claim(body.composio.own_vs_managed)}`,
+    ...(meta.composio_status === 'not_in_composio'
+      ? [NOT_IN_COMPOSIO]
+      : [
+          `- Today: ${claim(body.composio.today)}`,
+          `- Move when: ${claim(body.composio.move_when)}`,
+          `- Own OAuth app or managed app: ${claim(body.composio.own_vs_managed)}`,
+        ]),
     '',
-    RECONNECT,
-    '',
+    ...(hasReconnect(meta.composio_status) ? [RECONNECT, ''] : []),
     ...list('Cost', body.cost.map(claim)),
     ...stageOrder.flatMap((k) =>
       list(`Steps: ${STAGE_LABEL[k]}`, body.steps.filter((s) => s.stage === k).map((s) => `${ACTOR_LABEL[s.actor]}, ${s.time}: ${claim(s.claim)}`)),

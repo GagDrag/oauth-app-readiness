@@ -66,7 +66,7 @@ test('the progress panel shows the phase and counts at once, then the finished r
   await push(page, guideAt + 2, undefined, true);
   const done = page.locator('.live-done');
   await expect(done).toBeVisible();
-  await expect(done).toContainText(/Done in \d+ s for \d+\.\d\d USD\./);
+  await expect(done).toContainText(/Done in \d+ s for \d+\.\d\d USD\. \d+ of \d+ claims confirmed(, \d+ could not be re-checked)?\./);
   await expect(done.getByRole('link', { name: '/g/sample_run_e2e' })).toHaveAttribute('href', '/g/sample_run_e2e');
   await expect(done.getByRole('button', { name: 'Copy link' })).toBeVisible();
   await expect(page.locator('.run')).toBeHidden();
@@ -91,6 +91,56 @@ test('a refused run (409, 429, 503, 403, 500) shows its message and no run panel
     await expect(page.locator('.run'), String(status)).toHaveCount(0);
     await page.unroute('**/api/generate');
   }
+});
+
+const frame = (e: object & { type: string }) => `event: ${e.type}\ndata: ${JSON.stringify(e)}\n\n`;
+
+test('a page the agent did not fetch reads in plain words, with its URL', async ({ page }) => {
+  await openRun(page);
+  await push(page, 0, 3);
+  await page.evaluate((t) => (window as unknown as { __push: (t: string) => void }).__push(t), [
+    frame({ type: 'read_failed', url: 'https://dev.twitch.tv/docs/authentication/register-app/', code: 'url_not_in_prior_context' }),
+    frame({ type: 'read_failed', url: 'https://developer.kroger.com/', code: 'url_not_allowed' }),
+  ].join(''));
+  const failed = page.locator('.timeline .t-read_failed');
+  await expect(failed).toHaveText([
+    'Could not read: https://dev.twitch.tv/docs/authentication/register-app/ (not fetched)',
+    'Could not read: https://developer.kroger.com/ (not fetched)',
+  ]);
+  await expect(page.locator('.timeline')).not.toContainText('url_not');
+});
+
+/** WCAG contrast of an element's text against the first background behind it that is not transparent. */
+const contrast = (page: Page, selector: string) =>
+  page.locator(selector).evaluate((el) => {
+    const rgb = (c: string) => (c.match(/[\d.]+/g) ?? []).map(Number);
+    const lum = (c: string) => {
+      const [r, g, b] = rgb(c).slice(0, 3).map((v) => (v /= 255) <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4);
+      return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+    };
+    let bg = 'rgb(255, 255, 255)';
+    for (let n: Element | null = el; n; n = n.parentElement) {
+      const c = getComputedStyle(n).backgroundColor;
+      if (rgb(c)[3] !== 0 && c !== 'transparent') { bg = c; break; }
+    }
+    const [a, b] = [lum(getComputedStyle(el).color), lum(bg)].sort((x, y) => y - x);
+    return (a + 0.05) / (b + 0.05);
+  });
+
+// The red-team saw "Try again" as an empty box after "no sources" (white text on white). The failed state from the
+// research's own error event: the message, and a Try again button whose label reads.
+test('a run that found no sources offers Try again with readable text', async ({ page }) => {
+  await openRun(page);
+  await push(page, 0, 14);
+  await page.evaluate((t) => {
+    const w = window as unknown as { __push: (t: string) => void; __end: () => void };
+    w.__push(t);
+    w.__end();
+  }, frame({ type: 'error', message: 'The research found no sources this time. Try again in a minute.', retryable: true }));
+  await expect(page.getByRole('alert')).toContainText('The research found no sources this time.');
+  const button = page.getByRole('button', { name: 'Try again' });
+  await expect(button).toBeVisible();
+  expect(await contrast(page, '.live-actions .btn')).toBeGreaterThanOrEqual(4.5);
 });
 
 /** Every running animation and transition on the page, with its duration and whether it loops. */

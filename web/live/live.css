@@ -47,4 +47,5 @@
   .timeline li { transition: opacity var(--t-base) var(--ease-out), translate var(--t-base) var(--ease-out); }
   @starting-style { .timeline li { opacity: 0; translate: 0 4px; } }
 }
-.t-read_failed { font-weight: 600; }
+/* A page the agent could not read is a side note, not an alarm. */
+.t-read_failed { color: var(--muted); }
