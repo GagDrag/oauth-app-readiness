@@ -70,7 +70,7 @@ export function runEntry({ path, result }: ResultFile, agent?: Agent): RunEntry 
     ...(result.judged_at ? { judged_at: result.judged_at } : {}),
     source: path,
     note: [
-      agent && `agent: ${agent.agent} at ${agent.commit}, ${agent.live ? "main's (live) agent at the time" : 'not on main'}`,
+      agent && `agent: ${agent.agent}${result.note?.includes(agent.commit) ? '' : ` at ${agent.commit}`}, ${agent.live ? "main's (live) agent at the time" : 'not on main when it ran'}`, // the note may name the commit already
       result.note,
       result.rejudge_of && `re-judge of ${result.rejudge_of} by ${result.judge_model ?? 'claude-haiku-5-5'}`,
       result.completed,

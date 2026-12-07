@@ -6677,13 +6677,13 @@
       }
     ],
     "passed": false,
-    "note": "agent: PR #42 candidate: main's research request first, PR #30's quotes request only on the retry at c1f2e21, not on main; agent GagDrag/t27-quotes-fallback at 5fb9131 (hybrid: main first, quotes on retry)"
+    "note": "agent: the hybrid: main's research request first, PR #30's quotes request only on the retry (merged as PR #42, live since 2026-12-07), not on main when it ran; agent GagDrag/t27-quotes-fallback at 5fb9131 (hybrid: main first, quotes on retry)"
   },
   "runs": [
     {
       "run_at": "2026-12-07T06:13:23.338Z",
       "source": "eval/results/2026-12-07-2.json",
-      "note": "agent: PR #42 candidate: main's research request first, PR #30's quotes request only on the retry at c1f2e21, not on main; agent GagDrag/t27-quotes-fallback at 5fb9131 (hybrid: main first, quotes on retry)",
+      "note": "agent: the hybrid: main's research request first, PR #30's quotes request only on the retry (merged as PR #42, live since 2026-12-07), not on main when it ran; agent GagDrag/t27-quotes-fallback at 5fb9131 (hybrid: main first, quotes on retry)",
       "checks": [
         {
           "check": "Runs that finish with a valid guide",
@@ -6746,7 +6746,7 @@
     {
       "run_at": "2026-12-07T01:38:47.104Z",
       "source": "eval/results/2026-12-07.json",
-      "note": "agent: PR #30 candidate: code-checked quotes on every research request at 7e1fef3, not on main; candidate agent, not on main: PR #30 (code-checked quotes), branch GagDrag/t26-citations-reliability at 7e1fef3",
+      "note": "agent: PR #30 candidate: code-checked quotes on every research request, not on main when it ran; candidate agent, not on main: PR #30 (code-checked quotes), branch GagDrag/t26-citations-reliability at 7e1fef3",
       "checks": [
         {
           "check": "Runs that finish with a valid guide",
@@ -6873,7 +6873,7 @@
       "run_at": "2026-12-06T20:21:56.867Z",
       "judged_at": "2026-12-06T22:30:26.733Z",
       "source": "eval/results/2026-12-06-2-rejudge-4.json",
-      "note": "agent: the guides of run 2 judged again (T16 round 1 branch) at 06ab6c0, not on main; early round; re-judge of eval/results/2026-12-06-2.json by claude-sonnet-5-5; The 0.20 USD cap stopped this judging before linkedin; linkedin and twitter were judged once more in a second call with the same setup at 2026-12-06T22:33:00.810Z and added here. Every app is judged once.",
+      "note": "agent: the guides of run 2 judged again (T16 round 1 branch) at 06ab6c0, not on main when it ran; early round; re-judge of eval/results/2026-12-06-2.json by claude-sonnet-5-5; The 0.20 USD cap stopped this judging before linkedin; linkedin and twitter were judged once more in a second call with the same setup at 2026-12-06T22:33:00.810Z and added here. Every app is judged once.",
       "checks": [
         {
           "check": "Runs that finish with a valid guide",
@@ -6937,7 +6937,7 @@
       "run_at": "2026-12-06T20:21:56.867Z",
       "judged_at": "2026-12-06T21:52:20.472Z",
       "source": "eval/results/2026-12-06-2-rejudge-3.json",
-      "note": "agent: the guides of run 2 judged again (T16 round 1 branch) at 06ab6c0, not on main; early round; re-judge of eval/results/2026-12-06-2.json by claude-sonnet-5-5",
+      "note": "agent: the guides of run 2 judged again (T16 round 1 branch) at 06ab6c0, not on main when it ran; early round; re-judge of eval/results/2026-12-06-2.json by claude-sonnet-5-5",
       "checks": [
         {
           "check": "Runs that finish with a valid guide",
@@ -7001,7 +7001,7 @@
       "run_at": "2026-12-06T20:21:56.867Z",
       "judged_at": "2026-12-06T21:35:44.414Z",
       "source": "eval/results/2026-12-06-2-rejudge-2.json",
-      "note": "agent: the guides of run 2 judged again (T16 round 1 branch) at 06ab6c0, not on main; early round; re-judge of eval/results/2026-12-06-2.json by claude-haiku-5-5",
+      "note": "agent: the guides of run 2 judged again (T16 round 1 branch) at 06ab6c0, not on main when it ran; early round; re-judge of eval/results/2026-12-06-2.json by claude-haiku-5-5",
       "checks": [
         {
           "check": "Runs that finish with a valid guide",
@@ -7065,7 +7065,7 @@
       "run_at": "2026-12-06T20:21:56.867Z",
       "judged_at": "2026-12-06T21:03:07.938Z",
       "source": "eval/results/2026-12-06-2-rejudge.json",
-      "note": "agent: the guides of run 2 judged again (T16 round 1 branch) at 06ab6c0, not on main; early round; re-judge of eval/results/2026-12-06-2.json by claude-haiku-5-5",
+      "note": "agent: the guides of run 2 judged again (T16 round 1 branch) at 06ab6c0, not on main when it ran; early round; re-judge of eval/results/2026-12-06-2.json by claude-haiku-5-5",
       "checks": [
         {
           "check": "Runs that finish with a valid guide",
@@ -7128,7 +7128,7 @@
     {
       "run_at": "2026-12-06T20:21:56.867Z",
       "source": "eval/results/2026-12-06-2.json",
-      "note": "agent: T16 round 1 branch, after the writer prompt fixes (merged into main later, PR #13) at 06ab6c0, not on main; early round",
+      "note": "agent: T16 round 1 branch, after the writer prompt fixes (merged into main later, PR #13) at 06ab6c0, not on main when it ran; early round",
       "checks": [
         {
           "check": "Runs that finish with a valid guide",
@@ -7191,7 +7191,7 @@
     {
       "run_at": "2026-12-06T20:06:38.551Z",
       "source": "eval/results/2026-12-06.json",
-      "note": "agent: T16 round 1 branch, before the writer prompt fixes at c71eb39, not on main; early round",
+      "note": "agent: T16 round 1 branch, before the writer prompt fixes at c71eb39, not on main when it ran; early round",
       "checks": [
         {
           "check": "Runs that finish with a valid guide",

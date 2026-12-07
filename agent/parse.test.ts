@@ -338,6 +338,19 @@ describe('LineParser', () => {
         expect(claimOf(`C|summary|${twitch}|23-5,23-11`)).toEqual({ type: 'claim', row: { id: 'c1', section: 'summary', text: twitch, citations: [] } });
       });
 
+      it('drops a marker glued to the pipe after a quote with no final punctuation', () => {
+        expect(claimOf(`C|summary|${twitch}|${src}|Register your app in the Twitch Developer Console|23-5`)).toMatchObject({
+          quote: { url: src, text: 'Register your app in the Twitch Developer Console' },
+        });
+      });
+
+      it('reads a quote that is a table row starting with a pipe', () => {
+        expect(claimOf('C|limited|Review row.|https://docs.acme.com/x|| Review required | Yes |')).toMatchObject({
+          row: { text: 'Review row.' },
+          quote: { url: 'https://docs.acme.com/x', text: 'Review required | Yes' },
+        });
+      });
+
       it('keeps a number range that is part of the quote', () => {
         expect(claimOf(`C|limited|Tiers.|${src}|Tier | 10-20`)).toMatchObject({ quote: { text: 'Tier | 10-20' } });
       });

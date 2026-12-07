@@ -136,11 +136,15 @@ export class LineParser {
         const onlyIndexes = (f: string) => f.split(',').every((s) => /^\s*\d+-\d+(?::\d+)?\s*$/.test(s));
         // Quotes mode: the source is the first bare URL field followed by a quote that is not another URL; the quote may hold pipes (a table row).
         // A URL as the last field after the source is the quote itself (a redirect URI quoted from the page).
-        const at = this.quotes ? fields.findIndex((f, i) => i > 0 && isHttp(f.trim()) && !!fields[i + 1]?.trim() && (!isHttp(fields[i + 1].trim()) || i + 2 === fields.length)) : -1;
+        const at = this.quotes ? fields.findIndex((f, i) => i > 0 && isHttp(f.trim()) && !!fields.slice(i + 1).join('|').trim() && (!isHttp(fields[i + 1].trim()) || i + 2 === fields.length)) : -1;
         const words = at > 0 ? fields.slice(0, at) : fields;
         const said = fields.slice(at + 1);
-        while (said.length > 1 && onlyIndexes(said[said.length - 1]) && /[.!?]\s*$/.test(said[said.length - 2])) said.pop(); // a marker typed after the quote ("|23-5") is not on the page
-        const quote = at > 0 ? { url: fields[at].trim(), text: said.join('|').trim() } : undefined;
+        // A marker typed after the quote ("|23-5") is not on the page: after a finished sentence, or glued to the pipe (a table cell "| 10-20" has a space).
+        while (said.length > 1 && onlyIndexes(said[said.length - 1]) && (/[.!?]\s*$/.test(said[said.length - 2]) || /^\d/.test(said[said.length - 1]))) said.pop();
+        let cells = said.join('|').trim(); // a table row quoted with its outer pipes ("| Review required | Yes |")
+        if (cells.startsWith('|')) cells = cells.slice(1).trim();
+        if (cells.endsWith('|')) cells = cells.slice(0, -1).trim();
+        const quote = at > 0 ? { url: fields[at].trim(), text: cells } : undefined;
         // A last field that is empty, or only URLs after a finished sentence, is a source typed as text (not a citation).
         // A URL after "Default redirect URI:" is the fact itself and stays. Split, not a regex: model text must not backtrack.
         // So is a last field of only citation indexes the model typed ("|23-5,23-11", "|7-4:5"): it hides them and never cites the claim.

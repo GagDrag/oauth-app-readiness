@@ -83,7 +83,8 @@ describe('runEntry', () => {
 
   it('names the agent the run measured first, from eval/results/agents.json', () => {
     const agent = { file: 'a.json', agent: 'PR #42 candidate', commit: 'c1f2e21', live: false };
-    expect(runEntry(file('a.json', { note: 'hybrid' }), agent).note).toBe('agent: PR #42 candidate at c1f2e21, not on main; hybrid');
+    expect(runEntry(file('a.json', { note: 'hybrid' }), agent).note).toBe('agent: PR #42 candidate at c1f2e21, not on main when it ran; hybrid');
+    expect(runEntry(file('a.json', { note: 'branch at c1f2e21' }), agent).note).toBe('agent: PR #42 candidate, not on main when it ran; branch at c1f2e21'); // one commit name per run
     expect(runEntry(file('b.json', {}), { ...agent, agent: "main's agent", live: true }).note).toBe("agent: main's agent at c1f2e21, main's (live) agent at the time");
   });
 
