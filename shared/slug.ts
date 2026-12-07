@@ -10,6 +10,15 @@ const ALIASES: Record<string, string> = {
   x: 'twitter',
 };
 
+// Brand names where Composio's toolkit list runs words together or drops a capital ("Googlecontacts", "Paypal").
+const NAMES: Record<string, string> = {
+  googlecontacts: 'Google Contacts',
+  googleforms: 'Google Forms',
+  netsuite: 'NetSuite',
+  paypal: 'PayPal',
+  tiktok: 'TikTok',
+};
+
 export type Normalised = { slug: string; app: string; toolkit: string } | { error: string };
 
 export function normalise(query: string): Normalised {
@@ -33,7 +42,7 @@ export function normalise(query: string): Normalised {
   name = name.trim();
   const wanted = ALIASES[name.toLowerCase()] ?? name;
   const toolkit = findToolkit(wanted);
-  if (toolkit) return { slug: toolkit.slug, app: toolkit.name, toolkit: toolkit.slug };
+  if (toolkit) return { slug: toolkit.slug, app: NAMES[toolkit.slug] ?? toolkit.name, toolkit: toolkit.slug };
   const slug = wanted.toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_+|_+$/g, '');
   // One character is never an app ("G:/basecamp" gave "g" and two paid runs that could not work).
   if (slug.length < 2) return { error: 'Type an app name or a URL.' };

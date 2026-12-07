@@ -3,7 +3,7 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import github from '../data/guides/github.json';
 import { RunEvent } from '../shared/events';
-import { Guide, verifiedShare } from '../shared/guide';
+import { claimsOf, Guide, verifiedShare } from '../shared/guide';
 import {
   FAIL_GUIDE_SQL,
   INDEX_SQL,
@@ -18,7 +18,7 @@ import {
   reserveBinds,
 } from './index-sql';
 
-// The oracle: the index query before migrations/0003, which walked every guide's JSON on each load.
+// The oracle: the index query before migrations/0003, which walked every guide's JSON on each load (plus unreadable, 0004).
 const OLD_INDEX_SQL = `
 WITH claims AS (
   SELECT g.slug, json_extract(t.value, '$.verify') AS verify
@@ -33,6 +33,7 @@ SELECT g.slug,
   json_extract(g.json, '$.meta.composio_status') AS composio_status,
   (SELECT count(*) FROM claims c WHERE c.slug = g.slug AND c.verify = 'confirmed') AS n,
   (SELECT count(*) FROM claims c WHERE c.slug = g.slug) AS m,
+  (SELECT count(*) FROM claims c WHERE c.slug = g.slug AND c.verify = 'unreachable') AS unreadable,
   json_extract(g.json, '$.meta.checked_on') AS checked_on
 FROM guides g WHERE g.status = 'ready' ORDER BY g.slug`;
 
@@ -116,6 +117,27 @@ describe('INDEX_SQL reads columns, not guide JSON', () => {
     const plan = (sql: string) => rows(d, `EXPLAIN QUERY PLAN ${sql}`).map((r: { detail: string }) => r.detail);
     expect(plan(INDEX_SQL)).toEqual([expect.stringMatching(/^SCAN guides\b/)]);
     expect(plan(OLD_INDEX_SQL).join('\n')).toMatch(/VIRTUAL TABLE/); // the old query walked json_tree per guide
+  });
+
+  it('unreadable counts the "could not re-check" claims with an http(s) source, on all stored guides', () => {
+    const d = db();
+    const dirs = ['data/guides', 'data/batch/guides'];
+    const all = dirs.flatMap((dir) => readdirSync(dir).filter((f) => f.endsWith('.json')).map((f) => Guide.parse(JSON.parse(readFileSync(`${dir}/${f}`, 'utf8')))));
+    for (const g of all) put(d, g.meta.slug, g, g.meta.badge);
+    const index = expectSameIndex(d) as unknown as { slug: string; unreadable: number }[];
+    const want = all.map((g) => ({
+      slug: g.meta.slug,
+      unreadable: claimsOf(g).filter(({ claim }) => claim.verify === 'unreachable' && claim.sources.some((s) => /^https?:/.test(s.url))).length,
+    }));
+    expect(index.map(({ slug, unreadable }) => ({ slug, unreadable }))).toEqual(want.sort((a, b) => (a.slug < b.slug ? -1 : 1)));
+    expect(want.reduce((s, w) => s + w.unreadable, 0)).toBeGreaterThan(0);
+  });
+
+  it('migration 0004 backfills unreadable on rows that existed before it', () => {
+    const d = db(3);
+    fixtures(d);
+    for (const f of MIGRATIONS.slice(3)) d.exec(readFileSync(`migrations/${f}`, 'utf8'));
+    expect(expectSameIndex(d)).toHaveLength(5);
   });
 
   it('migration 0003 backfills rows that existed before it', () => {

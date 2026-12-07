@@ -61,3 +61,13 @@ describe('data/batch/list.json', () => {
     expect(count('no_app')).toBeGreaterThanOrEqual(5);
   });
 });
+
+describe('app names', () => {
+  it('a run for each listed app names it as the list does, and so does its stored draft', async () => {
+    const { readFileSync } = await import('node:fs');
+    for (const e of list) {
+      expect(normalise(e.slug), e.slug).toMatchObject({ app: e.app });
+      expect(JSON.parse(readFileSync(`data/batch/guides/${e.slug}.json`, 'utf8')).meta.app, e.slug).toBe(e.app);
+    }
+  });
+});

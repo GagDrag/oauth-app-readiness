@@ -13,7 +13,7 @@ export const AGENT_DRAFT = "This guide is an agent draft, not hand-checked: conf
 
 export function toAgentBrief(guide: Guide): string {
   const { meta, body } = guide;
-  const steps = body.steps.map((s, i) => `${i + 1}. ${LEAD[s.actor]}${oneLine(s.claim.text)} (${STAGE_LABEL[s.stage]}, ${oneLine(s.time)})`);
+  const steps = body.steps.map((s, i) => `${i + 1}. ${LEAD[s.actor]}${oneLine(s.claim.text)} (${[STAGE_LABEL[s.stage], oneLine(s.time)].filter(Boolean).join(', ')})`);
   return [
     `You are helping a developer set up their own OAuth app at ${oneLine(meta.app)} and connect it to Composio.`,
     // Steps are not per track, so a track is named only when there is one.

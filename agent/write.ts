@@ -70,6 +70,54 @@ export function keepNumbers(draft: GuideDraft, claims: ResearchClaim[], log: Dep
   }) as GuideDraft;
 }
 
+// A time that says nothing. A step with no known time gets ''. A stage time gets the band's own word, "unknown", which a page
+// hides next to the band (pull request #43's addsToBand, and part 2), so it reads "Unknown" once, as on the stored guides.
+// A not_applicable stage is left alone: its "N/A" is not an unknown.
+const BARE_UNKNOWN = /^\s*(unknown|not (known|found|stated|given|published)|n\/a|tbd|\?)\s*[.!]?\s*$/i;
+
+/** No time text that says nothing beyond the band, and no "unknown" as a step time. */
+export function plainUnknowns(draft: GuideDraft): GuideDraft {
+  type Stage = GuideDraft['tracks'][number]['stages']['own_account'];
+  const stage = (s: Stage): Stage => {
+    if (s.band === 'not_applicable') return s;
+    const text = BARE_UNKNOWN.test(s.time.text) || (s.band === 'unknown' && !s.time.text.trim()) ? 'unknown' : s.time.text.replace(/^\s*unknown\s*[:.;,-]\s+(\S)/i, (_, c: string) => c.toUpperCase());
+    return { ...s, time: { ...s.time, text } };
+  };
+  return {
+    ...draft,
+    tracks: draft.tracks.map((t) => ({ ...t, stages: { own_account: stage(t.stages.own_account), limited: stage(t.stages.limited), unlimited: stage(t.stages.unlimited) } })),
+    steps: draft.steps.map((s) => (BARE_UNKNOWN.test(s.time) ? { ...s, time: '' } : s)),
+  };
+}
+
+// What a step may not name for each Composio status: a managed app where there is none, Composio's toolkit page where
+// the toolkit has no OAuth app of yours (no_app), and anything on Composio for an app that is not in it.
+const MANAGED = /managed (oauth )?app|composio-managed|managed oauth/i;
+const RULED_OUT: Record<Status, RegExp | undefined> = {
+  managed: undefined,
+  managed_caveat: undefined,
+  own_app_needed: MANAGED,
+  no_app: /managed (oauth )?app|composio-managed|managed oauth|toolkit page/i,
+  not_in_composio: /composio|toolkit page|auth config|managed (oauth )?app/i,
+};
+// Saying there is none is not naming one: "Composio has no managed OAuth app, so create your own".
+const NEGATED = /\b(?:no|not|without)\s+(?:(?:a|an|any|the)\s+)?(?:composio[- ]?)?managed(?:\s+oauth)?(?:\s+app)?\b|\bnot (?:in|on) composio\b/gi;
+
+/**
+ * Drops every step that names what the app's Composio status rules out. The whole step goes: its other sentences can
+ * lean on the one that broke the rule ("Confirm the auth config form shows the same one").
+ */
+export function fitComposio(draft: GuideDraft, status: Status, log: Deps['log']): GuideDraft {
+  const ruled = RULED_OUT[status];
+  if (!ruled) return draft;
+  const steps = draft.steps.filter((s) => {
+    if (!ruled.test(s.claim.text.replace(NEGATED, ' '))) return true;
+    log('step does not fit the Composio status, dropped it', { status, text: s.claim.text });
+    return false;
+  });
+  return { ...draft, steps };
+}
+
 export async function writeDraft(input: WriteInput, deps: Deps): Promise<{ draft: GuideDraft; costUsd: number }> {
   const content = JSON.stringify({
     app: input.app,
@@ -122,7 +170,7 @@ export async function writeDraft(input: WriteInput, deps: Deps): Promise<{ draft
         throw new RunError(FAILED, true);
       }
       return {
-        draft: keepNumbers(parsed.data, input.claims, deps.log),
+        draft: fitComposio(plainUnknowns(keepNumbers(parsed.data, input.claims, deps.log)), input.composio_status, deps.log),
         costUsd: cost,
       };
     }
