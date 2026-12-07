@@ -28,6 +28,10 @@ Specs 5 and 6 are skipped unless `E2E_LIVE=1` is set (see "What specs 5 and 6 st
 | 5 Live generation | `e2e/5-live-generation.spec.ts` | Skipped (needs `E2E_LIVE=1`) |
 | 6 Cap reached | `e2e/6-cap-reached.spec.ts` | Skipped (needs `E2E_LIVE=1` and a redeploy) |
 
+## Result, 2026-12-07, final UI
+
+`npm run e2e` from origin/main at d747bd0 against the deployed site: **86 passed, 0 failed, 20 skipped** (5.9 min). The earlier full run at main 0a2e22b gave the same counts. Of the 106 tests, 20 skipped: 14 run at one viewport only and skip in the other project (spec 8 x5 on the phone, spec 9 x6 on desktop, and three in specs 2 and 4 on the phone), and specs 5, 6 and 7 in both projects (6 tests), which spend money or need a redeploy and run only with `E2E_LIVE=1`.
+
 ## Result, 2026-12-07, fifth run (fresh clone)
 
 `npm run e2e` from a fresh clone of main at 5133a56 (T22, PR #37) against the live site: **52 passed, 0 failed, 18 skipped** (1.8 min). PR #35 added one test, "tap targets on every guide in the library" in spec 9, which runs at 360 x 640 and is skipped at 1280 x 720. Skipped as before: specs 5, 6 and 7 (they need `E2E_LIVE=1`), each one-viewport test in the other project, and the phone run of the forced-colors test.

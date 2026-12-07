@@ -1,6 +1,6 @@
 # Demo, about six minutes
 
-About six minutes: 566 spoken words (about four minutes at 150 words a minute, less with the "skip if short on time" lines cut) plus about 25 clicks. I speak the lines in quote blocks. "Do" lines are what I click. Comments in `<!-- -->` hold the source of each number and are not read aloud. Lines marked "skip if short on time" can go. Live site: https://oauth-app-readiness.ojassuniljoshi.workers.dev
+About six minutes: 584 spoken words (about four minutes at 150 words a minute, less with the "skip if short on time" lines cut) plus about 25 clicks. I speak the lines in quote blocks. "Do" lines are what I click. Comments in `<!-- -->` hold the source of each number and are not read aloud. Lines marked "skip if short on time" can go. Live site: https://oauth-app-readiness.ojassuniljoshi.workers.dev
 
 ## 1. Open (0:00 to 0:30)
 
@@ -8,9 +8,9 @@ Do: start on the home page.
 
 > You're building an agent, and your users want to click "Connect Gmail". Behind that button sits an OAuth app at Google, and nobody tells you whether approval takes an hour or months. Composio's managed app lets you start today. This site tells you what your own app will take.
 >
-> The library has 100 seeded guides. 13 are hand-checked against their sources. The other 87 are agent drafts, labelled as such, each showing how many of its claims the verifier confirmed.
+> The library has 101 apps. 13 guides are hand-checked against their sources. The other 88 are agent drafts, labelled as such, each showing how many of its claims the verifier confirmed.
 
-<!-- docs/problem.md, first paragraphs; Hand-checked as defined on /method (web/method/Method.tsx); 13 + 87 and the label: docs/measurements/t17.md, ADR 0012, GLOSSARY.md "Agent draft" -->
+<!-- docs/problem.md, first paragraphs; Hand-checked as defined on /method (web/method/Method.tsx); 13 + 88 as the home scope line says on 2026-12-07 (87 from the batch, t17.md, plus Procore from a live run; live /api/guides lists 101); the label: ADR 0012, GLOSSARY.md "Agent draft" -->
 
 ## 2. Three guides (0:30 to 2:45)
 
@@ -18,13 +18,13 @@ Do: start on the home page.
 
 Do: open GitHub from the library. Point at the verdict card: "Self-serve", and the stages "Minutes", "No such stage", "Minutes".
 
-> GitHub is the easy end. Self-serve, no review, no fee. The guide estimates five to twenty minutes for your own app. The wait is on your customer's side.
+> GitHub is the easy end. Self-serve, no review, no fee. Our own setup attempt took about fourteen minutes to a working test connection. The wait is on your customer's side.
 
 Do: scroll to "Customer-side approval" and click "Quotes" on the first claim.
 
 > Docs say, confirmed. GitHub's own sentence: "When you create a new organization, OAuth app access restrictions are enabled by default." So an owner usually has to approve your app.
 
-<!-- live /api/guides/github: self_serve, cost none, own_account "About 5 to 20 minutes"; customer_approval/0 docs, confirmed, quote from docs.github.com -->
+<!-- live /api/guides/github: self_serve, cost none; the card's own_account line is the Tested by us claim "Our attempt took about 14 minutes to an active test connection" (data/field-notes/github.json); customer_approval/0 docs, confirmed, quote from docs.github.com -->
 
 ### Slack (1:10 to 1:55)
 
@@ -76,7 +76,7 @@ Skip if short on time.
 
 > The model doesn't pick its levels; code does, from the citations. "Docs say" needs a quote from the provider's own domain, or Composio's docs for claims about Composio. This agent can never write "Tested by us".
 
-> After about forty seconds the guide appears, and the verifier re-reads the cited pages. Chips change from checking to confirmed or downgraded; it never raises a level. At the end: the cost, about twenty cents, and how many claims were confirmed.
+> After about forty seconds the guide appears, and the verifier re-reads the cited pages. Chips change from checking to confirmed or downgraded; it never raises a level. At the end a banner gives the time, the cost, about twenty cents, how many claims were confirmed, and a link to share.
 
 <!-- median 40.5 s and 0.199 USD in run 5 (t27.md), 39.4 s and 0.197 USD in run 3 (t16.md); agent/levels.ts; agent/verify.ts. The step list "What the agent did" sits at the bottom, below the guide once it appears -->
 
@@ -94,17 +94,17 @@ If something goes wrong:
 
 ## 5. The report (5:00 to 5:40)
 
-Do: open /report. Point at the hand-check log first, then at the "Pass criteria" row "Key facts stated".
+Do: open /report. Point at the box at the top ("The bar is our own") first, then at "What checking the guides changed" below it.
 
-> First, the checked sample: 621 hand-checks on the 13 guides. 234 confirmed, 376 corrected, 11 could not be verified.
+> First, my eval of the agent, a bar stricter than the brief. It fails: 7 of 9 checks pass, and it states 23 of 65 key facts, against 46 needed. I publish every run, failures included.
 >
-> Then my eval of the agent, a bar stricter than the brief. It fails: 23 of 65 key facts stated, against 46 needed. I publish every run, failures included.
+> Then the checked sample: 621 hand-checks on the 13 guides. 234 confirmed, 376 corrected, 11 could not be verified.
 
 Skip if short on time.
 
 > One run is noisy: the same request on the same nine apps went from 20 facts to 15 between two runs. So one run can't settle a gap that size.
 
-<!-- hand-check log: data/handcheck/ (621 entries: 234 confirmed, 376 corrected, 11 could_not_verify), shown on /report. Run 5 numbers (23 of 65, need 46) and the 20 to 15 swing: docs/measurements/t27.md; they are the /report headline only once PR #42 lands. Before that the headline is run 3: "27 of 65 stated", need 46 (data/report.json) -->
+<!-- hand-check log: data/handcheck/ (621 entries: 234 confirmed, 376 corrected, 11 could_not_verify), shown on /report. Run 5 numbers (23 of 65, need 46) and the 20 to 15 swing: docs/measurements/t27.md; the box at the top of /report ("The bar is our own"; its heading "In short" is visually hidden) gives run 5 (7 of 9 checks, 23 of 65 stated, need 46; data/report.json) -->
 
 ## 6. Close (5:40 to 6:00)
 
@@ -116,7 +116,7 @@ Skip if short on time.
 
 - How many claims are "Tested by us"? 12, all in the GitHub guide, from one real setup attempt. The agent registered the app, saved the auth config and started the test connection. By our rule it does not sign in or handle secrets, so I signed in, made the secret, pasted the client ID and secret into Composio's form and clicked Authorize. It took about 14 minutes from the Composio form to an active test connection, 19 with the sign-in and cleanup, waits for me left out. Composio's default scopes include repo, which GitHub shows as full control of private repositories. Notes: data/field-notes/github.json. **TO FILL (owner): Google and Slack.**
 - Why publish 87 drafts from an agent that fails your eval? The eval is my own bar, not the brief's. A labelled draft with its verified share tells a reader more than an empty row, and the failed eval stays on /report (ADR 0012).
-- Why do some drafts show "0 of 28"? The verifier could not read the page or the claim cites the wrong page; 16 drafts are under half. Vercel's 28 claims all cite one page that does not hold them.
+- Why do some drafts show "0 of 28"? The verifier could not read the page or the claim cites the wrong page; 16 of the 87 batch drafts are under half. The home page puts a note beside such a count: "pages unreadable" or "most claims not backed by their source". Vercel's 28 claims all cite one page that does not hold them.
 - What does Hand-checked mean? Agents, directed by me, read each claim against its cited sources, mostly the provider's own docs, and corrected what the sources did not support. Every change is logged in data/handcheck/. It is not Tested by us.
 - What did it cost? The batch of 87 drafts cost 16.11 USD, and a new-app run costs about 0.20 USD. The full total is on the Anthropic console, not in the repo.
 
