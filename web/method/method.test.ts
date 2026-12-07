@@ -21,13 +21,15 @@ describe('Method page', () => {
     expect(html).not.toContain('No person read it');
   });
 
-  it('says who built this in the first person, with the five calls, each linked to its record', () => {
-    expect(html).toContain('I did, using a team of Claude Code agents. I chose the problem framing, the three stages, the evidence rules, the eval bar and the spend limits, and I decided every product question. Five of those calls:');
-    for (const record of ['adr/0001-decision-guide-not-walkthrough.md', 'adr/0004-evidence-levels-and-rules.md', 'measurements/t16-round2.md', 'measurements/t16-round3.md', 'adr/0012-batch-runs-without-the-eval-gate.md'])
+  it('says who built this in the owner\'s words, with the five calls, each linked to its record', () => {
+    expect(html).toContain('I designed and ran this project. I chose the problem framing, the evidence levels, the eval bar and the spend limits, and I decided the product questions that changed the result.');
+    expect(html).toContain('brief from my instructions and ruled on smaller questions, and one of its rulings was wrong');
+    expect(html).toContain('Most merged pull requests had an independent reviewer agent; the rest were test-merged only, and the README lists them.');
+    expect(html).toMatch(/The specs are in <a [^>]*>docs\/agents\/specs\/<\/a>\./);
+    for (const record of ['how-i-used-agents.md', 'adr/0001-decision-guide-not-walkthrough.md', 'adr/0004-evidence-levels-and-rules.md', 'measurements/t16-round2.md', 'measurements/t16-round3.md', 'adr/0012-batch-runs-without-the-eval-gate.md', 'research/composio-auth.md'])
       expect(html).toContain(record);
-    expect(html).toContain('under the specs I approved, and an independent reviewer agent checked every change before it was merged.');
-    expect(html).toMatch(/The specs are in <a [^>]*>docs\/agents\/<\/a>\./);
-    expect(html).not.toContain('AI agents researched the providers');
-    expect(html).not.toContain('specs I wrote');
+    expect(html).toContain('agents built and measured both and recommended against shipping them, and I agreed');
+    expect(html).not.toContain('{');
+    expect(html).not.toMatch(/#\d/); // no pull-request numbers on the site
   });
 });

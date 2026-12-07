@@ -26,7 +26,7 @@
 .report [aria-labelledby='agree-caption'] td:not([colspan], .o-unscored) { white-space: nowrap; }
 .report [aria-labelledby='agree-caption'] thead th { white-space: normal; }
 /* Earlier runs: only the note wraps; the date, verdict, count and spend stay on one line. */
-.report [aria-labelledby='history-caption'] td:not(:nth-child(2)) { white-space: nowrap; min-width: 0; }
+.report [aria-labelledby='history-caption'] td:not(:nth-child(3)) { white-space: nowrap; min-width: 0; }
 .verdict-true, .o-agree { color: var(--docs); font-weight: 600; }
 .verdict-false, .o-disagree { color: var(--danger); font-weight: 600; }
 .o-partial, .o-unscored { color: var(--muted); }

@@ -3,7 +3,7 @@ import { Report, type EvalRow, type EvalRun } from '../../shared/report';
 import realReport from '../../data/report.json';
 import batchResults from '../../data/batch/results.json';
 import { batchLine, examples } from './summary';
-import { agentLine, agentOf, cellOutcome, headline, history, LIVE_AGENT, liveRun, runLine, summarize } from './summary';
+import { agentLine, cellOutcome, headline, history, isLive, LIVE_FILE, liveRun, runLine, summarize } from './summary';
 
 const row = (slug: string, field: string, expected: string, got: string, agree: boolean, scored?: boolean): EvalRow =>
   scored === undefined ? { slug, field, expected, got, agree } : { slug, field, expected, got, agree, scored };
@@ -122,8 +122,8 @@ describe('history', () => {
   it('lists the runs before the latest, newest first, as date, note, verdict, checks passed and spend', () => {
     const runs = [entry('2026-12-06T12:00:00.000Z', 'early round; re-judge of x.json', false, 0.0203), entry('2026-12-06T12:00:00.000Z', 'early round', false, 3.102), entry('2026-12-06T08:00:00.000Z', '', false, 2.711)];
     expect(history(Report.parse({ ...base, evals: [], runs }))).toEqual([
-      { agent: 'live agent', date: '2026-12-06', note: 'early round', verdict: 'Fail', checks: '1 of 2', spent: '3.10 USD', source: 'x.json' },
-      { agent: 'live agent', date: '2026-12-06', note: '', verdict: 'Fail', checks: '1 of 2', spent: '2.71 USD', source: 'x.json' },
+      { agent: 'no', date: '2026-12-06', note: 'early round', verdict: 'Fail', checks: '1 of 2', spent: '3.10 USD', source: 'x.json' },
+      { agent: 'no', date: '2026-12-06', note: '', verdict: 'Fail', checks: '1 of 2', spent: '2.71 USD', source: 'x.json' },
     ]);
   });
   it('is empty without runs', () => {
@@ -132,42 +132,40 @@ describe('history', () => {
 });
 
 describe('the summary at the top of /report', () => {
-  const entry = (note: string, run_at: string, pass: boolean[]) => ({
+  const entry = (file: string, run_at: string, pass: boolean[]) => ({
     run_at,
-    source: `eval/results/${run_at}.json`,
-    note,
+    source: `eval/results/${file}`,
+    note: 'agent: named in eval/results/agents.json',
     checks: [
-      { check: 'Key facts stated', need: 'at least 46 of 65', got: '27 of 65 stated; 14 partial', pass: pass[0] },
+      { check: 'Key facts stated', need: 'at least 46 of 65', got: '22 of 65 stated; 20 partial', pass: pass[0] },
       { check: 'Median cost', need: 'at most 0.50 USD', got: '0.197 USD', pass: pass[1] },
       { check: 'Median time to guide on screen', need: 'at most 90 s', got: '39.4 s', pass: pass[2] },
     ],
     passed: pass.every(Boolean),
     spent_usd: 3,
   });
+  // The newest file first is a candidate run that is not live, so the summary must skip it.
   const report = Report.parse({
     ...base,
     evals: [],
     runs: [
-      entry('agent GagDrag/t27-quotes-fallback at abc123 (hybrid: main first, quotes on retry)', '2026-12-07T10:00:00.000Z', [true, true, true]),
-      entry('stopped by the spend cap after 12 of 13 apps', '2026-12-06T23:23:18.407Z', [false, true, true]),
-      entry('early round', '2026-12-06T20:06:38.551Z', [false, false, true]),
+      entry('2026-12-07.json', '2026-12-07T09:00:00.000Z', [true, true, true]),
+      entry(LIVE_FILE, '2026-12-07T08:00:00.000Z', [false, true, true]),
+      entry('2026-12-06-3.json', '2026-12-06T23:23:18.407Z', [false, false, true]),
     ],
   });
 
-  it('tells each run by the agent it measured, and says whether that agent is live', () => {
-    expect(LIVE_AGENT).toBe('main');
-    expect(agentOf(report.runs![0].note).id).toBe('hybrid');
-    expect(agentOf('agent GagDrag/t26-citations-reliability (PR #30 candidate)').id).toBe('candidate');
-    expect(agentOf('early round').id).toBe('main');
-    expect(agentLine(report.runs![0].note)).toBe('Measured the hybrid agent (main first, quotes on the retry), not the one the live site runs.');
-    expect(agentLine('early round')).toBe('Measured the main agent, the one the live site runs.');
-    expect(history(report).map((r) => r.agent)).toEqual(['live agent', 'live agent']);
+  it('says of each run whether it measured the agent the site runs now, from eval/results/agents.json', () => {
+    expect(report.runs!.map(isLive)).toEqual([false, true, false]);
+    expect(agentLine(report.runs![1])).toBe('This run measured the agent the site runs now.');
+    expect(agentLine(report.runs![0])).toMatch(/^This run did not measure the agent the site runs now/);
+    expect(history(report).map((r) => r.agent)).toEqual(['yes', 'no']);
   });
 
   it('speaks of the newest run of the live agent, with every number read from its pass table', () => {
-    expect(liveRun(report)!.run_at).toBe('2026-12-06T23:23:18.407Z');
+    expect(liveRun(report)!.source).toBe(`eval/results/${LIVE_FILE}`);
     expect(runLine(liveRun(report))).toBe(
-      'Newest run of the live agent, 2026-12-06: 2 of 3 checks pass, cost and time to guide. 1 fail: key facts (27 of 65 stated, needs at least 46 of 65).',
+      'Newest run of the live agent, 2026-12-07: 2 of 3 checks pass, cost and time to guide. 1 fail: key facts (22 of 65 stated, needs at least 46 of 65).',
     );
     expect(runLine(report.runs![0])).toContain('3 of 3 checks pass, key facts, cost and time to guide. None fails.');
     expect(runLine(undefined)).toBe('');

@@ -26,6 +26,7 @@
   .stage { padding-block: 0.125rem; line-height: 1.25; display: grid; grid-template-columns: auto 1fr; column-gap: 0.5rem; align-items: baseline; }
   .stage-time { grid-column: 1 / -1; }
   .track-switch select { flex-basis: 100%; }
+  .verdict-main { gap: 0.25rem; }
 }
 
 .composio { border: 1px solid var(--line); border-radius: 0.375rem; padding: 0.375rem 0.5rem; background: #f6f8fa; display: grid; gap: 0.25rem; align-content: start; }

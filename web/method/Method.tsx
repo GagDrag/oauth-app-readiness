@@ -1,5 +1,5 @@
 // /method (spec section 8): what a guide is, the stages, the evidence levels, the guide badges, the verifier, the limits and who built this.
-const AGENTS_URL = 'https://github.com/GagDrag/oauth-app-readiness/tree/main/docs/agents';
+const AGENTS_URL = 'https://github.com/GagDrag/oauth-app-readiness/tree/main/docs/agents/specs';
 const DOCS_URL = 'https://github.com/GagDrag/oauth-app-readiness/blob/main/docs/';
 const HANDCHECK_URL = 'https://github.com/GagDrag/oauth-app-readiness/tree/main/data/handcheck';
 
@@ -68,39 +68,33 @@ export default function Method() {
 
       <h2>Who built this</h2>
       <p>
-        I did, using a team of Claude Code agents. I chose the problem framing, the three stages, the evidence rules, the eval bar and the spend limits, and I
-        decided every product question. Five of those calls:
-      </p>
-      <ul>
-        <li>
-          The scope: a guide for deciding, not a click-by-click walkthrough (<a href={`${DOCS_URL}adr/0001-decision-guide-not-walkthrough.md`}>ADR 0001</a>).
-        </li>
-        <li>
-          Evidence levels are set by code from the sources a claim cites, and only our own setup attempts can give Tested by us (
-          <a href={`${DOCS_URL}adr/0004-evidence-levels-and-rules.md`}>ADR 0004</a>).
-        </li>
-        <li>
-          Two research changes stayed out of the live agent: one stated more key facts but cost more and lowered the verified share (
-          <a href={`${DOCS_URL}measurements/t16-round2.md`}>round 2</a>), and the other doubled the cost per guide for a gain too small to call real (
-          <a href={`${DOCS_URL}measurements/t16-round3.md`}>round 3</a>).
-        </li>
-        <li>
-          The 87 agent drafts went up labelled "Agent draft, not hand-checked", although the agent does not yet meet my eval bar (
-          <a href={`${DOCS_URL}adr/0012-batch-runs-without-the-eval-gate.md`}>ADR 0012</a>).
-        </li>
-        <li>
-          Every guide with a managed app warns that moving to your own OAuth app makes every connected user reconnect (
-          <a href={`${DOCS_URL}adr/0001-decision-guide-not-walkthrough.md`}>ADR 0001</a>).
-        </li>
-      </ul>
-      <p>
-        Agents did the reading, the code and the first checks under the specs I approved, and an independent reviewer agent checked every change before it was
-        merged. The specs are in{' '}
+        I designed and ran this project. I chose the problem framing, the evidence levels, the eval bar and the spend limits, and I decided the product
+        questions that changed the result. A team of Claude Code agents did the research, code and checks, working from written specs: I approved the product
+        spec, the tickets and the working rules; inside those, an orchestrating agent wrote each worker's brief from my instructions and ruled on smaller
+        questions, and one of its rulings was wrong (see <a href={`${DOCS_URL}how-i-used-agents.md`}>docs/how-i-used-agents.md</a>). Most merged pull requests had an independent
+        reviewer agent; the rest were test-merged only, and the README lists them. The specs are in{' '}
         <a href={AGENTS_URL} rel="noopener noreferrer">
-          docs/agents/
+          docs/agents/specs/
         </a>
         .
       </p>
+      <p>Five of the calls I made, each with its record:</p>
+      <ul>
+        <li>The scope: a guide for deciding, not a click-by-click walkthrough (<a href={`${DOCS_URL}adr/0001-decision-guide-not-walkthrough.md`}>ADR 0001</a>).</li>
+        <li>Evidence levels are set by code from the sources a claim cites, and only our own setup attempts can give Tested by us (<a href={`${DOCS_URL}adr/0004-evidence-levels-and-rules.md`}>ADR 0004</a>).</li>
+        <li>
+          No research rounds 2 and 3 in the live agent: agents built and measured both and recommended against shipping them, and I agreed. Round 2 stated more key
+          facts but cost more and lowered the verified share (<a href={`${DOCS_URL}measurements/t16-round2.md`}>round 2</a>); round 3 doubled the cost per guide for a gain too
+          small to call real (<a href={`${DOCS_URL}measurements/t16-round3.md`}>round 3</a>).
+        </li>
+        <li>
+          The 87 agent drafts went up labelled "Agent draft, not hand-checked", although the agent does not yet meet my eval bar (<a href={`${DOCS_URL}adr/0012-batch-runs-without-the-eval-gate.md`}>ADR 0012</a>).
+        </li>
+        <li>
+          Every guide with a managed app warns that moving to your own OAuth app makes every connected user reconnect: the decision is{' '}
+          <a href={`${DOCS_URL}adr/0001-decision-guide-not-walkthrough.md`}>ADR 0001</a>, the finding is <a href={`${DOCS_URL}research/composio-auth.md`}>the Composio auth research</a>.
+        </li>
+      </ul>
     </article>
   );
 }

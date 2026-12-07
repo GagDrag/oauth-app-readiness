@@ -1,4 +1,5 @@
 // What /report shows from data/report.json. The pass rule itself lives only in eval/compare.ts; this file reads its result.
+import agents from '../../eval/results/agents.json' with { type: 'json' };
 import type { EvalRow, EvalRun, Report, RunEntry } from '../../shared/report';
 
 export type Outcome = 'agree' | 'partial' | 'disagree' | 'unscored' | 'not_judged';
@@ -67,23 +68,16 @@ export function headline(run: EvalRun | undefined) {
   };
 }
 
-/** The agents the eval has measured, told apart by the note a run was started with (eval/run.ts --note); a run whose note
- * names neither candidate measured the main agent. The first match wins, so the hybrid comes before the candidate it grew from. */
-export const AGENTS = [
-  { id: 'hybrid', name: 'the hybrid agent (main first, quotes on the retry)', match: /t27-quotes-fallback|hybrid/i },
-  { id: 'candidate', name: 'the quotes-first candidate agent', match: /t26-citations-reliability|PR #30/i },
-  { id: 'main', name: 'the main agent', match: /(?:)/ },
-] as const;
-export type AgentId = (typeof AGENTS)[number]['id'];
-/** The agent the live site runs. Switch to 'hybrid' if pull request #42 merges; the summary then speaks of its newest run. */
-export const LIVE_AGENT: AgentId = 'main';
-
-export const agentOf = (note: string) => AGENTS.find((a) => a.match.test(note))!;
-/** The line every run carries: which agent it measured, and whether that is the one the live site runs. */
-export const agentLine = (note: string) => {
-  const a = agentOf(note);
-  return `Measured ${a.name}, ${a.id === LIVE_AGENT ? 'the one the live site runs' : 'not the one the live site runs'}.`;
-};
+/** The result file whose agent the live site runs now: the hybrid, merged as pull request #42 (eval/results/agents.json). */
+export const LIVE_FILE = '2026-12-07-2.json';
+type AgentEntry = { file: string; agent: string; commit: string; live: boolean };
+const entryOf = (source: string) => (agents as AgentEntry[]).find((a) => source.split('/').at(-1) === a.file);
+const liveCommit = (agents as AgentEntry[]).find((a) => a.file === LIVE_FILE)?.commit;
+/** True when the run measured the agent the live site runs now (same commit as LIVE_FILE's run). */
+export const isLive = (r: { source: string }) => !!liveCommit && entryOf(r.source)?.commit === liveCommit;
+/** The line every run carries: whether it measured the agent the site runs now. The run's note names the agent. */
+export const agentLine = (r: { source: string }) =>
+  isLive(r) ? 'This run measured the agent the site runs now.' : 'This run did not measure the agent the site runs now; its note names the agent it measured.';
 
 /** Short names for the pass criteria in the summary; a criterion not listed keeps its own name. */
 const SHORT: Record<string, string> = {
@@ -102,7 +96,7 @@ const and = (xs: string[]) => (xs.length > 1 ? `${xs.slice(0, -1).join(', ')} an
 const head = (s: string) => s.split(/[;,]/)[0].trim(); // "27 of 65 stated; 14 partial, ..." -> "27 of 65 stated"
 
 /** The newest run of the agent the live site runs: the run the summary speaks of. */
-export const liveRun = (report: Report): RunEntry | undefined => (report.runs ?? []).find((r) => agentOf(r.note).id === LIVE_AGENT);
+export const liveRun = (report: Report): RunEntry | undefined => (report.runs ?? []).find(isLive);
 
 /**
  * The newest live-agent run in one line, every number read from its pass table: how many checks pass and which, and each
@@ -144,13 +138,16 @@ export function batchLine(b: BatchResults): string {
     `The verifier confirmed ${confirmed} of their ${claims} claims with a web source (${((100 * confirmed) / (claims || 1)).toFixed(1)}%), and ${under} drafts have under half their claims confirmed.`,
   ].join(' ');
 }
+/** Runs 4 and 5 in plain words: docs/measurements/t27.md (the numbers) and the owner's merge decision for pull request #42. */
+export const RUNS_4_AND_5 =
+  "Runs 4 and 5, on 7 December: run 4 measured a candidate that asks for code-checked quotes on every research request; it was not merged. Run 5 measured the hybrid: the main agent's research request first, and the quotes request only when the first comes back with no citations. The owner's rule for merging it asked for at least run 3's 27 key facts stated; on the same 11 apps the hybrid stated 22, so it missed that rule. The owner merged it anyway: the same unchanged first request, on the 9 apps where no retry ran, fell from 20 to 15 stated facts between two runs, which the owner read as run-to-run noise; no run ended without a guide (13 eval apps and 4 direct runs); and it had 0 contradicted facts and 31 of 38 stage bands. Known limit: LinkedIn's first request came back with 1 cited line, so no retry ran, and its guide has 1 sourced claim of 27.";
 /** docs/redteam.md, "Headline": 10 unfamiliar apps through the live flow on a local stack, 7 Dec 2026. */
 export const RED_TEAM = { apps: 10, first: 8, retry: 9 };
 
 /** The runs before the latest, newest first, as one short line each; the latest is shown in full. */
 export function history(report: Report) {
   return (report.runs ?? []).slice(1).map((r) => ({
-    agent: agentOf(r.note).id === LIVE_AGENT ? 'live agent' : agentOf(r.note).name.replace(/^the /, ''),
+    agent: isLive(r) ? 'yes' : 'no',
     date: r.run_at.slice(0, 10),
     note: r.note,
     verdict: r.passed ? 'Pass' : 'Fail',

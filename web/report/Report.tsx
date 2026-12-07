@@ -5,7 +5,7 @@ import { Report as ReportSchema, type HandCheck } from '../../shared/report';
 import { FIELD_LABEL, labelOf } from '../lib/labels';
 import { hostOf, isHttp } from '../lib/text';
 import batch from '../../data/batch/results.json';
-import { agentLine, batchLine, cellOutcome, examples, headline, history, liveRun, RED_TEAM, runLine, summarize, type Outcome } from './summary';
+import { agentLine, batchLine, RUNS_4_AND_5, cellOutcome, examples, headline, history, liveRun, RED_TEAM, runLine, summarize, type Outcome } from './summary';
 import './report.css';
 
 const report = ReportSchema.parse(data);
@@ -129,7 +129,10 @@ export default function Report() {
       </section>
 
       <h2>Newest run</h2>
-      {report.runs?.[0] && <p className="run-agent">{agentLine(report.runs[0].note)}</p>}
+      {report.runs?.[0] && <p className="run-agent">{agentLine(report.runs[0])}</p>}
+      <p>
+        {RUNS_4_AND_5} <a href={`${REPO}docs/measurements/t27.md`}>The measurement</a>.
+      </p>
       <p className="headline">
         <strong className={head.verdict === 'Pass' ? 'verdict-true' : head.verdict === 'Fail' ? 'verdict-false' : undefined}>{head.verdict}</strong>
         {head.note && ` (${head.note})`}
@@ -179,7 +182,7 @@ export default function Report() {
               <thead>
                 <tr>
                   <th scope="col">Run date</th>
-                  <th scope="col">Agent</th>
+                  <th scope="col">Live agent</th>
                   <th scope="col">Note</th>
                   <th scope="col">Verdict</th>
                   <th scope="col">Checks passed</th>

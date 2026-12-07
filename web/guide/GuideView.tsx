@@ -33,7 +33,7 @@ const NBSP = String.fromCharCode(160);
 const addsToBand = (text: string, band: string) => !['', band.toLowerCase()].includes(text.trim().replace(/\.$/, '').toLowerCase());
 /** The longest first sentence the verdict card shows, per field; a longer one is left to the section below, so the card
  * stays on the first screen at 360 x 640 without cutting a sentence. */
-const CARD_MAX = { summary: 140, composio: 120, stage: 80 };
+const CARD_MAX = { summary: 250, composio: 120, stage: 80 };
 /** A Composio line on the card: its first sentence, or a link to the full text when that sentence is too long. */
 const CardLine = ({ text }: { text: string }) =>
   firstSentence(text, CARD_MAX.composio) || <a href="#sec-composio">Read it in the Composio section</a>;

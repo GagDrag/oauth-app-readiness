@@ -3,7 +3,7 @@ import { expect, test } from '@playwright/test';
 import data from '../data/report.json' with { type: 'json' };
 import { Report } from '../shared/report';
 import batch from '../data/batch/results.json' with { type: 'json' };
-import { agentLine, batchLine, examples, headline, history, liveRun, RED_TEAM, runLine, summarize } from '../web/report/summary';
+import { agentLine, batchLine, examples, RUNS_4_AND_5, headline, history, liveRun, RED_TEAM, runLine, summarize } from '../web/report/summary';
 
 const report = Report.parse(data);
 
@@ -57,6 +57,7 @@ const allowedNumbers = () => {
     lead: runLine(liveRun(report)),
     batch: batchLine(batch),
     redTeam: RED_TEAM, // typed from docs/redteam.md, the one source of these numbers
+    runs45: RUNS_4_AND_5, // typed from docs/measurements/t27.md
     examples: examples(report),
     guides: new Set(report.hand_checks.map((c) => c.slug)).size,
   };
@@ -97,7 +98,7 @@ test('/report shows the report data, or "No data", and no made-up number', async
   await expect(lead).toContainText('The bar is our own.');
   if (liveRun(report)) await expect(lead).toContainText(runLine(liveRun(report)));
   expect(await page.locator('.lead').evaluate((el) => el.compareDocumentPosition(document.querySelector('.headline')!) & Node.DOCUMENT_POSITION_FOLLOWING)).toBeTruthy();
-  if (report.runs?.[0]) await expect(page.locator('.run-agent')).toHaveText(agentLine(report.runs[0].note));
+  if (report.runs?.[0]) await expect(page.locator('.run-agent')).toHaveText(agentLine(report.runs[0]));
   const corrected = report.hand_checks.filter((c) => c.outcome === 'corrected').length;
   await expect(page.locator('.log-intro')).toContainText(`Corrected (${corrected} of ${report.hand_checks.length}): the source did not support it as written`);
 
@@ -166,7 +167,9 @@ test('/report tables show every cell whole', async ({ page }) => {
     if (wide) expect(t.right, t.caption).toBeLessThanOrEqual(t.wrapRight + 0.5);
     else expect(t.width, t.caption).toBeLessThanOrEqual(t.wrapScroll);
   }
-  await expect(page.getByRole('cell', { name: '27 of 65 stated; 14 partial, 12 missing, 2 contradicted, 10 not judged (10 no guide)' })).toBeVisible();
+  // The longest result cell of the newest run (read from the data, so a new run does not break the test).
+  const facts = report.eval_run?.checks.find((c) => c.check === 'Key facts stated');
+  if (facts) await expect(page.locator('#criteria-caption ~ tbody').getByRole('cell', { name: facts.got, exact: true })).toBeVisible();
 });
 
 test('/method loads', async ({ page }) => {
@@ -181,9 +184,9 @@ test('/method loads', async ({ page }) => {
     'The agent does not yet meet our own eval bar, which is stricter than the brief; every run is on the report.',
   );
   // Who built this, in the owner's words, and the verifier section the done banner links to.
-  await expect(page.locator('h2:has-text("Who built this") + p')).toContainText('I did, using a team of Claude Code agents.');
-  await expect(page.locator('h2:has-text("Who built this") + p + ul > li')).toHaveCount(5);
-  await expect(page.locator('h2:has-text("Who built this") + p + ul + p')).toContainText('The specs are in docs/agents/.');
+  await expect(page.locator('h2:has-text("Who built this") + p')).toContainText('I designed and ran this project.');
+  await expect(page.locator('h2:has-text("Who built this") + p')).toContainText('The specs are in docs/agents/specs/.');
+  await expect(page.locator('h2:has-text("Who built this") + p + p + ul > li')).toHaveCount(5);
   await expect(page.locator('#verifier')).toHaveText('The verifier');
 });
 
