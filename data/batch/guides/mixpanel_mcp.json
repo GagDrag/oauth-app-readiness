@@ -1,0 +1,431 @@
+{
+  "meta": {
+    "schema_version": 1,
+    "slug": "mixpanel_mcp",
+    "app": "Mixpanel MCP",
+    "toolkit": "mixpanel_mcp",
+    "composio_status": "no_app",
+    "badge": "agent_generated",
+    "checked_on": "2026-12-07",
+    "not_found": [
+      {
+        "section": "cost",
+        "what": "Any fee, security assessment or verification for registering an MCP OAuth client",
+        "checked": [
+          "https://docs.mixpanel.com/docs/mcp"
+        ]
+      },
+      {
+        "section": "traction_gate",
+        "what": "Any install or customer threshold, or marketplace listing requirement",
+        "checked": [
+          "https://docs.mixpanel.com/docs/mcp"
+        ]
+      },
+      {
+        "section": "requirements",
+        "what": "Domain verification, privacy policy, business verification or video requirements for the OAuth client",
+        "checked": [
+          "https://docs.mixpanel.com/docs/mcp"
+        ]
+      },
+      {
+        "section": "summary",
+        "what": "Time from start to each stage, and the Composio default scopes (the fetched toolkit page was cut off before its auth section)",
+        "checked": [
+          "https://docs.composio.dev/toolkits/mixpanel_mcp.md",
+          "https://docs.mixpanel.com/docs/mcp"
+        ]
+      }
+    ],
+    "field_notes": [],
+    "official_domains": [
+      "docs.mixpanel.com",
+      "mcp.mixpanel.com",
+      "mixpanel.com",
+      "mcp-eu.mixpanel.com",
+      "mcp-in.mixpanel.com",
+      "eu.mixpanel.com",
+      "in.mixpanel.com",
+      "docs.composio.dev"
+    ],
+    "run": {
+      "model": "claude-sonnet-5-5",
+      "cost_usd": 0.2191284,
+      "seconds": 47.6
+    }
+  },
+  "body": {
+    "summary": {
+      "text": "Mixpanel's MCP server has no app review gate. Each user signs in with their own Mixpanel credentials and clients register themselves dynamically. Composio has no managed app for it.",
+      "level": "unverified",
+      "sources": [
+        {
+          "url": "https://docs.mixpanel.com/docs/mcp-connections",
+          "quote": "# MCP Connections\n## Supported Tools\n| Tool | Sign-in method | Setup guide |\n| --- | --- | --- |\n| Notion | OAuth | Sign in with your Notion account |..."
+        },
+        {
+          "url": "https://docs.mixpanel.com/docs/mcp",
+          "quote": "## Connecting to the MCP Server\n\nMixpanel's MCP server supports two authentication methods:\n\n* **OAuth** — Users sign in through a browser with their Mixpanel credentials. "
+        },
+        {
+          "url": "https://docs.mixpanel.com/docs/mcp",
+          "quote": "## Building Custom Integrations (OAuth)\n### OAuth Discovery\n**Authorization Server Metadata (RFC 8414):** Discover authorization, token, and registrat..."
+        },
+        {
+          "url": "https://docs.composio.dev/toolkits/mixpanel_mcp.md",
+          "quote": "** No\n- **Tools:** 85\n- **Triggers:** 0\n- **Slug:** `MIXPANEL_MCP`\n- **Version:** 00000000_00\n\n## Tools\n\n### Activate automation\n\n**Slug:** `MIXPANEL_MCP_ACTIVATE_AUTOMATION`\n\nRequired tools: Get-Business-Context (call it once per conversation, before this tool).\n\n"
+        }
+      ],
+      "checked_on": "2026-12-07",
+      "verify": "downgraded"
+    },
+    "tracks": [
+      {
+        "name": "Hosted MCP server with dynamic client registration",
+        "scopes": [
+          "projects",
+          "analysis",
+          "events",
+          "insights",
+          "segmentation",
+          "retention",
+          "data:read",
+          "funnels",
+          "flows",
+          "data_definitions"
+        ],
+        "difficulty": "self_serve",
+        "cost_to_unlimited": "unknown",
+        "stages": {
+          "own_account": {
+            "band": "minutes",
+            "time": {
+              "text": "No review: any Mixpanel user in an organization with MCP enabled can connect",
+              "level": "unverified",
+              "sources": [
+                {
+                  "url": "https://docs.mixpanel.com/docs/mcp",
+                  "quote": "Once MCP is enabled, any Mixpanel user in your organization can connect. Users authenticate with their own Mixpanel credentials, so all existing project permissions and roles apply — users can only see data from projects they already have access to.\n\n"
+                },
+                {
+                  "url": "https://docs.mixpanel.com/docs/mcp",
+                  "quote": "## Building Custom Integrations (OAuth)\n### OAuth Discovery\n**Authorization Server Metadata (RFC 8414):** Discover authorization, token, and registrat..."
+                }
+              ],
+              "checked_on": "2026-12-07",
+              "verify": "downgraded"
+            },
+            "conditions": [
+              {
+                "text": "An organization admin must enable MCP for most accounts before anyone can connect",
+                "level": "docs",
+                "sources": [
+                  {
+                    "url": "https://docs.mixpanel.com/docs/mcp",
+                    "quote": ">\n> **All other accounts:** An organization admin must enable MCP in **Settings → Org → AI Settings** before anyone can connect.\n>\n> Changes can take up to 15 minutes to take effect.\n\n"
+                  }
+                ],
+                "checked_on": "2026-12-07",
+                "verify": "confirmed"
+              }
+            ]
+          },
+          "limited": {
+            "band": "not_applicable",
+            "time": {
+              "text": "No limited stage: registration is open with no app review step",
+              "level": "unverified",
+              "sources": [
+                {
+                  "url": "https://docs.mixpanel.com/docs/mcp",
+                  "quote": "## Building Custom Integrations (OAuth)\n### OAuth Discovery\n**Authorization Server Metadata (RFC 8414):** Discover authorization, token, and registrat..."
+                }
+              ],
+              "checked_on": "2026-12-07",
+              "verify": "downgraded"
+            },
+            "conditions": []
+          },
+          "unlimited": {
+            "band": "minutes",
+            "time": {
+              "text": "No review: any client can register itself",
+              "level": "unverified",
+              "sources": [
+                {
+                  "url": "https://docs.mixpanel.com/docs/mcp",
+                  "quote": "## Building Custom Integrations (OAuth)\n### OAuth Discovery\n**Authorization Server Metadata (RFC 8414):** Discover authorization, token, and registrat..."
+                }
+              ],
+              "checked_on": "2026-12-07",
+              "verify": "downgraded"
+            },
+            "conditions": [
+              {
+                "text": "Each customer organization still needs MCP enabled by an admin",
+                "level": "docs",
+                "sources": [
+                  {
+                    "url": "https://docs.mixpanel.com/docs/mcp",
+                    "quote": ">\n> **All other accounts:** An organization admin must enable MCP in **Settings → Org → AI Settings** before anyone can connect.\n>\n> Changes can take up to 15 minutes to take effect.\n\n"
+                  }
+                ],
+                "checked_on": "2026-12-07",
+                "verify": "confirmed"
+              }
+            ]
+          }
+        },
+        "traction_gate": []
+      }
+    ],
+    "composio": {
+      "today": {
+        "text": "Composio has no managed OAuth app for this toolkit. The toolkit uses the DCR_OAUTH auth scheme, so the client registers itself dynamically.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/mixpanel_mcp.md",
+            "quote": "** No\n- **Tools:** 85\n- **Triggers:** 0\n- **Slug:** `MIXPANEL_MCP`\n- **Version:** 00000000_00\n\n## Tools\n\n### Activate automation\n\n**Slug:** `MIXPANEL_MCP_ACTIVATE_AUTOMATION`\n\nRequired tools: Get-Business-Context (call it once per conversation, before this tool).\n\n"
+          },
+          {
+            "url": "https://docs.composio.dev/toolkits/mixpanel_mcp.md",
+            "quote": "- **Category:** model context protocol\n- **Auth:** DCR_OAUTH\n- **Composio-managed OAuth available?"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      "move_when": {
+        "text": "There is no managed app to move off, so there is nothing to wait for.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/mixpanel_mcp.md",
+            "quote": "** No\n- **Tools:** 85\n- **Triggers:** 0\n- **Slug:** `MIXPANEL_MCP`\n- **Version:** 00000000_00\n\n## Tools\n\n### Activate automation\n\n**Slug:** `MIXPANEL_MCP_ACTIVATE_AUTOMATION`\n\nRequired tools: Get-Business-Context (call it once per conversation, before this tool).\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "downgraded"
+      },
+      "own_vs_managed": {
+        "text": "No managed app exists, so your own registration is the only option. Switching apps later would force every user to reconnect.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/mixpanel_mcp.md",
+            "quote": "** No\n- **Tools:** 85\n- **Triggers:** 0\n- **Slug:** `MIXPANEL_MCP`\n- **Version:** 00000000_00\n\n## Tools\n\n### Activate automation\n\n**Slug:** `MIXPANEL_MCP_ACTIVATE_AUTOMATION`\n\nRequired tools: Get-Business-Context (call it once per conversation, before this tool).\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "downgraded"
+      }
+    },
+    "cost": [],
+    "listing": [],
+    "customer_approval": [
+      {
+        "text": "For accounts other than new free and growth accounts, an organization admin must enable MCP in Settings → Org → AI Settings. Changes can take up to 15 minutes to take effect.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.mixpanel.com/docs/mcp",
+            "quote": ">\n> **All other accounts:** An organization admin must enable MCP in **Settings → Org → AI Settings** before anyone can connect.\n>\n> Changes can take up to 15 minutes to take effect.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "New free and growth accounts created after August 1, 2026 have MCP enabled by default. Admins can disable it.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.mixpanel.com/docs/mcp",
+            "quote": "## MCP Server URLs\n\n| Region | URL |\n| - | - |\n| US | `https://mcp.mixpanel.com/mcp` |\n| EU | `https://mcp-eu.mixpanel.com/mcp` |\n| IN | `https://mcp-in.mixpanel.com/mcp` |\n\n## Permissions & Access\n\n> [!NOTE]\n>\n> **New free and growth accounts (created after August 1, 2026):** MCP is enabled by default — no admin action required. Organization admins can disable it in **Settings → Org → AI Settings** if needed. "
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      }
+    ],
+    "steps": [
+      {
+        "actor": "agent",
+        "stage": "own_account",
+        "time": "minutes",
+        "claim": {
+          "text": "Register a client through the regional dynamic client registration endpoint.",
+          "level": "unverified",
+          "sources": [
+            {
+              "url": "https://docs.mixpanel.com/docs/mcp",
+              "quote": "## Building Custom Integrations (OAuth)\n### OAuth Discovery\n**Authorization Server Metadata (RFC 8414):** Discover authorization, token, and registrat..."
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "downgraded"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "own_account",
+        "time": "up to 15 minutes",
+        "claim": {
+          "text": "Ask an organization admin to enable MCP in the organization's settings.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://docs.mixpanel.com/docs/mcp",
+              "quote": ">\n> **All other accounts:** An organization admin must enable MCP in **Settings → Org → AI Settings** before anyone can connect.\n>\n> Changes can take up to 15 minutes to take effect.\n\n"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "own_account",
+        "time": "minutes",
+        "claim": {
+          "text": "Each user signs in through a browser to authorize.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://docs.mixpanel.com/docs/mcp",
+              "quote": "## Connecting to the MCP Server\n\nMixpanel's MCP server supports two authentication methods:\n\n* **OAuth** — Users sign in through a browser with their Mixpanel credentials. Best for interactive use in AI assistants like Claude, ChatGPT, or Cursor.\n"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "unlimited",
+        "time": "minutes",
+        "claim": {
+          "text": "Use the default redirect URI from the auth fields on Composio's toolkit page and confirm the auth config form shows the same one.",
+          "level": "unverified",
+          "sources": [],
+          "checked_on": "2026-12-07",
+          "verify": "no_source"
+        }
+      }
+    ],
+    "requirements": [],
+    "gotchas": [
+      {
+        "text": "The docs are inconsistent about where the MCP toggle is: one page names Settings → Org → Overview and another names Settings → Org → AI Settings.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.mixpanel.com/docs/mcp",
+            "quote": "**MCP must be enabled** by an org admin in **Settings → Org → Overview** (free and growth accounts created after August 1, 2026 have it enabled by default).\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "There are separate US, EU and IN endpoints. The user's data region decides which one to use.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://docs.mixpanel.com/docs/mcp",
+            "quote": "## MCP Server URLs\n\n| Region | URL |\n| - | - |\n| US | `https://mcp.mixpanel.com/mcp` |\n| EU | `https://mcp-eu.mixpanel.com/mcp` |\n| IN | `https://mcp-in.mixpanel.com/mcp` |\n\n## Permissions & Access\n\n> [!NOTE]\n>\n> **New free and growth accounts (created after August 1, 2026):** MCP is enabled by default — no admin action required. "
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "downgraded"
+      },
+      {
+        "text": "A third-party guide says the rate limit is 600 MCP requests per hour per user, and that HIPAA is not currently supported.",
+        "level": "community",
+        "sources": [
+          {
+            "url": "https://claudekit.io/en/tools/mixpanel/",
+            "quote": "## Notes\n- **Rate limit**: 600 MCP requests/hour per user\n- **HIPAA is not currently supported** — do not use for sensitive data in regulated environm..."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "Service Account authentication is a beta alternative for headless use. It sends a static Authorization header and needs no browser login.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.mixpanel.com/docs/mcp",
+            "quote": "* **Service Accounts** *(Beta)* — A static credential header with no browser login required. Best for CI/CD pipelines, automated agents, and shared team setups.\n\n"
+          },
+          {
+            "url": "https://docs.mixpanel.com/docs/mcp",
+            "quote": "** Service account authentication for MCP is in beta. "
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      }
+    ],
+    "upcoming": [
+      {
+        "date": "August 1, 2026",
+        "claim": {
+          "text": "New free and growth accounts created after this date have MCP enabled by default.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://docs.mixpanel.com/docs/mcp",
+              "quote": "## MCP Server URLs\n\n| Region | URL |\n| - | - |\n| US | `https://mcp.mixpanel.com/mcp` |\n| EU | `https://mcp-eu.mixpanel.com/mcp` |\n| IN | `https://mcp-in.mixpanel.com/mcp` |\n\n## Permissions & Access\n\n> [!NOTE]\n>\n> **New free and growth accounts (created after August 1, 2026):** MCP is enabled by default — no admin action required. Organization admins can disable it in **Settings → Org → AI Settings** if needed. "
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      }
+    ],
+    "blockers": [
+      {
+        "text": "The user must still sign in through a browser to authorize, so the consent step is human-interactive.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.mixpanel.com/docs/mcp",
+            "quote": "## Connecting to the MCP Server\n\nMixpanel's MCP server supports two authentication methods:\n\n* **OAuth** — Users sign in through a browser with their Mixpanel credentials. Best for interactive use in AI assistants like Claude, ChatGPT, or Cursor.\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      }
+    ],
+    "agent_can": [
+      {
+        "text": "Client registration is an API call to the registration endpoint, so an agent can do it without a web console.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://docs.mixpanel.com/docs/mcp",
+            "quote": "## Building Custom Integrations (OAuth)\n### OAuth Discovery\n**Authorization Server Metadata (RFC 8414):** Discover authorization, token, and registrat..."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "downgraded"
+      },
+      {
+        "text": "The flow is Authorization Code with PKCE (S256).",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://docs.mixpanel.com/docs/mcp",
+            "quote": "## Building Custom Integrations (OAuth)\n### OAuth Discovery\n**Authorization Server Metadata (RFC 8414):** Discover authorization, token, and registrat..."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "downgraded"
+      }
+    ]
+  }
+}

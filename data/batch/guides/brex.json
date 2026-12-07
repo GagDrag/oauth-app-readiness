@@ -1,0 +1,624 @@
+{
+  "meta": {
+    "schema_version": 1,
+    "slug": "brex",
+    "app": "Brex",
+    "toolkit": "brex",
+    "composio_status": "own_app_needed",
+    "badge": "agent_generated",
+    "checked_on": "2026-12-07",
+    "not_found": [
+      {
+        "section": "scopes",
+        "what": "Composio's default scopes for Brex. The fetched toolkit page was cut off and showed no auth config or scope list.",
+        "checked": [
+          "https://docs.composio.dev/toolkits/brex.md"
+        ]
+      },
+      {
+        "section": "scopes",
+        "what": "The tier that Composio's default scopes fall in. Brex documents no tiered scope review in the pages read.",
+        "checked": [
+          "https://developer.brex.com/guides/partner_authentication",
+          "https://developer.brex.com/guides/checklist"
+        ]
+      },
+      {
+        "section": "own_account",
+        "what": "How long it takes to get a user token or own-account access. No time was stated.",
+        "checked": [
+          "https://developer.brex.com/guides/checklist",
+          "https://developer.brex.com/guides/partner_authentication"
+        ]
+      },
+      {
+        "section": "limited",
+        "what": "Any limited stage for outside users, such as caps, warnings or throttling. The pages read describe no such stage.",
+        "checked": [
+          "https://developer.brex.com/guides/partner_authentication",
+          "https://developer.brex.com/guides/checklist"
+        ]
+      },
+      {
+        "section": "cost",
+        "what": "The cost of partner registration or review, and how long it takes. No fee or timeline was found.",
+        "checked": [
+          "https://developer.brex.com/guides/checklist",
+          "https://developer.brex.com/guides/partner_authentication"
+        ]
+      },
+      {
+        "section": "traction_gate",
+        "what": "Any install or customer count needed before approval.",
+        "checked": [
+          "https://developer.brex.com/guides/checklist",
+          "https://developer.brex.com/guides/partner_authentication"
+        ]
+      },
+      {
+        "section": "listing",
+        "what": "Whether a marketplace listing exists or is required.",
+        "checked": [
+          "https://developer.brex.com/guides/checklist"
+        ]
+      },
+      {
+        "section": "requirements",
+        "what": "Domain verification, privacy policy and business verification requirements. None are mentioned.",
+        "checked": [
+          "https://developer.brex.com/guides/checklist",
+          "https://developer.brex.com/guides/partner_authentication"
+        ]
+      },
+      {
+        "section": "agent_can",
+        "what": "An API or CLI for registering the OAuth client. The pages read describe only a support-issued client.",
+        "checked": [
+          "https://developer.brex.com/guides/partner_authentication"
+        ]
+      }
+    ],
+    "field_notes": [],
+    "official_domains": [
+      "developer.brex.com",
+      "accounts-api.brex.com",
+      "api.brex.com",
+      "brex.com",
+      "docs.composio.dev"
+    ],
+    "run": {
+      "model": "claude-sonnet-5-5",
+      "cost_usd": 0.1780379,
+      "seconds": 40.1
+    }
+  },
+  "body": {
+    "summary": {
+      "text": "Composio has no managed OAuth app for Brex, so you need your own credentials. For outside users that means Brex partner access: you sign an access agreement and share a demo video with Brex. No review time was stated.",
+      "level": "unverified",
+      "sources": [
+        {
+          "url": "https://docs.composio.dev/toolkits/brex.md",
+          "quote": "---\ncanonical_url: \"https://docs.composio.dev/toolkits/brex\"\nmarkdown_url: \"https://docs.composio.dev/toolkits/brex.md\"\nproduct: \"platform\"\nversion: null\nlast_updated: null\n---\n\n# Brex\n\nBrex provides corporate credit cards, spend management, and financial tools tailored for startups and tech businesses to optimize cash flow, accounting, and growth\n\n- **Category:** accounting\n- **Auth:** OAUTH2, API_KEY\n- **Composio-managed OAuth available?"
+        },
+        {
+          "url": "https://developer.brex.com/guides/checklist",
+          "quote": "**For Partners**\n\n[#pre-development-1](#pre-development-1)\n\n## Pre-development\n\n- Sign your access agreement. You will receive it in your email.\n"
+        },
+        {
+          "url": "https://developer.brex.com/guides/checklist",
+          "quote": "- Once you've built your integration, be sure to share a demo video with us.\n\n"
+        }
+      ],
+      "checked_on": "2026-12-07",
+      "verify": "downgraded"
+    },
+    "tracks": [
+      {
+        "name": "Partner OAuth 2.0 (multi-customer)",
+        "scopes": [
+          "openid",
+          "offline_access"
+        ],
+        "difficulty": "partner_gated",
+        "cost_to_unlimited": "unknown",
+        "stages": {
+          "own_account": {
+            "band": "unknown",
+            "time": {
+              "text": "unknown",
+              "level": "unverified",
+              "sources": [],
+              "checked_on": "2026-12-07",
+              "verify": "no_source"
+            },
+            "conditions": [
+              {
+                "text": "Brex clients with their own account follow the Developer authentication page instead of the partner flow.",
+                "level": "docs",
+                "sources": [
+                  {
+                    "url": "https://developer.brex.com/guides/partner_authentication",
+                    "quote": "If you are a Brex client–i.e., you have your own Brex account–looking to authenticate to our APIs, refer to the [authentication](https://developer.brex.com/guides/authentication) page to get started.\n\n"
+                  }
+                ],
+                "checked_on": "2026-12-07",
+                "verify": "confirmed"
+              },
+              {
+                "text": "Customers accept the access agreement in the dashboard before first opening the developer tab.",
+                "level": "docs",
+                "sources": [
+                  {
+                    "url": "https://developer.brex.com/guides/checklist",
+                    "quote": "Customers accept our access agreement directly in the dashboard before accessing the developer tab for the first time.\n"
+                  }
+                ],
+                "checked_on": "2026-12-07",
+                "verify": "confirmed"
+              }
+            ]
+          },
+          "limited": {
+            "band": "not_applicable",
+            "time": {
+              "text": "No limited stage was found in the pages read.",
+              "level": "unverified",
+              "sources": [],
+              "checked_on": "2026-12-07",
+              "verify": "no_source"
+            },
+            "conditions": []
+          },
+          "unlimited": {
+            "band": "unknown",
+            "time": {
+              "text": "unknown",
+              "level": "unverified",
+              "sources": [],
+              "checked_on": "2026-12-07",
+              "verify": "no_source"
+            },
+            "conditions": [
+              {
+                "text": "Partners sign an access agreement received by email, and once the integration is built they share a demo video with Brex.",
+                "level": "docs",
+                "sources": [
+                  {
+                    "url": "https://developer.brex.com/guides/checklist",
+                    "quote": "**For Partners**\n\n[#pre-development-1](#pre-development-1)\n\n## Pre-development\n\n- Sign your access agreement. You will receive it in your email.\n"
+                  },
+                  {
+                    "url": "https://developer.brex.com/guides/checklist",
+                    "quote": "- Once you've built your integration, be sure to share a demo video with us.\n\n"
+                  }
+                ],
+                "checked_on": "2026-12-07",
+                "verify": "confirmed"
+              },
+              {
+                "text": "A third-party report card says production OAuth credentials require Brex Partner registration and review, and that there is no self-serve sandbox.",
+                "level": "unverified",
+                "sources": [],
+                "checked_on": "2026-12-07",
+                "verify": "no_source"
+              }
+            ]
+          }
+        },
+        "traction_gate": []
+      }
+    ],
+    "composio": {
+      "today": {
+        "text": "Composio-managed OAuth is not available for Brex, so create an auth config with your own credentials. The toolkit lists auth types OAUTH2 and API_KEY. Use the default redirect URI from the auth fields on Composio's toolkit page and confirm the auth config form shows the same one.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/brex.md",
+            "quote": "---\ncanonical_url: \"https://docs.composio.dev/toolkits/brex\"\nmarkdown_url: \"https://docs.composio.dev/toolkits/brex.md\"\nproduct: \"platform\"\nversion: null\nlast_updated: null\n---\n\n# Brex\n\nBrex provides corporate credit cards, spend management, and financial tools tailored for startups and tech businesses to optimize cash flow, accounting, and growth\n\n- **Category:** accounting\n- **Auth:** OAUTH2, API_KEY\n- **Composio-managed OAuth available?"
+          },
+          {
+            "url": "https://docs.composio.dev/toolkits/brex.md",
+            "quote": "---\ncanonical_url: \"https://docs.composio.dev/toolkits/brex\"\nmarkdown_url: \"https://docs.composio.dev/toolkits/brex.md\"\nproduct: \"platform\"\nversion: null\nlast_updated: null\n---\n\n# Brex\n\nBrex provides corporate credit cards, spend management, and financial tools tailored for startups and tech businesses to optimize cash flow, accounting, and growth\n\n- **Category:** accounting\n- **Auth:** OAUTH2, API_KEY\n- **Composio-managed OAuth available?** No\n- **Tools:** 84\n- **Triggers:** 0\n- **Slug:** `BREX`\n- **Version:** 20261101_00\n\n## Tools\n\n### Add Webhook Group Members\n\n**Slug:** `BREX_ADD_WEBHOOK_GROUP_MEMBERS`\n\nAdd webhook subscription members to a webhook group. "
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "downgraded"
+      },
+      "move_when": {
+        "text": "There is no managed app to move from. Use your own app from the start.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/brex.md",
+            "quote": "---\ncanonical_url: \"https://docs.composio.dev/toolkits/brex\"\nmarkdown_url: \"https://docs.composio.dev/toolkits/brex.md\"\nproduct: \"platform\"\nversion: null\nlast_updated: null\n---\n\n# Brex\n\nBrex provides corporate credit cards, spend management, and financial tools tailored for startups and tech businesses to optimize cash flow, accounting, and growth\n\n- **Category:** accounting\n- **Auth:** OAUTH2, API_KEY\n- **Composio-managed OAuth available?"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      "own_vs_managed": {
+        "text": "Your own app is the only option here, since no managed app exists. If you later change OAuth apps, every user must reconnect.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/brex.md",
+            "quote": "---\ncanonical_url: \"https://docs.composio.dev/toolkits/brex\"\nmarkdown_url: \"https://docs.composio.dev/toolkits/brex.md\"\nproduct: \"platform\"\nversion: null\nlast_updated: null\n---\n\n# Brex\n\nBrex provides corporate credit cards, spend management, and financial tools tailored for startups and tech businesses to optimize cash flow, accounting, and growth\n\n- **Category:** accounting\n- **Auth:** OAUTH2, API_KEY\n- **Composio-managed OAuth available?"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "downgraded"
+      }
+    },
+    "cost": [],
+    "listing": [],
+    "customer_approval": [
+      {
+        "text": "Customer-side approval is needed because only Brex clients with the proper roles may grant permission.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://developer.brex.com/guides/partner_authentication",
+            "quote": "Only Brex clients with the proper roles may grant permission. "
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "A third-party guide says an account admin or card admin must accept the Developer API agreement in the Brex dashboard under Settings > Developer.",
+        "level": "unverified",
+        "sources": [],
+        "checked_on": "2026-12-07",
+        "verify": "no_source"
+      },
+      {
+        "text": "Brex says a customer may accept 0 to all of the requested scopes, and a requested scope that was not granted causes an HTTP 403 on every API call that needs it.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://developer.brex.com/guides/partner_authentication",
+            "quote": "They may accept 0 to all of the requested scopes which your application will then have access to. "
+          },
+          {
+            "url": "https://developer.brex.com/guides/partner_authentication",
+            "quote": "A scope you requested and did not receive will produce an HTTP `403` on every API call that needs the scope.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      }
+    ],
+    "steps": [
+      {
+        "actor": "you",
+        "stage": "unlimited",
+        "time": "unknown",
+        "claim": {
+          "text": "Contact Brex to start partner access, since a third-party source says the partner client ID and secret are issued by Brex support.",
+          "level": "unverified",
+          "sources": [],
+          "checked_on": "2026-12-07",
+          "verify": "no_source"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "unlimited",
+        "time": "unknown",
+        "claim": {
+          "text": "Sign the access agreement Brex sends by email.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://developer.brex.com/guides/checklist",
+              "quote": "**For Partners**\n\n[#pre-development-1](#pre-development-1)\n\n## Pre-development\n\n- Sign your access agreement. You will receive it in your email.\n"
+            },
+            {
+              "url": "https://developer.brex.com/guides/checklist",
+              "quote": "- Once you've built your integration, be sure to share a demo video with us.\n\n"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "unlimited",
+        "time": "unknown",
+        "claim": {
+          "text": "Give Brex the redirect URIs it will use to post the authorization code.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://developer.brex.com/guides/partner_authentication",
+              "quote": "Partners must supply one or more redirect URIs that Brex will use to post the authorization code. "
+            },
+            {
+              "url": "https://developer.brex.com/guides/partner_authentication",
+              "quote": "Must match exactly one of the addresses that was provided to Brex when the credentials were set up.\n"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "unlimited",
+        "time": "unknown",
+        "claim": {
+          "text": "Build the integration, then share a demo video with Brex.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://developer.brex.com/guides/checklist",
+              "quote": "**For Partners**\n\n[#pre-development-1](#pre-development-1)\n\n## Pre-development\n\n- Sign your access agreement. You will receive it in your email.\n"
+            },
+            {
+              "url": "https://developer.brex.com/guides/checklist",
+              "quote": "- Once you've built your integration, be sure to share a demo video with us.\n\n"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "actor": "agent",
+        "stage": "unlimited",
+        "time": "unknown",
+        "claim": {
+          "text": "The code exchange, refresh and revoke calls can be scripted.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://developer.brex.com/guides/partner_authentication",
+              "quote": "Here is an cURL example request:\n\n```\ncurl '{staging or production base auth URL}/v1/token' \\\n--header 'Content-Type: application/x-www-form-urlencoded' \\\n--data-urlencode 'grant_type=authorization_code' \\\n--data-urlencode 'code={AUTHORIZATION_CODE}' \\\n--data-urlencode 'redirect_uri={REDIRECT_URI}' \\\n--data-urlencode 'client_id={CLIENT_ID}' \\\n--data-urlencode 'client_secret={CLIENT_SECRET}'\n```\n\nResponse body:\n\n```\naccess_token: \"<ACCESS_TOKEN>\"\nrefresh_token: \"<REFRESH_TOKEN>\"\ntoken_type: \"bearer\"\n```\n\nThe access token returned expires in 3600 seconds (1 hour) and you will need to get a new one (see step 5) every time after it expires. "
+            },
+            {
+              "url": "https://developer.brex.com/guides/partner_authentication",
+              "quote": "In order to do so, hit the refresh token revocation endpoint:\n\n```\nPOST \"{staging or production base URL}/v1/revoke\"\n\n// Request Body\n{ \n  \"token\": \"<refresh-token-to-revoke>\",\n  \"client_id\": \"OAuth2 client id used to get the refresh token\",\n  \"client_secret\": \"OAuth2 client secret used to get the refresh token\"\n}\n```\n\n[#redirect-uris](#redirect-uris)\n\n## Redirect URIs\n\nOAuth 2.0 depends on [Redirect URIs](https://www.oauth.com/oauth2-servers/redirect-uris/) for the Authorization Code Grant. "
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      }
+    ],
+    "requirements": [
+      {
+        "item": "Redirect URIs registered with Brex",
+        "need": "required",
+        "claim": {
+          "text": "The redirect_uri must match exactly one of the addresses provided to Brex when the credentials were set up.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://developer.brex.com/guides/partner_authentication",
+              "quote": "Partners must supply one or more redirect URIs that Brex will use to post the authorization code. "
+            },
+            {
+              "url": "https://developer.brex.com/guides/partner_authentication",
+              "quote": "Must match exactly one of the addresses that was provided to Brex when the credentials were set up.\n"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "item": "Access agreement",
+        "need": "required",
+        "claim": {
+          "text": "Partners sign an access agreement received by email.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://developer.brex.com/guides/checklist",
+              "quote": "**For Partners**\n\n[#pre-development-1](#pre-development-1)\n\n## Pre-development\n\n- Sign your access agreement. You will receive it in your email.\n"
+            },
+            {
+              "url": "https://developer.brex.com/guides/checklist",
+              "quote": "- Once you've built your integration, be sure to share a demo video with us.\n\n"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "item": "Demo video",
+        "need": "required",
+        "claim": {
+          "text": "Once the integration is built, partners should share a demo video with Brex.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://developer.brex.com/guides/checklist",
+              "quote": "**For Partners**\n\n[#pre-development-1](#pre-development-1)\n\n## Pre-development\n\n- Sign your access agreement. You will receive it in your email.\n"
+            },
+            {
+              "url": "https://developer.brex.com/guides/checklist",
+              "quote": "- Once you've built your integration, be sure to share a demo video with us.\n\n"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "item": "State parameter longer than 8 characters",
+        "need": "required",
+        "claim": {
+          "text": "Brex requires that the state parameter is longer than 8 characters.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://developer.brex.com/guides/partner_authentication",
+              "quote": "- `state=<STATE>`: A required parameter that must be longer than 8 characters. "
+            },
+            {
+              "url": "https://developer.brex.com/guides/checklist",
+              "quote": "- During the authorization flow, partner integrations should not load the authorization page inside a native web view or iFrame. Please launch a browser instead.\n"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "item": "openid and offline_access scopes",
+        "need": "depends",
+        "claim": {
+          "text": "openid is required for an OpenID Connect request and offline_access is required to obtain a refresh token.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://developer.brex.com/guides/partner_authentication",
+              "quote": "[#scopes](#scopes)\n\n## Scopes\n\n`openid`: Required to make an OpenID Connect request.\n\n`offline_access`: Required to obtain an OAuth 2.0 Refresh Token.\n\n"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      }
+    ],
+    "gotchas": [
+      {
+        "text": "Refresh tokens rotate, so you must store the new one because the one just used will not work a second time.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://developer.brex.com/guides/partner_authentication",
+            "quote": "Refresh tokens rotate, so store the new one and discard the old; the refresh token you just used will not work a second time.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "Refresh tokens expire every 90 days, and if you miss the window the user must re-authenticate.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://developer.brex.com/guides/partner_authentication",
+            "quote": "Refresh tokens expire every 90 days so they should be exchanged for a new one before then. Failure to do so will require the user to re-authenticate.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "Brex says access tokens expire in 3600 seconds (1 hour).",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://developer.brex.com/guides/partner_authentication",
+            "quote": "Here is an cURL example request:\n\n```\ncurl '{staging or production base auth URL}/v1/token' \\\n--header 'Content-Type: application/x-www-form-urlencoded' \\\n--data-urlencode 'grant_type=authorization_code' \\\n--data-urlencode 'code={AUTHORIZATION_CODE}' \\\n--data-urlencode 'redirect_uri={REDIRECT_URI}' \\\n--data-urlencode 'client_id={CLIENT_ID}' \\\n--data-urlencode 'client_secret={CLIENT_SECRET}'\n```\n\nResponse body:\n\n```\naccess_token: \"<ACCESS_TOKEN>\"\nrefresh_token: \"<REFRESH_TOKEN>\"\ntoken_type: \"bearer\"\n```\n\nThe access token returned expires in 3600 seconds (1 hour) and you will need to get a new one (see step 5) every time after it expires. "
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "The authorization page must not load in a native web view or iFrame, so launch a browser instead.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://developer.brex.com/guides/partner_authentication",
+            "quote": "- `state=<STATE>`: A required parameter that must be longer than 8 characters. "
+          },
+          {
+            "url": "https://developer.brex.com/guides/checklist",
+            "quote": "- During the authorization flow, partner integrations should not load the authorization page inside a native web view or iFrame. Please launch a browser instead.\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "Brex recommends sending prompt=consent so users with several Brex accounts can choose which one to connect, and prompt=select_account is not supported.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://developer.brex.com/guides/partner_authentication",
+            "quote": "|\n\n**We recommend sending `prompt=consent`."
+          },
+          {
+            "url": "https://developer.brex.com/guides/partner_authentication",
+            "quote": "select_account is not supported\n\n`prompt=select_account` is not supported. "
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "A granted scope can still fail, because the account must have the underlying product and the user must hold the required role.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://developer.brex.com/guides/partner_authentication",
+            "quote": "A granted scope is also not the same as a working one — the account must have the underlying product, and the user must hold the required role. "
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "Composio's toolkit page notes that webhook groups are only available for Brex partner accounts.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/brex.md",
+            "quote": "Note: Webhook groups are only available for Brex partner accounts. "
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      }
+    ],
+    "upcoming": [
+      {
+        "date": "January 1, 2026",
+        "claim": {
+          "text": "As of January 1, 2026, Brex is moving base URLs to api.brex.com and api-staging.brex.com, and the old platform.brexapis.com URLs stay available for the foreseeable future.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://developer.brex.com/guides/partner_authentication",
+              "quote": "[#api-servers](#api-servers)\n\n## API servers\n\nFormer API server URLs\n\nAs of January 1, 2026, we are transitioning base URLs to `api.brex.com` and `api-staging.brex.com` respectively, but the former URLs (`platform.brexapis.com` and `platform.staging.brexapps.com`) will continue to be available for the forseeable future.\n\n"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      }
+    ],
+    "blockers": [
+      {
+        "text": "The partner client ID and secret are issued by Brex support rather than created by the developer, so a human must contact Brex to start.",
+        "level": "unverified",
+        "sources": [],
+        "checked_on": "2026-12-07",
+        "verify": "no_source"
+      }
+    ],
+    "agent_can": [
+      {
+        "text": "An agent could run the token exchange, refresh and revoke calls, but the customer must sign in and authorize in a browser.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://developer.brex.com/guides/partner_authentication",
+            "quote": "The Brex client authorizes the application\n\nWhen the browser link is opened, the Brex client will be prompted to sign in to authenticate their identity. They will then be prompted to authorize or deny your application's access to their account. "
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "downgraded"
+      }
+    ]
+  }
+}

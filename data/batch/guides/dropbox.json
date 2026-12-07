@@ -1,0 +1,464 @@
+{
+  "meta": {
+    "schema_version": 1,
+    "slug": "dropbox",
+    "app": "Dropbox",
+    "toolkit": "dropbox",
+    "composio_status": "managed",
+    "badge": "agent_generated",
+    "checked_on": "2026-12-07",
+    "not_found": [
+      {
+        "section": "scopes",
+        "what": "Which scopes trigger production review (the docs appear to gate by user count, not by scope tier)",
+        "checked": [
+          "https://www.dropbox.com/developers/reference/developer-guide"
+        ]
+      },
+      {
+        "section": "unlimited",
+        "what": "How long production review takes",
+        "checked": [
+          "https://www.dropbox.com/developers/reference/developer-guide"
+        ]
+      },
+      {
+        "section": "listing",
+        "what": "Marketplace listing requirement",
+        "checked": [
+          "https://www.dropbox.com/developers/reference/developer-guide"
+        ]
+      },
+      {
+        "section": "requirements",
+        "what": "Domain verification, business verification, video or privacy policy requirements",
+        "checked": [
+          "https://www.dropbox.com/developers/reference/developer-guide"
+        ]
+      },
+      {
+        "section": "upcoming",
+        "what": "Dated upcoming changes",
+        "checked": [
+          "https://www.dropbox.com/developers/reference/developer-guide"
+        ]
+      }
+    ],
+    "field_notes": [],
+    "official_domains": [
+      "dropbox.com",
+      "docs.dropboxapi.com",
+      "docs.composio.dev"
+    ],
+    "run": {
+      "model": "claude-sonnet-5-5",
+      "cost_usd": 0.12196019999999999,
+      "seconds": 29.8
+    }
+  },
+  "body": {
+    "summary": {
+      "text": "A new Dropbox app only connects to your own account. Review time is unknown.",
+      "level": "unverified",
+      "sources": [
+        {
+          "url": "https://www.dropbox.com/developers/reference/developer-guide",
+          "quote": "## Production approval\nWhen you first create a Dropbox API app, it’s given development status and can only be connected to your own account.\n\n"
+        },
+        {
+          "url": "https://www.dropbox.com/developers/reference/developer-guide",
+          "quote": "On your app’s Settings tab in the Developer Console, find Development users in the App configuration section and click **Enable additional users**.\n\nY..."
+        },
+        {
+          "url": "https://www.dropbox.com/developers/reference/developer-guide",
+          "quote": "Once your app has linked 50 Dropbox users, you will have **two weeks** to apply for and receive production status approval, if you haven’t already don..."
+        }
+      ],
+      "checked_on": "2026-12-07",
+      "verify": "downgraded"
+    },
+    "tracks": [
+      {
+        "name": "Multi-user app with Composio default scopes",
+        "scopes": [
+          "openid",
+          "email",
+          "profile",
+          "account_info",
+          "files.metadata",
+          "files.content",
+          "file_requests",
+          "sharing",
+          "contacts"
+        ],
+        "difficulty": "review_for_public_use",
+        "cost_to_unlimited": "none",
+        "stages": {
+          "own_account": {
+            "band": "minutes",
+            "time": {
+              "text": "No review: a new app works on your own account right away",
+              "level": "unverified",
+              "sources": [
+                {
+                  "url": "https://www.dropbox.com/developers/reference/developer-guide",
+                  "quote": "## Production approval\nWhen you first create a Dropbox API app, it’s given development status and can only be connected to your own account.\n\n"
+                }
+              ],
+              "checked_on": "2026-12-07",
+              "verify": "disputed"
+            },
+            "conditions": []
+          },
+          "limited": {
+            "band": "minutes",
+            "time": {
+              "text": "No review: you click Enable additional users in the app settings",
+              "level": "docs",
+              "sources": [
+                {
+                  "url": "https://www.dropbox.com/developers/reference/developer-guide",
+                  "quote": "On your app’s Settings tab in the Developer Console, find Development users in the App configuration section and click **Enable additional users**.\n\nY..."
+                }
+              ],
+              "checked_on": "2026-12-07",
+              "verify": "confirmed"
+            },
+            "conditions": [
+              {
+                "text": "Up to 500 total Dropbox users can link the app.",
+                "level": "docs",
+                "sources": [
+                  {
+                    "url": "https://www.dropbox.com/developers/reference/developer-guide",
+                    "quote": "On your app’s Settings tab in the Developer Console, find Development users in the App configuration section and click **Enable additional users**.\n\nY..."
+                  }
+                ],
+                "checked_on": "2026-12-07",
+                "verify": "confirmed"
+              },
+              {
+                "text": "Once the app has linked 50 users, you have two weeks to apply for and receive production approval. After that, linking more users is frozen until approval.",
+                "level": "docs",
+                "sources": [
+                  {
+                    "url": "https://www.dropbox.com/developers/reference/developer-guide",
+                    "quote": "Once your app has linked 50 Dropbox users, you will have **two weeks** to apply for and receive production status approval, if you haven’t already don..."
+                  }
+                ],
+                "checked_on": "2026-12-07",
+                "verify": "confirmed"
+              },
+              {
+                "text": "A third-party GitHub issue says unlinking all users does not unfreeze the app; only approval does.",
+                "level": "community",
+                "sources": [
+                  {
+                    "url": "https://github.com/edgm74/chorustr-community/issues/562",
+                    "quote": "Unlinking all users does not unfreeze it; only approval does.\n\n"
+                  }
+                ],
+                "checked_on": "2026-12-07",
+                "verify": "confirmed"
+              }
+            ]
+          },
+          "unlimited": {
+            "band": "unknown",
+            "time": {
+              "text": "unknown",
+              "level": "unverified",
+              "sources": [],
+              "checked_on": "2026-12-07",
+              "verify": "no_source"
+            },
+            "conditions": [
+              {
+                "text": "Once the app is approved for production status, any number of Dropbox users can link to it.",
+                "level": "docs",
+                "sources": [
+                  {
+                    "url": "https://www.dropbox.com/developers/reference/developer-guide",
+                    "quote": "Once your app is approved for production status, any number of Dropbox users can link to your app.\n\n"
+                  }
+                ],
+                "checked_on": "2026-12-07",
+                "verify": "confirmed"
+              }
+            ]
+          }
+        },
+        "traction_gate": [
+          {
+            "text": "A production request will not be reviewed until the app has linked at least 50 Dropbox users.",
+            "level": "docs",
+            "sources": [
+              {
+                "url": "https://www.dropbox.com/developers/reference/developer-guide",
+                "quote": "While you may submit your request for production status anytime, it **will not be reviewed** until your app has linked with **at least 50 Dropbox user..."
+              }
+            ],
+            "checked_on": "2026-12-07",
+            "verify": "confirmed"
+          },
+          {
+            "text": "Some apps may be eligible for production review before they reach 50 linked users.",
+            "level": "docs",
+            "sources": [
+              {
+                "url": "https://www.dropbox.com/developers/reference/developer-guide",
+                "quote": "Some apps may be eligible for production status review before reaching 50 linked Dropbox users."
+              }
+            ],
+            "checked_on": "2026-12-07",
+            "verify": "confirmed"
+          }
+        ]
+      }
+    ],
+    "composio": {
+      "today": {
+        "text": "Use the Composio-managed OAuth app for Dropbox today.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/dropbox.md",
+            "quote": "---\ncanonical_url: \"https://docs.composio.dev/toolkits/dropbox\"\nmarkdown_url: \"https://docs.composio.dev/toolkits/dropbox.md\"\nproduct: \"platform\"\nversion: null\nlast_updated: null\n---\n\n# Dropbox\n\nDropbox is a cloud storage service offering file syncing, sharing, and collaboration across devices with version control and robust integrations\n\n- **Category:** file management & storage\n- **Auth:** OAUTH2\n- **Composio-managed OAuth available?** Yes\n- **Tools:** 178\n- **Triggers:** 0\n- **Slug:** `DROPBOX`\n- **Version:** 20261116_00\n\n## Frequently Asked Questions\n\n### How do I set up custom OAuth credentials for Dropbox?\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "downgraded"
+      },
+      "move_when": {
+        "text": "Move to your own Dropbox app when you want your own app name and branding to users. Use the default redirect URI from the auth fields on Composio's toolkit page and confirm the auth config form shows the same one.",
+        "level": "unverified",
+        "sources": [],
+        "checked_on": "2026-12-07",
+        "verify": "no_source"
+      },
+      "own_vs_managed": {
+        "text": "Your own app gives you control of the app and its production approval, but it needs the review process above. Moving off the managed app forces every user to reconnect.",
+        "level": "unverified",
+        "sources": [],
+        "checked_on": "2026-12-07",
+        "verify": "no_source"
+      }
+    },
+    "cost": [
+      {
+        "text": "A Dropbox Community reply says there are no charges to apply for or receive production status.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://community.dropbox.com/en/discussion/635982/developer-console-app",
+            "quote": "## Comments Closed\nNo, there are no charges to apply for or receive production status for an app. "
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "unreachable"
+      }
+    ],
+    "listing": [],
+    "customer_approval": [
+      {
+        "text": "A third-party guide says team-level scopes need a Dropbox Business team and an admin to approve them.",
+        "level": "community",
+        "sources": [
+          {
+            "url": "https://www.activepieces.com/blog/dropbox-api-setup-guide-access-limits-and-errors",
+            "quote": "Team-level scopes, though, need a Dropbox Business team and an admin to approve them. "
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      }
+    ],
+    "steps": [
+      {
+        "actor": "you",
+        "stage": "own_account",
+        "time": "minutes",
+        "claim": {
+          "text": "Create a Scoped access app in the Dropbox App Console, copy the app key and secret, add the redirect URI and tick the permissions.",
+          "level": "community",
+          "sources": [
+            {
+              "url": "https://docs.composio.dev/toolkits/dropbox.md",
+              "quote": "Sign in to Dropbox and open the [Dropbox App Console](https://www.dropbox.com/developers/apps).\n"
+            },
+            {
+              "url": "https://docs.composio.dev/toolkits/dropbox.md",
+              "quote": "Click **Create app** and choose **Scoped access**.\n\n   "
+            },
+            {
+              "url": "https://docs.composio.dev/toolkits/dropbox.md",
+              "quote": "On the **Settings** tab, copy the **App key** (client ID) and **App secret** (client secret).\n"
+            },
+            {
+              "url": "https://docs.composio.dev/toolkits/dropbox.md",
+              "quote": "On the **Permissions** tab, check the scopes your auth config will request (see below) and save.\n\n   "
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "limited",
+        "time": "minutes",
+        "claim": {
+          "text": "Clicking Enable additional users on the app's Settings tab lets up to 500 total Dropbox users link the app.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://www.dropbox.com/developers/reference/developer-guide",
+              "quote": "On your app’s Settings tab in the Developer Console, find Development users in the App configuration section and click **Enable additional users**.\n\nY..."
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "unlimited",
+        "time": "unknown",
+        "claim": {
+          "text": "You can submit a production request at any time, but it will not be reviewed until the app has linked at least 50 Dropbox users.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://www.dropbox.com/developers/reference/developer-guide",
+              "quote": "While you may submit your request for production status anytime, it **will not be reviewed** until your app has linked with **at least 50 Dropbox user..."
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "actor": "wait",
+        "stage": "unlimited",
+        "time": "unknown",
+        "claim": {
+          "text": "Once the app has linked 50 users, you have two weeks to apply for and receive production approval. After that, linking more users is frozen until approval.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://www.dropbox.com/developers/reference/developer-guide",
+              "quote": "Once your app has linked 50 Dropbox users, you will have **two weeks** to apply for and receive production status approval, if you haven’t already don..."
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      }
+    ],
+    "requirements": [
+      {
+        "item": "Extra information on how the app uses the API",
+        "need": "required",
+        "claim": {
+          "text": "The production application asks for extra information, such as how your app uses the API.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://www.dropbox.com/developers/reference/developer-guide",
+              "quote": "### Applying for production status\n\nWhen you apply for production status, you’ll be prompted to supply additional information such as how your app use..."
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "unreachable"
+        }
+      },
+      {
+        "item": "App icon",
+        "need": "depends",
+        "claim": {
+          "text": "A third-party GitHub issue says the form asks how the app uses the API and for an app icon.",
+          "level": "community",
+          "sources": [
+            {
+              "url": "https://github.com/edgm74/chorustr-community/issues/562",
+              "quote": "- The form asks how the app uses the API and for an app icon.\n\n"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      }
+    ],
+    "gotchas": [
+      {
+        "text": "The app's permissions must match the scopes in the auth config, or you can trim the auth config's Scopes field to the ones you enabled.",
+        "level": "community",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/dropbox.md",
+            "quote": "Enable the same permissions on the Dropbox app, or trim the auth config's **Scopes** field to the ones you enabled.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "A third-party GitHub issue says the app name cannot be changed once the app has production status.",
+        "level": "community",
+        "sources": [
+          {
+            "url": "https://github.com/edgm74/chorustr-community/issues/562",
+            "quote": "- **The app name cannot be changed once it has production status."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "A Dropbox Community answer says team-linked apps can have only up to 5 teams connected while in development mode.",
+        "level": "community",
+        "sources": [
+          {
+            "url": "https://www.dropboxforum.com/t5/Discuss-Dropbox-Developer-API/Need-a-clarity-on-dropbox-app-production-mode/td-p/720545",
+            "quote": "\",\"acceptedAnswer\":[{\"text\":\"Yes, for team-linked apps, you can only have up to 5 teams connected to an app while the app is in development mode. "
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "unreachable"
+      }
+    ],
+    "upcoming": [],
+    "blockers": [
+      {
+        "text": "Once the app has linked 50 users, you have two weeks to apply for and receive production approval. After that, linking more users is frozen until approval.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://www.dropbox.com/developers/reference/developer-guide",
+            "quote": "Once your app has linked 50 Dropbox users, you will have **two weeks** to apply for and receive production status approval, if you haven’t already don..."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      }
+    ],
+    "agent_can": [
+      {
+        "text": "The Composio page documents app creation only as web console steps in the Dropbox App Console, with no API or CLI route.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/dropbox.md",
+            "quote": "Sign in to Dropbox and open the [Dropbox App Console](https://www.dropbox.com/developers/apps).\n"
+          },
+          {
+            "url": "https://docs.composio.dev/toolkits/dropbox.md",
+            "quote": "Click **Create app** and choose **Scoped access**.\n\n   "
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "downgraded"
+      }
+    ]
+  }
+}

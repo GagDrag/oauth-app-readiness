@@ -1,0 +1,598 @@
+{
+  "meta": {
+    "schema_version": 1,
+    "slug": "figma",
+    "app": "Figma",
+    "toolkit": "figma",
+    "composio_status": "managed",
+    "badge": "agent_generated",
+    "checked_on": "2026-12-07",
+    "not_found": [
+      {
+        "section": "composio",
+        "what": "Default scopes that Composio requests for Figma, and the tier those scopes fall in",
+        "checked": [
+          "https://docs.composio.dev/toolkits/figma.md"
+        ]
+      },
+      {
+        "section": "customer_approval",
+        "what": "Any requirement for an admin in the customer's organization to approve a public OAuth app",
+        "checked": [
+          "https://developers.figma.com/docs/rest-api/oauth-apps/",
+          "https://developers.figma.com/docs/rest-api/republish-oauth-apps"
+        ]
+      },
+      {
+        "section": "traction_gate",
+        "what": "Any install or customer count needed before a public OAuth app review is accepted",
+        "checked": [
+          "https://developers.figma.com/docs/rest-api/oauth-apps/"
+        ]
+      },
+      {
+        "section": "requirements",
+        "what": "Domain verification, business verification, or privacy policy requirements for public OAuth apps",
+        "checked": [
+          "https://developers.figma.com/docs/rest-api/oauth-apps/"
+        ]
+      },
+      {
+        "section": "unlimited",
+        "what": "An official statement of the review duration",
+        "checked": [
+          "https://developers.figma.com/docs/rest-api/oauth-apps/"
+        ]
+      }
+    ],
+    "field_notes": [],
+    "official_domains": [
+      "developers.figma.com",
+      "figma.com",
+      "help.figma.com",
+      "api.figma.com",
+      "docs.composio.dev"
+    ],
+    "run": {
+      "model": "claude-sonnet-5-5",
+      "cost_usd": 0.20557789999999998,
+      "seconds": 47.3
+    }
+  },
+  "body": {
+    "summary": {
+      "text": "Figma has a draft state for testing, a private app for your own team, and a public app that Figma reviews. The review has no official time, and forum posters report long waits.",
+      "level": "unverified",
+      "sources": [
+        {
+          "url": "https://developers.figma.com/docs/rest-api/oauth-apps/",
+          "quote": "- When you create an OAuth app, it starts in a **draft** state. While in draft, you and admins for your plan can test your OAuth app. The app can’t be used to make requests on behalf of other users, including those in your team or organization.\n"
+        },
+        {
+          "url": "https://developers.figma.com/docs/rest-api/oauth-apps/",
+          "quote": "- **Private** OAuth apps can be used to make requests on behalf of users in team or organization you associated your app with when you created it. Unlike public OAuth apps, private OAuth apps don’t require review by Figma when you publish them.\n\n"
+        },
+        {
+          "url": "https://developers.figma.com/docs/rest-api/oauth-apps/",
+          "quote": "- **Public** OAuth apps can be used to make requests on the behalf of any user that authorizes with your app. When you publish a public OAuth app, Figma reviews it. When Figma approves your public OAuth app, you can then start authorizing users.\n"
+        },
+        {
+          "url": "https://forum.figma.com/report-a-problem-6/oauth-app-review-time-59362",
+          "quote": "Yes, we’re currently handling a high volume of submissions, which is extending review times. I don’t have an updated timeframe or queue position to sh..."
+        }
+      ],
+      "checked_on": "2026-12-07",
+      "verify": "downgraded"
+    },
+    "tracks": [
+      {
+        "name": "Public OAuth app for any user",
+        "scopes": [],
+        "difficulty": "review_for_public_use",
+        "cost_to_unlimited": "unknown",
+        "stages": {
+          "own_account": {
+            "band": "minutes",
+            "time": {
+              "text": "No review: draft starts once you create the app, and the docs give no time",
+              "level": "unverified",
+              "sources": [],
+              "checked_on": "2026-12-07",
+              "verify": "no_source"
+            },
+            "conditions": [
+              {
+                "text": "Draft can't make requests for other users, including users in your own team or organization",
+                "level": "docs",
+                "sources": [
+                  {
+                    "url": "https://developers.figma.com/docs/rest-api/oauth-apps/",
+                    "quote": "- When you create an OAuth app, it starts in a **draft** state. While in draft, you and admins for your plan can test your OAuth app. The app can’t be used to make requests on behalf of other users, including those in your team or organization.\n"
+                  }
+                ],
+                "checked_on": "2026-12-07",
+                "verify": "confirmed"
+              }
+            ]
+          },
+          "limited": {
+            "band": "minutes",
+            "time": {
+              "text": "No review: a private app is published by clicking Publish",
+              "level": "unverified",
+              "sources": [
+                {
+                  "url": "https://developers.figma.com/docs/rest-api/oauth-apps/",
+                  "quote": "- **Private** OAuth apps can be used to make requests on behalf of users in team or organization you associated your app with when you created it. Unlike public OAuth apps, private OAuth apps don’t require review by Figma when you publish them.\n\n"
+                },
+                {
+                  "url": "https://developers.figma.com/docs/rest-api/oauth-apps/",
+                  "quote": "For private OAuth apps, click the **Publish** button in the lower-right corner of the configuration modal. "
+                },
+                {
+                  "url": "https://developers.figma.com/docs/rest-api/oauth-apps/",
+                  "quote": "Your private OAuth app is published and available use in your team or organization.\n\n   "
+                }
+              ],
+              "checked_on": "2026-12-07",
+              "verify": "downgraded"
+            },
+            "conditions": [
+              {
+                "text": "A private app works only for users in the team or organization it was associated with at creation",
+                "level": "docs",
+                "sources": [
+                  {
+                    "url": "https://developers.figma.com/docs/rest-api/oauth-apps/",
+                    "quote": "- **Private** OAuth apps can be used to make requests on behalf of users in team or organization you associated your app with when you created it. Unlike public OAuth apps, private OAuth apps don’t require review by Figma when you publish them.\n\n"
+                  }
+                ],
+                "checked_on": "2026-12-07",
+                "verify": "confirmed"
+              }
+            ]
+          },
+          "unlimited": {
+            "band": "unknown",
+            "time": {
+              "text": "unknown. A forum poster says the review page mentions a 5–10 business day turnaround, but a Figma reply says high volume is extending review times and gave no new timeframe",
+              "level": "docs",
+              "sources": [
+                {
+                  "url": "https://forum.figma.com/ask-the-community-7/public-oauth-app-review-submitted-march-26-no-update-53331",
+                  "quote": "The submission page **mentions a 5–10 business day turnaround**, so I wanted to check in here.A few details:- App name: Brilliant- S...\n\nHi all,I subm..."
+                },
+                {
+                  "url": "https://forum.figma.com/report-a-problem-6/oauth-app-review-time-59362",
+                  "quote": "Yes, we’re currently handling a high volume of submissions, which is extending review times. I don’t have an updated timeframe or queue position to sh..."
+                }
+              ],
+              "checked_on": "2026-12-07",
+              "verify": "confirmed"
+            },
+            "conditions": [
+              {
+                "text": "Figma reviews a public app when you publish, and you can authorize users once it approves",
+                "level": "docs",
+                "sources": [
+                  {
+                    "url": "https://developers.figma.com/docs/rest-api/oauth-apps/",
+                    "quote": "- **Public** OAuth apps can be used to make requests on the behalf of any user that authorizes with your app. When you publish a public OAuth app, Figma reviews it. When Figma approves your public OAuth app, you can then start authorizing users.\n"
+                  }
+                ],
+                "checked_on": "2026-12-07",
+                "verify": "confirmed"
+              },
+              {
+                "text": "A forum poster who submitted on March 26, 2026 reported no update after about a month",
+                "level": "docs",
+                "sources": [
+                  {
+                    "url": "https://forum.figma.com/ask-the-community-7/public-oauth-app-review-submitted-march-26-no-update-53331",
+                    "quote": "The submission page **mentions a 5–10 business day turnaround**, so I wanted to check in here.A few details:- App name: Brilliant- S...\n\nHi all,I subm..."
+                  }
+                ],
+                "checked_on": "2026-12-07",
+                "verify": "unreachable"
+              }
+            ]
+          }
+        },
+        "traction_gate": []
+      }
+    ],
+    "composio": {
+      "today": {
+        "text": "Composio-managed OAuth is available for Figma, so use the managed app today. Default auth suits quick testing.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/figma.md",
+            "quote": "- **Category:** images & design\n- **Auth:** OAUTH2, API_KEY\n- **Composio-managed OAuth available?** Yes\n- **Tools:** 53\n- **Triggers:** 0\n- **Slug:** `FIGMA`\n- **Version:** 20260721_00\n\n## Frequently Asked Questions\n\n### Why can `FIGMA_EXTRACT_DESIGN_TOKENS` fail when `include_variables` is enabled?\n\n"
+          },
+          {
+            "url": "https://docs.composio.dev/toolkits/figma.md",
+            "quote": "Default Figma auth is useful for quick testing. For production traffic, use your own Figma credentials so your app controls its scopes, traffic pattern, and rate-limit exposure.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "downgraded"
+      },
+      "move_when": {
+        "text": "Composio says to use your own Figma credentials for production traffic, so your app controls its scopes, traffic pattern and rate-limit exposure.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/figma.md",
+            "quote": "Default Figma auth is useful for quick testing. For production traffic, use your own Figma credentials so your app controls its scopes, traffic pattern, and rate-limit exposure.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      "own_vs_managed": {
+        "text": "Your own app gives you control of scopes and rate-limit exposure, which Composio recommends for production. The cost is a public review with no official time. Moving off the managed app forces every user to reconnect.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/figma.md",
+            "quote": "Default Figma auth is useful for quick testing. For production traffic, use your own Figma credentials so your app controls its scopes, traffic pattern, and rate-limit exposure.\n\n"
+          },
+          {
+            "url": "https://forum.figma.com/report-a-problem-6/oauth-app-review-time-59362",
+            "quote": "Yes, we’re currently handling a high volume of submissions, which is extending review times. I don’t have an updated timeframe or queue position to sh..."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "downgraded"
+      }
+    },
+    "cost": [
+      {
+        "text": "The official Figma pages read do not mention a fee for reviewing a public OAuth app.",
+        "level": "unverified",
+        "sources": [],
+        "checked_on": "2026-12-07",
+        "verify": "no_source"
+      }
+    ],
+    "listing": [
+      {
+        "text": "Listing in the Figma Community is optional. You select the List this app on community option if you want it.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://developers.figma.com/docs/rest-api/oauth-apps/",
+            "quote": "tip\n\n   If you select **Public** and you want to publish your app to the Figma Community, select **List this app on community**. "
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "The Community flow submits your app and its listing for Figma's review, and the app appears once approved.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://help.figma.com/hc/en-us/articles/35074258201495-Publish-apps-to-the-Figma-Community",
+            "quote": "At the end of the flow, you'll submit your app and community listing for review by Figma. Once approved, your app will appear in the Figma Community.\n..."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      }
+    ],
+    "customer_approval": [],
+    "steps": [
+      {
+        "actor": "you",
+        "stage": "own_account",
+        "time": "minutes",
+        "claim": {
+          "text": "Create the app in the web console at figma.com/developers/apps and select a team or organization.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://developers.figma.com/docs/rest-api/oauth-apps/",
+              "quote": "Click **My Apps** in the top toolbar, or go to [figma.com/developers/apps](https://www.figma.com/developers/apps).\n\n"
+            },
+            {
+              "url": "https://developers.figma.com/docs/rest-api/oauth-apps/",
+              "quote": "In the upper-right corner of the page, click **Create a new app**.\n\n"
+            },
+            {
+              "url": "https://developers.figma.com/docs/rest-api/oauth-apps/",
+              "quote": "Enter a name for your OAuth app, and select a team or organization. "
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "own_account",
+        "time": "minutes",
+        "claim": {
+          "text": "Copy the Client ID and Client Secret at creation, because this is the only chance to get the secret.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://developers.figma.com/docs/rest-api/oauth-apps/",
+              "quote": "Copy the **Client ID** and **Client Secret** for your OAuth app and store them securely. This is the only opportunity you have to obtain the Client Secret. "
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "own_account",
+        "time": "minutes",
+        "claim": {
+          "text": "Add the default redirect URI from the auth fields on Composio's toolkit page on the OAuth credentials page, and confirm the Composio auth config form shows the same one.",
+          "level": "unverified",
+          "sources": [
+            {
+              "url": "https://developers.figma.com/docs/rest-api/oauth-apps/",
+              "quote": "On the **OAuth credentials** page, click **Add a redirect URL** and add one or more redirect URLs for your OAuth app.\n\n   "
+            },
+            {
+              "url": "https://developers.figma.com/docs/rest-api/oauth-apps/",
+              "quote": "The Figma REST API will only allow token exchange with the redirect URLs you specify.\n\n"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "downgraded"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "limited",
+        "time": "minutes",
+        "claim": {
+          "text": "Click Publish to make a private app available in your team or organization.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://developers.figma.com/docs/rest-api/oauth-apps/",
+              "quote": "For private OAuth apps, click the **Publish** button in the lower-right corner of the configuration modal. "
+            },
+            {
+              "url": "https://developers.figma.com/docs/rest-api/oauth-apps/",
+              "quote": "Your private OAuth app is published and available use in your team or organization.\n\n   "
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "unlimited",
+        "time": "unknown",
+        "claim": {
+          "text": "Fill in the testing instructions, logo and description, and give a reason for each scope, then publish as public.",
+          "level": "unverified",
+          "sources": [
+            {
+              "url": "https://developers.figma.com/docs/rest-api/oauth-apps/",
+              "quote": "On the **Testing instructions** page (public OAuth apps only):\n\n   1. Enter all the steps that are required for in order for the OAuth app reviewer to successfully test your application and understand its features.\n   "
+            },
+            {
+              "url": "https://developers.figma.com/docs/rest-api/oauth-apps/",
+              "quote": "Optionally, add a link to a testing video.\n   "
+            },
+            {
+              "url": "https://developers.figma.com/docs/rest-api/oauth-apps/",
+              "quote": "If necessary for working with your application, provide a free trial URL or login credentials that the OAuth app reviewer can use to access your application.\n\n"
+            },
+            {
+              "url": "https://developers.figma.com/docs/rest-api/oauth-apps/",
+              "quote": "On the **Describe your app** page, add the required logo and description for your OAuth app.\n\n"
+            },
+            {
+              "url": "https://help.figma.com/hc/en-us/articles/35074258201495-Publish-apps-to-the-Figma-Community",
+              "quote": "- For each scope, describe why your app needs access to that scope.\n\n"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "downgraded"
+        }
+      },
+      {
+        "actor": "wait",
+        "stage": "unlimited",
+        "time": "unknown",
+        "claim": {
+          "text": "Wait for Figma to approve the public app.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://developers.figma.com/docs/rest-api/oauth-apps/",
+              "quote": "- **Public** OAuth apps can be used to make requests on the behalf of any user that authorizes with your app. When you publish a public OAuth app, Figma reviews it. When Figma approves your public OAuth app, you can then start authorizing users.\n"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      }
+    ],
+    "requirements": [
+      {
+        "item": "Testing instructions page",
+        "need": "required",
+        "claim": {
+          "text": "Public apps must fill in a Testing instructions page with the steps a reviewer follows.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://developers.figma.com/docs/rest-api/oauth-apps/",
+              "quote": "On the **Testing instructions** page (public OAuth apps only):\n\n   1. Enter all the steps that are required for in order for the OAuth app reviewer to successfully test your application and understand its features.\n   "
+            },
+            {
+              "url": "https://developers.figma.com/docs/rest-api/oauth-apps/",
+              "quote": "Optionally, add a link to a testing video.\n   "
+            },
+            {
+              "url": "https://developers.figma.com/docs/rest-api/oauth-apps/",
+              "quote": "If necessary for working with your application, provide a free trial URL or login credentials that the OAuth app reviewer can use to access your application.\n\n"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "item": "Logo and description",
+        "need": "required",
+        "claim": {
+          "text": "The Describe your app page requires a logo and a description.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://developers.figma.com/docs/rest-api/oauth-apps/",
+              "quote": "On the **Describe your app** page, add the required logo and description for your OAuth app.\n\n"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "item": "Reason for each scope",
+        "need": "required",
+        "claim": {
+          "text": "When you publish through the Community flow, you must describe why your app needs each scope.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://help.figma.com/hc/en-us/articles/35074258201495-Publish-apps-to-the-Figma-Community",
+              "quote": "- For each scope, describe why your app needs access to that scope.\n\n"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      }
+    ],
+    "gotchas": [
+      {
+        "text": "Changing the configuration of a published public app requires it to be re-reviewed.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://developers.figma.com/docs/rest-api/oauth-apps/",
+            "quote": "In the case of published public apps, changes to configuration will require your OAuth app to be re-reviewed.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "Authorization codes expire after 30 seconds.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://developers.figma.com/docs/rest-api/oauth-apps/",
+            "quote": "note\n\n**Note:** Authentication codes expire **30 seconds** after being issued. You must exchange the code for an access token by calling `https://api.figma.com/v1/oauth/token` within 30 seconds of the user completing the OAuth grant. "
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "WebView access to the Figma OAuth flow is not supported. Users must use a web browser.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://developers.figma.com/docs/rest-api/oauth-apps/",
+            "quote": "important\n\n**Important:** Regardless of how you provide the URL itself, the user must access the authentication URL using a web browser, not an embedded WebView inside your application. WebView access to the Figma OAuth flow is not supported.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "Composio's toolkit page says Figma exposes the file_variables:read scope only to Enterprise organization members.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/figma.md",
+            "quote": "Figma exposes this scope only for Enterprise organization members.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      }
+    ],
+    "upcoming": [
+      {
+        "date": "unknown",
+        "claim": {
+          "text": "Apps that use the files:read or file_read scopes must switch to granular scopes. Users do not need to re-authenticate.",
+          "level": "unverified",
+          "sources": [
+            {
+              "url": "https://developers.figma.com/docs/rest-api/republish-oauth-apps",
+              "quote": "If you used the files:read or file_read scopes, you'll need to update your OAuth app to use one or more of the granular scopes. Using the granular sco..."
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "disputed"
+        }
+      },
+      {
+        "date": "November 17, 2025",
+        "claim": {
+          "text": "A third-party aggregator page (Grokipedia) says existing OAuth apps must be re-published with granular scopes by this date. This was not confirmed on an official page.",
+          "level": "unverified",
+          "sources": [],
+          "checked_on": "2026-12-07",
+          "verify": "no_source"
+        }
+      }
+    ],
+    "blockers": [
+      {
+        "text": "A Figma reply says a high volume of submissions is extending review times, and it gave no updated timeframe.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://forum.figma.com/report-a-problem-6/oauth-app-review-time-59362",
+            "quote": "Yes, we’re currently handling a high volume of submissions, which is extending review times. I don’t have an updated timeframe or queue position to sh..."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "Figma staff said in another thread that they could not provide an estimated timeframe.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://forum.figma.com/report-a-problem-6/how-long-does-figma-oauth-app-approval-usually-take-and-is-there-any-way-to-speed-up-the-review-process-53759",
+            "quote": "Unfortunately **we’re not able to provide an estimated timeframe at this stage**. "
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      }
+    ],
+    "agent_can": [
+      {
+        "text": "Token exchange and refresh can be done by API.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://developers.figma.com/docs/rest-api/oauth-apps/",
+            "quote": "To get an access token, make a `POST` request to `https://api.figma.com/v1/oauth/token`. "
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "downgraded"
+      }
+    ]
+  }
+}

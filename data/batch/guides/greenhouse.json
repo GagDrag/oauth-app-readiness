@@ -1,0 +1,520 @@
+{
+  "meta": {
+    "schema_version": 1,
+    "slug": "greenhouse",
+    "app": "Greenhouse",
+    "toolkit": "greenhouse",
+    "composio_status": "managed",
+    "badge": "agent_generated",
+    "checked_on": "2026-12-07",
+    "not_found": [
+      {
+        "section": "scopes",
+        "what": "Composio's default requested scopes and the scope tier. The toolkit page I read was truncated in the tool list and showed no scopes section.",
+        "checked": [
+          "https://docs.composio.dev/toolkits/greenhouse.md"
+        ]
+      },
+      {
+        "section": "own_account",
+        "what": "How long it takes to get own-account or sandbox access, and any limits on outside users before approval.",
+        "checked": [
+          "https://docs.composio.dev/toolkits/greenhouse.md"
+        ]
+      },
+      {
+        "section": "cost",
+        "what": "Any fee for the partner program or integration review.",
+        "checked": [
+          "https://docs.composio.dev/toolkits/greenhouse.md"
+        ]
+      },
+      {
+        "section": "unlimited",
+        "what": "Review duration and the scopes that trigger the review.",
+        "checked": [
+          "https://docs.composio.dev/toolkits/greenhouse.md"
+        ]
+      },
+      {
+        "section": "listing",
+        "what": "Whether listing in a Greenhouse marketplace is required, and Greenhouse's own partner docs, which I did not fetch (only third-party pages were read).",
+        "checked": [
+          "https://docs.composio.dev/toolkits/greenhouse.md"
+        ]
+      },
+      {
+        "section": "composio",
+        "what": "The Composio redirect URI and auth config details.",
+        "checked": [
+          "https://docs.composio.dev/toolkits/greenhouse.md"
+        ]
+      }
+    ],
+    "field_notes": [],
+    "official_domains": [
+      "developers.greenhouse.io",
+      "harvestdocs.greenhouse.io",
+      "auth.greenhouse.io",
+      "harvest.greenhouse.io",
+      "docs.composio.dev"
+    ],
+    "run": {
+      "model": "claude-sonnet-5-5",
+      "cost_usd": 0.1683413,
+      "seconds": 36.2
+    }
+  },
+  "body": {
+    "summary": {
+      "text": "A third-party guide says a multi-customer Greenhouse OAuth app needs a signed partnership agreement and a partner review, and credentials come by email from Partner Support. Review time is not given.",
+      "level": "unverified",
+      "sources": [
+        {
+          "url": "https://nango.dev/docs/api-integrations/greenhouse-harvest-partner/how-to-register-your-own-greenhouse-harvest-partner-oauth-app",
+          "quote": "You must have a signed Greenhouse partnership agreement before you can create an OAuth app. If you haven’t done so already, please fill out the integr..."
+        },
+        {
+          "url": "https://nango.dev/docs/api-integrations/greenhouse-harvest-partner/how-to-register-your-own-greenhouse-harvest-partner-oauth-app",
+          "quote": "Contact Greenhouse Partner Support via partner-support@greenhouse.io.\n"
+        },
+        {
+          "url": "https://nango.dev/docs/api-integrations/greenhouse-harvest-partner/how-to-register-your-own-greenhouse-harvest-partner-oauth-app",
+          "quote": "Greenhouse will provide you with a **Client ID** and **Client Secret**."
+        },
+        {
+          "url": "https://developers.apideck.com/apis/ats/greenhouse/configuration",
+          "quote": "You apply to the Greenhouse Integration Partner Program, pass Greenhouse's Harvest V3 integration review, request one set of OAuth credentials, and en..."
+        }
+      ],
+      "checked_on": "2026-12-07",
+      "verify": "downgraded"
+    },
+    "tracks": [
+      {
+        "name": "Partner OAuth app for many Greenhouse customers (Harvest v3, Authorization Code)",
+        "scopes": [],
+        "difficulty": "partner_gated",
+        "cost_to_unlimited": "unknown",
+        "stages": {
+          "own_account": {
+            "band": "unknown",
+            "time": {
+              "text": "unknown",
+              "level": "unverified",
+              "sources": [],
+              "checked_on": "2026-12-07",
+              "verify": "no_source"
+            },
+            "conditions": []
+          },
+          "limited": {
+            "band": "not_applicable",
+            "time": {
+              "text": "A third-party source says no outside-user stage exists before the partner agreement and review.",
+              "level": "community",
+              "sources": [
+                {
+                  "url": "https://developers.apideck.com/apis/ats/greenhouse/overview",
+                  "quote": "**Partnership Required**: Yes(Required — apply through the Greenhouse Integration Partner Program. There is no self-service developer signup.)\n"
+                }
+              ],
+              "checked_on": "2026-12-07",
+              "verify": "unreachable"
+            },
+            "conditions": []
+          },
+          "unlimited": {
+            "band": "unknown",
+            "time": {
+              "text": "unknown",
+              "level": "unverified",
+              "sources": [],
+              "checked_on": "2026-12-07",
+              "verify": "no_source"
+            },
+            "conditions": [
+              {
+                "text": "A third-party source says you must apply to the Integration Partner Program, pass the Harvest V3 integration review, then request credentials.",
+                "level": "community",
+                "sources": [
+                  {
+                    "url": "https://developers.apideck.com/apis/ats/greenhouse/configuration",
+                    "quote": "You apply to the Greenhouse Integration Partner Program, pass Greenhouse's Harvest V3 integration review, request one set of OAuth credentials, and en..."
+                  }
+                ],
+                "checked_on": "2026-12-07",
+                "verify": "confirmed"
+              },
+              {
+                "text": "A third-party source says you must be able to sign the Partnership Agreement and the API Agreement.",
+                "level": "community",
+                "sources": [
+                  {
+                    "url": "https://developers.apideck.com/apis/ats/greenhouse/configuration",
+                    "quote": "- The ability to sign Greenhouse's Partnership Agreement and its API Agreement.\n\n"
+                  }
+                ],
+                "checked_on": "2026-12-07",
+                "verify": "confirmed"
+              }
+            ]
+          }
+        },
+        "traction_gate": []
+      },
+      {
+        "name": "Customer-owned custom integration (Harvest v3, Client Credentials)",
+        "scopes": [],
+        "difficulty": "self_serve",
+        "cost_to_unlimited": "unknown",
+        "stages": {
+          "own_account": {
+            "band": "unknown",
+            "time": {
+              "text": "unknown",
+              "level": "unverified",
+              "sources": [],
+              "checked_on": "2026-12-07",
+              "verify": "no_source"
+            },
+            "conditions": [
+              {
+                "text": "A third-party guide says an admin creates it in the Greenhouse Dev Center under API Credentials with type Harvest V3 (OAuth).",
+                "level": "unverified",
+                "sources": [
+                  {
+                    "url": "https://www.scalekit.com/blog/greenhouse-mcp-vs-api",
+                    "quote": "v3 uses OAuth 2.0: ^Client Credentials for custom integrations an admin creates in Dev Center, and ^**Authorization Code for partner apps**, where acc..."
+                  },
+                  {
+                    "url": "https://clonepartner.com/blog/migrating-off-greenhouse-harvest-api-v3-export-ats-migration-guide",
+                    "quote": "For a custom integration, an admin opens **API Credentials**, creates new credentials of type \"Harvest V3 (OAuth)\", configures scopes, and receives a ..."
+                  }
+                ],
+                "checked_on": "2026-12-07",
+                "verify": "downgraded"
+              }
+            ]
+          },
+          "limited": {
+            "band": "not_applicable",
+            "time": {
+              "text": "Not applicable: this path is for one organisation's own integration.",
+              "level": "unverified",
+              "sources": [
+                {
+                  "url": "https://developers.apideck.com/apis/ats/greenhouse/configuration",
+                  "quote": "Greenhouse's self-service Dev Center issues credentials only for an organization's own custom integrations (the Client Credentials grant, which is not..."
+                }
+              ],
+              "checked_on": "2026-12-07",
+              "verify": "downgraded"
+            },
+            "conditions": []
+          },
+          "unlimited": {
+            "band": "not_applicable",
+            "time": {
+              "text": "Not applicable: a third-party source says a multi-customer partner client cannot be self-registered in the Dev Center.",
+              "level": "community",
+              "sources": [
+                {
+                  "url": "https://developers.apideck.com/apis/ats/greenhouse/configuration",
+                  "quote": "Greenhouse's self-service Dev Center issues credentials only for an organization's own custom integrations (the Client Credentials grant, which is not..."
+                }
+              ],
+              "checked_on": "2026-12-07",
+              "verify": "confirmed"
+            },
+            "conditions": []
+          }
+        },
+        "traction_gate": []
+      }
+    ],
+    "composio": {
+      "today": {
+        "text": "Use the Composio-managed OAuth app for Greenhouse today. Composio says it is available.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/greenhouse.md",
+            "quote": "---\ncanonical_url: \"https://docs.composio.dev/toolkits/greenhouse\"\nmarkdown_url: \"https://docs.composio.dev/toolkits/greenhouse.md\"\nproduct: \"platform\"\nversion: null\nlast_updated: null\n---\n\n# Greenhouse\n\nApplicant tracking and recruiting software to optimize your entire recruiting process\n\n- **Category:** hr talent & recruitment\n- **Auth:** S2S_OAUTH2, OAUTH2\n- **Composio-managed OAuth available?"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "downgraded"
+      },
+      "move_when": {
+        "text": "Move to your own app once Greenhouse has issued you partner credentials. A third-party source says that needs the partner agreement and review.",
+        "level": "community",
+        "sources": [
+          {
+            "url": "https://developers.apideck.com/apis/ats/greenhouse/configuration",
+            "quote": "You apply to the Greenhouse Integration Partner Program, pass Greenhouse's Harvest V3 integration review, request one set of OAuth credentials, and en..."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      "own_vs_managed": {
+        "text": "Your own app is not clearly better until it is approved. Moving off the managed app forces every user to reconnect.",
+        "level": "unverified",
+        "sources": [],
+        "checked_on": "2026-12-07",
+        "verify": "no_source"
+      }
+    },
+    "cost": [],
+    "listing": [],
+    "customer_approval": [
+      {
+        "text": "A third-party source says Harvest list endpoints need a Site Admin's authorization, and list calls with a non-Site Admin token return HTTP 403.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://www.scalekit.com/blog/greenhouse-mcp-vs-api",
+            "quote": "Greenhouse states that all Harvest list endpoints require authorization by a user with Site Admin privileges, and list calls with a non-Site Admin tok..."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "downgraded"
+      }
+    ],
+    "steps": [
+      {
+        "actor": "you",
+        "stage": "own_account",
+        "time": "unknown",
+        "claim": {
+          "text": "Fill out the integration request form to start the partner process, per a third-party guide.",
+          "level": "community",
+          "sources": [
+            {
+              "url": "https://nango.dev/docs/api-integrations/greenhouse-harvest-partner/how-to-register-your-own-greenhouse-harvest-partner-oauth-app",
+              "quote": "You must have a signed Greenhouse partnership agreement before you can create an OAuth app. If you haven’t done so already, please fill out the integr..."
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "actor": "wait",
+        "stage": "unlimited",
+        "time": "unknown",
+        "claim": {
+          "text": "A third-party source says you apply to the Integration Partner Program and pass the Harvest V3 integration review.",
+          "level": "community",
+          "sources": [
+            {
+              "url": "https://developers.apideck.com/apis/ats/greenhouse/configuration",
+              "quote": "You apply to the Greenhouse Integration Partner Program, pass Greenhouse's Harvest V3 integration review, request one set of OAuth credentials, and en..."
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "unlimited",
+        "time": "unknown",
+        "claim": {
+          "text": "A third-party guide says you email Greenhouse Partner Support to get the Client ID and Client Secret.",
+          "level": "community",
+          "sources": [
+            {
+              "url": "https://nango.dev/docs/api-integrations/greenhouse-harvest-partner/how-to-register-your-own-greenhouse-harvest-partner-oauth-app",
+              "quote": "Contact Greenhouse Partner Support via partner-support@greenhouse.io.\n"
+            },
+            {
+              "url": "https://nango.dev/docs/api-integrations/greenhouse-harvest-partner/how-to-register-your-own-greenhouse-harvest-partner-oauth-app",
+              "quote": "Greenhouse will provide you with a **Client ID** and **Client Secret**."
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "actor": "agent",
+        "stage": "unlimited",
+        "time": "unknown",
+        "claim": {
+          "text": "Once credentials exist, a third-party source says tokens come from a server-to-server POST to Greenhouse's token endpoint.",
+          "level": "unverified",
+          "sources": [
+            {
+              "url": "https://clonepartner.com/blog/migrating-off-greenhouse-harvest-api-v3-export-ats-migration-guide",
+              "quote": "Your script sends those as HTTP Basic credentials to https://auth.greenhouse.io/token with grant_type=client_credentials and gets back a JWT bearer to..."
+            },
+            {
+              "url": "https://nango.dev/docs/api-integrations/greenhouse-harvest-partner/how-to-register-your-own-greenhouse-harvest-partner-oauth-app",
+              "quote": "Contact Greenhouse Partner Support via partner-support@greenhouse.io.\n"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "downgraded"
+        }
+      }
+    ],
+    "requirements": [
+      {
+        "item": "Signed partnership agreement",
+        "need": "required",
+        "claim": {
+          "text": "A third-party guide says you need a signed Greenhouse partnership agreement.",
+          "level": "community",
+          "sources": [
+            {
+              "url": "https://nango.dev/docs/api-integrations/greenhouse-harvest-partner/how-to-register-your-own-greenhouse-harvest-partner-oauth-app",
+              "quote": "You must have a signed Greenhouse partnership agreement before you can create an OAuth app. If you haven’t done so already, please fill out the integr..."
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "item": "Partnership Agreement and API Agreement",
+        "need": "required",
+        "claim": {
+          "text": "A third-party source says you must be able to sign both agreements.",
+          "level": "community",
+          "sources": [
+            {
+              "url": "https://developers.apideck.com/apis/ats/greenhouse/configuration",
+              "quote": "- The ability to sign Greenhouse's Partnership Agreement and its API Agreement.\n\n"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "item": "Request details: integration name, environment, scopes, redirect URI, 128x128 logo",
+        "need": "required",
+        "claim": {
+          "text": "A third-party guide says the request to Partner Support must include these.",
+          "level": "community",
+          "sources": [
+            {
+              "url": "https://nango.dev/docs/api-integrations/greenhouse-harvest-partner/how-to-register-your-own-greenhouse-harvest-partner-oauth-app",
+              "quote": "Provide the following information:\n  - **Integration Name**: What is your product/integration called?\n  - **Environment**: Is this for testing (only y..."
+            },
+            {
+              "url": "https://nango.dev/docs/api-integrations/greenhouse-harvest-partner/how-to-register-your-own-greenhouse-harvest-partner-oauth-app",
+              "quote": "- **Redirect URI**: The URL where you handle the authorization code callback: https://api.nango.dev/oauth/callback\n  - **Logo**: Provide a 128x128 log..."
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      }
+    ],
+    "gotchas": [
+      {
+        "text": "A third-party source says credentials come with a fixed set of scopes and redirect URIs registered for your Client ID. Another says Partner Support handles scope changes.",
+        "level": "community",
+        "sources": [
+          {
+            "url": "https://developers.apideck.com/apis/ats/greenhouse/configuration",
+            "quote": "**You apply to the Greenhouse Integration Partner Program, pass Greenhouse's Harvest V3 integration**…\n\n# How to obtain OAuth credentials for Greenhou..."
+          },
+          {
+            "url": "https://www.scalekit.com/blog/greenhouse-mcp-vs-api",
+            "quote": "Harvest partner OAuth requires a signed Greenhouse partnership agreement: you submit Greenhouse's integration request form, and Greenhouse Partner Sup..."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "A third-party source says partner apps serving many customers must use the Authorization Code flow, with access tokens lasting 1 hour and refresh tokens expiring after 24 hours unused.",
+        "level": "community",
+        "sources": [
+          {
+            "url": "https://www.scalekit.com/blog/greenhouse-mcp-vs-api",
+            "quote": "v3 uses OAuth 2.0: ^Client Credentials for custom integrations an admin creates in Dev Center, and ^**Authorization Code for partner apps**, where acc..."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "Use the default redirect URI from the auth fields on Composio's toolkit page, and confirm the auth config form shows the same one.",
+        "level": "unverified",
+        "sources": [],
+        "checked_on": "2026-12-07",
+        "verify": "no_source"
+      }
+    ],
+    "upcoming": [
+      {
+        "date": "August 31, 2026",
+        "claim": {
+          "text": "Third-party sources say Greenhouse removed Harvest v1/v2 and their API keys on this date, so new builds need Harvest v3 OAuth.",
+          "level": "community",
+          "sources": [
+            {
+              "url": "https://www.scalekit.com/blog/greenhouse-mcp-vs-api",
+              "quote": "# Greenhouse MCP vs Greenhouse API for AI Agents (2026)\n\nGreenhouse set August 31, 2026 as the removal date for Harvest v1/v2 and their Basic-auth API..."
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "unreachable"
+        }
+      }
+    ],
+    "blockers": [
+      {
+        "text": "A third-party source says a multi-customer partner OAuth client cannot be self-registered.",
+        "level": "community",
+        "sources": [
+          {
+            "url": "https://developers.apideck.com/apis/ats/greenhouse/configuration",
+            "quote": "Greenhouse's self-service Dev Center issues credentials only for an organization's own custom integrations (the Client Credentials grant, which is not..."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "A third-party guide says getting partner credentials is a human, email-based process.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://clonepartner.com/blog/migrating-off-greenhouse-harvest-api-v3-export-ats-migration-guide",
+            "quote": "Your script sends those as HTTP Basic credentials to https://auth.greenhouse.io/token with grant_type=client_credentials and gets back a JWT bearer to..."
+          },
+          {
+            "url": "https://nango.dev/docs/api-integrations/greenhouse-harvest-partner/how-to-register-your-own-greenhouse-harvest-partner-oauth-app",
+            "quote": "Contact Greenhouse Partner Support via partner-support@greenhouse.io.\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "downgraded"
+      }
+    ],
+    "agent_can": [
+      {
+        "text": "Once credentials exist, a third-party source says an agent can fetch tokens with a server-to-server POST to the token endpoint.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://clonepartner.com/blog/migrating-off-greenhouse-harvest-api-v3-export-ats-migration-guide",
+            "quote": "Your script sends those as HTTP Basic credentials to https://auth.greenhouse.io/token with grant_type=client_credentials and gets back a JWT bearer to..."
+          },
+          {
+            "url": "https://nango.dev/docs/api-integrations/greenhouse-harvest-partner/how-to-register-your-own-greenhouse-harvest-partner-oauth-app",
+            "quote": "Contact Greenhouse Partner Support via partner-support@greenhouse.io.\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "downgraded"
+      }
+    ]
+  }
+}

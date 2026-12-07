@@ -1,0 +1,540 @@
+{
+  "meta": {
+    "schema_version": 1,
+    "slug": "airtable",
+    "app": "Airtable",
+    "toolkit": "airtable",
+    "composio_status": "managed",
+    "badge": "agent_generated",
+    "checked_on": "2026-12-07",
+    "not_found": [
+      {
+        "section": "own_account",
+        "what": "Time from start to a working own-account app, and any plan or role required to register an integration",
+        "checked": [
+          "https://airtable.com/developers/web/guides/oauth-integrations"
+        ]
+      },
+      {
+        "section": "unlimited",
+        "what": "Any official Airtable security review, verification, cost or review time for production, and any traction gate (installs or customers)",
+        "checked": [
+          "https://airtable.com/developers/web/guides/oauth-integrations"
+        ]
+      },
+      {
+        "section": "listing",
+        "what": "Whether listing in a marketplace is required for OAuth integrations",
+        "checked": [
+          "https://airtable.com/developers/web/guides/oauth-integrations",
+          "https://support.airtable.com/docs/settings-airtable-admin-panel"
+        ]
+      },
+      {
+        "section": "scopes",
+        "what": "Which tier Composio's default scopes fall in, and the official scopes reference (not fetchable because the URL had not appeared in results)",
+        "checked": [
+          "https://airtable.com/developers/web/api/scopes",
+          "https://docs.composio.dev/toolkits/airtable.md"
+        ]
+      },
+      {
+        "section": "upcoming",
+        "what": "Dated upcoming changes to Airtable OAuth",
+        "checked": [
+          "https://airtable.com/developers/web/guides/oauth-integrations"
+        ]
+      },
+      {
+        "section": "requirements",
+        "what": "Domain verification, business verification or video requirements",
+        "checked": [
+          "https://airtable.com/developers/web/guides/oauth-integrations"
+        ]
+      },
+      {
+        "section": "agent_can",
+        "what": "An official API or CLI for registering OAuth integrations",
+        "checked": [
+          "https://airtable.com/developers/web/guides/oauth-integrations"
+        ]
+      }
+    ],
+    "field_notes": [],
+    "official_domains": [
+      "airtable.com",
+      "support.airtable.com",
+      "docs.composio.dev"
+    ],
+    "run": {
+      "model": "claude-sonnet-5-5",
+      "cost_usd": 0.1772485,
+      "seconds": 36.3
+    }
+  },
+  "body": {
+    "summary": {
+      "text": "Airtable's docs state one gate: set the privacy policy and terms of service URLs, and then other users can authorize. No provider review is described.",
+      "level": "unverified",
+      "sources": [
+        {
+          "url": "https://airtable.com/developers/web/guides/oauth-integrations",
+          "quote": "Most properties are optional, but note that the Privacy policy URL and Terms of service URL must be provided before sharing your\nOAuth integration with other users - if you have not provided them, other users will not be able to authorize your integration.\n\n"
+        },
+        {
+          "url": "https://airtable.com/developers/web/guides/oauth-integrations",
+          "quote": "## Distributing your integration\n\nAfter your integration has been built, the last step is to add a support email, privacy policy, and terms of service to your\nintegration (via the management page at [/create/oauth](https://airtable.com/create/oauth)). This will enable\nother users to authorize your integration.\n"
+        }
+      ],
+      "checked_on": "2026-12-07",
+      "verify": "downgraded"
+    },
+    "tracks": [
+      {
+        "name": "Multi-user OAuth integration (Composio default scopes)",
+        "scopes": [
+          "data.records:read",
+          "data.records:write",
+          "data.recordComments:read",
+          "data.recordComments:write",
+          "schema.bases:read",
+          "schema.bases:write",
+          "user.email:read"
+        ],
+        "difficulty": "self_serve",
+        "cost_to_unlimited": "none",
+        "stages": {
+          "own_account": {
+            "band": "minutes",
+            "time": {
+              "text": "No review: you register the integration yourself with a name and redirect URL",
+              "level": "unverified",
+              "sources": [
+                {
+                  "url": "https://airtable.com/developers/web/guides/oauth-integrations",
+                  "quote": "## Registering a new integration\n\nYou can access the OAuth integrations panel at [/create/oauth](https://airtable.com/create/oauth). "
+                },
+                {
+                  "url": "https://airtable.com/developers/web/guides/oauth-integrations",
+                  "quote": "Give your integration a unique name and register a valid redirect URL and click ‘Register integration’. You will be able\nto change these later. "
+                }
+              ],
+              "checked_on": "2026-12-07",
+              "verify": "downgraded"
+            },
+            "conditions": []
+          },
+          "limited": {
+            "band": "not_applicable",
+            "time": {
+              "text": "The official docs describe no capped or throttled stage for outside users",
+              "level": "unverified",
+              "sources": [
+                {
+                  "url": "https://airtable.com/developers/web/guides/oauth-integrations",
+                  "quote": "Most properties are optional, but note that the Privacy policy URL and Terms of service URL must be provided before sharing your\nOAuth integration with other users - if you have not provided them, other users will not be able to authorize your integration.\n\n"
+                }
+              ],
+              "checked_on": "2026-12-07",
+              "verify": "downgraded"
+            },
+            "conditions": []
+          },
+          "unlimited": {
+            "band": "minutes",
+            "time": {
+              "text": "No review: other users can authorize once you add the privacy policy and terms of service URLs",
+              "level": "unverified",
+              "sources": [
+                {
+                  "url": "https://airtable.com/developers/web/guides/oauth-integrations",
+                  "quote": "## Distributing your integration\n\nAfter your integration has been built, the last step is to add a support email, privacy policy, and terms of service to your\nintegration (via the management page at [/create/oauth](https://airtable.com/create/oauth)). This will enable\nother users to authorize your integration.\n"
+                },
+                {
+                  "url": "https://airtable.com/developers/web/guides/oauth-integrations",
+                  "quote": "Most properties are optional, but note that the Privacy policy URL and Terms of service URL must be provided before sharing your\nOAuth integration with other users - if you have not provided them, other users will not be able to authorize your integration.\n\n"
+                }
+              ],
+              "checked_on": "2026-12-07",
+              "verify": "downgraded"
+            },
+            "conditions": []
+          }
+        },
+        "traction_gate": []
+      }
+    ],
+    "composio": {
+      "today": {
+        "text": "Composio offers a managed OAuth app for Airtable, so you can use it today.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/airtable.md",
+            "quote": "---\ncanonical_url: \"https://docs.composio.dev/toolkits/airtable\"\nmarkdown_url: \"https://docs.composio.dev/toolkits/airtable.md\"\nproduct: \"platform\"\nversion: null\nlast_updated: null\n---\n\n# Airtable\n\nAirtable merges spreadsheet functionality with database power, enabling teams to organize projects, track tasks, and collaborate through customizable views, automation, and integrations for data management\n\n- **Category:** productivity\n- **Auth:** OAUTH2, API_KEY\n- **Composio-managed OAuth available?"
+          },
+          {
+            "url": "https://docs.composio.dev/toolkits/airtable.md",
+            "quote": "Use your own Airtable OAuth integration when you want users to see your app's name on the consent screen and control the credentials yourself.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      "move_when": {
+        "text": "Move to your own Airtable OAuth integration when you want users to see your app's name on the consent screen.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/airtable.md",
+            "quote": "---\ncanonical_url: \"https://docs.composio.dev/toolkits/airtable\"\nmarkdown_url: \"https://docs.composio.dev/toolkits/airtable.md\"\nproduct: \"platform\"\nversion: null\nlast_updated: null\n---\n\n# Airtable\n\nAirtable merges spreadsheet functionality with database power, enabling teams to organize projects, track tasks, and collaborate through customizable views, automation, and integrations for data management\n\n- **Category:** productivity\n- **Auth:** OAUTH2, API_KEY\n- **Composio-managed OAuth available?"
+          },
+          {
+            "url": "https://docs.composio.dev/toolkits/airtable.md",
+            "quote": "Use your own Airtable OAuth integration when you want users to see your app's name on the consent screen and control the credentials yourself.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      "own_vs_managed": {
+        "text": "Your own app shows your name on the consent screen, which the managed app does not. Moving off the managed app forces every user to reconnect.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/airtable.md",
+            "quote": "---\ncanonical_url: \"https://docs.composio.dev/toolkits/airtable\"\nmarkdown_url: \"https://docs.composio.dev/toolkits/airtable.md\"\nproduct: \"platform\"\nversion: null\nlast_updated: null\n---\n\n# Airtable\n\nAirtable merges spreadsheet functionality with database power, enabling teams to organize projects, track tasks, and collaborate through customizable views, automation, and integrations for data management\n\n- **Category:** productivity\n- **Auth:** OAUTH2, API_KEY\n- **Composio-managed OAuth available?"
+          },
+          {
+            "url": "https://docs.composio.dev/toolkits/airtable.md",
+            "quote": "Use your own Airtable OAuth integration when you want users to see your app's name on the consent screen and control the credentials yourself.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "downgraded"
+      }
+    },
+    "cost": [],
+    "listing": [],
+    "customer_approval": [
+      {
+        "text": "On Enterprise plans, an admin can turn on \"Block API access for third-party integrations\", which stops OAuth apps that are not on the organization's allowlist.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://support.airtable.com/articles/9656884884-settings-airtable-admin-panel&gsessionid=LHGnPPt3EQFnqeAHS73sa2Oeh6u-wKYdWV4FPx2g5xrRDhkw1pofTw",
+            "quote": "- **Block API access for third-party integrations** - Turn on/off guests and external users from granting third-party services that aren't on the allo..."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "The customer's admin adds your app to the allowlist using the app's Client ID.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://learn.microsoft.com/en-us/microsoft-365/copilot/connectors/airtable-admin-setup",
+            "quote": "Enter the **Client ID** of the integration you registered.\n\n"
+          },
+          {
+            "url": "https://learn.microsoft.com/en-us/microsoft-365/copilot/connectors/airtable-admin-setup",
+            "quote": "Select the **Development** tab, and then select **Third party integration allowlist**.\n\nSelect **Allow integration**."
+          },
+          {
+            "url": "https://support.airtable.com/articles/9897799762-using-the-airtable-mcp-server",
+            "quote": "Navigate to Admin Panel > Settings > Integrations & development > Third party integration allowlist.\n\nClick \\*\\*Allow integration\\*\\*.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "A Microsoft doc says Airtable Enterprise accounts block third-party OAuth integrations by default.",
+        "level": "community",
+        "sources": [
+          {
+            "url": "https://learn.microsoft.com/en-us/microsoft-365/copilot/connectors/airtable-admin-setup",
+            "quote": "### Allowlist the OAuth integration\nAirtable Enterprise accounts block third-party OAuth integrations by default. "
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      }
+    ],
+    "steps": [
+      {
+        "actor": "you",
+        "stage": "own_account",
+        "time": "minutes",
+        "claim": {
+          "text": "Register the OAuth integration in the Airtable developer hub with a unique name and a redirect URL.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://airtable.com/developers/web/guides/oauth-integrations",
+              "quote": "## Registering a new integration\n\nYou can access the OAuth integrations panel at [/create/oauth](https://airtable.com/create/oauth). "
+            },
+            {
+              "url": "https://airtable.com/developers/web/guides/oauth-integrations",
+              "quote": "Give your integration a unique name and register a valid redirect URL and click ‘Register integration’. You will be able\nto change these later. "
+            },
+            {
+              "url": "https://docs.composio.dev/toolkits/airtable.md",
+              "quote": "Sign in to Airtable and open the [Airtable developer hub](https://airtable.com/developers/web/api).\n"
+            },
+            {
+              "url": "https://docs.composio.dev/toolkits/airtable.md",
+              "quote": "Save the integration and copy the **Client ID** and **Client Secret**.\n\n"
+            },
+            {
+              "url": "https://docs.composio.dev/toolkits/airtable.md",
+              "quote": "In the Composio dashboard, go to **Auth Configs**, click **Create Auth Config**, and select **Airtable**.\n"
+            },
+            {
+              "url": "https://docs.composio.dev/toolkits/airtable.md",
+              "quote": "Set the authentication type to **OAuth2** and choose **Use your own developer authentication**.\n\n   "
+            },
+            {
+              "url": "https://docs.composio.dev/toolkits/airtable.md",
+              "quote": "Paste the **Client ID** and **Client Secret**, then click **Create Airtable Auth Config**.\n"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "own_account",
+        "time": "minutes",
+        "claim": {
+          "text": "Use the default redirect URI from the auth fields on Composio's toolkit page and confirm the auth config form shows the same one.",
+          "level": "unverified",
+          "sources": [],
+          "checked_on": "2026-12-07",
+          "verify": "no_source"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "unlimited",
+        "time": "minutes",
+        "claim": {
+          "text": "Add the privacy policy and terms of service URLs so other users can authorize.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://airtable.com/developers/web/guides/oauth-integrations",
+              "quote": "## Distributing your integration\n\nAfter your integration has been built, the last step is to add a support email, privacy policy, and terms of service to your\nintegration (via the management page at [/create/oauth](https://airtable.com/create/oauth)). This will enable\nother users to authorize your integration.\n"
+            },
+            {
+              "url": "https://airtable.com/developers/web/guides/oauth-integrations",
+              "quote": "Most properties are optional, but note that the Privacy policy URL and Terms of service URL must be provided before sharing your\nOAuth integration with other users - if you have not provided them, other users will not be able to authorize your integration.\n\n"
+            },
+            {
+              "url": "https://airtable.com/developers/web/guides/oauth-integrations",
+              "quote": "|\n| Privacy policy URL (required to share integration)   | Your service's privacy policy.                                                                                                                    |\n| Terms of service URL (required to share integration) | Your service's TOS.                                                                                                                               "
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "unlimited",
+        "time": "minutes",
+        "claim": {
+          "text": "Copy the Client ID and Client Secret, then create an auth config in the Composio dashboard with your own credentials.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://docs.composio.dev/toolkits/airtable.md",
+              "quote": "Sign in to Airtable and open the [Airtable developer hub](https://airtable.com/developers/web/api).\n"
+            },
+            {
+              "url": "https://docs.composio.dev/toolkits/airtable.md",
+              "quote": "Save the integration and copy the **Client ID** and **Client Secret**.\n\n"
+            },
+            {
+              "url": "https://docs.composio.dev/toolkits/airtable.md",
+              "quote": "In the Composio dashboard, go to **Auth Configs**, click **Create Auth Config**, and select **Airtable**.\n"
+            },
+            {
+              "url": "https://docs.composio.dev/toolkits/airtable.md",
+              "quote": "Set the authentication type to **OAuth2** and choose **Use your own developer authentication**.\n\n   "
+            },
+            {
+              "url": "https://docs.composio.dev/toolkits/airtable.md",
+              "quote": "Paste the **Client ID** and **Client Secret**, then click **Create Airtable Auth Config**.\n"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      }
+    ],
+    "requirements": [
+      {
+        "item": "Privacy policy URL and Terms of service URL",
+        "need": "required",
+        "claim": {
+          "text": "They are marked as required to share the integration, and users who try to authorize without them cannot.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://airtable.com/developers/web/guides/oauth-integrations",
+              "quote": "Most properties are optional, but note that the Privacy policy URL and Terms of service URL must be provided before sharing your\nOAuth integration with other users - if you have not provided them, other users will not be able to authorize your integration.\n\n"
+            },
+            {
+              "url": "https://airtable.com/developers/web/guides/oauth-integrations",
+              "quote": "|\n| Privacy policy URL (required to share integration)   | Your service's privacy policy.                                                                                                                    |\n| Terms of service URL (required to share integration) | Your service's TOS.                                                                                                                               "
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "item": "Name, redirect URI and scopes",
+        "need": "required",
+        "claim": {
+          "text": "These are the core fields.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://airtable.com/developers/web/guides/oauth-integrations",
+              "quote": "| Property                                             | Description                                                                                                                                       |\n| ---------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |\n| Name                                                 | The name of your integration.                                                                                                                     |\n| OAuth redirect URI                                   | A URI you control for use in the OAuth authorization flow. See the [reference documentation](https://airtable.com/developers/web/api/oauth-reference#redirect-uri) for more details. |\n| Permission scopes                                    | The actions that your integration can take on behalf of a user. See the [Scopes reference](https://airtable.com/developers/web/api/scopes) for a full list of possible scopes.       |\n| Tagline (optional)                                   | A brief description of what your integration does.                                                                                                |\n| Homepage URL (optional)                              | URL of your website or homepage.                                                                                                                  |\n| Logo (optional)                                      | Your logo. Visible to users when authorizing your integration.                                                                                    |\n| Support email (optional)                             | A support email where users may reach you.                                                                                                        "
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "item": "Tagline, homepage, logo and support email",
+        "need": "not_required",
+        "claim": {
+          "text": "These fields are optional.",
+          "level": "unverified",
+          "sources": [
+            {
+              "url": "https://airtable.com/developers/web/guides/oauth-integrations",
+              "quote": "| Property                                             | Description                                                                                                                                       |\n| ---------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |\n| Name                                                 | The name of your integration.                                                                                                                     |\n| OAuth redirect URI                                   | A URI you control for use in the OAuth authorization flow. See the [reference documentation](https://airtable.com/developers/web/api/oauth-reference#redirect-uri) for more details. |\n| Permission scopes                                    | The actions that your integration can take on behalf of a user. See the [Scopes reference](https://airtable.com/developers/web/api/scopes) for a full list of possible scopes.       |\n| Tagline (optional)                                   | A brief description of what your integration does.                                                                                                |\n| Homepage URL (optional)                              | URL of your website or homepage.                                                                                                                  |\n| Logo (optional)                                      | Your logo. Visible to users when authorizing your integration.                                                                                    |\n| Support email (optional)                             | A support email where users may reach you.                                                                                                        "
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "downgraded"
+        }
+      },
+      {
+        "item": "Client secret",
+        "need": "depends",
+        "claim": {
+          "text": "The client secret is optional but should be generated if token requests come from a server.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://airtable.com/developers/web/guides/oauth-integrations",
+              "quote": "### Updating your client secret\n\nA client secret is an optional private key that authenticates your integration when requesting an OAuth token. You\n**should** generate a client secret if you will be issuing token requests from a server.\n\n"
+            },
+            {
+              "url": "https://airtable.com/developers/web/guides/oauth-integrations",
+              "quote": "Note that the client secret is **not recoverable**,\nas Airtable does not store a copy of your client secret. "
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      }
+    ],
+    "gotchas": [
+      {
+        "text": "Airtable does not store a copy of the client secret, so it cannot be recovered.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://airtable.com/developers/web/guides/oauth-integrations",
+            "quote": "### Updating your client secret\n\nA client secret is an optional private key that authenticates your integration when requesting an OAuth token. You\n**should** generate a client secret if you will be issuing token requests from a server.\n\n"
+          },
+          {
+            "url": "https://airtable.com/developers/web/guides/oauth-integrations",
+            "quote": "Note that the client secret is **not recoverable**,\nas Airtable does not store a copy of your client secret. "
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "Generating a client secret can break existing authorization requests until they start sending the secret.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://airtable.com/developers/web/guides/oauth-integrations",
+            "quote": "Note that generating a client secret is potentially a breaking change: if you are already sending existing authorization\nrequests, they will fail until you start sending this client secret. "
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "A third-party tutorial says Airtable requires PKCE for every client, confidential or not.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://basebrainers.com/tutorials/airtable-api-quickstart-pats-oauth",
+            "quote": "Airtable uses the standard authorization-code flow and **requires PKCE** for every client, confidential or not."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "downgraded"
+      },
+      {
+        "text": "The token only reaches the endpoints matching its granted scopes and the bases the user granted, and these can change at any time.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://airtable.com/developers/web/guides/oauth-integrations",
+            "quote": "The token will only be able to access endpoints corresponding to the scopes granted to it, and the bases that the user\nhas granted to it. These may change at any time (e.g. the user could add an additional base, or revoke access to one).\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      }
+    ],
+    "upcoming": [],
+    "blockers": [
+      {
+        "text": "\"Block MCP access\" is a separate admin setting, and it takes precedence over the allowlist for MCP clients.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://airtable.com/developers/agents/mcp/controls",
+            "quote": "Note that \"Block MCP access\" takes precedence: while it's enabled, MCP clients are blocked even if their client ID is on the allowlist."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      }
+    ],
+    "agent_can": [
+      {
+        "text": "The official guide describes registering the integration only through the web panel, so a human does that step.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://airtable.com/developers/web/guides/oauth-integrations",
+            "quote": "## Registering a new integration\n\nYou can access the OAuth integrations panel at [/create/oauth](https://airtable.com/create/oauth). "
+          },
+          {
+            "url": "https://airtable.com/developers/web/guides/oauth-integrations",
+            "quote": "## Distributing your integration\n\nAfter your integration has been built, the last step is to add a support email, privacy policy, and terms of service to your\nintegration (via the management page at [/create/oauth](https://airtable.com/create/oauth)). "
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "downgraded"
+      }
+    ]
+  }
+}

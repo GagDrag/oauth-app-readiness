@@ -1,0 +1,376 @@
+{
+  "meta": {
+    "schema_version": 1,
+    "slug": "azure_devops",
+    "app": "Azure DevOps",
+    "toolkit": "azure_devops",
+    "composio_status": "own_app_needed",
+    "badge": "agent_generated",
+    "checked_on": "2026-12-07",
+    "not_found": [
+      {
+        "section": "composio",
+        "what": "Default scopes Composio requests for Azure DevOps. The fetched page was cut off in the tool list and showed no auth config section.",
+        "checked": [
+          "https://docs.composio.dev/toolkits/azure_devops.md"
+        ]
+      },
+      {
+        "section": "own_account",
+        "what": "How long it takes to open own_account access, and which steps are needed. The pages I read did not give timings.",
+        "checked": [
+          "https://learn.microsoft.com/en-us/azure/devops/integrate/get-started/authentication/entra-oauth?view=azure-devops",
+          "https://learn.microsoft.com/en-us/azure/devops/integrate/get-started/authentication/oauth?view=azure-devops"
+        ]
+      },
+      {
+        "section": "limited",
+        "what": "Whether outside-tenant users are capped or throttled for Azure DevOps Entra apps.",
+        "checked": [
+          "https://learn.microsoft.com/en-us/azure/devops/integrate/get-started/authentication/entra-oauth?view=azure-devops"
+        ]
+      },
+      {
+        "section": "unlimited",
+        "what": "The review, publisher verification or security assessment needed for unlimited access, including cost and duration. The pages read named no Azure DevOps-specific gate.",
+        "checked": [
+          "https://learn.microsoft.com/en-us/azure/devops/integrate/get-started/authentication/entra-oauth?view=azure-devops"
+        ]
+      },
+      {
+        "section": "traction_gate",
+        "what": "Any install or customer count requirement.",
+        "checked": [
+          "https://learn.microsoft.com/en-us/azure/devops/integrate/get-started/authentication/entra-oauth?view=azure-devops"
+        ]
+      },
+      {
+        "section": "listing",
+        "what": "Whether a marketplace listing is required.",
+        "checked": [
+          "https://learn.microsoft.com/en-us/azure/devops/integrate/get-started/authentication/entra-oauth?view=azure-devops"
+        ]
+      },
+      {
+        "section": "agent_can",
+        "what": "Which setup steps an agent can do through an API or CLI versus a web console. I did not read the Entra app registration docs.",
+        "checked": [
+          "https://learn.microsoft.com/en-us/azure/devops/integrate/get-started/authentication/entra-oauth?view=azure-devops"
+        ]
+      }
+    ],
+    "field_notes": [],
+    "official_domains": [
+      "learn.microsoft.com",
+      "app.vssps.visualstudio.com",
+      "app.vsaex.visualstudio.com",
+      "dev.azure.com",
+      "docs.composio.dev"
+    ],
+    "run": {
+      "model": "claude-sonnet-5-5",
+      "cost_usd": 0.1387773,
+      "seconds": 29.5
+    }
+  },
+  "body": {
+    "summary": {
+      "text": "Composio has no managed OAuth app for Azure DevOps, so you must register your own Microsoft Entra app. Azure DevOps OAuth no longer accepts new registrations. The research found no review time or provider gate for outside users.",
+      "level": "unverified",
+      "sources": [
+        {
+          "url": "https://learn.microsoft.com/en-us/azure/devops/integrate/get-started/authentication/oauth?view=azure-devops",
+          "quote": "**Use Microsoft Entra ID OAuth for new applications**. Azure DevOps OAuth 2.0 is deprecated and no longer accepts new registrations.\n\n"
+        },
+        {
+          "url": "https://docs.composio.dev/toolkits/azure_devops.md",
+          "quote": "- **Category:** developer tools\n- **Auth:** BASIC, OAUTH2\n- **Composio-managed OAuth available?** No\n- **Tools:** 795\n- **Triggers:** 0\n- **Slug:** `AZURE_DEVOPS`\n- **Version:** 00000000_00\n\n## Tools\n\n### Artifact Details: Get Badge\n\n**Slug:** `AZURE_DEVOPS_ARTIFACTS_ARTIFACT_DETAILS_GET_BADGE`\n\nGenerate a SVG badge for the latest version of a package. "
+        }
+      ],
+      "checked_on": "2026-12-07",
+      "verify": "downgraded"
+    },
+    "tracks": [
+      {
+        "name": "Microsoft Entra ID OAuth app (Azure DevOps resource)",
+        "scopes": [
+          "vso.work",
+          "vso.work_write",
+          "vso.work_full"
+        ],
+        "difficulty": "self_serve",
+        "cost_to_unlimited": "unknown",
+        "stages": {
+          "own_account": {
+            "band": "unknown",
+            "time": {
+              "text": "unknown",
+              "level": "unverified",
+              "sources": [],
+              "checked_on": "2026-12-07",
+              "verify": "no_source"
+            },
+            "conditions": []
+          },
+          "limited": {
+            "band": "unknown",
+            "time": {
+              "text": "unknown",
+              "level": "unverified",
+              "sources": [],
+              "checked_on": "2026-12-07",
+              "verify": "no_source"
+            },
+            "conditions": []
+          },
+          "unlimited": {
+            "band": "unknown",
+            "time": {
+              "text": "unknown",
+              "level": "unverified",
+              "sources": [],
+              "checked_on": "2026-12-07",
+              "verify": "no_source"
+            },
+            "conditions": []
+          }
+        },
+        "traction_gate": []
+      }
+    ],
+    "composio": {
+      "today": {
+        "text": "Register your own Entra app and bring your own client ID and secret to Composio, because no Composio-managed OAuth app is available for this toolkit.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/azure_devops.md",
+            "quote": "- **Category:** developer tools\n- **Auth:** BASIC, OAUTH2\n- **Composio-managed OAuth available?** No\n- **Tools:** 795\n- **Triggers:** 0\n- **Slug:** `AZURE_DEVOPS`\n- **Version:** 00000000_00\n\n## Tools\n\n### Artifact Details: Get Badge\n\n**Slug:** `AZURE_DEVOPS_ARTIFACTS_ARTIFACT_DETAILS_GET_BADGE`\n\nGenerate a SVG badge for the latest version of a package. "
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "downgraded"
+      },
+      "move_when": {
+        "text": "There is no managed app to move from, so you need your own app from the start.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/azure_devops.md",
+            "quote": "- **Category:** developer tools\n- **Auth:** BASIC, OAUTH2\n- **Composio-managed OAuth available?** No\n- **Tools:** 795\n- **Triggers:** 0\n- **Slug:** `AZURE_DEVOPS`\n- **Version:** 00000000_00\n\n## Tools\n\n### Artifact Details: Get Badge\n\n**Slug:** `AZURE_DEVOPS_ARTIFACTS_ARTIFACT_DETAILS_GET_BADGE`\n\nGenerate a SVG badge for the latest version of a package. "
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "downgraded"
+      },
+      "own_vs_managed": {
+        "text": "Your own app is the only OAuth option here, since no managed app exists.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/azure_devops.md",
+            "quote": "- **Category:** developer tools\n- **Auth:** BASIC, OAUTH2\n- **Composio-managed OAuth available?** No\n- **Tools:** 795\n- **Triggers:** 0\n- **Slug:** `AZURE_DEVOPS`\n- **Version:** 00000000_00\n\n## Tools\n\n### Artifact Details: Get Badge\n\n**Slug:** `AZURE_DEVOPS_ARTIFACTS_ARTIFACT_DETAILS_GET_BADGE`\n\nGenerate a SVG badge for the latest version of a package. "
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "downgraded"
+      }
+    },
+    "cost": [],
+    "listing": [],
+    "customer_approval": [
+      {
+        "text": "The Entra OAuth page links to Microsoft's guidance for admins on consent and enterprise applications. Customer tenant admins therefore have a role in approving the app.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://learn.microsoft.com/en-us/azure/devops/integrate/get-started/authentication/entra-oauth?view=azure-devops",
+            "quote": "## Related content\n\n- [Authenticate to Azure DevOps with Microsoft Entra](https://learn.microsoft.com/en-us/azure/devops/integrate/get-started/authentication/entra?view=azure-devops)\n- [Use service principals & managed identities in Azure DevOps](https://learn.microsoft.com/en-us/azure/devops/integrate/get-started/authentication/service-principal-managed-identity?view=azure-devops)\n\n---\n\n## Feedback\n\nWas this page helpful?\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "downgraded"
+      }
+    ],
+    "steps": [
+      {
+        "actor": "you",
+        "stage": "own_account",
+        "time": "unknown",
+        "claim": {
+          "text": "Register the app through Microsoft Entra ID, not Azure DevOps OAuth, which no longer accepts new registrations.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://learn.microsoft.com/en-us/azure/devops/integrate/get-started/authentication/oauth?view=azure-devops",
+              "quote": "**Use Microsoft Entra ID OAuth for new applications**. Azure DevOps OAuth 2.0 is deprecated and no longer accepts new registrations.\n\n"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "own_account",
+        "time": "unknown",
+        "claim": {
+          "text": "Add delegated permissions by choosing Azure DevOps as the resource instead of Microsoft Graph.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://learn.microsoft.com/en-us/azure/devops/integrate/get-started/authentication/entra-oauth?view=azure-devops",
+              "quote": "## Resources for developers\n\n- [Register an application with the Microsoft identity platform](https://learn.microsoft.com/en-us/entra/identity-platform/quickstart-register-app)\n- [Add permissions for access to Microsoft Graph](https://learn.microsoft.com/en-us/entra/identity-platform/quickstart-configure-app-access-web-apis#add-permissions-to-access-microsoft-graph): Learn how to add delegated permissions from an Azure resource. Instead of Microsoft Graph, select `Azure DevOps` from the list of resources.\n"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "own_account",
+        "time": "unknown",
+        "claim": {
+          "text": "A third-party guide says new apps register under App registrations in the Azure portal.",
+          "level": "community",
+          "sources": [
+            {
+              "url": "https://developers.frontegg.com/agen-for-work/connectors/marketplace/azure-devops",
+              "quote": "New apps must register through Microsoft Entra ID → App registrations in the Azure portal, as described below. "
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      }
+    ],
+    "requirements": [
+      {
+        "item": "Azure DevOps resource identifier",
+        "need": "required",
+        "claim": {
+          "text": "The Azure DevOps resource identifier is 499b84ac-1321-427f-aa17-267ca6975798, and the resource URI is https://app.vssps.visualstudio.com.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://learn.microsoft.com/en-us/azure/devops/integrate/get-started/authentication/entra-oauth?view=azure-devops",
+              "quote": "- Azure DevOps' resource identifier: `499b84ac-1321-427f-aa17-267ca6975798`\n- Azure DevOps' resource URI: `https://app.vssps.visualstudio.com`\n- Use the `.default` scope when requesting a token with all scopes that the app is permissioned for.\n"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "item": "Own client ID and secret",
+        "need": "required",
+        "claim": {
+          "text": "You must bring your own client ID and secret because Composio has no managed OAuth app for this toolkit.",
+          "level": "unverified",
+          "sources": [],
+          "checked_on": "2026-12-07",
+          "verify": "no_source"
+        }
+      }
+    ],
+    "gotchas": [
+      {
+        "text": "Entra apps do not natively support Microsoft account (MSA) users for the Azure DevOps resource. For apps that must serve MSA users, Azure DevOps OAuth apps remain the better option.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://learn.microsoft.com/en-us/azure/devops/integrate/get-started/authentication/entra-oauth?view=azure-devops",
+            "quote": "- [Request permissions through consent](https://learn.microsoft.com/en-us/entra/identity-platform/consent-types-developer)\n- [Use authentication libraries](https://learn.microsoft.com/en-us/entra/identity-platform/reference-v2-libraries) and [code samples](https://learn.microsoft.com/en-us/entra/identity-platform/sample-v2-code?tabs=apptype)\n- [Explore support and help options for developers](https://learn.microsoft.com/en-us/entra/identity-platform/developer-support-help-options)\n\n## Resources for admins\n\n- [Understand application management in Microsoft Entra ID](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/what-is-application-management)\n- [Add an enterprise application](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/add-application-portal)\n- [Explore the consent experience for applications in Microsoft Entra ID](https://learn.microsoft.com/en-us/entra/identity-platform/application-consent-experience)\n\n## Tips for building and migrating\n\n- Microsoft Entra apps don't natively support Microsoft account (MSA) users for the Azure DevOps resource. If you're building an app that must cater to MSA users or support both Microsoft Entra and MSA users, [Azure DevOps OAuth apps](https://learn.microsoft.com/en-us/azure/devops/integrate/get-started/authentication/azure-devops-oauth?view=azure-devops) remain your best option. "
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "Microsoft says it is working on native MSA support through Entra OAuth.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://learn.microsoft.com/en-us/azure/devops/integrate/get-started/authentication/entra-oauth?view=azure-devops",
+            "quote": "If you're building an app that must cater to MSA users or support both Microsoft Entra and MSA users, Azure DevOps OAuth apps remain your best option...."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "Entra ID OAuth and Azure DevOps OAuth use the same scope definitions.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://learn.microsoft.com/en-us/azure/devops/integrate/get-started/authentication/oauth",
+            "quote": "Both Microsoft Entra ID OAuth and Azure DevOps OAuth use the same scope definitions.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "You can request the .default scope to get a token with every scope the app has been given permission for.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://learn.microsoft.com/en-us/azure/devops/integrate/get-started/authentication/entra-oauth?view=azure-devops",
+            "quote": "- Azure DevOps' resource identifier: `499b84ac-1321-427f-aa17-267ca6975798`\n- Azure DevOps' resource URI: `https://app.vssps.visualstudio.com`\n- Use the `.default` scope when requesting a token with all scopes that the app is permissioned for.\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "A third-party guide says user_impersonation is the Microsoft-recommended permission for new Entra apps.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://developers.frontegg.com/agen-for-work/connectors/marketplace/azure-devops",
+            "quote": "The user_impersonation permission is the Microsoft-recommended option for new Entra ID OAuth apps and lets the integration request the specific granul..."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "downgraded"
+      }
+    ],
+    "upcoming": [
+      {
+        "date": "2026",
+        "claim": {
+          "text": "Azure DevOps OAuth is slated for deprecation in 2026. New Azure DevOps OAuth apps stopped being accepted starting April 2025.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://learn.microsoft.com/en-us/azure/devops/integrate/get-started/authentication/azure-devops-oauth?view=azure-devops",
+              "quote": "Use Azure DevOps OAuth 2.0 to create a web app\n\nAzure DevOps Services\n\nAzure DevOps OAuth is slated for deprecation in 2026. "
+            },
+            {
+              "url": "https://learn.microsoft.com/en-us/azure/devops/integrate/get-started/authentication/azure-devops-oauth?view=azure-devops",
+              "quote": "Starting April 2025, we stop accepting new Azure DevOps OAuth apps.\n\n"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "unreachable"
+        }
+      }
+    ],
+    "blockers": [
+      {
+        "text": "Composio has no managed OAuth app for Azure DevOps, so you cannot start without registering your own.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/azure_devops.md",
+            "quote": "- **Category:** developer tools\n- **Auth:** BASIC, OAUTH2\n- **Composio-managed OAuth available?** No\n- **Tools:** 795\n- **Triggers:** 0\n- **Slug:** `AZURE_DEVOPS`\n- **Version:** 00000000_00\n\n## Tools\n\n### Artifact Details: Get Badge\n\n**Slug:** `AZURE_DEVOPS_ARTIFACTS_ARTIFACT_DETAILS_GET_BADGE`\n\nGenerate a SVG badge for the latest version of a package. "
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "downgraded"
+      }
+    ],
+    "agent_can": []
+  }
+}

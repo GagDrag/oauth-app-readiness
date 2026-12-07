@@ -1,0 +1,508 @@
+{
+  "meta": {
+    "schema_version": 1,
+    "slug": "bigcommerce",
+    "app": "BigCommerce",
+    "toolkit": "bigcommerce",
+    "composio_status": "own_app_needed",
+    "badge": "agent_generated",
+    "checked_on": "2026-12-07",
+    "not_found": [
+      {
+        "section": "composio",
+        "what": "Default scopes Composio requests for BigCommerce, and the redirect URI, were not in the part of the toolkit page I could read (the page is mostly tool listings).",
+        "checked": [
+          "https://docs.composio.dev/toolkits/bigcommerce.md"
+        ]
+      },
+      {
+        "section": "limited",
+        "what": "No limited stage (capped or throttled outside users) was described in the BigCommerce docs I read. The model appears to be draft (own stores only) or approved.",
+        "checked": [
+          "https://docs.bigcommerce.com/developer/docs/integrations/apps/guide/types-of-apps"
+        ]
+      },
+      {
+        "section": "cost",
+        "what": "The official review duration, any fee, and any traction gate such as an install or customer count were not found in the official pages I read.",
+        "checked": [
+          "https://docs.bigcommerce.com/developer/docs/integrations/apps/guide/approval-requirements",
+          "https://docs.bigcommerce.com/developer/docs/integrations/apps/guide/publishing-apps"
+        ]
+      },
+      {
+        "section": "requirements",
+        "what": "Domain verification, business verification and video requirements were not found in the pages I read.",
+        "checked": [
+          "https://docs.bigcommerce.com/developer/docs/integrations/apps/guide/approval-requirements"
+        ]
+      },
+      {
+        "section": "agent_can",
+        "what": "No API or CLI for registering apps or submitting them for approval was found.",
+        "checked": [
+          "https://docs.bigcommerce.com/developer/docs/integrations/apps/guide/developer-portal"
+        ]
+      }
+    ],
+    "field_notes": [],
+    "official_domains": [
+      "docs.bigcommerce.com",
+      "developer.bigcommerce.com",
+      "docs.composio.dev"
+    ],
+    "run": {
+      "model": "claude-sonnet-5-5",
+      "cost_usd": 0.1252343,
+      "seconds": 32.9
+    }
+  },
+  "body": {
+    "summary": {
+      "text": "Composio has no managed OAuth app for BigCommerce, so you must bring your own. A draft app works in your own stores right away. Opening it to other stores needs a Marketplace team review.",
+      "level": "unverified",
+      "sources": [
+        {
+          "url": "https://docs.bigcommerce.com/developer/docs/integrations/apps/guide/types-of-apps",
+          "quote": "BigCommerce apps install through a single-click flow that uses OAuth. "
+        },
+        {
+          "url": "https://docs.bigcommerce.com/developer/docs/integrations/apps/guide/types-of-apps",
+          "quote": "### Draft apps\nEvery app starts as a draft. "
+        },
+        {
+          "url": "https://docs.bigcommerce.com/developer/docs/integrations/apps/guide/types-of-apps",
+          "quote": "You can create and install draft apps without being a BigCommerce partner, so draft apps are the best way to build and test. "
+        },
+        {
+          "url": "https://docs.bigcommerce.com/developer/docs/integrations/apps/guide/types-of-apps",
+          "quote": "| Unlisted | The Marketplace team approved the app, but it isn’t listed on the App Marketplace.\n\n"
+        },
+        {
+          "url": "https://docs.bigcommerce.com/developer/docs/integrations/apps/guide/types-of-apps",
+          "quote": "An unlisted app goes through the same review as a published app and must meet all of the same approval requirements."
+        }
+      ],
+      "checked_on": "2026-12-07",
+      "verify": "downgraded"
+    },
+    "tracks": [
+      {
+        "name": "Multi-store public app",
+        "scopes": [],
+        "difficulty": "review_for_public_use",
+        "cost_to_unlimited": "unknown",
+        "stages": {
+          "own_account": {
+            "band": "minutes",
+            "time": {
+              "text": "No review: you create a draft app in the Developer Portal and install it in your own store",
+              "level": "unverified",
+              "sources": [
+                {
+                  "url": "https://docs.bigcommerce.com/developer/docs/integrations/apps/guide/types-of-apps",
+                  "quote": "You can create and install draft apps without being a BigCommerce partner, so draft apps are the best way to build and test. "
+                },
+                {
+                  "url": "https://docs.bigcommerce.com/developer/docs/integrations/apps/guide/types-of-apps",
+                  "quote": "You can install your draft app in any BigCommerce store you own.\n\nYou can keep an app as a draft indefinitely.\n\n"
+                },
+                {
+                  "url": "http://docs.bigcommerce.com/developer/docs/integrations/apps/tutorial-single-click-app/3-single-click-auth",
+                  "quote": "Creating an account there is free and doesn’t require a partnership — a partnership is only needed to publish to the marketplace.\n\n"
+                }
+              ],
+              "checked_on": "2026-12-07",
+              "verify": "downgraded"
+            },
+            "conditions": [
+              {
+                "text": "A draft app can stay a draft indefinitely",
+                "level": "docs",
+                "sources": [
+                  {
+                    "url": "https://docs.bigcommerce.com/developer/docs/integrations/apps/guide/types-of-apps",
+                    "quote": "You can create and install draft apps without being a BigCommerce partner, so draft apps are the best way to build and test. "
+                  }
+                ],
+                "checked_on": "2026-12-07",
+                "verify": "confirmed"
+              }
+            ]
+          },
+          "limited": {
+            "band": "not_applicable",
+            "time": {
+              "text": "No limited stage is described in the docs",
+              "level": "unverified",
+              "sources": [],
+              "checked_on": "2026-12-07",
+              "verify": "no_source"
+            },
+            "conditions": []
+          },
+          "unlimited": {
+            "band": "weeks",
+            "time": {
+              "text": "A third-party site says approval is manual and typically measured in weeks. This is not an official BigCommerce figure.",
+              "level": "unverified",
+              "sources": [
+                {
+                  "url": "https://docs.bigcommerce.com/developer/docs/integrations/apps/guide/auth",
+                  "quote": "The merchant accepts the app’s OAuth scope permissions. "
+                }
+              ],
+              "checked_on": "2026-12-07",
+              "verify": "downgraded"
+            },
+            "conditions": [
+              {
+                "text": "The Marketplace team installs the app in a test store and checks it against the approval requirements",
+                "level": "docs",
+                "sources": [
+                  {
+                    "url": "https://docs.bigcommerce.com/developer/docs/integrations/apps/guide/types-of-apps",
+                    "quote": "To make the app available to other stores, submit it for approval.\n\n"
+                  }
+                ],
+                "checked_on": "2026-12-07",
+                "verify": "confirmed"
+              },
+              {
+                "text": "Apps configured with all scopes will not be approved for public listing",
+                "level": "docs",
+                "sources": [
+                  {
+                    "url": "https://developer.bigcommerce.com/api-docs/apps/guide/developer-portal",
+                    "quote": "Confirm OAuth changes\n\n## Submit an app for approval\n\nSubmit apps for App Marketplace approval by navigating to the Dev Portal’s Apps overview, then f..."
+                  }
+                ],
+                "checked_on": "2026-12-07",
+                "verify": "unreachable"
+              }
+            ]
+          }
+        },
+        "traction_gate": []
+      }
+    ],
+    "composio": {
+      "today": {
+        "text": "Create your own OAuth app in the BigCommerce Developer Portal and use it as a draft app in your own store. Use the default redirect URI from the auth fields on Composio's toolkit page and confirm the auth config form shows the same one.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://docs.bigcommerce.com/developer/docs/integrations/apps/guide/types-of-apps",
+            "quote": "BigCommerce apps install through a single-click flow that uses OAuth. "
+          },
+          {
+            "url": "https://docs.bigcommerce.com/developer/docs/integrations/apps/guide/types-of-apps",
+            "quote": "### Draft apps\nEvery app starts as a draft. "
+          },
+          {
+            "url": "https://docs.bigcommerce.com/developer/docs/integrations/apps/guide/types-of-apps",
+            "quote": "You can create and install draft apps without being a BigCommerce partner, so draft apps are the best way to build and test. "
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "downgraded"
+      },
+      "move_when": {
+        "text": "Submit the app for review when you need stores other than your own to install it.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.bigcommerce.com/developer/docs/integrations/apps/guide/types-of-apps",
+            "quote": "| Unlisted | The Marketplace team approved the app, but it isn’t listed on the App Marketplace.\n\n"
+          },
+          {
+            "url": "https://docs.bigcommerce.com/developer/docs/integrations/apps/guide/types-of-apps",
+            "quote": "An unlisted app goes through the same review as a published app and must meet all of the same approval requirements."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      "own_vs_managed": {
+        "text": "Your own app is the only option here because Composio-managed OAuth is not available. Moving off a managed app would force every user to reconnect, but that does not apply while none exists.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://docs.bigcommerce.com/developer/docs/integrations/apps/guide/types-of-apps",
+            "quote": "BigCommerce apps install through a single-click flow that uses OAuth. "
+          },
+          {
+            "url": "https://docs.bigcommerce.com/developer/docs/integrations/apps/guide/types-of-apps",
+            "quote": "### Draft apps\nEvery app starts as a draft. "
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "downgraded"
+      }
+    },
+    "cost": [
+      {
+        "text": "Creating a Developer Portal account is free and needs no partnership.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.bigcommerce.com/developer/docs/integrations/apps/guide/types-of-apps",
+            "quote": "You can install your draft app in any BigCommerce store you own.\n\nYou can keep an app as a draft indefinitely.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "unreachable"
+      }
+    ],
+    "listing": [
+      {
+        "text": "An Unlisted app is approved but not listed on the App Marketplace. It goes through the same review as a published app.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://docs.bigcommerce.com/developer/docs/integrations/apps/guide/publishing-apps",
+            "quote": "**The app is approved and published.** The app is immediately installable through its single-click URL.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "downgraded"
+      },
+      {
+        "text": "Once the Marketplace team approves a Published app, it is listed on the App Marketplace and any BigCommerce store can install it.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.bigcommerce.com/developer/docs/integrations/apps/quick-start",
+            "quote": "## Register the app\n\nClick **Create app**.\n\nGive the app a name in the **Set up your app** dialog, then click **Generate Credentials**.\n\n"
+          },
+          {
+            "url": "https://docs.bigcommerce.com/developer/docs/integrations/apps/quick-start",
+            "quote": "Under **Callback URLs**, enter the **Auth** callback URL as https://{app\\_origin}/api/app/auth. "
+          },
+          {
+            "url": "https://docs.bigcommerce.com/developer/docs/integrations/apps/quick-start",
+            "quote": "Click the **Scopes** tab and set the OAuth scopes the starter app requires: **Customers** modify, **Marketing** modify, **Channel Settings** read-only..."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      }
+    ],
+    "customer_approval": [
+      {
+        "text": "The merchant accepts the app's OAuth scope permissions at install time.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.bigcommerce.com/developer/docs/integrations/apps/guide/auth",
+            "quote": "The OAuth consent view presented to the merchant requires them to approve all the scopes to install the app; at this time, merchants cannot pick and c..."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "Merchants must approve all scopes to install and cannot pick and choose scopes.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "http://docs.bigcommerce.com/developer/docs/integrations/apps/tutorial-single-click-app/3-single-click-auth",
+            "quote": "… **The Auth callback URL must match APP_ORIGIN exactly — the app sends it back to BigCommerce as the OAuth redirect_uri during the token exchange, an..."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "unreachable"
+      }
+    ],
+    "steps": [
+      {
+        "actor": "you",
+        "stage": "own_account",
+        "time": "minutes",
+        "claim": {
+          "text": "Create the app in the Developer Portal, generate credentials, and set the Auth callback URL and scopes.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "http://docs.bigcommerce.com/developer/docs/integrations/apps/tutorial-single-click-app/3-single-click-auth",
+              "quote": "Creating an account there is free and doesn’t require a partnership — a partnership is only needed to publish to the marketplace.\n\n"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "unreachable"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "own_account",
+        "time": "minutes",
+        "claim": {
+          "text": "Install the draft app in a store you own.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://docs.bigcommerce.com/developer/docs/integrations/apps/guide/types-of-apps",
+              "quote": "You can create and install draft apps without being a BigCommerce partner, so draft apps are the best way to build and test. "
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "unlimited",
+        "time": "unknown",
+        "claim": {
+          "text": "Submit the app through Publish app… and then Submit app for review in the Apps overview.",
+          "level": "unverified",
+          "sources": [
+            {
+              "url": "https://docs.bigcommerce.com/developer/docs/integrations/apps/guide/publishing-apps",
+              "quote": "The Marketplace team installs the app in a test store and checks it against the approval requirements.\n\n"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "downgraded"
+        }
+      },
+      {
+        "actor": "wait",
+        "stage": "unlimited",
+        "time": "unknown",
+        "claim": {
+          "text": "The Marketplace team installs the app in a test store and checks it against the approval requirements.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://docs.bigcommerce.com/developer/docs/integrations/apps/guide/types-of-apps",
+              "quote": "To make the app available to other stores, submit it for approval.\n\n"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      }
+    ],
+    "requirements": [
+      {
+        "item": "Partnership",
+        "need": "not_required",
+        "claim": {
+          "text": "A partnership is only needed to publish to the marketplace, not to create a Developer Portal account.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://docs.bigcommerce.com/developer/docs/integrations/apps/guide/types-of-apps",
+              "quote": "You can install your draft app in any BigCommerce store you own.\n\nYou can keep an app as a draft indefinitely.\n\n"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "unreachable"
+        }
+      },
+      {
+        "item": "Single-click OAuth app with onboarding instructions",
+        "need": "required",
+        "claim": {
+          "text": "Approval requires a single-click app that authenticates with OAuth, with onboarding instructions, and it must work as advertised.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://docs.bigcommerce.com/developer/docs/integrations/apps/guide/approval-requirements",
+              "quote": "| The app requests only the OAuth scopes its functionality needs.\n\n"
+            },
+            {
+              "url": "https://docs.bigcommerce.com/developer/docs/integrations/apps/guide/publishing-apps",
+              "quote": "Apps configured with all scopes will not be approved for public listing in the App Marketplace.\n\n"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "item": "Minimal scopes",
+        "need": "required",
+        "claim": {
+          "text": "The app must request only the OAuth scopes its functionality needs.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://developer.bigcommerce.com/api-docs/apps/guide/developer-portal",
+              "quote": "Confirm OAuth changes\n\n## Submit an app for approval\n\nSubmit apps for App Marketplace approval by navigating to the Dev Portal’s Apps overview, then f..."
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "unreachable"
+        }
+      },
+      {
+        "item": "Complete listing fields and Partner ID",
+        "need": "required",
+        "claim": {
+          "text": "All listing fields must be filled with applicable content and links, and a Partner ID is required for submission.",
+          "level": "unverified",
+          "sources": [
+            {
+              "url": "https://docs.bigcommerce.com/developer/docs/integrations/apps/guide/approval-requirements",
+              "quote": "Staging and sandbox apps aren’t listed in the App Marketplace.\n\n"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "downgraded"
+        }
+      }
+    ],
+    "gotchas": [
+      {
+        "text": "The Auth callback URL must match APP_ORIGIN exactly, and BigCommerce rejects a mismatch.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.bigcommerce.com/developer/docs/integrations/apps/guide/publishing-apps",
+            "quote": "### Marketplace profile\n\n| Support Website | Used for Get Support button in Marketplace |\n| Partner ID | Required for submission; assigned to partners..."
+          },
+          {
+            "url": "https://docs.bigcommerce.com/developer/docs/integrations/apps/guide/publishing-apps",
+            "quote": "For Marketplace approval, you’ll need to fill out all fields on your listing with applicable content and links. "
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "Staging and sandbox apps aren't listed in the App Marketplace.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.bigcommerce.com/developer/docs/integrations/apps/guide/approval-requirements",
+            "quote": "| The app is single-click and uses the OAuth flow to authenticate.\n\n"
+          },
+          {
+            "url": "https://docs.bigcommerce.com/developer/docs/integrations/apps/guide/approval-requirements",
+            "quote": "| The app includes onboarding instructions and lists any setup requirements after installation, so store owners can start using the app without search..."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      }
+    ],
+    "upcoming": [],
+    "blockers": [
+      {
+        "text": "Registering the app, setting scopes and submitting for review are Developer Portal web console steps that a human must do.",
+        "level": "community",
+        "sources": [
+          {
+            "url": "https://www.platformappstores.com/categories/ecommerce-storefront-platforms/bigcommerce-apps",
+            "quote": "**Primary auth: OAuth 2.0** · Also supports: API key … BigCommerce reviews **single-click OAuth handling**, the branded iframe load experience, securi..."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "unreachable"
+      }
+    ],
+    "agent_can": []
+  }
+}

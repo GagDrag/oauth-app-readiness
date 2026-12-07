@@ -1,0 +1,612 @@
+{
+  "meta": {
+    "schema_version": 1,
+    "slug": "stripe",
+    "app": "Stripe",
+    "toolkit": "stripe",
+    "composio_status": "managed",
+    "badge": "agent_generated",
+    "checked_on": "2026-12-07",
+    "not_found": [
+      {
+        "section": "cost",
+        "what": "Any fee for Stripe App review or for a Connect OAuth app",
+        "checked": [
+          "https://docs.stripe.com/docs/stripe-apps/publish-app",
+          "https://docs.stripe.com/connect/oauth-standard-accounts"
+        ]
+      },
+      {
+        "section": "traction_gate",
+        "what": "Any install or customer count needed before Stripe accepts an app for review",
+        "checked": [
+          "https://docs.stripe.com/docs/stripe-apps/publish-app",
+          "https://docs.stripe.com/stripe-apps/api-authentication/oauth"
+        ]
+      },
+      {
+        "section": "customer_approval",
+        "what": "Whether an admin in the customer's organisation must approve the app",
+        "checked": [
+          "https://docs.stripe.com/stripe-apps/api-authentication/oauth",
+          "https://docs.stripe.com/connect/oauth-standard-accounts"
+        ]
+      },
+      {
+        "section": "upcoming",
+        "what": "Dated upcoming changes to Stripe OAuth",
+        "checked": [
+          "https://docs.stripe.com/connect/oauth-standard-accounts",
+          "https://docs.stripe.com/docs/stripe-apps/publish-app"
+        ]
+      },
+      {
+        "section": "unlimited",
+        "what": "The time from starting a Connect platform profile to live credentials, and which scopes trigger a review",
+        "checked": [
+          "https://docs.stripe.com/connect/oauth-standard-accounts",
+          "https://docs.stripe.com/connect/oauth-reference"
+        ]
+      }
+    ],
+    "field_notes": [],
+    "official_domains": [
+      "docs.stripe.com",
+      "stripe.com",
+      "dashboard.stripe.com",
+      "connect.stripe.com",
+      "marketplace.stripe.com",
+      "docs.composio.dev"
+    ],
+    "run": {
+      "model": "claude-sonnet-5-5",
+      "cost_usd": 0.1939271,
+      "seconds": 48.1
+    }
+  },
+  "body": {
+    "summary": {
+      "text": "Stripe has two OAuth routes. Connect OAuth for Standard accounts is set up in the Dashboard. A Stripe App with OAuth must pass Stripe App Marketplace review before outside users can install it.",
+      "level": "unverified",
+      "sources": [
+        {
+          "url": "https://docs.composio.dev/toolkits/stripe.md",
+          "quote": "Use your own Stripe Connect OAuth app when you want users to see your platform's name on the consent screen and control the credentials yourself. "
+        },
+        {
+          "url": "https://stripe.com/docs/stripe-apps/onboarding-plugin?locale=it-IT",
+          "quote": "## Publish and distribute your app\nWhen you’re ready to distribute your app to users:\n\nSubmit your app for review.\n\nAfter your app is approved, publis..."
+        }
+      ],
+      "checked_on": "2026-12-07",
+      "verify": "downgraded"
+    },
+    "tracks": [
+      {
+        "name": "Stripe Connect OAuth (Standard accounts)",
+        "scopes": [
+          "read_write",
+          "read_only"
+        ],
+        "difficulty": "self_serve",
+        "cost_to_unlimited": "unknown",
+        "stages": {
+          "own_account": {
+            "band": "minutes",
+            "time": {
+              "text": "No review stated: you can test with a test client_id before going live",
+              "level": "unverified",
+              "sources": [
+                {
+                  "url": "https://docs.stripe.com/connect/oauth-standard-accounts",
+                  "quote": "Stripe also provides a client_id to help with testing. Each client_id is either a live or test ID. Use a Sandbox client_id to connect to a Sandbox acc..."
+                }
+              ],
+              "checked_on": "2026-12-07",
+              "verify": "downgraded"
+            },
+            "conditions": []
+          },
+          "limited": {
+            "band": "not_applicable",
+            "time": {
+              "text": "No Stripe-stated cap or throttle on outside users was found for Connect OAuth",
+              "level": "community",
+              "sources": [
+                {
+                  "url": "https://help2.communityfunded.com/knowledgebase/stripe-connect/",
+                  "quote": "Steps to enable Stripe Connect: **Copy your “Live mode client ID” and paste it in a secure location** to be used later\n\n## Steps to enable Stripe Conn..."
+                }
+              ],
+              "checked_on": "2026-12-07",
+              "verify": "unreachable"
+            },
+            "conditions": []
+          },
+          "unlimited": {
+            "band": "unknown",
+            "time": {
+              "text": "unknown",
+              "level": "unverified",
+              "sources": [],
+              "checked_on": "2026-12-07",
+              "verify": "no_source"
+            },
+            "conditions": [
+              {
+                "text": "A third-party guide says live platform credentials become available once the Connect platform profile is complete and the business details are approved.",
+                "level": "community",
+                "sources": [
+                  {
+                    "url": "https://docs.codat.io/integrations/commerce/stripe/commerce-stripe-setup/",
+                    "quote": "# Set up the Stripe integration\n## Register as a Stripe Connect platform\nComplete your Connect Platform profile to register for Stripe Connect. When y..."
+                  }
+                ],
+                "checked_on": "2026-12-07",
+                "verify": "unreachable"
+              }
+            ]
+          }
+        },
+        "traction_gate": []
+      },
+      {
+        "name": "Stripe App with OAuth 2.0",
+        "scopes": [],
+        "difficulty": "review_for_public_use",
+        "cost_to_unlimited": "unknown",
+        "stages": {
+          "own_account": {
+            "band": "minutes",
+            "time": {
+              "text": "The Test OAuth authorize links on the app details page can be used to test with your own account",
+              "level": "docs",
+              "sources": [
+                {
+                  "url": "https://stripe.com/docs/stripe-apps/onboarding-plugin?locale=it-IT",
+                  "quote": "Access the authorize links in the **Test OAuth** section. You can use this link to test with your own account.\n\n"
+                }
+              ],
+              "checked_on": "2026-12-07",
+              "verify": "unreachable"
+            },
+            "conditions": []
+          },
+          "limited": {
+            "band": "not_applicable",
+            "time": {
+              "text": "Outside users can install only after approval and publication",
+              "level": "docs",
+              "sources": [
+                {
+                  "url": "https://stripe.com/docs/stripe-apps/onboarding-plugin?locale=it-IT",
+                  "quote": "## Publish and distribute your app\nWhen you’re ready to distribute your app to users:\n\nSubmit your app for review.\n\nAfter your app is approved, publis..."
+                }
+              ],
+              "checked_on": "2026-12-07",
+              "verify": "unreachable"
+            },
+            "conditions": []
+          },
+          "unlimited": {
+            "band": "days",
+            "time": {
+              "text": "Stripe's publish guide shows \"wait 4 business days\" next to the submit-for-review step",
+              "level": "docs",
+              "sources": [
+                {
+                  "url": "https://docs.stripe.com/docs/stripe-apps/publish-app",
+                  "quote": "Submit your app for review (then wait 4 business days)\n\nstripe apps set distribution public\n\nstripe apps grant permission \"PERMISSION_NAME\" \"EXPLANATI..."
+                }
+              ],
+              "checked_on": "2026-12-07",
+              "verify": "unreachable"
+            },
+            "conditions": [
+              {
+                "text": "Outside users can install only after the app is approved and published to the Stripe App Marketplace.",
+                "level": "docs",
+                "sources": [
+                  {
+                    "url": "https://stripe.com/docs/stripe-apps/onboarding-plugin?locale=it-IT",
+                    "quote": "## Publish and distribute your app\nWhen you’re ready to distribute your app to users:\n\nSubmit your app for review.\n\nAfter your app is approved, publis..."
+                  }
+                ],
+                "checked_on": "2026-12-07",
+                "verify": "unreachable"
+              }
+            ]
+          }
+        },
+        "traction_gate": []
+      }
+    ],
+    "composio": {
+      "today": {
+        "text": "Composio-managed OAuth is available for Stripe, so use the managed app today. If you only need your own Stripe account, an API key is simpler.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/stripe.md",
+            "quote": "---\ncanonical_url: \"https://docs.composio.dev/toolkits/stripe\"\nmarkdown_url: \"https://docs.composio.dev/toolkits/stripe.md\"\nproduct: \"platform\"\nversion: null\nlast_updated: null\n---\n\n# Stripe\n\nStripe offers online payment infrastructure, fraud prevention, and APIs enabling businesses to accept and manage payments globally\n\n- **Category:** payment processing\n- **Auth:** API_KEY, OAUTH2\n- **Composio-managed OAuth available?** Yes\n- **Tools:** 435\n- **Triggers:** 40\n- **Slug:** `STRIPE`\n- **Version:** 20261116_00\n\n## Frequently Asked Questions\n\n### How do I set up custom OAuth credentials for Stripe?\n\n"
+          },
+          {
+            "url": "https://docs.composio.dev/toolkits/stripe.md",
+            "quote": "If you only need to connect your own Stripe account, an API key is simpler; see the next question.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "downgraded"
+      },
+      "move_when": {
+        "text": "Stripe says OAuth is not recommended for new Connect platforms and recommends Connect Onboarding for Standard accounts, so move to your own app only if you need your own Connect platform branding and control.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://edge-docs.stripe.com/connect/oauth-standard-accounts",
+            "quote": "OAuth is not recommended for new Connect platforms. We recommend using Connect Onboarding for Standard accounts instead.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "unreachable"
+      },
+      "own_vs_managed": {
+        "text": "Your own Connect OAuth app needs Dashboard setup by a human. Moving off the managed app forces every user to reconnect.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/stripe.md",
+            "quote": "In the [Stripe Dashboard](https://dashboard.stripe.com/), go to **Settings** → **Connect**.\n"
+          },
+          {
+            "url": "https://docs.composio.dev/toolkits/stripe.md",
+            "quote": "Under **Integration settings**, click **+ Add Integration** and fill in the form:\n   - **Name**: something recognizable, for example `Composio-Integration`.\n   "
+          },
+          {
+            "url": "https://docs.composio.dev/toolkits/stripe.md",
+            "quote": "Save the integration and copy the **Client ID** (starts with `ca_`).\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "downgraded"
+      }
+    },
+    "cost": [],
+    "listing": [
+      {
+        "text": "A Marketplace install URL is required when you submit an OAuth Stripe App for review.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://stripe.com/docs/stripe-apps/publish-app?locale=it-IT",
+            "quote": "Marketplace install URL: **This option is required for OAUTH apps** and optionally available for apps that support install links. "
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "unreachable"
+      },
+      {
+        "text": "The review submission has to use the live mode public install URL from the Settings tab, not the channel install link.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.stripe.com/docs/stripe-apps/publish-app",
+            "quote": "You can find this in the Settings tab (not the channel install link), and the path looks like https://marketplace.stripe.com/oauth/v2/authorize?client..."
+          },
+          {
+            "url": "https://docs.stripe.com/docs/stripe-apps/publish-app",
+            "quote": "• Public Install URL: When submitting your application for review, you must use Live mode Public Install URL. "
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      }
+    ],
+    "customer_approval": [],
+    "steps": [
+      {
+        "actor": "you",
+        "stage": "own_account",
+        "time": "unknown",
+        "claim": {
+          "text": "Create the Stripe Connect integration in the Dashboard under Settings, then Connect, then Integration settings.",
+          "level": "community",
+          "sources": [
+            {
+              "url": "https://docs.composio.dev/toolkits/stripe.md",
+              "quote": "In the [Stripe Dashboard](https://dashboard.stripe.com/), go to **Settings** → **Connect**.\n"
+            },
+            {
+              "url": "https://docs.composio.dev/toolkits/stripe.md",
+              "quote": "Under **Integration settings**, click **+ Add Integration** and fill in the form:\n   - **Name**: something recognizable, for example `Composio-Integration`.\n   - **Redirect URL**: `https://backend.composio.dev/api/v1/auth-apps/add`. "
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "own_account",
+        "time": "minutes",
+        "claim": {
+          "text": "Use the default redirect URI from the auth fields on Composio's toolkit page and confirm the auth config form shows the same one.",
+          "level": "unverified",
+          "sources": [],
+          "checked_on": "2026-12-07",
+          "verify": "no_source"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "own_account",
+        "time": "minutes",
+        "claim": {
+          "text": "Copy the Client ID, which starts with ca_. The client secret is the platform account's secret API key.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://docs.composio.dev/toolkits/stripe.md",
+              "quote": "Save the integration and copy the **Client ID** (starts with `ca_`).\n"
+            },
+            {
+              "url": "https://docs.composio.dev/toolkits/stripe.md",
+              "quote": "For the client secret, Stripe Connect OAuth uses your platform account's secret API key. Copy it from **Developers** → **API keys** (`sk_live_`, or `sk_test_` in test mode).\n\n"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "own_account",
+        "time": "minutes",
+        "claim": {
+          "text": "Test with a test client_id before going live.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://docs.stripe.com/connect/oauth-standard-accounts",
+              "quote": "Stripe also provides a client_id to help with testing. Each client_id is either a live or test ID. Use a Sandbox client_id to connect to a Sandbox acc..."
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "unlimited",
+        "time": "unknown",
+        "claim": {
+          "text": "A third-party guide says you complete the Connect platform profile and get business details approved for live credentials.",
+          "level": "community",
+          "sources": [
+            {
+              "url": "https://docs.codat.io/integrations/commerce/stripe/commerce-stripe-setup/",
+              "quote": "# Set up the Stripe integration\n## Register as a Stripe Connect platform\nComplete your Connect Platform profile to register for Stripe Connect. When y..."
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "unreachable"
+        }
+      },
+      {
+        "actor": "agent",
+        "stage": "listing",
+        "time": "unknown",
+        "claim": {
+          "text": "For the Stripe App route, an agent could run the CLI steps: create, upload, set distribution public, and grant permission.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://docs.stripe.com/docs/stripe-apps/publish-app",
+              "quote": "Submit your app for review (then wait 4 business days)\n\nstripe apps set distribution public\n\nstripe apps grant permission \"PERMISSION_NAME\" \"EXPLANATI..."
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "unreachable"
+        }
+      },
+      {
+        "actor": "wait",
+        "stage": "listing",
+        "time": "4 business days",
+        "claim": {
+          "text": "Stripe's publish guide shows \"wait 4 business days\" next to the submit-for-review step.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://docs.stripe.com/docs/stripe-apps/publish-app",
+              "quote": "Submit your app for review (then wait 4 business days)\n\nstripe apps set distribution public\n\nstripe apps grant permission \"PERMISSION_NAME\" \"EXPLANATI..."
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "unreachable"
+        }
+      }
+    ],
+    "requirements": [
+      {
+        "item": "Website, privacy policy and EULA",
+        "need": "not_required",
+        "claim": {
+          "text": "On Composio's setup page, website, privacy policy and EULA are optional for the Connect integration.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://docs.composio.dev/toolkits/stripe.md",
+              "quote": "- **Website**, **Privacy Policy**, and **EULA** are optional.\n"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "item": "Live mode public install URL",
+        "need": "required",
+        "claim": {
+          "text": "The review submission for a Stripe App has to use the live mode public install URL from the Settings tab.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://docs.stripe.com/docs/stripe-apps/publish-app",
+              "quote": "You can find this in the Settings tab (not the channel install link), and the path looks like https://marketplace.stripe.com/oauth/v2/authorize?client..."
+            },
+            {
+              "url": "https://docs.stripe.com/docs/stripe-apps/publish-app",
+              "quote": "• Public Install URL: When submitting your application for review, you must use Live mode Public Install URL. "
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "item": "Test credentials without two-factor authentication",
+        "need": "depends",
+        "claim": {
+          "text": "A third-party GitHub issue quoting Stripe's docs says review testers need test credentials without two-factor authentication, or instructions to get past it.",
+          "level": "unverified",
+          "sources": [
+            {
+              "url": "https://github.com/eddiejaoude/StackDash/issues/754",
+              "quote": "Also: give review test credentials without two-factor authentication, or instructions to pass it.\n\n"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "downgraded"
+        }
+      }
+    ],
+    "gotchas": [
+      {
+        "text": "A Stripe account with Connect enabled cannot publish a Stripe App. Migrating a Connect-based plugin to a Stripe App needs a new Stripe account.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://edge-docs.stripe.com/stripe-apps/plugins/oauth",
+            "quote": "• If you use Stripe Connect and want to migrate an existing plugin through Stripe Apps, you must create a new Stripe account. Currently, a Stripe acco..."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "Stripe allows only one public app per account.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://stripe.com/docs/stripe-apps/onboarding-plugin?locale=it-IT",
+            "quote": "You can only create one public app per account. "
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "unreachable"
+      },
+      {
+        "text": "The authentication method cannot be changed after you upload the app.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://stripe.com/docs/stripe-apps/onboarding-plugin?locale=it-IT",
+            "quote": "Note that you can’t change the authentication method after you upload your app.\n  "
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "unreachable"
+      },
+      {
+        "text": "Stripe says platforms using OAuth with read_write scope can't connect to Standard accounts that are controlled by another platform.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://edge-docs.stripe.com/connect/oauth-standard-accounts",
+            "quote": "Starting in June 2021, Platforms using OAuth with read_write scope won’t be able to connect to Standard accounts that are controlled by another platfo..."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "Stripe says the Connect OAuth access_token, stripe_publishable_key and refresh_token response fields are deprecated. Use the Stripe-Account header with the platform's keys instead.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://stripe.com/docs/connect/oauth-reference?locale=id-ID",
+            "quote": "| access\\_token | Deprecated Use the Stripe-Account header with your platform’s secret key (that can make requests on behalf of this Stripe account).\n..."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "unreachable"
+      },
+      {
+        "text": "Composio's default auth config requests read_write, while Stripe's docs say the scope parameter defaults to read_only for Standard accounts.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/stripe.md",
+            "quote": "### Scopes\n\nStripe OAuth has two scopes: `read_only` and `read_write`. The default auth config requests `read_write`. "
+          },
+          {
+            "url": "https://stripe.com/docs/connect/oauth-reference?locale=fr-CA",
+            "quote": "|\n| scope Optional Standard Only | read\\_write or read\\_only, depending on the level of access you need. Defaults to read\\_only for Standard accounts...."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "disputed"
+      }
+    ],
+    "upcoming": [],
+    "blockers": [
+      {
+        "text": "The public OAuth install links of a Stripe App do not work until the app is published.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://edge-docs.stripe.com/stripe-apps/api-authentication/oauth",
+            "quote": "The public OAuth install links don’t work until the app is published. However, our app review team can install and test your app through this link.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "pending"
+      }
+    ],
+    "agent_can": [
+      {
+        "text": "An agent could run the Stripe App CLI steps: stripe apps create, upload, set distribution public, and grant permission.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.stripe.com/docs/stripe-apps/publish-app",
+            "quote": "Submit your app for review (then wait 4 business days)\n\nstripe apps set distribution public\n\nstripe apps grant permission \"PERMISSION_NAME\" \"EXPLANATI..."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "unreachable"
+      },
+      {
+        "text": "A human has to do the Connect setup in the web Dashboard, according to a community source.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/stripe.md",
+            "quote": "In the [Stripe Dashboard](https://dashboard.stripe.com/), go to **Settings** → **Connect**.\n"
+          },
+          {
+            "url": "https://docs.composio.dev/toolkits/stripe.md",
+            "quote": "Under **Integration settings**, click **+ Add Integration** and fill in the form:\n   - **Name**: something recognizable, for example `Composio-Integration`.\n   "
+          },
+          {
+            "url": "https://docs.composio.dev/toolkits/stripe.md",
+            "quote": "Save the integration and copy the **Client ID** (starts with `ca_`).\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "downgraded"
+      }
+    ]
+  }
+}

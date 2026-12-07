@@ -1,0 +1,359 @@
+{
+  "meta": {
+    "schema_version": 1,
+    "slug": "granola_mcp",
+    "app": "Granola MCP",
+    "toolkit": "granola_mcp",
+    "composio_status": "no_app",
+    "badge": "agent_generated",
+    "checked_on": "2026-12-07",
+    "not_found": [
+      {
+        "section": "limited",
+        "what": "No limited stage, throttling or user cap for outside users appeared in the sources I read.",
+        "checked": [
+          "https://docs.composio.dev/toolkits/granola_mcp.md",
+          "https://docs.granola.ai/help-center/sharing/integrations/mcp"
+        ]
+      },
+      {
+        "section": "cost",
+        "what": "No production review, verification, security assessment, cost or timeline, and no traction gate or marketplace listing requirement, appeared in the sources I read.",
+        "checked": [
+          "https://docs.granola.ai/help-center/sharing/integrations/mcp",
+          "https://docs.composio.dev/toolkits/granola_mcp.md"
+        ]
+      },
+      {
+        "section": "scopes",
+        "what": "The default scopes Composio requests were not visible, because the toolkit page content was cut off before any scope section.",
+        "checked": [
+          "https://docs.composio.dev/toolkits/granola_mcp.md"
+        ]
+      },
+      {
+        "section": "requirements",
+        "what": "No domain verification, privacy policy, business verification or video requirement, and no dated upcoming changes, appeared in the sources I read.",
+        "checked": [
+          "https://docs.granola.ai/help-center/sharing/integrations/mcp"
+        ]
+      }
+    ],
+    "field_notes": [],
+    "official_domains": [
+      "docs.granola.ai",
+      "mcp.granola.ai",
+      "mcp-auth.granola.ai",
+      "granola.ai",
+      "docs.composio.dev"
+    ],
+    "run": {
+      "model": "claude-sonnet-5-5",
+      "cost_usd": 0.12083360000000001,
+      "seconds": 25.5
+    }
+  },
+  "body": {
+    "summary": {
+      "text": "Granola MCP has no OAuth app for you to register, because it uses Dynamic Client Registration (DCR) and the AI tool registers itself automatically.",
+      "level": "community",
+      "sources": [
+        {
+          "url": "https://docs-granola-ai.translate.goog/help-center/sharing/integrations/mcp?_x_tr_sl=en&_x_tr_tl=es&_x_tr_hl=es&_x_tr_pto=tc",
+          "quote": "Granola MCP uses browser-based OAuth with Dynamic Client Registration (DCR), which means credentials are handled automatically.\n\n"
+        }
+      ],
+      "checked_on": "2026-12-07",
+      "verify": "unreachable"
+    },
+    "tracks": [
+      {
+        "name": "Granola MCP via browser OAuth (DCR)",
+        "scopes": [
+          "mcp"
+        ],
+        "difficulty": "self_serve",
+        "cost_to_unlimited": "unknown",
+        "stages": {
+          "own_account": {
+            "band": "minutes",
+            "time": {
+              "text": "No review: a user connects their own account by signing in through browser OAuth, with no registration step",
+              "level": "community",
+              "sources": [
+                {
+                  "url": "https://mcpservers.org/servers/granola-mcp",
+                  "quote": "During sign-in, authenticate with the Granola account whose notes you want to access.\n\n"
+                }
+              ],
+              "checked_on": "2026-12-07",
+              "verify": "unreachable"
+            },
+            "conditions": []
+          },
+          "limited": {
+            "band": "not_applicable",
+            "time": {
+              "text": "No registration or review step sits between your own account and other users; each user signs in individually",
+              "level": "community",
+              "sources": [
+                {
+                  "url": "https://docs-granola-ai.translate.goog/help-center/sharing/integrations/mcp?_x_tr_sl=en&_x_tr_tl=es&_x_tr_hl=es&_x_tr_pto=tc",
+                  "quote": "Granola MCP uses browser-based OAuth with Dynamic Client Registration (DCR), which means credentials are handled automatically.\n\n"
+                },
+                {
+                  "url": "https://docs-granola-ai.translate.goog/help-center/sharing/integrations/mcp?_x_tr_sl=en&_x_tr_tl=es&_x_tr_hl=es&_x_tr_pto=tc",
+                  "quote": "**We currently only support authentication through browser OAuth**. "
+                },
+                {
+                  "url": "https://docs-granola-ai.translate.goog/help-center/sharing/integrations/mcp?_x_tr_sl=en&_x_tr_tl=es&_x_tr_hl=es&_x_tr_pto=tc",
+                  "quote": "… **Each user authenticates individually through the browser OAuth flow**.\n\n"
+                }
+              ],
+              "checked_on": "2026-12-07",
+              "verify": "unreachable"
+            },
+            "conditions": []
+          },
+          "unlimited": {
+            "band": "minutes",
+            "time": {
+              "text": "No review: any MCP client using Streamable HTTP that handles browser OAuth can connect, and each user signs in",
+              "level": "community",
+              "sources": [
+                {
+                  "url": "https://docs-granola-ai.translate.goog/help-center/sharing/integrations/mcp?_x_tr_sl=en&_x_tr_tl=es&_x_tr_hl=es&_x_tr_pto=tc",
+                  "quote": "Granola MCP uses browser-based OAuth with Dynamic Client Registration (DCR), which means credentials are handled automatically.\n\n"
+                },
+                {
+                  "url": "https://docs-granola-ai.translate.goog/help-center/sharing/integrations/mcp?_x_tr_sl=en&_x_tr_tl=es&_x_tr_hl=es&_x_tr_pto=tc",
+                  "quote": "Yes — any tool that implements the MCP client specification with Streamable HTTP transport can connect to Granola MCP. Your tool will need to handle t..."
+                }
+              ],
+              "checked_on": "2026-12-07",
+              "verify": "unreachable"
+            },
+            "conditions": [
+              {
+                "text": "Enterprise workspaces have MCP off by default, so an admin must enable it before users can connect, according to a Granola blog post.",
+                "level": "docs",
+                "sources": [
+                  {
+                    "url": "https://www.granola.ai/blog/bring-granola-meeting-context-into-microsoft-copilot",
+                    "quote": "MCP is off by default for Enterprise workspaces. "
+                  }
+                ],
+                "checked_on": "2026-12-07",
+                "verify": "confirmed"
+              }
+            ]
+          }
+        },
+        "traction_gate": []
+      }
+    ],
+    "composio": {
+      "today": {
+        "text": "The Composio toolkit page lists the auth type as DCR_OAUTH and says Composio-managed OAuth is not available.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/granola_mcp.md",
+            "quote": "- **Category:** productivity\n- **Auth:** DCR_OAUTH\n- **Composio-managed OAuth available?** No\n- **Tools:** 22\n- **Triggers:** 0\n- **Slug:** `GRANOLA_MCP`\n- **Version:** 20261125_00\n\n## Tools\n\n### Add note to folder\n\n**Slug:** `GRANOLA_MCP_ADD_NOTE_TO_FOLDER`\n\nNeeds a paid Granola plan. "
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      "move_when": {
+        "text": "Granola's docs say that if a third-party platform such as Composio shows client ID and client secret fields, you should leave them blank.",
+        "level": "community",
+        "sources": [
+          {
+            "url": "https://mcpservers.org/servers/granola-mcp",
+            "quote": "> If a third-party platform (such as Composio) shows client ID and client secret fields, leave them blank. "
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "unreachable"
+      },
+      "own_vs_managed": {
+        "text": "There is no managed app and no own app to register here, so there is nothing to move off and no forced reconnect from that switch.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://docs-granola-ai.translate.goog/help-center/sharing/integrations/mcp?_x_tr_sl=en&_x_tr_tl=es&_x_tr_hl=es&_x_tr_pto=tc",
+            "quote": "Granola MCP uses browser-based OAuth with Dynamic Client Registration (DCR), which means credentials are handled automatically.\n\n"
+          },
+          {
+            "url": "https://docs.composio.dev/toolkits/granola_mcp.md",
+            "quote": "- **Category:** productivity\n- **Auth:** DCR_OAUTH\n- **Composio-managed OAuth available?** No\n- **Tools:** 22\n- **Triggers:** 0\n- **Slug:** `GRANOLA_MCP`\n- **Version:** 20261125_00\n\n## Tools\n\n### Add note to folder\n\n**Slug:** `GRANOLA_MCP_ADD_NOTE_TO_FOLDER`\n\nNeeds a paid Granola plan. "
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "downgraded"
+      }
+    },
+    "cost": [],
+    "listing": [],
+    "customer_approval": [
+      {
+        "text": "Enterprise workspaces have MCP off by default, so an admin must enable it before users can connect, according to a Granola blog post.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://www.granola.ai/blog/bring-granola-meeting-context-into-microsoft-copilot",
+            "quote": "MCP is off by default for Enterprise workspaces. "
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "For Enterprise-Managed Authorization, assigned users see no Granola OAuth consent screen, and their access is governed by both the IdP policy and Granola's MCP settings.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.granola.ai/help-center/sharing/integrations/mcp",
+            "quote": "Assigned users won’t see a Granola OAuth consent screen. Their access is governed by both your IdP policy and Granola’s MCP settings.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      }
+    ],
+    "steps": [
+      {
+        "actor": "you",
+        "stage": "own_account",
+        "time": "minutes",
+        "claim": {
+          "text": "Sign in to your own Granola account through browser OAuth; there is no registration step.",
+          "level": "community",
+          "sources": [
+            {
+              "url": "https://mcpservers.org/servers/granola-mcp",
+              "quote": "During sign-in, authenticate with the Granola account whose notes you want to access.\n\n"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "unreachable"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "unlimited",
+        "time": "minutes",
+        "claim": {
+          "text": "Leave the client ID and client secret fields blank if Composio shows them, per Granola's docs.",
+          "level": "community",
+          "sources": [
+            {
+              "url": "https://mcpservers.org/servers/granola-mcp",
+              "quote": "> If a third-party platform (such as Composio) shows client ID and client secret fields, leave them blank. "
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "unreachable"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "unlimited",
+        "time": "unknown",
+        "claim": {
+          "text": "On Enterprise workspaces, an admin must enable MCP before users can connect.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://www.granola.ai/blog/bring-granola-meeting-context-into-microsoft-copilot",
+              "quote": "MCP is off by default for Enterprise workspaces. "
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      }
+    ],
+    "requirements": [
+      {
+        "item": "Browser OAuth sign-in per user",
+        "need": "required",
+        "claim": {
+          "text": "Granola's docs say only browser OAuth is supported, and each user authenticates individually.",
+          "level": "community",
+          "sources": [
+            {
+              "url": "https://docs-granola-ai.translate.goog/help-center/sharing/integrations/mcp?_x_tr_sl=en&_x_tr_tl=es&_x_tr_hl=es&_x_tr_pto=tc",
+              "quote": "**We currently only support authentication through browser OAuth**. "
+            },
+            {
+              "url": "https://docs-granola-ai.translate.goog/help-center/sharing/integrations/mcp?_x_tr_sl=en&_x_tr_tl=es&_x_tr_hl=es&_x_tr_pto=tc",
+              "quote": "… **Each user authenticates individually through the browser OAuth flow**.\n\n"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "unreachable"
+        }
+      },
+      {
+        "item": "MCP client with Streamable HTTP transport",
+        "need": "required",
+        "claim": {
+          "text": "Any tool that implements the MCP client specification with Streamable HTTP transport can connect to Granola MCP, and it must handle the browser OAuth flow.",
+          "level": "community",
+          "sources": [
+            {
+              "url": "https://docs-granola-ai.translate.goog/help-center/sharing/integrations/mcp?_x_tr_sl=en&_x_tr_tl=es&_x_tr_hl=es&_x_tr_pto=tc",
+              "quote": "Yes — any tool that implements the MCP client specification with Streamable HTTP transport can connect to Granola MCP. Your tool will need to handle t..."
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "unreachable"
+        }
+      }
+    ],
+    "gotchas": [
+      {
+        "text": "Several Granola MCP tools need a paid Granola plan, including the transcript, folder and summary tools, and they return a paid-plan error otherwise.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/granola_mcp.md",
+            "quote": "Needs a paid Granola plan. If it returns a paid-plan error, use the other meeting tools and say when their results lack the requested detail.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "downgraded"
+      },
+      {
+        "text": "A third-party skill page says OAuth access tokens expire about every 6 hours and need refreshing.",
+        "level": "community",
+        "sources": [
+          {
+            "url": "https://aiclawskills.com/skills/granola-mcp",
+            "quote": "\"), use query_granola_meetings For listing meetings in a range, use list_meetings For full details on specific meetings…\n\n# Granola MCP\n## Setup\n- Com..."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "unreachable"
+      }
+    ],
+    "upcoming": [],
+    "blockers": [
+      {
+        "text": "There is no API key or service account for Granola MCP, so an agent can't get credentials without an interactive user sign-in in a browser, according to a third-party guide.",
+        "level": "community",
+        "sources": [
+          {
+            "url": "https://www.scalekit.com/blog/granola-mcp-vs-api",
+            "quote": "# Granola MCP vs Granola API for AI Agents (2026)\n\nGranola MCP is browser-based OAuth 2.0 with Dynamic Client Registration (DCR) only, with no API key..."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "unreachable"
+      }
+    ],
+    "agent_can": []
+  }
+}

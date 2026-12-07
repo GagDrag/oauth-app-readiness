@@ -1,0 +1,570 @@
+{
+  "meta": {
+    "schema_version": 1,
+    "slug": "apollo_mcp",
+    "app": "Apollo MCP",
+    "toolkit": "apollo_mcp",
+    "composio_status": "no_app",
+    "badge": "agent_generated",
+    "checked_on": "2026-12-07",
+    "not_found": [
+      {
+        "section": "composio",
+        "what": "Default scopes Composio requests for Apollo MCP, and the redirect URI, are not listed on the toolkit page text I read.",
+        "checked": [
+          "https://docs.composio.dev/toolkits/apollo_mcp.md"
+        ]
+      },
+      {
+        "section": "cost",
+        "what": "Cost and review duration for the Partner OAuth registration approval are not stated.",
+        "checked": [
+          "https://docs.apollo.io/docs/use-oauth-20-authorization-flow-to-access-apollo-user-information-partners"
+        ]
+      },
+      {
+        "section": "traction_gate",
+        "what": "Any installs or customer count requirement was not found.",
+        "checked": [
+          "https://docs.apollo.io/docs/use-oauth-20-authorization-flow-to-access-apollo-user-information-partners",
+          "https://docs.apollo.io/docs/apollo-mcp"
+        ]
+      },
+      {
+        "section": "upcoming",
+        "what": "No dated upcoming changes found.",
+        "checked": [
+          "https://docs.apollo.io/docs/apollo-mcp"
+        ]
+      },
+      {
+        "section": "requirements",
+        "what": "Domain verification, privacy policy, business verification and video requirements were not found.",
+        "checked": [
+          "https://docs.apollo.io/docs/use-oauth-20-authorization-flow-to-access-apollo-user-information-partners"
+        ]
+      }
+    ],
+    "field_notes": [],
+    "official_domains": [
+      "docs.apollo.io",
+      "mcp.apollo.io",
+      "app.apollo.io",
+      "developer.apollo.io",
+      "apollo.io",
+      "docs.composio.dev"
+    ],
+    "run": {
+      "model": "claude-sonnet-5-5",
+      "cost_usd": 0.1668792,
+      "seconds": 34.6
+    }
+  },
+  "body": {
+    "summary": {
+      "text": "Composio has no managed OAuth app for Apollo MCP. Apollo's MCP server uses OAuth 2.0, and a third-party directory says it supports dynamic client registration with no developer-portal app to create.",
+      "level": "community",
+      "sources": [
+        {
+          "url": "https://docs.composio.dev/toolkits/apollo_mcp.md",
+          "quote": "- **Category:** model context protocol\n- **Auth:** DCR_OAUTH\n- **Composio-managed OAuth available?** No\n- **Tools:** 99\n- **Triggers:** 0\n- **Slug:** `APOLLO_MCP`\n- **Version:** 00000000_00\n\n## Tools\n\n### Apollo accounts bulk create\n\n**Slug:** `APOLLO_MCP_APOLLO_ACCOUNTS_BULK_CREATE`\n\nCreate many accounts (companies) in one call. "
+        },
+        {
+          "url": "https://docs.apollo.io/docs/apollo-mcp",
+          "quote": "Use the following endpoint to connect to the standalone Apollo MCP server:\n\nhttps://mcp.apollo.io/mcp\n\n| Endpoint | https://mcp.apollo.io/mcp |\n\n> If ..."
+        },
+        {
+          "url": "https://docs.apollo.io/docs/apollo-mcp",
+          "quote": "For any other MCP-compatible client, add the Apollo MCP endpoint as a remote server:\n\nhttps://mcp.apollo.io/mcp\n\n| Endpoint | https://mcp.apollo.io/mc..."
+        },
+        {
+          "url": "https://integrations.sh/apollo.io/apollo-rest-api/",
+          "quote": "**The server supports OAuth Dynamic Client Registration (RFC 7591), so the client registers itself automatically** — no developer-portal app, client_i..."
+        }
+      ],
+      "checked_on": "2026-12-07",
+      "verify": "confirmed"
+    },
+    "tracks": [
+      {
+        "name": "Apollo MCP with dynamic registration",
+        "scopes": [],
+        "difficulty": "self_serve",
+        "cost_to_unlimited": "unknown",
+        "stages": {
+          "own_account": {
+            "band": "minutes",
+            "time": {
+              "text": "No review: a third-party directory says the client registers itself with no developer-portal app to create",
+              "level": "unverified",
+              "sources": [
+                {
+                  "url": "https://integrations.sh/apollo.io/apollo-rest-api/",
+                  "quote": "**The server supports OAuth Dynamic Client Registration (RFC 7591), so the client registers itself automatically** — no developer-portal app, client_i..."
+                }
+              ],
+              "checked_on": "2026-12-07",
+              "verify": "downgraded"
+            },
+            "conditions": []
+          },
+          "limited": {
+            "band": "not_applicable",
+            "time": {
+              "text": "No documented review gate for the MCP server, so no limited stage is shown",
+              "level": "unverified",
+              "sources": [
+                {
+                  "url": "https://www.cleanlist.ai/blog/2026-10-01-apollo-mcp-server-review",
+                  "quote": "Apollo says any plan qualifies, including free, at no extra cost; enrichment spends your normal Apollo credits.\n\n"
+                }
+              ],
+              "checked_on": "2026-12-07",
+              "verify": "downgraded"
+            },
+            "conditions": []
+          },
+          "unlimited": {
+            "band": "minutes",
+            "time": {
+              "text": "No documented review gate for the MCP server with dynamic registration",
+              "level": "unverified",
+              "sources": [
+                {
+                  "url": "https://www.cleanlist.ai/blog/2026-10-01-apollo-mcp-server-review",
+                  "quote": "Apollo says any plan qualifies, including free, at no extra cost; enrichment spends your normal Apollo credits.\n\n"
+                }
+              ],
+              "checked_on": "2026-12-07",
+              "verify": "downgraded"
+            },
+            "conditions": [
+              {
+                "text": "A third-party review says any Apollo plan qualifies, including free.",
+                "level": "community",
+                "sources": [
+                  {
+                    "url": "https://www.cleanlist.ai/blog/2026-10-01-apollo-mcp-server-review",
+                    "quote": "Apollo says any plan qualifies, including free, at no extra cost; enrichment spends your normal Apollo credits.\n\n"
+                  }
+                ],
+                "checked_on": "2026-12-07",
+                "verify": "confirmed"
+              },
+              {
+                "text": "The authorizing user needs the permission to authorize third-party apps via OAuth, or the Admin or Billing and Seat Manager profile on plans without custom permissions.",
+                "level": "docs",
+                "sources": [
+                  {
+                    "url": "https://docs.apollo.io/docs/use-oauth-20-authorization-flow-to-access-apollo-user-information-partners",
+                    "quote": "For teams on an Apollo plan that enables custom permission profiles, the user needs to have the **Can authorize third-party apps/integrations via OAuth** permission enabled in Apollo. For teams on a plan that doesn't include custom permissions, the user must be assigned either the Admin or Billing and Seat Manager permission profile.\n"
+                  }
+                ],
+                "checked_on": "2026-12-07",
+                "verify": "confirmed"
+              }
+            ]
+          }
+        },
+        "traction_gate": []
+      },
+      {
+        "name": "Apollo Partner OAuth",
+        "scopes": [
+          "read_user_profile",
+          "app_scopes"
+        ],
+        "difficulty": "review_for_public_use",
+        "cost_to_unlimited": "unknown",
+        "stages": {
+          "own_account": {
+            "band": "unknown",
+            "time": {
+              "text": "unknown",
+              "level": "unverified",
+              "sources": [],
+              "checked_on": "2026-12-07",
+              "verify": "no_source"
+            },
+            "conditions": []
+          },
+          "limited": {
+            "band": "unknown",
+            "time": {
+              "text": "unknown",
+              "level": "unverified",
+              "sources": [],
+              "checked_on": "2026-12-07",
+              "verify": "no_source"
+            },
+            "conditions": []
+          },
+          "unlimited": {
+            "band": "unknown",
+            "time": {
+              "text": "unknown",
+              "level": "unverified",
+              "sources": [],
+              "checked_on": "2026-12-07",
+              "verify": "no_source"
+            },
+            "conditions": [
+              {
+                "text": "You must tell Apollo the purpose of your organization's use of the flow, and the playground is available once registration is approved.",
+                "level": "docs",
+                "sources": [
+                  {
+                    "url": "https://docs.apollo.io/docs/use-oauth-20-authorization-flow-to-access-apollo-user-information-partners",
+                    "quote": "## Build OAuth Authorization Flow [](#build-oauth-authorization-flow)\n\n### Step 1: Register Your App With Apollo [](#step-1-register-your-app-with-apollo)\n\nTo set up an OAuth flow, you need to provide Apollo with details about the purpose of your organization using the flow. Once registration is approved, you can use the Apollo playground to test the OAuth flow before attempting to implement it.\n\n"
+                  }
+                ],
+                "checked_on": "2026-12-07",
+                "verify": "confirmed"
+              }
+            ]
+          }
+        },
+        "traction_gate": []
+      }
+    ],
+    "composio": {
+      "today": {
+        "text": "Composio has no managed OAuth app for Apollo MCP, and its auth type is DCR_OAUTH. Use the default redirect URI from the auth fields on Composio's toolkit page and confirm the auth config form shows the same one.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/apollo_mcp.md",
+            "quote": "- **Category:** model context protocol\n- **Auth:** DCR_OAUTH\n- **Composio-managed OAuth available?** No\n- **Tools:** 99\n- **Triggers:** 0\n- **Slug:** `APOLLO_MCP`\n- **Version:** 00000000_00\n\n## Tools\n\n### Apollo accounts bulk create\n\n**Slug:** `APOLLO_MCP_APOLLO_ACCOUNTS_BULK_CREATE`\n\nCreate many accounts (companies) in one call. "
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "downgraded"
+      },
+      "move_when": {
+        "text": "Apollo says that if you build an integration through a partnership with Apollo, you should register an OAuth app before connecting to Apollo MCP.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.apollo.io/docs/apollo-mcp",
+            "quote": "Use the following endpoint to connect to the standalone Apollo MCP server:\n\nhttps://mcp.apollo.io/mcp\n\n| Endpoint | https://mcp.apollo.io/mcp |\n\n> If ..."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "unreachable"
+      },
+      "own_vs_managed": {
+        "text": "There is no managed app to compare with, so your own registration is the only route. If a managed app appears later, moving off it would force every user to reconnect.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/apollo_mcp.md",
+            "quote": "- **Category:** model context protocol\n- **Auth:** DCR_OAUTH\n- **Composio-managed OAuth available?** No\n- **Tools:** 99\n- **Triggers:** 0\n- **Slug:** `APOLLO_MCP`\n- **Version:** 00000000_00\n\n## Tools\n\n### Apollo accounts bulk create\n\n**Slug:** `APOLLO_MCP_APOLLO_ACCOUNTS_BULK_CREATE`\n\nCreate many accounts (companies) in one call. "
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "downgraded"
+      }
+    },
+    "cost": [],
+    "listing": [
+      {
+        "text": "Apollo has an Integrations Marketplace with a \"Feature Your Integration\" page, but whether listing is required is unconfirmed.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.apollo.io/docs/use-oauth-20-authorization-flow-to-access-apollo-user-information-partners",
+            "quote": "[Apollo Developer Docs](https://files.readme.io/0951fbeb01fda72272f4a52d476b18c5d449a3fa15e9c54ab01ec3f29689036a-apollo_logo.svg)](https://docs.apollo.io/)\n\nGet Started\n\n[Get API key](https://developer.apollo.io/#/keys)\n\n[Home](https://docs.apollo.io/)[Get Started](https://docs.apollo.io/docs)[API](https://docs.apollo.io/reference)[Changelog](https://docs.apollo.io/changelog)[MCP](https://docs.apollo.io/docs/apollo-mcp)[CLI](https://docs.apollo.io/docs/apollo-cli-overview)[OpenAPI](https://docs.apollo.io/reference/openapi-specification)\n\nOAuth 2.0 (Partners)\n\nGet Started\n\n- [Build with Apollo](https://docs.apollo.io/docs/build-with-apollo)\n- [Create an API Key](https://docs.apollo.io/docs/create-api-key)\n- [Test an API Key](https://docs.apollo.io/docs/test-api-key)\n- [OAuth 2.0 (Partners)](https://docs.apollo.io/docs/use-oauth-20-authorization-flow-to-access-apollo-user-information-partners)\n- [API Pricing and Credits](https://docs.apollo.io/docs/api-pricing)\n\nTutorials\n\n- [Overview](https://docs.apollo.io/docs/capabilities)\n- [Find people with filters](https://docs.apollo.io/docs/find-people-using-filters)\n- [Enrich people data](https://docs.apollo.io/docs/enrich-people-data)\n- [Retrieve mobile phone numbers for contacts](https://docs.apollo.io/docs/retrieve-mobile-phone-numbers-for-contacts)\n- [Enrich contact emails and phone numbers with waterfall enrichment](https://docs.apollo.io/docs/enrich-phone-and-email-using-data-waterfall)\n- [Convert enriched people to contacts](https://docs.apollo.io/docs/convert-enriched-people-to-contacts)\n- [Retrieve LinkedIn profiles for prospects](https://docs.apollo.io/docs/retrieve-linkedin-profiles-for-prospects)\n\nIntegrations Marketplace\n\n- [Explore the Marketplace](https://www.apollo.io/product/integrations)\n- [Feature Your Integration](https://docs.apollo.io/docs/add-your-integration-to-apollos-marketplace)\n- [Set Up Your Marketplace Listing](https://docs.apollo.io/docs/set-up-your-marketplace-listing)\n\nApollo MCP\n\n- [Apollo MCP](https://docs.apollo.io/docs/apollo-mcp)\n\nApollo CLI\n\n- [Apollo CLI](https://docs.apollo.io/docs/apollo-cli-overview)\n\nFAQs\n\n- [Developer FAQs](https://docs.apollo.io/docs/developer-faqs)\n\nPowered by [https://readme.com?ref_src=hub&project=apolloio](https://readme.com?ref_src=hub&project=apolloio)\n\n# OAuth 2.0 (Partners)\n\n## Overview [](#overview)\n\nApollo supports the OAuth 2.0 authorization flow to build Apollo integrations. "
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      }
+    ],
+    "customer_approval": [
+      {
+        "text": "The authorizing Apollo user needs the \"Can authorize third-party apps/integrations via OAuth\" permission, or the Admin or Billing and Seat Manager profile on plans without custom permissions.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.apollo.io/docs/use-oauth-20-authorization-flow-to-access-apollo-user-information-partners",
+            "quote": "For teams on an Apollo plan that enables custom permission profiles, the user needs to have the **Can authorize third-party apps/integrations via OAuth** permission enabled in Apollo. For teams on a plan that doesn't include custom permissions, the user must be assigned either the Admin or Billing and Seat Manager permission profile.\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "Users without that permission get redirected with a 403 error saying to ask their Apollo admin to authorize the integration.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.apollo.io/docs/use-oauth-20-authorization-flow-to-access-apollo-user-information-partners",
+            "quote": ">\n> If a user without this permission attempts to authorize, they will be redirected according to the OAuth redirect URL you will set later in this process. The following error code will be appended to the redirect URL:\n>\n> ```\n> status\\_code=403\\&error\\_message=You%20do%20not%20have%20permission%20to%20connect%20integrations.%20Please%20contact%20your%20Apollo%20admin%20to%20review%20and%20authorize%20this%20integration\n> ```\n>\n> **Recommended handling:** You can choose to display a user-friendly message, such as a pop-up or other visual element, explaining the required permissions. "
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      }
+    ],
+    "steps": [
+      {
+        "actor": "you",
+        "stage": "own_account",
+        "time": "minutes",
+        "claim": {
+          "text": "Use the default redirect URI from the auth fields on Composio's toolkit page and confirm the auth config form shows the same one.",
+          "level": "unverified",
+          "sources": [
+            {
+              "url": "https://docs.composio.dev/toolkits/apollo_mcp.md",
+              "quote": "- **Category:** model context protocol\n- **Auth:** DCR_OAUTH\n- **Composio-managed OAuth available?** No\n- **Tools:** 99\n- **Triggers:** 0\n- **Slug:** `APOLLO_MCP`\n- **Version:** 00000000_00\n\n## Tools\n\n### Apollo accounts bulk create\n\n**Slug:** `APOLLO_MCP_APOLLO_ACCOUNTS_BULK_CREATE`\n\nCreate many accounts (companies) in one call. "
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "downgraded"
+        }
+      },
+      {
+        "actor": "agent",
+        "stage": "own_account",
+        "time": "minutes",
+        "claim": {
+          "text": "A third-party gateway doc lists a registration endpoint an agent can call to register a client itself.",
+          "level": "community",
+          "sources": [
+            {
+              "url": "https://www.domesystems.ai/agents/apollo",
+              "quote": "```\n$ dome tools add --name apollo \\\n  --url https://mcp.apollo.io/mcp \\\n  --auth-method oauth \\\n  --credential-type per-user \\\n  --oauth-client-origi..."
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "unlimited",
+        "time": "minutes",
+        "claim": {
+          "text": "Any Apollo user who signs in can authorize the MCP server, which acts with that user's Apollo permissions.",
+          "level": "community",
+          "sources": [
+            {
+              "url": "https://mcpservers.org/servers/apolloio/apollo-mcp-plugin",
+              "quote": "You sign in with your Apollo.io account and authorize access from your MCP client; the server then acts with your Apollo.io permissions.\n\n"
+            },
+            {
+              "url": "https://mcpservers.org/servers/apolloio/apollo-mcp-plugin",
+              "quote": "** The server acts with the authenticated user's Apollo.io permissions. "
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "unreachable"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "unlimited",
+        "time": "unknown",
+        "claim": {
+          "text": "For the separate Partner OAuth route, register in Apollo under Settings > Integrations > API Keys > OAuth registration.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://docs.apollo.io/docs/use-oauth-20-authorization-flow-to-access-apollo-user-information-partners",
+              "quote": "Launch Apollo and click **Settings** > **[Integrations](https://app.apollo.io/#/settings/integrations) > [API Keys](https://developer.apollo.io/#/keys)**.\n"
+            },
+            {
+              "url": "https://docs.apollo.io/docs/use-oauth-20-authorization-flow-to-access-apollo-user-information-partners",
+              "quote": "Click **OAuth registration**, then enter the following information. "
+            },
+            {
+              "url": "https://docs.apollo.io/docs/use-oauth-20-authorization-flow-to-access-apollo-user-information-partners",
+              "quote": "- **App Name**: The name of your app or product.\n   - **App Logo**: Upload the logo for your app.\n   - **OAuth Redirect URL**: The URL that the user will be redirected to after they authorize your app for the requested scopes. "
+            },
+            {
+              "url": "https://docs.apollo.io/docs/use-oauth-20-authorization-flow-to-access-apollo-user-information-partners",
+              "quote": "- **Scopes**: Set the scopes, or permissions, for your app. "
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "actor": "wait",
+        "stage": "unlimited",
+        "time": "unknown",
+        "claim": {
+          "text": "Partner OAuth registration needs approval before the playground is available.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://docs.apollo.io/docs/use-oauth-20-authorization-flow-to-access-apollo-user-information-partners",
+              "quote": "## Build OAuth Authorization Flow [](#build-oauth-authorization-flow)\n\n### Step 1: Register Your App With Apollo [](#step-1-register-your-app-with-apollo)\n\nTo set up an OAuth flow, you need to provide Apollo with details about the purpose of your organization using the flow. Once registration is approved, you can use the Apollo playground to test the OAuth flow before attempting to implement it.\n\n"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      }
+    ],
+    "requirements": [
+      {
+        "item": "Partner OAuth redirect URLs",
+        "need": "required",
+        "claim": {
+          "text": "Partner OAuth redirect URLs must use https, and up to 4 can be added.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://docs.apollo.io/docs/use-oauth-20-authorization-flow-to-access-apollo-user-information-partners",
+              "quote": "This URL must use `https`. "
+            },
+            {
+              "url": "https://docs.apollo.io/docs/use-oauth-20-authorization-flow-to-access-apollo-user-information-partners",
+              "quote": "You can add up to 4 redirect URLs.\n   "
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "item": "Registration details for Partner OAuth",
+        "need": "required",
+        "claim": {
+          "text": "Registration asks for app name, logo, redirect URL and scopes.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://docs.apollo.io/docs/use-oauth-20-authorization-flow-to-access-apollo-user-information-partners",
+              "quote": "Launch Apollo and click **Settings** > **[Integrations](https://app.apollo.io/#/settings/integrations) > [API Keys](https://developer.apollo.io/#/keys)**.\n"
+            },
+            {
+              "url": "https://docs.apollo.io/docs/use-oauth-20-authorization-flow-to-access-apollo-user-information-partners",
+              "quote": "Click **OAuth registration**, then enter the following information. "
+            },
+            {
+              "url": "https://docs.apollo.io/docs/use-oauth-20-authorization-flow-to-access-apollo-user-information-partners",
+              "quote": "- **App Name**: The name of your app or product.\n   - **App Logo**: Upload the logo for your app.\n   - **OAuth Redirect URL**: The URL that the user will be redirected to after they authorize your app for the requested scopes. "
+            },
+            {
+              "url": "https://docs.apollo.io/docs/use-oauth-20-authorization-flow-to-access-apollo-user-information-partners",
+              "quote": "- **Scopes**: Set the scopes, or permissions, for your app. "
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "item": "Partnership registration",
+        "need": "depends",
+        "claim": {
+          "text": "If you are building through a partnership with Apollo, register an OAuth app before connecting to Apollo MCP.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://docs.apollo.io/docs/apollo-mcp",
+              "quote": "Use the following endpoint to connect to the standalone Apollo MCP server:\n\nhttps://mcp.apollo.io/mcp\n\n| Endpoint | https://mcp.apollo.io/mcp |\n\n> If ..."
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "unreachable"
+        }
+      }
+    ],
+    "gotchas": [
+      {
+        "text": "Partner OAuth: editing scopes later means repeating the whole authorization flow, and the client secret is shown only once.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.apollo.io/docs/use-oauth-20-authorization-flow-to-access-apollo-user-information-partners",
+            "quote": "[Register as a partner](https://storage.googleapis.com/apollo-public-assets/kb_images/use_oauth/i22.png)\n\n> 🚧\n>\n> ### Locked In [](#locked-in)\n>\n> In the future, if you edit these scopes, you need to repeat this entire authorization flow to set up OAuth again.\n\n"
+          },
+          {
+            "url": "https://docs.apollo.io/docs/use-oauth-20-authorization-flow-to-access-apollo-user-information-partners",
+            "quote": "The only time the secret is displayed is when it is generated. "
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "Partner OAuth supports only endpoints in Apollo's public API docs, and access tokens expire after 30 days.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.apollo.io/docs/use-oauth-20-authorization-flow-to-access-apollo-user-information-partners",
+            "quote": "This authorization method supports only the API endpoints listed in Apollo's public API documentation. "
+          },
+          {
+            "url": "https://docs.apollo.io/docs/use-oauth-20-authorization-flow-to-access-apollo-user-information-partners",
+            "quote": "JSON\n\n```\n{\n   \"access_token\": \"6vJtf0jt94Km1WxYsH29DE98xVgsNp8wCHFZMcIZdAg\",\n   \"token_type\": \"Bearer\",\n   \"expires_in\": 2592000,\n   \"refresh_token\": \"mVml3fpNBkIpIe3_DWvQ4iP_5h_cvYxOp6pYpZwGz0o\",\n   \"scope\": \"read_user_profile app_scopes opportunity_write\",\n   \"created_at\": 1718366695\n}\n```\n\n> 📘\n>\n> ### Token Expiration [](#token-expiration)\n>\n> The access token expires after 30 days. "
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "The Partner OAuth token endpoint differs from the MCP flow endpoints, so the two are separate OAuth systems.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.apollo.io/docs/use-oauth-20-authorization-flow-to-access-apollo-user-information-partners",
+            "quote": "To retrieve access tokens, call the following endpoint using the following required parameters:\n\nHTTP\n\n```\nPOST https://app.apollo.io/api/v1/oauth/token\n```\n\n| **Parameter**             | **Description**                                                                                                                                                                                                                                                                                                                                                                                                                                                   | **Example**                                                            |\n| ------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------- |\n| grant_type                | This must be `authorization_code`.                                                                                                                                                                                                                                                                                                                                                                                                                                "
+          },
+          {
+            "url": "https://www.domesystems.ai/agents/apollo",
+            "quote": "```\n$ dome tools add --name apollo \\\n  --url https://mcp.apollo.io/mcp \\\n  --auth-method oauth \\\n  --credential-type per-user \\\n  --oauth-client-origi..."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "A third-party source says some MCP actions consume Apollo credits and run with the user's account permissions.",
+        "level": "community",
+        "sources": [
+          {
+            "url": "https://mcpservers.org/servers/apolloio/apollo-mcp-plugin",
+            "quote": "** Actions run with your account's permissions, and some actions consume Apollo credits (for example, enrichment).\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "unreachable"
+      }
+    ],
+    "upcoming": [],
+    "blockers": [
+      {
+        "text": "Composio has no managed OAuth app for Apollo MCP.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/apollo_mcp.md",
+            "quote": "- **Category:** model context protocol\n- **Auth:** DCR_OAUTH\n- **Composio-managed OAuth available?** No\n- **Tools:** 99\n- **Triggers:** 0\n- **Slug:** `APOLLO_MCP`\n- **Version:** 00000000_00\n\n## Tools\n\n### Apollo accounts bulk create\n\n**Slug:** `APOLLO_MCP_APOLLO_ACCOUNTS_BULK_CREATE`\n\nCreate many accounts (companies) in one call. "
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      }
+    ],
+    "agent_can": [
+      {
+        "text": "A third-party gateway doc says an agent can register a client itself via the dynamic registration endpoint.",
+        "level": "community",
+        "sources": [
+          {
+            "url": "https://www.domesystems.ai/agents/apollo",
+            "quote": "```\n$ dome tools add --name apollo \\\n  --url https://mcp.apollo.io/mcp \\\n  --auth-method oauth \\\n  --credential-type per-user \\\n  --oauth-client-origi..."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      }
+    ]
+  }
+}

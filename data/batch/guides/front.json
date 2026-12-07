@@ -1,0 +1,557 @@
+{
+  "meta": {
+    "schema_version": 1,
+    "slug": "front",
+    "app": "Front",
+    "toolkit": "front",
+    "composio_status": "own_app_needed",
+    "badge": "agent_generated",
+    "checked_on": "2026-12-07",
+    "not_found": [
+      {
+        "section": "scopes",
+        "what": "The scopes Composio requests by default for Front, and the scope tier. The Composio page I read was cut off after the first tools and showed no default scopes section. I also did not read the Front scopes table on the Authentication page.",
+        "checked": [
+          "https://docs.composio.dev/toolkits/front.md",
+          "https://dev.frontapp.com/docs/authentication"
+        ]
+      },
+      {
+        "section": "limited",
+        "what": "Any cap, warning or throttle for outside users before publication, and the time it takes to move between stages",
+        "checked": [
+          "https://dev.frontapp.com/docs/create-and-manage-apps",
+          "https://dev.frontapp.com/docs/oauth",
+          "https://dev.frontapp.com/docs/partnering-with-front"
+        ]
+      },
+      {
+        "section": "unlimited",
+        "what": "Review turnaround time for an App Store submission",
+        "checked": [
+          "https://dev.frontapp.com/docs/partnering-with-front",
+          "https://dev.frontapp.com/docs/create-and-manage-apps"
+        ]
+      },
+      {
+        "section": "traction_gate",
+        "what": "Any install or customer count needed before Front accepts a submission",
+        "checked": [
+          "https://dev.frontapp.com/docs/partnering-with-front"
+        ]
+      },
+      {
+        "section": "requirements",
+        "what": "Domain verification, privacy policy, business verification or demo video requirements",
+        "checked": [
+          "https://dev.frontapp.com/docs/partnering-with-front",
+          "https://dev.frontapp.com/docs/create-and-manage-apps"
+        ]
+      },
+      {
+        "section": "upcoming",
+        "what": "Dated upcoming changes to Front OAuth or app review",
+        "checked": [
+          "https://dev.frontapp.com/docs/oauth",
+          "https://dev.frontapp.com/docs/partnering-with-front"
+        ]
+      },
+      {
+        "section": "agent_can",
+        "what": "An API or CLI for creating or publishing Front OAuth apps",
+        "checked": [
+          "https://dev.frontapp.com/docs/create-and-manage-apps"
+        ]
+      }
+    ],
+    "field_notes": [],
+    "official_domains": [
+      "dev.frontapp.com",
+      "app.frontapp.com",
+      "front.com",
+      "help.front.com",
+      "community.front.com",
+      "docs.composio.dev"
+    ],
+    "run": {
+      "model": "claude-sonnet-5-5",
+      "cost_usd": 0.2501155,
+      "seconds": 41.4
+    }
+  },
+  "body": {
+    "summary": {
+      "text": "Composio has no managed OAuth app for Front, so you must bring your own. Creating the app is self-serve in the Front web UI, but making it available to all Front customers needs publishing through Front's team, and no review time is given.",
+      "level": "unverified",
+      "sources": [
+        {
+          "url": "https://docs.composio.dev/toolkits/front.md",
+          "quote": "---\ncanonical_url: \"https://docs.composio.dev/toolkits/front\"\nmarkdown_url: \"https://docs.composio.dev/toolkits/front.md\"\nproduct: \"platform\"\nversion: null\nlast_updated: null\n---\n\n# Front\n\nFront is a shared inbox and collaboration platform that centralizes customer communications from multiple channels, enabling teams to manage emails, chats, and more\n\n- **Category:** customer support\n- **Auth:** API_KEY, OAUTH2\n- **Composio-managed OAuth available?** No\n- **Tools:** 180\n- **Triggers:** 0\n- **Slug:** `FRONT`\n- **Version:** 20261101_00\n\n## Tools\n\n### Add Comment\n\n**Slug:** `FRONT_ADD_COMMENT`\n\nAdd a comment to a conversation or reply to an existing comment.\n\n"
+        },
+        {
+          "url": "https://dev.frontapp.com/docs/create-and-manage-apps",
+          "quote": "## Publish your app\n### Publish an app to all Front customers on the App Store\nIf you want to make an app available for all Front customers to use, yo..."
+        },
+        {
+          "url": "https://dev.frontapp.com/docs/create-and-manage-apps",
+          "quote": "To publish your app, notify our team as described in the Partnering with Front topic.\n\n"
+        }
+      ],
+      "checked_on": "2026-12-07",
+      "verify": "downgraded"
+    },
+    "tracks": [
+      {
+        "name": "Multi-customer public app",
+        "scopes": [],
+        "difficulty": "review_for_public_use",
+        "cost_to_unlimited": "none",
+        "stages": {
+          "own_account": {
+            "band": "minutes",
+            "time": {
+              "text": "No review: a company admin creates the app and enables OAuth in the Front UI",
+              "level": "unverified",
+              "sources": [
+                {
+                  "url": "https://dev.frontapp.com/docs/create-and-manage-apps",
+                  "quote": "[](https://files.readme.io/2bab83a-Capture.PNG \"Capture.PNG\")\n\n> 📘\n>\n> ### You must be a ***company*** admin to create or manage apps. "
+                },
+                {
+                  "url": "https://dev.frontapp.com/docs/create-and-manage-apps",
+                  "quote": "Go to **Settings** in Front.\n"
+                },
+                {
+                  "url": "https://dev.frontapp.com/docs/create-and-manage-apps",
+                  "quote": "Select **Company** from the dropdown menu.\n"
+                },
+                {
+                  "url": "https://dev.frontapp.com/docs/create-and-manage-apps",
+                  "quote": "Click **Developers** to open the Developers page.\n"
+                },
+                {
+                  "url": "https://dev.frontapp.com/docs/create-and-manage-apps",
+                  "quote": "Click **Create app**.\n"
+                },
+                {
+                  "url": "https://dev-frontapp-com.translate.goog/docs/create-and-manage-apps?_x_tr_sl=en&_x_tr_tl=id&_x_tr_hl=id&_x_tr_pto=tc",
+                  "quote": "## Obtain OAuth credentials for your app\nEvery app you create on the Front Platform supports OAuth. "
+                },
+                {
+                  "url": "https://dev.frontapp.com/docs/create-and-manage-apps",
+                  "quote": "Click **OAuth** and then **Enable OAuth**.\n\n"
+                }
+              ],
+              "checked_on": "2026-12-07",
+              "verify": "downgraded"
+            },
+            "conditions": []
+          },
+          "limited": {
+            "band": "not_applicable",
+            "time": {
+              "text": "The docs describe no capped or throttled stage; the split is private (one customer) versus published (all customers)",
+              "level": "unverified",
+              "sources": [
+                {
+                  "url": "https://dev.frontapp.com/docs/create-and-manage-apps",
+                  "quote": "These apps can be private to one customer or be made available to all customers through the App Store. "
+                }
+              ],
+              "checked_on": "2026-12-07",
+              "verify": "downgraded"
+            },
+            "conditions": []
+          },
+          "unlimited": {
+            "band": "unknown",
+            "time": {
+              "text": "unknown",
+              "level": "unverified",
+              "sources": [],
+              "checked_on": "2026-12-07",
+              "verify": "no_source"
+            },
+            "conditions": [
+              {
+                "text": "You must publish the app by notifying Front's team, starting with a submission form",
+                "level": "unverified",
+                "sources": [
+                  {
+                    "url": "https://dev.frontapp.com/docs/create-and-manage-apps",
+                    "quote": "## Publish your app\n### Publish an app to all Front customers on the App Store\nIf you want to make an app available for all Front customers to use, yo..."
+                  },
+                  {
+                    "url": "https://dev.frontapp.com/docs/create-and-manage-apps",
+                    "quote": "To publish your app, notify our team as described in the Partnering with Front topic.\n\n"
+                  },
+                  {
+                    "url": "https://dev.frontapp.com/docs/partnering-with-front",
+                    "quote": "Submit your integration [](#2-submit-your-integration)\n\nOnce you’ve built your integration, fill out this [form](https://airtable.com/shrYbZrIP3g4YXi8M) with the requested details. We’ll use your form submission to first test your integration and let you know if everything looks good. Once your integration has been technically approved, our team will use the image and marketing details you submit in the form to launch your integration with a dedicated [landing page](https://frontapp.com/integrations) on our website and in our app. "
+                  }
+                ],
+                "checked_on": "2026-12-07",
+                "verify": "downgraded"
+              },
+              {
+                "text": "Front tests the integration and launches it once it is technically approved",
+                "level": "docs",
+                "sources": [
+                  {
+                    "url": "https://dev.frontapp.com/docs/partnering-with-front",
+                    "quote": "Submit your integration [](#2-submit-your-integration)\n\nOnce you’ve built your integration, fill out this [form](https://airtable.com/shrYbZrIP3g4YXi8M) with the requested details. We’ll use your form submission to first test your integration and let you know if everything looks good. Once your integration has been technically approved, our team will use the image and marketing details you submit in the form to launch your integration with a dedicated [landing page](https://frontapp.com/integrations) on our website and in our app. "
+                  }
+                ],
+                "checked_on": "2026-12-07",
+                "verify": "confirmed"
+              }
+            ]
+          }
+        },
+        "traction_gate": []
+      }
+    ],
+    "composio": {
+      "today": {
+        "text": "Create your own Front OAuth app and add its credentials to a Composio auth config, because Composio-managed OAuth is not available for Front.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/front.md",
+            "quote": "---\ncanonical_url: \"https://docs.composio.dev/toolkits/front\"\nmarkdown_url: \"https://docs.composio.dev/toolkits/front.md\"\nproduct: \"platform\"\nversion: null\nlast_updated: null\n---\n\n# Front\n\nFront is a shared inbox and collaboration platform that centralizes customer communications from multiple channels, enabling teams to manage emails, chats, and more\n\n- **Category:** customer support\n- **Auth:** API_KEY, OAUTH2\n- **Composio-managed OAuth available?** No\n- **Tools:** 180\n- **Triggers:** 0\n- **Slug:** `FRONT`\n- **Version:** 20261101_00\n\n## Tools\n\n### Add Comment\n\n**Slug:** `FRONT_ADD_COMMENT`\n\nAdd a comment to a conversation or reply to an existing comment.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      "move_when": {
+        "text": "There is no managed app to move off, so you need your own app from the start.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/front.md",
+            "quote": "---\ncanonical_url: \"https://docs.composio.dev/toolkits/front\"\nmarkdown_url: \"https://docs.composio.dev/toolkits/front.md\"\nproduct: \"platform\"\nversion: null\nlast_updated: null\n---\n\n# Front\n\nFront is a shared inbox and collaboration platform that centralizes customer communications from multiple channels, enabling teams to manage emails, chats, and more\n\n- **Category:** customer support\n- **Auth:** API_KEY, OAUTH2\n- **Composio-managed OAuth available?** No\n- **Tools:** 180\n- **Triggers:** 0\n- **Slug:** `FRONT`\n- **Version:** 20261101_00\n\n## Tools\n\n### Add Comment\n\n**Slug:** `FRONT_ADD_COMMENT`\n\nAdd a comment to a conversation or reply to an existing comment.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "downgraded"
+      },
+      "own_vs_managed": {
+        "text": "Your own app is the only option for Front, so there is no managed app to compare against.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/front.md",
+            "quote": "---\ncanonical_url: \"https://docs.composio.dev/toolkits/front\"\nmarkdown_url: \"https://docs.composio.dev/toolkits/front.md\"\nproduct: \"platform\"\nversion: null\nlast_updated: null\n---\n\n# Front\n\nFront is a shared inbox and collaboration platform that centralizes customer communications from multiple channels, enabling teams to manage emails, chats, and more\n\n- **Category:** customer support\n- **Auth:** API_KEY, OAUTH2\n- **Composio-managed OAuth available?** No\n- **Tools:** 180\n- **Triggers:** 0\n- **Slug:** `FRONT`\n- **Version:** 20261101_00\n\n## Tools\n\n### Add Comment\n\n**Slug:** `FRONT_ADD_COMMENT`\n\nAdd a comment to a conversation or reply to an existing comment.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "downgraded"
+      }
+    },
+    "cost": [
+      {
+        "text": "Front charges no fees for publishing apps.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://dev.frontapp.com/docs/partnering-with-front",
+            "quote": "As a Front partner, you’ll receive the following benefits:\n\n- Access to thousands of highly engaged businesses already using Front\n- Marketing exposure through our Integrations page\n- First notice about upcoming improvements and new API features by joining our [community](https://community.front.com/api-news-updates-40)\n\n### Publishing requirements [](#publishing-requirements)\n\nWe don’t charge any fees for publishing apps, and how you price your product is entirely up to you. "
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      }
+    ],
+    "listing": [
+      {
+        "text": "A published app shows in the in-app App Store and on Front's integration website.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://dev.frontapp.com/docs/create-and-manage-apps",
+            "quote": "The app will then display in the App Store within Front (available under **Settings > Company > App Store**) and on our integration website.\n\n"
+          },
+          {
+            "url": "https://dev.frontapp.com/docs/partnering-with-front",
+            "quote": "We only list integrations that have been built directly on the Front Platform."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "downgraded"
+      },
+      {
+        "text": "Front only lists integrations built directly on the Front Platform.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://dev.frontapp.com/docs/create-and-manage-apps",
+            "quote": "The app will then display in the App Store within Front (available under **Settings > Company > App Store**) and on our integration website.\n\n"
+          },
+          {
+            "url": "https://dev.frontapp.com/docs/partnering-with-front",
+            "quote": "We only list integrations that have been built directly on the Front Platform."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "downgraded"
+      }
+    ],
+    "customer_approval": [
+      {
+        "text": "End users who authorize OAuth apps must be admins, for both private and public apps.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://dev.frontapp.com/docs/oauth",
+            "quote": "[](#oauth-is-required-for-public-integrations-available-to-all-front-customers-unless-you-obtain-an-exception-from-us-oauth-makes-it-much-easier-for-customers-to-install-your-integration-through-our-app-store)\n\n> 📘\n>\n> ### End users authorizing OAuth apps must be admins. This applies to both private and public OAuth apps. [](#end-users-authorizing-oauth-apps-must-be-admins-this-applies-to-both-private-and-public-oauth-apps)\n>\n> The only exception is when authorizing OAuth for our [MCP server.](https://dev.frontapp.com/docs/mcp-server) That connection uses user-scoped tokens, so any Front teammate can authorize it.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      }
+    ],
+    "steps": [
+      {
+        "actor": "you",
+        "stage": "own_account",
+        "time": "minutes",
+        "claim": {
+          "text": "A company admin creates the app in Settings, Company, Developers and enables OAuth on the OAuth tab.",
+          "level": "unverified",
+          "sources": [
+            {
+              "url": "https://dev.frontapp.com/docs/create-and-manage-apps",
+              "quote": "[](https://files.readme.io/2bab83a-Capture.PNG \"Capture.PNG\")\n\n> 📘\n>\n> ### You must be a ***company*** admin to create or manage apps. "
+            },
+            {
+              "url": "https://dev.frontapp.com/docs/create-and-manage-apps",
+              "quote": "Go to **Settings** in Front.\n"
+            },
+            {
+              "url": "https://dev.frontapp.com/docs/create-and-manage-apps",
+              "quote": "Select **Company** from the dropdown menu.\n"
+            },
+            {
+              "url": "https://dev.frontapp.com/docs/create-and-manage-apps",
+              "quote": "Click **Developers** to open the Developers page.\n"
+            },
+            {
+              "url": "https://dev.frontapp.com/docs/create-and-manage-apps",
+              "quote": "Click **Create app**.\n"
+            },
+            {
+              "url": "https://dev-frontapp-com.translate.goog/docs/create-and-manage-apps?_x_tr_sl=en&_x_tr_tl=id&_x_tr_hl=id&_x_tr_pto=tc",
+              "quote": "## Obtain OAuth credentials for your app\nEvery app you create on the Front Platform supports OAuth. "
+            },
+            {
+              "url": "https://dev.frontapp.com/docs/create-and-manage-apps",
+              "quote": "Click **OAuth** and then **Enable OAuth**.\n\n"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "downgraded"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "own_account",
+        "time": "minutes",
+        "claim": {
+          "text": "Add redirect URLs to the app, using the default redirect URI from the auth fields on Composio's toolkit page, and confirm the auth config form shows the same one.",
+          "level": "unverified",
+          "sources": [
+            {
+              "url": "https://dev.frontapp.com/docs/create-and-manage-apps",
+              "quote": "You can add multiple redirect URLs, but Front recommends you delete your development URLs once your app is live.\n\n"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "downgraded"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "unlimited",
+        "time": "unknown",
+        "claim": {
+          "text": "Fill out the submission form and notify Front's team to publish.",
+          "level": "unverified",
+          "sources": [
+            {
+              "url": "https://dev.frontapp.com/docs/create-and-manage-apps",
+              "quote": "## Publish your app\n### Publish an app to all Front customers on the App Store\nIf you want to make an app available for all Front customers to use, yo..."
+            },
+            {
+              "url": "https://dev.frontapp.com/docs/create-and-manage-apps",
+              "quote": "To publish your app, notify our team as described in the Partnering with Front topic.\n\n"
+            },
+            {
+              "url": "https://dev.frontapp.com/docs/partnering-with-front",
+              "quote": "Submit your integration [](#2-submit-your-integration)\n\nOnce you’ve built your integration, fill out this [form](https://airtable.com/shrYbZrIP3g4YXi8M) with the requested details. We’ll use your form submission to first test your integration and let you know if everything looks good. Once your integration has been technically approved, our team will use the image and marketing details you submit in the form to launch your integration with a dedicated [landing page](https://frontapp.com/integrations) on our website and in our app. "
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "downgraded"
+        }
+      },
+      {
+        "actor": "wait",
+        "stage": "unlimited",
+        "time": "unknown",
+        "claim": {
+          "text": "Front tests the integration and launches it once technically approved.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://dev.frontapp.com/docs/partnering-with-front",
+              "quote": "Submit your integration [](#2-submit-your-integration)\n\nOnce you’ve built your integration, fill out this [form](https://airtable.com/shrYbZrIP3g4YXi8M) with the requested details. We’ll use your form submission to first test your integration and let you know if everything looks good. Once your integration has been technically approved, our team will use the image and marketing details you submit in the form to launch your integration with a dedicated [landing page](https://frontapp.com/integrations) on our website and in our app. "
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      }
+    ],
+    "requirements": [
+      {
+        "item": "Commitment to maintain and support the integration",
+        "need": "required",
+        "claim": {
+          "text": "Front expects a commitment to maintain and support the integration.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://dev.frontapp.com/docs/partnering-with-front",
+              "quote": "We do expect a commitment to **maintaining and supporting your integration** so we can provide the best possible experience for our mutual customers. Smaller teams may also be subject to a security or legal review.\n\n"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "item": "Security or legal review",
+        "need": "depends",
+        "claim": {
+          "text": "Smaller teams may also be subject to a security or legal review.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://dev.frontapp.com/docs/partnering-with-front",
+              "quote": "We do expect a commitment to **maintaining and supporting your integration** so we can provide the best possible experience for our mutual customers. Smaller teams may also be subject to a security or legal review.\n\n"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "item": "OAuth for Core API integrations",
+        "need": "required",
+        "claim": {
+          "text": "Public integrations that use the Core API must use OAuth unless Front grants an exception.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://dev.frontapp.com/docs/partnering-with-front",
+              "quote": "> 📘\n>\n> ### Integrations that use the Core API are required to use OAuth [](#integrations-that-use-the-core-api-are-required-to-use-oauth)\n>\n> In order to simplify customer configuration steps and to easily maintain your app when new Front features are released, we require that partner integrations connect to the Core API via [OAuth](https://dev.frontapp.com/docs/oauth) unless you obtain an exception from us. The only exceptions we currently consider are ones where you cannot access certain Front resources via OAuth.\n\n"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      }
+    ],
+    "gotchas": [
+      {
+        "text": "Front says it approves the vast majority of integrations submitted, but may refuse over security concerns, lack of transparency about who runs the company, poor quality, or if it is a browser extension.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://dev.frontapp.com/docs/partnering-with-front",
+            "quote": "> 📘\n>\n> ### Note: We reserve the right to refuse certain integrations [](#note-we-reserve-the-right-to-refuse-certain-integrations)\n>\n> We are currently an open integration platform and approve the vast majority of integrations submitted to us. "
+          },
+          {
+            "url": "https://dev.frontapp.com/docs/partnering-with-front",
+            "quote": "The following is a list of reasons why we may not list an integration in our App Store:\n>\n> - Security concerns with the integration or lack of transparency about who runs your company\n> - Integrations that do not run on the Front platform\n> - Poor integration quality\n> - We do not publish license utilization and other integrations that may negatively impact Front revenue\n> - We do not publish browser extensions\n>\n> This list is not comprehensive. "
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "Once published to all customers you cannot change the app directly; you create a new app to test changes and notify Front by the email thread from the first publication.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://dev.frontapp.com/docs/partnering-with-front",
+            "quote": "> 📘\n>\n> ### Making changes to a published app [](#making-changes-to-a-published-app)\n>\n> Once your app is published to all customers, you cannot make direct changes to it. Instead, create a new app to test your changes, and then notify us using the email thread created when we first published your app.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "Access tokens expire after an hour. Refresh tokens are valid for 6 months, and a new one is issued only in the last 24 hours of validity.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://dev.frontapp.com/docs/oauth",
+            "quote": "Use Refresh Token to obtain new tokens [](#4-use-refresh-token-to-obtain-new-tokens)\n\nWhen the `access_token` from Step 3 has expired after an hour, it will need be be refreshed to continue usage. "
+          },
+          {
+            "url": "https://dev.frontapp.com/docs/oauth",
+            "quote": "Refresh tokens are valid for 6 months, so as long as you request a new access token within that period, you will not have to restart the OAuth process from Step 1. "
+          },
+          {
+            "url": "https://dev.frontapp.com/docs/oauth",
+            "quote": "In the last 24 hours of validity, however, the API will return a new refresh token, which will then start a new six month period of validity. "
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "A forum post, not an official statement, describes a developer who got no reply from Front for a long time after submitting for publishing.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://community.front.com/developer-q-a-37/publish-our-app-1699",
+            "quote": "That's why we filled out your form and sent it, but we haven't received a response from you for a long time.\n\n"
+          },
+          {
+            "url": "https://community.front.com/developer-q-a-37/publish-our-app-1699",
+            "quote": "https://app.frontapp.com/oauth/authorize We do not want to receive this warning during authorize.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      }
+    ],
+    "upcoming": [],
+    "blockers": [
+      {
+        "text": "Publishing to all Front customers needs Front's team to test and approve the integration.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://dev.frontapp.com/docs/create-and-manage-apps",
+            "quote": "## Publish your app\n### Publish an app to all Front customers on the App Store\nIf you want to make an app available for all Front customers to use, yo..."
+          },
+          {
+            "url": "https://dev.frontapp.com/docs/create-and-manage-apps",
+            "quote": "To publish your app, notify our team as described in the Partnering with Front topic.\n\n"
+          },
+          {
+            "url": "https://dev.frontapp.com/docs/partnering-with-front",
+            "quote": "Submit your integration [](#2-submit-your-integration)\n\nOnce you’ve built your integration, fill out this [form](https://airtable.com/shrYbZrIP3g4YXi8M) with the requested details. We’ll use your form submission to first test your integration and let you know if everything looks good. Once your integration has been technically approved, our team will use the image and marketing details you submit in the form to launch your integration with a dedicated [landing page](https://frontapp.com/integrations) on our website and in our app. "
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "downgraded"
+      }
+    ],
+    "agent_can": []
+  }
+}

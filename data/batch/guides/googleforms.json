@@ -1,0 +1,569 @@
+{
+  "meta": {
+    "schema_version": 1,
+    "slug": "googleforms",
+    "app": "Googleforms",
+    "toolkit": "googleforms",
+    "composio_status": "own_app_needed",
+    "badge": "agent_generated",
+    "checked_on": "2026-12-07",
+    "not_found": [
+      {
+        "section": "scopes",
+        "what": "The official sensitive or restricted tier for each Forms scope (forms.body, forms.body.readonly, forms.responses.readonly) and for drive.file. The pages I read did not label them.",
+        "checked": [
+          "https://developers.google.com/identity/protocols/oauth2/scopes",
+          "https://docs.composio.dev/toolkits/googleforms.md"
+        ]
+      },
+      {
+        "section": "cost",
+        "what": "The cost of the restricted-scope security assessment, and any fee for verification.",
+        "checked": [
+          "https://developers.google.com/identity/protocols/oauth2/production-readiness/restricted-scope-verification",
+          "https://developers.google.com/identity/protocols/oauth2/production-readiness/sensitive-scope-verification"
+        ]
+      },
+      {
+        "section": "traction_gate",
+        "what": "Any install or customer count needed before Google accepts a review. I found none in the pages I read.",
+        "checked": [
+          "https://developers.google.com/identity/protocols/oauth2/production-readiness/sensitive-scope-verification"
+        ]
+      },
+      {
+        "section": "listing",
+        "what": "Whether listing in a marketplace is required. The pages I read did not say.",
+        "checked": [
+          "https://developers.google.com/identity/protocols/oauth2/production-readiness/sensitive-scope-verification"
+        ]
+      },
+      {
+        "section": "agent_can",
+        "what": "Whether any of these OAuth app steps (consent screen, client creation, verification submission) can be done by API or CLI. I did not find documentation of that.",
+        "checked": [
+          "https://docs.composio.dev/toolkits/googleforms.md",
+          "https://developers.google.com/workspace/guides/configure-oauth-consent"
+        ]
+      },
+      {
+        "section": "own_account",
+        "what": "How long the own-account stage takes from the start. Google's pages did not give a time.",
+        "checked": [
+          "https://docs.composio.dev/toolkits/googleforms.md"
+        ]
+      },
+      {
+        "section": "requirements",
+        "what": "Whether domain verification or business verification is required for this app. The pages I read did not say.",
+        "checked": [
+          "https://developers.google.com/identity/protocols/oauth2/production-readiness/sensitive-scope-verification"
+        ]
+      }
+    ],
+    "field_notes": [],
+    "official_domains": [
+      "developers.google.com",
+      "support.google.com",
+      "console.cloud.google.com",
+      "docs.composio.dev"
+    ],
+    "run": {
+      "model": "claude-sonnet-5-5",
+      "cost_usd": 0.14616389999999999,
+      "seconds": 41
+    }
+  },
+  "body": {
+    "summary": {
+      "text": "Composio has no managed OAuth app for Google Forms, so you must register your own Google OAuth app in Google Cloud. Public use with the default scopes needs Google verification, which can take several weeks for restricted scopes.",
+      "level": "docs",
+      "sources": [
+        {
+          "url": "https://docs.composio.dev/toolkits/googleforms.md",
+          "quote": "Google Forms has no Composio-managed OAuth app, so you need your own Google OAuth app to connect it.\n\n"
+        },
+        {
+          "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/restricted-scope-verification",
+          "quote": "For this reason, the restricted scopes verification process can potentially take several weeks to complete.\n\n"
+        }
+      ],
+      "checked_on": "2026-12-07",
+      "verify": "confirmed"
+    },
+    "tracks": [
+      {
+        "name": "Public multi-user app with Composio default scopes",
+        "scopes": [
+          "forms.body",
+          "forms.body.readonly",
+          "forms.responses.readonly",
+          "drive",
+          "drive.file",
+          "drive.readonly"
+        ],
+        "difficulty": "heavy_review",
+        "cost_to_unlimited": "unknown",
+        "stages": {
+          "own_account": {
+            "band": "unknown",
+            "time": {
+              "text": "unknown",
+              "level": "unverified",
+              "sources": [],
+              "checked_on": "2026-12-07",
+              "verify": "no_source"
+            },
+            "conditions": [
+              {
+                "text": "An Internal app limits sign-in to accounts in your own Google Workspace organization.",
+                "level": "community",
+                "sources": [
+                  {
+                    "url": "https://docs.composio.dev/toolkits/googleforms.md",
+                    "quote": "**Internal** limits sign-in to accounts in your Google Workspace organization. "
+                  }
+                ],
+                "checked_on": "2026-12-07",
+                "verify": "confirmed"
+              },
+              {
+                "text": "Apps used only inside your own Workspace organization don't need further Google review, even with restricted or sensitive scopes.",
+                "level": "docs",
+                "sources": [
+                  {
+                    "url": "https://developers.google.com/workspace/guides/configure-oauth-consent",
+                    "quote": "For apps used only internally by your Google Workspace organization, scopes aren't listed on the consent screen and use of restricted or sensitive sco..."
+                  }
+                ],
+                "checked_on": "2026-12-07",
+                "verify": "confirmed"
+              }
+            ]
+          },
+          "limited": {
+            "band": "minutes",
+            "time": {
+              "text": "No review: an External app starts in Testing once you add test users.",
+              "level": "unverified",
+              "sources": [
+                {
+                  "url": "https://docs.composio.dev/toolkits/googleforms.md",
+                  "quote": "An External app starts in **Testing**; add every account that will connect under **Test users**.\n\n   "
+                }
+              ],
+              "checked_on": "2026-12-07",
+              "verify": "downgraded"
+            },
+            "conditions": [
+              {
+                "text": "Every account that will connect must be added as a test user.",
+                "level": "community",
+                "sources": [
+                  {
+                    "url": "https://docs.composio.dev/toolkits/googleforms.md",
+                    "quote": "An External app starts in **Testing**; add every account that will connect under **Test users**.\n\n   "
+                  }
+                ],
+                "checked_on": "2026-12-07",
+                "verify": "confirmed"
+              },
+              {
+                "text": "Google generally expires test-user authorizations after seven days, and users may see an unverified-app notice.",
+                "level": "community",
+                "sources": [
+                  {
+                    "url": "https://docs.composio.dev/toolkits/googleforms.md",
+                    "quote": "### Testing, publishing, and verification\n\n- While an External app is in **Testing**, only test users can connect, and Google can show them an unverified-app notice. Google generally expires their authorizations after seven days, so they need to reconnect.\n"
+                  }
+                ],
+                "checked_on": "2026-12-07",
+                "verify": "confirmed"
+              }
+            ]
+          },
+          "unlimited": {
+            "band": "weeks",
+            "time": {
+              "text": "Google says restricted scope verification can potentially take several weeks.",
+              "level": "docs",
+              "sources": [
+                {
+                  "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/restricted-scope-verification",
+                  "quote": "For this reason, the restricted scopes verification process can potentially take several weeks to complete.\n\n"
+                }
+              ],
+              "checked_on": "2026-12-07",
+              "verify": "confirmed"
+            },
+            "conditions": [
+              {
+                "text": "Public apps that request sensitive or restricted scopes generally need Google's OAuth verification.",
+                "level": "community",
+                "sources": [
+                  {
+                    "url": "https://docs.composio.dev/toolkits/googleforms.md",
+                    "quote": "- Public apps that request sensitive or restricted scopes generally need Google's OAuth verification. Check **Google Auth Platform** → **Verification Center**. "
+                  }
+                ],
+                "checked_on": "2026-12-07",
+                "verify": "confirmed"
+              },
+              {
+                "text": "Google says sensitive scope verification can take up to 10 days.",
+                "level": "docs",
+                "sources": [
+                  {
+                    "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/sensitive-scope-verification",
+                    "quote": "The sensitive scope verification process can take up to 10 days to complete. "
+                  }
+                ],
+                "checked_on": "2026-12-07",
+                "verify": "confirmed"
+              },
+              {
+                "text": "For restricted scopes, Google's OAuth review team contacts you when it is time to start the security assessment.",
+                "level": "docs",
+                "sources": [
+                  {
+                    "url": "https://support.google.com/cloud/answer/13461325?hl=en",
+                    "quote": "- If your app is requesting access to restricted scopes, the OAuth review team will reach out to you when it's time to start the security assessment."
+                  }
+                ],
+                "checked_on": "2026-12-07",
+                "verify": "confirmed"
+              }
+            ]
+          }
+        },
+        "traction_gate": []
+      }
+    ],
+    "composio": {
+      "today": {
+        "text": "Create your own Google OAuth app in Google Cloud, since Composio-managed OAuth is not available for Google Forms. Enable both the Google Forms API and the Google Drive API.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/googleforms.md",
+            "quote": "- **Category:** productivity\n- **Auth:** OAUTH2\n- **Composio-managed OAuth available?** No\n- **Tools:** 10\n- **Triggers:** 0\n- **Slug:** `GOOGLEFORMS`\n- **Version:** 20261101_00\n\n## Frequently Asked Questions\n\n### How do I set up custom Google OAuth credentials for Google Forms?\n\n"
+          },
+          {
+            "url": "https://docs.composio.dev/toolkits/googleforms.md",
+            "quote": "Go to **APIs & Services** → **Library**, search for **Google Forms API**, and click **Enable**. The default scopes include Drive access, so enable the **Google Drive API** too. "
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      "move_when": {
+        "text": "There is no managed app to move from. Use your own app from the start.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/googleforms.md",
+            "quote": "Google Forms has no Composio-managed OAuth app, so you need your own Google OAuth app to connect it.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      "own_vs_managed": {
+        "text": "Your own app is the only option for Google Forms, so there is no managed app to compare against and no reconnect from switching.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/googleforms.md",
+            "quote": "Google Forms has no Composio-managed OAuth app, so you need your own Google OAuth app to connect it.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "downgraded"
+      }
+    },
+    "cost": [],
+    "listing": [],
+    "customer_approval": [
+      {
+        "text": "Workspace admins can mark apps as trusted, and restricting the Drive service also restricts the Google Forms API.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://support.google.com/a/answer/7281227?hl=en",
+            "quote": "Restricting access to the Drive service also **restricts access to the Google Forms API**.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "Google lists forms.body, forms.body.readonly, forms.currentonly and forms.responses.readonly among the high-risk scopes admins can block.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://support.google.com/a/answer/7281227?hl=en",
+            "quote": "#### Drive & Docs high-risk OAuth scopes\n\n- https://www.googleapis.com/auth/forms.body\n- https://www.googleapis.com/auth/forms.body.readonly\n- https:/..."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "unreachable"
+      }
+    ],
+    "steps": [
+      {
+        "actor": "you",
+        "stage": "limited",
+        "time": "unknown",
+        "claim": {
+          "text": "In Google Cloud, enable the Google Forms API and the Google Drive API.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://docs.composio.dev/toolkits/googleforms.md",
+              "quote": "Go to **APIs & Services** → **Library**, search for **Google Forms API**, and click **Enable**. The default scopes include Drive access, so enable the **Google Drive API** too. "
+            },
+            {
+              "url": "https://docs.composio.dev/toolkits/googleforms.md",
+              "quote": "Open the [Google Cloud console](https://console.cloud.google.com/) and select the project that will own the OAuth app, or create one.\n\n   "
+            },
+            {
+              "url": "https://docs.composio.dev/toolkits/googleforms.md",
+              "quote": "Under **Clients**, click **Create client**. "
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "limited",
+        "time": "unknown",
+        "claim": {
+          "text": "Use the default redirect URI from the auth fields on Composio's toolkit page, and confirm the auth config form shows the same one.",
+          "level": "unverified",
+          "sources": [
+            {
+              "url": "https://docs.composio.dev/toolkits/googleforms.md",
+              "quote": "Set **Application type** to **Web application**, name the client, and add this URI under **Authorized redirect URIs**:\n\n   ```\n   https://backend.composio.dev/api/v1/auth-apps/add\n   ```\n\n   It must exactly match the `oauth_redirect_uri` field of your Composio auth config.\n\n   "
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "downgraded"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "limited",
+        "time": "unknown",
+        "claim": {
+          "text": "Add each connecting account as a test user while the External app is in Testing.",
+          "level": "community",
+          "sources": [
+            {
+              "url": "https://docs.composio.dev/toolkits/googleforms.md",
+              "quote": "An External app starts in **Testing**; add every account that will connect under **Test users**.\n\n   "
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "unlimited",
+        "time": "unknown",
+        "claim": {
+          "text": "Publish the app under Audience. Publishing does not verify it.",
+          "level": "community",
+          "sources": [
+            {
+              "url": "https://docs.composio.dev/toolkits/googleforms.md",
+              "quote": "- To let any Google account connect, publish the app under **Audience**. Publishing doesn't verify the app.\n"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "unlimited",
+        "time": "unknown",
+        "claim": {
+          "text": "Submit verification with a scope justification and a demo video of the OAuth flow.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://support.google.com/cloud/answer/13461325?hl=en",
+              "quote": "**Scope Justification:** If your app is requesting any *sensitive or restricted scopes*, you will need to explain how your app will use these scopes.\n"
+            },
+            {
+              "url": "https://support.google.com/cloud/answer/13461325?hl=en",
+              "quote": "**Demo Video:** Provide a video that demonstrates the functionality, the OAuth flow of the app and shows how the scopes are being used. "
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "actor": "wait",
+        "stage": "unlimited",
+        "time": "up to 10 days for sensitive scopes, potentially several weeks for restricted scopes",
+        "claim": {
+          "text": "Wait for Google's verification review.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/sensitive-scope-verification",
+              "quote": "The sensitive scope verification process can take up to 10 days to complete. "
+            },
+            {
+              "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/restricted-scope-verification",
+              "quote": "For this reason, the restricted scopes verification process can potentially take several weeks to complete.\n\n"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      }
+    ],
+    "requirements": [
+      {
+        "item": "Scope justification and demo video",
+        "need": "required",
+        "claim": {
+          "text": "Verification involves a scope justification and a demo video showing the OAuth flow and how the scopes are used.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://support.google.com/cloud/answer/13461325?hl=en",
+              "quote": "**Scope Justification:** If your app is requesting any *sensitive or restricted scopes*, you will need to explain how your app will use these scopes.\n"
+            },
+            {
+              "url": "https://support.google.com/cloud/answer/13461325?hl=en",
+              "quote": "**Demo Video:** Provide a video that demonstrates the functionality, the OAuth flow of the app and shows how the scopes are being used. "
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "item": "Privacy policy meeting Google API Services User Data Policy",
+        "need": "required",
+        "claim": {
+          "text": "For restricted scopes, the privacy policy must comply with the Google API Services User Data Policy and the Limited Use requirements.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/restricted-scope-verification?authuser=8",
+              "quote": "The privacy policy must comply with the Google API Services User Data Policy and the Limited Use requirements for restricted scopes.\n\n"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      }
+    ],
+    "gotchas": [
+      {
+        "text": "Google may reject verification or ask for narrower scopes if the requested scopes go beyond what the app needs.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://support.google.com/cloud/answer/13461325?hl=en",
+            "quote": "If your requested scope goes beyond the usage needed, your verification request may be rejected or you will be directed to request a narrower scope to..."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "A third-party Medium guide says restricted scopes such as drive.readonly lead Google to require CASA, a third-party audit.",
+        "level": "community",
+        "sources": [
+          {
+            "url": "https://medium.com/@info.brightconstruct/the-real-oauth-journey-getting-a-google-workspace-add-on-verified-fc31bc4c9858",
+            "quote": "If you use restricted scopes like drive.readonly or gmail.readonly, Google will require CASA — a third-party audit.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "unreachable"
+      },
+      {
+        "text": "Composio says the default drive and drive.readonly scopes are restricted.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/googleforms.md",
+            "quote": "- The default `drive` and `drive.readonly` scopes are restricted. "
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "A third-party source says forms created through the API default to unpublished, so a tool run may need the set-publish-settings action. Legacy forms can't use that endpoint.",
+        "level": "community",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/googleforms.md",
+            "quote": "Use this action to publish a draft form, unpublish a form to prevent access, or toggle response collection on/off without changing the form's visibility. Note that legacy forms created before the publish settings feature was introduced cannot use this endpoint and will return an error.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "A third-party source says Create Watch (Pub/Sub push) watches expire after one week and must be renewed.",
+        "level": "community",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/googleforms.md",
+            "quote": "Each watch has a one-week duration after which it automatically expires and must be renewed. "
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      }
+    ],
+    "upcoming": [
+      {
+        "date": "June 30, 2026",
+        "claim": {
+          "text": "From June 30, 2026, forms created via the API default to an unpublished state.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://docs.composio.dev/toolkits/googleforms.md",
+              "quote": "As of June 30, 2026, forms created via API will default to an unpublished state, giving creators control over responder access before making the form publicly available. "
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      }
+    ],
+    "blockers": [
+      {
+        "text": "A human must do the Google side in the Google Cloud console web UI.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/googleforms.md",
+            "quote": "Open the [Google Cloud console](https://console.cloud.google.com/) and select the project that will own the OAuth app, or create one.\n\n   "
+          },
+          {
+            "url": "https://docs.composio.dev/toolkits/googleforms.md",
+            "quote": "Under **Clients**, click **Create client**. "
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "downgraded"
+      }
+    ],
+    "agent_can": []
+  }
+}

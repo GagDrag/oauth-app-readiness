@@ -1,0 +1,642 @@
+{
+  "meta": {
+    "schema_version": 1,
+    "slug": "survey_monkey",
+    "app": "SurveyMonkey",
+    "toolkit": "survey_monkey",
+    "composio_status": "own_app_needed",
+    "badge": "agent_generated",
+    "checked_on": "2026-12-07",
+    "not_found": [
+      {
+        "section": "cost",
+        "what": "Fee for app review or approval",
+        "checked": [
+          "https://www.surveymonkey.com/developer/build-a-public-app/",
+          "https://api.surveymonkey.com/v3/docs"
+        ]
+      },
+      {
+        "section": "gotchas",
+        "what": "Review duration (time from submission to approval)",
+        "checked": [
+          "https://www.surveymonkey.com/developer/build-a-public-app/",
+          "https://api.surveymonkey.com/v3/docs"
+        ]
+      },
+      {
+        "section": "composio",
+        "what": "Default scopes Composio requests; the fetched toolkit page was truncated before any auth config or scope section",
+        "checked": [
+          "https://docs.composio.dev/toolkits/survey_monkey.md"
+        ]
+      },
+      {
+        "section": "customer_approval",
+        "what": "Customer-side admin approval requirement",
+        "checked": [
+          "https://www.surveymonkey.com/developer/build-a-public-app/",
+          "https://api.surveymonkey.com/v3/docs"
+        ]
+      },
+      {
+        "section": "requirements",
+        "what": "Domain verification, privacy policy, business verification or video requirements",
+        "checked": [
+          "https://www.surveymonkey.com/developer/build-a-public-app/"
+        ]
+      },
+      {
+        "section": "agent_can",
+        "what": "Whether app registration or submission can be done through an API or CLI",
+        "checked": [
+          "https://www.surveymonkey.com/developer/build-a-public-app/",
+          "https://api.surveymonkey.com/v3/docs"
+        ]
+      },
+      {
+        "section": "upcoming",
+        "what": "Dated upcoming changes",
+        "checked": [
+          "https://www.surveymonkey.com/developer/build-a-public-app/",
+          "https://api.surveymonkey.com/v3/docs"
+        ]
+      }
+    ],
+    "field_notes": [],
+    "official_domains": [
+      "api.surveymonkey.com",
+      "surveymonkey.com",
+      "developer.surveymonkey.com",
+      "docs.composio.dev"
+    ],
+    "run": {
+      "model": "claude-sonnet-5-5",
+      "cost_usd": 0.15389550000000002,
+      "seconds": 40
+    }
+  },
+  "body": {
+    "summary": {
+      "text": "Composio has no managed OAuth for SurveyMonkey, so you must register your own app. Outside users cannot connect until a public app is approved, and the review time is unknown.",
+      "level": "unverified",
+      "sources": [
+        {
+          "url": "https://docs.composio.dev/toolkits/survey_monkey.md",
+          "quote": "- **Category:** forms & surveys\n- **Auth:** OAUTH2, API_KEY\n- **Composio-managed OAuth available?** No\n- **Tools:** 22\n- **Triggers:** 0\n- **Slug:** `SURVEY_MONKEY`\n- **Version:** 20261101_00\n\n## Tools\n\n### Create Bulk Contacts\n\n**Slug:** `SURVEY_MONKEY_CREATE_BULK_CONTACTS`\n\nCreates multiple contacts in SurveyMonkey in a single API call. "
+        },
+        {
+          "url": "https://api.surveymonkey.com/v3/docs",
+          "quote": "No other SurveyMonkey accounts can authenticate a draft app.\n\n"
+        },
+        {
+          "url": "https://www.surveymonkey.com/developer/build-a-public-app/",
+          "quote": "Here are a few key differences:\n\n| Criteria                                                                | Public Apps                                            | Private Apps                                                                                                                         |\n| ----------------------------------------------------------------------- | ------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------ |\n| **Eligible for the [App Directory](https://www.surveymonkey.com/apps)** | Yes                                                    | No                                                                                                                                   |\n| **SurveyMonkey account needed by Developer**                            | Any                                                    | [Sign In to View Plan](https://www.surveymonkey.com/user/sign-in/?ep=undefined&amp;ut_source=dev_portal&amp;ut_source2=private_apps) |\n| **Plan needed to utilize app functionality**                            | SurveyMonkey account needs to be an enduser of the app | [Sign In to View Plan](https://www.surveymonkey.com/user/sign-in/?ep=undefined&amp;ut_source=dev_portal&amp;ut_source2=private_apps) |\n| **Who purchases user's SM accounts**                                    | End User                                               | Developer                                                                                                                            |\n| **How many accounts can access the app**                                | Unlimited                                              | One SurveyMonkey account or one [Team](https://help.surveymonkey.com/en/surveymonkey/billing/teams/)                                 |\n| **API call limits***                                                    | 500,000/day**                                          | starting at 500 calls/day ([contact sales](https://www.surveymonkey.com/enterprise/))                                                |\n| **Requires approval before launching**                                  | Yes                                                    | No                                                                                                                                   |\n\nThink your app is better suited to be Private? "
+        }
+      ],
+      "checked_on": "2026-12-07",
+      "verify": "downgraded"
+    },
+    "tracks": [
+      {
+        "name": "Public app (multi-user)",
+        "scopes": [
+          "contacts_write",
+          "View Contacts",
+          "Create/Modify Surveys",
+          "Create/Modify Responses"
+        ],
+        "difficulty": "review_for_public_use",
+        "cost_to_unlimited": "unknown",
+        "stages": {
+          "own_account": {
+            "band": "minutes",
+            "time": {
+              "text": "No review: anyone with a SurveyMonkey account can register an app, and the draft token works on your own account",
+              "level": "unverified",
+              "sources": [
+                {
+                  "url": "https://github.com/SurveyMonkey/public_api_docs/blob/main/includes/_overview.md",
+                  "quote": "Anyone with a SurveyMonkey account can register an app.\n\n"
+                },
+                {
+                  "url": "https://api.surveymonkey.com/v3/docs",
+                  "quote": "Registering creates a draft app with an access token you can use to query against your account for 90 days. "
+                }
+              ],
+              "checked_on": "2026-12-07",
+              "verify": "disputed"
+            },
+            "conditions": [
+              {
+                "text": "The draft access token works against your own account for 90 days",
+                "level": "docs",
+                "sources": [
+                  {
+                    "url": "https://api.surveymonkey.com/v3/docs",
+                    "quote": "Registering creates a draft app with an access token you can use to query against your account for 90 days. "
+                  }
+                ],
+                "checked_on": "2026-12-07",
+                "verify": "confirmed"
+              }
+            ]
+          },
+          "limited": {
+            "band": "not_applicable",
+            "time": {
+              "text": "No stage where outside users connect under a cap: no other accounts can authenticate a draft app",
+              "level": "docs",
+              "sources": [
+                {
+                  "url": "https://api.surveymonkey.com/v3/docs",
+                  "quote": "No other SurveyMonkey accounts can authenticate a draft app.\n\n"
+                }
+              ],
+              "checked_on": "2026-12-07",
+              "verify": "confirmed"
+            },
+            "conditions": [
+              {
+                "text": "A public app in draft is subject to draft request limits",
+                "level": "docs",
+                "sources": [
+                  {
+                    "url": "https://api.surveymonkey.com/v3/docs",
+                    "quote": "When a Public app is in draft (during development), it’s subject to draft request limits.\n\n"
+                  }
+                ],
+                "checked_on": "2026-12-07",
+                "verify": "confirmed"
+              },
+              {
+                "text": "A third-party guide says draft and private apps share 120 requests per minute and 500 per day",
+                "level": "community",
+                "sources": [
+                  {
+                    "url": "https://www.scalekit.com/blog/surveymonkey-mcp-vs-api",
+                    "quote": "# SurveyMonkey MCP vs SurveyMonkey API for AI Agents (2026)\n\nDraft and private apps share 120 requests per minute and 500 per day, and multi-tenant ag..."
+                  }
+                ],
+                "checked_on": "2026-12-07",
+                "verify": "unreachable"
+              }
+            ]
+          },
+          "unlimited": {
+            "band": "unknown",
+            "time": {
+              "text": "unknown",
+              "level": "unverified",
+              "sources": [],
+              "checked_on": "2026-12-07",
+              "verify": "no_source"
+            },
+            "conditions": [
+              {
+                "text": "Public apps require approval before launching",
+                "level": "docs",
+                "sources": [
+                  {
+                    "url": "https://www.surveymonkey.com/developer/build-a-public-app/",
+                    "quote": "Here are a few key differences:\n\n| Criteria                                                                | Public Apps                                            | Private Apps                                                                                                                         |\n| ----------------------------------------------------------------------- | ------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------ |\n| **Eligible for the [App Directory](https://www.surveymonkey.com/apps)** | Yes                                                    | No                                                                                                                                   |\n| **SurveyMonkey account needed by Developer**                            | Any                                                    | [Sign In to View Plan](https://www.surveymonkey.com/user/sign-in/?ep=undefined&amp;ut_source=dev_portal&amp;ut_source2=private_apps) |\n| **Plan needed to utilize app functionality**                            | SurveyMonkey account needs to be an enduser of the app | [Sign In to View Plan](https://www.surveymonkey.com/user/sign-in/?ep=undefined&amp;ut_source=dev_portal&amp;ut_source2=private_apps) |\n| **Who purchases user's SM accounts**                                    | End User                                               | Developer                                                                                                                            |\n| **How many accounts can access the app**                                | Unlimited                                              | One SurveyMonkey account or one [Team](https://help.surveymonkey.com/en/surveymonkey/billing/teams/)                                 |\n| **API call limits***                                                    | 500,000/day**                                          | starting at 500 calls/day ([contact sales](https://www.surveymonkey.com/enterprise/))                                                |\n| **Requires approval before launching**                                  | Yes                                                    | No                                                                                                                                   |\n\nThink your app is better suited to be Private? "
+                  }
+                ],
+                "checked_on": "2026-12-07",
+                "verify": "confirmed"
+              },
+              {
+                "text": "SurveyMonkey lists the public app API call limit as 500,000/day, subject to change",
+                "level": "docs",
+                "sources": [
+                  {
+                    "url": "https://www.surveymonkey.com/developer/build-a-public-app/",
+                    "quote": "Here are a few key differences:\n\n| Criteria                                                                | Public Apps                                            | Private Apps                                                                                                                         |\n| ----------------------------------------------------------------------- | ------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------ |\n| **Eligible for the [App Directory](https://www.surveymonkey.com/apps)** | Yes                                                    | No                                                                                                                                   |\n| **SurveyMonkey account needed by Developer**                            | Any                                                    | [Sign In to View Plan](https://www.surveymonkey.com/user/sign-in/?ep=undefined&amp;ut_source=dev_portal&amp;ut_source2=private_apps) |\n| **Plan needed to utilize app functionality**                            | SurveyMonkey account needs to be an enduser of the app | [Sign In to View Plan](https://www.surveymonkey.com/user/sign-in/?ep=undefined&amp;ut_source=dev_portal&amp;ut_source2=private_apps) |\n| **Who purchases user's SM accounts**                                    | End User                                               | Developer                                                                                                                            |\n| **How many accounts can access the app**                                | Unlimited                                              | One SurveyMonkey account or one [Team](https://help.surveymonkey.com/en/surveymonkey/billing/teams/)                                 |\n| **API call limits***                                                    | 500,000/day**                                          | starting at 500 calls/day ([contact sales](https://www.surveymonkey.com/enterprise/))                                                |\n| **Requires approval before launching**                                  | Yes                                                    | No                                                                                                                                   |\n\nThink your app is better suited to be Private? "
+                  },
+                  {
+                    "url": "https://www.surveymonkey.com/developer/build-a-public-app/",
+                    "quote": "**Limits are subject to change\n\n# App Approval Checklist\n\nSurveyMonkey has strict standards for publishing public apps. "
+                  }
+                ],
+                "checked_on": "2026-12-07",
+                "verify": "confirmed"
+              }
+            ]
+          }
+        },
+        "traction_gate": [
+          {
+            "text": "The checklist says the app should have at least five OAuth sign ins in the first three months and attract new users regularly",
+            "level": "docs",
+            "sources": [
+              {
+                "url": "https://www.surveymonkey.com/developer/build-a-public-app/",
+                "quote": "### Basic Requirements\n\n- Your app should have unique value and be attracting new users regularly.\n\n"
+              },
+              {
+                "url": "https://www.surveymonkey.com/developer/build-a-public-app/",
+                "quote": "- Your app should have at least five OAuth sign ins in the first three months.\n\n"
+              }
+            ],
+            "checked_on": "2026-12-07",
+            "verify": "confirmed"
+          }
+        ]
+      },
+      {
+        "name": "Private app (one account or team)",
+        "scopes": [],
+        "difficulty": "self_serve",
+        "cost_to_unlimited": "unknown",
+        "stages": {
+          "own_account": {
+            "band": "minutes",
+            "time": {
+              "text": "No review: private apps do not require approval before launching",
+              "level": "docs",
+              "sources": [
+                {
+                  "url": "https://www.surveymonkey.com/developer/build-a-public-app/",
+                  "quote": "Here are a few key differences:\n\n| Criteria                                                                | Public Apps                                            | Private Apps                                                                                                                         |\n| ----------------------------------------------------------------------- | ------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------ |\n| **Eligible for the [App Directory](https://www.surveymonkey.com/apps)** | Yes                                                    | No                                                                                                                                   |\n| **SurveyMonkey account needed by Developer**                            | Any                                                    | [Sign In to View Plan](https://www.surveymonkey.com/user/sign-in/?ep=undefined&amp;ut_source=dev_portal&amp;ut_source2=private_apps) |\n| **Plan needed to utilize app functionality**                            | SurveyMonkey account needs to be an enduser of the app | [Sign In to View Plan](https://www.surveymonkey.com/user/sign-in/?ep=undefined&amp;ut_source=dev_portal&amp;ut_source2=private_apps) |\n| **Who purchases user's SM accounts**                                    | End User                                               | Developer                                                                                                                            |\n| **How many accounts can access the app**                                | Unlimited                                              | One SurveyMonkey account or one [Team](https://help.surveymonkey.com/en/surveymonkey/billing/teams/)                                 |\n| **API call limits***                                                    | 500,000/day**                                          | starting at 500 calls/day ([contact sales](https://www.surveymonkey.com/enterprise/))                                                |\n| **Requires approval before launching**                                  | Yes                                                    | No                                                                                                                                   |\n\nThink your app is better suited to be Private? "
+                }
+              ],
+              "checked_on": "2026-12-07",
+              "verify": "confirmed"
+            },
+            "conditions": [
+              {
+                "text": "Limited to one SurveyMonkey account or one Team",
+                "level": "docs",
+                "sources": [
+                  {
+                    "url": "https://www.surveymonkey.com/developer/build-a-public-app/",
+                    "quote": "Here are a few key differences:\n\n| Criteria                                                                | Public Apps                                            | Private Apps                                                                                                                         |\n| ----------------------------------------------------------------------- | ------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------ |\n| **Eligible for the [App Directory](https://www.surveymonkey.com/apps)** | Yes                                                    | No                                                                                                                                   |\n| **SurveyMonkey account needed by Developer**                            | Any                                                    | [Sign In to View Plan](https://www.surveymonkey.com/user/sign-in/?ep=undefined&amp;ut_source=dev_portal&amp;ut_source2=private_apps) |\n| **Plan needed to utilize app functionality**                            | SurveyMonkey account needs to be an enduser of the app | [Sign In to View Plan](https://www.surveymonkey.com/user/sign-in/?ep=undefined&amp;ut_source=dev_portal&amp;ut_source2=private_apps) |\n| **Who purchases user's SM accounts**                                    | End User                                               | Developer                                                                                                                            |\n| **How many accounts can access the app**                                | Unlimited                                              | One SurveyMonkey account or one [Team](https://help.surveymonkey.com/en/surveymonkey/billing/teams/)                                 |\n| **API call limits***                                                    | 500,000/day**                                          | starting at 500 calls/day ([contact sales](https://www.surveymonkey.com/enterprise/))                                                |\n| **Requires approval before launching**                                  | Yes                                                    | No                                                                                                                                   |\n\nThink your app is better suited to be Private? "
+                  }
+                ],
+                "checked_on": "2026-12-07",
+                "verify": "confirmed"
+              }
+            ]
+          },
+          "limited": {
+            "band": "not_applicable",
+            "time": {
+              "text": "No cap-based stage: a private app is limited to one account or Team",
+              "level": "unverified",
+              "sources": [
+                {
+                  "url": "https://www.surveymonkey.com/developer/build-a-public-app/",
+                  "quote": "Here are a few key differences:\n\n| Criteria                                                                | Public Apps                                            | Private Apps                                                                                                                         |\n| ----------------------------------------------------------------------- | ------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------ |\n| **Eligible for the [App Directory](https://www.surveymonkey.com/apps)** | Yes                                                    | No                                                                                                                                   |\n| **SurveyMonkey account needed by Developer**                            | Any                                                    | [Sign In to View Plan](https://www.surveymonkey.com/user/sign-in/?ep=undefined&amp;ut_source=dev_portal&amp;ut_source2=private_apps) |\n| **Plan needed to utilize app functionality**                            | SurveyMonkey account needs to be an enduser of the app | [Sign In to View Plan](https://www.surveymonkey.com/user/sign-in/?ep=undefined&amp;ut_source=dev_portal&amp;ut_source2=private_apps) |\n| **Who purchases user's SM accounts**                                    | End User                                               | Developer                                                                                                                            |\n| **How many accounts can access the app**                                | Unlimited                                              | One SurveyMonkey account or one [Team](https://help.surveymonkey.com/en/surveymonkey/billing/teams/)                                 |\n| **API call limits***                                                    | 500,000/day**                                          | starting at 500 calls/day ([contact sales](https://www.surveymonkey.com/enterprise/))                                                |\n| **Requires approval before launching**                                  | Yes                                                    | No                                                                                                                                   |\n\nThink your app is better suited to be Private? "
+                }
+              ],
+              "checked_on": "2026-12-07",
+              "verify": "downgraded"
+            },
+            "conditions": []
+          },
+          "unlimited": {
+            "band": "not_applicable",
+            "time": {
+              "text": "A private app cannot reach unlimited users",
+              "level": "docs",
+              "sources": [
+                {
+                  "url": "https://www.surveymonkey.com/developer/build-a-public-app/",
+                  "quote": "Here are a few key differences:\n\n| Criteria                                                                | Public Apps                                            | Private Apps                                                                                                                         |\n| ----------------------------------------------------------------------- | ------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------ |\n| **Eligible for the [App Directory](https://www.surveymonkey.com/apps)** | Yes                                                    | No                                                                                                                                   |\n| **SurveyMonkey account needed by Developer**                            | Any                                                    | [Sign In to View Plan](https://www.surveymonkey.com/user/sign-in/?ep=undefined&amp;ut_source=dev_portal&amp;ut_source2=private_apps) |\n| **Plan needed to utilize app functionality**                            | SurveyMonkey account needs to be an enduser of the app | [Sign In to View Plan](https://www.surveymonkey.com/user/sign-in/?ep=undefined&amp;ut_source=dev_portal&amp;ut_source2=private_apps) |\n| **Who purchases user's SM accounts**                                    | End User                                               | Developer                                                                                                                            |\n| **How many accounts can access the app**                                | Unlimited                                              | One SurveyMonkey account or one [Team](https://help.surveymonkey.com/en/surveymonkey/billing/teams/)                                 |\n| **API call limits***                                                    | 500,000/day**                                          | starting at 500 calls/day ([contact sales](https://www.surveymonkey.com/enterprise/))                                                |\n| **Requires approval before launching**                                  | Yes                                                    | No                                                                                                                                   |\n\nThink your app is better suited to be Private? "
+                }
+              ],
+              "checked_on": "2026-12-07",
+              "verify": "confirmed"
+            },
+            "conditions": []
+          }
+        },
+        "traction_gate": []
+      }
+    ],
+    "composio": {
+      "today": {
+        "text": "Register your own SurveyMonkey app and use it in a Composio auth config, because Composio-managed OAuth is not available.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/survey_monkey.md",
+            "quote": "- **Category:** forms & surveys\n- **Auth:** OAUTH2, API_KEY\n- **Composio-managed OAuth available?** No\n- **Tools:** 22\n- **Triggers:** 0\n- **Slug:** `SURVEY_MONKEY`\n- **Version:** 20261101_00\n\n## Tools\n\n### Create Bulk Contacts\n\n**Slug:** `SURVEY_MONKEY_CREATE_BULK_CONTACTS`\n\nCreates multiple contacts in SurveyMonkey in a single API call. "
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "downgraded"
+      },
+      "move_when": {
+        "text": "Composio has no managed app for SurveyMonkey, so there is nothing to move off.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/survey_monkey.md",
+            "quote": "- **Category:** forms & surveys\n- **Auth:** OAUTH2, API_KEY\n- **Composio-managed OAuth available?** No\n- **Tools:** 22\n- **Triggers:** 0\n- **Slug:** `SURVEY_MONKEY`\n- **Version:** 20261101_00\n\n## Tools\n\n### Create Bulk Contacts\n\n**Slug:** `SURVEY_MONKEY_CREATE_BULK_CONTACTS`\n\nCreates multiple contacts in SurveyMonkey in a single API call. "
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "downgraded"
+      },
+      "own_vs_managed": {
+        "text": "Your own app is the only option here. If a managed app ever replaces it, moving between them would force every user to reconnect.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/survey_monkey.md",
+            "quote": "- **Category:** forms & surveys\n- **Auth:** OAUTH2, API_KEY\n- **Composio-managed OAuth available?** No\n- **Tools:** 22\n- **Triggers:** 0\n- **Slug:** `SURVEY_MONKEY`\n- **Version:** 20261101_00\n\n## Tools\n\n### Create Bulk Contacts\n\n**Slug:** `SURVEY_MONKEY_CREATE_BULK_CONTACTS`\n\nCreates multiple contacts in SurveyMonkey in a single API call. "
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "downgraded"
+      }
+    },
+    "cost": [],
+    "listing": [
+      {
+        "text": "Public apps can be listed in the App Directory after meeting criteria and receiving approval; you create the listing in the listings tab of My Apps and submit it",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://www.surveymonkey.com/developer/build-a-public-app/",
+            "quote": "meta-keywords: SurveyMonkey,online surveys,online survey,web surveys, web survey,market research,free,research,stats,statistics,polls,voting,analyze,tool,decisions,planning,strategy,Community,forms,formsite,workgroups,cgi,database\nmeta-msapplication-config: none\nmeta-viewport: width=device-width, initial-scale=1, user-scalable=yes\ntitle: SurveyMonkey API Developer Portal\n---\n\n# Creating a Public App\n\nPublic apps can be listed on SurveyMonkey's App Directory after meeting certain criteria and receiving approval.  \n"
+          },
+          {
+            "url": "https://www.surveymonkey.com/developer/build-a-public-app/",
+            "quote": "- Visit the listings tab in the My Apps view to create an app listing and submit it for approval.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "The first listing must be in English",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://www.surveymonkey.com/developer/build-a-public-app/",
+            "quote": "- Your first app listing should be in English, but we encourage you to make additional app listings in other languages.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      }
+    ],
+    "customer_approval": [],
+    "steps": [
+      {
+        "actor": "you",
+        "stage": "own_account",
+        "time": "minutes",
+        "claim": {
+          "text": "Registering creates a draft app with an access token that works against your own account for 90 days. Registering creates a draft app with an access token you can use to query against your account for 90 days.",
+          "level": "community",
+          "sources": [
+            {
+              "url": "https://api.surveymonkey.com/v3/docs",
+              "quote": "Registering creates a draft app with an access token you can use to query against your account for 90 days. "
+            },
+            {
+              "url": "https://digitalborn.org/get-survey-monkey-data-using-the-rest-api/",
+              "quote": "Click on add a new app and then make sure to change OAuth redirect url and add scopes\n\nGo to My Apps and click **Add a New App** https://developer.sur..."
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "own_account",
+        "time": "minutes",
+        "claim": {
+          "text": "Use the default redirect URI from the auth fields on Composio's toolkit page and confirm the auth config form shows the same one",
+          "level": "unverified",
+          "sources": [],
+          "checked_on": "2026-12-07",
+          "verify": "no_source"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "unlimited",
+        "time": "unknown",
+        "claim": {
+          "text": "Meet the App Approval Checklist and get the public app approved",
+          "level": "unverified",
+          "sources": [
+            {
+              "url": "https://www.surveymonkey.com/developer/build-a-public-app/",
+              "quote": "Here are a few key differences:\n\n| Criteria                                                                | Public Apps                                            | Private Apps                                                                                                                         |\n| ----------------------------------------------------------------------- | ------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------ |\n| **Eligible for the [App Directory](https://www.surveymonkey.com/apps)** | Yes                                                    | No                                                                                                                                   |\n| **SurveyMonkey account needed by Developer**                            | Any                                                    | [Sign In to View Plan](https://www.surveymonkey.com/user/sign-in/?ep=undefined&amp;ut_source=dev_portal&amp;ut_source2=private_apps) |\n| **Plan needed to utilize app functionality**                            | SurveyMonkey account needs to be an enduser of the app | [Sign In to View Plan](https://www.surveymonkey.com/user/sign-in/?ep=undefined&amp;ut_source=dev_portal&amp;ut_source2=private_apps) |\n| **Who purchases user's SM accounts**                                    | End User                                               | Developer                                                                                                                            |\n| **How many accounts can access the app**                                | Unlimited                                              | One SurveyMonkey account or one [Team](https://help.surveymonkey.com/en/surveymonkey/billing/teams/)                                 |\n| **API call limits***                                                    | 500,000/day**                                          | starting at 500 calls/day ([contact sales](https://www.surveymonkey.com/enterprise/))                                                |\n| **Requires approval before launching**                                  | Yes                                                    | No                                                                                                                                   |\n\nThink your app is better suited to be Private? "
+            },
+            {
+              "url": "https://www.surveymonkey.com/developer/build-a-public-app/",
+              "quote": "**Limits are subject to change\n\n# App Approval Checklist\n\nSurveyMonkey has strict standards for publishing public apps. "
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "downgraded"
+        }
+      },
+      {
+        "actor": "wait",
+        "stage": "unlimited",
+        "time": "unknown",
+        "claim": {
+          "text": "Wait for SurveyMonkey approval of the public app",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://www.surveymonkey.com/developer/build-a-public-app/",
+              "quote": "Here are a few key differences:\n\n| Criteria                                                                | Public Apps                                            | Private Apps                                                                                                                         |\n| ----------------------------------------------------------------------- | ------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------ |\n| **Eligible for the [App Directory](https://www.surveymonkey.com/apps)** | Yes                                                    | No                                                                                                                                   |\n| **SurveyMonkey account needed by Developer**                            | Any                                                    | [Sign In to View Plan](https://www.surveymonkey.com/user/sign-in/?ep=undefined&amp;ut_source=dev_portal&amp;ut_source2=private_apps) |\n| **Plan needed to utilize app functionality**                            | SurveyMonkey account needs to be an enduser of the app | [Sign In to View Plan](https://www.surveymonkey.com/user/sign-in/?ep=undefined&amp;ut_source=dev_portal&amp;ut_source2=private_apps) |\n| **Who purchases user's SM accounts**                                    | End User                                               | Developer                                                                                                                            |\n| **How many accounts can access the app**                                | Unlimited                                              | One SurveyMonkey account or one [Team](https://help.surveymonkey.com/en/surveymonkey/billing/teams/)                                 |\n| **API call limits***                                                    | 500,000/day**                                          | starting at 500 calls/day ([contact sales](https://www.surveymonkey.com/enterprise/))                                                |\n| **Requires approval before launching**                                  | Yes                                                    | No                                                                                                                                   |\n\nThink your app is better suited to be Private? "
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "listing",
+        "time": "unknown",
+        "claim": {
+          "text": "Create an App Directory listing and submit it for approval",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://www.surveymonkey.com/developer/build-a-public-app/",
+              "quote": "meta-keywords: SurveyMonkey,online surveys,online survey,web surveys, web survey,market research,free,research,stats,statistics,polls,voting,analyze,tool,decisions,planning,strategy,Community,forms,formsite,workgroups,cgi,database\nmeta-msapplication-config: none\nmeta-viewport: width=device-width, initial-scale=1, user-scalable=yes\ntitle: SurveyMonkey API Developer Portal\n---\n\n# Creating a Public App\n\nPublic apps can be listed on SurveyMonkey's App Directory after meeting certain criteria and receiving approval.  \n"
+            },
+            {
+              "url": "https://www.surveymonkey.com/developer/build-a-public-app/",
+              "quote": "- Visit the listings tab in the My Apps view to create an app listing and submit it for approval.\n\n"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      }
+    ],
+    "requirements": [
+      {
+        "item": "App name",
+        "need": "required",
+        "claim": {
+          "text": "The name must not be generic, include versioning, or include the word SurveyMonkey",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://www.surveymonkey.com/developer/build-a-public-app/",
+              "quote": "- Your app should NOT replicate functionality already offered by SurveyMonkey's survey tools.\n\n"
+            },
+            {
+              "url": "https://www.surveymonkey.com/developer/build-a-public-app/",
+              "quote": "\"App V3.0\"), and/or include the word \"SurveyMonkey\".\n\n"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "item": "Unique value",
+        "need": "required",
+        "claim": {
+          "text": "The app must not replicate SurveyMonkey's own survey tools",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://www.surveymonkey.com/developer/build-a-public-app/",
+              "quote": "- Your app should NOT replicate functionality already offered by SurveyMonkey's survey tools.\n\n"
+            },
+            {
+              "url": "https://www.surveymonkey.com/developer/build-a-public-app/",
+              "quote": "\"App V3.0\"), and/or include the word \"SurveyMonkey\".\n\n"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "item": "HTTPS and support",
+        "need": "required",
+        "claim": {
+          "text": "The app must use HTTPS with a valid SSL certificate and provide easily-accessible support",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://www.surveymonkey.com/developer/build-a-public-app/",
+              "quote": "- You must state if users will need a free or paid account from your service to use your app.\n\n- Your team must provide easily-accessible app support.\n\n- All communication should be over HTTPS using a valid SSL certificate (we value security!)\n\n"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "item": "Account type disclosure",
+        "need": "required",
+        "claim": {
+          "text": "The app must state whether users need a free or paid account",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://www.surveymonkey.com/developer/build-a-public-app/",
+              "quote": "- You must state if users will need a free or paid account from your service to use your app.\n\n- Your team must provide easily-accessible app support.\n\n- All communication should be over HTTPS using a valid SSL certificate (we value security!)\n\n"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "item": "Scope approval",
+        "need": "depends",
+        "claim": {
+          "text": "Create/Modify Responses and Create/Modify Surveys need SurveyMonkey's approval in a public app",
+          "level": "community",
+          "sources": [
+            {
+              "url": "https://github.com/SurveyMonkey/public_api_docs/blob/main/includes/_overview.md",
+              "quote": "Two scopes, **Create/Modify Responses** and **Create/Modify Surveys**, require SurveyMonkey's approval to use in a Public app.\n\n"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      }
+    ],
+    "gotchas": [
+      {
+        "text": "Composio's create survey tool probably needs the Create/Modify Surveys scope, which would hit the approval gate",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/survey_monkey.md",
+            "quote": "|\n\n#### Output\n\n| Parameter | Type | Required | Description |\n|-----------|------|----------|-------------|\n| `data` | string | Yes | Data from the action execution |\n| `error` | string | No | Error if any occurred during the execution of the action |\n| `successful` | boolean | Yes | Whether or not the action execution was successful or not |\n\n### Create Survey\n\n**Slug:** `SURVEY_MONKEY_CREATE_SURVEY`\n\nCreates a new empty survey in SurveyMonkey with one empty page and no questions. "
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "downgraded"
+      },
+      {
+        "text": "SurveyMonkey retains the right to reject an app on criteria not listed",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://www.surveymonkey.com/developer/build-a-public-app/",
+            "quote": "NOTES:\n\nSurveyMonkey retains the right to reject an app based on criteria not listed above. "
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "A third-party guide says every user of a private app must be on the same team and have a paid plan with direct API access",
+        "level": "community",
+        "sources": [
+          {
+            "url": "https://www.scalekit.com/blog/surveymonkey-mcp-vs-api",
+            "quote": "- **Private app:** skips review, but every user must be on the same SurveyMonkey team and have a paid plan with direct API access.\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "A third-party guide says access tokens do not expire and there is no refresh token",
+        "level": "community",
+        "sources": [
+          {
+            "url": "https://www.scalekit.com/blog/surveymonkey-mcp-vs-api",
+            "quote": "\",\"acceptedAnswer\":{\"text\":\"SurveyMonkey's docs state that access tokens do not expire, and there is no refresh token.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "unreachable"
+      }
+    ],
+    "upcoming": [],
+    "blockers": [
+      {
+        "text": "No other SurveyMonkey accounts can authenticate a draft app, so outside users wait on public app approval",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://api.surveymonkey.com/v3/docs",
+            "quote": "No other SurveyMonkey accounts can authenticate a draft app.\n\n"
+          },
+          {
+            "url": "https://www.surveymonkey.com/developer/build-a-public-app/",
+            "quote": "Here are a few key differences:\n\n| Criteria                                                                | Public Apps                                            | Private Apps                                                                                                                         |\n| ----------------------------------------------------------------------- | ------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------ |\n| **Eligible for the [App Directory](https://www.surveymonkey.com/apps)** | Yes                                                    | No                                                                                                                                   |\n| **SurveyMonkey account needed by Developer**                            | Any                                                    | [Sign In to View Plan](https://www.surveymonkey.com/user/sign-in/?ep=undefined&amp;ut_source=dev_portal&amp;ut_source2=private_apps) |\n| **Plan needed to utilize app functionality**                            | SurveyMonkey account needs to be an enduser of the app | [Sign In to View Plan](https://www.surveymonkey.com/user/sign-in/?ep=undefined&amp;ut_source=dev_portal&amp;ut_source2=private_apps) |\n| **Who purchases user's SM accounts**                                    | End User                                               | Developer                                                                                                                            |\n| **How many accounts can access the app**                                | Unlimited                                              | One SurveyMonkey account or one [Team](https://help.surveymonkey.com/en/surveymonkey/billing/teams/)                                 |\n| **API call limits***                                                    | 500,000/day**                                          | starting at 500 calls/day ([contact sales](https://www.surveymonkey.com/enterprise/))                                                |\n| **Requires approval before launching**                                  | Yes                                                    | No                                                                                                                                   |\n\nThink your app is better suited to be Private? "
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      }
+    ],
+    "agent_can": []
+  }
+}

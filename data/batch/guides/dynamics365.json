@@ -1,0 +1,547 @@
+{
+  "meta": {
+    "schema_version": 1,
+    "slug": "dynamics365",
+    "app": "Dynamics 365",
+    "toolkit": "dynamics365",
+    "composio_status": "managed",
+    "badge": "agent_generated",
+    "checked_on": "2026-12-07",
+    "not_found": [
+      {
+        "section": "unlimited",
+        "what": "Microsoft's own statement of any publisher verification or review required before outside tenants can connect, plus its cost and duration",
+        "checked": [
+          "https://docs.composio.dev/toolkits/dynamics365.md",
+          "https://learn.microsoft.com/en-us/power-apps/developer/data-platform/walkthrough-register-app-azure-active-directory"
+        ]
+      },
+      {
+        "section": "traction_gate",
+        "what": "Any install or customer-count requirement",
+        "checked": [
+          "https://docs.composio.dev/toolkits/dynamics365.md"
+        ]
+      },
+      {
+        "section": "cost",
+        "what": "Any fee or review duration for production use",
+        "checked": [
+          "https://docs.composio.dev/toolkits/dynamics365.md"
+        ]
+      },
+      {
+        "section": "upcoming",
+        "what": "Dated upcoming changes",
+        "checked": [
+          "https://docs.composio.dev/toolkits/dynamics365.md"
+        ]
+      },
+      {
+        "section": "agent_can",
+        "what": "Whether an agent can register the app through an API or CLI (for example Microsoft Graph or the Azure CLI); I did not read any page on this",
+        "checked": [
+          "https://docs.composio.dev/toolkits/dynamics365.md"
+        ]
+      }
+    ],
+    "field_notes": [],
+    "official_domains": [
+      "learn.microsoft.com",
+      "portal.azure.com",
+      "entra.microsoft.com",
+      "docs.composio.dev"
+    ],
+    "run": {
+      "model": "claude-sonnet-5-5",
+      "cost_usd": 0.1364288,
+      "seconds": 33.4
+    }
+  },
+  "body": {
+    "summary": {
+      "text": "Composio documents using your own Microsoft Entra ID app registration for Dynamics 365, so the consent screen shows your app's name and you control the permissions. The claims show no provider review before outside tenants connect, only admin consent in the customer's tenant.",
+      "level": "community",
+      "sources": [
+        {
+          "url": "https://docs.composio.dev/toolkits/dynamics365.md",
+          "quote": "Use your own Microsoft Entra ID app registration when you want the Microsoft consent screen to show your app's name and you want to control which permissions Dynamics 365 requests.\n\n"
+        },
+        {
+          "url": "https://github.com/MicrosoftDocs/powerapps-docs/blob/main/powerapps-docs/developer/data-platform/use-multi-tenant-server-server-authentication.md",
+          "quote": "In this scenario any Dataverse tenant can potentially use your multi-tenant application after an administrator grants consent for the application to a..."
+        }
+      ],
+      "checked_on": "2026-12-07",
+      "verify": "confirmed"
+    },
+    "tracks": [
+      {
+        "name": "Multitenant Entra app with user_impersonation",
+        "scopes": [
+          "offline_access",
+          "user_impersonation"
+        ],
+        "difficulty": "self_serve",
+        "cost_to_unlimited": "unknown",
+        "stages": {
+          "own_account": {
+            "band": "minutes",
+            "time": {
+              "text": "No review: you create the app registration and client secret yourself",
+              "level": "unverified",
+              "sources": [
+                {
+                  "url": "https://docs.composio.dev/toolkits/dynamics365.md",
+                  "quote": "Sign in to the [Azure portal](https://portal.azure.com/), open **App registrations**, and click **New registration**.\n"
+                },
+                {
+                  "url": "https://docs.composio.dev/toolkits/dynamics365.md",
+                  "quote": "Open **Certificates & secrets** and click **New client secret**. "
+                },
+                {
+                  "url": "https://docs.composio.dev/toolkits/dynamics365.md",
+                  "quote": "Open **API permissions**, click **Add a permission**, select **Dynamics CRM**, and choose **Delegated permissions**. "
+                },
+                {
+                  "url": "https://docs.composio.dev/toolkits/dynamics365.md",
+                  "quote": "If your tenant restricts user consent, have a tenant admin click **Grant admin consent for** your tenant on the **API permissions** page. "
+                }
+              ],
+              "checked_on": "2026-12-07",
+              "verify": "downgraded"
+            },
+            "conditions": [
+              {
+                "text": "Single tenant limits sign-in to your own directory",
+                "level": "unverified",
+                "sources": [
+                  {
+                    "url": "https://docs.composio.dev/toolkits/dynamics365.md",
+                    "quote": "Under **Supported account types**, choose an organizational option: **Accounts in this organizational directory only** (single tenant) or **Accounts in any organizational directory** (multitenant). "
+                  }
+                ],
+                "checked_on": "2026-12-07",
+                "verify": "downgraded"
+              }
+            ]
+          },
+          "limited": {
+            "band": "not_applicable",
+            "time": {
+              "text": "No separate capped stage appears in the claims",
+              "level": "unverified",
+              "sources": [
+                {
+                  "url": "https://github.com/MicrosoftDocs/powerapps-docs/blob/main/powerapps-docs/developer/data-platform/use-multi-tenant-server-server-authentication.md",
+                  "quote": "In this scenario any Dataverse tenant can potentially use your multi-tenant application after an administrator grants consent for the application to a..."
+                }
+              ],
+              "checked_on": "2026-12-07",
+              "verify": "downgraded"
+            },
+            "conditions": []
+          },
+          "unlimited": {
+            "band": "minutes",
+            "time": {
+              "text": "No review in the claims: choose multitenant, then an administrator in each customer tenant grants consent",
+              "level": "unverified",
+              "sources": [
+                {
+                  "url": "https://docs.composio.dev/toolkits/dynamics365.md",
+                  "quote": "Under **Supported account types**, choose an organizational option: **Accounts in this organizational directory only** (single tenant) or **Accounts in any organizational directory** (multitenant). "
+                },
+                {
+                  "url": "https://github.com/MicrosoftDocs/powerapps-docs/blob/main/powerapps-docs/developer/data-platform/use-multi-tenant-server-server-authentication.md",
+                  "quote": "In this scenario any Dataverse tenant can potentially use your multi-tenant application after an administrator grants consent for the application to a..."
+                }
+              ],
+              "checked_on": "2026-12-07",
+              "verify": "downgraded"
+            },
+            "conditions": [
+              {
+                "text": "Any Dataverse tenant can potentially use a multi-tenant app after an administrator grants consent",
+                "level": "community",
+                "sources": [
+                  {
+                    "url": "https://github.com/MicrosoftDocs/powerapps-docs/blob/main/powerapps-docs/developer/data-platform/use-multi-tenant-server-server-authentication.md",
+                    "quote": "In this scenario any Dataverse tenant can potentially use your multi-tenant application after an administrator grants consent for the application to a..."
+                  }
+                ],
+                "checked_on": "2026-12-07",
+                "verify": "confirmed"
+              },
+              {
+                "text": "If the app is not multitenant, users from other tenants can't sign in",
+                "level": "community",
+                "sources": [
+                  {
+                    "url": "https://developers.apideck.com/apis/crm/microsoft-dynamics/configuration",
+                    "quote": "API permission: Dynamics CRM user\\_impersonation\n\nThe /common endpoint is why the app has to be multitenant: it is what lets a user from any Entra ten..."
+                  },
+                  {
+                    "url": "https://developers.apideck.com/apis/crm/microsoft-dynamics/configuration",
+                    "quote": "**The app is not multitenant."
+                  }
+                ],
+                "checked_on": "2026-12-07",
+                "verify": "confirmed"
+              }
+            ]
+          }
+        },
+        "traction_gate": []
+      }
+    ],
+    "composio": {
+      "today": {
+        "text": "Composio offers a managed OAuth app for Dynamics 365, so use it today. Its default auth config requests only offline_access, so you must add the environment's user_impersonation scope yourself.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/dynamics365.md",
+            "quote": "---\ncanonical_url: \"https://docs.composio.dev/toolkits/dynamics365\"\nmarkdown_url: \"https://docs.composio.dev/toolkits/dynamics365.md\"\nproduct: \"platform\"\nversion: null\nlast_updated: null\n---\n\n# Dynamics 365\n\nDynamics 365 from Microsoft combines CRM, ERP, and productivity apps to streamline sales, marketing, customer service, and operations in one integrated platform\n\n- **Category:** crm\n- **Auth:** OAUTH2\n- **Composio-managed OAuth available?** Yes\n- **Tools:** 119\n- **Triggers:** 0\n- **Slug:** `DYNAMICS365`\n- **Version:** 20261101_00\n\n## Frequently Asked Questions\n\n### How do I set up custom OAuth credentials for Dynamics 365?\n\n"
+          },
+          {
+            "url": "https://docs.composio.dev/toolkits/dynamics365.md",
+            "quote": "### Scopes\n\nThe default auth config requests only `offline_access`, so add the environment's `user_impersonation` scope yourself. "
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "downgraded"
+      },
+      "move_when": {
+        "text": "Move to your own Entra app when you want the consent screen to show your app's name and to control which permissions are requested.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/dynamics365.md",
+            "quote": "Use your own Microsoft Entra ID app registration when you want the Microsoft consent screen to show your app's name and you want to control which permissions Dynamics 365 requests.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      "own_vs_managed": {
+        "text": "Your own app is better for branding and permission control. Moving off the managed app forces every user to reconnect.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/dynamics365.md",
+            "quote": "Use your own Microsoft Entra ID app registration when you want the Microsoft consent screen to show your app's name and you want to control which permissions Dynamics 365 requests.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "downgraded"
+      }
+    },
+    "cost": [],
+    "listing": [
+      {
+        "text": "Multi-tenancy is also used for apps distributed through Microsoft Marketplace, but you can use it without listing your app there.",
+        "level": "community",
+        "sources": [
+          {
+            "url": "https://github.com/MicrosoftDocs/powerapps-docs/blob/main/powerapps-docs/developer/data-platform/use-multi-tenant-server-server-authentication.md",
+            "quote": "# Use multi-tenant server-to-server authentication\nMulti-tenancy is the most common app scenario and the one which is used for apps distributed using ..."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "unreachable"
+      }
+    ],
+    "customer_approval": [
+      {
+        "text": "Composio's guide says to have a tenant admin grant admin consent if the tenant restricts user consent, because adding a permission to the registration does not grant consent by itself.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/dynamics365.md",
+            "quote": "If your tenant restricts user consent, have a tenant admin click **Grant admin consent for** your tenant on the **API permissions** page. Adding a permission to the app registration doesn't grant consent by itself.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "A third-party guide (Apideck) says that where a user cannot consent, the route is the customer's Microsoft administrator granting consent for the organisation.",
+        "level": "community",
+        "sources": [
+          {
+            "url": "https://developers.apideck.com/apis/crm/microsoft-dynamics/configuration",
+            "quote": "When a consumer's user cannot complete the consent screen themselves, the route forward is their own Microsoft administrator granting consent for the ..."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      }
+    ],
+    "steps": [
+      {
+        "actor": "you",
+        "stage": "own_account",
+        "time": "minutes",
+        "claim": {
+          "text": "Create the Entra app registration and a client secret in the Azure portal, then add the Dynamics CRM user_impersonation permission.",
+          "level": "community",
+          "sources": [
+            {
+              "url": "https://docs.composio.dev/toolkits/dynamics365.md",
+              "quote": "Sign in to the [Azure portal](https://portal.azure.com/), open **App registrations**, and click **New registration**.\n"
+            },
+            {
+              "url": "https://docs.composio.dev/toolkits/dynamics365.md",
+              "quote": "Open **Certificates & secrets** and click **New client secret**. "
+            },
+            {
+              "url": "https://docs.composio.dev/toolkits/dynamics365.md",
+              "quote": "Open **API permissions**, click **Add a permission**, select **Dynamics CRM**, and choose **Delegated permissions**. "
+            },
+            {
+              "url": "https://docs.composio.dev/toolkits/dynamics365.md",
+              "quote": "If your tenant restricts user consent, have a tenant admin click **Grant admin consent for** your tenant on the **API permissions** page. "
+            },
+            {
+              "url": "https://docs.composio.dev/toolkits/dynamics365.md",
+              "quote": "In the Composio dashboard, go to **Auth Configs**, click **Create**, and select **Dynamics 365**. "
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "own_account",
+        "time": "minutes",
+        "claim": {
+          "text": "Use the default redirect URI from the auth fields on Composio's toolkit page and confirm the auth config form shows the same one.",
+          "level": "unverified",
+          "sources": [],
+          "checked_on": "2026-12-07",
+          "verify": "no_source"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "unlimited",
+        "time": "minutes",
+        "claim": {
+          "text": "Choose multitenant under Supported account types so other organisations can use the app.",
+          "level": "community",
+          "sources": [
+            {
+              "url": "https://docs.composio.dev/toolkits/dynamics365.md",
+              "quote": "Under **Supported account types**, choose an organizational option: **Accounts in this organizational directory only** (single tenant) or **Accounts in any organizational directory** (multitenant). "
+            },
+            {
+              "url": "https://developers.apideck.com/apis/crm/microsoft-dynamics/configuration",
+              "quote": "Multitenant is what makes the app usable by organisations outside your own tenant.\n\n"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "own_account",
+        "time": "minutes",
+        "claim": {
+          "text": "Add the environment's user_impersonation scope in the Composio auth config.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://docs.composio.dev/toolkits/dynamics365.md",
+              "quote": "### Scopes\n\nThe default auth config requests only `offline_access`, so add the environment's `user_impersonation` scope yourself. "
+            },
+            {
+              "url": "https://docs.composio.dev/toolkits/dynamics365.md",
+              "quote": "Sign in to the [Azure portal](https://portal.azure.com/), open **App registrations**, and click **New registration**.\n"
+            },
+            {
+              "url": "https://docs.composio.dev/toolkits/dynamics365.md",
+              "quote": "In the Composio dashboard, go to **Auth Configs**, click **Create**, and select **Dynamics 365**. "
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "unlimited",
+        "time": "unknown",
+        "claim": {
+          "text": "An administrator in each customer tenant grants consent.",
+          "level": "community",
+          "sources": [
+            {
+              "url": "https://github.com/MicrosoftDocs/powerapps-docs/blob/main/powerapps-docs/developer/data-platform/use-multi-tenant-server-server-authentication.md",
+              "quote": "In this scenario any Dataverse tenant can potentially use your multi-tenant application after an administrator grants consent for the application to a..."
+            },
+            {
+              "url": "https://docs.composio.dev/toolkits/dynamics365.md",
+              "quote": "If your tenant restricts user consent, have a tenant admin click **Grant admin consent for** your tenant on the **API permissions** page. Adding a permission to the app registration doesn't grant consent by itself.\n\n"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      }
+    ],
+    "requirements": [
+      {
+        "item": "Work or school account",
+        "need": "required",
+        "claim": {
+          "text": "Dynamics 365 requires a work or school account.",
+          "level": "community",
+          "sources": [
+            {
+              "url": "https://docs.composio.dev/toolkits/dynamics365.md",
+              "quote": "Dynamics 365 requires a work or school account.\n"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "item": "Organization name and environment host",
+        "need": "required",
+        "claim": {
+          "text": "Connections need the organization name (subdomain) and environment host (region), such as crm8.dynamics.com.",
+          "level": "community",
+          "sources": [
+            {
+              "url": "https://docs.composio.dev/toolkits/dynamics365.md",
+              "quote": "Enter the organization name (`subdomain`) and environment host (`region`) from your Dynamics URL: for `https://yourorg.crm8.dynamics.com`, enter `yourorg` and `crm8.dynamics.com`. "
+            },
+            {
+              "url": "https://docs.composio.dev/toolkits/dynamics365.md",
+              "quote": "### Connection fields\n\n- `subdomain` (required): the organization name from your environment URL, such as `myorg` in `https://myorg.crm8.dynamics.com`.\n- `region`: the host suffix, such as `crm8.dynamics.com`. Keep `crm.dynamics.com` for the default public cloud. Use `crm.microsoftdynamics.us` for GCC High or `crm.dynamics.cn` for China.\n"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "item": "Verified publisher",
+        "need": "not_required",
+        "claim": {
+          "text": "An \"unverified\" label is expected on the consent screen for a custom app without a verified publisher.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://docs.composio.dev/toolkits/dynamics365.md",
+              "quote": "An **unverified** label is expected for a custom app without a verified publisher.\n\n   "
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "item": "Marketplace listing",
+        "need": "not_required",
+        "claim": {
+          "text": "You can use multi-tenancy without listing your app in Microsoft Marketplace.",
+          "level": "community",
+          "sources": [
+            {
+              "url": "https://github.com/MicrosoftDocs/powerapps-docs/blob/main/powerapps-docs/developer/data-platform/use-multi-tenant-server-server-authentication.md",
+              "quote": "# Use multi-tenant server-to-server authentication\nMulti-tenancy is the most common app scenario and the one which is used for apps distributed using ..."
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "unreachable"
+        }
+      }
+    ],
+    "gotchas": [
+      {
+        "text": "The default Composio auth config requests only offline_access, so you must add the environment's user_impersonation scope yourself.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/dynamics365.md",
+            "quote": "### Scopes\n\nThe default auth config requests only `offline_access`, so add the environment's `user_impersonation` scope yourself. "
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "A third-party guide says the environment scope uses your full environment URL followed by /user_impersonation.",
+        "level": "community",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/dynamics365.md",
+            "quote": "Under **Scopes**, keep `offline_access` and use **Add scope** to add the environment-specific Dynamics scope, which uses your full environment URL (for example, `https://yourorg.crm.dynamics.com/user_impersonation`). "
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "Select Grant admin consent even if it looks already checked, because otherwise the app gets a consent error at run-time.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://learn.microsoft.com/en-us/power-apps/developer/data-platform/walkthrough-register-app-azure-active-directory",
+            "quote": "Select **Grant admin consent for <name>** even though it looks like it is already checked.\n\nIf you do not approve consent here, your app will receive ..."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "unreachable"
+      },
+      {
+        "text": "The client secret value is shown only once in Azure, and Composio says to rotate it before it expires.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/dynamics365.md",
+            "quote": "Rotate the secret before it expires.\n\n   "
+          },
+          {
+            "url": "https://docs.composio.dev/toolkits/dynamics365.md",
+            "quote": "Azure shows the full value only once; if you lose it, create a new secret.\n\n   "
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "The signed-in user's Dynamics security roles still decide which records they can access.",
+        "level": "community",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/dynamics365.md",
+            "quote": "Open **API permissions**, click **Add a permission**, select **Dynamics CRM**, and choose **Delegated permissions**. Select `user_impersonation`, then click **Add permissions**. The signed-in user's Dynamics security roles still decide which records they can access.\n\n   "
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "The connection's tenant field defaults to common; you can set it to a tenant ID to restrict sign-in to one tenant.",
+        "level": "community",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/dynamics365.md",
+            "quote": "- The connection's tenant field (`issuer`) defaults to `common`. To restrict sign-in to one tenant, set it to your **Directory (tenant) ID** from the app's **Overview** page or a verified tenant domain.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      }
+    ],
+    "upcoming": [],
+    "blockers": [],
+    "agent_can": []
+  }
+}

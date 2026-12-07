@@ -1,0 +1,686 @@
+{
+  "meta": {
+    "schema_version": 1,
+    "slug": "canva",
+    "app": "Canva",
+    "toolkit": "canva",
+    "composio_status": "managed",
+    "badge": "agent_generated",
+    "checked_on": "2026-12-07",
+    "not_found": [
+      {
+        "section": "limited",
+        "what": "No documented intermediate stage that lets capped or throttled outside users connect before review, and no time to reach one",
+        "checked": [
+          "https://www.canva.dev/docs/connect/submission-checklist/",
+          "https://www.canva.dev/docs/apps/quickstart/"
+        ]
+      },
+      {
+        "section": "requirements",
+        "what": "No domain verification, privacy policy, business verification or video requirement found for Connect integrations in the pages read",
+        "checked": [
+          "https://www.canva.dev/docs/apps/submission-checklist/",
+          "https://www.canva.dev/docs/apps/developer-verification/"
+        ]
+      },
+      {
+        "section": "cost",
+        "what": "No fee for the review itself is stated in the pages read",
+        "checked": [
+          "https://www.canva.dev/docs/apps/submission-checklist/"
+        ]
+      },
+      {
+        "section": "unlimited",
+        "what": "No fixed number of days for the review",
+        "checked": [
+          "https://www.canva.dev/docs/apps/submission-checklist/"
+        ]
+      },
+      {
+        "section": "traction_gate",
+        "what": "No install-count or customer-count requirement found",
+        "checked": [
+          "https://www.canva.dev/docs/apps/submission-checklist/",
+          "https://www.canva.dev/docs/connect/submission-checklist/"
+        ]
+      },
+      {
+        "section": "customer_approval",
+        "what": "No requirement for an admin in the customer's organisation to approve the app found",
+        "checked": [
+          "https://www.canva.dev/docs/connect/creating-integrations/"
+        ]
+      },
+      {
+        "section": "scopes",
+        "what": "No documented scope tier tied to the review trigger; the docs only say scopes must be justified in review",
+        "checked": [
+          "https://www.canva.dev/docs/connect/creating-integrations/"
+        ]
+      },
+      {
+        "section": "agent_can",
+        "what": "No documented API for creating an integration, setting scopes or submitting for review found",
+        "checked": [
+          "https://www.canva.dev/docs/connect/creating-integrations/",
+          "https://www.canva.dev/docs/apps/quickstart/"
+        ]
+      }
+    ],
+    "field_notes": [],
+    "official_domains": [
+      "canva.dev",
+      "canva.com",
+      "docs.composio.dev"
+    ],
+    "run": {
+      "model": "claude-sonnet-5-5",
+      "cost_usd": 0.17301050000000004,
+      "seconds": 39.1
+    }
+  },
+  "body": {
+    "summary": {
+      "text": "Canva Connect integrations need a Canva review before they can be made available to all Canva users. No fixed review time is documented. Composio-managed OAuth is available today, so use it until you need your own app.",
+      "level": "unverified",
+      "sources": [
+        {
+          "url": "https://www.canva.dev/docs/connect/submission-checklist/",
+          "quote": "Before your integration can made available to all Canva users, it must go through and pass Canva's review process.\n\n"
+        },
+        {
+          "url": "https://www.canva.dev/docs/connect/submission-checklist/",
+          "quote": "### Duration\n\nThe duration of the app review process depends on the complexity of the app and the amount of feedback required. We have a dedicated team that reviews submissions as quickly as they can and will provide progress updates via a support ticket.\n\n"
+        },
+        {
+          "url": "https://docs.composio.dev/toolkits/canva.md",
+          "quote": "---\ncanonical_url: \"https://docs.composio.dev/toolkits/canva\"\nmarkdown_url: \"https://docs.composio.dev/toolkits/canva.md\"\nproduct: \"platform\"\nversion: null\nlast_updated: null\n---\n\n# Canva\n\nCanva offers a drag-and-drop design suite for creating social media graphics, presentations, and marketing materials with prebuilt templates and a vast element library\n\n- **Category:** images & design\n- **Auth:** OAUTH2\n- **Composio-managed OAuth available?** Yes\n- **Tools:** 53\n- **Triggers:** 0\n- **Slug:** `CANVA`\n- **Version:** 20261116_00\n\n## Frequently Asked Questions\n\n### How do I set up custom OAuth credentials for Canva?\n\n"
+        }
+      ],
+      "checked_on": "2026-12-07",
+      "verify": "downgraded"
+    },
+    "tracks": [
+      {
+        "name": "Public integration (multi-user, default Composio scopes)",
+        "scopes": [
+          "asset:read",
+          "asset:write",
+          "brandtemplate:content:read",
+          "brandtemplate:meta:read",
+          "comment:read",
+          "comment:write",
+          "design:content:read",
+          "design:content:write",
+          "design:meta:read",
+          "folder:read",
+          "folder:write",
+          "folder:permission:write",
+          "profile:read"
+        ],
+        "difficulty": "heavy_review",
+        "cost_to_unlimited": "none",
+        "stages": {
+          "own_account": {
+            "band": "minutes",
+            "time": {
+              "text": "No review: a private integration for your own team has no submission process",
+              "level": "unverified",
+              "sources": [
+                {
+                  "url": "https://www.canva.dev/docs/connect/submission-checklist/",
+                  "quote": "There is no submission process if you're developing a **Private** integration for use only in your team.\n\n"
+                }
+              ],
+              "checked_on": "2026-12-07",
+              "verify": "downgraded"
+            },
+            "conditions": [
+              {
+                "text": "Your Canva account must have MFA enabled before you can create an integration",
+                "level": "docs",
+                "sources": [
+                  {
+                    "url": "https://www.canva.dev/docs/connect/creating-integrations/",
+                    "quote": "Your Canva account must have Multi-factor Authentication (MFA)(opens in a new tab or window) enabled before you can create an integration.\n\n"
+                  }
+                ],
+                "checked_on": "2026-12-07",
+                "verify": "unreachable"
+              }
+            ]
+          },
+          "limited": {
+            "band": "not_applicable",
+            "time": {
+              "text": "No documented intermediate stage for outside users",
+              "level": "unverified",
+              "sources": [],
+              "checked_on": "2026-12-07",
+              "verify": "no_source"
+            },
+            "conditions": []
+          },
+          "unlimited": {
+            "band": "unknown",
+            "time": {
+              "text": "unknown",
+              "level": "unverified",
+              "sources": [],
+              "checked_on": "2026-12-07",
+              "verify": "no_source"
+            },
+            "conditions": [
+              {
+                "text": "The review duration depends on the complexity of the app and the amount of feedback required",
+                "level": "docs",
+                "sources": [
+                  {
+                    "url": "https://www.canva.dev/docs/connect/submission-checklist/",
+                    "quote": "### Duration\n\nThe duration of the app review process depends on the complexity of the app and the amount of feedback required. We have a dedicated team that reviews submissions as quickly as they can and will provide progress updates via a support ticket.\n\n"
+                  }
+                ],
+                "checked_on": "2026-12-07",
+                "verify": "confirmed"
+              },
+              {
+                "text": "Developer verification (identity information) is required before listing in the App Marketplace",
+                "level": "docs",
+                "sources": [
+                  {
+                    "url": "https://www.canva.dev/docs/apps/developer-verification/",
+                    "quote": "Before your app may be listed in the App Marketplace, you must provide the information below during the app submission process. You do not need to submit this information if you are developing a [private app⁠(opens in a new tab or window)](https://www.canva.com/help/what-are-team-apps/).\n\n"
+                  }
+                ],
+                "checked_on": "2026-12-07",
+                "verify": "confirmed"
+              }
+            ]
+          }
+        },
+        "traction_gate": []
+      }
+    ],
+    "composio": {
+      "today": {
+        "text": "Use the Composio-managed OAuth app for Canva. It is available now.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/canva.md",
+            "quote": "---\ncanonical_url: \"https://docs.composio.dev/toolkits/canva\"\nmarkdown_url: \"https://docs.composio.dev/toolkits/canva.md\"\nproduct: \"platform\"\nversion: null\nlast_updated: null\n---\n\n# Canva\n\nCanva offers a drag-and-drop design suite for creating social media graphics, presentations, and marketing materials with prebuilt templates and a vast element library\n\n- **Category:** images & design\n- **Auth:** OAUTH2\n- **Composio-managed OAuth available?** Yes\n- **Tools:** 53\n- **Triggers:** 0\n- **Slug:** `CANVA`\n- **Version:** 20261116_00\n\n## Frequently Asked Questions\n\n### How do I set up custom OAuth credentials for Canva?\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "downgraded"
+      },
+      "move_when": {
+        "text": "Move to your own OAuth app when you need to make the integration available to all Canva users under your own branding, which requires passing Canva's review.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://www.canva.dev/docs/connect/submission-checklist/",
+            "quote": "Before your integration can made available to all Canva users, it must go through and pass Canva's review process.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "downgraded"
+      },
+      "own_vs_managed": {
+        "text": "Your own app means you pass Canva's review yourself, while the managed app needs no setup. Moving off the managed app forces every user to reconnect.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://www.canva.dev/docs/connect/submission-checklist/",
+            "quote": "Before your integration can made available to all Canva users, it must go through and pass Canva's review process.\n\n"
+          },
+          {
+            "url": "https://docs.composio.dev/toolkits/canva.md",
+            "quote": "---\ncanonical_url: \"https://docs.composio.dev/toolkits/canva\"\nmarkdown_url: \"https://docs.composio.dev/toolkits/canva.md\"\nproduct: \"platform\"\nversion: null\nlast_updated: null\n---\n\n# Canva\n\nCanva offers a drag-and-drop design suite for creating social media graphics, presentations, and marketing materials with prebuilt templates and a vast element library\n\n- **Category:** images & design\n- **Auth:** OAUTH2\n- **Composio-managed OAuth available?** Yes\n- **Tools:** 53\n- **Triggers:** 0\n- **Slug:** `CANVA`\n- **Version:** 20261116_00\n\n## Frequently Asked Questions\n\n### How do I set up custom OAuth credentials for Canva?\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "downgraded"
+      }
+    },
+    "cost": [
+      {
+        "text": "Anyone can use the Connect APIs free of charge to build integrations.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://www.canva.com/developers/",
+            "quote": "- Yes, anyone can use the Connect APIs free of charge to build integrations that will bring Canva functionality into another platform, system, or tool..."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "unreachable"
+      },
+      {
+        "text": "Certain Connect APIs are restricted to Canva's paid plans, and users of integrations built with them may need Canva Pro, Teams or Enterprise.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://www.canva.com/developers/",
+            "quote": "- Certain types of Connect APIs are restricted to Canva’s paid plans. Users of integrations built with these APIs may need access to Canva Pro, Canva ..."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "unreachable"
+      }
+    ],
+    "listing": [
+      {
+        "text": "Public apps can be discovered in the Apps Marketplace after Canva reviews and releases them.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://www.canva.dev/docs/apps/quickstart/",
+            "quote": "# Quickstart\n## Before you begin\n### Who can use your app\n- **Public apps** are created for release to the general public. After they're reviewed by C..."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "unreachable"
+      },
+      {
+        "text": "Developer identity information is required before an app may be listed in the App Marketplace, but not for a private app.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://www.canva.dev/docs/apps/developer-verification/",
+            "quote": "Before your app may be listed in the App Marketplace, you must provide the information below during the app submission process. You do not need to submit this information if you are developing a [private app⁠(opens in a new tab or window)](https://www.canva.com/help/what-are-team-apps/).\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "The identity information includes a name (legal entity name for companies) and an identity document such as a certificate of registration.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://www.canva.dev/docs/apps/developer-verification/",
+            "quote": "- Name: Individuals must supply their full name, and companies must supply their legal entity name.\n"
+          },
+          {
+            "url": "https://www.canva.dev/docs/apps/developer-verification/",
+            "quote": "- Identity document: a document that allows us to verify identity and legal entity status, such as a certificate of registration.\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      }
+    ],
+    "customer_approval": [],
+    "steps": [
+      {
+        "actor": "you",
+        "stage": "own_account",
+        "time": "minutes",
+        "claim": {
+          "text": "Enable MFA on your Canva account, then create the integration in the Canva developer portal.",
+          "level": "unverified",
+          "sources": [
+            {
+              "url": "https://www.canva.dev/docs/connect/creating-integrations/",
+              "quote": "Your Canva account must have Multi-factor Authentication (MFA)(opens in a new tab or window) enabled before you can create an integration.\n\n"
+            },
+            {
+              "url": "https://docs.composio.dev/toolkits/canva.md",
+              "quote": "Sign in to the [Canva developer portal](https://www.canva.com/developers/), open [Your integrations](https://www.canva.com/developers/integrations), and click **Create an integration**.\n\n   "
+            },
+            {
+              "url": "https://docs.composio.dev/toolkits/canva.md",
+              "quote": "On the **Configuration** tab, under **Credentials**, copy the **Client ID** and **Client Secret**.\n\n   "
+            },
+            {
+              "url": "https://docs.composio.dev/toolkits/canva.md",
+              "quote": "On the **Authentication** tab, under **Authorized redirects**, add `https://backend.composio.dev/api/v1/auth-apps/add`. "
+            },
+            {
+              "url": "https://docs.composio.dev/toolkits/canva.md",
+              "quote": "On the **Scopes** tab, enable the scopes your auth config will request (see below).\n"
+            },
+            {
+              "url": "https://docs.composio.dev/toolkits/canva.md",
+              "quote": "For a public integration, submit it for review.\n\n   "
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "downgraded"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "own_account",
+        "time": "minutes",
+        "claim": {
+          "text": "Use the default redirect URI from the auth fields on Composio's toolkit page, and confirm the auth config form shows the same one.",
+          "level": "unverified",
+          "sources": [
+            {
+              "url": "https://docs.composio.dev/toolkits/canva.md",
+              "quote": "On the **Authentication** tab, under **Authorized redirects**, add `https://backend.composio.dev/api/v1/auth-apps/add`. "
+            },
+            {
+              "url": "https://docs.composio.dev/toolkits/canva.md",
+              "quote": "It must exactly match the `oauth_redirect_uri` field in your Composio auth config.\n"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "downgraded"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "own_account",
+        "time": "minutes",
+        "claim": {
+          "text": "Copy the Client ID and Client Secret, add the redirect URL and enable scopes.",
+          "level": "community",
+          "sources": [
+            {
+              "url": "https://docs.composio.dev/toolkits/canva.md",
+              "quote": "Sign in to the [Canva developer portal](https://www.canva.com/developers/), open [Your integrations](https://www.canva.com/developers/integrations), and click **Create an integration**.\n\n   "
+            },
+            {
+              "url": "https://docs.composio.dev/toolkits/canva.md",
+              "quote": "On the **Configuration** tab, under **Credentials**, copy the **Client ID** and **Client Secret**.\n\n   "
+            },
+            {
+              "url": "https://docs.composio.dev/toolkits/canva.md",
+              "quote": "On the **Authentication** tab, under **Authorized redirects**, add `https://backend.composio.dev/api/v1/auth-apps/add`. "
+            },
+            {
+              "url": "https://docs.composio.dev/toolkits/canva.md",
+              "quote": "On the **Scopes** tab, enable the scopes your auth config will request (see below).\n"
+            },
+            {
+              "url": "https://docs.composio.dev/toolkits/canva.md",
+              "quote": "For a public integration, submit it for review.\n\n   "
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "unlimited",
+        "time": "unknown",
+        "claim": {
+          "text": "Submit the public integration for review, with scope justifications and a test account login for the reviewer.",
+          "level": "unverified",
+          "sources": [
+            {
+              "url": "https://www.canva.dev/docs/connect/creating-integrations/",
+              "quote": "For public integrations, you will be asked to justify the selected scopes during the integration submission and review process.\n\n"
+            },
+            {
+              "url": "https://www.canva.dev/docs/connect/submission-checklist/",
+              "quote": "### Provide the required details\n\nWe need the following details before proceeding with the app review:\n\n- Login details for a test account that allow the reviewer to test the app's full functionality (required only if the app uses authentication).\n"
+            },
+            {
+              "url": "https://docs.composio.dev/toolkits/canva.md",
+              "quote": "Sign in to the [Canva developer portal](https://www.canva.com/developers/), open [Your integrations](https://www.canva.com/developers/integrations), and click **Create an integration**.\n\n   "
+            },
+            {
+              "url": "https://docs.composio.dev/toolkits/canva.md",
+              "quote": "On the **Configuration** tab, under **Credentials**, copy the **Client ID** and **Client Secret**.\n\n   "
+            },
+            {
+              "url": "https://docs.composio.dev/toolkits/canva.md",
+              "quote": "On the **Authentication** tab, under **Authorized redirects**, add `https://backend.composio.dev/api/v1/auth-apps/add`. "
+            },
+            {
+              "url": "https://docs.composio.dev/toolkits/canva.md",
+              "quote": "On the **Scopes** tab, enable the scopes your auth config will request (see below).\n"
+            },
+            {
+              "url": "https://docs.composio.dev/toolkits/canva.md",
+              "quote": "For a public integration, submit it for review.\n\n   "
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "downgraded"
+        }
+      },
+      {
+        "actor": "wait",
+        "stage": "unlimited",
+        "time": "unknown",
+        "claim": {
+          "text": "Wait for Canva's review. The team provides progress updates via a support ticket.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://www.canva.dev/docs/connect/submission-checklist/",
+              "quote": "### Duration\n\nThe duration of the app review process depends on the complexity of the app and the amount of feedback required. We have a dedicated team that reviews submissions as quickly as they can and will provide progress updates via a support ticket.\n\n"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      }
+    ],
+    "requirements": [
+      {
+        "item": "MFA on Canva account",
+        "need": "required",
+        "claim": {
+          "text": "Your Canva account must have MFA enabled before you can create an integration.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://www.canva.dev/docs/connect/creating-integrations/",
+              "quote": "Your Canva account must have Multi-factor Authentication (MFA)(opens in a new tab or window) enabled before you can create an integration.\n\n"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "unreachable"
+        }
+      },
+      {
+        "item": "Test account login for the reviewer",
+        "need": "depends",
+        "claim": {
+          "text": "The reviewer needs login details for a test account that allow testing the app's full functionality, if the app uses authentication.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://www.canva.dev/docs/connect/submission-checklist/",
+              "quote": "### Provide the required details\n\nWe need the following details before proceeding with the app review:\n\n- Login details for a test account that allow the reviewer to test the app's full functionality (required only if the app uses authentication).\n"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "item": "Scope justification",
+        "need": "required",
+        "claim": {
+          "text": "For public integrations, you will be asked to justify the selected scopes during submission and review.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://www.canva.dev/docs/connect/creating-integrations/",
+              "quote": "For public integrations, you will be asked to justify the selected scopes during the integration submission and review process.\n\n"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "unreachable"
+        }
+      },
+      {
+        "item": "Terms agreement",
+        "need": "required",
+        "claim": {
+          "text": "You must agree to Canva's Terms of Use and Developer Terms when submitting.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://www.canva.dev/docs/connect/submission-checklist/",
+              "quote": "At a minimum, read the following pages:\n\n- [Terms of Use⁠(opens in a new tab or window)](https://www.canva.com/policies/terms-of-use/)\n- [Canva Developer Terms⁠(opens in a new tab or window)](https://www.canva.com/policies/canva-developer-terms/)\n\nYou're asked to agree to these terms when submitting an app.\n\n"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "item": "Valid redirect URL",
+        "need": "required",
+        "claim": {
+          "text": "The review checks include at least one valid authentication redirect URL and no local URLs as an authentication redirect URL.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://www.canva.dev/docs/connect/submission-checklist/",
+              "quote": "- You have at least one valid authentication redirect URL.\n- You don't have any local URLs set as an authentication redirect URL.\n"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "item": "Identity verification",
+        "need": "depends",
+        "claim": {
+          "text": "Developer verification applies only to marketplace listing, not to a private app.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://www.canva.dev/docs/apps/developer-verification/",
+              "quote": "Before your app may be listed in the App Marketplace, you must provide the information below during the app submission process. You do not need to submit this information if you are developing a [private app⁠(opens in a new tab or window)](https://www.canva.com/help/what-are-team-apps/).\n\n"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      }
+    ],
+    "gotchas": [
+      {
+        "text": "A community source says public integrations that use preview APIs or features will not pass the review process.",
+        "level": "community",
+        "sources": [
+          {
+            "url": "https://www-canva-dev.translate.goog/docs/connect/?_x_tr_sl=en&_x_tr_tl=tr&_x_tr_hl=tr&_x_tr_pto=tc",
+            "quote": "- Public integrations that use preview APIs or features will not pass the review process, and can't be made available to all Canva users."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "Some Composio tools carry preview warnings: preview APIs are not eligible for public integrations.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/canva.md",
+            "quote": "Users should note potential unannounced changes, and that preview APIs are not eligible for public integrations.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "An app can only be submitted for review up to 5 times in a single day.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://www.canva.dev/docs/connect/submission-checklist/",
+            "quote": "To prevent spam, an app can only be submitted for review up to 5 times in a single day.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "For production apps, don't use free hosting services such as Glitch.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://www.canva.dev/docs/connect/submission-checklist/",
+            "quote": "For production apps, don't use free services, such as [Glitch⁠(opens in a new tab or window)](https://glitch.com/). "
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "Canva regularly monitors an app's health and might disable it if there's a high error rate on API requests.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://www.canva.dev/docs/connect/submission-checklist/",
+            "quote": "Canva regularly monitors your app's health and might disable the app if there's a high error rate, such as a high error rate when making API requests.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "The Scopes field on the auth config should stay in line with the scopes enabled on the Canva integration.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/canva.md",
+            "quote": "Edit the **Scopes** field on the auth config to request fewer, and keep it in line with the scopes enabled on the Canva integration.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      }
+    ],
+    "upcoming": [
+      {
+        "date": "unknown",
+        "claim": {
+          "text": "Canva says the Apps SDK, Connect APIs and MCP are being unified in the Canva Developers SDK, and integrations are becoming part of apps in the developer portal.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://www.canva.dev/docs/connect/submission-checklist/",
+              "quote": "meta-og:image: https://www.canva.dev/_next/static/media/canva-developers-banner.e4c301bf.png\nmeta-og:locale: en_US\nmeta-og:site_name: canva.dev\nmeta-og:title: Submission checklist - Canva Developers SDK Documentation\nmeta-og:type: article\nmeta-og:url: https://www.canva.dev/docs/apps/submission-checklist/\nmeta-robots: index,follow\nmeta-viewport: width=device-width, initial-scale=1, maximum-scale=1\ntitle: Submission checklist - Canva Developers SDK Documentation\n---\n\n[Skip navigation](#_R_dm_)\n\n[Skip to main content](#_R_dmH1_)\n\n[https://www.canva.com/developers/](https://www.canva.com/developers/)\n\n- [Home](https://www.canva.com/developers/)\n\n- Documentation\n\n- Solutions\n\n- Blogs\n\n- [Your apps](https://www.canva.com/developers/apps)\n\n- [Your integrations](https://www.canva.com/developers/integrations)\n\nThe Canva Apps SDK, Connect APIs, and MCP are now unified in the Canva Developers SDK. [Learn more⁠(opens in a new tab or window)](https://community.canva.dev/t/integrations-are-becoming-part-of-apps-in-the-developer-portal-soon/8881).\n\n"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      }
+    ],
+    "blockers": [
+      {
+        "text": "Before an integration can be made available to all Canva users, it must pass Canva's review process.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://www.canva.dev/docs/connect/submission-checklist/",
+            "quote": "Before your integration can made available to all Canva users, it must go through and pass Canva's review process.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "downgraded"
+      }
+    ],
+    "agent_can": [
+      {
+        "text": "Canva has a CLI whose --distribution flag sets the target audience when creating an app.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://www.canva.dev/docs/apps/quickstart/",
+            "quote": "## Step 1: Create an app\n- **Audience**: Set the target audience using the --distribution flag. This flag is important because it restricts the target..."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "unreachable"
+      }
+    ]
+  }
+}

@@ -1,0 +1,380 @@
+{
+  "meta": {
+    "schema_version": 1,
+    "slug": "wrike",
+    "app": "Wrike",
+    "toolkit": "wrike",
+    "composio_status": "managed",
+    "badge": "agent_generated",
+    "checked_on": "2026-12-07",
+    "not_found": [
+      {
+        "section": "own_account",
+        "what": "How long it takes to open the own_account stage, and whether the app is limited to the creator's account until some step is completed",
+        "checked": [
+          "https://developers.wrike.com/docs/oauth-20-authorization",
+          "https://help.wrike.com/hc/en-us/articles/210409445-Wrike-API"
+        ]
+      },
+      {
+        "section": "limited",
+        "what": "Any cap, warning or throttle on outside users connecting an unreviewed app",
+        "checked": [
+          "https://developers.wrike.com/docs/oauth-20-authorization",
+          "https://developers.wrike.com/docs/introduction"
+        ]
+      },
+      {
+        "section": "unlimited",
+        "what": "Any production review, verification or security assessment before outside users can connect, with its cost and duration",
+        "checked": [
+          "https://developers.wrike.com/docs/oauth-20-authorization",
+          "https://developers.wrike.com/docs/introduction"
+        ]
+      },
+      {
+        "section": "traction_gate",
+        "what": "Any install or customer count required before a review is accepted",
+        "checked": [
+          "https://developers.wrike.com/docs/introduction",
+          "https://developers.wrike.com/docs/oauth-20-authorization"
+        ]
+      },
+      {
+        "section": "listing",
+        "what": "Whether listing in the Wrike marketplace is required or available",
+        "checked": [
+          "https://developers.wrike.com/docs/introduction"
+        ]
+      },
+      {
+        "section": "customer_approval",
+        "what": "Any requirement for a customer-organisation admin to approve the app",
+        "checked": [
+          "https://developers.wrike.com/docs/oauth-20-authorization",
+          "https://help.wrike.com/hc/en-us/articles/210409445-Wrike-API"
+        ]
+      },
+      {
+        "section": "composio",
+        "what": "Composio's default scopes for Wrike, and the redirect URI or auth config details. The fetched toolkit page was cut off in the tool list and showed none.",
+        "checked": [
+          "https://docs.composio.dev/toolkits/wrike.md"
+        ]
+      },
+      {
+        "section": "requirements",
+        "what": "Domain verification, privacy policy, business verification or video requirements for the Wrike OAuth app",
+        "checked": [
+          "https://developers.wrike.com/docs/oauth-20-authorization",
+          "https://developers.wrike.com/docs/introduction"
+        ]
+      },
+      {
+        "section": "upcoming",
+        "what": "Dated upcoming changes to Wrike's OAuth app policy. I did not read the changelog.",
+        "checked": [
+          "https://developers.wrike.com/docs/introduction"
+        ]
+      }
+    ],
+    "field_notes": [],
+    "official_domains": [
+      "developers.wrike.com",
+      "help.wrike.com",
+      "wrike.com",
+      "login.wrike.com",
+      "docs.composio.dev"
+    ],
+    "run": {
+      "model": "claude-sonnet-5-5",
+      "cost_usd": 0.1728092,
+      "seconds": 33.2
+    }
+  },
+  "body": {
+    "summary": {
+      "text": "Wrike's help center says any user can register unlimited apps. The claims show no provider review, but they do not say whether outside users can connect right away.",
+      "level": "unverified",
+      "sources": [
+        {
+          "url": "https://help.wrike.com/hc/en-us/articles/210409445-Wrike-API",
+          "quote": "TL;DR Wrike’s API tab lets any user register unlimited apps, set up OAuth, and generate/manage API tokens. "
+        },
+        {
+          "url": "https://help.wrike.com/hc/en-us/articles/210409445-Wrike-API",
+          "quote": "To create an app, go to **Profile → Apps & Integrations → API → + App**, then add the app name, logo, description, redirect URI, and save your **Clien..."
+        }
+      ],
+      "checked_on": "2026-12-07",
+      "verify": "downgraded"
+    },
+    "tracks": [
+      {
+        "name": "Wrike REST API OAuth app (authorization code flow)",
+        "scopes": [
+          "Default",
+          "wsReadWrite"
+        ],
+        "difficulty": "self_serve",
+        "cost_to_unlimited": "unknown",
+        "stages": {
+          "own_account": {
+            "band": "minutes",
+            "time": {
+              "text": "No review found: any user can register an app themselves",
+              "level": "docs",
+              "sources": [
+                {
+                  "url": "https://help.wrike.com/hc/en-us/articles/210409445-Wrike-API",
+                  "quote": "TL;DR Wrike’s API tab lets any user register unlimited apps, set up OAuth, and generate/manage API tokens. "
+                },
+                {
+                  "url": "https://help.wrike.com/hc/en-us/articles/210409445-Wrike-API",
+                  "quote": "To create an app, go to **Profile → Apps & Integrations → API → + App**, then add the app name, logo, description, redirect URI, and save your **Clien..."
+                }
+              ],
+              "checked_on": "2026-12-07",
+              "verify": "confirmed"
+            },
+            "conditions": []
+          },
+          "limited": {
+            "band": "unknown",
+            "time": {
+              "text": "unknown",
+              "level": "unverified",
+              "sources": [],
+              "checked_on": "2026-12-07",
+              "verify": "no_source"
+            },
+            "conditions": []
+          },
+          "unlimited": {
+            "band": "unknown",
+            "time": {
+              "text": "unknown",
+              "level": "unverified",
+              "sources": [],
+              "checked_on": "2026-12-07",
+              "verify": "no_source"
+            },
+            "conditions": []
+          }
+        },
+        "traction_gate": []
+      }
+    ],
+    "composio": {
+      "today": {
+        "text": "Use the Composio-managed OAuth app for Wrike. Composio lists one with OAUTH2 auth.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/wrike.md",
+            "quote": "---\ncanonical_url: \"https://docs.composio.dev/toolkits/wrike\"\nmarkdown_url: \"https://docs.composio.dev/toolkits/wrike.md\"\nproduct: \"platform\"\nversion: null\nlast_updated: null\n---\n\n# Wrike\n\nWrike is a project management and collaboration tool offering customizable workflows, Gantt charts, reporting, and resource management to boost team productivity\n\n- **Category:** project management\n- **Auth:** OAUTH2\n- **Composio-managed OAuth available?"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      "move_when": {
+        "text": "Move to your own app when you need your own branding or control of the app. The claims give no Wrike-specific trigger.",
+        "level": "unverified",
+        "sources": [],
+        "checked_on": "2026-12-07",
+        "verify": "no_source"
+      },
+      "own_vs_managed": {
+        "text": "The claims do not show that your own Wrike app is better or worse than the managed one. Moving off the managed app forces every user to reconnect.",
+        "level": "unverified",
+        "sources": [],
+        "checked_on": "2026-12-07",
+        "verify": "no_source"
+      }
+    },
+    "cost": [],
+    "listing": [],
+    "customer_approval": [],
+    "steps": [
+      {
+        "actor": "you",
+        "stage": "own_account",
+        "time": "minutes",
+        "claim": {
+          "text": "Register the app in Wrike under Profile → Apps & Integrations → API → + App.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://help.wrike.com/hc/en-us/articles/210409445-Wrike-API",
+              "quote": "TL;DR Wrike’s API tab lets any user register unlimited apps, set up OAuth, and generate/manage API tokens. "
+            },
+            {
+              "url": "https://help.wrike.com/hc/en-us/articles/210409445-Wrike-API",
+              "quote": "To create an app, go to **Profile → Apps & Integrations → API → + App**, then add the app name, logo, description, redirect URI, and save your **Clien..."
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "own_account",
+        "time": "minutes",
+        "claim": {
+          "text": "Use the default redirect URI from the auth fields on Composio's toolkit page and confirm the auth config form shows the same one. Wrike requires HTTPS redirect URIs.",
+          "level": "unverified",
+          "sources": [
+            {
+              "url": "https://developers.wrike.com/docs/oauth-20-authorization",
+              "quote": "Redirect URI should comply with OAuth2 standard requirements and utilize HTTPS protocol. Use `https://localhost` for local development. This parameter is required if you have more than one callback URL specified in the API application.                                                                                                                            "
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "downgraded"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "own_account",
+        "time": "unknown",
+        "claim": {
+          "text": "The developer intro lists four steps: register the app, authenticate with OAuth 2.0, make requests, then go live.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://developers.wrike.com/docs/introduction",
+              "quote": "View changelog →](https://developers.wrike.com/changelog)\n\n---\n\nQuick start\n\n## Get started in 4 steps [](#get-started-in-4-steps)\n\n1\n\nRegister your app\n\n[Register in Wrike](https://www.wrike.com/free-trial/) to get your client ID and secret.\n\n2\n\nAuthenticate\n\nImplement [OAuth 2.0](https://developers.wrike.com/docs/oauth-20-authorization) to securely access user data.\n\n3\n\nMake requests\n\nCall the [API endpoints](https://developers.wrike.com/reference) to read and write Wrike data.\n\n4\n\nGo live\n\nTest, iterate, and deploy your integration to production.\n\n"
+            },
+            {
+              "url": "https://developers.wrike.com/docs/oauth-20-authorization",
+              "quote": "At the moment, we support only authorization code flow.\n\n"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      }
+    ],
+    "requirements": [
+      {
+        "item": "Authorization code flow",
+        "need": "required",
+        "claim": {
+          "text": "Wrike documents only the authorization code flow.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://developers.wrike.com/docs/oauth-20-authorization",
+              "quote": "At the moment, we support only authorization code flow.\n\n"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "item": "HTTPS redirect URI",
+        "need": "required",
+        "claim": {
+          "text": "Redirect URIs must use HTTPS, and https://localhost is allowed for local development.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://developers.wrike.com/docs/oauth-20-authorization",
+              "quote": "Redirect URI should comply with OAuth2 standard requirements and utilize HTTPS protocol. Use `https://localhost` for local development. This parameter is required if you have more than one callback URL specified in the API application.                                                                                                                            "
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "item": "redirect_uri parameter",
+        "need": "depends",
+        "claim": {
+          "text": "A redirect_uri parameter is required if the app has more than one callback URL.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://developers.wrike.com/docs/oauth-20-authorization",
+              "quote": "Redirect URI should comply with OAuth2 standard requirements and utilize HTTPS protocol. Use `https://localhost` for local development. This parameter is required if you have more than one callback URL specified in the API application.                                                                                                                            "
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "item": "Scopes on the authorize URL",
+        "need": "not_required",
+        "claim": {
+          "text": "Scopes are optional on the authorize URL, and each API method's docs list the scopes it needs.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://developers.wrike.com/docs/oauth-20-authorization",
+              "quote": "|\n| `scope`         | Optional | OAuth scopes allow you to specify exactly how your application needs to access Wrike data. This parameter is expressed as a list of comma-delimited, case-sensitive strings. You can find scopes required for each API method in the corresponding section. For example, \"Create Task\" API method requires the following scopes: `Default, wsReadWrite`.                                                                                                                                                                       "
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      }
+    ],
+    "gotchas": [
+      {
+        "text": "The token response includes a host value, and all later API calls must use https://<host>/api/v4. A wrong base URL returns a 401.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://developers.wrike.com/docs/oauth-20-authorization",
+            "quote": "Wrike stores customer data in several data centers located in USA and European Union and you need to use a specific base URL to access user's data, based on where it is located. All the following requests on behalf of this user should be done using the base URL which you build by using the `host`:\n\nText\n\n```\nhttps://<host>/api/v4\n```\n\nPlease review the [Overview section of the documentation](https://developers.wrike.com/docs/overview) to get more details on how we store customer data and why you need to use different base URLs.\n\n"
+          },
+          {
+            "url": "https://developers.wrike.com/docs/oauth-20-authorization",
+            "quote": "The server response for an expired access token will be as follows:\n\n**Example response:**\n\nJSON\n\n```\n{\n  \"error\": \"not_authorized\",\n  \"errorDescription\": \"Access token is unknown or invalid\"\n}\n```\n\nIf you're using the wrong base URL, the server will respond with a 401 error:\n\n**Example response:**\n\nJSON\n\n```\n{\n  \"error\": \"not_authorized\",\n  \"errorDescription\": \"Access token is unknown or invalid\"\n}\n```\n\n### 5. "
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "Access tokens last one hour and must then be refreshed.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://developers.wrike.com/docs/oauth-20-authorization",
+            "quote": "> 🚧\n>\n> Please note that the authorization code is only valid for **10 minutes**.\n\n"
+          },
+          {
+            "url": "https://developers.wrike.com/docs/oauth-20-authorization",
+            "quote": "Thus we have to execute the following request:\n\n**Example request:**\n\nBash\n\n```\ncurl -X GET -H \"Authorization: bearer <access_token>\" https://www.wrike.com/api/v4/contacts?me=true\n```\n\nYou'll receive the response similar to:\n\n**Example response:**\n\nJSON\n\n```\n{\n  \"kind\": \"contacts\",\n  \"data\": [\n    {\n      \"id\": \"KUAJ25LC\",\n      \"firstName\": \"Test\",\n      \"lastName\": \"User\",\n      \"type\": \"Person\",\n      \"profiles\": [\n        {\n          \"accountId\": \"IEAGIITR\",\n          \"email\": \"[[email protected]](https://developers.wrike.com/cdn-cgi/l/email-protection)\",\n          \"role\": \"User\",\n          \"external\": false,\n          \"admin\": false,\n          \"owner\": true\n        }\n      ],\n      \"avatarUrl\": \"https://www.wrike.com/avatars//7E/A2/Box_ffdf2a2e_84-84_v1.png\",\n      \"timezone\": \"US/Pacific\",\n      \"locale\": \"en\",\n      \"deleted\": false,\n      \"me\": true\n    }\n  ]\n}\n```\n\nEach access token is valid for one hour. "
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "Authorization codes are valid for only 10 minutes.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://developers.wrike.com/docs/oauth-20-authorization",
+            "quote": "> 🚧\n>\n> Please note that the authorization code is only valid for **10 minutes**.\n\n"
+          },
+          {
+            "url": "https://developers.wrike.com/docs/oauth-20-authorization",
+            "quote": "Thus we have to execute the following request:\n\n**Example request:**\n\nBash\n\n```\ncurl -X GET -H \"Authorization: bearer <access_token>\" https://www.wrike.com/api/v4/contacts?me=true\n```\n\nYou'll receive the response similar to:\n\n**Example response:**\n\nJSON\n\n```\n{\n  \"kind\": \"contacts\",\n  \"data\": [\n    {\n      \"id\": \"KUAJ25LC\",\n      \"firstName\": \"Test\",\n      \"lastName\": \"User\",\n      \"type\": \"Person\",\n      \"profiles\": [\n        {\n          \"accountId\": \"IEAGIITR\",\n          \"email\": \"[[email protected]](https://developers.wrike.com/cdn-cgi/l/email-protection)\",\n          \"role\": \"User\",\n          \"external\": false,\n          \"admin\": false,\n          \"owner\": true\n        }\n      ],\n      \"avatarUrl\": \"https://www.wrike.com/avatars//7E/A2/Box_ffdf2a2e_84-84_v1.png\",\n      \"timezone\": \"US/Pacific\",\n      \"locale\": \"en\",\n      \"deleted\": false,\n      \"me\": true\n    }\n  ]\n}\n```\n\nEach access token is valid for one hour. "
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      }
+    ],
+    "upcoming": [],
+    "blockers": [],
+    "agent_can": []
+  }
+}

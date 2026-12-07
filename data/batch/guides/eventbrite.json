@@ -1,0 +1,355 @@
+{
+  "meta": {
+    "schema_version": 1,
+    "slug": "eventbrite",
+    "app": "Eventbrite",
+    "toolkit": "eventbrite",
+    "composio_status": "managed",
+    "badge": "agent_generated",
+    "checked_on": "2026-12-07",
+    "not_found": [
+      {
+        "section": "scopes",
+        "what": "Default scopes that Composio requests, and any Eventbrite scope tiers (the Composio page I fetched was truncated, and the Eventbrite docs I read show no scope list)",
+        "checked": [
+          "https://docs.composio.dev/toolkits/eventbrite.md",
+          "https://www.eventbrite.com/platform/docs/authentication"
+        ]
+      },
+      {
+        "section": "limited",
+        "what": "A capped or throttled stage for outside users, and how long it takes to reach it",
+        "checked": [
+          "https://www.eventbrite.com/platform/docs/authentication",
+          "https://www.eventbrite.com/platform/docs/app-oauth-flow"
+        ]
+      },
+      {
+        "section": "traction_gate",
+        "what": "A production review, security assessment, cost, turnaround time or traction requirement",
+        "checked": [
+          "https://www.eventbrite.com/platform/docs/authentication",
+          "https://www.eventbrite.com/platform/docs/app-oauth-flow"
+        ]
+      },
+      {
+        "section": "listing",
+        "what": "A marketplace listing requirement",
+        "checked": [
+          "https://www.eventbrite.com/platform/docs/authentication"
+        ]
+      },
+      {
+        "section": "customer_approval",
+        "what": "Admin approval in the customer's organization",
+        "checked": [
+          "https://www.eventbrite.com/platform/docs/app-oauth-flow"
+        ]
+      },
+      {
+        "section": "requirements",
+        "what": "Domain verification, privacy policy, business verification or video requirements",
+        "checked": [
+          "https://www.eventbrite.com/platform/docs/authentication"
+        ]
+      },
+      {
+        "section": "upcoming",
+        "what": "Dated upcoming changes",
+        "checked": [
+          "https://www.eventbrite.com/platform/docs/authentication"
+        ]
+      }
+    ],
+    "field_notes": [],
+    "official_domains": [
+      "eventbrite.com",
+      "eventbriteapi.com",
+      "docs.composio.dev"
+    ],
+    "run": {
+      "model": "claude-sonnet-5-5",
+      "cost_usd": 0.11358819999999999,
+      "seconds": 24.7
+    }
+  },
+  "body": {
+    "summary": {
+      "text": "Eventbrite's docs describe no review gate for apps that act for other users, so your own app looks self-serve. The Composio-managed app is available today.",
+      "level": "unverified",
+      "sources": [
+        {
+          "url": "https://www.eventbrite.com/platform/docs/app-oauth-flow",
+          "quote": "OAuth Authorize URL: https://www.eventbrite.com/oauth/authorize\n\nOAuth Access token URL: https://www.eventbrite.com/oauth/token\n\n## Authenticating Acc..."
+        },
+        {
+          "url": "https://docs.composio.dev/toolkits/eventbrite.md",
+          "quote": "---\ncanonical_url: \"https://docs.composio.dev/toolkits/eventbrite\"\nmarkdown_url: \"https://docs.composio.dev/toolkits/eventbrite.md\"\nproduct: \"platform\"\nversion: null\nlast_updated: null\n---\n\n# Eventbrite\n\nEventbrite enables organizers to plan, promote, and manage events, selling tickets and providing attendee tools for conferences, concerts, and gatherings\n\n- **Category:** event management\n- **Auth:** OAUTH2\n- **Composio-managed OAuth available?** Yes\n- **Tools:** 95\n- **Triggers:** 0\n- **Slug:** `EVENTBRITE`\n- **Version:** 20261101_00\n\n## Tools\n\n### Add Ticket Class to Groups\n\n**Slug:** `EVENTBRITE_ADD_TICKET_TO_GROUP`\n\nTool to add a ticket class to one or more explicitly specified ticket groups for an Eventbrite event. "
+        }
+      ],
+      "checked_on": "2026-12-07",
+      "verify": "downgraded"
+    },
+    "tracks": [
+      {
+        "name": "Multi-user OAuth app",
+        "scopes": [],
+        "difficulty": "self_serve",
+        "cost_to_unlimited": "unknown",
+        "stages": {
+          "own_account": {
+            "band": "minutes",
+            "time": {
+              "text": "No review: every app gets a premade personal OAuth token for the owner's own account",
+              "level": "unverified",
+              "sources": [
+                {
+                  "url": "https://github.com/eustest/evb/blob/master/eventbriteapiv3public.apib",
+                  "quote": "Authentication **The Eventbrite API uses OAuth2 for authentication**; while it’s a reasonably simple protocol, it’s also not very strongly specified, ..."
+                }
+              ],
+              "checked_on": "2026-12-07",
+              "verify": "disputed"
+            },
+            "conditions": []
+          },
+          "limited": {
+            "band": "not_applicable",
+            "time": {
+              "text": "No limited stage is described in the docs",
+              "level": "docs",
+              "sources": [
+                {
+                  "url": "https://www.eventbrite.com/platform/docs/app-oauth-flow",
+                  "quote": "OAuth Authorize URL: https://www.eventbrite.com/oauth/authorize\n\nOAuth Access token URL: https://www.eventbrite.com/oauth/token\n\n## Authenticating Acc..."
+                }
+              ],
+              "checked_on": "2026-12-07",
+              "verify": "unreachable"
+            },
+            "conditions": []
+          },
+          "unlimited": {
+            "band": "minutes",
+            "time": {
+              "text": "No review gate is described: you send each user through the OAuth authorize flow",
+              "level": "docs",
+              "sources": [
+                {
+                  "url": "https://www.eventbrite.com/platform/docs/app-oauth-flow",
+                  "quote": "OAuth Authorize URL: https://www.eventbrite.com/oauth/authorize\n\nOAuth Access token URL: https://www.eventbrite.com/oauth/token\n\n## Authenticating Acc..."
+                }
+              ],
+              "checked_on": "2026-12-07",
+              "verify": "unreachable"
+            },
+            "conditions": []
+          }
+        },
+        "traction_gate": []
+      }
+    ],
+    "composio": {
+      "today": {
+        "text": "Use the Composio-managed OAuth app; it connects users without registering your own Eventbrite app.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/eventbrite.md",
+            "quote": "---\ncanonical_url: \"https://docs.composio.dev/toolkits/eventbrite\"\nmarkdown_url: \"https://docs.composio.dev/toolkits/eventbrite.md\"\nproduct: \"platform\"\nversion: null\nlast_updated: null\n---\n\n# Eventbrite\n\nEventbrite enables organizers to plan, promote, and manage events, selling tickets and providing attendee tools for conferences, concerts, and gatherings\n\n- **Category:** event management\n- **Auth:** OAUTH2\n- **Composio-managed OAuth available?** Yes\n- **Tools:** 95\n- **Triggers:** 0\n- **Slug:** `EVENTBRITE`\n- **Version:** 20261101_00\n\n## Tools\n\n### Add Ticket Class to Groups\n\n**Slug:** `EVENTBRITE_ADD_TICKET_TO_GROUP`\n\nTool to add a ticket class to one or more explicitly specified ticket groups for an Eventbrite event. "
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "downgraded"
+      },
+      "move_when": {
+        "text": "Move to your own app when you need your own App Key and Client Secret from the Eventbrite App Management page.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://www.eventbrite.com/platform/docs/app-oauth-flow",
+            "quote": "To authenticate Users via the API, make sure you have the following information, available from your Eventbrite App Management page.\n\n"
+          },
+          {
+            "url": "https://www.eventbrite.com/platform/docs/app-oauth-flow",
+            "quote": "You need to set this in the Eventbrite app settings. "
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "unreachable"
+      },
+      "own_vs_managed": {
+        "text": "Your own app is not clearly better than the managed one here, since no review gate is described. Moving off the managed app forces every user to reconnect.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://www.eventbrite.com/platform/docs/app-oauth-flow",
+            "quote": "OAuth Authorize URL: https://www.eventbrite.com/oauth/authorize\n\nOAuth Access token URL: https://www.eventbrite.com/oauth/token\n\n## Authenticating Acc..."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "unreachable"
+      }
+    },
+    "cost": [],
+    "listing": [],
+    "customer_approval": [],
+    "steps": [
+      {
+        "actor": "agent",
+        "stage": "own_account",
+        "time": "minutes",
+        "claim": {
+          "text": "Start on the Composio-managed OAuth app, which needs no Eventbrite app of your own.",
+          "level": "unverified",
+          "sources": [
+            {
+              "url": "https://docs.composio.dev/toolkits/eventbrite.md",
+              "quote": "---\ncanonical_url: \"https://docs.composio.dev/toolkits/eventbrite\"\nmarkdown_url: \"https://docs.composio.dev/toolkits/eventbrite.md\"\nproduct: \"platform\"\nversion: null\nlast_updated: null\n---\n\n# Eventbrite\n\nEventbrite enables organizers to plan, promote, and manage events, selling tickets and providing attendee tools for conferences, concerts, and gatherings\n\n- **Category:** event management\n- **Auth:** OAUTH2\n- **Composio-managed OAuth available?** Yes\n- **Tools:** 95\n- **Triggers:** 0\n- **Slug:** `EVENTBRITE`\n- **Version:** 20261101_00\n\n## Tools\n\n### Add Ticket Class to Groups\n\n**Slug:** `EVENTBRITE_ADD_TICKET_TO_GROUP`\n\nTool to add a ticket class to one or more explicitly specified ticket groups for an Eventbrite event. "
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "downgraded"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "own_account",
+        "time": "unknown",
+        "claim": {
+          "text": "A third-party guide says the API key request form asks for a contact name, OAuth redirect URI and app description, and that you get an email when the key is approved.",
+          "level": "community",
+          "sources": [
+            {
+              "url": "https://rollout.com/integration-guides/eventbrite/api-essentials",
+              "quote": "Request a new API key by providing the following information:\n  - Name (first and last name of contact)\n  - OAuth Redirect URI (where users will be re..."
+            },
+            {
+              "url": "https://rollout.com/integration-guides/eventbrite/api-essentials",
+              "quote": "You'll receive an email when your API application key is approved.\n"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "unlimited",
+        "time": "minutes",
+        "claim": {
+          "text": "Get the App Key, Client Secret and Redirect URI from the Eventbrite App Management page, and set the Redirect URI in the app settings.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://www.eventbrite.com/platform/docs/app-oauth-flow",
+              "quote": "To authenticate Users via the API, make sure you have the following information, available from your Eventbrite App Management page.\n\n"
+            },
+            {
+              "url": "https://www.eventbrite.com/platform/docs/app-oauth-flow",
+              "quote": "You need to set this in the Eventbrite app settings. "
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "unreachable"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "unlimited",
+        "time": "minutes",
+        "claim": {
+          "text": "Use the default redirect URI from the auth fields on Composio's toolkit page and confirm the auth config form shows the same one.",
+          "level": "unverified",
+          "sources": [],
+          "checked_on": "2026-12-07",
+          "verify": "no_source"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "unlimited",
+        "time": "minutes",
+        "claim": {
+          "text": "Send each user through the OAuth authorize flow.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://www.eventbrite.com/platform/docs/app-oauth-flow",
+              "quote": "OAuth Authorize URL: https://www.eventbrite.com/oauth/authorize\n\nOAuth Access token URL: https://www.eventbrite.com/oauth/token\n\n## Authenticating Acc..."
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "unreachable"
+        }
+      }
+    ],
+    "requirements": [
+      {
+        "item": "Create webhooks permission",
+        "need": "depends",
+        "claim": {
+          "text": "A third-party guide says you need the \"Create webhooks\" permission in your Eventbrite organization to reach the API Keys section.",
+          "level": "community",
+          "sources": [
+            {
+              "url": "https://rollout.com/integration-guides/eventbrite/api-essentials",
+              "quote": "Key points to consider:\n\n- You need permission to \"Create webhooks\" in your Eventbrite organization to access the API Keys section.\n"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "item": "Redirect URI set in app settings",
+        "need": "required",
+        "claim": {
+          "text": "The Redirect URI must be set in the Eventbrite app settings.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://www.eventbrite.com/platform/docs/app-oauth-flow",
+              "quote": "To authenticate Users via the API, make sure you have the following information, available from your Eventbrite App Management page.\n\n"
+            },
+            {
+              "url": "https://www.eventbrite.com/platform/docs/app-oauth-flow",
+              "quote": "You need to set this in the Eventbrite app settings. "
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "unreachable"
+        }
+      }
+    ],
+    "gotchas": [
+      {
+        "text": "If a user's OAuth token expires, for example after a password change, the API returns an error and the user must go through the OAuth flow again.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://www.eventbrite.com/platform/docs/app-oauth-flow",
+            "quote": "|\n\n> Note: If the User's OAuth Token expires (which may happen, if for example the User changes their password), you'll receive an error. In this inst..."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "unreachable"
+      },
+      {
+        "text": "A third-party guide says that if a user still has your app approved, Eventbrite redirects back with a new token and skips the approval screen.",
+        "level": "community",
+        "sources": [
+          {
+            "url": "https://github.com/eustest/evb/blob/master/eventbriteapiv3public.apib",
+            "quote": "If a user still has your app approved, we’ll just redirect back to you immediately with a new token, skipping the approval screen.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      }
+    ],
+    "upcoming": [],
+    "blockers": [],
+    "agent_can": []
+  }
+}
