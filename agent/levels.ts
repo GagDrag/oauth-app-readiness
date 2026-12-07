@@ -7,7 +7,7 @@ type Cite = { url: string; cited_text: string };
 // Never official, whatever the model's DOMAINS line says.
 const COMMUNITY_HOSTS = ['reddit.com', 'stackoverflow.com', 'medium.com', 'dev.to', 'news.ycombinator.com', 'githubusercontent.com'];
 // Anyone can publish under these, so a page there says nothing about the provider.
-const SHARED_HOSTING = ['github.io', 'gitlab.io', 'pages.dev', 'workers.dev', 'vercel.app', 'netlify.app', 'herokuapp.com', 'web.app', 'firebaseapp.com', 'blogspot.com', 'substack.com', 'wordpress.com', 'notion.site'];
+export const SHARED_HOSTING = ['github.io', 'gitlab.io', 'pages.dev', 'workers.dev', 'vercel.app', 'netlify.app', 'herokuapp.com', 'web.app', 'firebaseapp.com', 'blogspot.com', 'substack.com', 'wordpress.com', 'notion.site'];
 
 export const under = (host: string, domain: string) => host === domain || host.endsWith('.' + domain);
 

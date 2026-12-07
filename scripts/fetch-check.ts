@@ -10,7 +10,7 @@ const args = process.argv.slice(2);
 const onlyUnreachable = args.includes('--unreachable');
 const outAt = args.indexOf('--out');
 const out = outAt >= 0 ? args[outAt + 1] : undefined;
-const paths = args.filter((a, i) => !a.startsWith('--') && i !== outAt + 1);
+const paths = args.filter((a, i) => !a.startsWith('--') && (outAt < 0 || i !== outAt + 1));
 if (!paths.length) {
   console.error('Usage: npx tsx scripts/fetch-check.ts <file or dir>... [--unreachable] [--out <file.json>]');
   process.exit(1);
@@ -46,7 +46,7 @@ async function check(url: string, list: Cite[]) {
   const t0 = Date.now();
   const text = await fetchText(url, spy, { left: 20 }, [...new Set(list.flatMap((c) => c.official))]);
   const quotes = list.filter((c) => c.quote.trim());
-  const found = text === null ? 0 : quotes.filter((c) => findQuote(text, c.quote).found).length;
+  const found = text == null ? 0 : quotes.filter((c) => findQuote(text, c.quote).found).length;
   return { url, host: new URL(url).hostname, claims: list.length, slugs: [...new Set(list.map((c) => c.slug))], ms: Date.now() - t0, chars: text?.length ?? null, quotes: quotes.length, found, hops };
 }
 
