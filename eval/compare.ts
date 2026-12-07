@@ -21,7 +21,12 @@ export type AppResult = {
   verified: { n: number; m: number };
   rows: EvalRow[];
   facts: FactVerdict[]; // empty when the judge failed: those facts are "not judged", never counted as missing
+  // One per agent attempt, oldest first: did the research restart (the quotes retry ran), and the retry's "research sources" tally. Absent before T27.
+  research?: { restarted: boolean; sources?: Record<string, number> }[];
 };
+
+/** The app's last attempt ran the research retry (T27): its numbers measure the quotes path, not main's first attempt. */
+export const retried = (a: AppResult) => !!a.research?.at(-1)?.restarted;
 
 // Latency target from docs/measurements/t00.md (90 s, master ruling 2026-12-06).
 export const TARGET_SECONDS = 90;
