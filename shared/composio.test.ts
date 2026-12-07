@@ -1,5 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
-import { caveats, composioStatus, findToolkit, ruledOut, toolkitUrl } from './composio';
+import data from '../docs/research/composio-toolkits.json';
+import { caveats, composioStatus, findToolkit, ruledOut, toolkitUrl, TOOLKIT_NAMES } from './composio';
 
 // No toolkit in today's data is unmanaged with only non-OAuth auth, so add one for the test.
 vi.mock('../docs/research/composio-toolkits.json', async (importOriginal) => {
@@ -34,6 +35,13 @@ describe('findToolkit', () => {
     expect(findToolkit('GITHUB')?.slug).toBe('github');
     expect(findToolkit('notarealapp')).toBeUndefined();
   });
+
+  it('finds what a search of the list in order found, for every slug and name and a near miss of each', () => {
+    const key = (s: string) => s.toLowerCase().replace(/[^a-z0-9]/g, '');
+    const search = (name: string) => data.toolkits.find((t) => t.slug === name.toLowerCase()) ?? data.toolkits.find((t) => key(t.slug) === key(name) || key(t.name) === key(name));
+    const inputs = [...data.toolkits.map((t) => t.slug), ...TOOLKIT_NAMES].flatMap((n) => [n, n.toUpperCase(), ` ${n} `, n.slice(0, -1), n + 's']);
+    expect(inputs.filter((n) => findToolkit(n) !== search(n))).toEqual([]);
+  }, 60_000); // the reference search keys every toolkit for each of about 6,900 inputs
 });
 
 describe('toolkitUrl', () => {

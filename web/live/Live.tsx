@@ -5,7 +5,8 @@ import { Link, useLocation, useNavigate, useSearchParams } from 'react-router';
 import type { RunEvent } from '../../shared/events';
 import type { Guide } from '../../shared/guide';
 import GuideView from '../guide/GuideView';
-import { knownSlug, typo } from '../home/index';
+import { typo } from '../../shared/known';
+import { knownSlug } from '../home/index';
 import { labelOf, READ_FAILED_LABEL, SECTION_LABEL, shareText, STATUS_LABEL } from '../lib/labels';
 import { isHttp } from '../lib/text';
 import { applyEvent, initialState, type TimelineEvent } from './applyEvent';
@@ -115,10 +116,13 @@ export default function Live() {
   const [saved, setSaved] = useState<Guide | null>(null);
   const [copied, setCopied] = useState('');
   const started = useRef('');
-  // A direct visit (/new?q=Patreoen) asks "Did you mean Patreon?" before the bot check, as home does; home has asked already.
-  const [kept, setKept] = useState(() => ((location.state as { asked?: boolean } | null)?.asked ? query : ''));
+  // A direct visit (/new?q=Patreoen) asks "Did you mean Patreon?" before the bot check, as home does; home has asked already,
+  // and says so only when the user pressed Keep there. A kept name goes to the Worker with keep, which refuses a near miss without it.
+  const [kept, setKept] = useState(() => ((location.state as { kept?: boolean } | null)?.kept ? query : ''));
+  // The Worker's own "Did you mean" (a page that skipped the question), asked here with the same two buttons.
+  const [asked, setAsked] = useState<{ typed: string; name: string } | null>(null);
   // The names are in the bundle, so the question needs no request and the bot check waits for nothing else.
-  const suggestion = query && kept !== query ? typo(query) : undefined;
+  const suggestion = query && kept !== query ? (typo(query) ?? (asked?.typed === query ? asked.name : undefined)) : undefined;
   const ready = !suggestion;
   const heading = useRef<HTMLHeadingElement>(null);
 
@@ -173,10 +177,12 @@ export default function Live() {
     setNotice(null);
     setSaved(null);
     dispatch(null);
-    const outcome = await startRun(fetch, q, turnstile, dispatch);
+    const outcome = await startRun(fetch, q, turnstile, dispatch, kept === q);
     switch (outcome.kind) {
       case 'cached':
         return navigate(`/g/${outcome.slug}`, { replace: true });
+      case 'did_you_mean':
+        return setAsked({ typed: q, name: outcome.name });
       case 'busy':
         if (!outcome.slug) return setNotice({ message: NOT_FINISHED, retry: true });
         setBusySlug(outcome.slug);
@@ -225,6 +231,7 @@ export default function Live() {
   const pick = (name: string) => {
     const slug = knownSlug(name);
     heading.current?.focus();
+    retry(); // after the Worker asked, the attempt has ended; a new one gets a fresh bot check
     navigate(slug ? `/g/${slug}` : `/new?q=${encodeURIComponent(name)}`, { replace: true });
   };
   const copyLink = async () => {
@@ -268,7 +275,7 @@ export default function Live() {
           <button type="button" className="btn btn-primary" onClick={() => pick(suggestion)}>
             Yes, {suggestion}
           </button>{' '}
-          <button type="button" className="btn" onClick={() => { heading.current?.focus(); setKept(query); }}>
+          <button type="button" className="btn" onClick={() => { heading.current?.focus(); setKept(query); retry(); }}>
             Keep “{query}”
           </button>
         </div>
@@ -282,7 +289,7 @@ export default function Live() {
       {phase === 'running' && !state.app && <p className="live-status">Starting…</p>}
       {/* A refusal (409, 429, 503, 403, 500) starts no run, so it gets no run panel. The result panel takes the run panel's
           place in the same grid cell, so the guide below does not jump when the run ends. */}
-      {phase !== 'waiting' && (state.app || !failed) && (
+      {phase !== 'waiting' && (state.app || !failed) && !suggestion && (
         <div className="run-slot">
           <Progress state={state} failed={!!failed} />
           {state.done && (

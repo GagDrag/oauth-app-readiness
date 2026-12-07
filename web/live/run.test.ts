@@ -76,6 +76,19 @@ describe('startRun', () => {
     expect((await run(new Response('not json', { status: 409 }))).outcome).toEqual({ kind: 'busy', slug: null });
   });
 
+  it('sends keep only as the caller says, and reads a did_you_mean refusal as the question', async () => {
+    const bodies: unknown[] = [];
+    const fetching = (async (_: string, init: RequestInit) => {
+      bodies.push(JSON.parse(String(init.body)));
+      return Response.json({ error: 'did_you_mean', message: 'Did you mean Notion? Reload the page to choose.', name: 'Notion', typed: 'notionn' }, { status: 400 });
+    }) as unknown as typeof fetch;
+    expect(await startRun(fetching, 'notionn', 'token', () => {})).toEqual({ kind: 'did_you_mean', name: 'Notion' });
+    await startRun(fetching, 'notionn', 'token', () => {}, true);
+    expect(bodies).toEqual([{ query: 'notionn', turnstile: 'token', keep: false }, { query: 'notionn', turnstile: 'token', keep: true }]);
+    expect((await run(Response.json({ error: 'bad_query', message: 'x' }, { status: 400 }))).outcome).toEqual({ kind: 'refused', status: 400 });
+    expect((await run(new Response('not json', { status: 400 }))).outcome).toEqual({ kind: 'refused', status: 400 });
+  });
+
   it('passes on other refusals and a failed request', async () => {
     expect((await run(Response.json({ error: 'paused' }, { status: 503 }))).outcome).toEqual({ kind: 'refused', status: 503 });
     expect((await run(new Error('offline'))).outcome).toEqual({ kind: 'offline' });

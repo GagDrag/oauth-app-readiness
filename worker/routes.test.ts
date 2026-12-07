@@ -163,6 +163,40 @@ describe('POST /api/generate proxies the run to the agent function', () => {
   });
 });
 
+describe('POST /api/generate refuses a near miss of a known name unless the user kept it', () => {
+  // The owner's "notionn" of 7 December started a run and saved a guide: the browser's question is not enough, so the Worker asks too.
+  const ask = (query: string, extra: Record<string, unknown> = {}) =>
+    call('/api/generate', { method: 'POST', headers: { 'CF-Connecting-IP': '1.2.3.4' }, body: JSON.stringify({ query, turnstile: 'token', ...extra }) });
+
+  it('refuses "notionn" with 400 did_you_mean, before the bot check, writing nothing and spending nothing', async () => {
+    for (const extra of [{}, { keep: false }, { keep: 'true' }, { keep: 1 }]) {
+      const res = await ask(' notionn ', extra);
+      expect(res.status).toBe(400);
+      expect(await res.json()).toEqual({ error: 'did_you_mean', message: 'Did you mean Notion? Reload the page to choose.', name: 'Notion', typed: 'notionn' });
+    }
+    expect(calls).toEqual([]); // no siteverify, no agent function
+    expect(runs()).toEqual([]);
+    expect(guideRow('notionn')).toBeUndefined();
+  });
+
+  it('runs "notionn" as today when the request says the user kept it', async () => {
+    const res = await ask('notionn', { keep: true });
+    expect(res.status).toBe(200);
+    expect(calls.map((c) => c.url)).toEqual([expect.stringContaining('siteverify'), FN_URL]);
+    expect(runs()).toEqual([expect.objectContaining({ slug: 'notionn', status: 'running' })]);
+  });
+
+  it('runs an exact name, a far-off name, a URL and "Patreoen" as today, with or without keep', async () => {
+    // Patreon is in no list, so "Patreoen" has nothing to be a near miss of.
+    for (const [query, slug] of [['Notion', 'notion'], ['Patreon', 'patreon'], ['https://notionn.so', 'notionn'], ['Patreoen', 'patreoen']]) {
+      const res = await ask(query);
+      expect(res.status, query).toBe(200);
+      expect(runs().at(-1), query).toMatchObject({ slug, status: 'running' });
+    }
+    expect(calls.filter((c) => c.url === FN_URL)).toHaveLength(4);
+  });
+});
+
 describe('POST /api/_internal/settle settles a run once', () => {
   const RUN = '0b9a4c1e-3f7d-4c2a-9b8e-1d2c3b4a5f60';
   const OTHER = '1b9a4c1e-3f7d-4c2a-9b8e-1d2c3b4a5f60';

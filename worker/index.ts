@@ -1,4 +1,5 @@
 import { SECRET_HEADER, SETTLE_PATH } from '../shared/internal';
+import { typo } from '../shared/known';
 import { normalise, runQuery, type Normalised } from '../shared/slug';
 import { FAIL_GUIDE_SQL, INDEX_SQL, LOST_RUNS_SQL, RELEASE_RUN_SQL, RESERVE_GUIDE_SQL, RESERVE_RUN_SQL, reserveBinds } from './index-sql';
 import { capUsd, decide, ipRunsPerDay, RESERVE_USD, type Decision, type DecideInput } from './limits';
@@ -69,7 +70,7 @@ async function status(env: Env): Promise<Response> {
 
 type App = Exclude<Normalised, { error: string }>;
 
-const refuse = (error: keyof typeof MESSAGES | 'bad_query', message: string, status: number, extra = {}) => json({ error, message, ...extra }, status);
+const refuse = (error: keyof typeof MESSAGES | 'bad_query' | 'did_you_mean', message: string, status: number, extra = {}) => json({ error, message, ...extra }, status);
 
 /** The checks of spec section 7 after Turnstile, as one decision. */
 async function check(env: Env, slug: string, ipHash: string, now: number): Promise<Decision> {
@@ -94,9 +95,15 @@ async function check(env: Env, slug: string, ipHash: string, now: number): Promi
 }
 
 async function generate(request: Request, env: Env): Promise<Response> {
-  const body = await request.json<{ query?: unknown; turnstile?: unknown }>().catch(() => ({ query: undefined, turnstile: undefined }));
-  const n = normalise(typeof body.query === 'string' ? body.query : '');
+  const body = await request.json<{ query?: unknown; turnstile?: unknown; keep?: unknown }>().catch(() => ({ query: undefined, turnstile: undefined, keep: undefined }));
+  const query = typeof body.query === 'string' ? body.query : '';
+  const n = normalise(query);
   if ('error' in n) return refuse('bad_query', n.error, 400);
+  // A near miss of a known name ("notionn") runs only when the request says keep, which the browser sends after Keep: an old
+  // tab or a direct call skips the browser's question, so it is asked here too, before the bot check and any reserve. An
+  // older page shows its fixed 400 line.
+  const name = body.keep === true ? undefined : typo(query);
+  if (name) return refuse('did_you_mean', `Did you mean ${name}? Reload the page to choose.`, 400, { name, typed: query.trim() });
 
   const ip = request.headers.get('CF-Connecting-IP') ?? '';
   const live = configured(env);
