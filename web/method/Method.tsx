@@ -36,14 +36,18 @@ export default function Method() {
       <h2>Guide badges</h2>
       <ul>
         <li>
-          Hand-checked: a person directed a pass that read the guide's claims against the provider's own pages and corrected what those pages did not support.
-          Every change is logged with its before and after in{' '}
+          Hand-checked: agents, directed by a person, read each claim against its cited sources, mostly the provider's own docs, and corrected what the
+          sources did not support. Every change is logged with its before and after in{' '}
           <a href={HANDCHECK_URL} rel="noopener noreferrer">
             data/handcheck/
           </a>{' '}
-          in the repository. It is not the same as Tested by us, which comes only from a real setup attempt.
+          in the repository. Each claim keeps its own evidence level, so a hand-checked guide can still hold Community reports and Unverified claims. It is
+          not the same as Tested by us, which comes only from a real setup attempt.
         </li>
-        <li>Agent-generated: the live agent wrote the guide and the verifier checked it. No person read it.</li>
+        <li>
+          Agent-generated: the live agent wrote the guide, and no person checked it against the sources. The verifier re-checked the claims it could, and the
+          guide shows how many were confirmed.
+        </li>
       </ul>
 
       <h2>The verifier</h2>
