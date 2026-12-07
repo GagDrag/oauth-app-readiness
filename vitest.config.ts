@@ -11,6 +11,7 @@ export default defineConfig({
       'eval/**/*.test.ts',
       'web/**/*.test.ts',
       'fn/**/*.test.ts',
+      'scripts/**/*.test.ts',
     ],
   },
 });
