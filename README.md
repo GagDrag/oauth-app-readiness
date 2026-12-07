@@ -5,18 +5,28 @@ Source: https://github.com/GagDrag/oauth-app-readiness
 
 > **TO FILL (owner): repo visibility** (public at submission, ADR 0008).
 
-Before an agent builder's users can connect an app such as Gmail, the builder may need their own OAuth app at the provider, approved. This site tells them, per provider, how hard and how slow that is, what the provider asks for, which steps an agent can do, and when to leave Composio's managed app. The library holds 100 seeded guides (13 hand-checked and 87 agent drafts), plus any made by live runs. For any other app, the live agent writes a guide while you watch, in about 40 seconds for about 0.20 USD (medians, [t27.md](docs/measurements/t27.md)).
+Before an agent builder's users can connect an app such as Gmail, the builder may need their own OAuth app at the provider, approved. This site tells them, per provider, how hard and how slow that is, what the provider asks for, which steps an agent can do, and when to leave Composio's managed app. The library has 101 apps: 13 hand-checked guides and 88 agent drafts (87 from one batch run, 1 from a live run). For any other app, the live agent writes a guide while you watch, in about 40 seconds for about 0.20 USD (medians, [t27.md](docs/measurements/t27.md)).
 
-> **TO FILL (owner): screenshots** (home, a verdict card, a live run), after the new UI is deployed.
+![The home page: the scope line, the search box and the 13 hand-checked guides, with Xero's "pages unreadable" note](docs/screenshots/home-1280.png)
+The home page. A note beside a low verified count says why, as on Xero.
+
+![GitHub's verdict card: Self-serve, three stages with one short sentence each, and the Composio box with a Start today link](docs/screenshots/github-card-1280.png)
+GitHub's verdict card. "About 14 minutes" comes from our own setup attempt and is "Tested by us" further down the page ([at 390 px](docs/screenshots/github-card-390.png)).
+
+![The top of /report: "In short" with 7 of 9 checks passing, then what checking the guides changed](docs/screenshots/report-top-1280.png)
+The top of /report: the eval fails 2 of 9 checks, and the hand-checks changed 376 claims.
+
+![A run in progress: three phases, the counts, and the guide already on screen while its sources are checked](docs/screenshots/live-checking-1280.png)
+A live run, from the e2e suite's recorded sample on a local stack, not the live site. The guide shows while the sources are checked. When the run ends a banner gives the time, the cost and the confirmed count ([done banner](docs/screenshots/live-done-1280.png)).
 
 ## What you asked, and where it is
 
 | You asked for | Where it is |
 |---|---|
-| A library of guides, goal 100 | [Home](https://oauth-app-readiness.ojassuniljoshi.workers.dev): 13 hand-checked guides, then 87 marked "Agent draft, not hand-checked" |
+| A library of guides, goal 100 | [Home](https://oauth-app-readiness.ojassuniljoshi.workers.dev): 13 hand-checked guides, then 88 marked "Agent draft, not hand-checked" |
 | Apps with different setup challenges | [GitHub](https://oauth-app-readiness.ojassuniljoshi.workers.dev/g/github) (self-serve), [Slack](https://oauth-app-readiness.ojassuniljoshi.workers.dev/g/slack) (review for public use), [Gmail](https://oauth-app-readiness.ojassuniljoshi.workers.dev/g/gmail) (heavy review, paid assessment) |
 | Any app, researched live into a shareable guide | "App name or URL" on the home page; each guide has its own link |
-| How hard, how long, requirements, agent or you | The verdict card (difficulty, three stages with time bands, cost); each step says "Agent can do", "You must do" or "Wait" |
+| How hard, how long, requirements, agent or you | The verdict card: difficulty, cost, three stages each with a time band and one short sentence, and what to use on Composio today. Each step says "Agent can do", "You must do" or "Wait" |
 | What to do when blocked | Each guide's Blockers section, and the customer-side approvals |
 | Tested, sourced or uncertain | An evidence level on every claim, set by code; a verifier re-reads the sources ([/method](https://oauth-app-readiness.ojassuniljoshi.workers.dev/method)). 12 claims in the GitHub guide are "Tested by us", from a real setup attempt |
 | A sample checked against real sources | [/report](https://oauth-app-readiness.ojassuniljoshi.workers.dev/report): 621 logged hand-checks, 234 confirmed, 376 corrected, 11 could not be verified |
@@ -36,7 +46,7 @@ Before an agent builder's users can connect an app such as Gmail, the builder ma
 
 ## Where it stands
 
-Agents I directed checked the 13 hand-checked guides against their sources; the verifier confirms 459 of their 641 sourced claims.
+Agents I directed checked the 13 hand-checked guides against their sources; the verifier confirms 461 of their 641 sourced claims.
 
 The 87 drafts came from one batch run of main's agent as of eval run 3, unedited: 87 of 87 written for 16.11 USD, a median of 0.17 USD and 39 s each to the end of the verifier ([t17.md](docs/measurements/t17.md)). After a fix to its quote check, the verifier re-checked the 320 claims it had marked "could not re-check": 1,437 of the drafts' 2,218 sourced claims are now confirmed, a median of 70.4% per draft, with 16 drafts under half. A low share often means a page the verifier cannot read, or a claim citing the wrong page.
 
@@ -52,9 +62,9 @@ My merge rule for the hybrid asked for at least run 3's 27 key facts. On the sam
 
 ## How I used agents
 
-I designed and ran this project. I chose the problem framing, the evidence levels, the eval bar and the spend limits, and I decided the product questions that changed the result. A team of Claude Code agents did the research, code and checks, working from written specs: I approved the product spec, the tickets and the working rules; inside those, an orchestrating agent wrote each worker's brief from my instructions and ruled on smaller questions, and one of its rulings was wrong (see [docs/how-i-used-agents.md](docs/how-i-used-agents.md)). Pull requests #1 to #8 each had an independent reviewer agent. From #9 to #38, 17 of 29 went in on tests alone, among them the auth config fix to all 13 guides (#9), the agent brief rules (#10, #11), the writer-prompt fixes (#13), the 360 px layout fix (#14), worker changes (#17, #23, #25) and the daily-cap clamp (#31). From #39 on, every pull request had a reviewer except the 87 drafts (#44) and the worker specs (#54, docs only). In all, 19 of the 53 merged pull requests had no reviewer and 34 had one. The drafts were checked another way. The verifier ran over all 87, and each is labelled "Agent draft, not hand-checked". A separate agent spot-checked 5 of them, 50 checks: 28 supported, 8 partly, 12 not supported and 2 contradicted. The later re-verify of 320 claims (#49) had a reviewer. The specs are in [docs/agents/specs/](docs/agents/specs/).
+I designed and ran this project. I chose the problem framing, the evidence levels, the eval bar and the spend limits, and I decided the product questions that changed the result. A team of Claude Code agents did the research, code and checks, working from written specs: I approved the product spec, the tickets and the working rules; inside those, an orchestrating agent wrote each worker's brief from my instructions and ruled on smaller questions, and one of its rulings was wrong (see [docs/how-i-used-agents.md](docs/how-i-used-agents.md)). Pull requests #1 to #8 each had an independent reviewer agent. From #9 to #38, 17 of 29 went in on tests alone, among them the auth config fix to all 13 guides (#9), the agent brief rules (#10, #11), the writer-prompt fixes (#13), the 360 px layout fix (#14), worker changes (#17, #23, #25) and the daily-cap clamp (#31). From #39 on, every pull request had a reviewer except the 87 drafts (#44) and the worker specs (#54 and #59, docs only). In all, 20 of the 58 merged pull requests had no reviewer and 38 had one. The drafts were checked another way. The verifier ran over all 87, and each is labelled "Agent draft, not hand-checked". A separate agent spot-checked 5 of them, 50 checks: 28 supported, 8 partly, 12 not supported and 2 contradicted. The later re-verify of 320 claims (#49) had a reviewer. The specs are in [docs/agents/specs/](docs/agents/specs/).
 
-> **TO FILL (owner): recount the merged pull requests before submission.** Today: 53 merged, 34 reviewed, 19 test-merged only, not counting this pull request.
+> **TO FILL (owner): recount the merged pull requests before submission.** Today: 58 merged, 38 reviewed, 20 test-merged only, not counting this pull request.
 
 Five calls that changed the result:
 
@@ -86,4 +96,16 @@ Node 22.12 or later; no accounts needed locally. The site and API are one Cloudf
 
 Deploy the function prebuilt (`npm run build:fn`, then `npx vercel deploy --prebuilt --prod --yes`) so Vercel never gets `.dev.vars`. Tests: `npm test`, `npm run typecheck`, `bash scripts/secret-scan.sh`, and `npx playwright install chromium` then `npm run e2e` ([docs/e2e.md](docs/e2e.md)). Cap the eval, which spends real money: `npx tsx --env-file=.dev.vars eval/run.ts --max-usd 4`.
 
-> **TO FILL (owner): final test table** (unit, browser, eval) from the commit that ships.
+## Tests and checks
+
+| Check | Result | Source |
+|---|---|---|
+| Unit tests | 785 passed, 43 files | `npm test` at main d747bd0 |
+| Typecheck and build | Clean; build passes | `npm run typecheck`, `npm run build` at d747bd0 |
+| Browser suite, deployed site | 86 passed, 20 skipped, 0 failed (5.9 min). The 20 skipped are the live-generation specs, which need a person to click the bot check | `npm run e2e` from d747bd0 against the live site |
+| Eval, newest run (run 5, the live agent) | Fail: 7 of 9 checks pass. Stage bands 31 of 38 (need 32), key facts 23 of 65 (need 46). The agent does not meet my own bar | [/report](https://oauth-app-readiness.ojassuniljoshi.workers.dev/report), [data/report.json](data/report.json) |
+| Red-team, 10 apps from outside every list | 8 of 10 got a guide at the first try, 9 after one "Try again" | [docs/redteam.md](docs/redteam.md) |
+| Fresh clone | Pass: clone to a running site in about 2.2 minutes, at 5133a56. To be re-run from the final commit | [docs/fresh-clone.md](docs/fresh-clone.md) |
+| Secret scan | Clean | `bash scripts/secret-scan.sh` at d747bd0 |
+
+> **TO FILL (owner): re-run the fresh-clone test from the final commit.**
