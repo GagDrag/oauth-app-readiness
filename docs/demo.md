@@ -8,9 +8,9 @@ Do: start on the home page.
 
 > You're building an agent, and your users want to click "Connect Gmail". Behind that button sits an OAuth app at Google, and nobody tells you whether approval takes an hour or months. Composio's managed app lets you start today. This site tells you what your own app will take.
 >
-> The library has 101 apps. 13 guides are hand-checked against their sources. The other 88 are agent drafts, labelled as such, each showing how many of its claims the verifier confirmed.
+> The library has 103 apps. 13 guides are hand-checked against their sources. The other 90 are agent drafts, labelled as such, each showing how many of its claims the verifier confirmed.
 
-<!-- docs/problem.md, first paragraphs; Hand-checked as defined on /method (web/method/Method.tsx); 13 + 88 as the home scope line says on 2026-12-07 (87 from the batch, t17.md, plus Procore from a live run; live /api/guides lists 101); the label: ADR 0012, GLOSSARY.md "Agent draft" -->
+<!-- docs/problem.md, first paragraphs; Hand-checked as defined on /method (web/method/Method.tsx); 13 + 90 as live /api/guides lists on 2026-12-07 (87 from the batch, t17.md, plus Procore, Twitch and Coinbase from live runs; 103 in all); the label: ADR 0012, GLOSSARY.md "Agent draft" -->
 
 ## 2. Three guides (0:30 to 2:45)
 
@@ -68,7 +68,7 @@ Do: press "Copy agent brief" and paste it into the open text editor. Point at th
 
 Do: type the app into "App name or URL" and press "Get the guide". If the reviewer has none, offer one of these, in this order: YNAB, FreshBooks, Google Classroom, Contentful (all four have a Composio managed app), or Clio Manage (typed as "Clio Manage": Composio has the toolkit with no managed app, so you need your own from the first user).
 
-<!-- Composio status from docs/research/composio-toolkits.json: ynab, freshbooks, google_classroom, contentful managed true; clio_manage managed false; shared/slug.ts turns "Clio Manage" into slug and toolkit clio_manage (own_app_needed), while "Clio" alone gives slug clio with no toolkit and shows "Not in Composio". None is in data/batch/list.json, data/guides, docs/redteam.md, or the apps run live or kept for tests (Procore, Basecamp, Harvest, Twitch, Patreon, Coinbase); none was in live /api/guides on 2026-12-07 -->
+<!-- Composio status from docs/research/composio-toolkits.json: ynab, freshbooks, google_classroom, contentful managed true; clio_manage managed false; shared/slug.ts turns "Clio Manage" into slug and toolkit clio_manage (own_app_needed), while "Clio" alone gives slug clio with no toolkit and shows "Not in Composio". None is in data/batch/list.json, data/guides, docs/redteam.md, or the apps run live or kept for tests (Procore, Basecamp, Harvest, Twitch, Patreon, Coinbase); none was in live /api/guides on 2026-12-07. None of the five, typed as written here, asks "Did you mean …?": `typo()` in web/home/index.ts returns nothing for each, checked with a throwaway unit test at 776c8fe, not on the live site -->
 
 > It shows Composio's status, then its searches, the pages it reads and each claim it finds.
 
