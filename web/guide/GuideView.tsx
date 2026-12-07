@@ -57,10 +57,11 @@ function CardText({ text, max, href, band = '' }: { text: string; max: number; h
     </>
   );
 }
-/** A Composio line on the card, with its verify chip when the verifier downgraded or disputed it. */
-const CardLine = ({ claim }: { claim: Claim }) => (
+/** A Composio line on the card. A draft's line carries its verify chip when the verifier downgraded or disputed it; a
+ * hand-checked guide's does not (as with its headline), and the chips stay in the Composio section below. */
+const CardLine = ({ claim, draft }: { claim: Claim; draft: boolean }) => (
   <>
-    {(claim.verify === 'downgraded' || claim.verify === 'disputed') && <span className={`chip verify verify-${claim.verify}`}>{VERIFY_LABEL[claim.verify]}</span>}
+    {draft && (claim.verify === 'downgraded' || claim.verify === 'disputed') && <span className={`chip verify verify-${claim.verify}`}>{VERIFY_LABEL[claim.verify]}</span>}
     <CardText text={claim.text} max={CARD_MAX.composio} href="#sec-composio" />
   </>
 );
@@ -271,15 +272,15 @@ export default function GuideView({ guide, live = false }: { guide: Guide; live?
           <dl>
             <dt>Today</dt>
             <dd>
-              <CardLine claim={body.composio.today} />
+              <CardLine claim={body.composio.today} draft={meta.badge !== 'hand_checked'} />
             </dd>
             <dt className="wide-only">Move when</dt>
             <dd className="wide-only">
-              <CardLine claim={body.composio.move_when} />
+              <CardLine claim={body.composio.move_when} draft={meta.badge !== 'hand_checked'} />
             </dd>
             <dt className="wide-only">Own OAuth app</dt>
             <dd className="wide-only">
-              <CardLine claim={body.composio.own_vs_managed} />
+              <CardLine claim={body.composio.own_vs_managed} draft={meta.badge !== 'hand_checked'} />
             </dd>
           </dl>
           )}
@@ -306,7 +307,8 @@ export default function GuideView({ guide, live = false }: { guide: Guide; live?
         </ul>
       </nav>
       <div className="guide-sections">
-      <section id="sec-verdict">
+      {/* tabIndex -1: the card's links move focus here, not only the scroll. */}
+      <section id="sec-verdict" tabIndex={-1}>
         <h2>Verdict in full</h2>
         <div>
           {isSynthesis(body.summary) ? (
@@ -352,7 +354,7 @@ export default function GuideView({ guide, live = false }: { guide: Guide; live?
         ))}
       </section>
 
-      <section id="sec-composio">
+      <section id="sec-composio" tabIndex={-1}>
         <h2>Composio</h2>
         <p>{STATUS_LABEL[meta.composio_status]}</p>
         {meta.composio_status === 'not_in_composio' ? (

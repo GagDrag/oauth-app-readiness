@@ -49,11 +49,6 @@ for (const [name, key, line] of checkStates)
 /** Every number the report data holds, also rounded to 2 places as the page shows USD, and every count and share the page
  * derives from its rows (through the page's own summary functions, so the test types no number of its own). */
 const values = (s: string) => (s.replace(/(\d),(?=\d{3}\b)/g, '$1').match(/\d+(?:\.\d+)?/g) ?? []).map(Number); // 1,437 is one number
-/** The numbers of a typed constant that its source file also holds: a stale figure there is caught, not allowed. */
-const fromDoc = (typed: unknown, doc: string) => {
-  const inDoc = new Set(values(readFileSync(doc, 'utf8')));
-  return values(JSON.stringify(typed)).filter((n) => inDoc.has(n));
-};
 const allowedNumbers = (extra: number[] = []) => {
   const derived = {
     summary: summarize(report),
@@ -66,11 +61,8 @@ const allowedNumbers = (extra: number[] = []) => {
     guides: new Set(report.hand_checks.map((c) => c.slug)).size,
   };
   const byOutcome = (['confirmed', 'corrected', 'could_not_verify'] as const).map((o) => report.hand_checks.filter((c) => c.outcome === o).length);
-  const typed = [
-    ...fromDoc(RED_TEAM, 'docs/redteam.md'),
-    ...fromDoc(RUNS_4_AND_5, 'docs/measurements/t27.md'),
-    ...fromDoc(REVERIFY, 'docs/measurements/t17-unreachable.md'),
-  ];
+  // The typed constants' own numbers; web/report/summary.test.ts pins each one, phrase by phrase, to its source document.
+  const typed = values(JSON.stringify([RED_TEAM, RUNS_4_AND_5, REVERIFY]));
   return new Set([...values(JSON.stringify(report)), ...values(JSON.stringify(derived)), ...byOutcome, report.field_notes.length, ...typed, ...extra].flatMap((n) => [n, Math.round(n * 100) / 100]));
 };
 const madeUpNumbers = (text: string, allowed = allowedNumbers()) => values(text).filter((n) => !allowed.has(n));
@@ -110,7 +102,7 @@ test('/report shows the report data, or "No data", and no made-up number', async
   expect(await page.locator('.lead').evaluate((el) => el.compareDocumentPosition(document.querySelector('.headline')!) & Node.DOCUMENT_POSITION_FOLLOWING)).toBeTruthy();
   if (report.runs?.[0]) await expect(page.locator('.run-agent')).toHaveText(agentLine(report.runs[0]));
   const corrected = report.hand_checks.filter((c) => c.outcome === 'corrected').length;
-  await expect(page.locator('.log-intro')).toContainText(`Corrected (${corrected} of ${report.hand_checks.length}): the research claim was rewritten to say only what the source says`);
+  await expect(page.locator('.log-intro')).toContainText(`Corrected (${corrected} of ${report.hand_checks.length}): the claim was rewritten to say only what the source or our setup attempt shows`);
 
   // What checking the guides changed: the counts, three corrections with their sources, the batch and the red team.
   await expect(page.getByRole('heading', { level: 2, name: 'What checking the guides changed' })).toBeVisible();
@@ -137,6 +129,25 @@ test('/report shows the report data, or "No data", and no made-up number', async
   const drafts = draftLine(await (await page.request.get('/api/guides')).json());
   await expect(page.locator('main')).toContainText(drafts);
   expect(madeUpNumbers(await page.locator('main').innerText(), allowedNumbers(values(drafts))), 'numbers on /report that the report data does not hold').toEqual([]);
+});
+
+// Owner, review of #43: a bot check that finishes after Enter must not wipe the refusal of the typed text.
+test('home keeps a refusal when the bot check finishes late, and the empty line does not promise a run for refused text', async ({ page }) => {
+  await page.route('**/api/status', (r) => r.fulfill({ json: { ok: true, turnstile_site_key: '1x00000000000000000000AA', generation: 'open', reason: '' } }));
+  // The widget script arrives 4 s late, so its token lands after the user pressed Enter.
+  await page.route('https://challenges.cloudflare.com/**', async (r) => (await new Promise((ok) => setTimeout(ok, 4000)), r.continue()));
+  await page.goto('/');
+  await expect(page.locator('#library-caption')).toBeVisible();
+  const box = page.getByLabel('App name or URL');
+  await box.fill('127.0.0.1');
+  await box.press('Enter');
+  const hint = page.locator('form .hint').first();
+  await expect(hint).toHaveText('Type an app name or a URL.');
+  await page.waitForTimeout(7000); // the late widget loads and passes
+  await expect(hint).toHaveText('Type an app name or a URL.');
+  await expect(page.locator('.empty')).toHaveText('No app in the library matches “127.0.0.1”. Type an app name or a URL.');
+  await box.fill('zzqq unknown app');
+  await expect(page.locator('.empty')).toContainText('Select Get the guide and an agent writes one.');
 });
 
 // A one-letter search is refused on home with the plain message: no bot check wait, no run, no request to /api/generate.

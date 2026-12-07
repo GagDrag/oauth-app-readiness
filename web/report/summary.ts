@@ -140,7 +140,7 @@ export function draftLine(rows: { badge: string; verified: { n: number; m: numbe
   const n = drafts.reduce((s, r) => s + r.verified.n, 0);
   const m = drafts.reduce((s, r) => s + r.verified.m, 0);
   const under = drafts.filter((r) => r.verified.n < r.verified.m / 2).length;
-  return `The ${num(drafts.length)} agent drafts in the library: the verifier confirmed ${num(n)} of their ${num(m)} claims with a web source (${((100 * n) / (m || 1)).toFixed(1)}%), and ${num(under)} have under half their claims confirmed.`;
+  return `The ${num(drafts.length)} agent drafts in the library now (the batch and live runs): the verifier confirmed ${num(n)} of their ${num(m)} claims with a web source (${((100 * n) / (m || 1)).toFixed(1)}%), and ${num(under)} have under half their claims confirmed.`;
 }
 /** Source: docs/measurements/t17-unreachable.md "Re-verify (2026-12-07)" and docs/measurements/t17.md "After the re-verify". */
 export const REVERIFY = { all: 320, confirmed: 92, downgraded: 50, disputed: 2, still: 176, before: 1345, after: 1437, of: 2218 };

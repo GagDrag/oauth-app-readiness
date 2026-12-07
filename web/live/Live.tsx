@@ -74,8 +74,8 @@ function Progress({ state, failed }: { state: typeof initialState; failed: boole
           );
         })}
       </ol>
-      {/* --step: the phase number, which fills the bar by thirds when motion is reduced (live.css). */}
-      {!failed && <div className="run-bar" aria-hidden="true" style={{ '--step': Math.min(current + 1, PHASES.length) } as CSSProperties} />}
+      {/* --step: the phases completed, which fill the bar by thirds when motion is reduced (live.css). */}
+      {!failed && <div className="run-bar" aria-hidden="true" style={{ '--step': current } as CSSProperties} />}
       <p className="run-counts">
         {counts.map(([n, one, many], i) => (
           <span key={one}>

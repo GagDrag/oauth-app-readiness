@@ -4,7 +4,7 @@ import realReport from '../../data/report.json';
 import batchResults from '../../data/batch/results.json';
 import { readdirSync, readFileSync } from 'node:fs';
 import { Guide, verifiedShare } from '../../shared/guide';
-import { batchLine, draftLine, examples, REVERIFY, reverifyText } from './summary';
+import { batchLine, draftLine, examples, RED_TEAM, REVERIFY, reverifyText, RUNS_4_AND_5 } from './summary';
 import { agentLine, cellOutcome, headline, history, isLive, LIVE_FILE, liveRun, runLine, summarize } from './summary';
 
 const row = (slug: string, field: string, expected: string, got: string, agree: boolean, scored?: boolean): EvalRow =>
@@ -195,11 +195,57 @@ describe('what checking the guides changed', () => {
       const g = Guide.parse(JSON.parse(readFileSync(`${dir}/${f}`, 'utf8')));
       return { badge: g.meta.badge, verified: verifiedShare(g) };
     });
-    expect(draftLine(rows)).toBe('The 87 agent drafts in the library: the verifier confirmed 1,437 of their 2,218 claims with a web source (64.8%), and 16 have under half their claims confirmed.');
+    // Tripwire: the drafts as they are after the 7 December re-verify. A later verifier pass is expected to change this line;
+    // update the literal then (the page reads the live counts from GET /api/guides, so it needs no change).
+    expect(draftLine(rows)).toBe('The 87 agent drafts in the library now (the batch and live runs): the verifier confirmed 1,437 of their 2,218 claims with a web source (64.8%), and 16 have under half their claims confirmed.');
     expect(draftLine([{ badge: 'hand_checked', verified: { n: 1, m: 9 } }])).toBe('');
-    // The typed re-verify figures agree with the drafts as they are now.
-    expect(REVERIFY.after).toBe(rows.reduce((s, r) => s + r.verified.n, 0));
-    expect(REVERIFY.of).toBe(rows.reduce((s, r) => s + r.verified.m, 0));
-    expect(reverifyText()).toContain('re-checked all 320 claims: 92 confirmed, 50 downgraded, 2 disputed, 176 still could not be re-checked. The drafts went from 1,345 to 1,437 confirmed of 2,218');
+  });
+});
+
+/** The typed constants on /report, each checked phrase by phrase against its source document, so a stale figure fails. */
+describe('typed numbers match their source documents', () => {
+  const doc = (p: string) => readFileSync(p, 'utf8');
+  const n = (x: number) => x.toLocaleString('en-US');
+
+  it('REVERIFY is the record in t17-unreachable.md "Re-verify (2026-12-07)"', () => {
+    const t = doc('docs/measurements/t17-unreachable.md');
+    const r = REVERIFY;
+    expect(t).toContain(`The ${r.all} claims were re-checked`);
+    expect(t).toContain(`**${r.confirmed} confirmed, ${r.downgraded} downgraded, ${r.disputed} disputed, ${r.still} still "could not re-check"**`);
+    expect(t).toContain(`from ${n(r.before)} to ${n(r.after)} confirmed of ${n(r.of)}`);
+    expect(reverifyText()).toContain(`re-checked all ${r.all} claims: ${r.confirmed} confirmed, ${r.downgraded} downgraded, ${r.disputed} disputed, ${r.still} still could not be re-checked. The drafts went from ${n(r.before)} to ${n(r.after)} confirmed of ${n(r.of)}`);
+  });
+
+  it('RED_TEAM is the headline table in docs/redteam.md', () => {
+    const t = doc('docs/redteam.md');
+    expect(t).toContain(`Guide on screen at the first try | **${RED_TEAM.first} of ${RED_TEAM.apps}** |`);
+    expect(t).toContain(`Guide after one "Try again" | **${RED_TEAM.retry} of ${RED_TEAM.apps}**`);
+  });
+
+  it('every number in RUNS_4_AND_5 is a phrase of docs/measurements/t27.md (or the bar in report.json)', () => {
+    const t = doc('docs/measurements/t27.md');
+    const s = RUNS_4_AND_5;
+    // [phrase in the paragraph, the phrases t27.md must hold for the numbers it captured]
+    const pins: [RegExp, (...m: string[]) => string[]][] = [
+      [/at least run 3's (\d+) key facts stated; on the same (\d+) apps the hybrid stated (\d+)/, (a, b, c) => [`Key facts stated: ${c} on run 3's ${b} apps, against main's ${a}`]],
+      [/on the (\d+) apps where no retry ran, fell from (\d+) to (\d+)/, (a, b, c) => [`On the ${a} of run 3's apps that run 5 did not retry`, `run 5 states ${c} key facts and run 3 states ${b}`]],
+      [/\((\d+) eval apps and (\d+) direct runs\)/, (a, b) => [`All ${a} eval apps got a guide`, `all ${b} direct runs`]],
+      [/it had (\d+) contradicted facts and (\d+) of 38 stage bands, against run 3's (\d+)/, (a, b, c) => [`/ 13 / ${a} / 0 |`, `| ${c} of 38 (`, `| ${b} of 38 | 23 of 32`]],
+      [/came back with (\d+) cited line/, (a) => [`came back with ${a} cited claim line`]],
+      [/its guide has (\d+) sourced claim of (\d+)/, (a, b) => [`${b} claims and ${a} with a source`]],
+    ];
+    const covered = new Set<string>();
+    for (const [re, phrases] of pins) {
+      const m = s.match(re);
+      expect(m, String(re)).not.toBeNull();
+      m!.slice(1).forEach((x) => covered.add(x));
+      for (const p of phrases(...m!.slice(1))) expect(t, p).toContain(p);
+    }
+    const bar = s.match(/\(the bar is (\d+)\)/)![1];
+    expect(Report.parse(realReport).runs!.some((r) => r.checks.some((c) => c.need === `at least ${bar} of 38`))).toBe(true);
+    covered.add(bar);
+    // Run labels and the date are not measurements.
+    const rest = [...s.matchAll(/\d+/g)].map((x) => x[0]).filter((x) => !covered.has(x) && !['3', '4', '5', '7', '38'].includes(x));
+    expect(rest).toEqual([]);
   });
 });

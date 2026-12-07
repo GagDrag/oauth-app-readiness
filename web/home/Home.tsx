@@ -64,6 +64,9 @@ export default function Home() {
   };
 
   const shown = rows ? filterIndex(rows, { ...filter, text: query }) : [];
+  // Text the site refuses (localhost, an IP address, a path) gets its refusal, not the promise of a run.
+  const typed = query.trim() ? normalise(query) : null;
+  const refused = typed && 'error' in typed ? typed.error : null;
   return (
     <>
       <h1>OAuth app readiness guides</h1>
@@ -102,7 +105,8 @@ export default function Home() {
             interactionOnly
             onState={(s) => {
               setCheck(s);
-              setHint('');
+              // Clear only the wait message the check answers; a refusal of the typed text stays.
+              setHint((h) => (h.startsWith('Wait a moment for the bot check') ? '' : h));
             }}
           />
         )}
@@ -191,7 +195,7 @@ export default function Home() {
           <p className="empty">
             {filter.difficulty || filter.status
               ? `No app matches “${query.trim()}” with these filters. Set both filters to Any to search every app.`
-              : `No app in the library matches “${query.trim()}”. Select Get the guide and an agent writes one.`}
+              : `No app in the library matches “${query.trim()}”. ${refused ?? 'Select Get the guide and an agent writes one.'}`}
           </p>
         )}
       </section>

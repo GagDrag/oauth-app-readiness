@@ -101,7 +101,7 @@ describe('the verdict card headline', () => {
 
   it('keeps the level of an agent draft summary that has its own source, with one chip at most', () => {
     const body = withBody({ summary: { ...claim('Easy to start.'), verify: 'downgraded', level: 'unverified' } });
-    const sourced = Guide.parse({ ...body, meta: { ...body.meta, badge: 'agent_generated' } });
+    const sourced: Guide = { ...body, meta: { ...body.meta, badge: 'agent_generated' } }; // not parsed: the test guide holds Tested claims
     expect(summaryP(sourced)).not.toContain(SUMMARY_LABEL);
     expect(summaryP(sourced).match(/class="chip /g)).toHaveLength(1);
     expect(summaryP(sourced)).toContain('Unverified');
@@ -131,8 +131,19 @@ describe('the verdict card headline', () => {
     expect(stage).toContain('<a class="more" href="#sec-verdict">Read it below</a>');
   });
 
-  it('marks a downgraded Composio line on the card', () => {
-    const g = withBody({ composio: { ...testGuide.body.composio, today: { ...claim('Managed app works.'), verify: 'downgraded' } } });
-    expect(card(g)).toMatch(/<dd><span class="chip verify verify-downgraded">downgraded<\/span>Managed app works\.<\/dd>/);
+  it('marks a downgraded Composio line on a draft card, never on a hand-checked card', () => {
+    const body = withBody({ composio: { ...testGuide.body.composio, today: { ...claim('Managed app works.'), verify: 'downgraded' } } });
+    const draft: Guide = { ...body, meta: { ...body.meta, badge: 'agent_generated' } }; // not parsed: the test guide holds Tested claims
+    const hand = Guide.parse({ ...body, meta: { ...body.meta, badge: 'hand_checked' } });
+    expect(card(draft)).toMatch(/<dd><span class="chip verify verify-downgraded">downgraded<\/span>Managed app works\.<\/dd>/);
+    expect(card(hand)).toContain('<dd>Managed app works.</dd>');
+    expect(card(hand)).not.toContain('verify-downgraded');
+    // The chip stays in the Composio section below.
+    expect(html(hand).split('id="sec-composio"')[1]).toContain('verify-downgraded');
+  });
+
+  it('lets the card links move focus to their sections', () => {
+    expect(html(testGuide)).toContain('<section id="sec-verdict" tabindex="-1">');
+    expect(html(testGuide)).toContain('<section id="sec-composio" tabindex="-1">');
   });
 });

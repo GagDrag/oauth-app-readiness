@@ -130,7 +130,8 @@ export default function Report() {
           ))}
         </ul>
         <p>
-          {batchLine(batch)} {drafts} <a href={`${REPO}docs/measurements/t17.md`}>The batch measurement</a>.
+          {batchLine(batch)}
+          {drafts && ` ${drafts}`} <a href={`${REPO}docs/measurements/t17.md`}>The batch measurement</a>.
         </p>
         <p>
           A red team ran {RED_TEAM.apps} unfamiliar apps through the site: {RED_TEAM.first} had a guide on screen at the first try, {RED_TEAM.retry} after one
@@ -325,8 +326,8 @@ export default function Report() {
         <h2>Hand-check log</h2>
         <p className="log-intro">
           {total} checks of claims in the {checkedGuides} hand-checked guides against their sources. Confirmed ({by('confirmed').length}): the source says it as
-          the guide did. Corrected ({by('corrected').length} of {total}): the research claim was rewritten to say only what the source says, or its quote was
-          fixed, before it went into the guide; each one shows its text before and after. Could not verify ({by('could_not_verify').length}): no source states
+          the guide did. Corrected ({by('corrected').length} of {total}): the claim was rewritten to say only what the source or our setup attempt shows, or
+          its quote was fixed; each one shows its text before and after. Could not verify ({by('could_not_verify').length}): no source states
           it, or the sources disagree, so the claim stays Unverified.
         </p>
         <Checks title="Confirmed" checks={by('confirmed')} />

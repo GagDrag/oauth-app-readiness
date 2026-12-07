@@ -80,6 +80,8 @@
 .guide-sections { max-width: 46rem; }
 .guide-sections :is(p, li, #sec-verdict > div) { max-width: 65ch; }
 .guide section[id] { scroll-margin-top: var(--s-4); }
+/* Sections take focus from the card's links (tabindex -1); a mouse user gets no ring around a whole section. */
+.guide section[tabindex='-1']:focus:not(:focus-visible) { outline: none; }
 
 .guide h2 { font-size: 1.25rem; margin-block: var(--s-6) var(--s-2); border-bottom: 1px solid var(--line); padding-bottom: var(--s-1); }
 .guide h3 { font-size: 1.0625rem; margin-block: var(--s-4) var(--s-1); }
