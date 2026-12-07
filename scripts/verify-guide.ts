@@ -1,33 +1,46 @@
 // Runs the verifier over one guide file and prints the outcome counts, cost and time.
-// Usage: npx tsx --env-file=.dev.vars scripts/verify-guide.ts <file> [--write] [--all]
+// Usage: npx tsx --env-file=.dev.vars scripts/verify-guide.ts <file> [--write] [--all] [--unreachable]
 // --write saves the checked guide back to the file. --all lifts the Worker's fetch caps and the page cut, so every cited page is checked in full.
+// --unreachable re-checks only the claims marked "could not re-check"; every other claim keeps its level and verdict.
 import Anthropic from '@anthropic-ai/sdk';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { verifyGuide } from '../agent/verify';
 import { Guide, claimsOf } from '../shared/guide';
 
+const FLAGS = ['--write', '--all', '--unreachable'];
 const [file, ...flags] = process.argv.slice(2);
-if (!file || flags.some((f) => f !== '--write' && f !== '--all')) {
-  console.error('Usage: npx tsx --env-file=.dev.vars scripts/verify-guide.ts <file> [--write] [--all]');
+if (!file || flags.some((f) => !FLAGS.includes(f))) {
+  console.error('Usage: npx tsx --env-file=.dev.vars scripts/verify-guide.ts <file> [--write] [--all] [--unreachable]');
   process.exit(1);
 }
 
 const guide = Guide.parse(JSON.parse(readFileSync(file, 'utf8')));
-const before = new Map(claimsOf(guide).map(({ path, claim }) => [path, claim.level]));
+const only = flags.includes('--unreachable') ? new Set(claimsOf(guide).filter(({ claim }) => claim.verify === 'unreachable').map(({ path }) => path)) : undefined;
+// The verifier skips a claim without an http source, so the other claims go in without sources and come back from the file.
+const input = structuredClone(guide);
+// no_source keeps them out of the verifier's own counts too, so its log line counts only the claims re-checked.
+if (only) for (const { path, claim } of claimsOf(input)) if (!only.has(path)) Object.assign(claim, { sources: [], verify: 'no_source' });
+const before = new Map(claimsOf(guide).map(({ path, claim }) => [path, claim]));
 const outcomes: Record<string, number> = {};
 const changes: string[] = [];
 const t0 = Date.now();
-const { guide: checked, cost_usd, split, split_paths } = await verifyGuide(
-  guide,
+const { guide: verified, cost_usd, split, split_paths } = await verifyGuide(
+  input,
   {},
   (e) => {
-    if (e.type !== 'verify') return;
+    if (e.type !== 'verify' || (only && !only.has(e.path))) return;
     outcomes[e.verify] = (outcomes[e.verify] ?? 0) + 1;
-    if (e.verify !== 'confirmed') changes.push(`${e.path}: ${before.get(e.path)} -> ${e.level} (${e.verify})`);
+    const was = before.get(e.path)!;
+    if (e.verify !== 'confirmed' && (e.level !== was.level || e.verify !== was.verify)) changes.push(`${e.path}: ${was.level} -> ${e.level} (${e.verify})`);
   },
   { anthropic: new Anthropic(), fetch, now: Date.now, log: (message, data) => console.log(message, JSON.stringify(data)) },
   flags.includes('--all') ? { fetches: Infinity, requests: Infinity, pageChars: Infinity } : undefined,
 );
+const checked = only ? structuredClone(guide) : verified;
+if (only) {
+  const fresh = new Map(claimsOf(verified).map(({ path, claim }) => [path, claim]));
+  for (const { path, claim } of claimsOf(checked)) if (only.has(path)) Object.assign(claim, fresh.get(path));
+}
 Guide.parse(checked);
 
 console.log(JSON.stringify({ file, outcomes, split, cost_usd: Number(cost_usd.toFixed(4)), seconds: (Date.now() - t0) / 1000 }, null, 2));
