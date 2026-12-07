@@ -30,12 +30,20 @@ Run 1: 39.7 s to done, 0.164 USD, 17 of 26 claims verified. Run 2: 30.5 s, 0.182
 
 ## After the server-side name check (PR #65), 2026-12-08
 
-Read by the orchestrating agent with `wrangler tail` on the deployed Worker right after a deploy, so the first request hit a new isolate. 22 requests captured, 0 to 4 ms of CPU each: the first POST /api/generate after the deploy took 4 ms, and the near-miss refusals ("Did you mean …?") took 0 to 3 ms. An earlier capture the same night showed 3 and 5 ms on two requests. All under the 10 ms limit; this is one night's capture, not a load test.
+Read by the orchestrating agent with `wrangler tail` on the deployed Worker. The capture began about 25 seconds after a deploy (21:27 UTC on 7 December) and held 22 requests in about 30 seconds:
+
+| Requests | Status | CPU ms |
+|---|---|---|
+| 5 POST /api/generate, near-miss refusals ("Did you mean …?") | 400 | 0, 0, 3, 3, 3 |
+| 3 POST /api/generate, bot-check refusals | 403 | 4, 0, 0 (the 4 ms was the first request captured) |
+| 14 GET /api/guides and /api/guides/github | 200 | 0 to 1 |
+
+The 14 GETs and two of the 400s came from another session's browser test running at the same time. Whether the first captured request was the isolate's first is not known. An earlier capture the same night held two requests, at 3 and 5 ms. So: 24 requests in two captures, 0 to 5 ms, against the 10 ms limit. This is one night's capture, not a load test.
 
 ## Conclusion
 
 Before, the agent cost the Worker 29 to 305 ms of CPU per request against a 10 ms limit.
-After, each Worker request costs 2 to 4 ms; this is two runs, not a load test.
+After, each Worker request in the two runs cost 2 to 4 ms, and the 24 requests captured after the name check of #65 cost 0 to 5 ms; neither is a load test.
 
 ## Decision
 
