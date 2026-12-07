@@ -408,7 +408,7 @@
             }
           ],
           "checked_on": "2026-12-07",
-          "verify": "unreachable"
+          "verify": "confirmed"
         }
       },
       {
@@ -416,7 +416,7 @@
         "need": "depends",
         "claim": {
           "text": "A third-party guide says subscribing means hosting an HTTPS notification endpoint that eBay can call.",
-          "level": "community",
+          "level": "unverified",
           "sources": [
             {
               "url": "https://github.com/matbanik/ebay-listing-agent/blob/main/EBAY-API-SETUP.md",
@@ -424,7 +424,7 @@
             }
           ],
           "checked_on": "2026-12-07",
-          "verify": "unreachable"
+          "verify": "downgraded"
         }
       },
       {
@@ -483,7 +483,7 @@
     "gotchas": [
       {
         "text": "You can opt out of deletion notifications only if you do not store any eBay data, and then you may apply for an exemption.",
-        "level": "docs",
+        "level": "unverified",
         "sources": [
           {
             "url": "https://www.developer.ebay.com/marketplace-account-deletion",
@@ -491,7 +491,7 @@
           }
         ],
         "checked_on": "2026-12-07",
-        "verify": "unreachable"
+        "verify": "downgraded"
       },
       {
         "text": "A third-party guide says some developers report keysets that stayed \"Non Compliant\" after they applied for the exemption.",

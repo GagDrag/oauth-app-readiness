@@ -376,7 +376,7 @@
     "agent_can": [
       {
         "text": "A third-party guide says creating the integration is plain SQL, so an agent with an admin-role session could run it, and SYSTEM$SHOW_OAUTH_CLIENT_SECRETS can read the client ID and secret.",
-        "level": "community",
+        "level": "unverified",
         "sources": [
           {
             "url": "https://docs.databricks.com/gcp/en/query-federation/snowflake",
@@ -384,7 +384,7 @@
           }
         ],
         "checked_on": "2026-12-07",
-        "verify": "unreachable"
+        "verify": "downgraded"
       }
     ]
   }

@@ -1,0 +1,420 @@
+{
+  "meta": {
+    "schema_version": 1,
+    "slug": "zoom",
+    "app": "Zoom",
+    "toolkit": "zoom",
+    "composio_status": "managed_caveat",
+    "badge": "agent_generated",
+    "checked_on": "2026-12-07",
+    "not_found": [
+      {
+        "section": "limited",
+        "what": "No official Zoom stage where outside users can connect with a cap, warning or throttle before review was found. Zoom docs describe only own-account (private/internal/beta) and published.",
+        "checked": [
+          "https://developers.zoom.us/docs/build-flow/before-you-build/",
+          "https://developers.zoom.us/docs/distribute/app-review-process/"
+        ]
+      },
+      {
+        "section": "cost",
+        "what": "No fee for Zoom Marketplace review or security assessment was found in the pages read.",
+        "checked": [
+          "https://developers.zoom.us/docs/distribute/app-review-process/",
+          "https://developers.zoom.us/docs/distribute/app-submission/submit-apps-review/"
+        ]
+      },
+      {
+        "section": "traction_gate",
+        "what": "No install-count or customer-count requirement before review was found in Zoom's docs.",
+        "checked": [
+          "https://developers.zoom.us/docs/distribute/app-review-process/",
+          "https://developers.zoom.us/docs/distribute/app-submission/submit-apps-review/"
+        ]
+      },
+      {
+        "section": "requirements",
+        "what": "No official statement on video demo, business verification or a security assessment fee was found.",
+        "checked": [
+          "https://developers.zoom.us/docs/distribute/app-review-process/",
+          "https://developers.zoom.us/docs/distribute/app-submission/submit-apps-review/"
+        ]
+      },
+      {
+        "section": "agent_can",
+        "what": "No official Zoom API or CLI for creating or submitting Marketplace apps was found.",
+        "checked": [
+          "https://developers.zoom.us/docs/build-flow/",
+          "https://developers.zoom.us/docs/distribute/app-submission/submit-apps-review/"
+        ]
+      }
+    ],
+    "field_notes": [],
+    "official_domains": [
+      "developers.zoom.us",
+      "marketplace.zoom.us",
+      "support.zoom.com",
+      "support.zoom.us",
+      "zoom.us",
+      "docs.composio.dev"
+    ],
+    "run": {
+      "model": "claude-sonnet-5-5",
+      "cost_usd": 0.21292450000000002,
+      "seconds": 51.2
+    }
+  },
+  "body": {
+    "summary": {
+      "text": "Zoom has no cap-and-warn stage for outside users. An app reaches external users only after Zoom Marketplace review, unless it is private or internal to your own account.",
+      "level": "unverified",
+      "sources": [],
+      "checked_on": "2026-12-07",
+      "verify": "no_source"
+    },
+    "tracks": [
+      {
+        "name": "General app with Composio default scopes (multi-user)",
+        "scopes": [
+          "meetings",
+          "webinars",
+          "cloud recordings",
+          "archiving",
+          "contacts",
+          "users"
+        ],
+        "difficulty": "heavy_review",
+        "cost_to_unlimited": "unknown",
+        "stages": {
+          "own_account": {
+            "band": "minutes",
+            "time": {
+              "text": "Private and internal apps are limited to users in your own Zoom account and are not published to the Marketplace.",
+              "level": "unverified",
+              "sources": [],
+              "checked_on": "2026-12-07",
+              "verify": "no_source"
+            },
+            "conditions": []
+          },
+          "limited": {
+            "band": "not_applicable",
+            "time": {
+              "text": "No stage where outside users connect under a cap before review. Beta apps are only open to members of your own Zoom account.",
+              "level": "unverified",
+              "sources": [
+                {
+                  "url": "https://developers.zoom.us/docs/phone/create-app.md",
+                  "quote": "we allow beta app access only to members of the developer's Zoom account."
+                }
+              ],
+              "checked_on": "2026-12-07",
+              "verify": "confirmed"
+            },
+            "conditions": []
+          },
+          "unlimited": {
+            "band": "days",
+            "time": {
+              "text": "Zoom's developer blog says the app review response time is within 5 business days. This is an older post and may differ from the full time to approval.",
+              "level": "unverified",
+              "sources": [],
+              "checked_on": "2026-12-07",
+              "verify": "no_source"
+            },
+            "conditions": [
+              {
+                "text": "Review covers functionality, security, compliance and branding.",
+                "level": "unverified",
+                "sources": [],
+                "checked_on": "2026-12-07",
+                "verify": "no_source"
+              },
+              {
+                "text": "The security review includes a technical design review, OAuth scope evaluation, least-privilege verification and web application security scanning.",
+                "level": "unverified",
+                "sources": [],
+                "checked_on": "2026-12-07",
+                "verify": "no_source"
+              },
+              {
+                "text": "Zoom does a one-time domain check that you own the domains where you receive callbacks.",
+                "level": "unverified",
+                "sources": [],
+                "checked_on": "2026-12-07",
+                "verify": "no_source"
+              }
+            ]
+          }
+        },
+        "traction_gate": []
+      }
+    ],
+    "composio": {
+      "today": {
+        "text": "Composio has a managed Zoom OAuth app, so registering your own app is optional. Use the managed app today.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/zoom.md",
+            "quote": "Composio-managed OAuth available?"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "disputed"
+      },
+      "move_when": {
+        "text": "Move to your own app when you need your own branding or control. Custom setup uses a General app in the Zoom App Marketplace, and every scope the Composio tools need must be added to it.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/zoom.md",
+            "quote": "Go to the [Zoom App Marketplace](https://marketplace.zoom.us/develop/create) and create a **General** app."
+          },
+          {
+            "url": "https://docs.composio.dev/toolkits/zoom.md",
+            "quote": "Zoom enables no scopes by default, so add every scope your tools need (see below)."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      "own_vs_managed": {
+        "text": "Your own app is not easier than the managed app, because outside users need Zoom Marketplace review first. Moving off the managed app forces every user to reconnect.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/zoom.md",
+            "quote": "Composio-managed OAuth available?"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "downgraded"
+      }
+    },
+    "cost": [],
+    "listing": [
+      {
+        "text": "A public listing is not required for external users. A published unlisted app is available through a direct install link and is not shown in Marketplace search.",
+        "level": "unverified",
+        "sources": [],
+        "checked_on": "2026-12-07",
+        "verify": "no_source"
+      },
+      {
+        "text": "Zoom's review process covers both public and unlisted apps.",
+        "level": "unverified",
+        "sources": [],
+        "checked_on": "2026-12-07",
+        "verify": "no_source"
+      }
+    ],
+    "customer_approval": [
+      {
+        "text": "A Zoom account may require a Marketplace admin to pre-approve an app before an end user can authorize it. If it is not pre-approved, the user can request pre-approval.",
+        "level": "unverified",
+        "sources": [],
+        "checked_on": "2026-12-07",
+        "verify": "no_source"
+      },
+      {
+        "text": "Account-level (admin) scopes must be authorized by a user with matching account-level permissions.",
+        "level": "unverified",
+        "sources": [],
+        "checked_on": "2026-12-07",
+        "verify": "no_source"
+      },
+      {
+        "text": "Admins configure pre-approval separately for publicly listed apps and for unlisted apps.",
+        "level": "unverified",
+        "sources": [],
+        "checked_on": "2026-12-07",
+        "verify": "no_source"
+      }
+    ],
+    "steps": [
+      {
+        "actor": "you",
+        "stage": "own_account",
+        "time": "unknown",
+        "claim": {
+          "text": "Create a General app in the Zoom App Marketplace and add every scope the Composio tools need, since Zoom enables none by default.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://docs.composio.dev/toolkits/zoom.md",
+              "quote": "Go to the [Zoom App Marketplace](https://marketplace.zoom.us/develop/create) and create a **General** app."
+            },
+            {
+              "url": "https://docs.composio.dev/toolkits/zoom.md",
+              "quote": "Zoom enables no scopes by default, so add every scope your tools need (see below)."
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "own_account",
+        "time": "minutes",
+        "claim": {
+          "text": "Use the default redirect URI from the auth fields on Composio's toolkit page and confirm the auth config form shows the same one. Zoom checks that you own the redirect URL's domain, so a forwarder on your own domain that sends the callback on to Composio is needed.",
+          "level": "unverified",
+          "sources": [
+            {
+              "url": "https://docs.composio.dev/toolkits/zoom.md",
+              "quote": "add `https://backend.composio.dev/api/v1/auth-apps/add` as the redirect URL."
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "downgraded"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "unlimited",
+        "time": "unknown",
+        "claim": {
+          "text": "Complete the Technical Design section of the build flow.",
+          "level": "unverified",
+          "sources": [],
+          "checked_on": "2026-12-07",
+          "verify": "no_source"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "unlimited",
+        "time": "unknown",
+        "claim": {
+          "text": "Do domain verification in the build flow's Production view.",
+          "level": "unverified",
+          "sources": [],
+          "checked_on": "2026-12-07",
+          "verify": "no_source"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "unlimited",
+        "time": "unknown",
+        "claim": {
+          "text": "Submit the publish request using the production client ID.",
+          "level": "unverified",
+          "sources": [],
+          "checked_on": "2026-12-07",
+          "verify": "no_source"
+        }
+      },
+      {
+        "actor": "wait",
+        "stage": "unlimited",
+        "time": "within 5 business days",
+        "claim": {
+          "text": "Wait for Zoom's review. A developer blog says response time is within 5 business days, but this is an older post.",
+          "level": "unverified",
+          "sources": [],
+          "checked_on": "2026-12-07",
+          "verify": "no_source"
+        }
+      }
+    ],
+    "requirements": [
+      {
+        "item": "Domain ownership check",
+        "need": "required",
+        "claim": {
+          "text": "Zoom does a one-time check using a TXT record, an HTML file, a meta tag or manual approval.",
+          "level": "unverified",
+          "sources": [],
+          "checked_on": "2026-12-07",
+          "verify": "no_source"
+        }
+      },
+      {
+        "item": "Technical Design section",
+        "need": "required",
+        "claim": {
+          "text": "Zoom requires all developers to complete the Technical Design section of the build flow.",
+          "level": "unverified",
+          "sources": [],
+          "checked_on": "2026-12-07",
+          "verify": "no_source"
+        }
+      }
+    ],
+    "gotchas": [
+      {
+        "text": "A third-party guide says an app on a generic or unverified domain such as a cloudfront.net hostname cannot pass domain verification.",
+        "level": "unverified",
+        "sources": [],
+        "checked_on": "2026-12-07",
+        "verify": "no_source"
+      },
+      {
+        "text": "Zoom enables no scopes by default, so every scope the Composio tools need must be added to your own app.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/zoom.md",
+            "quote": "Zoom enables no scopes by default, so add every scope your tools need (see below)."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "Zoom says user-managed apps can only request scopes for an individual user's data, but some Composio tools list admin scopes such as whiteboard:write:admin.",
+        "level": "unverified",
+        "sources": [],
+        "checked_on": "2026-12-07",
+        "verify": "no_source"
+      },
+      {
+        "text": "Use the production client ID for the initial publish request and the development client ID for testing and later update submissions.",
+        "level": "unverified",
+        "sources": [],
+        "checked_on": "2026-12-07",
+        "verify": "no_source"
+      }
+    ],
+    "upcoming": [
+      {
+        "date": "2026-03-02",
+        "claim": {
+          "text": "A third-party guide says that from March 2, 2026, apps joining meetings outside their own account must use On Behalf Of tokens, ZAK tokens or RTMS. This is not confirmed in the official pages read.",
+          "level": "unverified",
+          "sources": [],
+          "checked_on": "2026-12-07",
+          "verify": "no_source"
+        }
+      },
+      {
+        "date": "ongoing",
+        "claim": {
+          "text": "Adding scopes to a published app triggers new functional and security review. Zoom also runs a routine security review if an app has not had one in over two years.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://developers.zoom.us/docs/distribute/published-apps/ongoing-monitoring-and-reviews.md",
+              "quote": "Update requests that contain a change in scope**."
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      }
+    ],
+    "blockers": [
+      {
+        "text": "Zoom Marketplace review, including a security review, is needed before external users can use your app.",
+        "level": "unverified",
+        "sources": [],
+        "checked_on": "2026-12-07",
+        "verify": "no_source"
+      }
+    ],
+    "agent_can": []
+  }
+}

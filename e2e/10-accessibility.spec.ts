@@ -3,14 +3,14 @@
 import { expect, test } from '@playwright/test';
 import type { GuideRow } from '../web/home/index';
 
-const PAGES = ['/', '/g/github', 'agent-generated guide', '/report', '/method'];
+const PAGES = ['/', '/g/github', 'agent draft', '/report', '/method'];
 
 for (const name of PAGES) {
   test(`${name}: landmarks, headings, names, captions`, async ({ page, request }) => {
     let path = name;
-    if (name === 'agent-generated guide') {
+    if (name === 'agent draft') {
       const guide = ((await (await request.get('/api/guides')).json()) as GuideRow[]).find((g) => g.badge === 'agent_generated');
-      test.skip(!guide, 'no agent-generated guide in the library yet');
+      test.skip(!guide, 'no agent draft in the library yet');
       path = '/g/' + guide!.slug;
     }
     await page.goto(path);

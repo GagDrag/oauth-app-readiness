@@ -1,0 +1,74 @@
+log: verifier {"claims":24,"judged":23,"fetched":7,"unreadable_pages":0,"split":0,"confirmed":18,"downgraded":5,"disputed":0,"unreachable":1,"pending":0,"cost_usd":0.007312300000000001}
+github research: retry not needed 
+log: research: no claim line has a citation, retrying once with quotes checked by code {"claims":29}
+log: research sources {"claims":22,"api_cited":0,"quote_on_fetched_page":8,"quote_on_search_page":9,"quote_not_on_page":5,"url_not_read":0,"quote_too_short":0,"no_quote":0,"dropped_lines":0,"own_fetches":7,"wait_ms":2608}
+log: verifier {"claims":22,"judged":22,"fetched":0,"unreadable_pages":0,"split":0,"confirmed":14,"downgraded":7,"disputed":1,"unreachable":0,"pending":0,"cost_usd":0.006361400000000001}
+notion research: retry ran {"claims":22,"api_cited":0,"quote_on_fetched_page":8,"quote_on_search_page":9,"quote_not_on_page":5,"url_not_read":0,"quote_too_short":0,"no_quote":0,"dropped_lines":0,"own_fetches":7,"wait_ms":2608}
+log: research: no claim line has a citation, retrying once with quotes checked by code {"claims":33}
+log: research sources {"claims":25,"api_cited":0,"quote_on_fetched_page":21,"quote_on_search_page":4,"quote_not_on_page":0,"url_not_read":0,"quote_too_short":0,"no_quote":0,"dropped_lines":0,"own_fetches":3,"wait_ms":1234}
+log: verifier {"claims":25,"judged":25,"fetched":0,"unreadable_pages":0,"split":1,"confirmed":15,"downgraded":10,"disputed":0,"unreachable":0,"pending":0,"cost_usd":0.007957099999999998}
+linear research: retry ran {"claims":25,"api_cited":0,"quote_on_fetched_page":21,"quote_on_search_page":4,"quote_not_on_page":0,"url_not_read":0,"quote_too_short":0,"no_quote":0,"dropped_lines":0,"own_fetches":3,"wait_ms":1234}
+log: verifier {"claims":25,"judged":24,"fetched":7,"unreadable_pages":0,"split":0,"confirmed":22,"downgraded":2,"disputed":0,"unreachable":1,"pending":0,"cost_usd":0.007561900000000002}
+shopify research: retry not needed 
+log: verifier {"claims":40,"judged":28,"fetched":10,"unreadable_pages":4,"split":1,"confirmed":11,"downgraded":17,"disputed":0,"unreachable":9,"pending":3,"cost_usd":0.0103125}
+xero research: retry not needed 
+log: writer changed a number, kept the research text {"refs":["c12"],"missing":["10 active"],"from":"Apps with fewer than 10 active workspace installations are blocked from submitting to the Marketplace.","to":"Apps that do not meet this requirement are blocked from submitting to the Marketplace."}
+log: verifier {"claims":41,"judged":41,"fetched":5,"unreadable_pages":0,"split":0,"confirmed":33,"downgraded":7,"disputed":1,"unreachable":0,"pending":0,"cost_usd":0.013115400000000001}
+slack research: retry not needed 
+log: writer changed a number, kept the research text {"refs":["c6"],"missing":["25 install"],"from":"Click Begin publishing on the Distribution tab and sign the Acceptable Use Policy to open the 25-install stage.","to":"A marketplace-distribution OAuth app is capped at 25 installs until its Marketplace listing is approved. You open this stage by clicking Begin publishing on the Distribution tab and signing the Acceptable Use Policy."}
+log: verifier {"claims":42,"judged":35,"fetched":9,"unreadable_pages":3,"split":0,"confirmed":27,"downgraded":8,"disputed":0,"unreachable":7,"pending":0,"cost_usd":0.0108545}
+hubspot research: retry not needed 
+log: verifier {"claims":28,"judged":27,"fetched":10,"unreadable_pages":1,"split":1,"confirmed":16,"downgraded":11,"disputed":0,"unreachable":1,"pending":0,"cost_usd":0.0087575}
+zoom research: retry not needed 
+log: verifier {"claims":26,"judged":25,"fetched":5,"unreadable_pages":0,"split":0,"confirmed":20,"downgraded":6,"disputed":0,"unreachable":0,"pending":0,"cost_usd":0.0087991}
+jira research: retry not needed 
+log: verifier {"claims":44,"judged":44,"fetched":3,"unreadable_pages":0,"split":0,"confirmed":36,"downgraded":8,"disputed":0,"unreachable":0,"pending":0,"cost_usd":0.0185659}
+gmail research: retry not needed 
+log: verifier {"claims":24,"judged":24,"fetched":3,"unreadable_pages":0,"split":0,"confirmed":19,"downgraded":5,"disputed":0,"unreachable":0,"pending":0,"cost_usd":0.007308}
+instagram research: retry not needed 
+log: verifier {"claims":1,"judged":1,"fetched":0,"unreadable_pages":0,"split":0,"confirmed":1,"downgraded":0,"disputed":0,"unreachable":0,"pending":0,"cost_usd":0.0006428}
+linkedin research: retry not needed 
+log: verifier {"claims":29,"judged":29,"fetched":3,"unreadable_pages":0,"split":0,"confirmed":25,"downgraded":4,"disputed":0,"unreachable":0,"pending":0,"cost_usd":0.011694800000000002}
+twitter research: retry not needed 
+| App | Valid | Attempts | Research retry | Agree | Stated | Partial | Missing | Contradicted | Seconds to guide | Cost (USD) | Error |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| github | yes | 1 | no | 8 of 12 | 2 | 1 | 2 | 0 | 28.0 | 0.164 |  |
+| notion | yes | 1 | ran | 10 of 12 | 4 | 1 | 0 | 0 | 43.6 | 0.285 |  |
+| linear | yes | 1 | ran | 10 of 12 | 3 | 1 | 1 | 0 | 59.9 | 0.377 |  |
+| shopify | yes | 1 | no | 5 of 12 | 0 | 3 | 2 | 0 | 28.0 | 0.169 |  |
+| xero | yes | 1 | no | 7 of 12 | 2 | 3 | 0 | 0 | 48.3 | 0.242 |  |
+| slack | yes | 1 | no | 9 of 12 | 3 | 1 | 1 | 0 | 42.2 | 0.226 |  |
+| hubspot | yes | 1 | no | 7 of 12 | 3 | 1 | 1 | 0 | 48.3 | 0.209 |  |
+| zoom | yes | 1 | no | 5 of 12 | 2 | 1 | 2 | 0 | 40.5 | 0.199 |  |
+| jira | yes | 1 | no | 4 of 12 | 0 | 3 | 2 | 0 | 30.1 | 0.171 |  |
+| gmail | yes | 1 | no | 8 of 12 | 2 | 2 | 1 | 0 | 56.0 | 0.290 |  |
+| instagram | yes | 1 | no | 7 of 12 | 1 | 3 | 1 | 0 | 29.2 | 0.153 |  |
+| linkedin | yes | 1 | no | 6 of 12 | 0 | 3 | 2 | 0 | 26.4 | 0.159 |  |
+| twitter | yes | 1 | no | 8 of 12 | 1 | 3 | 1 | 0 | 29.3 | 0.160 |  |
+
+| Check | Need | Got | Pass |
+|---|---|---|---|
+| Runs that finish with a valid guide | 13 of 13, each hand-checked app once | 13 of 13 | yes |
+| Tested levels in generated guides | 0 | 0 | yes |
+| Difficulty exact | at least 10 of 13 | 12 of 13 | yes |
+| Stage bands agree | at least 32 of 38 | 31 of 38 | no |
+| Key facts stated | at least 46 of 65 | 23 of 65 stated; 26 partial, 16 missing, 0 contradicted, 0 not judged | no |
+| Key facts contradicted | at most 2 | 0 | yes |
+| Median verified share | at least 70% | 76.9% | yes |
+| Median cost | at most 0.50 USD | 0.199 USD | yes |
+| Median time to guide on screen | at most 90 s | 40.5 s | yes |
+
+| Check | Research retry ran (notion, linear) | First attempt only (github, shopify, xero, slack, hubspot, zoom, jira, gmail, instagram, linkedin, twitter) |
+|---|---|---|
+| Runs that finish with a valid guide | 2 of 13, the run holds 2 runs | 11 of 13, the run holds 11 runs |
+| Tested levels in generated guides | 0 | 0 |
+| Difficulty exact | 2 of 13 | 10 of 13 |
+| Stage bands agree | 6 of 39 | 25 of 38 |
+| Key facts stated | 7 of 65 stated; 2 partial, 1 missing, 0 contradicted, 55 not judged (55 no guide) | 16 of 65 stated; 24 partial, 15 missing, 0 contradicted, 10 not judged (10 no guide) |
+| Key facts contradicted | 0 | 0 |
+| Median verified share | 61.8% | 79.2% |
+| Median cost | 0.331 USD | 0.171 USD |
+| Median time to guide on screen | 51.8 s | 30.1 s |
+
+FAIL. Spent 3.024 USD of 3.8. Retries: 0. 
+Wrote eval/results/2026-12-07-2.json

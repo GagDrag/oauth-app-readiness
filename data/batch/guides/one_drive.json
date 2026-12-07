@@ -354,7 +354,7 @@
         "time": "unknown",
         "claim": {
           "text": "Set a publisher domain and host the association file on it to start publisher verification.",
-          "level": "docs",
+          "level": "unverified",
           "sources": [
             {
               "url": "https://learn.microsoft.com/en-us/entra/identity-platform/publisher-verification-overview",
@@ -366,7 +366,7 @@
             }
           ],
           "checked_on": "2026-12-07",
-          "verify": "unreachable"
+          "verify": "downgraded"
         }
       }
     ],
@@ -384,7 +384,7 @@
             }
           ],
           "checked_on": "2026-12-07",
-          "verify": "unreachable"
+          "verify": "confirmed"
         }
       },
       {
@@ -400,7 +400,7 @@
             }
           ],
           "checked_on": "2026-12-07",
-          "verify": "unreachable"
+          "verify": "confirmed"
         }
       },
       {

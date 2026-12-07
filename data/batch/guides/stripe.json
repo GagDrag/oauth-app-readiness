@@ -143,7 +143,7 @@
                   }
                 ],
                 "checked_on": "2026-12-07",
-                "verify": "unreachable"
+                "verify": "confirmed"
               }
             ]
           }
@@ -200,7 +200,7 @@
                 }
               ],
               "checked_on": "2026-12-07",
-              "verify": "unreachable"
+              "verify": "confirmed"
             },
             "conditions": [
               {
@@ -389,7 +389,7 @@
             }
           ],
           "checked_on": "2026-12-07",
-          "verify": "unreachable"
+          "verify": "confirmed"
         }
       },
       {
@@ -398,7 +398,7 @@
         "time": "unknown",
         "claim": {
           "text": "For the Stripe App route, an agent could run the CLI steps: create, upload, set distribution public, and grant permission.",
-          "level": "docs",
+          "level": "unverified",
           "sources": [
             {
               "url": "https://docs.stripe.com/docs/stripe-apps/publish-app",
@@ -406,7 +406,7 @@
             }
           ],
           "checked_on": "2026-12-07",
-          "verify": "unreachable"
+          "verify": "downgraded"
         }
       },
       {
@@ -423,7 +423,7 @@
             }
           ],
           "checked_on": "2026-12-07",
-          "verify": "unreachable"
+          "verify": "confirmed"
         }
       }
     ],
@@ -577,7 +577,7 @@
     "agent_can": [
       {
         "text": "An agent could run the Stripe App CLI steps: stripe apps create, upload, set distribution public, and grant permission.",
-        "level": "docs",
+        "level": "unverified",
         "sources": [
           {
             "url": "https://docs.stripe.com/docs/stripe-apps/publish-app",
@@ -585,7 +585,7 @@
           }
         ],
         "checked_on": "2026-12-07",
-        "verify": "unreachable"
+        "verify": "downgraded"
       },
       {
         "text": "A human has to do the Connect setup in the web Dashboard, according to a community source.",

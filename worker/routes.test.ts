@@ -93,6 +93,18 @@ describe('POST /api/generate proxies the run to the agent function', () => {
     expect(run).toMatchObject({ slug: 'slack', status: 'running', cost_usd: 0.6 });
   });
 
+  it('refuses a query that normalises to one character with 400, before the bot check or any spend', async () => {
+    const res = await generate('G:/basecamp'); // became the slug "g" and two paid runs (docs/redteam.md, item 9)
+    expect(res.status).toBe(400);
+    expect(calls).toEqual([]); // no siteverify, no agent function
+    expect(runs()).toEqual([]);
+  });
+
+  it('sends a name taken from a host with a capital letter', async () => {
+    await generate('https://www.etsy.com');
+    expect(JSON.parse(String(calls.find((c) => c.url === FN_URL)!.init?.body))).toMatchObject({ query: 'Etsy' });
+  });
+
   it('answers 503 not_configured without the function URL or the secret, and reserves nothing', async () => {
     for (const missing of ['RUN_FN_URL', 'RUN_SECRET']) {
       env[missing] = undefined;

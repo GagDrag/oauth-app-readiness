@@ -1,0 +1,720 @@
+{
+  "meta": {
+    "schema_version": 1,
+    "slug": "slack",
+    "app": "Slack",
+    "toolkit": "slack",
+    "composio_status": "managed_caveat",
+    "badge": "agent_generated",
+    "checked_on": "2026-12-07",
+    "not_found": [
+      {
+        "section": "agent_can",
+        "what": "Whether app creation, scope setup or Marketplace submission can be done through an API or CLI; I did not read the manifest or apps.manifest API docs",
+        "checked": [
+          "https://docs.slack.dev/app-manifests/configuring-apps-with-app-manifests",
+          "https://docs.slack.dev/slack-marketplace/slack-marketplace-review-guide/"
+        ]
+      },
+      {
+        "section": "requirements",
+        "what": "Domain verification, business verification and privacy policy requirements, since I did not read the full guidelines page",
+        "checked": [
+          "https://docs.slack.dev/slack-marketplace/slack-marketplace-app-guidelines-and-requirements/"
+        ]
+      },
+      {
+        "section": "limited",
+        "what": "Any official cap on the number of outside workspaces for an unlisted distributed app",
+        "checked": [
+          "https://docs.slack.dev/changelog/2025/05/29/rate-limit-changes-for-non-marketplace-apps/",
+          "https://api.slack.com/distribution"
+        ]
+      },
+      {
+        "section": "cost",
+        "what": "Any official security assessment fee beyond the Marketplace review",
+        "checked": [
+          "https://docs.slack.dev/slack-marketplace/slack-marketplace-review-guide/"
+        ]
+      }
+    ],
+    "field_notes": [],
+    "official_domains": [
+      "docs.slack.dev",
+      "api.slack.com",
+      "docs.composio.dev"
+    ],
+    "run": {
+      "model": "claude-sonnet-5-5",
+      "cost_usd": 0.2256316,
+      "seconds": 53.9
+    }
+  },
+  "body": {
+    "summary": {
+      "text": "You can create a Slack app yourself with no review, but outside workspaces face a 1 request per minute cap on conversations.history until Marketplace approval. Approval needs 10 or more active workspaces and a review of up to 10 weeks.",
+      "level": "unverified",
+      "sources": [
+        {
+          "url": "https://docs.composio.dev/toolkits/slack.md",
+          "quote": "Go to [Slack API: Your Apps](https://api.slack.com/apps) and click **Create New App** → **From scratch**.\n\n   "
+        },
+        {
+          "url": "https://docs.composio.dev/toolkits/slack.md",
+          "quote": "Enter an **App Name**, select your workspace, and click **Create App**.\n\n   "
+        },
+        {
+          "url": "https://docs.slack.dev/changelog/2025/05/29/rate-limit-changes-for-non-marketplace-apps/",
+          "quote": "The rate limits for both the conversations.history and conversations.replies API methods are changing from Tier 3 to Tier 1 for commercially distribut..."
+        },
+        {
+          "url": "https://docs.slack.dev/slack-marketplace/slack-marketplace-review-guide/",
+          "quote": "## Submission timeline[​](#when-to-submit \"Direct link to Submission timeline\")\n\nCurrently, the preliminary part of the review takes up to 10 business days to receive feedback, while the functional review takes up to 10 weeks for new submissions and 6 weeks for published apps resubmitting changes.\n\n"
+        },
+        {
+          "url": "https://docs.slack.dev/slack-marketplace/slack-marketplace-review-guide/",
+          "quote": "- **Your app has been installed on 10 or more active workspaces** and the service has been tested on those workspaces in accordance with the above bullet. An active workspace is a workspace that has been used in the past 28 days. "
+        }
+      ],
+      "checked_on": "2026-12-07",
+      "verify": "downgraded"
+    },
+    "tracks": [
+      {
+        "name": "Distributed app with Composio default scopes",
+        "scopes": [
+          "channels, groups, DMs, chat, files, reactions, pins, reminders, search, usergroups and users"
+        ],
+        "difficulty": "review_for_public_use",
+        "cost_to_unlimited": "unknown",
+        "stages": {
+          "own_account": {
+            "band": "minutes",
+            "time": {
+              "text": "No review: opens once you create the app; no review is mentioned",
+              "level": "unverified",
+              "sources": [
+                {
+                  "url": "https://docs.composio.dev/toolkits/slack.md",
+                  "quote": "Go to [Slack API: Your Apps](https://api.slack.com/apps) and click **Create New App** → **From scratch**.\n\n   "
+                },
+                {
+                  "url": "https://docs.composio.dev/toolkits/slack.md",
+                  "quote": "Enter an **App Name**, select your workspace, and click **Create App**.\n\n   "
+                }
+              ],
+              "checked_on": "2026-12-07",
+              "verify": "downgraded"
+            },
+            "conditions": []
+          },
+          "limited": {
+            "band": "minutes",
+            "time": {
+              "text": "No review is mentioned for creating the app; outside installs fall under the cap",
+              "level": "unverified",
+              "sources": [
+                {
+                  "url": "https://docs.composio.dev/toolkits/slack.md",
+                  "quote": "Go to [Slack API: Your Apps](https://api.slack.com/apps) and click **Create New App** → **From scratch**.\n\n   "
+                },
+                {
+                  "url": "https://docs.composio.dev/toolkits/slack.md",
+                  "quote": "Enter an **App Name**, select your workspace, and click **Create App**.\n\n   "
+                },
+                {
+                  "url": "https://docs.slack.dev/changelog/2025/05/29/rate-limit-changes-for-non-marketplace-apps/",
+                  "quote": "The rate limits for both the conversations.history and conversations.replies API methods are changing from Tier 3 to Tier 1 for commercially distribut..."
+                }
+              ],
+              "checked_on": "2026-12-07",
+              "verify": "downgraded"
+            },
+            "conditions": [
+              {
+                "text": "Commercially distributed apps created after May 29, 2025 that are not approved for the Marketplace are limited to 1 request per minute on conversations.history, and the same cap applies to net new installations of existing apps.",
+                "level": "docs",
+                "sources": [
+                  {
+                    "url": "https://docs.slack.dev/changelog/2025/05/29/rate-limit-changes-for-non-marketplace-apps/",
+                    "quote": "The rate limits for both the conversations.history and conversations.replies API methods are changing from Tier 3 to Tier 1 for commercially distribut..."
+                  }
+                ],
+                "checked_on": "2026-12-07",
+                "verify": "confirmed"
+              },
+              {
+                "text": "conversations.history and conversations.replies move from Tier 3 to Tier 1 for such apps.",
+                "level": "docs",
+                "sources": [
+                  {
+                    "url": "https://docs.slack.dev/changelog/2025/05/29/rate-limit-changes-for-non-marketplace-apps/",
+                    "quote": "# Rate limit changes for non-Marketplace apps\nWe're updating the rate limits for the conversations.history and conversations.replies Web API methods m..."
+                  },
+                  {
+                    "url": "https://docs.slack.dev/changelog/2025/05/29/rate-limit-changes-for-non-marketplace-apps/",
+                    "quote": "The rate limits for both the conversations.history and conversations.replies API methods are changing from Tier 3 to Tier 1 for commercially distribut..."
+                  }
+                ],
+                "checked_on": "2026-12-07",
+                "verify": "confirmed"
+              },
+              {
+                "text": "A Marketplace warning may show during OAuth, and stricter workspaces may require admin approval.",
+                "level": "community",
+                "sources": [
+                  {
+                    "url": "https://docs.composio.dev/toolkits/slack.md",
+                    "quote": "### Slack Marketplace warnings during OAuth\n\nSlack may show a Marketplace warning when the OAuth app is not listed or approved in Slack Marketplace. The OAuth flow can still work if the workspace allows non-Marketplace apps, but workspaces with stricter app policies may require admin approval before the connection can complete.\n\n"
+                  }
+                ],
+                "checked_on": "2026-12-07",
+                "verify": "confirmed"
+              }
+            ]
+          },
+          "unlimited": {
+            "band": "months",
+            "time": {
+              "text": "Preliminary review takes up to 10 business days for feedback; functional review takes up to 10 weeks for new submissions and 6 weeks for resubmissions of published apps",
+              "level": "docs",
+              "sources": [
+                {
+                  "url": "https://docs.slack.dev/slack-marketplace/slack-marketplace-review-guide/",
+                  "quote": "## Submission timeline[​](#when-to-submit \"Direct link to Submission timeline\")\n\nCurrently, the preliminary part of the review takes up to 10 business days to receive feedback, while the functional review takes up to 10 weeks for new submissions and 6 weeks for published apps resubmitting changes.\n\n"
+                }
+              ],
+              "checked_on": "2026-12-07",
+              "verify": "confirmed"
+            },
+            "conditions": [
+              {
+                "text": "A third-party source says Marketplace approval restores Tier 3 limits on conversations.history and conversations.replies.",
+                "level": "unverified",
+                "sources": [
+                  {
+                    "url": "https://www.autonoly.com/limits/slack-api",
+                    "quote": "Marketplace approval restores Tier 3 limits on conversations.history and conversations.replies, and Slack does not charge for listing.\n\n"
+                  }
+                ],
+                "checked_on": "2026-12-07",
+                "verify": "downgraded"
+              }
+            ]
+          }
+        },
+        "traction_gate": [
+          {
+            "text": "The app must be installed on 10 or more active workspaces, meaning workspaces used in the past 28 days.",
+            "level": "docs",
+            "sources": [
+              {
+                "url": "https://docs.slack.dev/slack-marketplace/slack-marketplace-review-guide/",
+                "quote": "- **Your app has been installed on 10 or more active workspaces** and the service has been tested on those workspaces in accordance with the above bullet. An active workspace is a workspace that has been used in the past 28 days. "
+              }
+            ],
+            "checked_on": "2026-12-07",
+            "verify": "confirmed"
+          },
+          {
+            "text": "Apps that do not meet this requirement are blocked from submitting to the Marketplace.",
+            "level": "docs",
+            "sources": [
+              {
+                "url": "https://docs.slack.dev/slack-marketplace/slack-marketplace-review-guide/",
+                "quote": "Please note: apps that do not meet this requirement will be blocked from submitting to the Marketplace (this does not apply to security & compliance partners working with our Discovery API).\n"
+              }
+            ],
+            "checked_on": "2026-12-07",
+            "verify": "confirmed"
+          },
+          {
+            "text": "The app must stay at 10 or more installations throughout the entire review.",
+            "level": "docs",
+            "sources": [
+              {
+                "url": "https://docs.slack.dev/changelog/2026/09/01/slack-marketplace-install-requirement/",
+                "quote": "# Updated installation requirement for Slack Marketplace apps\n\nSeptember 1, 2026\n\nAs of July 2026, we require that apps submitting to the Slack Market..."
+              }
+            ],
+            "checked_on": "2026-12-07",
+            "verify": "confirmed"
+          }
+        ]
+      }
+    ],
+    "composio": {
+      "today": {
+        "text": "Composio has two managed apps. Standard is approved by Slack with higher rate limits but lacks the four message triggers. Legacy is not approved with lower limits but receives every trigger.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/slack.md",
+            "quote": "Slack has approved Standard and gives it higher rate limits, but it does not receive the four message triggers. Legacy is not approved by Slack and gets lower rate limits, but it receives every Slack trigger. "
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      "move_when": {
+        "text": "Composio says an own Slack app is needed when a workspace blocks apps that aren't in the Slack Marketplace.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/slack.md",
+            "quote": "Use your own Slack app when you want your own branding, specific scopes, or full control over the app, or when a workspace blocks apps that aren't in the Slack Marketplace.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      "own_vs_managed": {
+        "text": "Composio advises using Standard unless you need message triggers. Your own app is worse for unlisted outside use because of the rate cap. Moving off the managed app forces every user to reconnect.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/slack.md",
+            "quote": "Use Standard unless you need message triggers. "
+          },
+          {
+            "url": "https://docs.slack.dev/changelog/2025/05/29/rate-limit-changes-for-non-marketplace-apps/",
+            "quote": "The rate limits for both the conversations.history and conversations.replies API methods are changing from Tier 3 to Tier 1 for commercially distribut..."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "downgraded"
+      }
+    },
+    "cost": [
+      {
+        "text": "Developers may charge for a Marketplace app and offer paid plans before approval, and the Marketplace Agreement takes effect on submission with no separate agreement required.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.slack.dev/slack-marketplace/slack-marketplace-app-guidelines-and-requirements/",
+            "quote": "If you intend to list your app in the Slack Marketplace, you may charge for it and offer paid plans before it's approved, including while you work tow..."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "A third-party source says Slack does not charge for listing.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://www.autonoly.com/limits/slack-api",
+            "quote": "Marketplace approval restores Tier 3 limits on conversations.history and conversations.replies, and Slack does not charge for listing.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "downgraded"
+      }
+    ],
+    "listing": [
+      {
+        "text": "Submission happens from the Submit to the Slack Marketplace section of the app's configuration page.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.slack.dev/slack-marketplace/slack-marketplace-review-guide/",
+            "quote": "## How to submit[​](#how-to-submit \"Direct link to How to submit\")\n\nYour app submission (and subsequent updates to your app) happens from the **Submit to the Slack Marketplace** section of your app's configuration page.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "Workspaces can turn on a \"Require apps from Slack Marketplace\" setting under App Management Settings.",
+        "level": "community",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/slack.md",
+            "quote": "Otherwise, disable **Require apps from Slack Marketplace** in the workspace's app management settings:\n\n`Settings → Apps & Workflows → App Management Settings`\n\n### Why am I being asked to submit a request during auth?\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      }
+    ],
+    "customer_approval": [
+      {
+        "text": "If \"Require approved apps\" is on, Slack asks for admin or owner approval before completing the install.",
+        "level": "community",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/slack.md",
+            "quote": "Because **Require approved apps** is enabled in the workspace's **App Management Settings**. Slack is asking for admin/owner approval before completing the install.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "Installing a non-Marketplace app directly may require a workspace owner; a member would need to request approval or ask the owner to disable Require approved apps.",
+        "level": "community",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/slack.md",
+            "quote": "For example, when installing non-Marketplace apps, you'll need to be an owner to install directly and complete the connection. As a member, you'd need to either request approval, or ask the owner to disable **Require approved apps**.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      }
+    ],
+    "steps": [
+      {
+        "actor": "you",
+        "stage": "own_account",
+        "time": "minutes",
+        "claim": {
+          "text": "Create the app at api.slack.com/apps with Create New App, then From scratch, name it and pick a workspace.",
+          "level": "community",
+          "sources": [
+            {
+              "url": "https://docs.composio.dev/toolkits/slack.md",
+              "quote": "Go to [Slack API: Your Apps](https://api.slack.com/apps) and click **Create New App** → **From scratch**.\n\n   "
+            },
+            {
+              "url": "https://docs.composio.dev/toolkits/slack.md",
+              "quote": "Enter an **App Name**, select your workspace, and click **Create App**.\n\n   "
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "own_account",
+        "time": "minutes",
+        "claim": {
+          "text": "Add the redirect URL under OAuth & Permissions, add User Token Scopes, then copy the Client ID and Client Secret from Basic Information.",
+          "level": "community",
+          "sources": [
+            {
+              "url": "https://docs.composio.dev/toolkits/slack.md",
+              "quote": "Open **OAuth & Permissions**. Under **Redirect URLs**, click **Add New Redirect URL**, enter `https://backend.composio.dev/api/v1/auth-apps/add`, click **Add**, then **Save URLs**. "
+            },
+            {
+              "url": "https://docs.composio.dev/toolkits/slack.md",
+              "quote": "On the same page, under **Scopes** → **User Token Scopes**, add the scopes your auth config will request. "
+            },
+            {
+              "url": "https://docs.composio.dev/toolkits/slack.md",
+              "quote": "Open **Basic Information** and scroll to **App Credentials**. "
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "own_account",
+        "time": "minutes",
+        "claim": {
+          "text": "In Composio, create the auth config under Your Own Credentials with the Client ID, Client Secret and chosen scopes.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://docs.composio.dev/toolkits/slack.md",
+              "quote": "Under **Credentials**, choose **Your Own Credentials** and paste the Client ID and Client Secret. "
+            },
+            {
+              "url": "https://docs.composio.dev/toolkits/slack.md",
+              "quote": "Paste the **Verification Token** if you need Slack triggers, choose the scopes, and click **Create Auth Config**.\n\n   "
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "limited",
+        "time": "unknown",
+        "claim": {
+          "text": "Get the app installed on 10 or more active workspaces before submitting.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://docs.slack.dev/slack-marketplace/slack-marketplace-review-guide/",
+              "quote": "- **Your app has been installed on 10 or more active workspaces** and the service has been tested on those workspaces in accordance with the above bullet. An active workspace is a workspace that has been used in the past 28 days. "
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "actor": "you",
+        "stage": "listing",
+        "time": "unknown",
+        "claim": {
+          "text": "Prepare a short video demo, test account credentials and a way for reviewers to install the app.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://docs.slack.dev/slack-marketplace/slack-marketplace-review-guide/",
+              "quote": "#### Demo your submission[​](#demo \"Direct link to Demo your submission\")\n\nA short video demo is required for new submissions and for updates that add functionality or scopes. For a new submission, it should include a video showing the full installation and OAuth flow, set-up process, and end-to-end functionality, including uninstallation. "
+            },
+            {
+              "url": "https://docs.slack.dev/slack-marketplace/slack-marketplace-review-guide/",
+              "quote": "We request that your submitted app be in a production-ready state and that you provide us with test account credentials needed to access your service (or any third party service your app connects with) in order to install and fully test your app submission.\n\n"
+            },
+            {
+              "url": "https://docs.slack.dev/slack-marketplace/slack-marketplace-review-guide/",
+              "quote": "We cannot access any Slack workspaces (even created for testing), so please make sure to provide us with a way to install the app ourselves, rather than your test Slack workspace credentials.\n\n"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "actor": "wait",
+        "stage": "unlimited",
+        "time": "up to 10 weeks",
+        "claim": {
+          "text": "Wait for the preliminary review (up to 10 business days for feedback) and the functional review (up to 10 weeks for new submissions).",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://docs.slack.dev/slack-marketplace/slack-marketplace-review-guide/",
+              "quote": "## Submission timeline[​](#when-to-submit \"Direct link to Submission timeline\")\n\nCurrently, the preliminary part of the review takes up to 10 business days to receive feedback, while the functional review takes up to 10 weeks for new submissions and 6 weeks for published apps resubmitting changes.\n\n"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      }
+    ],
+    "requirements": [
+      {
+        "item": "Video demo",
+        "need": "required",
+        "claim": {
+          "text": "A short video demo is required for new submissions, showing the full installation and OAuth flow, setup and end-to-end functionality, including uninstallation.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://docs.slack.dev/slack-marketplace/slack-marketplace-review-guide/",
+              "quote": "#### Demo your submission[​](#demo \"Direct link to Demo your submission\")\n\nA short video demo is required for new submissions and for updates that add functionality or scopes. For a new submission, it should include a video showing the full installation and OAuth flow, set-up process, and end-to-end functionality, including uninstallation. "
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "item": "Test account credentials",
+        "need": "required",
+        "claim": {
+          "text": "Reviewers need test account credentials and a way to install the app themselves, since they cannot access Slack workspaces.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://docs.slack.dev/slack-marketplace/slack-marketplace-review-guide/",
+              "quote": "We request that your submitted app be in a production-ready state and that you provide us with test account credentials needed to access your service (or any third party service your app connects with) in order to install and fully test your app submission.\n\n"
+            },
+            {
+              "url": "https://docs.slack.dev/slack-marketplace/slack-marketplace-review-guide/",
+              "quote": "We cannot access any Slack workspaces (even created for testing), so please make sure to provide us with a way to install the app ourselves, rather than your test Slack workspace credentials.\n\n"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "item": "Working public app tested elsewhere",
+        "need": "required",
+        "claim": {
+          "text": "The app must be fully functional, publicly available, installable, and tested on a workspace that is not the development workspace.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://docs.slack.dev/slack-marketplace/slack-marketplace-review-guide/",
+              "quote": "## Prerequisites[​](#prerequisites \"Direct link to Prerequisites\")\n\nBefore you submit your app for listing in the Slack Marketplace, please ensure:\n\n- Your app is fully functional, publicly available, and can be installed correctly.\n"
+            },
+            {
+              "url": "https://docs.slack.dev/slack-marketplace/slack-marketplace-review-guide/",
+              "quote": "This means you have thoroughly confirmed your app's installation flow, set-up process, and end-to-end functionality, *including uninstalling it*, on a workspace that is not your development workspace: you should run through installation, onboarding and usage of the app as a brand-new customer might, which is how we’ll approach our review.\n"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "item": "Automated tests",
+        "need": "required",
+        "claim": {
+          "text": "Automated tests run before you can submit, and you must fix any issues they detect.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://docs.slack.dev/slack-marketplace/slack-marketplace-review-guide/",
+              "quote": "Before you can submit your app, we will run some automated tests on your app. Once you’ve fixed any issues we detect, you can submit your app.\n\n"
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      },
+      {
+        "item": "10 active workspaces",
+        "need": "required",
+        "claim": {
+          "text": "The app must be installed on 10 or more active workspaces, meaning workspaces used in the past 28 days.",
+          "level": "docs",
+          "sources": [
+            {
+              "url": "https://docs.slack.dev/slack-marketplace/slack-marketplace-review-guide/",
+              "quote": "- **Your app has been installed on 10 or more active workspaces** and the service has been tested on those workspaces in accordance with the above bullet. An active workspace is a workspace that has been used in the past 28 days. "
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "confirmed"
+        }
+      }
+    ],
+    "gotchas": [
+      {
+        "text": "Slack's review guide says Marketplace apps must not request legacy or restricted scopes, with examples including identity.*, admin.*, search:read and triggers:*.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.slack.dev/slack-marketplace/slack-marketplace-review-guide/",
+            "quote": "* In addition, you’ll also need to ensure that your app does not request legacy/restricted scopes, scopes that provide extensive access to workspace data, or coded workflow scopes (e.g. `identity.*`, `workflow.steps:execute`, `read`, `post`, `client`, `admin.*`, `search:read`, `triggers:*`).\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "The Composio default scopes include search:read, which exists only as a user scope.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/slack.md",
+            "quote": "On the same page, under **Scopes** → **User Token Scopes**, add the scopes your auth config will request. The Slack toolkit acts as the connecting user, and some default scopes, such as `search:read`, exist only as user scopes. "
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "Every scope the Composio auth config requests must also be added to the Slack app, or users see scope errors.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/slack.md",
+            "quote": "Every scope the auth config requests must also be added to the Slack app, or users see scope errors. "
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "In the preliminary review, your place in the queue resets each time you resubmit.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.slack.dev/slack-marketplace/slack-marketplace-review-guide/",
+            "quote": "During this part of the review, your place in the queue is reset each time you resubmit. "
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "Once published, the live app is locked, and changes to configuration, features or scopes need re-submission for review.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.slack.dev/slack-marketplace/slack-marketplace-review-guide/",
+            "quote": "---\n\n## Updating your app[​](#updating \"Direct link to Updating your app\")\n\nOnce your app is published in the Slack Marketplace, the live version of your app is locked. This means that you will not be able to make any changes to your app’s configuration, features, or scopes without re-submitting the app for review.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "Adding unreviewed scopes to a live app's install link shows customers an error and blocks installation.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.slack.dev/slack-marketplace/slack-marketplace-review-guide/",
+            "quote": "If you try to make changes to your live app, it can break your app's experience for users; e.g., if you update your app’s install link to add new scopes that were not previously reviewed, your app will show customers an error and they will not be able to install it.\n\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "Use the default redirect URI from the auth fields on Composio's toolkit page and confirm the auth config form shows the same one. It must match the auth config's oauth_redirect_uri.",
+        "level": "unverified",
+        "sources": [
+          {
+            "url": "https://docs.composio.dev/toolkits/slack.md",
+            "quote": "Under **Redirect URLs**, click **Add New Redirect URL**, enter `https://backend.composio.dev/api/v1/auth-apps/add`, click **Add**, then **Save URLs**. "
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "downgraded"
+      }
+    ],
+    "upcoming": [
+      {
+        "date": "March 3, 2026",
+        "claim": {
+          "text": "A third-party source says existing non-Marketplace apps moved to the Tier 1 limits on March 3, 2026, which conflicts with the official changelog's statement about existing installations.",
+          "level": "unverified",
+          "sources": [
+            {
+              "url": "https://www.rapidevelopers.com/api-automations/how-to-automate-slack-channel-reports-using-the-api",
+              "quote": "As of May 29, 2025 (new apps) and March 3, 2026 (existing non-Marketplace apps), conversations.history and conversations.replies moved from Tier 3 (50..."
+            },
+            {
+              "url": "https://docs.slack.dev/changelog/2025/05/29/rate-limit-changes-for-non-marketplace-apps/",
+              "quote": "These rate limits will not impact existing installations of these apps."
+            }
+          ],
+          "checked_on": "2026-12-07",
+          "verify": "disputed"
+        }
+      }
+    ],
+    "blockers": [
+      {
+        "text": "Apps that do not meet this requirement are blocked from submitting to the Marketplace.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.slack.dev/slack-marketplace/slack-marketplace-review-guide/",
+            "quote": "Please note: apps that do not meet this requirement will be blocked from submitting to the Marketplace (this does not apply to security & compliance partners working with our Discovery API).\n"
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      },
+      {
+        "text": "Slack is unlikely to approve admin scopes for Marketplace apps from developers outside its partner program.",
+        "level": "docs",
+        "sources": [
+          {
+            "url": "https://docs.slack.dev/slack-marketplace/slack-marketplace-app-guidelines-and-requirements/",
+            "quote": "- We are unlikely to approve use of admin\\* scopes by apps submitting to the Slack Marketplace who are not part of our partner program\n\n## Use case sp..."
+          }
+        ],
+        "checked_on": "2026-12-07",
+        "verify": "confirmed"
+      }
+    ],
+    "agent_can": []
+  }
+}
