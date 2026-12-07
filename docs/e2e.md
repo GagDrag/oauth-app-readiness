@@ -123,7 +123,7 @@ It checks that `/api/status` says paused, the home page shows "New guides are pa
 
 ## Live checks before public generation counts as on (specs 5, 7 and 6)
 
-Run by the master, in this order, from one machine and one IP, with `TURNSTILE_SECRET` set on the Worker. Spec 5 costs about 0.40 USD; specs 7 and 6 start no run.
+Run by the master, in this order, from one machine and one IP, with `TURNSTILE_SECRET` set on the Worker. Start on a UTC day with no earlier run from this IP, and run every step on that same day: the per-IP count and the cap reset at midnight UTC. Spec 5 costs about 0.40 USD; specs 7 and 6 start no run.
 
 ```sh
 npm run build && npx wrangler deploy --var IP_RUNS_PER_DAY:1
@@ -135,4 +135,4 @@ npm run deploy
 curl https://oauth-app-readiness.ojassuniljoshi.workers.dev/api/status   # expect "generation":"open"
 ```
 
-**Spec 7, per-IP limit**: asks for Trello (set `E2E_APP2` and its slug `E2E_SLUG2` to pick another app with no guide). It checks that the app has no guide and generation is open, then that `POST /api/generate` answers 429 `ip_limited`, the page shows "You have started the most new guides we allow per day.", no progress appears, and the app still has no guide. The refusal comes before the reserve, so no run row is written and nothing is spent. Each `wrangler deploy` takes the vars from `wrangler.jsonc` plus its own `--var`, so the cap deploy puts the per-IP limit back to 10, and `npm run deploy` puts both back.
+**Spec 7, per-IP limit**: asks for Trello (set `E2E_APP2` and its slug `E2E_SLUG2` to pick another app with no guide). It checks that the app has no guide and generation is open, then that `POST /api/generate` answers 429 `ip_limited`, the page shows "You have used today's new guides. Try again tomorrow, or browse the library.", no progress appears, and the app still has no guide. The refusal comes before the reserve, so no run row is written and nothing is spent. Each `wrangler deploy` takes the vars from `wrangler.jsonc` plus its own `--var`, so the cap deploy puts the per-IP limit back to 10, and `npm run deploy` puts both back.
