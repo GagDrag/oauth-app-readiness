@@ -34,7 +34,8 @@ for (const name of PAGES) {
         };
       });
       // Tap targets, WCAG 2.5.8: at least 24 x 24 CSS px, or a 24 px circle on the target's centre touches no other target
-      // (the spacing exception). Links inside running text are left out, as the rule does.
+      // (the spacing exception). Links inside running text are left out, as the rule does. The nav links get no exception:
+      // they are the main way around the site on a phone.
       const inSentence = (e: Element) => getComputedStyle(e).display === 'inline' && e.parentElement?.closest('p, li, td, th, dd, blockquote') !== null;
       const targets = [...document.querySelectorAll('a[href], button, select, input, summary')]
         .filter((e) => (e as HTMLElement).checkVisibility() && !e.closest('.visually-hidden'))
@@ -43,6 +44,7 @@ for (const name of PAGES) {
       const small = targets
         .filter(({ e, r }) => !inSentence(e) && (r.width < 24 || r.height < 24))
         .filter(({ e, r }) => {
+          if (e.closest('.site-nav')) return true;
           const cx = r.left + r.width / 2, cy = r.top + r.height / 2;
           return targets.some((o) => o.e !== e && (touches(cx, cy, o.r) || ((o.r.width < 24 || o.r.height < 24) && Math.hypot(cx - o.r.left - o.r.width / 2, cy - o.r.top - o.r.height / 2) < 24)));
         })

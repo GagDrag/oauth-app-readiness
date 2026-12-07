@@ -21,7 +21,8 @@ body { margin: 0; overflow-wrap: anywhere; }
 table { overflow-wrap: normal; }
 main, .site-nav { max-width: 60rem; margin: 0 auto; padding: 0 1rem; }
 .site-nav { padding-top: 1rem; }
-.site-nav a { margin-right: 1rem; }
+/* inline-block with padding so each nav link is a tap target at least 24 px tall at any width */
+.site-nav a { margin-right: 1rem; display: inline-block; padding-block: 0.25rem; }
 a { color: var(--accent); }
 :focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
 .level { font-size: 0.8rem; border: 1px solid currentColor; border-radius: 0.25rem; padding: 0 0.25rem; margin-right: 0.25rem; }
