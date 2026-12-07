@@ -23,7 +23,7 @@ The verifier runs after the guide is on screen ([agent/verify.ts](../agent/verif
 
 "Tested by us" comes only from real setup attempts at GitHub, Slack and Google Cloud: create the OAuth app, create the Composio auth config, make one test connection, time each step, stop before any review submission, then delete everything ([spec section 11](spec.md), [ADR 0005](adr/0005-real-setup-attempts-on-three-portals.md)). No field note is loaded into a guide yet, so no claim says "Tested by us" today.
 
-The GitHub attempt is done ([field notes](../data/field-notes/github.json)): seven steps, 19 minutes of work, with the waits for me left out. The agent registered the OAuth app, saved the auth config and deleted the connection, the auth config and the app. I signed in to Composio, made the client secret behind a passkey and clicked Authorize. Composio's default scopes include repo, and GitHub showed the grant as full control of private repositories.
+The GitHub attempt is done ([field notes](../data/field-notes/github.json)): seven steps, about 19 minutes of work, with the waits for me left out. The agent registered the OAuth app, saved the auth config and deleted the connection, the auth config and the app. I signed in to Composio, made the client secret behind a passkey, pasted the client ID and secret into Composio's form and clicked Authorize. Composio's default scopes include repo, and GitHub showed the grant as full control of private repositories.
 
 > **TO FILL (owner): the setup attempts at Google and Slack, with links to their field notes.**
 
