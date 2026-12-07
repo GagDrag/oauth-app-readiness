@@ -15,3 +15,6 @@
 .table-wrap th, .table-wrap td { text-align: start; padding: 0.375rem 0.5rem; border-bottom: 1px solid var(--line); white-space: nowrap; }
 .table-wrap thead th { border-bottom: 2px solid var(--ink); }
 .table-wrap tbody th { font-weight: 600; white-space: normal; min-width: 9rem; }
+/* Group headings in the library: a rule and a small muted label, kept in view when the table scrolls sideways. */
+.table-wrap th[scope='rowgroup'] { border-top: 2px solid var(--ink); padding-top: 1rem; font-size: 0.8125rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+.table-wrap th[scope='rowgroup'] span { position: sticky; inset-inline-start: 0.5rem; }
