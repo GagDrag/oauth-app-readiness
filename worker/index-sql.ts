@@ -1,8 +1,8 @@
 import { RESERVE_USD, RUNNING_MS } from './limits';
 
 // The library index reads plain columns: about one row read per guide, never the guide JSON (D1 bills rows read).
-// The columns are computed from the JSON by the guide_index view and its triggers in migrations/0003, on every write.
-export const INDEX_SQL = "SELECT slug, app, badge, difficulty, composio_status, n, m, checked_on FROM guides WHERE status = 'ready' ORDER BY slug";
+// The columns are computed from the JSON by the guide_index view and its triggers (migrations/0003, 0004), on every write.
+export const INDEX_SQL = "SELECT slug, app, badge, difficulty, composio_status, n, m, unreadable, checked_on FROM guides WHERE status = 'ready' ORDER BY slug";
 
 // One upsert of scripts/load-guides.ts, as literal SQL for wrangler d1 execute --file. The index columns follow from json (triggers in migrations/0003).
 // An unchanged file writes nothing, so updated_at (the 30-day clock) holds. An agent guide never replaces a hand-checked row, nor an agent

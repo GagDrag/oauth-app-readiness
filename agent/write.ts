@@ -70,6 +70,47 @@ export function keepNumbers(draft: GuideDraft, claims: ResearchClaim[], log: Dep
   }) as GuideDraft;
 }
 
+// A time that says nothing: a step with no known time gets '', a stage time with nothing else to say gets '' (stored as "Not found.").
+const BARE_UNKNOWN = /^\s*(unknown|not (known|found|stated|given|published)|n\/a|tbd|\?)\s*[.!]?\s*$/i;
+
+/** No bare "unknown" as a time: the page then says "unknown" once, from the band, instead of "Unknown / unknown". */
+export function plainUnknowns(draft: GuideDraft): GuideDraft {
+  type Stage = GuideDraft['tracks'][number]['stages']['own_account'];
+  const stage = (s: Stage): Stage => {
+    const text = BARE_UNKNOWN.test(s.time.text) ? '' : s.time.text.replace(/^\s*unknown\s*[:.;,-]\s+(\S)/i, (_, c: string) => c.toUpperCase());
+    return { ...s, time: { ...s.time, text } };
+  };
+  return {
+    ...draft,
+    tracks: draft.tracks.map((t) => ({ ...t, stages: { own_account: stage(t.stages.own_account), limited: stage(t.stages.limited), unlimited: stage(t.stages.unlimited) } })),
+    steps: draft.steps.map((s) => (BARE_UNKNOWN.test(s.time) ? { ...s, time: '' } : s)),
+  };
+}
+
+// What a step may not name for each Composio status: a managed app where there is none, Composio's toolkit page where
+// the toolkit has no OAuth app of yours (no_app), and anything on Composio for an app that is not in it.
+const MANAGED = /managed (oauth )?app|composio-managed|managed oauth/i;
+const RULED_OUT: Record<Status, RegExp | undefined> = {
+  managed: undefined,
+  managed_caveat: undefined,
+  own_app_needed: MANAGED,
+  no_app: /managed (oauth )?app|composio-managed|managed oauth|toolkit page/i,
+  not_in_composio: /composio|toolkit page|auth config|managed (oauth )?app/i,
+};
+
+/** Drops the step sentences that name what the app's Composio status rules out, and a step left with none. */
+export function fitComposio(draft: GuideDraft, status: Status, log: Deps['log']): GuideDraft {
+  const ruled = RULED_OUT[status];
+  if (!ruled) return draft;
+  const steps = draft.steps.flatMap((s) => {
+    if (!ruled.test(s.claim.text)) return [s];
+    const text = s.claim.text.split(/(?<=[.!?])\s+/).filter((x) => !ruled.test(x)).join(' ').trim();
+    log('step does not fit the Composio status, dropped what does not', { status, from: s.claim.text, to: text });
+    return text ? [{ ...s, claim: { ...s.claim, text } }] : [];
+  });
+  return { ...draft, steps };
+}
+
 export async function writeDraft(input: WriteInput, deps: Deps): Promise<{ draft: GuideDraft; costUsd: number }> {
   const content = JSON.stringify({
     app: input.app,
@@ -122,7 +163,7 @@ export async function writeDraft(input: WriteInput, deps: Deps): Promise<{ draft
         throw new RunError(FAILED, true);
       }
       return {
-        draft: keepNumbers(parsed.data, input.claims, deps.log),
+        draft: fitComposio(plainUnknowns(keepNumbers(parsed.data, input.claims, deps.log)), input.composio_status, deps.log),
         costUsd: cost,
       };
     }

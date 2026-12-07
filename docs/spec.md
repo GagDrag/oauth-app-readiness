@@ -136,7 +136,7 @@ Both Sonnet calls send `fallbacks: "default"` with the server-side fallback beta
 | Route | Behaviour |
 |---|---|
 | `GET /api/status` | `{ok, generation: "open" | "paused", reason, turnstile_site_key}` |
-| `GET /api/guides` | Index rows: slug, app, badge, difficulty of track 1, composio_status, verified share, checked_on |
+| `GET /api/guides` | Index rows: slug, app, badge, difficulty of track 1, composio_status, verified share, unreadable (claims that could not be re-checked because their pages could not be read), checked_on |
 | `GET /api/guides/:slug` | Guide JSON, or 404 |
 | `POST /api/generate` `{query, turnstile}` | Fresh cached guide → 200 `{slug, cached: true}`. Slug running → 409 `{slug}` (client polls the guide route every 5 s). Otherwise checks, then `text/event-stream`. |
 

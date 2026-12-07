@@ -47,7 +47,7 @@ export function toMarkdown(guide: Guide): string {
     '',
     ...list('Cost', body.cost.map(claim)),
     ...stageOrder.flatMap((k) =>
-      list(`Steps: ${STAGE_LABEL[k]}`, body.steps.filter((s) => s.stage === k).map((s) => `${ACTOR_LABEL[s.actor]}, ${s.time}: ${claim(s.claim)}`)),
+      list(`Steps: ${STAGE_LABEL[k]}`, body.steps.filter((s) => s.stage === k).map((s) => `${[ACTOR_LABEL[s.actor], s.time].filter(Boolean).join(', ')}: ${claim(s.claim)}`)),
     ),
     ...list('Requirements', body.requirements.map((r) => `${r.item} (${NEED_LABEL[r.need]}): ${claim(r.claim)}`)),
     ...list('Customer-side approval', body.customer_approval.map(claim)),
