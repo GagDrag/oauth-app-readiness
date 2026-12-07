@@ -18,9 +18,9 @@ Before an agent builder's users can connect an app such as Gmail, the builder ma
 | Any app, researched live into a shareable guide | "App name or URL" on the home page; each guide has its own link |
 | How hard, how long, requirements, agent or you | The verdict card (difficulty, three stages with time bands, cost); each step says "Agent can do", "You must do" or "Wait" |
 | What to do when blocked | Each guide's Blockers section, and the customer-side approvals |
-| Tested, sourced or uncertain | An evidence level on every claim, set by code; a verifier re-reads the sources ([/method](https://oauth-app-readiness.ojassuniljoshi.workers.dev/method)). No claim is "Tested by us" yet |
-| A sample checked against real sources | [/report](https://oauth-app-readiness.ojassuniljoshi.workers.dev/report): 625 logged hand-checks, 241 confirmed, 373 corrected, 11 could not be verified |
-| Agents attempting the setup | GitHub: an agent registered the OAuth app, saved Composio's auth config and deleted everything after; I signed in, made the client secret, pasted the client ID and secret into Composio's form and clicked Authorize. It took about 19 minutes of work, with the waits for me left out ([field notes](data/field-notes/github.json)). **TO FILL (owner): Google and Slack.** |
+| Tested, sourced or uncertain | An evidence level on every claim, set by code; a verifier re-reads the sources ([/method](https://oauth-app-readiness.ojassuniljoshi.workers.dev/method)). 12 claims in the GitHub guide are "Tested by us", from a real setup attempt |
+| A sample checked against real sources | [/report](https://oauth-app-readiness.ojassuniljoshi.workers.dev/report): 621 logged hand-checks, 234 confirmed, 376 corrected, 11 could not be verified |
+| Agents attempting the setup | GitHub: the agent registered the OAuth app, saved Composio's auth config, started the test connection and deleted everything after. By our rule it does not sign in or handle secrets, so I signed in, made the client secret, pasted the client ID and secret into Composio's form and clicked Authorize. It took about 14 minutes from the Composio form to an active test connection, 19 with the sign-in and cleanup, waits for me left out ([field notes](data/field-notes/github.json)). **TO FILL (owner): Google and Slack.** |
 | Thoughtful use of agents | [How I used agents](#how-i-used-agents) |
 | A focused scope, and why | A guide for deciding, not a click-by-click walkthrough ([ADR 0001](docs/adr/0001-decision-guide-not-walkthrough.md)) |
 | Repo, short README, no credentials | This file; [scripts/secret-scan.sh](scripts/secret-scan.sh) |
@@ -36,7 +36,7 @@ Before an agent builder's users can connect an app such as Gmail, the builder ma
 
 ## Where it stands
 
-Agents I directed checked the 13 hand-checked guides against their sources; the verifier confirms 463 of their 644 sourced claims.
+Agents I directed checked the 13 hand-checked guides against their sources; the verifier confirms 459 of their 641 sourced claims.
 
 The 87 drafts came from one batch run of main's agent as of eval run 3, unedited: 87 of 87 written for 16.11 USD, a median of 0.17 USD and 39 s each to the end of the verifier ([t17.md](docs/measurements/t17.md)). After a fix to its quote check, the verifier re-checked the 320 claims it had marked "could not re-check": 1,437 of the drafts' 2,218 sourced claims are now confirmed, a median of 70.4% per draft, with 16 drafts under half. A low share often means a page the verifier cannot read, or a claim citing the wrong page.
 
@@ -69,7 +69,7 @@ What reviews caught and missed, and other decisions: [docs/how-i-used-agents.md]
 ## Limits
 
 - 16 drafts have under half their claims confirmed; Vercel's 28 cite one page that does not hold them.
-- No claim on the live site is "Tested by us" yet. The GitHub attempt's field notes and its "Tested by us" claims are in [pull request #56](https://github.com/GagDrag/oauth-app-readiness/pull/56), not merged. **TO FILL (owner): Tested by us, after #56 merges and after Google and Slack.**
+- Only the GitHub guide has "Tested by us" claims (12, from one setup attempt). **TO FILL (owner): Tested by us, after Google and Slack.**
 - The number guard checks numbers only.
 - Pages that need JavaScript or block bots are often unreadable (Xero: 25 of 62 confirmed).
 - 10 runs per IP a day, failures included. A failed run still costs money (0.24 to 0.34 USD seen so far), and the page does not show what it cost.
