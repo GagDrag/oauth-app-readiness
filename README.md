@@ -59,7 +59,7 @@ The verifier runs after the guide is on screen ([agent/verify.ts](agent/verify.t
 
 "Tested by us" comes only from real setup attempts at GitHub, Slack and Google Cloud: create the OAuth app, create the Composio auth config, make one test connection, time each step, stop before any review submission, then delete everything ([spec section 11](docs/spec.md), [ADR 0005](docs/adr/0005-real-setup-attempts-on-three-portals.md)). No guide has a field note yet, so no claim says "Tested by us" today.
 
-Not done yet: the three setup attempts and their field notes, because they need me logged in at each portal; planned for [date].
+Not done yet: the three setup attempts and their field notes, because they need me logged in at each portal; planned for 7 Dec 2026.
 
 ## Decisions that mattered
 
@@ -122,7 +122,7 @@ Both rounds raised cost to the limit for a gain I could not tell from noise, and
 I built this with a team of Claude Code agents in Orca. I set the rules: how much money each step may spend, what goes public, the product calls and the quality bar. I decided every question the master agent brought me. Inside those rules the master agent ruled on review findings and did the final test-merge.
 
 - The master session writes no code. It writes specs, answers workers' questions, brings me the questions that need my call, and is the last check before a merge.
-- Builders work each on its own branch and worktree, under a written spec and a ticket ([docs/agents/specs/](docs/agents/specs/), 37 specs; [docs/tickets/](docs/tickets/)). Each spec that spends API money sets a cap.
+- Builders work each on its own branch and worktree, under a written spec and a ticket ([docs/agents/specs/](docs/agents/specs/), 41 specs; [docs/tickets/](docs/tickets/)). Each spec that spends API money sets a cap.
 - Every pull request gets an independent reviewer: a fresh agent that did not write the code, told to try to make it lie, to run the tests, to break new rules on purpose and see a test fail, and to make no API calls ([an example spec](docs/agents/specs/ae-review-pr16.md)).
 - Research workers found the provider facts, and an independent checker re-opened the riskiest claims.
 
@@ -149,8 +149,8 @@ What did not work:
 - Xero's docs probably need JavaScript, so the research and the verifier can read them only sometimes.
 - Time to guide was measured in Node, not in a browser.
 - Guides are a snapshot dated by their "checked" date. Provider rules change.
-- Not done yet: the batch of 87 agent-generated guides, because ADR 0003 holds it until the eval passes; planned for [date].
-- Not done yet: the red-team round on the live generation flow, because it waits on the final agent; planned for [date].
+- Not run: the batch of 87 agent-generated guides. ADR 0003 holds it until the eval passes, and the eval has not passed.
+- Not done yet: the red-team round (about 20 unfamiliar apps through the live flow); planned for 7 Dec 2026.
 - Next: make citations checkable in code, a short exact quote per claim kept only when code finds it on a page the run read ([PR #30](https://github.com/GagDrag/oauth-app-readiness/pull/30), open). Then a cheaper, deeper research call measured on the same apps, and the batch only if the eval passes.
 
 ## Dev
@@ -196,4 +196,4 @@ npx tsx --env-file=.dev.vars eval/run.ts --max-usd 4
 npx tsx scripts/build-report.ts   # rebuilds data/report.json from every run in eval/results
 ```
 
-Not done yet: the final test table (unit, browser, eval) at submission, because it is taken from the commit that ships; planned for [date].
+Not done yet: the final test table (unit, browser, eval); planned for 8 Dec 2026, from the commit that ships.
