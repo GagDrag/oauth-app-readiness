@@ -105,7 +105,7 @@ Deploy the function prebuilt (`npm run build:fn`, then `npx vercel deploy --preb
 | Browser suite, deployed site | 86 passed, 20 skipped, 0 failed (5.9 min). 20 skipped: 14 tests that run at one viewport only, and the 3 specs that spend money or need a redeploy (5, 6, 7, which need `E2E_LIVE=1`) | `npm run e2e` from d747bd0 against the live site ([docs/e2e.md](docs/e2e.md)) |
 | Eval, newest run (run 5, the live agent) | Fail: 7 of 9 checks pass. Stage bands 31 of 38 (need 32), key facts 23 of 65 (need 46). The agent does not meet my own bar | [/report](https://oauth-app-readiness.ojassuniljoshi.workers.dev/report), [data/report.json](data/report.json) |
 | Red-team, 10 apps from outside every list | 8 of 10 got a guide at the first try, 9 after one "Try again" | [docs/redteam.md](docs/redteam.md) |
-| Fresh clone | Pass: clone to a running site in about 2.2 minutes, at 5133a56. To be re-run from the final commit | [docs/fresh-clone.md](docs/fresh-clone.md) |
-| Secret scan | Clean | `bash scripts/secret-scan.sh` at d747bd0 |
+| Fresh clone | Pass: clone to a running site in about 1.5 minutes of commands, at 74b3e02 (7 December 2026); the first pass was 2.2 minutes at 5133a56 | [docs/fresh-clone.md](docs/fresh-clone.md) |
+| Secret scan | Clean: the working tree and all 280 commits on origin | `bash scripts/secret-scan.sh` at 74b3e02, history scan in [docs/fresh-clone.md](docs/fresh-clone.md) |
 
-> **TO FILL (owner): re-run the fresh-clone test from the final commit.**
+Fresh-clone test and full-history secret scan re-run from commit 74b3e02: [docs/fresh-clone.md](docs/fresh-clone.md).
