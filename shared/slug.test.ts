@@ -89,9 +89,11 @@ describe('didYouMean', () => {
   // Twitter are one app under the library's name and the toolkit's.
   it('known names do not suggest each other, except the defended pairs', () => {
     const hand = readdirSync('data/guides').map((f) => (JSON.parse(readFileSync('data/guides/' + f, 'utf8')) as { meta: { app: string } }).meta.app);
-    const names = [...new Set([...hand, ...list.map((e) => e.app), ...TOOLKIT_NAMES])];
+    const library = [...hand, ...list.map((e) => e.app)]; // flagged as library, as the pages pass them, so the tie-break runs
+    const names = [...new Set([...library, ...TOOLKIT_NAMES])];
+    const other = (n: string) => (o: string) => o.toLowerCase().replace(/[^a-z0-9]/g, '') !== n.toLowerCase().replace(/[^a-z0-9]/g, '');
     const pairs = names
-      .map((n) => [n, nearest(n, [], names.filter((o) => o.toLowerCase().replace(/[^a-z0-9]/g, '') !== n.toLowerCase().replace(/[^a-z0-9]/g, '')))])
+      .map((n) => [n, nearest(n, library.filter(other(n)), TOOLKIT_NAMES.filter(other(n)))])
       .filter(([, s]) => s)
       .map(([n, s]) => n + ' -> ' + s);
     expect(pairs.sort()).toEqual(['Canva -> Canvas', 'Canvas -> Canva', 'Frameo MCP -> Framer MCP', 'Framer MCP -> Frameo MCP', 'Plaid MCP -> Plain MCP', 'Plain MCP -> Plaid MCP', 'Search1API MCP -> SearchAPI MCP', 'SearchAPI MCP -> Search1API MCP', 'Twitter -> X (Twitter)', 'X (Twitter) -> Twitter']);

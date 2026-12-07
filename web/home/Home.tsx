@@ -1,12 +1,12 @@
 // Home (spec section 8): one input with Turnstile, the generation status, and the library index with two filters.
-import { useEffect, useState, type FormEvent } from 'react';
+import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { Link, useNavigate } from 'react-router';
 import list from '../../data/batch/list.json';
 import type { Status } from '../../shared/guide';
-import { didYouMean, normalise } from '../../shared/slug';
+import { normalise } from '../../shared/slug';
 import { DIFFICULTY_LABEL, STATUS_LABEL } from '../lib/labels';
 import Turnstile, { type CheckState } from '../live/Turnstile';
-import { filterIndex, libraryMatch, mergeIndex, scopeLine, verifiedNote, type GuideRow, type IndexRow, type ListEntry } from './index';
+import { filterIndex, libraryMatch, mergeIndex, scopeLine, typo, verifiedNote, type GuideRow, type IndexRow, type ListEntry } from './index';
 import './home.css';
 
 // The three parts of the library, in the order mergeIndex sorts them.
@@ -30,6 +30,7 @@ export default function Home() {
   const [hint, setHint] = useState('');
   const [ask, setAsk] = useState<{ typed: string; name: string } | null>(null); // "Did you mean Patreon?"
   const [kept, setKept] = useState(''); // a name the user chose to keep as typed
+  const input = useRef<HTMLInputElement>(null);
   const [check, setCheck] = useState<CheckState>('pending');
   const [filter, setFilter] = useState<Filter>({ difficulty: '', status: '' });
 
@@ -63,7 +64,7 @@ export default function Home() {
     const named = normalise(q);
     if ('error' in named) return setHint(named.error);
     // A near miss of a known name asks first, before the bot check and any spend ("Patreoen" ran and saved a guide).
-    const name = !keep && didYouMean(q, rows?.map((r) => r.app) ?? []);
+    const name = !keep && typo(q);
     setAsk(name ? { typed: q, name } : null);
     if (name) return setHint(`Did you mean ${name}?`);
     if (statusFailed) return setHint('The bot check did not load, so new guides cannot start. Reload the page to try again.');
@@ -92,7 +93,7 @@ export default function Home() {
       <form className="ask" role="search" onSubmit={submit}>
         <label htmlFor="q">App name or URL</label>
         <div className="ask-row">
-          <input id="q" name="q" type="text" maxLength={100} autoComplete="off" spellCheck={false} aria-describedby="q-help" value={query} onChange={(e) => { setQuery(e.target.value); setHint(''); setAsk(null); }} />
+          <input ref={input} id="q" name="q" type="text" maxLength={100} autoComplete="off" spellCheck={false} aria-describedby="q-help" value={query} onChange={(e) => { setQuery(e.target.value); setHint(''); setAsk(null); }} />
           <button type="submit" className="btn btn-primary">
             Get the guide
           </button>
@@ -105,10 +106,10 @@ export default function Home() {
         </p>
         {ask && (
           <div className="ask-row">
-            <button type="button" className="btn btn-primary" onClick={() => { setQuery(ask.name); start(ask.name); }}>
+            <button type="button" className="btn btn-primary" onClick={() => { setQuery(ask.name); input.current?.focus(); start(ask.name); }}>
               Yes, {ask.name}
             </button>
-            <button type="button" className="btn" onClick={() => { setKept(ask.typed); start(ask.typed, true); }}>
+            <button type="button" className="btn" onClick={() => { setKept(ask.typed); input.current?.focus(); start(ask.typed, true); }}>
               Keep “{ask.typed}”
             </button>
           </div>
@@ -211,7 +212,7 @@ export default function Home() {
             </table>
           </div>
         )}
-        {rows && shown.length === 0 && query.trim() && (
+        {rows && shown.length === 0 && query.trim() && !ask && (
           <p className="empty">
             {filter.difficulty || filter.status
               ? `No app matches “${query.trim()}” with these filters. Set both filters to Any to search every app.`

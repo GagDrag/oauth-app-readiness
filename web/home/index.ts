@@ -1,6 +1,7 @@
 // The library index: guides from GET /api/guides merged with the batch list (spec section 9).
+import batch from '../../data/batch/list.json';
 import type { Guide, Status } from '../../shared/guide';
-import { normalise } from '../../shared/slug';
+import { didYouMean, normalise } from '../../shared/slug';
 import { BADGE_LABEL } from '../lib/labels';
 
 type Difficulty = Guide['body']['tracks'][number]['difficulty'];
@@ -94,3 +95,28 @@ export function libraryMatch(rows: IndexRow[], query: string): IndexRow | undefi
   return rows.find((r) => r.verified && (r.slug === slug || [r.slug, r.app.toLowerCase(), r.app.replace(/\s*\(.*\)\s*$/, '').toLowerCase()].includes(q)));
 }
 
+
+/** The hand-checked guides in data/guides (index.test.ts keeps this in step with the files). */
+export const HAND_CHECKED = [
+  { slug: 'github', app: 'GitHub' },
+  { slug: 'gmail', app: 'Gmail (Google)' },
+  { slug: 'hubspot', app: 'HubSpot' },
+  { slug: 'instagram', app: 'Instagram and Facebook Login (Meta)' },
+  { slug: 'jira', app: 'Atlassian (Jira and Confluence)' },
+  { slug: 'linear', app: 'Linear' },
+  { slug: 'linkedin', app: 'LinkedIn' },
+  { slug: 'notion', app: 'Notion' },
+  { slug: 'shopify', app: 'Shopify' },
+  { slug: 'slack', app: 'Slack' },
+  { slug: 'twitter', app: 'X (Twitter)' },
+  { slug: 'xero', app: 'Xero' },
+  { slug: 'zoom', app: 'Zoom' },
+];
+/** The library names "Did you mean" may suggest: the hand-checked guides and the batch list, both in the bundle. Never a
+ * guide from a live run: a run kept as "Patreoen" must not make a correctly typed "Patreon" look like a typo. */
+export const KNOWN = [...HAND_CHECKED, ...(batch as ListEntry[]).map(({ slug, app }) => ({ slug, app }))];
+/** "Did you mean …?" for the typed text, from KNOWN and the Composio toolkit snapshot. */
+export const typo = (q: string) => didYouMean(q, KNOWN.map((k) => k.app));
+/** The library guide a suggested name opens, by app name or by the slug the Worker gives it ("Twitter" opens X (Twitter));
+ * undefined for a name only in the toolkit snapshot. */
+export const knownSlug = (name: string) => KNOWN.find((k) => k.app === name || k.slug === slugOf(name))?.slug;

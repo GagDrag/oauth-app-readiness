@@ -3,11 +3,9 @@
 import { useEffect, useReducer, useRef, useState, type CSSProperties } from 'react';
 import { Link, useLocation, useNavigate, useSearchParams } from 'react-router';
 import type { RunEvent } from '../../shared/events';
-import list from '../../data/batch/list.json';
 import type { Guide } from '../../shared/guide';
-import { didYouMean } from '../../shared/slug';
 import GuideView from '../guide/GuideView';
-import { libraryMatch, mergeIndex, type GuideRow, type IndexRow, type ListEntry } from '../home/index';
+import { knownSlug, typo } from '../home/index';
 import { labelOf, READ_FAILED_LABEL, SECTION_LABEL, shareText, STATUS_LABEL } from '../lib/labels';
 import { isHttp } from '../lib/text';
 import { applyEvent, initialState, type TimelineEvent } from './applyEvent';
@@ -119,10 +117,10 @@ export default function Live() {
   const started = useRef('');
   // A direct visit (/new?q=Patreoen) asks "Did you mean Patreon?" before the bot check, as home does; home has asked already.
   const [kept, setKept] = useState(() => ((location.state as { asked?: boolean } | null)?.asked ? query : ''));
-  const [rows, setRows] = useState<IndexRow[] | null>(null);
-  const asking = !!query && kept !== query;
-  const suggestion = asking && rows ? didYouMean(query, rows.map((r) => r.app)) : undefined;
-  const ready = !asking || (!!rows && !suggestion);
+  // The names are in the bundle, so the question needs no request and the bot check waits for nothing else.
+  const suggestion = query && kept !== query ? typo(query) : undefined;
+  const ready = !suggestion;
+  const heading = useRef<HTMLHeadingElement>(null);
 
   useEffect(() => {
     // Forget the router state so a reload does not resend a spent token.
@@ -133,14 +131,6 @@ export default function Live() {
       // Without the status there is no bot check, and a run would be refused with 403.
       .catch(() => setNotice({ message: 'The bot check did not load. Reload the page to try again.', retry: false }));
   }, []);
-
-  useEffect(() => {
-    if (!asking || rows) return;
-    fetch('/api/guides')
-      .then((r) => (r.ok ? (r.json() as Promise<GuideRow[]>) : Promise.reject(new Error(String(r.status)))))
-      .then((guides) => setRows(mergeIndex(guides, list as ListEntry[])))
-      .catch(() => setRows(mergeIndex([], list as ListEntry[]))); // the batch list and the toolkits still catch a typo
-  }, [asking, rows]);
 
   useEffect(() => {
     if (!query || !ready || siteKey === null || (siteKey && !token)) return;
@@ -231,9 +221,11 @@ export default function Live() {
   const failed = notice ?? (state.error ? { message: state.error.message, retry: state.error.retryable } : null);
   const permalink = state.done ? `/g/${state.done.slug}` : '';
   // A library guide opens at once and costs nothing; any other name starts over with that name.
+  // Focus goes to the h1 before the buttons go, so it never falls to the page body.
   const pick = (name: string) => {
-    const match = rows && libraryMatch(rows, name);
-    navigate(match ? `/g/${match.slug}` : `/new?q=${encodeURIComponent(name)}`, { replace: true });
+    const slug = knownSlug(name);
+    heading.current?.focus();
+    navigate(slug ? `/g/${slug}` : `/new?q=${encodeURIComponent(name)}`, { replace: true });
   };
   const copyLink = async () => {
     try {
@@ -246,7 +238,11 @@ export default function Live() {
 
   return (
     <div className="live">
-      {!state.guide && <h1>{failed || suggestion ? 'Guide for' : 'Generating a guide for'} {app}</h1>}
+      {!state.guide && (
+        <h1 ref={heading} tabIndex={-1}>
+          {failed || suggestion ? 'Guide for' : 'Generating a guide for'} {app}
+        </h1>
+      )}
       <p className="visually-hidden" aria-live="polite">
         {announce}
       </p>
@@ -272,7 +268,7 @@ export default function Live() {
           <button type="button" className="btn btn-primary" onClick={() => pick(suggestion)}>
             Yes, {suggestion}
           </button>{' '}
-          <button type="button" className="btn" onClick={() => setKept(query)}>
+          <button type="button" className="btn" onClick={() => { heading.current?.focus(); setKept(query); }}>
             Keep “{query}”
           </button>
         </div>
