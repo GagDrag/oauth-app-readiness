@@ -18,9 +18,9 @@ Before an agent builder's users can connect an app such as Gmail, the builder ma
 | Any app, researched live into a shareable guide | "App name or URL" on the home page; each guide has its own link |
 | How hard, how long, requirements, agent or you | The verdict card (difficulty, three stages with time bands, cost); each step says "Agent can do", "You must do" or "Wait" |
 | What to do when blocked | Each guide's Blockers section, and the customer-side approvals |
-| Tested, sourced or uncertain | An evidence level on every claim, set by code; a verifier re-reads the sources ([/method](https://oauth-app-readiness.ojassuniljoshi.workers.dev/method)). No claim is "Tested by us" yet |
-| A sample checked against real sources | [/report](https://oauth-app-readiness.ojassuniljoshi.workers.dev/report): 612 logged hand-checks, 232 confirmed, 369 corrected, 11 could not be verified |
-| Agents attempting the setup | **TO FILL (owner): setup attempts at GitHub, Google and Slack.** Not done yet |
+| Tested, sourced or uncertain | An evidence level on every claim, set by code; a verifier re-reads the sources ([/method](https://oauth-app-readiness.ojassuniljoshi.workers.dev/method)). 12 claims in the GitHub guide are "Tested by us", from a real setup attempt |
+| A sample checked against real sources | [/report](https://oauth-app-readiness.ojassuniljoshi.workers.dev/report): 621 logged hand-checks, 234 confirmed, 376 corrected, 11 could not be verified |
+| Agents attempting the setup | GitHub: the agent registered the OAuth app, saved Composio's auth config, started the test connection and deleted everything after. By our rule it does not sign in or handle secrets, so I signed in, made the client secret, pasted the client ID and secret into Composio's form and clicked Authorize. It took about 14 minutes from the Composio form to an active test connection, 19 with the sign-in and cleanup, waits for me left out ([field notes](data/field-notes/github.json)). **TO FILL (owner): Google and Slack.** |
 | Thoughtful use of agents | [How I used agents](#how-i-used-agents) |
 | A focused scope, and why | A guide for deciding, not a click-by-click walkthrough ([ADR 0001](docs/adr/0001-decision-guide-not-walkthrough.md)) |
 | Repo, short README, no credentials | This file; [scripts/secret-scan.sh](scripts/secret-scan.sh) |
@@ -36,7 +36,7 @@ Before an agent builder's users can connect an app such as Gmail, the builder ma
 
 ## Where it stands
 
-Agents I directed checked the 13 hand-checked guides against their sources; the verifier confirms 463 of their 644 sourced claims.
+Agents I directed checked the 13 hand-checked guides against their sources; the verifier confirms 459 of their 641 sourced claims.
 
 The 87 drafts came from one batch run of main's agent as of eval run 3, unedited: 87 of 87 written for 16.11 USD, a median of 0.17 USD and 39 s each to the end of the verifier ([t17.md](docs/measurements/t17.md)). After a fix to its quote check, the verifier re-checked the 320 claims it had marked "could not re-check": 1,437 of the drafts' 2,218 sourced claims are now confirmed, a median of 70.4% per draft, with 16 drafts under half. A low share often means a page the verifier cannot read, or a claim citing the wrong page.
 
@@ -52,9 +52,9 @@ My merge rule for the hybrid asked for at least run 3's 27 key facts. On the sam
 
 ## How I used agents
 
-I designed and ran this project. I chose the problem framing, the evidence levels, the eval bar and the spend limits, and I decided the product questions that changed the result. A team of Claude Code agents did the research, code and checks, working from written specs: I approved the product spec, the tickets and the working rules; inside those, an orchestrating agent wrote each worker's brief from my instructions and ruled on smaller questions, and one of its rulings was wrong (see [docs/how-i-used-agents.md](docs/how-i-used-agents.md)). 30 of the 48 merged pull requests had an independent reviewer agent. The other 18 were test-merged only; most were tests and docs, but they include the auth config fix to all 13 guides (#9), the writer-prompt fixes (#13), the daily-cap clamp (#31) and the 87 drafts (#44). The specs are in [docs/agents/specs/](docs/agents/specs/).
+I designed and ran this project. I chose the problem framing, the evidence levels, the eval bar and the spend limits, and I decided the product questions that changed the result. A team of Claude Code agents did the research, code and checks, working from written specs: I approved the product spec, the tickets and the working rules; inside those, an orchestrating agent wrote each worker's brief from my instructions and ruled on smaller questions, and one of its rulings was wrong (see [docs/how-i-used-agents.md](docs/how-i-used-agents.md)). Pull requests #1 to #8 each had an independent reviewer agent. From #9 to #38, 17 of 29 went in on tests alone, among them the auth config fix to all 13 guides (#9), the agent brief rules (#10, #11), the writer-prompt fixes (#13), the 360 px layout fix (#14), worker changes (#17, #23, #25) and the daily-cap clamp (#31). From #39 on, every pull request had a reviewer except the 87 drafts (#44) and the worker specs (#54, docs only). In all, 19 of the 53 merged pull requests had no reviewer and 34 had one. The drafts were checked another way. The verifier ran over all 87, and each is labelled "Agent draft, not hand-checked". A separate agent spot-checked 5 of them, 50 checks: 28 supported, 8 partly, 12 not supported and 2 contradicted. The later re-verify of 320 claims (#49) had a reviewer. The specs are in [docs/agents/specs/](docs/agents/specs/).
 
-> **TO FILL (owner): recount the merged pull requests before submission.** Today: 30 of 48 had a reviewer agent, 18 were test-merged only.
+> **TO FILL (owner): recount the merged pull requests before submission.** Today: 53 merged, 34 reviewed, 19 test-merged only, not counting this pull request.
 
 Five calls that changed the result:
 
@@ -69,7 +69,7 @@ What reviews caught and missed, and other decisions: [docs/how-i-used-agents.md]
 ## Limits
 
 - 16 drafts have under half their claims confirmed; Vercel's 28 cite one page that does not hold them.
-- **TO FILL (owner): Tested by us.** No claim has it until the setup attempts are logged.
+- Only the GitHub guide has "Tested by us" claims (12, from one setup attempt). **TO FILL (owner): Tested by us, after Google and Slack.**
 - The number guard checks numbers only.
 - Pages that need JavaScript or block bots are often unreadable (Xero: 25 of 62 confirmed).
 - 10 runs per IP a day, failures included. A failed run still costs money (0.24 to 0.34 USD seen so far), and the page does not show what it cost.
