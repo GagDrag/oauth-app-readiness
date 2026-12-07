@@ -12,11 +12,12 @@ const PARALLEL_FETCHES = 5; // a Worker opens at most 6 connections at once
 const FETCH_TIMEOUT_MS = 8_000;
 const MAX_PAGE_BYTES = 2 * 1024 * 1024;
 const MAX_PAGE_CHARS = 300_000; // bounds the CPU of the quote check
-const MAX_REDIRECTS = 2;
+const MAX_REDIRECTS = 4; // docs moved twice (old forum to new, http to https to a new path) take 3
 const MAX_REQUESTS = 20; // page fetches per run, redirects included. With 3 verifier calls (up to 9 with SDK retries) and about 15 research and writer calls, a run makes about 44 of the 50 subrequests allowed
 const EXCERPT_CHARS = 1_500;
 const MAX_PROMPT_CHARS = 300_000; // items per verifier call: about 75K tokens, under Haiku's 100K-token price step
 const FUZZY_PASS = 0.9;
+const MIN_PIECE_WORDS = 4; // a stitched quote's shorter pieces (headings, list labels) are not required on the page
 const USER_AGENT = 'oauth-app-readiness-verifier/1.0';
 const VOTES = 3; // model calls per batch: one call's verdict flips between identical runs on borderline claims
 
@@ -74,8 +75,7 @@ function toPage(raw: string, chars = MAX_PAGE_CHARS): Page {
  * Fuzzy = the best window of the page, as many words long as the quote, holding at least 90% of the quote's words.
  * index is where the best match starts in the page text (-1 when there is no word in common), used to cut the excerpt.
  */
-export function findQuote(page: string | Page, quote: string): { found: boolean; index: number } {
-  const p = typeof page === 'string' ? toPage(page) : page;
+function match(p: Page, quote: string): { found: boolean; index: number } {
   const q = flat(quote).toLowerCase();
   if (!q) return { found: false, index: -1 };
   const exact = p.lower.indexOf(q);
@@ -111,6 +111,28 @@ export function findQuote(page: string | Page, quote: string): { found: boolean;
   return { found: best / qLen >= FUZZY_PASS, index: bestAt };
 }
 
+/** A search result quotes a page as Markdown blocks and "..." cuts joined together. Its pieces, without the word cut at each "...". */
+function pieces(quote: string): string[] {
+  return quote
+    .replace(/[\p{L}\p{N}]*(?:\.{3,}|…)[\p{L}\p{N}]*/gu, '\n')
+    .split('\n')
+    .filter((s) => (s.match(WORD)?.length ?? 0) >= MIN_PIECE_WORDS);
+}
+
+/**
+ * findQuote on the whole quote; failing that, a quote stitched from several passages is found when every piece of
+ * MIN_PIECE_WORDS words or more is on the page. at: where each matched passage starts, for the excerpts.
+ */
+export function findQuote(page: string | Page, quote: string): { found: boolean; index: number; at: number[] } {
+  const p = typeof page === 'string' ? toPage(page) : page;
+  const whole = match(p, quote);
+  if (whole.found) return { ...whole, at: [whole.index] };
+  const parts = pieces(quote);
+  if (!parts.length || (parts.length === 1 && parts[0] === quote)) return { ...whole, at: [] };
+  const found = parts.map((s) => match(p, s));
+  return found.every((m) => m.found) ? { found: true, index: found[0].index, at: found.map((m) => m.index) } : { ...whole, at: [] };
+}
+
 /** Where the excerpt around a match starts and ends in the page text. */
 function window(page: string, index: number): [number, number] {
   const start = Math.max(0, Math.min(index - EXCERPT_CHARS / 2, page.length - EXCERPT_CHARS));
@@ -123,7 +145,7 @@ function excerpts(hits: { page: Page; quote: string; at: number }[]): { quotes: 
   for (const h of hits) {
     const [s, e] = window(h.page.text, h.at);
     const same = out.find((o) => o.page === h.page && s < o.span[1] && o.span[0] < e);
-    if (same) same.quotes.push(h.quote), (same.span = [Math.min(same.span[0], s), Math.max(same.span[1], e)]);
+    if (same) same.quotes.includes(h.quote) || same.quotes.push(h.quote), (same.span = [Math.min(same.span[0], s), Math.max(same.span[1], e)]);
     else out.push({ page: h.page, quotes: [h.quote], span: [s, e] });
   }
   return out.map((o) => ({ quotes: o.quotes, excerpt: o.page.text.slice(...o.span) }));
@@ -144,7 +166,13 @@ function fetchable(url: string): boolean {
 async function readCapped(res: Response): Promise<string> {
   const reader = res.body?.getReader();
   if (!reader) return '';
-  const decoder = new TextDecoder();
+  const charset = /charset=["']?([\w-]+)/i.exec(res.headers.get('content-type') ?? '')?.[1];
+  let decoder: TextDecoder;
+  try {
+    decoder = new TextDecoder(charset);
+  } catch {
+    decoder = new TextDecoder(); // a label the runtime does not know: read it as UTF-8
+  }
   let text = '';
   let bytes = 0;
   while (bytes < MAX_PAGE_BYTES) {
@@ -157,10 +185,11 @@ async function readCapped(res: Response): Promise<string> {
   return text.slice(0, MAX_PAGE_BYTES);
 }
 
-async function fetchText(url: string, fetch: Deps['fetch'], budget: { left: number }): Promise<string | null> {
+export async function fetchText(url: string, fetch: Deps['fetch'], budget: { left: number }): Promise<string | null> {
   try {
     const signal = AbortSignal.timeout(FETCH_TIMEOUT_MS); // starts now, when this fetch really starts
     let res: Response | undefined;
+    url = url.replace(/^http:/i, 'https:'); // a source cited over http is fetched over https, never in the clear
     for (let hop = 0; hop <= MAX_REDIRECTS; hop++) {
       if (!fetchable(url) || budget.left <= 0) return null;
       budget.left--;
@@ -280,7 +309,7 @@ export async function verifyGuide(
     const hits = checks.filter((c) => c.m?.found);
     if (hits.length) {
       if (full) return; // stays pending
-      const item = { id: `c${i}`, claim: claim.text, sources: excerpts(hits.map((c) => ({ page: c.page!, quote: c.s.quote, at: c.m!.index }))) };
+      const item = { id: `c${i}`, claim: claim.text, sources: excerpts(hits.flatMap((c) => c.m!.at.map((at) => ({ page: c.page!, quote: c.s.quote, at })))) };
       const size = JSON.stringify(item).length + 1;
       if (promptChars + size > MAX_PROMPT_CHARS) return void (full = true);
       promptChars += size;
