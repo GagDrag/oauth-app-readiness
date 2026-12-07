@@ -100,12 +100,13 @@ export function libraryMatch(rows: IndexRow[], query: string): IndexRow | undefi
 export const knownSlug = (name: string) => KNOWN.find((k) => k.app === name || k.slug === slugOf(name))?.slug;
 
 /** The per-IP numbers /api/status adds; an older Worker sends neither, a failed count leaves runs_left out. */
-export type RunsLeft = { runs_per_day?: number; runs_left?: number };
+export type RunsLeft = { runs_per_day?: number; runs_left?: number; generation?: string };
 
 /** The line under the search box (home and /new). The limit comes from the status, never from the page, so a lowered limit shows
- * its true number; without it the line is empty rather than a guess. */
+ * its true number; without it the line is empty rather than a guess. While generation is paused the paused notice says what is
+ * true, so the line is empty. */
 export function runsLine(s: RunsLeft | null): string {
-  if (typeof s?.runs_per_day !== 'number') return '';
+  if (typeof s?.runs_per_day !== 'number' || s.generation === 'paused') return '';
   const left = typeof s.runs_left === 'number' ? ` ${Math.max(0, s.runs_left)} left today.` : '';
-  return `You can start ${s.runs_per_day} new guides a day.${left} Library guides are free to open.`;
+  return `You can start ${s.runs_per_day} new guide${s.runs_per_day === 1 ? '' : 's'} a day.${left} Library guides are free to open.`;
 }

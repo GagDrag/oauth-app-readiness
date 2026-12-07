@@ -156,7 +156,7 @@ export default function Live() {
     fetch('/api/status')
       .then((r) => (r.ok ? (r.json() as Promise<RunsLeft>) : Promise.reject(new Error(String(r.status)))))
       .then(setRuns)
-      .catch(() => setRuns((s) => (s ? { runs_per_day: s.runs_per_day } : s)));
+      .catch(() => setRuns((s) => (s ? { runs_per_day: s.runs_per_day, generation: s.generation } : s)));
   }, [phase]);
 
   // 409: poll the guide route every 5 s and open the guide when it is ready; give up after 10 minutes.
@@ -201,6 +201,8 @@ export default function Live() {
         setBusySlug(outcome.slug);
         return setNotice({ message: MESSAGES[409], retry: false });
       case 'refused':
+        // The page reads a 503 as paused; the line stays hidden even if the status refetch fails.
+        if (outcome.status === 503) setRuns((s) => (s ? { ...s, generation: 'paused' } : s));
         return setNotice({ message: MESSAGES[outcome.status] ?? OTHER, retry: outcome.status === 403 || (outcome.status >= 500 && outcome.status !== 503) });
       case 'offline':
         return setNotice({ message: 'Could not reach the site. Check your connection and try again.', retry: true });

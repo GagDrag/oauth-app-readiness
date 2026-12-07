@@ -63,3 +63,23 @@ test('/new shows the runs left, no number during the run, and the new count afte
   expect(await noSideScroll(page)).toBe(true);
   await page.screenshot({ path: test.info().outputPath('new-runs-line.png') });
 });
+
+test('home shows no runs line while generation is paused, only the paused notice', async ({ page }) => {
+  await page.route('**/api/status', (r) => r.fulfill({ json: status({ generation: 'paused', reason: 'Live generation is paused for today because the daily budget is used up.', runs_per_day: 20, runs_left: 17 }) }));
+  await page.goto('/');
+  await expect(page.getByRole('status').filter({ hasText: 'New guides are paused' })).toBeVisible();
+  await expect(page.locator('.ask .runs-line')).toHaveText('');
+});
+
+test('/new shows no runs line after a paused refusal', async ({ page }) => {
+  let generates = 0;
+  await page.route('**/api/status', (r) => r.fulfill({ json: status({ generation: generates ? 'paused' : 'open', runs_per_day: 20, runs_left: 5 }) }));
+  await page.route('**/api/generate', (r) => {
+    generates++;
+    return r.fulfill({ status: 503, json: { error: 'paused', message: 'Live generation is paused for today because the daily budget is used up.' } });
+  });
+  await page.goto('/new?q=Harvest');
+  await expect(page.getByRole('alert')).toContainText('New guides are paused for today');
+  await expect(page.locator('.runs-line')).toHaveText('');
+  expect(generates).toBe(1);
+});

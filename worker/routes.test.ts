@@ -331,7 +331,7 @@ describe("GET /api/status: the caller's runs left today", () => {
     return { res, text: await res.text() };
   };
 
-  for (const [used, left] of [[0, 20], [3, 17], [20, 0], [25, 0]] as const)
+  for (const [used, left] of [[0, 20], [3, 17], [19, 1], [20, 0], [25, 0]] as const)
     it(`with ${used} runs today: limit 20, ${left} left, and nothing about the IP in the body`, async () => {
       addRuns(used);
       addRuns(4, 'another-ip');

@@ -144,10 +144,14 @@ describe('runsLine', () => {
   it('says the limit and what is left today, never below 0', () => {
     expect(runsLine({ runs_per_day: 20, runs_left: 17 })).toBe('You can start 20 new guides a day. 17 left today. Library guides are free to open.');
     expect(runsLine({ runs_per_day: 20, runs_left: 0 })).toBe('You can start 20 new guides a day. 0 left today. Library guides are free to open.');
-    expect(runsLine({ runs_per_day: 1, runs_left: -2 })).toBe('You can start 1 new guides a day. 0 left today. Library guides are free to open.');
+    expect(runsLine({ runs_per_day: 1, runs_left: -2 })).toBe('You can start 1 new guide a day. 0 left today. Library guides are free to open.');
   });
   it('leaves the number out when the count failed, and says nothing while the limit is unknown', () => {
     expect(runsLine({ runs_per_day: 20 })).toBe('You can start 20 new guides a day. Library guides are free to open.');
     for (const s of [null, {}, { runs_left: 3 }]) expect(runsLine(s)).toBe('');
+  });
+  it('says nothing while generation is paused, numbers or not', () => {
+    expect(runsLine({ generation: 'paused', runs_per_day: 20, runs_left: 17 })).toBe('');
+    expect(runsLine({ generation: 'open', runs_per_day: 20, runs_left: 17 })).toBe('You can start 20 new guides a day. 17 left today. Library guides are free to open.');
   });
 });
