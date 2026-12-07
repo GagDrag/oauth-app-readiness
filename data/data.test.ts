@@ -1,6 +1,6 @@
-import { readdirSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { Guide } from '../shared/guide';
+import { Guide, claimsOf } from '../shared/guide';
 import { Report } from '../shared/report';
 
 const dir = 'data/guides';
@@ -11,6 +11,19 @@ describe('data/guides', () => {
   it.each(files)('%s passes Guide and its slug matches the file name', (f) => {
     const g = Guide.parse(JSON.parse(readFileSync(`${dir}/${f}`, 'utf8')));
     expect(g.meta.slug).toBe(f.replace(/\.json$/, ''));
+  });
+  // A tested claim must rest on a real note: the guide's notes are the field-note file, and a #fn quote is that note's own words.
+  it.each(files)('%s holds the field notes of data/field-notes and quotes them word for word', (f) => {
+    const g = Guide.parse(JSON.parse(readFileSync(`${dir}/${f}`, 'utf8')));
+    const file = `data/field-notes/${f}`;
+    expect(g.meta.field_notes).toEqual(existsSync(file) ? JSON.parse(readFileSync(file, 'utf8')) : []);
+    // Newline join: a quote may not run from did into saw.
+    const notes = new Map(g.meta.field_notes.map((n) => [`#fn-${n.id}`, `${n.did}\n${n.saw}`]));
+    for (const { path, claim } of claimsOf(g))
+      for (const s of claim.sources.filter((s) => s.url.startsWith('#fn-'))) {
+        expect(notes.has(s.url), `${path} ${s.url} has no note`).toBe(true);
+        if (s.quote.trim()) expect(notes.get(s.url), `${path} ${s.url}`).toContain(s.quote);
+      }
   });
 });
 
