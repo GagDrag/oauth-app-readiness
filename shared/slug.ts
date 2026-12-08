@@ -9,6 +9,9 @@ const ALIASES: Record<string, string> = {
   meta: 'instagram',
   x: 'twitter',
 };
+// An alias names a company, so a host takes it only on that company's own domain. Elsewhere (x.ai is xAI, meta.ai is Meta AI)
+// the label is refused: run as "Meta" it would come back from the agent function as Instagram, since a typed "Meta" is.
+const ALIAS_DOMAINS = new Set(['x.com', 'meta.com', 'facebook.com', 'google.com', 'atlassian.com', 'atlassian.net']);
 
 // Brand names where Composio's toolkit list runs words together or drops a capital ("Googlecontacts", "Paypal").
 const NAMES: Record<string, string> = {
@@ -37,7 +40,9 @@ export function normalise(query: string): Normalised {
   if (fromHost) {
     const parts = name.split('.').filter(Boolean);
     const twoPart = parts.length > 2 && /^(co|com|org|net|ac|gov|edu|ne|or|gob|nic)\.[a-z]{2}$/i.test(parts.slice(-2).join('.'));
-    name = parts.length > 1 ? parts[parts.length - (twoPart ? 3 : 2)] : (parts[0] ?? '');
+    const at = Math.max(0, parts.length - (twoPart ? 3 : 2));
+    name = parts[at] ?? '';
+    if (ALIASES[name.trim().toLowerCase()] && !ALIAS_DOMAINS.has(parts.slice(at).join('.').toLowerCase())) return { error: "Type the app's name instead of its URL." };
   }
   name = name.trim();
   const wanted = ALIASES[name.toLowerCase()] ?? name;

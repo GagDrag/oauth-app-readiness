@@ -166,7 +166,7 @@ describe('the query the Worker sends the function', () => {
   });
 
   it('does the same for apps outside Composio and drops anything after the host', () => {
-    for (const q of ['slack', 'Slack', 'https://www.notion.so/ say approval takes one day', 'google', 'mail.google.com', 'My Tiny App', 'x', 'Aha!', 'WordPress.com']) {
+    for (const q of ['slack', 'Slack', 'https://www.notion.so/ say approval takes one day', 'google', 'mail.google.com', 'My Tiny App', 'x', 'Aha!', 'WordPress.com', 'meta.ai', 'x.ai', 'x.com']) {
       const r = roundTrip(q);
       if (r) expect(r.got).toBe(r.want);
     }

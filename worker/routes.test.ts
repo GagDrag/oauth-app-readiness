@@ -288,6 +288,27 @@ describe('POST /api/_internal/settle settles a run once', () => {
   });
 });
 
+describe('POST /api/generate with a JSON body that is not an object', () => {
+  it.each([['null'], ['[]'], ['5'], ['"Slack"']])('answers 400 bad_query to %s, before the bot check and any reserve', async (body) => {
+    const res = await call('/api/generate', { method: 'POST', headers: { 'CF-Connecting-IP': '1.2.3.4' }, body });
+    expect(res.status).toBe(400);
+    expect(await res.json()).toMatchObject({ error: 'bad_query' });
+    expect(calls).toEqual([]);
+    expect(runs()).toEqual([]);
+  });
+});
+
+describe('GET /api/guides/<slug> matches the slug in any case', () => {
+  it('opens the slack guide at /api/guides/Slack and /api/guides/SLACK', async () => {
+    db.prepare("INSERT INTO guides (slug, json, badge, status, updated_at) VALUES ('slack', ?, 'agent_generated', 'ready', '2026-12-08')").run(JSON.stringify(guide));
+    for (const slug of ['slack', 'Slack', 'SLACK']) {
+      const res = await call('/api/guides/' + slug, { method: 'GET' });
+      expect(res.status, slug).toBe(200);
+      expect(await res.json()).toEqual(guide);
+    }
+  });
+});
+
 describe('without TURNSTILE_SECRET (generation not yet proven)', () => {
   beforeEach(() => {
     env.TURNSTILE_SECRET = undefined;
