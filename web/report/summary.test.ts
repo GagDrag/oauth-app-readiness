@@ -101,9 +101,9 @@ describe('summarize', () => {
 });
 
 describe('headline', () => {
-  it('takes the verdict from eval_run.passed and shows date, money spent, retries and split votes', () => {
-    expect(headline(run)).toEqual({ verdict: 'Pass', fake: false, note: '', date: '2026-12-08', spent: '6.13 USD', retries: '1', splitVotes: '2', droppedVotes: '1' });
-    expect(headline({ ...run, passed: false }).verdict).toBe('Fail');
+  it('counts the checks cleared from the pass table and shows date, money spent, retries and split votes', () => {
+    expect(headline(run)).toEqual({ verdict: 'All 2 checks cleared', fake: false, note: '', date: '2026-12-08', spent: '6.13 USD', retries: '1', splitVotes: '2', droppedVotes: '1' });
+    expect(headline({ ...run, passed: false, checks: [run.checks[0], { ...run.checks[1], pass: false }] }).verdict).toBe('1 of 2 checks cleared, 1 missed');
   });
 
   it('carries the run note, such as "early round"', () => {

@@ -86,8 +86,9 @@ export default function Report() {
         </p>
       )}
       <h1>Verification report</h1>
-      {/* Context before the verdicts: whose bar this is, what the newest live-agent run shows, and what changed. Every
-          number comes from data/report.json; every Fail stays in the tables below. */}
+      {/* Context before the verdicts: whose bar this is, what the newest live-agent run shows, why the bar is not met yet, and what
+          changed. The run numbers come from data/report.json, the paragraph's from WHY_NOT_MET (pinned to its sources in summary.test.ts);
+          every Fail stays in the tables below. */}
       <section className="lead" aria-labelledby="lead-heading">
         <h2 id="lead-heading" className="visually-hidden">
           In short
@@ -148,7 +149,7 @@ export default function Report() {
         {RUNS_4_AND_5} <a href={`${REPO}docs/measurements/t27.md`}>The measurement</a>.
       </p>
       <p className="headline">
-        <strong className={head.verdict === 'Pass' ? 'verdict-true' : head.verdict === 'Fail' ? 'verdict-false' : undefined}>{head.verdict}</strong>
+        {head.verdict}
         {head.note && ` (${head.note})`}
         {report.eval_run ? '.' : ': no eval run is recorded yet.'} Report updated {report.updated_on}. Eval run date: {head.date}. Spent: {head.spent}. Retries:{' '}
         {head.retries}. Split votes: {head.splitVotes}. Dropped judge votes: {head.droppedVotes}.

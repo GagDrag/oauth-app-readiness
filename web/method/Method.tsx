@@ -47,7 +47,7 @@ export default function Method() {
         <li>
           Agent draft, not hand-checked: the live agent wrote the guide, either when someone asked for the app on this site or in a batch over the
           most-requested apps, and no person checked it against the sources. The verifier re-checked the claims it could, and the guide shows how many were
-          confirmed. The newest run of the agent cleared 7 of the 9 checks of my own eval bar, which is stricter than the brief; every run, with the checks it missed, is on <a href="/report">the report</a>.
+          confirmed. The newest run of the agent cleared 7 of the 9 checks of my own eval bar (78%), which is stricter than the brief; it missed key facts, 23 of 65 against 46 needed, and stage bands, 31 of 38 against 32 needed. Every run is on <a href="/report">the report</a>.
         </li>
       </ul>
 

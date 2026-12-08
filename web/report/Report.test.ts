@@ -22,6 +22,12 @@ describe('/report lead box', () => {
     expect(lead).toContain(`Why the bar is not fully met yet.</strong> ${WHY_NOT_MET.replace(/"/g, '&quot;').replace(/'/g, '&#x27;')}`);
     expect(lead.indexOf('The newest run cleared')).toBeLessThan(lead.indexOf('Why the bar is not fully met yet.'));
   });
+  it('heads the newest run with the checks cleared, in normal weight, not a Fail verdict', () => {
+    const head = html.match(/<p class="headline">.*?<\/p>/)![0];
+    expect(head).toMatch(/^<p class="headline">7 of 9 checks cleared, 2 missed/);
+    expect(head).not.toContain('<strong');
+    expect(head).not.toMatch(/\bFail\b/);
+  });
   it('keeps Fail in the per-check table for the two missed checks, and Pass for the rest', () => {
     expect(row('Key facts stated')).toContain('✗ Fail');
     expect(row('Stage bands agree')).toContain('✗ Fail');

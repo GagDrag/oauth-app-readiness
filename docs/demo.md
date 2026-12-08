@@ -96,7 +96,7 @@ If something goes wrong:
 
 Do: open /report. Point at the box at the top ("The bar is my own") first, then at "What checking the guides changed" below it.
 
-> First, my eval of the agent, a bar stricter than the brief. It fails: 7 of 9 checks pass, and it states 23 of 65 key facts, against 46 needed. I publish every run, failures included.
+> First, my eval of the agent, a bar stricter than the brief. The newest run cleared 7 of the 9 checks of my own bar (78%). The two it missed: key facts, 23 of 65 against 46 needed, and stage bands, 31 of 38 against 32 needed. I publish every run, failures included.
 >
 > Then the checked sample: 625 hand-checks on the 13 guides. 236 confirmed, 378 corrected, 11 could not be verified.
 

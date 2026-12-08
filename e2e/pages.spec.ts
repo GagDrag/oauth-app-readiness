@@ -205,7 +205,7 @@ test('/method loads', async ({ page }) => {
   await expect(page.getByRole('listitem').filter({ hasText: 'Hand-checked: agents, directed by a person' })).toContainText('not the same as Tested by us');
   await expect(page.getByRole('listitem').filter({ hasText: 'Agent draft, not hand-checked:' })).toContainText('no person checked it against the sources');
   await expect(page.getByRole('listitem').filter({ hasText: 'Agent draft, not hand-checked:' })).toContainText(
-    'The newest run of the agent cleared 7 of the 9 checks of my own eval bar, which is stricter than the brief; every run, with the checks it missed, is on the report.',
+    'The newest run of the agent cleared 7 of the 9 checks of my own eval bar (78%), which is stricter than the brief; it missed key facts, 23 of 65 against 46 needed, and stage bands, 31 of 38 against 32 needed. Every run is on the report.',
   );
   // Who built this, in the owner's words, and the verifier section the done banner links to.
   await expect(page.locator('h2:has-text("Who built this") + p')).toContainText('I designed and ran this project.');
