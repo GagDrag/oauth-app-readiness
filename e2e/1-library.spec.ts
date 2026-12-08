@@ -92,10 +92,10 @@ for (const [name, values] of [['Composio status', STATUS], ['Difficulty', DIFFIC
 test('the line under the title counts the guides GET /api/guides returns, and follows it', async ({ page, request }) => {
   const guides = (await (await request.get('/api/guides')).json()) as GuideRow[];
   await page.goto('/');
-  // web/home/index.ts cannot load here (it reaches a JSON import without an attribute), so the line is spelled out.
+  // web/home/index.ts cannot load here (it reaches a JSON import without an attribute), so the line is spelled out (the setup attempts are the SETUP_ATTEMPTS list there: GitHub, Google, Slack).
   const line = (g: GuideRow[]) => {
     const hand = g.filter((r) => r.badge === 'hand_checked').length;
-    return `${g.length} apps: ${hand} hand-checked guides, ${g.length - hand} agent drafts, a live agent for any other app, and a real setup attempt on GitHub.`;
+    return `${g.length} apps: ${hand} hand-checked guides, ${g.length - hand} agent drafts, a live agent for any other app, and real setup attempts on GitHub, Google and Slack.`;
   };
   await expect(page.locator('.scope')).toHaveText(line(guides));
   await expect(page.locator('.scope')).toContainText(`${guides.length} apps: ${guides.filter((g) => g.badge === 'hand_checked').length} hand-checked guides`);
