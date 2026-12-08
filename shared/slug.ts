@@ -30,7 +30,7 @@ export function normalise(query: string): Normalised {
   if (q.length > 100) return { error: 'That is too long. Use 100 characters or fewer.' };
   if (!/^[\p{L}\p{N} .\-_/:?=&#%+~]+$/u.test(q)) return { error: 'Use letters, numbers, spaces and URL characters only.' };
 
-  let name = q.replace(/^[a-z][a-z0-9+.-]*:\/\//i, '').split(/[/?#]/)[0].split(':')[0].replace(/^www\./i, '').trim(); // "https:// slack.com" is the host slack.com, as the agent function reads it
+  let name = q.replace(/^[a-z][a-z0-9+.-]*:\/\//i, '').split(/[/?#]/)[0].split(':')[0].trim().replace(/^www\./i, '').trim(); // "https:// www. slack.com" is the host slack.com, as the agent function reads it
   // A local host or an IP address is never an app, and a run for it would only spend.
   const host = name.trim().replace(/\.$/, ''); // "localhost." is localhost
   if (/(^|\.)localhost(\.localdomain)?$/i.test(host) || /^\d+(\.\d+){3}$/.test(host)) return { error: 'Type an app name or a URL.' };

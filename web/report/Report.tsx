@@ -105,7 +105,7 @@ export default function Report() {
         )}
         <p>
           <strong>What I changed after these results:</strong> agent output is labelled "Agent draft, not hand-checked" and listed under the hand-checked
-          guides (<a href={`${REPO}docs/adr/0012-batch-runs-without-the-eval-gate.md`}>the decision</a>); I traced every claim the verifier could not re-check
+          guides (<a href={`${REPO}docs/adr/0012-batch-runs-without-the-eval-gate.md`}>the decision</a>); I had an agent trace every claim the verifier could not re-check
           in the batch, {reverifyText()} (<a href={`${REPO}docs/measurements/t17-unreachable.md`}>the measurement</a>); typed citation markers are
           stripped from agent text (<a href={`${REPO}docs/redteam.md`}>the red-team report</a>).
         </p>

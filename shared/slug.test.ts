@@ -48,6 +48,8 @@ describe('normalise', () => {
     ['www.   meta.com', 'instagram'],
     ['https:// x.com', 'twitter'],
     ['https:// www.x.com', 'twitter'],
+    ['https:// www. slack.com', 'slack'],
+    ['https://   www.   slack.com', 'slack'],
   ])('reads a URL with spaces after the scheme or www. as its host: %s -> %s', (query, slug) => {
     expect(normalise(query)).toMatchObject({ slug, toolkit: slug });
   });
