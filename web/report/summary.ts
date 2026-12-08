@@ -53,13 +53,13 @@ export function summarize(report: Report) {
   return { fields, apps, failed, facts };
 }
 
-/** The headline facts of the eval run; "No data" for each when the report has no eval run. */
 /** How many checks of the bar a run cleared, from its pass table: "7 of 9 checks cleared, 2 missed", or "All 9 checks cleared". */
 const cleared = (checks: { pass: boolean }[]) => {
   const missed = checks.filter((c) => !c.pass).length;
   return missed ? `${checks.length - missed} of ${checks.length} checks cleared, ${missed} missed` : `All ${checks.length} checks cleared`;
 };
 
+/** The headline facts of the eval run; "No data" for each when the report has no eval run. */
 export function headline(run: EvalRun | undefined) {
   if (!run) return { verdict: 'Not decided yet', fake: false, note: '', date: NO_DATA, spent: NO_DATA, retries: NO_DATA, splitVotes: NO_DATA, droppedVotes: NO_DATA };
   return {
