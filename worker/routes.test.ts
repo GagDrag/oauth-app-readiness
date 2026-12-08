@@ -299,13 +299,14 @@ describe('POST /api/generate with a JSON body that is not an object', () => {
 });
 
 describe('GET /api/guides/<slug> matches the slug in any case', () => {
-  it('opens the slack guide at /api/guides/Slack and /api/guides/SLACK', async () => {
+  it('opens the slack guide at /api/guides/Slack and /api/guides/SLACK, and only the slug ignores case', async () => {
     db.prepare("INSERT INTO guides (slug, json, badge, status, updated_at) VALUES ('slack', ?, 'agent_generated', 'ready', '2026-12-08')").run(JSON.stringify(guide));
     for (const slug of ['slack', 'Slack', 'SLACK']) {
       const res = await call('/api/guides/' + slug, { method: 'GET' });
       expect(res.status, slug).toBe(200);
       expect(await res.json()).toEqual(guide);
     }
+    expect((await call('/API/GUIDES/slack', { method: 'GET' })).status).toBe(404);
   });
 });
 

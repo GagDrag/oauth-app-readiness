@@ -87,7 +87,9 @@ What reviews caught and missed, and other decisions: [docs/how-i-used-agents.md]
 - The GET routes have no rate limit of their own: each /api/status call reads up to about 60 database rows, so a script calling it nonstop could use up the free plan's 5 million rows read a day and stop all database reads until the next day; a Cloudflare rate-limit rule would be the next step.
 - Reloading the page during a run that then fails leaves the page waiting for up to 10 minutes before it says the run did not finish, because the guide route answers a failed run the same as a missing guide.
 - The per-IP limit counts each IPv6 address on its own, not the /64 network, so one IPv6 network can start more than 20 runs a day. The 10 USD daily cap still bounds spend.
-- The verifier's fetch guard checks the host name, not the address it resolves to, so a public name that points at a private address would pass it. It is not reachable today: the live verifier runs on Vercel, fetches over https only, and uses a page's text only to check quotes, never sending it back, so the final review found nothing it could reach or leak.
+- The verifier's fetch guard checks the host name, not the address it resolves to. It is not reachable today: the live verifier runs on Vercel, fetches over https only and never sends page text back.
+- A URL on a country domain of Google, Facebook, Meta, X or Atlassian, such as google.co.uk, is not matched to its guide; the site asks for the app's name.
+- A URL typed with a space after https:// or www., such as "https:// slack.com", is read as a name; the run is paid for and then not saved.
 - Guides are dated snapshots.
 
 ## Setup

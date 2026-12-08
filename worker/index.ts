@@ -15,7 +15,7 @@ export default {
 
     if (get && pathname === '/api/status') return status(request, env);
     if (get && pathname === '/api/guides') return listGuides(env);
-    const guide = pathname.match(/^\/api\/guides\/([a-z0-9_]+)$/i); // a hand-typed /g/Slack opens slack
+    const guide = pathname.match(/^\/api\/guides\/([A-Za-z0-9_]+)$/); // a hand-typed /g/Slack opens slack
     if (get && guide) return getGuide(env, guide[1].toLowerCase());
     if (request.method === 'POST' && pathname === '/api/generate') return generate(request, env);
     if (request.method === 'POST' && pathname === SETTLE_PATH) return settle(request, env);
