@@ -30,9 +30,21 @@ Specs 5 and 6 are skipped unless `E2E_LIVE=1` is set (see "What specs 5 and 6 st
 | 5 Live generation | `e2e/5-live-generation.spec.ts` | Skipped (needs `E2E_LIVE=1`) |
 | 6 Cap reached | `e2e/6-cap-reached.spec.ts` | Skipped (needs `E2E_LIVE=1` and a redeploy) |
 
+## Result, 2026-12-08, full suite at e183631 and at #72's head, two runs
+
+First run, then the re-run after one test expectation was fixed.
+
+**First run.** `npm run e2e` from a fresh clone of main at e183631 (the commit deployed to the Worker on 8 December) against the live site: **98 passed, 20 skipped, 2 failed** (6.3 min, 120 tests at the two sizes). Nothing was spent and no run was started: specs 5, 6 and 7 stayed skipped without `E2E_LIVE=1`. Specs 12 and 13 passed at both sizes.
+
+The 2 failures are one test, spec 1's "the line under the title counts the guides GET /api/guides returns, and follows it" (`e2e/1-library.spec.ts:92`), at 360 x 640 and at 1280 x 720. Re-run alone once with `npx playwright test e2e/1-library.spec.ts:92` (23 s): **2 failed** again, the same message. The test expects the line under the title to end "and a real setup attempt on GitHub." (line 98); the site says "and real setup attempts on GitHub, Google and Slack." since #67, and `web/home/index.test.ts` already has the new text. The page is right and the test was out of date.
+
+The 20 skipped are specs 5, 6 and 7 in both projects (6 tests) and one-viewport tests in the other project; this time I did not count the other 14 one by one, because the reporter lists only part of the skipped tests. The run took place while a secret scan of the history ran on the same machine.
+
+**Fix and re-run.** Pull request #72 changes line 98 of `e2e/1-library.spec.ts` (the expected sentence now ends "and real setup attempts on GitHub, Google and Slack.") and a comment beside it. No product code changed; `git grep` found no other spec or unit test that expects the old sentence (`web/home/index.test.ts` has the old wording only as the one-attempt case of `scopeLine`, which still holds). I re-ran `npm run e2e` from this pull request's worktree (main at e183631 with the one-line test change; not a fresh clone, but `npm ci` was run there) against the live site: **100 passed, 20 skipped, 0 failed** (4.7 min, the same 120 tests). Nothing failed and nothing else was touched. Nothing was spent: specs 5, 6 and 7 stayed skipped without `E2E_LIVE=1`.
+
 ## Result, 2026-12-08, spec 12 alone (with the server check)
 
-`npx playwright test e2e/12-did-you-mean.spec.ts` from main at be69447 (the same code as a50d0a0: #66 and #67 changed docs and data only) against the deployed site: **4 passed, 0 failed** (16.1 s), each of the two tests at 360 x 640 and at 1280 x 720. The direct POST without keep got the Worker's 400 `did_you_mean`, so nothing was spent. **Full suite re-run at the final commit: TO FILL.**
+`npx playwright test e2e/12-did-you-mean.spec.ts` from main at be69447 (the same code as a50d0a0: #66 and #67 changed docs and data only) against the deployed site: **4 passed, 0 failed** (16.1 s), each of the two tests at 360 x 640 and at 1280 x 720. The direct POST without keep got the Worker's 400 `did_you_mean`, so nothing was spent. The full suite at the final commit is the section above.
 
 ## Manual check, 2026-12-08, per-IP limit (spec 7 by hand)
 
