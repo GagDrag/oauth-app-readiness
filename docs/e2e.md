@@ -30,7 +30,7 @@ Specs 5 and 6 are skipped unless `E2E_LIVE=1` is set (see "What specs 5 and 6 st
 | 5 Live generation | `e2e/5-live-generation.spec.ts` | Skipped (needs `E2E_LIVE=1`) |
 | 6 Cap reached | `e2e/6-cap-reached.spec.ts` | Skipped (needs `E2E_LIVE=1` and a redeploy) |
 
-## Result, 2026-12-08, full suite at the final commit (e183631), two runs
+## Result, 2026-12-08, full suite at e183631 and at #72's head, two runs
 
 First run, then the re-run after one test expectation was fixed.
 
