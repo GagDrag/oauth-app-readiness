@@ -40,6 +40,22 @@ describe('normalise', () => {
     expect(normalise('Meta AI')).toEqual({ slug: 'meta_ai', app: 'Meta AI', toolkit: '' });
   });
 
+  // "https:// slack.com" was read as the name "slack.com" (slug slack_com), which the agent function reads as a host (slack): paid for, then refused at settle.
+  it.each([
+    ['https:// slack.com', 'slack'],
+    ['https://   slack.com', 'slack'],
+    ['www. meta.com', 'instagram'],
+    ['www.   meta.com', 'instagram'],
+    ['https:// x.com', 'twitter'],
+    ['https:// www.x.com', 'twitter'],
+  ])('reads a URL with spaces after the scheme or www. as its host: %s -> %s', (query, slug) => {
+    expect(normalise(query)).toMatchObject({ slug, toolkit: slug });
+  });
+
+  it.each([['https://\tslack.com'], ['www.\tmeta.com'], ['https://\t\tx.com']])('refuses a tab inside a URL: %s', (query) => {
+    expect(normalise(query)).toEqual({ error: 'Use letters, numbers, spaces and URL characters only.' });
+  });
+
   it('keeps an app that is not in Composio, with no toolkit', () => {
     expect(normalise('Acme CRM')).toEqual({ slug: 'acme_crm', app: 'Acme CRM', toolkit: '' });
   });

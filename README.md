@@ -89,7 +89,6 @@ What reviews caught and missed, and other decisions: [docs/how-i-used-agents.md]
 - The per-IP limit counts each IPv6 address on its own, not the /64 network, so one IPv6 network can start more than 20 runs a day. The 10 USD daily cap still bounds spend.
 - The verifier's fetch guard checks the host name, not the address it resolves to. It is not reachable today: the live verifier runs on Vercel, fetches over https only and never sends page text back.
 - A URL on a country domain of Google, Facebook, Meta, X or Atlassian, such as google.co.uk, is not matched to its guide; the site asks for the app's name.
-- A URL typed with a space after https:// or www., such as "https:// slack.com", is read as a name; the run is paid for and then not saved.
 - Guides are dated snapshots.
 
 ## Setup
