@@ -47,7 +47,7 @@ export default function Method() {
         <li>
           Agent draft, not hand-checked: the live agent wrote the guide, either when someone asked for the app on this site or in a batch over the
           most-requested apps, and no person checked it against the sources. The verifier re-checked the claims it could, and the guide shows how many were
-          confirmed. The agent does not yet meet my own eval bar, which is stricter than the brief; every run is on <a href="/report">the report</a>.
+          confirmed. The newest run of the agent cleared 7 of the 9 checks of my own eval bar, which is stricter than the brief; every run, with the checks it missed, is on <a href="/report">the report</a>.
         </li>
       </ul>
 
@@ -85,7 +85,7 @@ export default function Method() {
         </li>
         {/* Source of 87: data/batch/list.json and docs/measurements/t17.md (87 of 87 written). */}
         <li>
-          The 87 drafts from the batch went up labelled "Agent draft, not hand-checked", although the agent does not yet meet my eval bar (<a href={`${DOCS_URL}adr/0012-batch-runs-without-the-eval-gate.md`}>ADR 0012</a>).
+          The 87 drafts from the batch went up labelled "Agent draft, not hand-checked", although the agent has not yet cleared every check of my eval bar (<a href={`${DOCS_URL}adr/0012-batch-runs-without-the-eval-gate.md`}>ADR 0012</a>).
         </li>
         <li>
           Every guide with a managed app warns that moving to your own OAuth app makes every connected user reconnect: the decision is{' '}

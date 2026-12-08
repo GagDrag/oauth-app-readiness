@@ -4,7 +4,7 @@ import realReport from '../../data/report.json';
 import batchResults from '../../data/batch/results.json';
 import { readdirSync, readFileSync } from 'node:fs';
 import { Guide, verifiedShare } from '../../shared/guide';
-import { batchLine, draftLine, examples, RED_TEAM, REVERIFY, reverifyText, RUNS_4_AND_5 } from './summary';
+import { batchLine, draftLine, examples, RED_TEAM, REVERIFY, reverifyText, RUNS_4_AND_5, WHY_NOT_MET } from './summary';
 import { agentLine, cellOutcome, headline, history, isLive, LIVE_FILE, liveRun, runLine, summarize } from './summary';
 
 const row = (slug: string, field: string, expected: string, got: string, agree: boolean, scored?: boolean): EvalRow =>
@@ -166,10 +166,8 @@ describe('the summary at the top of /report', () => {
 
   it('speaks of the newest run of the live agent, with every number read from its pass table', () => {
     expect(liveRun(report)!.source).toBe(`eval/results/${LIVE_FILE}`);
-    expect(runLine(liveRun(report))).toBe(
-      'Newest run of the live agent, 2026-12-07: 2 of 3 checks pass, cost and time to guide. 1 fail: key facts (22 of 65 stated, needs at least 46 of 65).',
-    );
-    expect(runLine(report.runs![0])).toContain('3 of 3 checks pass, key facts, cost and time to guide. None fails.');
+    expect(runLine(liveRun(report))).toBe('The newest run cleared 2 of the 3 checks of my own bar (67%). The one it missed: key facts, 22 of 65 against 46 needed.');
+    expect(runLine(report.runs![0])).toBe('The newest run cleared 3 of the 3 checks of my own bar (100%). It missed none.');
     expect(runLine(undefined)).toBe('');
   });
 });
@@ -246,6 +244,34 @@ describe('typed numbers match their source documents', () => {
     covered.add(bar);
     // Run labels and the date are not measurements.
     const rest = [...s.matchAll(/\d+/g)].map((x) => x[0]).filter((x) => !covered.has(x) && !['3', '4', '5', '7', '38'].includes(x));
+    expect(rest).toEqual([]);
+  });
+
+  it('every number in WHY_NOT_MET is a phrase of t27.md, t16-round2.md or report.json', () => {
+    const t27 = doc('docs/measurements/t27.md');
+    const r2 = doc('docs/measurements/t16-round2.md');
+    const run = Report.parse(realReport).eval_run!;
+    const s = WHY_NOT_MET;
+    const pins: [RegExp, string, (...m: string[]) => string[]][] = [
+      [/guides for (\d+) apps, on screen in a median of ([\d.]+) seconds/, t27, (a, b) => [`| Median time to guide | 39.4 s | 38.0 s | ${b} s |`, `All ${a} eval apps`]],
+      [/all (\d+) checks hold/, t27, (a) => [`${a} apps that were not retried`]], // the count is pinned to report.json below
+      [/(\d+) of the (\d+) sat on a provider page the research never searched or fetched/, r2, (a, b) => [`never searched or fetched | 16 | 9 | 1 | ${a} |`, `| **${b}** |`]],
+      [/the (\d+) research calls recorded then made a median of ([\d.]+) searches and (\d+) successful fetch/, r2, (a, b, c) => [`from the ${a} recorded calls`, `Median ${b} searches and ${c} successful fetch per call`]],
+      [/on (\d+) apps stated (\d+) key facts in one run and (\d+) in the next/, t27, (a, b, c) => [`On the ${a} of run 3's apps that run 5 did not retry`, `run 5 states ${c} key facts and run 3 states ${b}`]],
+      [/on (\d+) apps, raised the key facts stated there from (\d+) to (\d+) of (\d+)/, r2, (_a, b, c, d) => ['On shopify, xero and zoom it read more', `went from ${b} to ${c} of ${d}`]],
+      [/cost ([\d.]+) to ([\d.]+) USD and (\d+) to (\d+) seconds a guide on (\d+) of them/, r2, (a, b, c, d) => [`pushed xero and zoom to ${a} to ${b} USD and ${c} to ${d} s to guide`]],
+    ];
+    const covered = new Set<string>();
+    for (const [re, src, phrases] of pins) {
+      const m = s.match(re);
+      expect(m, String(re)).not.toBeNull();
+      m!.slice(1).forEach((x) => covered.add(x));
+      for (const p of phrases(...m!.slice(1))) expect(src, p).toContain(p);
+    }
+    expect(run.checks).toHaveLength(Number(s.match(/all (\d+) checks hold/)![1]));
+    expect(run.apps).toBe(Number(s.match(/guides for (\d+) apps/)![1]));
+    // "run 2" is a run label, not a measurement.
+    const rest = [...s.matchAll(/[\d.]*\d/g)].map((x) => x[0]).filter((x) => !covered.has(x) && x !== '2');
     expect(rest).toEqual([]);
   });
 });

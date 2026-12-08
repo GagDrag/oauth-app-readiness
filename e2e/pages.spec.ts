@@ -4,7 +4,7 @@ import { expect, test } from '@playwright/test';
 import data from '../data/report.json' with { type: 'json' };
 import { Report } from '../shared/report';
 import batch from '../data/batch/results.json' with { type: 'json' };
-import { agentLine, batchLine, draftLine, examples, RUNS_4_AND_5, headline, history, liveRun, RED_TEAM, REVERIFY, runLine, summarize } from '../web/report/summary';
+import { agentLine, batchLine, draftLine, examples, RUNS_4_AND_5, headline, history, liveRun, RED_TEAM, REVERIFY, runLine, summarize, WHY_NOT_MET } from '../web/report/summary';
 
 const report = Report.parse(data);
 
@@ -62,7 +62,7 @@ const allowedNumbers = (extra: number[] = []) => {
   };
   const byOutcome = (['confirmed', 'corrected', 'could_not_verify'] as const).map((o) => report.hand_checks.filter((c) => c.outcome === o).length);
   // The typed constants' own numbers; web/report/summary.test.ts pins each one, phrase by phrase, to its source document.
-  const typed = values(JSON.stringify([RED_TEAM, RUNS_4_AND_5, REVERIFY]));
+  const typed = values(JSON.stringify([RED_TEAM, RUNS_4_AND_5, REVERIFY, WHY_NOT_MET]));
   return new Set([...values(JSON.stringify(report)), ...values(JSON.stringify(derived)), ...byOutcome, report.field_notes.length, ...typed, ...extra].flatMap((n) => [n, Math.round(n * 100) / 100]));
 };
 const madeUpNumbers = (text: string, allowed = allowedNumbers()) => values(text).filter((n) => !allowed.has(n));
@@ -205,7 +205,7 @@ test('/method loads', async ({ page }) => {
   await expect(page.getByRole('listitem').filter({ hasText: 'Hand-checked: agents, directed by a person' })).toContainText('not the same as Tested by us');
   await expect(page.getByRole('listitem').filter({ hasText: 'Agent draft, not hand-checked:' })).toContainText('no person checked it against the sources');
   await expect(page.getByRole('listitem').filter({ hasText: 'Agent draft, not hand-checked:' })).toContainText(
-    'The agent does not yet meet my own eval bar, which is stricter than the brief; every run is on the report.',
+    'The newest run of the agent cleared 7 of the 9 checks of my own eval bar, which is stricter than the brief; every run, with the checks it missed, is on the report.',
   );
   // Who built this, in the owner's words, and the verifier section the done banner links to.
   await expect(page.locator('h2:has-text("Who built this") + p')).toContainText('I designed and ran this project.');
