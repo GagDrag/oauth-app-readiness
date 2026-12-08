@@ -93,7 +93,7 @@ export default function Report() {
           In short
         </h2>
         <p>
-          <strong>The bar is our own.</strong> It is stricter than the brief, which asks for a library of guides, not a score: a run passes only when all{' '}
+          <strong>The bar is my own.</strong> It is stricter than the brief, which asks for a library of guides, not a score: a run passes only when all{' '}
           {live?.checks.length ?? 'the'} checks below hold in it.
         </p>
         {live && (
@@ -104,8 +104,8 @@ export default function Report() {
           </p>
         )}
         <p>
-          <strong>What we changed after these results:</strong> agent output is labelled "Agent draft, not hand-checked" and listed under the hand-checked
-          guides (<a href={`${REPO}docs/adr/0012-batch-runs-without-the-eval-gate.md`}>the decision</a>); we traced every claim the verifier could not re-check
+          <strong>What I changed after these results:</strong> agent output is labelled "Agent draft, not hand-checked" and listed under the hand-checked
+          guides (<a href={`${REPO}docs/adr/0012-batch-runs-without-the-eval-gate.md`}>the decision</a>); I had an agent trace every claim the verifier could not re-check
           in the batch, {reverifyText()} (<a href={`${REPO}docs/measurements/t17-unreachable.md`}>the measurement</a>); typed citation markers are
           stripped from agent text (<a href={`${REPO}docs/redteam.md`}>the red-team report</a>).
         </p>
@@ -326,7 +326,7 @@ export default function Report() {
         <h2>Hand-check log</h2>
         <p className="log-intro">
           {total} checks of claims in the {checkedGuides} hand-checked guides against their sources. Confirmed ({by('confirmed').length}): the source says it as
-          the guide did. Corrected ({by('corrected').length} of {total}): the claim was rewritten to say only what the source or our setup attempt shows, or
+          the guide did. Corrected ({by('corrected').length} of {total}): the claim was rewritten to say only what the source or my setup attempt shows, or
           its quote was fixed; each one shows its text before and after. Could not verify ({by('could_not_verify').length}): no source states
           it, or the sources disagree, so the claim stays Unverified.
         </p>

@@ -16,6 +16,48 @@ describe('normalise', () => {
     expect(normalise(query)).toMatchObject({ slug, toolkit: slug });
   });
 
+  // x.ai opened the X (Twitter) guide and meta.ai the Instagram guide: an alias names a company, so a host only takes it on that company's own domain.
+  it.each([
+    ['x.com', 'twitter'],
+    ['https://x.com/home', 'twitter'],
+    ['twitter.com', 'twitter'],
+    ['https://www.instagram.com', 'instagram'],
+    ['meta.com', 'instagram'],
+    ['facebook.com', 'instagram'],
+    ['mail.google.com', 'gmail'],
+    ['acme.atlassian.net', 'jira'],
+    ['Meta', 'instagram'],
+  ])('maps the host or name %s to %s', (query, slug) => {
+    expect(normalise(query)).toMatchObject({ slug, toolkit: slug });
+  });
+
+  it.each([['x.ai'], ['https://x.ai'], ['meta.ai'], ['https://www.meta.ai/'], ['google.co.uk']])('never maps another domain through an alias, and asks for the name: %s', (query) => {
+    expect(normalise(query)).toEqual({ error: "Type the app's name instead of its URL." });
+  });
+
+  it('runs xAI and Meta AI typed as names under their own names', () => {
+    expect(normalise('xAI')).toEqual({ slug: 'xai', app: 'xAI', toolkit: '' });
+    expect(normalise('Meta AI')).toEqual({ slug: 'meta_ai', app: 'Meta AI', toolkit: '' });
+  });
+
+  // "https:// slack.com" was read as the name "slack.com" (slug slack_com), which the agent function reads as a host (slack): paid for, then refused at settle.
+  it.each([
+    ['https:// slack.com', 'slack'],
+    ['https://   slack.com', 'slack'],
+    ['www. meta.com', 'instagram'],
+    ['www.   meta.com', 'instagram'],
+    ['https:// x.com', 'twitter'],
+    ['https:// www.x.com', 'twitter'],
+    ['https:// www. slack.com', 'slack'],
+    ['https://   www.   slack.com', 'slack'],
+  ])('reads a URL with spaces after the scheme or www. as its host: %s -> %s', (query, slug) => {
+    expect(normalise(query)).toMatchObject({ slug, toolkit: slug });
+  });
+
+  it.each([['https://\tslack.com'], ['www.\tmeta.com'], ['https://\t\tx.com']])('refuses a tab inside a URL: %s', (query) => {
+    expect(normalise(query)).toEqual({ error: 'Use letters, numbers, spaces and URL characters only.' });
+  });
+
   it('keeps an app that is not in Composio, with no toolkit', () => {
     expect(normalise('Acme CRM')).toEqual({ slug: 'acme_crm', app: 'Acme CRM', toolkit: '' });
   });

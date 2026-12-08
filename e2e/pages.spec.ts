@@ -97,12 +97,12 @@ test('/report shows the report data, or "No data", and no made-up number', async
 
   // The summary comes first and reads from the data: the newest live-agent run, through the page's own function.
   const lead = page.locator('.lead');
-  await expect(lead).toContainText('The bar is our own.');
+  await expect(lead).toContainText('The bar is my own.');
   if (liveRun(report)) await expect(lead).toContainText(runLine(liveRun(report)));
   expect(await page.locator('.lead').evaluate((el) => el.compareDocumentPosition(document.querySelector('.headline')!) & Node.DOCUMENT_POSITION_FOLLOWING)).toBeTruthy();
   if (report.runs?.[0]) await expect(page.locator('.run-agent')).toHaveText(agentLine(report.runs[0]));
   const corrected = report.hand_checks.filter((c) => c.outcome === 'corrected').length;
-  await expect(page.locator('.log-intro')).toContainText(`Corrected (${corrected} of ${report.hand_checks.length}): the claim was rewritten to say only what the source or our setup attempt shows`);
+  await expect(page.locator('.log-intro')).toContainText(`Corrected (${corrected} of ${report.hand_checks.length}): the claim was rewritten to say only what the source or my setup attempt shows`);
 
   // What checking the guides changed: the counts, three corrections with their sources, the batch and the red team.
   await expect(page.getByRole('heading', { level: 2, name: 'What checking the guides changed' })).toBeVisible();
@@ -205,7 +205,7 @@ test('/method loads', async ({ page }) => {
   await expect(page.getByRole('listitem').filter({ hasText: 'Hand-checked: agents, directed by a person' })).toContainText('not the same as Tested by us');
   await expect(page.getByRole('listitem').filter({ hasText: 'Agent draft, not hand-checked:' })).toContainText('no person checked it against the sources');
   await expect(page.getByRole('listitem').filter({ hasText: 'Agent draft, not hand-checked:' })).toContainText(
-    'The agent does not yet meet our own eval bar, which is stricter than the brief; every run is on the report.',
+    'The agent does not yet meet my own eval bar, which is stricter than the brief; every run is on the report.',
   );
   // Who built this, in the owner's words, and the verifier section the done banner links to.
   await expect(page.locator('h2:has-text("Who built this") + p')).toContainText('I designed and ran this project.');

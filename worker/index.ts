@@ -15,8 +15,8 @@ export default {
 
     if (get && pathname === '/api/status') return status(request, env);
     if (get && pathname === '/api/guides') return listGuides(env);
-    const guide = pathname.match(/^\/api\/guides\/([a-z0-9_]+)$/);
-    if (get && guide) return getGuide(env, guide[1]);
+    const guide = pathname.match(/^\/api\/guides\/([A-Za-z0-9_]+)$/); // a hand-typed /g/Slack opens slack
+    if (get && guide) return getGuide(env, guide[1].toLowerCase());
     if (request.method === 'POST' && pathname === '/api/generate') return generate(request, env);
     if (request.method === 'POST' && pathname === SETTLE_PATH) return settle(request, env);
     return json({ error: 'Not found.' }, 404);
@@ -109,7 +109,8 @@ async function check(env: Env, slug: string, ipHash: string, now: number): Promi
 }
 
 async function generate(request: Request, env: Env): Promise<Response> {
-  const body = await request.json<{ query?: unknown; turnstile?: unknown; keep?: unknown }>().catch(() => ({ query: undefined, turnstile: undefined, keep: undefined }));
+  type Body = { query?: unknown; turnstile?: unknown; keep?: unknown };
+  const body: Body = (await request.json<Body | null>().catch(() => null)) ?? {}; // the JSON body null parses without throwing
   const query = typeof body.query === 'string' ? body.query : '';
   const n = normalise(query);
   if ('error' in n) return refuse('bad_query', n.error, 400);

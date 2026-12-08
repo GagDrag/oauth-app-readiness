@@ -23,10 +23,10 @@ export default function Method() {
 
       <h2>Evidence levels</h2>
       <ul>
-        <li>Tested by us: we did it during one of our own logged setup attempts, at GitHub, Google and Slack. Only hand-checked guides can hold this level.</li>
+        <li>Tested by us: I did it, with an agent I directed, during one of my logged setup attempts, at GitHub, Google and Slack. Only hand-checked guides can hold this level.</li>
         <li>Docs say: an official provider or Composio page says so, and the guide stores the quote.</li>
         <li>Community reports: a forum thread, issue or blog post says so.</li>
-        <li>Unverified: no source we found supports it.</li>
+        <li>Unverified: no source found supports it.</li>
       </ul>
       <p>
         The live agent can give the last three levels and never Tested by us. When it cannot find something, the guide says "not found" and lists the pages it
@@ -47,7 +47,7 @@ export default function Method() {
         <li>
           Agent draft, not hand-checked: the live agent wrote the guide, either when someone asked for the app on this site or in a batch over the
           most-requested apps, and no person checked it against the sources. The verifier re-checked the claims it could, and the guide shows how many were
-          confirmed. The agent does not yet meet our own eval bar, which is stricter than the brief; every run is on <a href="/report">the report</a>.
+          confirmed. The agent does not yet meet my own eval bar, which is stricter than the brief; every run is on <a href="/report">the report</a>.
         </li>
       </ul>
 

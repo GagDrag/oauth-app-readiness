@@ -11,12 +11,12 @@ describe('Method page', () => {
     expect(html).toContain('data/handcheck/');
     expect(html).toContain('a hand-checked guide can still hold Community reports and Unverified claims');
     expect(html).toContain('It is not the same as Tested by us, which comes only from a real setup attempt.');
-    expect(html).toContain('Tested by us: we did it during one of our own logged setup attempts, at GitHub, Google and Slack.');
+    expect(html).toContain('Tested by us: I did it, with an agent I directed, during one of my logged setup attempts, at GitHub, Google and Slack.');
     expect(html).toContain('Agent draft, not hand-checked: the live agent wrote the guide');
     expect(html).toContain('and no person checked it against the sources.');
     expect(html).not.toContain('Agent-generated');
     expect(html).toContain('either when someone asked for the app on this site or in a batch over the most-requested apps');
-    expect(html).toContain('The agent does not yet meet our own eval bar, which is stricter than the brief; every run is on <a href="/report">the report</a>.');
+    expect(html).toContain('The agent does not yet meet my own eval bar, which is stricter than the brief; every run is on <a href="/report">the report</a>.');
     expect(html).not.toContain('fails our own eval');
     expect(html).toContain('The verifier re-checked the claims it could');
     expect(html).not.toContain('No person read it');
