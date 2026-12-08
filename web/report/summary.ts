@@ -53,11 +53,17 @@ export function summarize(report: Report) {
   return { fields, apps, failed, facts };
 }
 
+/** How many checks of the bar a run cleared, from its pass table: "7 of 9 checks cleared, 2 missed", or "All 9 checks cleared". */
+const cleared = (checks: { pass: boolean }[]) => {
+  const missed = checks.filter((c) => !c.pass).length;
+  return missed ? `${checks.length - missed} of ${checks.length} checks cleared, ${missed} missed` : `All ${checks.length} checks cleared`;
+};
+
 /** The headline facts of the eval run; "No data" for each when the report has no eval run. */
 export function headline(run: EvalRun | undefined) {
   if (!run) return { verdict: 'Not decided yet', fake: false, note: '', date: NO_DATA, spent: NO_DATA, retries: NO_DATA, splitVotes: NO_DATA, droppedVotes: NO_DATA };
   return {
-    verdict: run.passed ? 'Pass' : 'Fail',
+    verdict: cleared(run.checks),
     fake: run.fake,
     note: run.note ?? '',
     date: run.run_at.slice(0, 10),
@@ -93,23 +99,28 @@ const SHORT: Record<string, string> = {
 };
 const short = (check: string) => SHORT[check] ?? check.toLowerCase();
 const and = (xs: string[]) => (xs.length > 1 ? `${xs.slice(0, -1).join(', ')} and ${xs.at(-1)}` : xs.join(''));
+const WORDS = ['none', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine'];
 const head = (s: string) => s.split(/[;,]/)[0].trim(); // "27 of 65 stated; 14 partial, ..." -> "27 of 65 stated"
 
 /** The newest run of the agent the live site runs: the run the summary speaks of. */
 export const liveRun = (report: Report): RunEntry | undefined => (report.runs ?? []).find(isLive);
 
 /**
- * The newest live-agent run in one line, every number read from its pass table: how many checks pass and which, and each
- * failing check with what it got and what it needed. Empty when there is no such run.
+ * The newest live-agent run, every number read from its pass table: how many checks of the bar it cleared, then each check it
+ * missed with what it got and what it needed, the biggest miss first. Empty when there is no such run.
  */
 export function runLine(run: RunEntry | undefined): string {
   if (!run) return '';
-  const pass = run.checks.filter((c) => c.pass);
-  const fail = run.checks.filter((c) => !c.pass);
-  const failing = fail.map((c) => `${short(c.check)} (${head(c.got)}, needs ${head(c.need)})`);
+  const n = run.checks.length;
+  const pass = run.checks.filter((c) => c.pass).length;
+  const num = (s: string) => Number(s.match(/[\d.]+/)?.[0] ?? 0);
+  const fail = run.checks.filter((c) => !c.pass).sort((a, b) => Math.abs(num(b.got) - num(b.need)) - Math.abs(num(a.got) - num(a.need)));
+  // "23 of 65 stated" against "at least 46 of 65" -> "23 of 65 against 46 needed"
+  const missed = fail.map((c) => `${short(c.check)}, ${head(c.got).replace(/ stated$/, '')} against ${c.need.replace(/^at least /, '').replace(/ of \d+$/, '')} needed`);
   return [
-    `Newest run of the live agent, ${run.run_at.slice(0, 10)}: ${pass.length} of ${run.checks.length} checks pass${pass.length ? `, ${and(pass.map((c) => short(c.check)))}` : ''}.`,
-    fail.length ? `${fail.length} fail: ${and(failing)}.` : 'None fails.',
+    `The newest run cleared ${pass} of the ${n} checks of my own bar (${Math.round((100 * pass) / n)}%).`,
+    // a serial comma, since each miss has a comma of its own
+    fail.length ? `The ${WORDS[fail.length] ?? fail.length} it missed: ${missed.length > 1 ? `${missed.slice(0, -1).join(', ')}, and ${missed.at(-1)}` : missed[0]}.` : 'It missed none.',
   ].join(' ');
 }
 
@@ -146,6 +157,13 @@ export function draftLine(rows: { badge: string; verified: { n: number; m: numbe
 export const REVERIFY = { all: 320, confirmed: 92, downgraded: 50, disputed: 2, still: 176, before: 1345, after: 1437, of: 2218 };
 export const reverifyText = (r = REVERIFY) =>
   `fixed its quote check and re-checked all ${r.all} claims: ${r.confirmed} confirmed, ${r.downgraded} downgraded, ${r.disputed} disputed, ${r.still} still could not be re-checked. The drafts went from ${num(r.before)} to ${num(r.after)} confirmed of ${num(r.of)}`;
+/**
+ * Why the bar is not fully met yet. Sources: median time to guide and the 20 to 15 swing, docs/measurements/t27.md; the 26 of 41
+ * key facts on pages never read, the 1.5 searches and 1 fetch, and the deeper-research try (variant 2), docs/measurements/t16-round2.md
+ * section 2; the label and verified share, docs/adr/0012-batch-runs-without-the-eval-gate.md. The README eval section holds the same text.
+ */
+export const WHY_NOT_MET = "The bar compares the agent's guides for 13 apps, on screen in a median of 40.5 seconds each in the newest run, with the guides I checked by hand for the same apps, and a run passes only when all 9 checks hold in that one run. When an agent read every key fact that run 2 did not state, 26 of the 41 sat on a provider page the research never searched or fetched, such as a stated review time or a clause in the terms; the 8 research calls recorded then made a median of 1.5 searches and 1 successful fetch each. Runs also vary: the same first request on 9 apps stated 20 key facts in one run and 15 in the next. One try at deeper research, on 3 apps, raised the key facts stated there from 3 to 7 of 15 by the measuring agent's count, but with retries it cost 0.47 to 0.49 USD and 66 to 70 seconds a guide on 2 of them, and the verified share fell, so it was not shipped. What might get there, not yet tried or measured: deeper research per app that does not cost the verified share, or feeding setup-attempt findings back to the agent. Until an agent clears all 9 checks, the bar is a target that sets the label: any guide not checked by hand is shown as \"Agent draft, not hand-checked\", with its verified share, so a reader knows what to check.";
+
 /** Source: docs/measurements/t27.md (every number) and the owner's merge decision for pull request #42. */
 export const RUNS_4_AND_5 =
   "Runs 4 and 5, on 7 December: run 4 measured a candidate that asks for code-checked quotes on every research request; it was not merged. Run 5 measured the hybrid: the main agent's research request first, and the quotes request only when the first comes back with no citations. The owner's rule for merging it asked for at least run 3's 27 key facts stated; on the same 11 apps the hybrid stated 22, so it missed that rule. The owner merged it anyway: the same unchanged first request, on the 9 apps where no retry ran, fell from 20 to 15 stated facts between two runs, which the owner read as run-to-run noise; no run ended without a guide (13 eval apps and 4 direct runs); and it had 0 contradicted facts and 31 of 38 stage bands, against run 3's 28 (the bar is 32). Known limit: LinkedIn's first request came back with 1 cited line, so no retry ran, and its guide has 1 sourced claim of 27.";

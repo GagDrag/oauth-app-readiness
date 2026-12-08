@@ -16,7 +16,8 @@ describe('Method page', () => {
     expect(html).toContain('and no person checked it against the sources.');
     expect(html).not.toContain('Agent-generated');
     expect(html).toContain('either when someone asked for the app on this site or in a batch over the most-requested apps');
-    expect(html).toContain('The agent does not yet meet my own eval bar, which is stricter than the brief; every run is on <a href="/report">the report</a>.');
+    expect(html).toContain('The newest run of the agent cleared 7 of the 9 checks of my own eval bar (78%), which is stricter than the brief; it missed key facts, 23 of 65 against 46 needed, and stage bands, 31 of 38 against 32 needed. Every run is on <a href="/report">the report</a>.');
+    expect(html).not.toContain('does not yet meet');
     expect(html).not.toContain('fails our own eval');
     expect(html).toContain('The verifier re-checked the claims it could');
     expect(html).not.toContain('No person read it');

@@ -6,7 +6,7 @@ import { Report as ReportSchema, type HandCheck } from '../../shared/report';
 import { FIELD_LABEL, labelOf } from '../lib/labels';
 import { hostOf, isHttp } from '../lib/text';
 import batch from '../../data/batch/results.json';
-import { agentLine, batchLine, draftLine, reverifyText, RUNS_4_AND_5, cellOutcome, examples, headline, history, liveRun, RED_TEAM, runLine, summarize, type Outcome } from './summary';
+import { agentLine, batchLine, draftLine, reverifyText, RUNS_4_AND_5, cellOutcome, examples, headline, history, liveRun, RED_TEAM, runLine, summarize, WHY_NOT_MET, type Outcome } from './summary';
 import './report.css';
 
 const report = ReportSchema.parse(data);
@@ -86,8 +86,9 @@ export default function Report() {
         </p>
       )}
       <h1>Verification report</h1>
-      {/* Context before the verdicts: whose bar this is, what the newest live-agent run shows, and what changed. Every
-          number comes from data/report.json; every Fail stays in the tables below. */}
+      {/* Context before the verdicts: whose bar this is, what the newest live-agent run shows, why the bar is not met yet, and what
+          changed. The run numbers come from data/report.json, the paragraph's from WHY_NOT_MET (pinned to its sources in summary.test.ts);
+          every Fail stays in the tables below. */}
       <section className="lead" aria-labelledby="lead-heading">
         <h2 id="lead-heading" className="visually-hidden">
           In short
@@ -99,10 +100,13 @@ export default function Report() {
         {live && (
           <p>
             {runLine(live)}
-            {failed('Key facts stated') && ' The agent misses specific facts a hand-checked guide has, such as an install cap, a stated review time or a clause in the terms.'}
             {failed('Median verified share') && ' The verifier confirms a claim only when its cited page loads, shows the quote and supports the claim.'}
           </p>
         )}
+        <p className="why">
+          <strong>Why the bar is not fully met yet.</strong> {WHY_NOT_MET} The measurements:{' '}
+          <a href={`${REPO}docs/measurements/t16-round2.md`}>research coverage</a>, <a href={`${REPO}docs/measurements/t27.md`}>run 5</a>.
+        </p>
         <p>
           <strong>What I changed after these results:</strong> agent output is labelled "Agent draft, not hand-checked" and listed under the hand-checked
           guides (<a href={`${REPO}docs/adr/0012-batch-runs-without-the-eval-gate.md`}>the decision</a>); I had an agent trace every claim the verifier could not re-check
@@ -145,7 +149,7 @@ export default function Report() {
         {RUNS_4_AND_5} <a href={`${REPO}docs/measurements/t27.md`}>The measurement</a>.
       </p>
       <p className="headline">
-        <strong className={head.verdict === 'Pass' ? 'verdict-true' : head.verdict === 'Fail' ? 'verdict-false' : undefined}>{head.verdict}</strong>
+        {head.verdict}
         {head.note && ` (${head.note})`}
         {report.eval_run ? '.' : ': no eval run is recorded yet.'} Report updated {report.updated_on}. Eval run date: {head.date}. Spent: {head.spent}. Retries:{' '}
         {head.retries}. Split votes: {head.splitVotes}. Dropped judge votes: {head.droppedVotes}.
