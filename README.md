@@ -13,7 +13,7 @@ The home page on 7 December (101 apps then; 103 now, and the scope line now name
 ![GitHub's verdict card: Self-serve, three stages with one short sentence each, and the Composio box with a Start today link](docs/screenshots/github-card-1280.png)
 GitHub's verdict card. "Our attempt took about 14 minutes to an active test connection" comes from our own setup attempt and is "Tested by us" further down the page ([at 390 px](docs/screenshots/github-card-390.png)).
 
-![The top of /report: the box that starts "The bar is our own", with 7 of 9 checks passing, then what checking the guides changed](docs/screenshots/report-top-1280.png)
+![The top of /report: the box that starts "The bar is my own", with 7 of 9 checks passing, then what checking the guides changed](docs/screenshots/report-top-1280.png)
 The top of /report, numbers as of 7 December: the eval fails 2 of 9 checks, then what the hand-checks changed.
 
 ![A run in progress: three phases, the counts, and the guide already on screen while its sources are checked](docs/screenshots/live-checking-1280.png)
